@@ -3,7 +3,7 @@ wb=openpyxl.load_workbook(sys.argv[1] if len(sys.argv)>1 else '/tmp/xl/out/uji.x
 D=json.load(open(sys.argv[2] if len(sys.argv)>2 else '/tmp/xl/D.json'))
 r=wb['Ringkasan']
 print('--- Ringkasan')
-for row in r.iter_rows(min_row=5,max_row=24,values_only=True):
+for row in r.iter_rows(min_row=5,max_row=36,values_only=True):
   print(row)
 # frekuensi
 f=wb['Frekuensi'];hdr=None

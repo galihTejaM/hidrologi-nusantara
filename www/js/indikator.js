@@ -28,8 +28,8 @@ const L=()=>typeof LAST!=='undefined'&&LAST?LAST:null;
 const opt=id=>{const e=document.getElementById(id),o=e&&e.selectedOptions&&e.selectedOptions[0];return o?o.textContent.trim():''};
 function rt(){try{const m=document.getElementById('iM').value,i=+document.getElementById('iT').value;return {v:pq(m,i),T:R.T[i]}}catch(_){return {v:NaN,T:NaN}}}
 function pmp(){try{const p=pmpFull(R.am);return p?p.pmp:NaN}catch(_){return NaN}}
-function qPakai(){const x=L();if(!x)return null;const k=typeof KV!=='undefined'&&KV&&KV.cn!=null&&KV.hss?KV.hss:HidroHss.utama();
- const m={S:['SCS',x.mS],N:['Snyder',x.mN],I:['ITB',x.mI],K:['Nakayasu',x.mK]}[k]||['SCS',x.mS];return {n:m[0],v:m[1],kal:k!==null&&typeof KV!=='undefined'&&KV&&KV.cn!=null}}
+function qPakai(){const x=L();if(!x)return null;const k=HidroHss.utama(),c=typeof KV!=='undefined'&&KV.pakai;
+ const m={S:['SCS',x.mS],N:['Snyder',x.mN],I:['ITB',x.mI],K:['Nakayasu',x.mK]}[k]||['SCS',x.mS];return {n:m[0],v:m[1],kal:!!c&&c.hss===k}}
 const qChip=()=>{const q=qPakai(),x=L();return q&&isFinite(q.v)?chip('q',`Qp ${q.n} ${fm(q.v,q.v<100?1:0)} m³/s`,T('Debit puncak HSS yang dipakai')+', '+(x&&x.isPMF?'PMF':T('T = {n} tahun',{n:fm(x.Tk,0)}))):''};
 const kVal=(sec,re)=>{const d=[...document.querySelectorAll(`#${sec} .k > div`)].find(e=>re.test((e.querySelector('span')||{}).textContent||''));return d?(d.querySelector('b')||{}).textContent||'':''};
 function amax(){try{let m=-Infinity,y=0;R.am.forEach((v,i)=>{if(v>m){m=v;y=R.years[i]}});return {m,y}}catch(_){return {m:NaN,y:0}}}

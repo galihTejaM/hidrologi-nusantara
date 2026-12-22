@@ -182,8 +182,6 @@ Nama berkas:	File name:	文件名：	ファイル名：
 Peta tanpa citra dasar. Skala sumbu disesuaikan dengan garis lintang.	Map without base imagery. Axis scale is adjusted for latitude.	地图无底图影像。坐标轴比例已按纬度调整。	背景画像なしの地図です。軸の縮尺は緯度に合わせて調整されています。
 Kalibrasi dan validasi HSS (debit/TMA teramati)	Unit hydrograph calibration and validation (observed discharge/water level)	单位线率定与验证（实测流量/水位）	単位図のキャリブレーションと検証（観測流量・水位）
 Tempel data kejadian banjir jam-jaman dari Excel: kolom hujan rata-rata DAS (mm/jam), debit teramati (m³/s), dan bila ada TMA waduk (m). Kolom waktu di depan boleh ada. Parameter yang dikalibrasi: CN (kehilangan) dan faktor waktu k	Paste an hourly flood event from Excel: columns for catchment-average rainfall (mm/h), observed discharge (m³/s), and reservoir water level (m) if available. A leading time column is allowed. Calibrated parameters: CN (losses) and time factor k	从 Excel 粘贴逐时洪水场次：流域平均降雨 (mm/h)、实测流量 (m³/s) 以及水库水位 (m，如有) 各列。前面可带时间列。率定参数：CN（损失）和时间因子 k	Excel から時間単位の洪水事例を貼り付けます：流域平均雨量 (mm/h)、観測流量 (m³/s)、あれば貯水池水位 (m) の列。先頭に時刻列があっても構いません。キャリブレーション対象：CN（損失）と時間係数 k
-(hidrograf satuan diregangkan k	(the unit hydrograph is stretched k	（单位线拉伸 k	（単位図を k
-kali dengan volume tetap). Kejadian kedua dipakai untuk validasi dengan parameter hasil kalibrasi.	times with constant volume). The second event is used for validation with the calibrated parameters.	倍，体积不变）。第二场次用率定后的参数进行验证。	倍に伸ばし、体積は一定）。2 つ目の事例はキャリブレーション後のパラメータで検証に使います。
 HSS yang dikalibrasi	Unit hydrograph to calibrate	待率定单位线	キャリブレーションする単位図
 Fungsi objektif	Objective function	目标函数	目的関数
 NSE debit (dengan batas PBIAS ±#%)	Discharge NSE (with PBIAS limit ±#%)	流量 NSE（PBIAS 限制 ±#%）	流量 NSE（PBIAS 制限 ±#%）

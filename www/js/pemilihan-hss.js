@@ -2,7 +2,7 @@
 const PH={res:null,vobs:'',qreg:'',qf:'',Tf:'',sig:''};
 const PHK=['S','N','I','K'],PHO={S:'Amerika Serikat (USDA-SCS); dipakai luas, bentuk baku',N:'Amerika Serikat (Snyder, 1938, Appalachian); Ct dan Cp perlu kalibrasi setempat',I:'Indonesia (Natakusumah dkk., 2011); dirancang untuk DAS tanpa data debit',K:'Jepang (Nakayasu); dipakai luas di Indonesia, waktu hanya dari panjang sungai'};
 function phName(k){return k==='I'&&LAST?'ITB-'+LAST.itV:UHN[k]}
-function phSens(){const L=LAST,P0=L.P24,cn0=L.CNe,p0=uhPar({Td:L.Td,hy:L.hy}),run=(o,cn)=>{const p=uhPar(Object.assign({Td:L.Td,hy:L.hy},o)),U=uhBuild(p);return PHK.map(k=>qMax(dfFlood(p,P0,cn??cn0,U[k]))[0])};
+function phSens(){const L=LAST,p0=uhPar({Td:L.Td,hy:L.hy}),run=snRun(L,PHK);
  const base=run({}),V=[run({tMul:0.8}),run({tMul:1.2}),run({Cp:p0.Cp*0.8,iCp:p0.iCp*0.8}),run({Cp:p0.Cp*1.2,iCp:p0.iCp*1.2}),run({kA:1.5}),run({kA:3})];
  return PHK.map((k,i)=>Math.max(...V.map(v=>Math.abs(v[i]-base[i])/base[i]*100)))}
 function phQF(){if(typeof qfParse!=='function')return null;const P=qfParse(QF.txt);if(P.length<8||!LAST)return null;const x=P.map(p=>p[1]),o=fillQ({am:x,T:R.T}),G=gevQs(x,KAP),Q={gev:G[0],gevL:G[1],gevK:G[2],gevKL:G[3],gumbel:o.gumbel,gumbelS:o.gumbelS,lp3:o.lp3,logn:o.logn,p3:o.p3,ln3:o.ln3},gf=gof(x),ok=gf.out.filter(r=>r.sk&&r.ok2!==false).sort((a,b)=>a.dm-b.dm),d=(QF.dist!=='best'&&Q[QF.dist])?QF.dist:(ok.length?Object.keys(ML).find(k=>ML[k]===ok[0].nm):'gevL'),QA=qAll(LAST)||[],Ts=R.T.filter(t=>t>=2&&t<=100);

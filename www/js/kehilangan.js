@@ -1,5 +1,5 @@
 // ===== Pembanding hujan efektif: indeks Phi, Horton, Green-Ampt (tab 5) =====
-// Hasil utama tetap SCS-CN. Kartu ini memakai hujan jam-jaman yang sama (LAST.ord) dan HSS yang sama (LAST.uh*),
+// Hasil utama tetap SCS-CN. Kartu ini memakai hujan jam-jaman yang sama (LAST.ord) dan model yang sama dengan tab 5 (sdBanjir: sub-DAS atau DAS utuh),
 // lalu menghitung hujan efektif dan debit puncak dengan metode kehilangan lain sebagai pembanding.
 //  Phi   : Pe = maks(0, P − φ·Δt)
 //  Horton: kapasitas f(t) = fc + (f0 − fc)·e^(−k·t), t sejak awal hujan; kehilangan jam ke-j = min(P, ∫ f dt) (Horton, 1940)
@@ -19,7 +19,6 @@ function peMetode(P,o){const n=P.length;
  if(o.m==='horton'){const cap=j=>o.fc+(o.f0-o.fc)/o.k*(Math.exp(-o.k*(j-1))-Math.exp(-o.k*j));return P.map((p,i)=>Math.max(0,p-Math.min(p,cap(i+1))))}
  const s=TANAH.find(t=>t[0]===o.soil)||TANAH[3],th=s[2],psi=s[3]*10,K=s[4]*10,dth=(1-Math.min(1,Math.max(0,o.se)))*th;let F=0;
  return P.map(p=>{const i=p/60;let inf=0;for(let m=0;m<60;m++){const cap=F>0?K*(1+psi*dth/F)/60:Infinity,d=Math.min(i,cap);F+=d;inf+=d}const r=p-inf;return r>1e-9?r:0})}
-const qp=(pe,u,Qb)=>qPuncak(pe,u,Qb);// konvolusi bersama (durasi-hujan.js)
 function phiSetara(P,tot){let lo=0,hi=Math.max(...P);for(let i=0;i<60;i++){const m=(lo+hi)/2,s=P.reduce((a,p)=>a+Math.max(0,p-m),0);if(s>tot)lo=m;else hi=m}return(lo+hi)/2}
 const num=(v,d)=>{const x=+String(v).replace(',','.');return isFinite(x)?x:d};
 function isian(){const fl=(id,lab,v,u,h)=>`<div class="fld"><label for="${id}">${lab}${u?` (${u})`:''}</label><input id="${id}" type="number" step="any" min="0" value="${v}">${h?`<small>${h}</small>`:''}</div>`;
@@ -30,16 +29,16 @@ function isian(){const fl=(id,lab,v,u,h)=>`<div class="fld"><label for="${id}">$
  return HidroIkut.fld('khsoil','Jenis tanah',nm(ST.soil),ST.soil,'2|pmbox',no,`K ${fx(s[4]*10,1)} mm/jam · ψ ${fx(s[3]*10,0)} mm · θe ${fx(s[2],3)}`)+HidroIkut.fld('khse','Kejenuhan awal Se',fx(ST.se,2),ST.se,'2|pmbox',no,'0 = kering, 1 = jenuh')
   +HidroIkut.kabar([...(SOIL.beda()?[['Jenis tanah',nm(ST.soil),nm(A.soil)]]:[]),...(SE.beda()?[['Kejenuhan awal Se',fx(ST.se,2),fx(A.se,2)]]:[])],'kh')}
 function kartu(){const L=typeof LAST!=='undefined'?LAST:null;if(!L||!L.uhS||!L.ord)return '';
- const P=L.ord,peS=L.pe||[],peM=peMetode(P,ST),sP=P.reduce((a,b)=>a+b,0),sS=peS.reduce((a,b)=>a+b,0),sM=peM.reduce((a,b)=>a+b,0),Qb=L.Qb||0;
- const U=[['SCS',L.uhS,L.mS],['Snyder',L.uhN,L.mN],['ITB-'+L.itV,L.uhI,L.mI],['Nakayasu',L.uhK,L.mK]],nmM={phi:'Indeks φ',horton:'Horton',ga:'Green-Ampt'}[ST.m];
+ const D=L.sd,P=L.ord,peS=D?P.map((_,i)=>D.sub.reduce((a,x)=>a+x.pe[i]*x.r.A,0)/D.A):L.pe||[],peM=peMetode(P,ST),sP=P.reduce((a,b)=>a+b,0),sS=peS.reduce((a,b)=>a+b,0),sM=peM.reduce((a,b)=>a+b,0),QM=sdBanjir(L,L.P24,undefined,['S','N','I','K'],{pe:()=>peM}).q;
+ const U=[['SCS','S',L.mS],['Snyder','N',L.mN],['ITB-'+L.itV,'I',L.mI],['Nakayasu','K',L.mK]],nmM={phi:'Indeks φ',horton:'Horton',ga:'Green-Ampt'}[ST.m];
  const ph=phiSetara(P,sS),beda=sS>0?(sM-sS)/sS*100:NaN;
  return `<div class="card" id="khbox"><h2>Pembanding hujan efektif: indeks φ, Horton, Green-Ampt</h2><span class="tgb">Pembanding</span><div class="sub">Hujan jam-jaman dan HSS sama dengan hasil utama (SCS-CN).</div>
  <div class="dg"><div class="fld"><label for="khm">Metode kehilangan</label><select id="khm"><option value="phi"${ST.m==='phi'?' selected':''}>Indeks φ (phi)</option><option value="horton"${ST.m==='horton'?' selected':''}>Horton</option><option value="ga"${ST.m==='ga'?' selected':''}>Green-Ampt</option></select></div>${isian()}</div>
- <div class="k"><div><b>${fx(sP)} mm</b><span>hujan total</span></div><div><b>${fx(sS)} mm</b><span>hujan efektif SCS-CN (CN ${fx(L.CNe,1)})</span></div><div class="kmx"><b>${fx(sM)} mm</b><span>hujan efektif ${nmM}${isFinite(beda)?` (${beda>=0?'+':''}${fx(beda)}%)`:''}</span></div></div>
+ <div class="k"><div><b>${fx(sP)} mm</b><span>hujan total</span></div><div><b>${fx(sS)} mm</b><span>hujan efektif SCS-CN (CN ${D&&D.cnMin!==D.cnMax?fx(D.cnMin,1)+'–'+fx(D.cnMax,1):fx(L.CNe,1)})</span></div><div class="kmx"><b>${fx(sM)} mm</b><span>hujan efektif ${nmM}${isFinite(beda)?` (${beda>=0?'+':''}${fx(beda)}%)`:''}</span></div></div>
  ${chart({t:'Hujan dan hujan efektif',mode:'band',xl:'Jam ke-',yl:'Hujan (mm)',x:P.map((_,i)=>i+1),xp:'Jam ke-',u:' mm',s:[{type:'bar',c:'c1',n:'Hujan',y:P},{type:'line',c:'c2',n:'Efektif SCS-CN',y:peS.length===P.length?peS:P.map(()=>0)},{type:'line',c:'c3',n:'Efektif '+nmM,y:peM,dash:'6 4'}]})}
  <div class="sc mt"><table><tr><th style="text-align:left">Debit puncak (m³/s)</th>${U.map(u=>`<th>${u[0]}</th>`).join('')}</tr>
  <tr><td style="text-align:left">SCS-CN (hasil utama)</td>${U.map(u=>`<td>${fx(u[2])}</td>`).join('')}</tr>
- <tr><td style="text-align:left"><b>${nmM}</b></td>${U.map(u=>`<td><b>${fx(qp(peM,u[1],Qb))}</b></td>`).join('')}</tr></table></div>
+ <tr><td style="text-align:left"><b>${nmM}</b></td>${U.map(u=>`<td><b>${fx(Math.max(...QM[u[1]]))}</b></td>`).join('')}</tr></table></div>
  <div class="sm">Indeks φ yang memberi hujan efektif sama dengan SCS-CN: <b>${fx(ph,2)} mm/jam</b>. ${ST.m==='ga'?'Parameter tanah dari Rawls dkk. (1983); untuk desain, sebaiknya diukur di lapangan (uji infiltrasi).':ST.m==='horton'?'Nilai f0, fc, dan k sebaiknya dari uji infiltrasi double ring di lokasi.':'φ biasanya dikalibrasi dari kejadian banjir teramati.'}</div></div>`}
 // Kartu pembanding diletakkan di tab 6 Analisis lanjutan (sesudah Uji sensitivitas dan HSS Gama I, sebelum Model sub-DAS).
 function re(){const sb=$('sbbox'),o=$('out');if(!sb&&!o)return;let el=$('khbox');const h=kartu();if(!h){if(el)el.remove();return}if(el){el.outerHTML=h;return}const t=$('p11');if(sb)sb.insertAdjacentHTML('beforebegin',h);else if(t)t.insertAdjacentHTML('beforeend',h);else o.insertAdjacentHTML('afterend',h)}
@@ -51,6 +50,6 @@ document.addEventListener('change',e=>{const id=e.target.id;if(!/^kh/.test(id))r
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-samakan="kh"]')){SOIL.sendiri=SE.sendiri=null;re()}});
 const selaras=()=>[['khsoil','soil'],['khse','se']].forEach(([i,k])=>{const e=$(i);if(e)e.value=ST[k]});
 const asli=window.calc;if(typeof asli==='function')window.calc=function(){const r=asli.apply(this,arguments);selaras();nanti();return r};
-window.HidroKehilangan={gambar:()=>{selaras();nanti()},peMetode,qp,phiSetara,TANAH,ST};
+window.HidroKehilangan={gambar:()=>{selaras();nanti()},peMetode,phiSetara,TANAH,ST};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',nanti);else nanti();
 })();

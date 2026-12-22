@@ -1,0 +1,27 @@
+(pengali waktu hidrograf satuan, volume tetap). Kejadian kedua dipakai untuk validasi dengan parameter hasil kalibrasi.	(time multiplier of the unit hydrograph, constant volume). The second event is used for validation with the calibrated parameters.	（单位线时间倍数，体积不变）。第二场次用率定后的参数进行验证。	（単位図の時間倍率、体積は一定）。2 つ目の事例はキャリブレーション後のパラメータで検証に使います。
+CN terkalibrasi (awal #)	Calibrated CN (initial #)	率定后的 CN（初始 #）	校正後の CN（初期 #）
+CN awal (awal #)	Initial CN (initial #)	初始 CN（初始 #）	初期 CN（初期 #）
+fungsi objektif (NSE > # dan |PBIAS| < #%)	objective function (NSE > 0.5 and |PBIAS| < 25%)	目标函数（NSE > 0.5 且 |PBIAS| < 25%）	目的関数（NSE > 0.5 かつ |PBIAS| < 25%）
+Kalibrasi, parameter awal	Calibration, initial parameters	率定，初始参数	校正、初期パラメータ
+Kalibrasi, parameter terkalibrasi	Calibration, calibrated parameters	率定，率定后参数	校正、校正後パラメータ
+Simulasi parameter awal	Simulation, initial parameters	初始参数模拟	初期パラメータの計算値
+Simulasi terkalibrasi	Calibrated simulation	率定后模拟	校正後の計算値
+Pakai parameter terkalibrasi	Use calibrated parameters	使用率定参数	校正後パラメータを使用
+= # jam (awal #);	= # h (initial #);	= # 小时（初始 #）；	= # 時間（初期 #）；
+= # (awal #);	= # (initial #);	= #（初始 #）；	= #（初期 #）；
+CN tiap sub-DAS	CN of every sub-catchment	各子流域 CN	各小流域の CN
+Tombol di bawah memasukkan nilai ini ke parameter tab # dan #, sehingga hidrograf rencana memakai hasil kalibrasi.	The button below enters these values into the parameters of tabs # and #, so the design hydrograph uses the calibration result.	点击下方按钮可将这些值填入第 # 页和第 # 页的参数，使设计过程线采用率定结果。	下のボタンでこの値をタブ # と # のパラメータに入力し、計画ハイドログラフに校正結果を使います。
+Waktu Nakayasu dihitung dari panjang sungai, sehingga hasil kalibrasi waktunya dicatat sebagai informasi.	Nakayasu times are computed from the river length, so the calibrated time is given for information only.	Nakayasu 的时间由河长计算，因此率定的时间仅供参考。	中安の時間は河道長から計算するため、校正された時間は参考値です。
+Parameter terkalibrasi sudah dipakai di parameter tab # (CN #, tc diisi manual).	Calibrated parameters are in use in tab # (CN #, tc entered manually).	率定参数已用于第 # 页（CN #，tc 手动输入）。	校正後パラメータをタブ # で使用中（CN #、tc は手入力）。
+Parameter terkalibrasi sudah dipakai di parameter tab # (CN #, Ct terkalibrasi).	Calibrated parameters are in use in tab # (CN #, calibrated Ct).	率定参数已用于第 # 页（CN #，率定后的 Ct）。	校正後パラメータをタブ # で使用中（CN #、校正後の Ct）。
+Parameter terkalibrasi sudah dipakai di parameter tab # (CN #).	Calibrated parameters are in use in tab # (CN #).	率定参数已用于第 # 页（CN #）。	校正後パラメータをタブ # で使用中（CN #）。
+Langkah #: hasil kalibrasi belum dipakai	Step #: calibration result not in use yet	步骤 #：率定结果尚未使用	ステップ #：校正結果は未使用
+Langkah #: parameter belum dikalibrasi	Step #: parameters not calibrated	步骤 #：参数尚未率定	ステップ #：パラメータ未校正
+Debit masuk semua kala ulang sama dengan debit di tab #	Inflow for every return period equals the discharge in tab #	各重现期入库流量与第 # 页的流量相同	各再現期間の流入量はタブ # の流量と同じ
+muka air awal # m.	initial water level # m.	初始水位 # m。	初期水位 # m。
+= Qp lebih besar.	= larger Qp.	= 较大的 Qp。	= 大きい方の Qp。
+Kedua pasangan dihitung per sub-DAS.	Both pairs are computed per sub-catchment.	两组方法均按子流域计算。	両方の組合せとも小流域ごとに計算します。
+HSS Snyder DAS utuh setara HEC-HMS: tp # jam, tpR # jam, Cp #, Qp HSS # m³/s/mm.	HEC-HMS-equivalent Snyder unit hydrograph for the whole catchment: tp # h, tpR # h, Cp #, unit-hydrograph Qp # m³/s/mm.	全流域等效 HEC-HMS 的 Snyder 单位线：tp # 小时，tpR # 小时，Cp #，单位线 Qp # m³/s/mm。	流域全体の HEC-HMS 相当 Snyder 単位図：tp # 時間、tpR # 時間、Cp #、単位図 Qp # m³/s/mm。
+Standard Lag (jam)	Standard Lag (h)	Standard Lag（小时）	Standard Lag（時間）
+Kalibrasi otomatis: pencarian grid CN #–# dan k	Automatic calibration: grid search over CN #–# and k	自动率定：网格搜索 CN #–# 和 k	自動校正：CN #–# と k の格子探索
+#–#, lalu penghalusan pola (pattern search). Hujan efektif SCS-CN dihitung kumulatif sepanjang kejadian (Ia = λS, λ dari kartu Parameter DAS). Kriteria kinerja: Moriasi dkk. (#).	#–#, then pattern-search refinement. SCS-CN effective rainfall is computed cumulatively over the event (Ia = λS, λ from the Catchment parameters card). Performance criteria: Moriasi et al. (#).	#–#，然后用模式搜索细化。SCS-CN 有效降雨在整个场次中累积计算（Ia = λS，λ 取自流域参数卡片）。评价标准：Moriasi 等（#）。	#–#、その後パターン探索で細かく調整。SCS-CN 有効雨量は事例全体で累積計算（Ia = λS、λ は流域パラメータのカードの値）。評価基準：Moriasi ら（#）。

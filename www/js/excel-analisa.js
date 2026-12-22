@@ -487,18 +487,21 @@ function build(ExcelJS,D){
  // ===== 8. Ringkasan =====
  const wr=wb.addWorksheet('Ringkasan');wr.columns=[{width:40},{width:16},{width:16},{width:12},{width:12}];
  title(wr,'Ringkasan hasil',`${D.nama} · ${lbl(MET,D.met)} · T = ${D.isPMF?'PMF':Tdef} tahun`);
- head(wr,4,1,['Besaran','Excel (rumus)','Aplikasi','Satuan','Selisih'],30);
- const L0=D.L_,L=L0.lump?Object.assign({},L0,L0.lump):L0;// rumus Excel = DAS utuh; bila model sub-DAS dipakai, pembandingnya hidrograf DAS utuh aplikasi
+ const L0=D.L_,D2=L0.lump?L0.sd:null,L=D2?Object.assign({},L0,L0.lump):L0,z0=D2?12:4;// rumus Excel = DAS utuh; bila model sub-DAS dipakai, pembandingnya hidrograf DAS utuh aplikasi
+ // debit desain tab 5 ditulis paling atas agar tidak tertukar dengan debit DAS utuh dari rumus Excel
+ if(D2){head(wr,4,1,['Debit puncak desain (tab 5)','Qp','Satuan','Jam puncak'],30);
+  [['SCS',L0.mS,L0.tS],['Snyder',L0.mN,L0.tN],['ITB',L0.mI,L0.tI],['Nakayasu',L0.mK,L0.tK]].forEach((x,i)=>{const z=5+i;set(wr,'A'+z,'HSS '+x[0],{b:1,bold:1});set(wr,'B'+z,x[1],{ok:1,nf:'0.00'});set(wr,'C'+z,'m³/s',{b:1});set(wr,'D'+z,x[2],{b:1})});
+  set(wr,'A9',`Model ${D2.n} sub-DAS (CN ${D2.cnMin===D2.cnMax?f(D2.cnMin,1):f(D2.cnMin,1)+'–'+f(D2.cnMax,1)}, penelusuran Muskingum), nilai saat diekspor. Tabel di bawah dihitung dengan rumus untuk DAS utuh, hanya sebagai pembanding.`,{mu:1,wrap:1});wr.getRow(9).height=32;wr.mergeCells('A9:E9')}
+ head(wr,z0,1,[D2?'Pembanding: DAS utuh':'Besaran','Excel (rumus)','Aplikasi','Satuan','Selisih'],30);
  const rows=[['Hujan harian rencana R24','=P24_rencana',L.P24,'mm'],['Waktu konsentrasi tc','=tc_jam',L.tc,'jam'],['Abstraksi awal Ia','=Ia_awal',L.Ia,'mm'],['Total hujan efektif','=Pe_total',L.Pe,'mm'],
   ['HSS SCS: Tp','=Tp_SCS',L.TpS,'jam'],['HSS SCS: Qp HSS',`=IF(Bentuk_SCS="Segitiga",Qp_SCS,MAX(HSS_SCS))`,L.QpSe,'m³/s/mm'],['HSS Snyder: Tp','=Tp_Sny',L.TpN,'jam'],['HSS Snyder: Qp HSS',`=IF(Bentuk_Snyder="Segitiga",Qp_Sny,MAX(HSS_Snyder))`,L.QpNe,'m³/s/mm'],
   ['HSS ITB: Tp','=Tp_ITB',L.TpI,'jam'],['HSS ITB: Qp HSS','=MAX(HSS_ITB)',L.QpIe,'m³/s/mm'],['HSS Nakayasu: Tp','=Tp_Nak',L.TpK,'jam'],['HSS Nakayasu: Qp HSS','=MAX(HSS_Nakayasu)',L.QpKe,'m³/s/mm'],
   ['Debit puncak SCS','=Qpuncak_SCS',L.mS,'m³/s',1],['Debit puncak Snyder','=Qpuncak_Snyder',L.mN,'m³/s',1],['Debit puncak ITB','=Qpuncak_ITB',L.mI,'m³/s',1],['Debit puncak Nakayasu','=Qpuncak_Nakayasu',L.mK,'m³/s',1],
   ['Jam puncak SCS','=Tpuncak_SCS',L.tS,'jam'],['Jam puncak Snyder','=Tpuncak_Snyder',L.tN,'jam'],['Jam puncak ITB','=Tpuncak_ITB',L.tI,'jam'],['Jam puncak Nakayasu','=Tpuncak_Nakayasu',L.tK,'jam']];
- rows.forEach((x,i)=>{const z=5+i;set(wr,'A'+z,x[0],{b:1,bold:x[4]});set(wr,'B'+z,x[1],x[4]?{ok:1,nf:'0.00'}:{b:1,nf:'0.000'});set(wr,'C'+z,isFinite(x[2])?x[2]:null,{b:1,nf:x[4]?'0.00':'0.000'});set(wr,'D'+z,x[3],{b:1});
+ rows.forEach((x,i)=>{const z=z0+1+i;set(wr,'A'+z,x[0],{b:1,bold:x[4]});set(wr,'B'+z,x[1],x[4]?{ok:1,nf:'0.00'}:{b:1,nf:'0.000'});set(wr,'C'+z,isFinite(x[2])?x[2]:null,{b:1,nf:x[4]?'0.00':'0.000'});set(wr,'D'+z,x[3],{b:1});
   set(wr,'E'+z,`=IF(ISNUMBER(C${z}),IF(C${z}=0,B${z}-C${z},(B${z}-C${z})/C${z}),"")`,{b:1,nf:'0.00%'})});
- set(wr,'A'+(6+rows.length),'Kolom Aplikasi adalah nilai saat diekspor. Bila isian diubah, kolom Excel berubah sedangkan kolom Aplikasi tetap. Selisih sangat kecil (< 0,01%) bisa muncul karena Excel membulatkan hujan maksimum tepat setengah (mis. 134,215 → 134,22) ke atas, sedangkan aplikasi kadang ke bawah akibat pembulatan biner, dan karena luas HSS ITB diintegrasi dengan Δt = 0,01.',{mu:1,wrap:1});
- wr.getRow(6+rows.length).height=44;wr.mergeCells(`A${6+rows.length}:E${6+rows.length}`);
- if(L0.sd&&L0.lump){const z=8+rows.length,D2=L0.sd;set(wr,'A'+z,`Qp desain aplikasi memakai model sub-DAS (${D2.n} sub-DAS, CN ${D2.cnMin===D2.cnMax?f(D2.cnMin,1):f(D2.cnMin,1)+'–'+f(D2.cnMax,1)}, Muskingum): SCS ${f(L0.mS,1)}, Snyder ${f(L0.mN,1)}, ITB ${f(L0.mI,1)}, Nakayasu ${f(L0.mK,1)} m³/s. Rumus di buku kerja ini menghitung DAS utuh (lumped) sebagai pembanding.`,{mu:1,wrap:1});wr.getRow(z).height=58;wr.mergeCells(`A${z}:E${z}`)}
+ set(wr,'A'+(z0+2+rows.length),'Kolom Aplikasi adalah nilai saat diekspor. Bila isian diubah, kolom Excel berubah sedangkan kolom Aplikasi tetap. Selisih sangat kecil (< 0,01%) bisa muncul karena Excel membulatkan hujan maksimum tepat setengah (mis. 134,215 → 134,22) ke atas, sedangkan aplikasi kadang ke bawah akibat pembulatan biner, dan karena luas HSS ITB diintegrasi dengan Δt = 0,01.',{mu:1,wrap:1});
+ wr.getRow(z0+2+rows.length).height=44;wr.mergeCells(`A${z0+2+rows.length}:E${z0+2+rows.length}`);
 
  // ===== Pemeriksaan: koreksi otomatis, uji hujan wilayah, selang kepercayaan, daftar cek, batas DAS otomatis =====
  const CK=D.cek||{};if(CK.gen||CK.hw||CK.ci||CK.dc||CK.del||CK.cn||CK.sl||CK.pb){const wc=wb.addWorksheet('Pemeriksaan');wc.columns=[{width:44},...Array.from({length:17},()=>({width:12.5}))];
