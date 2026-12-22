@@ -21,7 +21,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
 
  console.log('2. Tombol Uji batas ekor');
  await pg.evaluate(()=>{document.getElementById('qmbox').open=true;document.querySelector('[data-qmuji]').click()});await sleep(2500);
- const t=await pg.evaluate(()=>{const d=document.getElementById('qmbox'),tb=d&&d.querySelector('[data-qmuji]').closest('div').nextElementSibling.querySelector('table');
+ const t=await pg.evaluate(()=>{const d=document.getElementById('qmbox'),ek=d&&d.querySelector('[data-qmek]'),tb=ek&&ek.closest('table');
   return{open:d.open,rows:tb?[...tb.querySelectorAll('tr')].slice(1).map(r=>[...r.cells].map(c=>c.textContent.trim())):[],QMU:QMU.rows&&{best:QMU.rows.best,ny:QMU.rows.ny,st:QMU.rows.st,r:QMU.rows.rows.map(r=>[r.k,r.r100,+r.rmse.toFixed(1)])}}});
  const r=t.QMU&&Object.fromEntries(t.QMU.r.map(x=>[x[0],x]));
  cek('tabel 9 baris + baris stasiun, kotak tetap terbuka',t.open&&t.rows.length===10&&/Stasiun langsung/.test(t.rows[9][0]),t.rows.map(x=>x[0]));

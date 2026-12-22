@@ -35,7 +35,8 @@ function jalankan(n){return new Promise(ok=>{const t0=Date.now();const p=spawn(p
  let out='';p.stdout.on('data',d=>out+=d);p.stderr.on('data',d=>out+=d);
  p.on('close',kode=>{const baris=out.trim().split('\n').filter(x=>x.trim()&&!/^\[agent-proxy\]|^- |^If |^Use the/.test(x));
   ok({n,kode,detik:Math.round((Date.now()-t0)/1000),ringkas:baris.slice(-1)[0]||'',gagal:baris.filter(x=>/✗/.test(x)),ekor:baris.slice(-15)})})})}
-(async()=>{fs.mkdirSync((require('./folder').TMP+'/pt'),{recursive:true});
+module.exports={PAGAR,server}; // dipakai juga oleh tools/audit/audit.js
+if(require.main===module)(async()=>{fs.mkdirSync((require('./folder').TMP+'/pt'),{recursive:true});
  const pilih=process.argv.slice(2).map(x=>x.replace(/\.js$/,'')),daftar=pilih.length?pilih:PAGAR;
  const s=await server();console.log(s?`Server www/ di http://127.0.0.1:${PORT}`:`Port ${PORT} sudah dipakai, memakai server yang ada`);
  const hasil=[];for(const n of daftar){process.stdout.write(`▶ ${n} … `);const h=await jalankan(n);hasil.push(h);

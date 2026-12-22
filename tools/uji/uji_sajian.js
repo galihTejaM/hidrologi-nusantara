@@ -21,7 +21,7 @@ const med=a=>{const s=[...a].sort((p,q)=>p-q),n=s.length;return n%2?s[(n-1)/2]:(
  cek('|Z| Mann-Kendall sama dengan kartu uji konsistensi',d.mk!=null&&dekat(Math.abs(d.T.Z),d.mk,1e-6),[d.T.Z,d.mk]);
  cek('histogram: jumlah semua kelas = n',d.H.c.reduce((a,b)=>a+b,0)===d.x.length,d.H.c);
  const kartu=await pg.evaluate(()=>[...document.querySelectorAll('#p1 > .card h2')].map(h=>h.textContent));
- cek('kartu data menjadi 4.1 dan Pemilihan metode menjadi 4.8 (Lilliefors dihapus)',/^4\.1Data hujan harian/.test(kartu[0])&&kartu.some(t=>/^4\.8Pemilihan metode/.test(t)),kartu.slice(0,9));
+ cek('kartu data menjadi 4.1 dan Pemilihan metode 4.5 (urutan tata letak PR 40)',/^4\.1Data hujan harian/.test(kartu[0])&&kartu.some(t=>/^4\.5Pemilihan metode/.test(t)),kartu.slice(0,9));
 
  console.log('2. Kertas probabilitas');
  for(const v of ['gum','nor']){await bukaSemua();await pg.selectOption('#fqx',v);await sleep(400);
