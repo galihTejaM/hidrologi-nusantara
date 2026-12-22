@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-22i',items:[
+ baru:[{id:'2026-12-22j',items:[
+  {i:'wave',t:'HSS cukup dipilih sekali di kartu Hidrograf banjir',p:'Model sub-DAS, sensitivitas, kalibrasi, dan penelusuran waduk mengikuti pilihan itu.'}]},
+ {id:'2026-12-22i',items:[
   {i:'rain',t:'Distribusi dan kappa cukup dipilih di 4.5',p:'Selang kepercayaan dan kurva GPM dengan stasiun mengikuti pilihan itu.'}]},
  {id:'2026-12-22h',items:[
   {i:'check',t:'Kedap air, Cp, dan jenis tanah cukup diisi sekali',p:'Kartu pembanding mengikuti kartu utamanya. Pekerjaan lama yang nilainya berbeda tidak diubah; ada tombol Samakan.'}]},

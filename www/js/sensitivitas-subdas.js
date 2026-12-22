@@ -26,7 +26,8 @@ function uhBuild(p){const {A,L,S,Lc,CN}=p,TCA=tcAll(A,L,S,CN,p.Y),tc=(p.tcm==='m
 function dfFlood(p,P24,cn,uh){const Z=hyCalc(P24,p.Td,p.hy,cn),pe=Z.H.map(h=>h.Pe),n=pe.length+uh.length+1,q=new Array(n).fill(0);pe.forEach((v,i)=>{for(let k=1;k<uh.length&&i+k<n;k++)q[i+k]+=v*uh[k]});return p.Qb>0?qbTot(q,Object.assign({},qbPar(),{Q0:p.Qb})):q}
 function qMax(q){let m=-1,t=0;q.forEach((v,i)=>{if(v>m){m=v;t=i}});return[m,t]}
 // ===== Uji sensitivitas =====
-const SN={hss:'S'};
+// HSS diagram tornado dan model sub-DAS mengikuti kartu Hidrograf banjir; lihat pilihan-hss.js
+const SN={get hss(){return HidroHss.ikut.sn.nilai()},set hss(v){HidroHss.isi('sn',v)}};
 function snCard(){const L=LAST;if(!L||!L.uhS)return '';const p0=uhPar({Td:L.Td,hy:L.hy}),P0=L.P24,cn0=L.CNe,g=(v,d=0)=>isFinite(v)?f(v,d):'-',K=['S','N','I','K'],it='ITB-'+L.itV;
  const run=(o,P,cn)=>{const p=uhPar(Object.assign({Td:L.Td,hy:L.hy},o)),U=uhBuild(p);return K.map(k=>qMax(dfFlood(p,P??P0,cn??cn0,U[k]))[0])};
  const base=run({});const ci=(()=>{if(L.isPMF||typeof ciBoot!=='function')return null;try{const d=$('#iM').value,i=+$('#iT').value,S=ciBoot(d),k=arfK(0,R.T[i]);return[ciPct(S[i],.05)*k,ciPct(S[i],.95)*k]}catch(_){return null}})();
@@ -41,7 +42,7 @@ function snCard(){const L=LAST;if(!L||!L.uhS)return '';const p0=uhPar({Td:L.Td,h
  const bar=v=>{const w=Math.min(50,Math.abs(v)/mx*50);return `<div style="position:relative;height:9px;margin:1px 0;background:var(--bd);border-radius:3px;min-width:160px"><div style="position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--mu)"></div><div style="position:absolute;top:2px;bottom:2px;${v<0?`right:50%`:`left:50%`};width:${w}%;background:var(--${v<0?'c1':'c2'});border-radius:2px"></div></div>`};
  const rows=[...C].sort((a,b)=>Math.max(Math.abs(pc(b[1][j],base[j])),Math.abs(pc(b[2][j],base[j])))-Math.max(Math.abs(pc(a[1][j],base[j])),Math.abs(pc(a[2][j],base[j]))));
  return `<div class="card" id="snbox"><h2>Uji sensitivitas debit puncak</h2><div class="sub">Setiap parameter diubah satu per satu (one-at-a-time) dari nilai dasarnya, parameter lain tetap; hujan rencana ${L.isPMF?'PMP':'T = '+f(L.Tk,L.Tk%1?2:0)+' tahun'} (${g(P0,1)} mm), CN ${g(cn0,1)}, Td ${L.Td} jam, aliran dasar ${g(L.Qb,1)} m³/s.</div>
- <div class="g"><div class="fld"><label for="snh">HSS untuk diagram tornado</label><select id="snh">${K.map(k=>`<option value="${k}"${SN.hss===k?' selected':''}>HSS ${k==='I'?it:UHN[k]}</option>`).join('')}</select></div></div>
+ ${HidroHss.kabar('sn','HSS untuk diagram tornado')}<div class="g">${HidroHss.fld('sn','snh','HSS untuk diagram tornado')}</div>
  <div class="sc mt"><table><tr><th style="text-align:left">Parameter (urut pengaruh terbesar)</th><th>Rendah</th><th>Tinggi</th><th>Qp rendah – tinggi (m³/s)</th><th>Δ (%)</th><th style="min-width:170px">Tornado, Qp dasar ${g(base[j])} m³/s</th></tr>
  ${rows.map(c=>{const a=pc(c[1][j],base[j]),b=pc(c[2][j],base[j]);return `<tr><td style="text-align:left">${c[0]}</td><td>${c[3]}</td><td>${c[4]}</td><td>${g(c[1][j])} – ${g(c[2][j])}</td><td>${a>0?'+':''}${g(a,1)} / ${b>0?'+':''}${g(b,1)}</td><td>${bar(a)}${bar(b)}</td></tr>`}).join('')}</table></div>
  <h3 style="font-size:15px;margin:14px 0 6px">Ringkasan semua HSS</h3><div class="sc"><table><tr><th style="text-align:left">Parameter</th>${K.map(k=>`<th>${k==='I'?it:UHN[k]}: Qp rendah – tinggi (m³/s)</th>`).join('')}</tr>
@@ -49,7 +50,7 @@ function snCard(){const L=LAST;if(!L||!L.uhS)return '';const p0=uhPar({Td:L.Td,h
  <h3 style="font-size:15px;margin:14px 0 6px">Pengaruh pola hujan jam-jaman</h3><div class="sc"><table><tr><th style="text-align:left">Pola</th>${K.map(k=>`<th>Qp ${k==='I'?it:UHN[k]} (m³/s)</th>`).join('')}</tr>${pats.map(r=>`<tr${r[2]?' style="font-weight:700"':''}><td style="text-align:left">${r[0]}${r[2]?' (dipakai)':''}</td>${r[1].map(v=>`<td>${g(v)}</td>`).join('')}</tr>`).join('')}</table></div>
  <div class="sm mt">Batang ke kanan (jingga) = debit naik, ke kiri (biru) = debit turun; panjang batang relatif terhadap perubahan terbesar. Parameter dengan pengaruh terbesar perlu ditetapkan paling hati-hati atau dikalibrasi (tab 7).</div></div>`}
 // ===== Model sub-DAS dan penelusuran Muskingum =====
-const SB={rows:null,hss:'S',v:1.5,sig:'',m:'v',B:20,z:1,n:0.035,S0:null};
+const SB={rows:null,get hss(){return HidroHss.ikut.sb.nilai()},set hss(v){HidroHss.isi('sb',v)},v:1.5,sig:'',m:'v',B:20,z:1,n:0.035,S0:null};
 // Muskingum-Cunge (Cunge, 1969; Ponce, 1989): penampang trapesium (B, z, S0, n Manning), debit acuan Qr = (Qb + Qp lokal)/2.
 // Kedalaman normal dari Manning, c = dQ/dA, K = Δx/c, X = ½[1 − Qr/(T·S0·c·Δx)]; ruas dibagi sampai X ≥ 0.
 function mcKX(L,Qr,B,z,S0,n){if(!(L>0&&Qr>0&&B>=0&&S0>0&&n>0))return null;const A=y=>(B+z*y)*y,P=y=>B+2*y*Math.sqrt(1+z*z),Q=y=>A(y)>0?A(y)*Math.pow(A(y)/P(y),2/3)*Math.sqrt(S0)/n:0;
@@ -169,7 +170,7 @@ function sbCard(){const L=LAST;if(!L||!L.uhS)return '';sbRows();
  const At0=SB.rows.reduce((a,r)=>a+r.A,0),kec=SB.rows.filter(r=>sbKecil(r,At0)),TGN={sungai:'sungai + batas',skala:'skala √A',DEM:'DEM',KMZ:'Z KMZ',DAS:'S DAS'},tg=k=>k?`<div class="sm" style="white-space:nowrap;font-size:11px;color:var(--mu);text-align:center;margin-top:2px">${TGN[k]||''}</div>`:'';
  const inp=(i,key,w,st)=>`<input data-sb="${i}" data-k="${key}" type="number" step="${st||'any'}" value="${SB.rows[i][key]}" style="width:${w||70}px">`;
  return `<div class="card" id="sbbox"><h2>Model sub-DAS dan penelusuran Muskingum</h2><div class="sub">Setiap sub-DAS dihitung hidrografnya sendiri (HSS dan hujan rencana yang sama, CN masing-masing), lalu ditelusuri ke titik tinjau dengan Muskingum dan dijumlahkan. Nilai awal A dari peta sub-DAS; L, Lc, dan S diukur per sub-DAS: dari jalur aliran terpanjang DEM bila ada; tanpa DEM dari sungai di dalam sub-DAS ditambah garis lurus ke titik batas terjauh, dengan S dari nilai Z ruas KMZ (perkiraan); bila tidak ada sungai, L dan Lc diskalakan √(A<sub>i</sub>/A) dari nilai DAS dan S memakai S DAS. Sumber tiap nilai ditandai di tabel. CN dari analisis tutupan lahan bila ada. Ganti dengan nilai terukur bila punya. Panjang alur Lr = jarak menyusuri sungai dari sub-DAS ke titik tinjau; nilai awal diperkirakan dari titik sungai utama terdekat ke pusat sub-DAS (0 = langsung di titik tinjau).</div>
- <div class="g"><div class="fld"><label for="sbh">HSS</label><select id="sbh">${['S','N','I','K'].map(x=>`<option value="${x}"${k===x?' selected':''}>HSS ${x==='I'?it:UHN[x]}</option>`).join('')}</select></div>
+ ${HidroHss.kabar('sb','HSS')}<div class="g">${HidroHss.fld('sb','sbh','HSS')}
  <div class="fld"><label>&nbsp;</label><button type="button" class="btn sg" id="sbreset">Kembalikan nilai awal</button></div></div>
  <div class="sm mt" id="sbalur"><span>${SB.m==='mc'?'K dan X dari Muskingum-Cunge.':`Kecepatan rambat v = ${f(SB.v,2)} m/s; X diisi di tabel.`}</span> <button type="button" class="btn sg" data-goto="6|dasbox"><span>Ubah di</span> <span class="notr">${noJ(6,'Parameter DAS untuk hidrograf','3.3')}</span></button></div>
  <div class="sm mt"><button type="button" class="btn sg" data-goto="6|sdcn"><span>Ubah CN di</span> <span class="notr">${noJ(6,'Nilai CN','3.2')}</span></button></div>

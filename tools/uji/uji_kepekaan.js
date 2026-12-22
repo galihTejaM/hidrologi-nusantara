@@ -58,7 +58,7 @@ const rel=(a,b)=>Math.abs(a/b-1);
  const W=await pg.evaluate(()=>({s:document.documentElement.scrollWidth,c:document.documentElement.clientWidth,b:document.getElementById('kpbox').getBoundingClientRect().right}));cek('tanpa geser samping',W.s<=W.c+1&&W.b<=360,W);
  await (await pg.$('#kpbox')).screenshot({path:TMP+'/uji-kepekaan-hp.png'});
  const mut=await pg.evaluate(async()=>{let n=0;const m=new MutationObserver(x=>n+=x.length);m.observe(document.getElementById('kpres'),{childList:true,subtree:true});await new Promise(r=>setTimeout(r,2500));m.disconnect();return n});cek('tidak menggambar ulang saat diam',mut===0,mut);
- await pg.selectOption('#kphss','N');await sleep(600);const N=await baca(pg);cek('ganti HSS Snyder: Qp dasar 369,0',N.b[1][1]==='369,0',N.b[1]);
+ await pg.selectOption('#hssp','N');await pg.waitForFunction(()=>{const r=document.querySelectorAll('#kpres table tr')[1];return r&&r.cells[1].textContent==='369,0'},null,{timeout:8000}).catch(()=>{});const N=await baca(pg);cek('HSS Snyder dipilih di Hidrograf banjir: Qp dasar 369,0',N.b[1][1]==='369,0',N.b[1]);
  cek('angka tab 5 tidak berubah',await kunci()===K0);
  await pg.evaluate(()=>{const e=document.getElementById('iCN');e.value=80;calc()});const m80=await pg.evaluate(()=>f(LAST.mN,1));await pg.waitForFunction(m=>{const r=document.querySelectorAll('#kpres table tr')[1];return r&&r.cells[1].textContent===m},m80,{timeout:8000}).catch(()=>{});const C=await baca(pg);cek('ikut berubah saat CN diganti 80',C.b[1][1]===m80&&C.b[1][1]!=='369,0',[C.b[1],m80]);
  await pg.evaluate(()=>{const e=document.getElementById('iCN');e.value=95;calc()});await sleep(600);cek('CN dibatasi 99 dan diberi keterangan',await pg.waitForFunction(()=>/CN dibatasi paling besar 99/.test(document.getElementById('kpres').textContent),null,{timeout:8000}).then(()=>true,()=>false));
@@ -67,7 +67,7 @@ const rel=(a,b)=>Math.abs(a/b-1);
 
  console.log('5. Simpan dan pulihkan');
  await pg.evaluate(()=>HidroProyek.save());await sleep(900);const F=await pg.evaluate(async()=>(await HidroProyek.get(HidroProyek.current().id)).fields);
- cek('hanya #kphss yang tersimpan',F['#kphss']==='N'&&Object.keys(F).filter(k=>/kp(box|hss|res)/.test(k)).length===1,Object.keys(F).filter(k=>/kp/.test(k)));
+ cek('hanya #kphss yang tersimpan, mengikuti #hssp',F['#kphss']==='N'&&F['#hssp']==='N'&&Object.keys(F).filter(k=>/kp(box|hss|res)/.test(k)).length===1,Object.keys(F).filter(k=>/kp/.test(k)));
  await pg.reload();await siap(pg);await sleep(2500);await ke5(pg);await buka(pg);const Z=await baca(pg);cek('pilihan HSS dan hasil kembali sama; angka tab 5 sama',Z.b[1][1]==='369,0'&&await kunci()===K0,Z.b[1]);
  cek('tanpa galat halaman',!pg.err.length,pg.err);await pg.context().close();
 

@@ -31,13 +31,13 @@ function hasil(L,k){const H=L&&HidroKepekaan.hitung(L,k);if(!H)return '<div clas
  <p>CN dan lag diubah terpisah: perubahan CN tidak ikut mengubah lag. Lag tidak mengubah volume limpasan, hanya bentuk dan puncak hidrograf.</p>
  ${L.isPMF&&!($('iPa')&&$('iPa').value==='2')?'<p>Untuk PMF, CN AMC II diubah dulu lalu dijadikan AMC III.</p>':''}
  <p>Hujan rencana, pola hujan, dan aliran dasar tetap. Parameter lain satu per satu ada di tab 6, Uji sensitivitas debit puncak.</p></div></details>`}
-const pilihan=()=>{const it='ITB-'+((hasilTab5()||{}).itV||'1');return[['S','HSS SCS'],['N','HSS Snyder'],['I','HSS '+it],['K','HSS Nakayasu']]};
+// HSS mengikuti kartu Hidrograf banjir; lihat pilihan-hss.js
+function isianHss(){const e=$('kphf'),h=HidroHss.kabar('kp','Metode HSS')+'<div class="g">'+HidroHss.fld('kp','kphss','Metode HSS')+'</div>';if(e&&e.__h!==h){e.__h=h;e.innerHTML=h}}
 let digambar=null;// {L,k} yang sedang tampil
 const tampak=()=>{const p=$('p2'),b=$('kpbox');return !!(p&&b&&!p.classList.contains('hid')&&!b.classList.contains('min'))};
-function segarkan(){const b=$('kpbox'),e=$('kpres'),s=$('kphss');if(!b||!e||!s)return;const L=hasilTab5(),k=s.value;if(digambar&&digambar.L===L&&digambar.k===k)return;
+function segarkan(){const b=$('kpbox'),e=$('kpres');if(!b||!e)return;isianHss();const L=hasilTab5(),k=HidroHss.ikut.kp.nilai();if(digambar&&digambar.L===L&&digambar.k===k)return;
  // kartu tertutup: hasil lama dibuang agar angka usang tidak tampil di kepala kartu; dihitung lagi saat dibuka
  if(!tampak()){if(digambar){digambar=null;e.innerHTML=''}return}
- const it=s.querySelector('option[value="I"]'),nm=pilihan()[2][1];if(it.textContent!==nm)it.textContent=nm;
  digambar={L,k};try{e.innerHTML=hasil(L,k)}catch(err){console.error(err);e.innerHTML='<div class="er mt">Hitungan gagal. Periksa isian.</div>'}}
 let tm=0;const nanti=()=>{if(!tm)tm=setTimeout(()=>{tm=0;segarkan()},120)};// tidak diundur oleh pemicu berikutnya
 (function pasang(){const p2=$('p2'),o=$('out');if(!p2||!o||$('kpbox'))return;const c=document.createElement('div');c.className='card norc';c.id='kpbox';
@@ -48,10 +48,10 @@ let tm=0;const nanti=()=>{if(!tm)tm=setTimeout(()=>{tm=0;segarkan()},120)};// ti
  <li>Memperlihatkan perubahan bentuk hidrograf dan waktu puncak, misalnya untuk menilai tampungan dan peringatan dini.</li>
  <li>Menjadi bahan penjelasan kepada pemeriksa tentang ketidakpastian CN dan lag.</li></ul>
  <p>Kartu ini tidak menggantikan kalibrasi dan tidak menetapkan debit banjir rencana. Debit rencana tetap dari Hidrograf banjir di tab 5.</p></div></details>
- <div class="g"><div class="fld"><label for="kphss">Metode HSS</label><select id="kphss">${pilihan().map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></div></div><div id="kpres"></div>`;
+ <div id="kphf"></div><div id="kpres"></div>`;
  const h=$('hmsbox');if(h&&h.parentNode)h.before(c);else p2.appendChild(c);
  c.addEventListener('input',e=>e.stopPropagation());// pilihan di kartu ini tidak perlu menghitung ulang tab 5
- c.addEventListener('change',e=>{if(e.target.id==='kphss')nanti()});
+ c.addEventListener('change',e=>{if(e.target.id==='kphss'){HidroHss.isi('kp',e.target.value);nanti()}});
  new MutationObserver(nanti).observe(o,{childList:true});
- [p2,c].forEach(x=>new MutationObserver(nanti).observe(x,{attributes:true,attributeFilter:['class']}));nanti()})();
+ [p2,c].forEach(x=>new MutationObserver(nanti).observe(x,{attributes:true,attributeFilter:['class']}));isianHss();nanti()})();
 })();
