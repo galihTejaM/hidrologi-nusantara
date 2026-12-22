@@ -81,6 +81,25 @@ const dekat=(a,b,t=0.05)=>Math.abs(a-b)<=t,HP={viewport:{width:360,height:780},i
   await pg.evaluate(()=>HidroProyek.save());await pg.ulang();const e=await t();cek('disimpan dan dibuka lagi: HSS lama tetap',e.k===d.k&&e.rv===d.rv&&e.kabar===d.kabar,e);
   await samakan(pg,'hss-rv');await samakan(pg,'hss-sb');await sleep(600);const g=await t();cek('Samakan: waduk dan sub-DAS memakai HSS kartu sumber',g.k==='S,S,S,S,S'&&g.rv===a.rv&&g.kabar==='',g)})();
 
+ // data waduk diisi di 8.1; kartu 5.11 dan 8.2 menawarkan turunannya. Kerapatan jaringan D 5.1 mengikuti 6.3
+ const waduk=(async()=>{const pg=await buka();
+  const t=()=>pg.evaluate(()=>{const v=i=>document.getElementById(i).value,x=i=>document.getElementById(i).textContent;return{k:[v('krbhw'),v('krbv'),v('krbas')].join(),h:v('sjh'),kw:x('krbwd'),sw:x('sjwd'),qp:x('krbres').slice(0,60),D:v('iQbD'),Dt:document.querySelector('[data-ikut="iQbD"]').textContent,qb:v('iQb'),q:LAST.mS,kabar:[...document.querySelectorAll('.ikbeda [data-samakan]')].map(e=>e.dataset.samakan).join()}});
+  const klik=async s=>{await pg.evaluate(s=>document.querySelector(s).click(),s);await sleep(700)};
+  const a=await t();cek('waduk kosong: 5.11 dan 8.2 menunjuk 8.1, isian tidak diisi sendiri',/belum diisi/.test(a.kw)&&/8\.1/.test(a.kw)&&/8\.1/.test(a.sw)&&a.k===',,'&&a.h==='',a);
+  await pg.evaluate(async()=>{await ubah('rvtab','100\t0\n110\t5\n120\t20\n130\t60');await ubah('rvc','120');await ubah('rvb','50');await ubah('rvtop','128')});const b=await t();
+  // hitungan tangan: S(128) = 20 + 40·0,8 = 52 juta m³; h = 28 m; A = 40/10 = 4 km²
+  cek('waduk terisi: ditawarkan hw 28 m, Vw 52 juta m³, 4 km², h 28 m; isian belum berubah',/hw 28,00 m, Vw 52,000 juta m³, 4,000 km²/.test(b.kw)&&/h 28,00 m/.test(b.sw)&&b.k===',,'&&b.h===''&&b.q===a.q,b);
+  await klik('[data-waduk="krbwd"]');await klik('[data-waduk="sjwd"]');const c=await t();
+  cek('Pakai angka ini: isian terisi dan keruntuhan dihitung',c.k==='28,52,4'&&c.h==='28'&&/^Sama dengan/.test(c.kw)&&/^Sama dengan/.test(c.sw)&&/Qp bobol/.test(c.qp),c);
+  await pg.evaluate(async()=>{await ubah('krbhw','25');await ubah('rvtop','126')});const d=await t();
+  cek('isian sendiri tidak ditimpa saat data waduk berubah; angka baru hanya ditawarkan',d.k==='25,52,4'&&d.h==='28'&&/hw 26,00 m, Vw 44,000/.test(d.kw)&&/h 26,00 m/.test(d.sw),d);
+  await pg.evaluate(async()=>{await ubah('krbmode','piping')});const e=await t();cek('piping memakai muka air awal (mercu 120 m): hw 20 m, Vw 20 juta m³',/muka air awal 120,00 m/.test(e.kw)&&/hw 20,00 m, Vw 20,000/.test(e.kw),e.kw);
+  await pg.evaluate(()=>HidroProyek.save());await pg.ulang();const g=await t();cek('dibuka lagi: isian sama',g.k===d.k&&g.h===d.h&&g.kw===e.kw&&g.q===a.q,g);
+  await pg.evaluate(async()=>{await ubah('gD','0.8');document.getElementById('qbgama').click();await jeda()});const h=await t(),A=await pg.evaluate(()=>+document.getElementById('iA').value),qb=0.4751*A**0.6444*0.8**0.943;
+  cek('D diisi di 6.3: dipakai rumus Qb di 5.1',a.Dt==='belum diisi'&&h.D==='0.8'&&h.Dt==='0,8'&&dekat(+h.qb,qb,0.006)&&h.kabar==='',[h,qb]);
+  await pg.lama({'#iQbD':'0.5','#gD':'0.8'});const i=await t();cek('pekerjaan lama dengan D berbeda: nilai lama tetap, bedanya ditampilkan',i.D==='0.5'&&i.Dt==='0,5'&&i.kabar==='qbd'&&i.qb===h.qb,i);
+  await samakan(pg,'qbd');const j=await t();cek('Samakan D',j.D==='0.8'&&j.kabar==='',j)})();
+
  const layar=(async()=>{const pg=await buka('id',HP);await pg.evaluate(async()=>{await ubah('khm','ga')});await pg.lama({'#iImp':'20','#pmimp':'0','#khm':'ga','#khsoil':'liat'});const w={};
   for(const [i,k] of [[2,'pmbox'],[11,'khbox']]){w[k]=await pg.evaluate(async([i,k])=>{document.querySelector(`#nv button[data-i="${i}"]`).click();await jeda();const e=document.getElementById(k);if(e.classList.contains('min'))e.querySelector('h2').click();await jeda(400);
    const rgb=s=>s.match(/[\d.]+/g).slice(0,3).map(v=>/^color\(srgb/.test(s)?v*255:+v),lum=c=>{const a=c.map(v=>{v/=255;return v<=0.03928?v/12.92:((v+0.055)/1.055)**2.4});return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2]},bg=x=>{for(;x;x=x.parentElement){const c=getComputedStyle(x).backgroundColor;if(!/rgba\(.*,\s*0(\.\d+)?\)|transparent/.test(c))return c}return 'rgb(255,255,255)'};
@@ -88,7 +107,7 @@ const dekat=(a,b,t=0.05)=>Math.abs(a-b)<=t,HP={viewport:{width:360,height:780},i
    const b=e.querySelector('.ikbeda .btn').getBoundingClientRect();return{w:document.documentElement.scrollWidth,L:innerWidth,r:b.right,h:b.height,kon}},[i,k])}
   cek('HP 360 px: tidak melebar, tombol Samakan terlihat; kontras ≥ 4,5:1 cerah dan gelap',Object.values(w).every(x=>x.w<=x.L&&x.r<=x.L&&x.h>=30&&x.kon.every(v=>v>=4.5)),w)})();
 
- await Promise.all([baru,lama,hujan,hss]);await layar;
+ await Promise.all([baru,lama,hujan]);await Promise.all([hss,waduk]);await layar;
  await Promise.all(['en','zh','ja'].map(async b=>{const pg=await buka(b);await pg.evaluate(async()=>{await ubah('khm','ga')});await pg.lama({'#iImp':'20','#pmimp':'0','#khm':'ga','#khsoil':'liat'});
   const t=await pg.evaluate(()=>[...document.querySelectorAll('#pmbox .dg,#pmbox .ikbeda,#khbox .dg')].map(e=>{const k=e.cloneNode(true);k.querySelectorAll('select').forEach(x=>x.remove());return k.textContent}).join(' | '));
   const m=t.match(/Nilai lama|di sini|sumber|Samakan|Ubah|Kedap|Jenis tanah|Kejenuhan|kering|bawaan|\bLiat\b/);cek(b.toUpperCase()+': keterangan diterjemahkan',!m,m&&t.slice(Math.max(0,m.index-80),m.index+120))}));

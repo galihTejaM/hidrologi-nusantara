@@ -41,7 +41,7 @@ www/                 aplikasi web (satu sumber APK + website)
                      i18n.js (T(), ISTILAH), i18n-dom.js (penerjemah DOM bab analisa), i18n-*.js (kamus per modul),
                      fitur.js (slide Pembaruan fitur), kenal.js (pengenalan), ui.js, tema.js, indikator.js, ringkas.js,
                      tabel.js, alat-grafik.js, globe.js (Peta DAS 2D/3D MapLibre), delineasi.js (batas DAS otomatis D8), profil-sungai.js (elevasi outlet + garis profil halus),
-                     cn-otomatis.js, cn-kartu.js (kartu 3.2 Nilai CN: sumber lalu pemakaian), ikut-isian.js (nilai yang mengikuti kartu lain, tombol Samakan), pilihan-hss.js (HSS yang dipakai, satu pilihan di 5.5), alur-kartu.js (v dan cara K, X penelusuran sub-DAS di kartu 3.3), giuh.js, gama.js, sni2415.js, bendungan.js, musim.js, hec-hms.js, hms-mesin.js
+                     cn-otomatis.js, cn-kartu.js (kartu 3.2 Nilai CN: sumber lalu pemakaian), ikut-isian.js (nilai yang mengikuti kartu lain, tombol Samakan), pilihan-hss.js (HSS yang dipakai, satu pilihan di 5.5), data-waduk.js (turunan data waduk 8.1 untuk 5.11 dan 8.2), alur-kartu.js (v dan cara K, X penelusuran sub-DAS di kartu 3.3), giuh.js, gama.js, sni2415.js, bendungan.js, musim.js, hec-hms.js, hms-mesin.js
                      (mesin cara HEC-HMS, tanpa DOM), pembanding.js, skenario.js, statistik-lanjutan.js, cek-hidrograf.js,
                      excel-analisa.js (Excel berumus hidup), asisten*.js + ai-melayang.js + pemandu.js (Asisten AI),
                      cuaca.js, updater.js (cek version.json), firebase-config.js (kunci publik Firebase/App Check)

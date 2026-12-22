@@ -1,0 +1,15 @@
+Data waduk belum diisi.	Reservoir data not entered yet.	尚未填写水库数据。	貯水池データは未入力です。
+Isi di	Enter in	填写位置：	入力先：
+Sama dengan data waduk di	Same as the reservoir data in	与此处的水库数据相同：	貯水池データと同じ：
+Pakai angka ini	Use these values	使用这些数值	この値を使う
+Dari data waduk	From the reservoir data	来自水库数据	貯水池データより
+pada puncak bendungan # m:	at dam crest # m:	坝顶高程 # m：	堤頂標高 # m：
+pada mercu pelimpah # m:	at spillway crest # m:	溢洪道堰顶 # m：	洪水吐越流頂 # m：
+pada muka air awal # m:	at initial water level # m:	初始水位 # m：	初期水位 # m：
+Dasar bukaan dianggap di elevasi terendah lengkung kapasitas.	The breach bottom is assumed at the lowest elevation of the capacity curve.	假定溃口底位于库容曲线的最低高程。	決壊底は容量曲線の最低標高にあると仮定します。
+Tampungan di atas data terakhir diperkirakan linear.	Storage above the last data point is extrapolated linearly.	最后数据点以上的库容按线性外推。	最終データより上の貯水量は線形外挿です。
+Puncak dikurangi elevasi terendah lengkung kapasitas; periksa bila pondasi lebih dalam.	Crest minus the lowest elevation of the capacity curve; check if the foundation is deeper.	坝顶减去库容曲线最低高程；若基础更深请核对。	堤頂標高から容量曲線の最低標高を引いた値です。基礎がより深い場合は確認してください。
+Isi elevasi puncak bendungan di	Enter the dam crest elevation in	填写坝顶高程：	堤頂標高の入力先：
+Untuk menghitung Qb rumus Gama I.	Used to compute Qb with the Gama I formula.	用于按 Gama I 公式计算 Qb。	Gama I 式で Qb を求めるために使用します。
+belum diisi	not entered	未填写	未入力
+juta m³	million m³	百万 m³	百万 m³
