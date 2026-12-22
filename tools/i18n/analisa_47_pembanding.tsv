@@ -1,7 +1,7 @@
 // (berkas analisa_47_pembanding: kartu Pembanding software lain tab 5, cara HEC-HMS, Des 2026)
 C. HEC-HMS dan pembanding software lain	C. HEC-HMS and comparison with other software	C. HEC-HMS 与其他软件对比	C. HEC-HMS と他ソフトとの比較
 Pembanding software lain	Comparison with other software	与其他软件对比	他ソフトとの比較
-Hasil aplikasi dibandingkan berdampingan dengan cara HEC-HMS atau hasil software lain. Angka aplikasi tidak berubah.	App results are compared side by side with the HEC-HMS method or results from other software. App numbers are not changed.	应用结果与 HEC-HMS 方法或其他软件结果并列对比。应用数值不会改变。	アプリの結果を HEC-HMS 方式または他ソフトの結果と並べて比較します。アプリの数値は変わりません。
+Hasil aplikasi dibandingkan berdampingan dengan cara HEC-HMS atau hasil software lain.	App results are compared side by side with the HEC-HMS method or results from other software.	应用结果与 HEC-HMS 方法或其他软件结果并列对比。	アプリの結果を HEC-HMS 方式または他ソフトの結果と並べて比較します。
 A. Cara HEC-HMS (data awal sama)	A. HEC-HMS method (same input data)	A. HEC-HMS 方法（相同输入数据）	A. HEC-HMS 方式（同じ入力データ）
 Transform (HSS)	Transform (UH)	转换（单位线）	変換（単位図）
 Langkah waktu Δt	Time step Δt	时间步长 Δt	時間間隔 Δt

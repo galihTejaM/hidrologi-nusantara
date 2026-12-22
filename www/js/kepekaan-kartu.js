@@ -41,8 +41,8 @@ function segarkan(){const b=$('kpbox'),e=$('kpres'),s=$('kphss');if(!b||!e||!s)r
  digambar={L,k};try{e.innerHTML=hasil(L,k)}catch(err){console.error(err);e.innerHTML='<div class="er mt">Hitungan gagal. Periksa isian.</div>'}}
 let tm=0;const nanti=()=>{if(!tm)tm=setTimeout(()=>{tm=0;segarkan()},120)};// tidak diundur oleh pemicu berikutnya
 (function pasang(){const p2=$('p2'),o=$('out');if(!p2||!o||$('kpbox'))return;const c=document.createElement('div');c.className='card norc';c.id='kpbox';
- c.innerHTML=`<h2>Kepekaan hidrograf terhadap CN dan lag</h2><div class="sub">Tujuan: melihat perubahan debit banjir bila CN atau lag meleset.</div>
- <details class="nrc" id="kptuju"><summary>Fungsi dan tujuan kartu ini</summary><div><p>Sembilan skenario: garis dasar, CN ±10%, lag ±20%, dan kombinasinya. Hasil tab 5 tidak berubah.</p><ul>
+ c.innerHTML=`<h2>Kepekaan hidrograf terhadap CN dan lag</h2><span class="tgb">Pembanding</span><div class="sub">Tujuan: melihat perubahan debit banjir bila CN atau lag meleset.</div>
+ <details class="nrc" id="kptuju"><summary>Fungsi dan tujuan kartu ini</summary><div><p>Sembilan skenario: garis dasar, CN ±10%, lag ±20%, dan kombinasinya.</p><ul>
  <li>Menunjukkan parameter yang paling menentukan Qp, agar parameter itu diperiksa atau dikalibrasi lebih dulu.</li>
  <li>Memberi rentang Qp dan volume sebagai bahan pertimbangan perencanaan, bukan hanya satu angka.</li>
  <li>Memperlihatkan perubahan bentuk hidrograf dan waktu puncak, misalnya untuk menilai tampungan dan peringatan dini.</li>

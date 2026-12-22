@@ -47,7 +47,7 @@ function snCard(){const L=LAST;if(!L||!L.uhS)return '';const p0=uhPar({Td:L.Td,h
  <h3 style="font-size:15px;margin:14px 0 6px">Ringkasan semua HSS</h3><div class="sc"><table><tr><th style="text-align:left">Parameter</th>${K.map(k=>`<th>${k==='I'?it:UHN[k]}: Qp rendah – tinggi (m³/s)</th>`).join('')}</tr>
  <tr style="font-weight:700"><td style="text-align:left">Nilai dasar</td>${base.map(v=>`<td>${g(v)}</td>`).join('')}</tr>${C.map(c=>`<tr><td style="text-align:left">${c[0]}</td>${K.map((k,i)=>`<td>${g(c[1][i])} – ${g(c[2][i])}</td>`).join('')}</tr>`).join('')}</table></div>
  <h3 style="font-size:15px;margin:14px 0 6px">Pengaruh pola hujan jam-jaman</h3><div class="sc"><table><tr><th style="text-align:left">Pola</th>${K.map(k=>`<th>Qp ${k==='I'?it:UHN[k]} (m³/s)</th>`).join('')}</tr>${pats.map(r=>`<tr${r[2]?' style="font-weight:700"':''}><td style="text-align:left">${r[0]}${r[2]?' (dipakai)':''}</td>${r[1].map(v=>`<td>${g(v)}</td>`).join('')}</tr>`).join('')}</table></div>
- <div class="sm mt">Batang ke kanan (jingga) = debit naik, ke kiri (biru) = debit turun; panjang batang relatif terhadap perubahan terbesar. Parameter dengan pengaruh terbesar perlu ditetapkan paling hati-hati atau dikalibrasi (tab 6).</div></div>`}
+ <div class="sm mt">Batang ke kanan (jingga) = debit naik, ke kiri (biru) = debit turun; panjang batang relatif terhadap perubahan terbesar. Parameter dengan pengaruh terbesar perlu ditetapkan paling hati-hati atau dikalibrasi (tab 7).</div></div>`}
 // ===== Model sub-DAS dan penelusuran Muskingum =====
 const SB={rows:null,hss:'S',v:1.5,sig:'',m:'v',B:20,z:1,n:0.035,S0:null};
 // Muskingum-Cunge (Cunge, 1969; Ponce, 1989): penampang trapesium (B, z, S0, n Manning), debit acuan Qr = (Qb + Qp lokal)/2.

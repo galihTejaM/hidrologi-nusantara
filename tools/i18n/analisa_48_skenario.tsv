@@ -1,6 +1,6 @@
 // (berkas analisa_48_skenario: kartu Skenario otomatis tab 6, banyak kala ulang/AMC/durasi/pola/HSS/model DAS, Des 2026)
 Skenario otomatis	Automatic scenarios	自动情景	自動シナリオ
-Banyak skenario dihitung sekaligus dengan rumus tab #, lalu Qp dan volumenya dibandingkan. Pilihan di bawah tidak mengubah hasil tab #.	Many scenarios are computed at once with the tab # formulas, then their Qp and volume are compared. The choices below do not change the tab # results.	使用第 # 步的公式一次计算多个情景，并比较其 Qp 与洪量。下列选项不会改变第 # 步的结果。	タブ # と同じ式で多数のシナリオを一度に計算し、Qp と流出量を比較します。以下の選択はタブ # の結果を変えません。
+Banyak skenario dihitung sekaligus dengan rumus tab #, lalu Qp dan volumenya dibandingkan.	Many scenarios are computed at once with the tab # formulas, then their Qp and volume are compared.	使用第 # 步的公式一次计算多个情景，并比较其 Qp 与洪量。	タブ # と同じ式で多数のシナリオを一度に計算し、Qp と流出量を比較します。
 Model DAS	Catchment model	流域模型	流域モデル
 Sub-DAS (Muskingum)	Sub-basins (Muskingum)	子流域（Muskingum）	小流域（マスキンガム）
 DAS utuh (CN rata-rata)	Lumped catchment (average CN)	整体流域（平均 CN）	流域全体（平均 CN）
@@ -78,7 +78,7 @@ Hidrograf skenario #	Hydrograph of scenario #	情景 # 的过程线	シナリオ
 Hidrograf skenario # ★	Hydrograph of scenario # ★	情景 # 的过程线 ★	シナリオ # のハイドログラフ ★
 Ketuk nomor di tabel untuk melihat skenario lain; garis putus-putus = HSS lain pada hujan yang sama.	Tap a number in the table to see another scenario; dashed lines = other unit hydrographs with the same rainfall.	点击表中序号查看其他情景；虚线 = 相同降雨下的其他单位线。	表の番号をタップすると別のシナリオを表示；破線 = 同じ降雨での他の単位図。
 Volume = volume limpasan langsung (tanpa aliran dasar).	Volume = direct runoff volume (without baseflow).	洪量 = 直接径流量（不含基流）。	流出量 = 直接流出量（基底流を除く）。
-Rumus hujan efektif, HSS, aliran dasar, dan sub-DAS sama dengan tab #; isian tab # tidak berubah.	Effective rainfall, unit hydrograph, baseflow and sub-basin formulas are the same as tab #; tab # inputs are not changed.	净雨、单位线、基流和子流域公式与第 # 步相同；第 # 步的输入不变。	有効雨量・単位図・基底流・小流域の式はタブ # と同じで、タブ # の入力は変わりません。
+Rumus hujan efektif, HSS, aliran dasar, dan sub-DAS sama dengan tab #.	Effective rainfall, unit hydrograph, baseflow and sub-basin formulas are the same as tab #.	净雨、单位线、基流和子流域公式与第 # 步相同。	有効雨量・単位図・基底流・小流域の式はタブ # と同じです。
 Skenario: Qp vs kala ulang	Scenarios: Qp versus return period	情景：Qp 与重现期	シナリオ：Qp と再現期間
 Skenario: hidrograf	Scenarios: hydrograph	情景：过程线	シナリオ：ハイドログラフ
 Lihat hidrograf skenario #	View hydrograph of scenario #	查看情景 # 的过程线	シナリオ # のハイドログラフを表示

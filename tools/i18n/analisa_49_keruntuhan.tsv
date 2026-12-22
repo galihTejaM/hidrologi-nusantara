@@ -1,7 +1,7 @@
 // Keruntuhan bendungan (tab 5, keruntuhan-kartu.js)
 Keruntuhan bendungan	Dam breach	溃坝	ダム決壊
 D. Keruntuhan bendungan	D. Dam breach	D. 溃坝	D. ダム決壊
-Perkiraan debit bobol bendungan urugan dan penelusurannya ke hilir, untuk penapisan awal. Hasil banjir rencana tidak berubah.	Estimated breach discharge of an embankment dam and its routing downstream, for initial screening. Design flood results do not change.	估算土石坝溃口流量并向下游演算，用于初步筛查。设计洪水结果不变。	フィルダムの決壊流量を推定し下流へ追跡します（一次スクリーニング用）。計画洪水の結果は変わりません。
+Perkiraan debit bobol bendungan urugan dan penelusurannya ke hilir, untuk penapisan awal.	Estimated breach discharge of an embankment dam and its routing downstream, for initial screening.	估算土石坝溃口流量并向下游演算，用于初步筛查。	フィルダムの決壊流量を推定し下流へ追跡します（一次スクリーニング用）。
 Mode bobol	Breach mode	溃坝方式	決壊形態
 Limpas di atas puncak (overtopping)	Overtopping	漫顶	越流
 Rembesan (piping)	Piping	管涌	パイピング

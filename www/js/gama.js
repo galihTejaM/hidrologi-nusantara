@@ -33,7 +33,7 @@ function mount(){const p2=$('p11')||$('p2');if(!p2)return null;// tab 6 Analisis
  <div class="sm" id="gMsg" role="status"></div><div id="gOut"></div>`;
  const anchor=$('sbbox');(anchor&&anchor.parentNode===p2?anchor:null)?p2.insertBefore(el,anchor):p2.appendChild(el);return el}
 function render(){const el=mount();if(!el)return;const o=$('gOut');if(!o)return;const v=par(),G=hitung(v);
- if(!G){const kur=['A','L','S'].filter(k=>!(v[k]>0)).concat(IN.map(r=>r[1]).filter(k=>!(v[k]>0)));o.innerHTML=`<div class="nt">Isi ${kur.join(', ')} untuk menghitung HSS Gama I.${kur.some(k=>['A','L','S'].includes(k))?' A, L, dan S diambil dari 5.1 Parameter DAS.':''}</div>`;return}
+ if(!G){const kur=['A','L','S'].filter(k=>!(v[k]>0)).concat(IN.map(r=>r[1]).filter(k=>!(v[k]>0)));o.innerHTML=`<div class="nt">Isi ${kur.join(', ')} untuk menghitung HSS Gama I.${kur.some(k=>['A','L','S'].includes(k))?' A, L, dan S diambil dari kartu Parameter DAS untuk hidrograf (tab 3).':''}</div>`;return}
  let rows='';try{const L=typeof LAST!=='undefined'?LAST:null,QA=L&&typeof qAll==='function'?qAll(L):null;
   if(QA&&typeof hyCalc==='function'){rows=QA.map(q=>{const Z=hyCalc(q.P,L.Td,L.hy,q.cn,q.T),pe=Z.H.map(h=>h.Pe),n=pe.length+G.uh.length,Q0=new Array(n).fill(0);pe.forEach((x,i)=>{for(let k=1;k<G.uh.length&&i+k<n;k++)Q0[i+k]+=x*G.uh[k]});const Q=qbTot(Q0,L.QB);let m=0,tm=0;Q.forEach((x,j)=>{if(x>m){m=x;tm=j}});
    return `<tr><td>${q.T==='PMF'?'PMF':q.T}</td><td>${fx(q.P,1)}</td><td><b>${fx(m,1)}</b></td><td>${tm}</td><td>${fx(q.S,1)}</td><td>${fx(q.N,1)}</td><td>${fx(q.I,1)}</td><td>${fx(q.K,1)}</td></tr>`}).join('')}}catch(e){console.warn('gama',e)}
