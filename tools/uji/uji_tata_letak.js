@@ -53,8 +53,8 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  await buka(11);const J6=await judul(11);
  cek('tab 6: sensitivitas → Gama I → hujan efektif pembanding → sub-DAS → Rasional → hujan per titik → GPM vs stasiun',urut(J6,['Uji sensitivitas','HSS Gama I','Pembanding hujan efektif','Model sub-DAS','Metode Rasional','Hujan rencana per titik','Kurva hujan rencana'])&&J6[0].startsWith('6.1'),J6);
  const sisa=await pg.evaluate(()=>['snbox','gamabox','khbox','sbbox','rsbox','ptbox','cdfbox'].filter(id=>{const e=document.getElementById(id);return !e||!e.closest('#p11')}));cek('7 kartu ada di tab 6 dan tidak tersisa di tab 4/5',!sisa.length,sisa);
- const cd=await pg.evaluate(()=>{const s=document.getElementById('cdfm'),o=[...s.options].map(x=>x.value).find(v=>v!==s.value);s.value=o;s.dispatchEvent(new Event('change',{bubbles:true}));return{o,m:CDF.meth,in:!!document.querySelector('#p11 #cdfbox')}});
- cek('pilihan di kartu GPM vs stasiun tetap bekerja di tab 6',cd.m===cd.o&&cd.in,cd);
+ const cd=await pg.evaluate(async()=>{const s=document.getElementById('mrM'),v=s.value,o=[...s.options].map(x=>x.value).find(x=>x!==v);s.value=o;s.dispatchEvent(new Event('change',{bubbles:true}));await new Promise(r=>setTimeout(r,500));const m=CDF.meth,h=document.getElementById('cdfm').value;s.value=v;s.dispatchEvent(new Event('change',{bubbles:true}));await new Promise(r=>setTimeout(r,500));return{o,m,h,in:!!document.querySelector('#p11 #cdfbox')}});
+ cek('kartu GPM vs stasiun di tab 6 mengikuti metode di tab 4',cd.m===cd.o&&cd.h===cd.o&&cd.in,cd);
  await pg.evaluate(()=>render());await sleep(800);cek('setelah tab 4 digambar ulang, kartu hujan per titik tetap satu di tab 6',await pg.evaluate(()=>document.querySelectorAll('#ptbox').length===1&&document.querySelectorAll('#cdfbox').length===1&&!document.querySelector('#p1 #ptbox,#p1 #cdfbox')));
  const dk=await pg.evaluate(()=>{const L=LAST,D=tdData(),r=D.H.out[L.Td-1];return{qS:r.S,mS:L.mS,qK:r.K,mK:L.mK,rows:D.rows.length}});
  cek('kartu durasi pada durasi yang dipakai = Qp hidrograf utama (SCS, Nakayasu)',Math.abs(dk.qS-dk.mS)<1e-9&&Math.abs(dk.qK-dk.mK)<1e-9,dk);

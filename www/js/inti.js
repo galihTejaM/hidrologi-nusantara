@@ -246,7 +246,7 @@ const SCTH=[[0,0],[.1,.03],[.2,.1],[.3,.19],[.4,.31],[.5,.47],[.6,.66],[.7,.82],
 // memenuhi puncak Qp = Cp·A/(3,6·tpR) dan waktu puncak (verteks parabola) = tpR + Δt/2; R minimum 0,5 jam seperti HEC-HMS.
 // Kurva waktu-luas HEC-HMS: A_t/A = 1,414(t/Tc)^1,5 (t ≤ Tc/2), 1 − 1,414(1 − t/Tc)^1,5. Diuji 2026-12-08: Way Apu Qp 259,2 vs HEC-HMS 260,0.
 const SNYH={};
-document.addEventListener('change',e=>{const el=e.target,d=el.dataset;if(!el.closest||!el.closest('#cdfbox'))return;let hit=true;if(el.id=='cdfm')CDF.meth=el.value;else if(el.id=='cdfs')CDF.scale=el.value;else if(d.cd)CDF.on[d.cd]=el.checked;else if(el.id=='cdfg')CDF.gb=el.value;else if(el.id=='cdfsh')CDF.short=el.checked;else hit=false;if(hit)$('#cdfbox').innerHTML=cdfInner()});
+document.addEventListener('change',e=>{const el=e.target,d=el.dataset;if(!el.closest||!el.closest('#cdfbox'))return;let hit=true;if(el.id=='cdfm'){if(CDM[el.value])CDF.meth=el.value}else if(el.id=='cdfs')CDF.scale=el.value;else if(d.cd)CDF.on[d.cd]=el.checked;else if(el.id=='cdfg')CDF.gb=el.value;else if(el.id=='cdfsh')CDF.short=el.checked;else hit=false;if(hit)$('#cdfbox').innerHTML=cdfInner()});
 document.addEventListener('change',e=>{if(e.target.id=='pmpk'){PMPK=Math.min(30,Math.max(1,+e.target.value||15));render()}else if(e.target.id=='pmpm'){PMPM=e.target.value;render()}});
 document.addEventListener('change',e=>{if(e.target.id==='ud50'){UD50=e.target.checked;render()}});
 $('#p1').addEventListener('input',e=>{if(e.target.id=='kap')setKap(parseFloat(e.target.value),'kap')});

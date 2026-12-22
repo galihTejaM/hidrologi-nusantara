@@ -1,5 +1,6 @@
 // Uji isian yang mengikuti kartu lain: kedap air dan Cp pasangan 2 mengikuti 3.3 dan 5.1, tanah dan Se kartu pembanding hujan
 // efektif mengikuti pasangan 2. Pekerjaan lama yang nilainya berbeda tetap memakai nilai lamanya sampai tombol Samakan ditekan.
+// Metode distribusi dan kappa hanya diisi di kartu Pemilihan metode (4.5); selang kepercayaan dan kurva GPM vs stasiun mengikuti.
 // Siapkan: npx http-server www -p 8790 -s   lalu: node tools/uji/uji_ikut_isian.js
 const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{gagal++;console.log('  ✗',n,info===undefined?'':JSON.stringify(info).slice(0,900))}};
@@ -46,6 +47,21 @@ const dekat=(a,b,t=0.05)=>Math.abs(a-b)<=t,HP={viewport:{width:360,height:780},i
   await pg.evaluate(()=>HidroProyek.save());await pg.ulang();const d=await pg.evaluate(()=>st());
   cek('sesudah Samakan lalu dibuka lagi: tetap sama',d.q2===c.q2&&d.kabar===''&&d.pmimp==='20',d)})();
 
+ const hujan=(async()=>{const pg=await buka();const t=()=>pg.evaluate(()=>({m:document.getElementById('mrM').value,iM:document.getElementById('iM').value,c:[CDF.meth,document.getElementById('cdfm').value],i:[CI.dist,document.getElementById('cim').value],
+   judul:[...document.querySelectorAll('#cdfbox [data-ikut],#cibox [data-ikut]')].map(e=>e.textContent).join('|'),q:cdfData().find(s=>s.id==='areal1'||s.id==='areal0').q,ci:document.querySelector('#cibox table').textContent.length,kabar:[...document.querySelectorAll('.ikbeda')].map(e=>e.closest('.card').id).join(),
+   n:document.querySelectorAll('#kap').length+','+document.querySelectorAll('#p1 select#cim,#p11 select#cdfm').length,di:!!document.querySelector('#mrbox #kap'),kap:document.getElementById('kap').value,iK:document.getElementById('iK').value,kv:document.getElementById('kapv').textContent,qs:LAST.mS,no:[...document.querySelectorAll('[data-goto="1|mrbox"] .sdnj')].map(e=>e.textContent).join(),mr:document.querySelector('#mrbox h2 .stn').textContent}));
+  const a=await t();cek('distribusi dan kappa hanya diisi di '+a.mr+'; nomor rujukan benar',a.n==='1,0'&&a.di&&a.m==='gev'&&a.c.join()==='gev,gev'&&a.i.join()==='gev,gev'&&a.no.split(',').every(x=>x===a.mr)&&dekat(a.qs,518.94)&&a.kabar==='',a);
+  await pg.evaluate(async()=>{await ubah('mrM','ln3')});const b=await t();
+  cek('metode diganti: hidrograf, selang kepercayaan, dan kurva GPM vs stasiun ikut',b.iM==='ln3'&&b.c.join()==='ln3,ln3'&&b.i.join()==='ln3,ln3'&&b.judul==='Log Normal 3 parameter|Log Normal 3 parameter'&&b.q.every(isFinite)&&b.q[7]!==a.q[7]&&b.qs!==a.qs,b);
+  await pg.evaluate(async()=>{await ubah('mrM','gevK');document.querySelector('#nv button[data-i="1"]').click();await jeda();const x=document.getElementById('mrbox');if(x.classList.contains('min'))x.querySelector('h2').click();await jeda(400);const e=document.getElementById('kap');e.scrollIntoView();e.focus();e.select()});await pg.keyboard.type('0.25',{delay:120});await sleep(900);
+  const c=await t(),fk=await pg.evaluate(()=>document.activeElement.id);
+  cek('kappa diketik di 4.5 tanpa terputus, dipakai di semua tempat',c.kap==='0.25'&&c.iK==='0.25'&&c.kv==='0,25'&&fk==='kap'&&c.qs!==b.qs,[c.kap,c.iK,c.kv,fk]);
+  await pg.evaluate(()=>HidroProyek.save());await pg.ulang();const d=await t();cek('dibuka lagi: metode, kappa, dan Qp sama',d.m==='gevK'&&d.kap==='0.25'&&d.qs===c.qs&&d.kabar==='',d);
+  await pg.evaluate(()=>render());await sleep(900);const g=await t();cek('tab 4 digambar ulang: kappa tetap satu isian',g.n==='1,0'&&g.kap==='0.25'&&g.m==='gevK',g);
+  await pg.lama({'#iM':'lp3','#mrM':'lp3','#cdfm':'gumbel','#cim':'gevL'});const e=await t();
+  cek('pekerjaan lama dengan distribusi berbeda: pilihan lama tetap dan ditampilkan bedanya',e.iM==='lp3'&&e.c.join()==='gumbel,gumbel'&&e.i.join()==='gevL,gevL'&&e.kabar.split(',').sort().join()==='cdfbox,cibox',e);
+  await samakan(pg,'cdf');await samakan(pg,'ci');const h=await t();cek('Samakan pada kedua kartu',h.c.join()==='lp3,lp3'&&h.i.join()==='lp3,lp3'&&h.kabar==='',h)})();
+
  const layar=(async()=>{const pg=await buka('id',HP);await pg.evaluate(async()=>{await ubah('khm','ga')});await pg.lama({'#iImp':'20','#pmimp':'0','#khm':'ga','#khsoil':'liat'});const w={};
   for(const [i,k] of [[2,'pmbox'],[11,'khbox']]){w[k]=await pg.evaluate(async([i,k])=>{document.querySelector(`#nv button[data-i="${i}"]`).click();await jeda();const e=document.getElementById(k);if(e.classList.contains('min'))e.querySelector('h2').click();await jeda(400);
    const rgb=s=>s.match(/[\d.]+/g).slice(0,3).map(v=>/^color\(srgb/.test(s)?v*255:+v),lum=c=>{const a=c.map(v=>{v/=255;return v<=0.03928?v/12.92:((v+0.055)/1.055)**2.4});return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2]},bg=x=>{for(;x;x=x.parentElement){const c=getComputedStyle(x).backgroundColor;if(!/rgba\(.*,\s*0(\.\d+)?\)|transparent/.test(c))return c}return 'rgb(255,255,255)'};
@@ -53,7 +69,7 @@ const dekat=(a,b,t=0.05)=>Math.abs(a-b)<=t,HP={viewport:{width:360,height:780},i
    const b=e.querySelector('.ikbeda .btn').getBoundingClientRect();return{w:document.documentElement.scrollWidth,L:innerWidth,r:b.right,h:b.height,kon}},[i,k])}
   cek('HP 360 px: tidak melebar, tombol Samakan terlihat; kontras ≥ 4,5:1 cerah dan gelap',Object.values(w).every(x=>x.w<=x.L&&x.r<=x.L&&x.h>=30&&x.kon.every(v=>v>=4.5)),w)})();
 
- await Promise.all([baru,lama,layar]);
+ await Promise.all([baru,lama,hujan]);await layar;
  await Promise.all(['en','zh','ja'].map(async b=>{const pg=await buka(b);await pg.evaluate(async()=>{await ubah('khm','ga')});await pg.lama({'#iImp':'20','#pmimp':'0','#khm':'ga','#khsoil':'liat'});
   const t=await pg.evaluate(()=>[...document.querySelectorAll('#pmbox .dg,#pmbox .ikbeda,#khbox .dg')].map(e=>{const k=e.cloneNode(true);k.querySelectorAll('select').forEach(x=>x.remove());return k.textContent}).join(' | '));
   const m=t.match(/Nilai lama|di sini|sumber|Samakan|Ubah|Kedap|Jenis tanah|Kejenuhan|kering|bawaan|\bLiat\b/);cek(b.toUpperCase()+': keterangan diterjemahkan',!m,m&&t.slice(Math.max(0,m.index-80),m.index+120))}));
