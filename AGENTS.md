@@ -96,7 +96,7 @@ giliran edit 5 menit) + `data/isi`, `berkas/*`, `pesan/*`; `undangan/{KODE}`; `p
 npm ci                                   # dependensi Capacitor
 npx http-server www -p 8790 -s           # server lokal (atau: python3 -m http.server 8790 -d www)
 node tools/uji/uji_<nama>.js             # satu uji (Playwright, butuh server di 8790)
-npm test                                 # pagar uji: 19 uji angka/rumus (wajib lulus)
+npm test                                 # pagar uji: 20 uji angka/rumus (wajib lulus)
 npm run audit:1                          # audit 4 tingkat: audit:1 Cepat … audit:4 Penuh (lihat di bawah)
 npm run audit:pasang                     # sekali per mesin: alat audit tambahan (axe-core, emulator Firebase) di luar repositori
 node tools/uji/uji_rumus_lanjut.js       # rumus vs acuan independen (334 cek)
@@ -107,7 +107,7 @@ npx -y firebase-tools@latest emulators:start --only firestore,auth --project dem
 npm run bangun:cek                       # kelengkapan komputer untuk build dan uji lokal
 npm run bangun:apk                       # APK release lokal tanpa GitHub Actions → bangun-lokal/ (lihat di bawah)
 ```
-- **Pagar uji `npm test`** (`tools/uji/jalankan_uji.js`): menyalakan server `www/` sendiri lalu menjalankan 19 uji angka dan rumus tanpa akun
+- **Pagar uji `npm test`** (`tools/uji/jalankan_uji.js`): menyalakan server `www/` sendiri lalu menjalankan 20 uji angka dan rumus tanpa akun
   dan internet (±7 menit); juga otomatis di GitHub Actions (`.github/workflows/uji.yml`) pada setiap push dan PR. Wajib lulus sebelum digabung.
   Satu uji saja: `npm test -- uji_angka_kunci`. `tools/uji/uji_angka_kunci.js` mencocokkan 58 besaran × 4 kondisi data contoh Way Apu dengan
   `tools/uji/acuan/angka-kunci.json` (toleransi relatif 1e-9); acuan hanya diperbarui (`--perbarui`) bila rumus sengaja diubah dengan persetujuan pengguna.
@@ -220,6 +220,7 @@ tabel + interpretasi, akhiri dengan kesimpulan kualitas analisa yang mengikuti h
 - Selama pulihkan, gambar ulang ditahan oleh `tahan.js`. **Jangan tahan `render()`/`calc()` saat boot** (kartu sub-DAS hilang).
 - Nilai yang bisa "diketik atau ikut otomatis" (mis. CN sub-DAS) wajib mencatat asalnya di isian tersimpan (`#sbcned`): peristiwa `change` saat pekerjaan dibuka tidak berarti diketik pengguna (`HidroProyek.memulihkan()`).
 - CN hanya diisi di kartu 3.2 Nilai CN. Pilihan tersimpan di `#cnsrc` (`man`/`imp`) dan `#cnuse` (`das`/`sub`); kosong = belum dipilih, hitungan seperti semula. CN per sub-DAS tetap tersimpan lewat isian tersembunyi di kartu Model sub-DAS (`p11|k=CN&sb=n`); isian di kartu 3.2 sengaja tanpa id.
+- Simpan dikunci (`restoring`) sejak pekerjaan terbaca sampai pulih; jangan menaruh `await` sebelum kuncinya dipasang. Isian dari perangkat lain (`terapkan`) menunggu `pulih`. Uji: `uji_ketuk_saat_memuat.js`.
 - Uji simpan-pulihkan: `tools/uji/uji_pilihan_tersimpan.js`; lintas versi = sajikan `www` versi lama (`git archive`) lalu baru di origin sama via `page.route`.
 
 **Terjemahan**

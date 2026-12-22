@@ -6,7 +6,9 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
 const near=(a,b,t)=>Math.abs(a-b)<=t;
 (async()=>{const br=await chromium.launch();const c=await br.newContext({viewport:{width:390,height:844}});
  await c.route('**/js/firebase-config.js',r=>r.fulfill({contentType:'application/javascript',body:''}));
- await c.addInitScript(()=>{localStorage.setItem('hidro-bahasa',sessionStorage.getItem('uji-bhs')||'id');localStorage.setItem('hidro-kenal','1');localStorage.setItem('hidro-kenal-baru','9999');sessionStorage.setItem('hidro-contoh','1')});
+ await c.addInitScript(()=>{localStorage.setItem('hidro-bahasa',sessionStorage.getItem('uji-bhs')||'id');localStorage.setItem('hidro-kenal','1');localStorage.setItem('hidro-kenal-baru','9999');sessionStorage.setItem('hidro-contoh','1');
+  // tanda pekerjaan selesai dipulihkan pada halaman INI: kelas restoring pernah dipasang lalu dilepas
+  let mulai=false;new MutationObserver(()=>{const h=document.documentElement;if(!h)return;const r=h.classList.contains('restoring');if(r)mulai=true;else if(mulai)window.__pulih=true}).observe(document,{attributes:true,subtree:true,attributeFilter:['class']})});
  const pg=await c.newPage();const err=[];pg.on('pageerror',e=>err.push(e.message));await pg.goto('http://127.0.0.1:8790/index.html');
  await pg.waitForFunction(()=>typeof LAST!=='undefined'&&LAST,null,{timeout:60000});await sleep(2000);
  const pilih=async(id,v)=>{await pg.evaluate(([id,v])=>{const e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))},[id,v]);await sleep(400)};
@@ -81,15 +83,17 @@ const near=(a,b,t)=>Math.abs(a-b)<=t;
  await pilih(id(1000),'0.8');
 
  console.log('4. Simpan dan pulihkan');
- await pg.evaluate(()=>HidroProyek.create({name:'Uji ARF',meta:{data:'contoh'}}));await sleep(1500);
- const siap=async()=>{await pg.waitForFunction(()=>typeof LAST!=='undefined'&&LAST&&!document.documentElement.classList.contains('restoring'),null,{timeout:180000});await sleep(4000)};await siap();
+ // Muat halaman baru lalu tunggu pemulihannya benar-benar selesai. Menunggu dengan jeda tetap bisa lolos sebelum
+ // pemulihan dimulai bila mesin sibuk, sehingga isian uji masuk saat simpan masih dikunci.
+ const muat=async f=>{await Promise.all([pg.waitForNavigation({waitUntil:'commit'}),f()]);await pg.waitForFunction(()=>window.__pulih,null,{timeout:180000});await sleep(1000)};
+ await muat(()=>pg.evaluate(()=>{HidroProyek.create({name:'Uji ARF',meta:{data:'contoh'}})}));
  const keTab=()=>pg.evaluate(()=>{const b=document.getElementById('arfbox');tab(+b.closest('[id^=p]').id.slice(1))});await keTab();await sleep(500);
  await pilih('arfm','mant');const ids2=await pg.evaluate(()=>[...document.querySelectorAll('#arfbox input[id^=arft]')].map(e=>[e.id,+e.dataset.t]));const id2=t=>ids2.find(x=>x[1]===t)[0];
  await pilih(id2(2),'0.93');await pilih(id2(100),'0.9');await pilih(id2(1000),'0.88');
- await pg.evaluate(()=>HidroProyek.save());await sleep(800);await pg.reload();await sleep(1500);await siap();
+ await pg.evaluate(()=>HidroProyek.save());await sleep(800);await muat(()=>pg.reload({waitUntil:'commit'}));
  const S1=await pg.evaluate(()=>({m:ARF.m,vt:ARF.vt,v:[...document.querySelectorAll('#arfbox input[id^=arft]')].filter(e=>e.value).map(e=>[+e.dataset.t,e.value]),P:LAST.P24,iT:R.T[+$('#iT').value]}));
  cek('ARF manual per kala ulang kembali setelah dibuka ulang',S1.m==='mant'&&S1.vt[2]===0.93&&S1.vt[100]===0.9&&S1.vt[1000]===0.88&&S1.v.length===3,S1);
- await pilih('arfm','arr');await pilih('arfr','ecn');await pg.evaluate(()=>HidroProyek.save());await sleep(800);await pg.reload();await sleep(1500);await siap();
+ await pilih('arfm','arr');await pilih('arfr','ecn');await pg.evaluate(()=>HidroProyek.save());await sleep(800);await muat(()=>pg.reload({waitUntil:'commit'}));
  const S2=await pg.evaluate(()=>({m:ARF.m,reg:ARF.reg,sel:$('#arfr').value}));
  cek('metode ARR dan wilayah koefisien kembali setelah dibuka ulang',S2.m==='arr'&&S2.reg==='ecn'&&S2.sel==='ecn',S2);
 
