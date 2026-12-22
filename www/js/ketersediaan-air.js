@@ -55,11 +55,17 @@ function daHtml(){const g=(v,d=1)=>isFinite(v)?f(v,d):'-',ET=daET(),M=daQ(),NR=D
  <details class="mt"><summary style="cursor:pointer;font-weight:600">Debit bulanan semua tahun (m³/s)</summary><div class="sc"><table><tr><th>Tahun</th>${DAM.map(m=>`<th>${m}</th>`).join('')}</tr>${ys.map(y=>`<tr><td>${y}</td>${DAM.map((_,mo)=>{const r=M.find(o=>o.y===y&&o.mo===mo);return `<td>${r?g(r.Q,2):'-'}</td>`}).join('')}</tr>`).join('')}</table></div></details>
  <label class="ck mt"><input type="checkbox" id="darep"${DA.rep?' checked':''}> Sertakan hasil debit andalan di laporan (tab 11)</label>
  <div class="sm mt">${NR?`Metode NRECA (Crawford & Thurin, 1981): Nominal = 100 + 0,2Ra = ${g(M[0].Nom,0)} mm (Ra hujan tahunan rata-rata ${g(M[0].Ra,0)} mm). Grafik AET/PET didekati AET/PET = (P/PET)(1 − 0,5Wi) + 0,5Wi bila P/PET < 1 dan Wi < 2, selain itu 1. Grafik rasio kelebihan kelengasan didekati 0,5[1 + tanh((Wi − 1)/0,52)] bila WB > 0, selain itu 0. Satu deret kontinu dari tahun pertama sampai terakhir.`:'Metode F.J. Mock (Mock, 1973): neraca air bulanan dengan evapotranspirasi terbatas, lengas tanah, infiltrasi, dan tampungan air tanah. Satu deret kontinu dari tahun pertama sampai terakhir; lengas tanah awal = SMC.'}</div></div>`}
-function daRender(){const el=document.getElementById('p10');if(!el)return;el.innerHTML=daHtml()}
-let DAT=0;function daRe(){clearTimeout(DAT);DAT=setTimeout(daRender,0)}
+// Masukan dari tab lain yang dipakai tab ini: hujan wilayah (R berganti bila rentang tahun, bobot, atau koreksi bias berubah), luas, lintang, elevasi
+const daMasuk=()=>[R,LAST?LAST.A:+$('#iA').value,daLat(),daZ()];
+let DAT=0,DAIN=[];
+function daRender(){const el=document.getElementById('p10');if(!el)return;DAIN=daMasuk();el.innerHTML=daHtml()}
+function daRe(){clearTimeout(DAT);DAT=setTimeout(daRender,0)}
+function daIkut(){clearTimeout(daIkut.t);daIkut.t=setTimeout(()=>{if(daMasuk().some((v,i)=>v!==DAIN[i]))daRender()},150)}
 document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closest('#p10'))return;
  if(t.dataset.da!==undefined){const v=+t.value;if(isFinite(v))DA[t.dataset.da][+t.dataset.i]=v}
  else if(t.id==='daet')DA.et=t.value;else if(t.id==='damod')DA.mod=t.value==='nreca'?'nreca':'mock';else if(t.id==='daq')DA.q=+t.value;else if(t.id==='dayr')DA.yr=+t.value;else if(t.id==='darep'){DA.rep=t.checked;return}
  else if(t.dataset.dp){const v=+t.value;if(isFinite(v)){const k={lat:'lat',z:'z'}[t.dataset.dp]||t.dataset.dp;DA[k]=v}}daRe()});
 document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#p10'))e.stopPropagation()},true);
 daRender();
+// #out diganti setiap calc(), #p6 setiap batas DAS, DEM, atau bobot hujan berubah
+['out','p6'].forEach(id=>{const e=document.getElementById(id);if(e)new MutationObserver(daIkut).observe(e,{childList:true})});

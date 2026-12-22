@@ -4,9 +4,12 @@
 .qbar .qbi{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12.5px;flex:1 1 260px}.qbar .qbi span b{font-weight:700}
 .qbar .btn{padding:2px 9px!important;font-size:11.5px!important;margin:0 0 0 4px!important;box-shadow:none}.qbar .qbt{margin-bottom:-6px}
 @media (max-width:640px){.qbar{position:static}}`;document.head.appendChild(st)})();
+// Hitungan memakai durasi 1–24 jam bulat (calc di hidrograf.js); isian di luar itu diberi keterangan, tidak diubah
+function tdBatas(isi,pakai,tetap){const s=document.querySelector('#iTd~small');if(!s)return;const beda=!tetap&&isi>=1&&isi!==pakai,h=!beda?'1–24 jam':`<b>Isian ${f(isi,isi%1?1:0)} jam dihitung sebagai ${pakai} jam.</b>`+(isi>24?' <span>Untuk hujan lebih lama, pilih pola PSA-007 48 atau 72 jam.</span>':'');
+ if(s.__h===h)return;s.__h=h;s.innerHTML=h;s.classList.toggle('ingat',beda)}
 function qbInfo(){const el=document.getElementById('qbi');if(!el)return;const m=($('#iM')||{}).value,hy=($('#iHy')||{}).value,td=($('#iTd')||{}).value;
- const pt=typeof tpPat==='function'?tpPat(hy,+td||6):null,pn={td:'Mononobe + ABM',m24:'Mononobe (IDF 24 jam)',tani:'Tanimoto 8 jam',scs2:'SCS Tipe II 24 jam',unif:'Seragam',emp:'Empiris'}[hy]||(pt?pt.nm+(pt.dur===24&&/^scs/.test(hy)?' (24 jam)':''):hy),fx=['tani','scs1','scs1a','scs2','scs3'].includes(hy);
- const h=`<span>Metode: <b>${esc(ML[m]||m||'-')}</b> <button type="button" class="btn sg" data-goto="1|mrbox">Ubah di ${noJ(1,'Pemilihan metode','4.5')}</button></span><span>Pola: <b>${esc(pn)}</b>${fx?'':`, durasi <b>${esc(td)} jam</b>`} <button type="button" class="btn sg" data-goto="2|tpbox">Ubah di ${noJ(2,'Distribusi hujan jam-jaman','5.2')}</button></span>`;if(el.__h!==h){el.__h=h;el.innerHTML=h}}
+ const pt=typeof tpPat==='function'?tpPat(hy,+td||6):null,pn={td:'Mononobe + ABM',m24:'Mononobe (IDF 24 jam)',tani:'Tanimoto 8 jam',scs2:'SCS Tipe II 24 jam',unif:'Seragam',emp:'Empiris'}[hy]||(pt?pt.nm+(pt.dur===24&&/^scs/.test(hy)?' (24 jam)':''):hy),fx=TDFIX.includes(hy),tp=Math.max(1,Math.min(24,Math.round(+td)||1));tdBatas(+td,tp,fx);
+ const h=`<span>Metode: <b>${esc(ML[m]||m||'-')}</b> <button type="button" class="btn sg" data-goto="1|mrbox">Ubah di ${noJ(1,'Pemilihan metode','4.5')}</button></span><span>Pola: <b>${esc(pn)}</b>${fx?'':`, durasi <b>${tp} jam</b>`} <button type="button" class="btn sg" data-goto="2|tpbox">Ubah di ${noJ(2,'Distribusi hujan jam-jaman','5.2')}</button></span>`;if(el.__h!==h){el.__h=h;el.innerHTML=h}}
 (function(){const p2=document.getElementById('p2');if(!p2||document.getElementById('qbar'))return;
  p2.insertAdjacentHTML('afterbegin','<div class="qbar" id="qbar"><div class="qbt">PILIHAN PERHITUNGAN (tetap terlihat saat menggulir)</div><div id="qbf" style="display:contents"></div><div class="qbi" id="qbi"></div></div>');
  const qf=document.getElementById('qbf');['iT','iPa'].forEach(id=>{const e=document.getElementById(id);if(e&&e.closest('.fld'))qf.appendChild(e.closest('.fld'))});

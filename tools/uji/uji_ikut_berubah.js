@@ -58,7 +58,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  console.log('5. Reduksi hujan durasi < 24 jam dan kappa');
  await pg.evaluate(async()=>{ubah('iTd','12');await tungguQ()});{const r=await ikut(pg,'iRd','wmo');cek('reduksi WMO langsung mengubah Qp',sama(r.a,r.b)&&r.a[0]<r.a0[0]*0.98,r)}
  await pg.evaluate(async()=>{ubah('iTd','6');await tungguQ()});
- const kp=await pg.evaluate(async()=>{const t=()=>['arfbox','fqbox','ptbox','cibox','idfbox'].map(i=>{const k=document.getElementById(i).cloneNode(true);k.querySelectorAll('svg,input,select').forEach(x=>x.remove());return k.textContent});ubah('iM','gevK');await tungguQ();const a0=t();ubah('kap','0.3');await tungguQ();await tungguQ();const a=t();refreshAll();await tungguQ();const b=t();ubah('kap','0.15');ubah('iM','gev');await tungguQ();return{beda:a.map((x,i)=>x!==a0[i]),sama:a.map((x,i)=>x===b[i])}});
+ const kp=await pg.evaluate(async()=>{const t=()=>['arfbox','fqbox','ptbox','cibox','idfbox'].map(i=>{const k=document.getElementById(i).cloneNode(true);k.querySelectorAll('svg,input,select,button').forEach(x=>x.remove());return k.textContent.replace(/\s+/g,' ')});ubah('iM','gevK');await tungguQ();const a0=t();ubah('kap','0.3');await tungguQ();await tungguQ();const a=t();refreshAll();await tungguQ();const b=t();ubah('kap','0.15');ubah('iM','gev');await tungguQ();return{beda:a.map((x,i)=>x!==a0[i]),sama:a.map((x,i)=>x===b[i])}});
  cek('kappa: kartu ARF, kurva frekuensi, titik GPM, selang kepercayaan, dan IDF ikut berubah',kp.beda.every(Boolean)&&kp.sama.every(Boolean),kp);
 
  const akhir=await pg.evaluate(()=>{ubah('iT','1');bersih();return[LAST.mS,LAST.lump.mS]});
