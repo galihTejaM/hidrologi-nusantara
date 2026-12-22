@@ -1,0 +1,67 @@
+// Uji kartu Skenario otomatis (tab 6): skenario tab 5 identik dengan Qp tab 5, cocok dengan qAll, hasil tab 5 tidak berubah,
+// urutan AMC I < II < III, batas kombinasi, pilihan tersimpan (#skdata), layar 360 px, dan waktu hitung setara HP (CPU diperlambat).
+// Siapkan: python3 -m http.server 8790 -d www   lalu: node tools/uji/uji_skenario.js [lambat=6]
+const {chromium}=require('playwright');const fs=require('fs'),path=require('path');const sleep=ms=>new Promise(r=>setTimeout(r,ms));const RATE=+(process.argv[2]||6);
+let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{gagal++;console.log('  ✗',n,info===undefined?'':JSON.stringify(info))}};
+(async()=>{
+ const src=fs.readFileSync(path.join(__dirname,'../../www/js/skenario.js'),'utf8');
+ cek('tidak ada nama software pembanding di kode',!src.toLowerCase().includes(Buffer.from('c29iYWll','base64').toString()));
+ const br=await chromium.launch();const c=await br.newContext({viewport:{width:360,height:780},isMobile:true,hasTouch:true});
+ await c.route('**/js/firebase-config.js',r=>r.fulfill({contentType:'application/javascript',body:''}));
+ await c.addInitScript(()=>{localStorage.setItem('hidro-bahasa','id');localStorage.setItem('hidro-kenal','1');localStorage.setItem('hidro-kenal-baru','9999');sessionStorage.setItem('hidro-contoh','1')});
+ const pg=await c.newPage();const err=[];pg.on('pageerror',e=>err.push(e.message));await pg.goto('http://127.0.0.1:8790/index.html');
+ await pg.waitForFunction(()=>typeof R!=='undefined'&&R.am&&R.am.length&&typeof LAST!=='undefined'&&LAST,null,{timeout:90000});await sleep(2500);
+ const awal=await pg.evaluate(()=>({mS:LAST.mS,mN:LAST.mN,mI:LAST.mI,mK:LAST.mK,iT:$('#iT').value,iTd:$('#iTd').value,iHy:$('#iHy').value,sd:!!LAST.sd}));
+ console.log('  (model sub-DAS aktif: '+awal.sd+')');
+ const buka=async()=>{await pg.evaluate(()=>document.querySelector('#nv button[data-i="11"]').click());await sleep(800);await pg.evaluate(()=>{const h=document.querySelector('#skbox.min>h2');if(h)h.click()})};
+ const tunggu=()=>pg.waitForFunction(()=>{const S=HidroSkenario.state();return S.res&&!S.jalan},null,{timeout:180000});
+ await buka();await tunggu();
+ console.log('1. Letak dan skenario bawaan');
+ const d=await pg.evaluate(()=>{const b=document.getElementById('skbox'),p=b&&b.parentNode,k=p?[...p.children].filter(x=>x.querySelector&&x.querySelector('h2')):[];return{ada:!!b&&p.id==='p11',idx:k.indexOf(b),sn:k.indexOf(document.getElementById('snbox')),h:b?b.querySelector('h2').textContent:''}});
+ cek('kartu ada di tab 6 tepat sesudah Uji sensitivitas',d.ada&&d.idx===d.sn+1,d);
+ const b5=await pg.evaluate(()=>HidroSkenario.state().res.filter(r=>r.base).map(r=>({k:r.k,qp:r.qp,tp:r.tp})));
+ const map={S:awal.mS,N:awal.mN,I:awal.mI,K:awal.mK};
+ cek('ada 4 baris ★ (SCS, Snyder, ITB, Nakayasu) sama dengan tab 5',b5.length===4,b5);
+ cek('Qp baris ★ identik dengan Qp tab 5 (selisih < 1e-9)',b5.every(r=>Math.abs(r.qp-map[r.k])<1e-9),{b5,map});
+ const qa=await pg.evaluate(()=>{const Q=qAll(LAST),S=HidroSkenario.state().res,amc=LAST.isPMF?'III':'II';let n=0,bad=[];Q.forEach(q=>{if(q.T==='PMF')return;['S','N','I','K'].forEach(k=>{const r=S.find(x=>String(x.T)===String(q.T)&&x.k===k&&x.a==='II'&&x.h===LAST.hy&&(x.d===LAST.Td||x.d===null));if(r){n++;if(Math.abs(r.qp-q[k])>1e-6*Math.max(1,q[k]))bad.push([q.T,k,r.qp,q[k]])}})});return{n,bad}});
+ cek('semua kala ulang cocok dengan tabel Qp semua kala ulang tab 5 (qAll)',qa.n>=8&&!qa.bad.length,qa);
+ const sesudah=await pg.evaluate(()=>({mS:LAST.mS,mN:LAST.mN,mI:LAST.mI,mK:LAST.mK,iT:$('#iT').value,iTd:$('#iTd').value,iHy:$('#iHy').value}));
+ cek('hasil dan isian tab 5 tidak berubah',JSON.stringify(Object.assign({},awal,{sd:undefined}))===JSON.stringify(Object.assign({},sesudah,{sd:undefined})),{awal,sesudah});
+ console.log('2. Model DAS: sub-DAS dan DAS utuh');
+ if(awal.sd){await pg.evaluate(()=>{const e=document.querySelector('#skbox input[name="skm"][value="lu"]');e.checked=true;e.dispatchEvent(new Event('change',{bubbles:true}))});await sleep(600);await tunggu();
+  const lu=await pg.evaluate(()=>{const U=LAST.lump,S=HidroSkenario.state().res.filter(r=>r.m==='lu'&&String(r.T)===String(LAST.Tk)&&r.a==='II'&&r.h===LAST.hy&&(r.d===LAST.Td||r.d===null));return S.map(r=>({k:r.k,qp:r.qp,ref:U['m'+r.k]}))});
+  cek('DAS utuh = pembanding DAS utuh (lumped) di tab 5',lu.length===4&&lu.every(r=>Math.abs(r.qp-r.ref)<1e-9),lu);
+  const bd=await pg.evaluate(()=>{const h=[...document.querySelectorAll('#skhasil h3')].map(x=>x.textContent);return{h,ada:h.some(t=>/Selisih DAS utuh terhadap sub-DAS/.test(t))}});
+  cek('tabel Selisih DAS utuh terhadap sub-DAS tampil',bd.ada,bd);
+  await pg.evaluate(()=>{const e=document.querySelector('#skbox input[name="skm"][value="lu"]');e.checked=false;e.dispatchEvent(new Event('change',{bubbles:true}))});await sleep(600);await tunggu()}
+ console.log('3. Kondisi CN, batas, simpan');
+ await pg.evaluate(()=>{['I','III'].forEach(a=>{const e=document.querySelector(`#skbox input[name="ska"][value="${a}"]`);e.checked=true;e.dispatchEvent(new Event('change',{bubbles:true}))})});await sleep(600);await tunggu();
+ const amc=await pg.evaluate(()=>{const S=HidroSkenario.state().res.filter(r=>r.k==='S'&&String(r.T)==='100'&&r.h===LAST.hy&&(r.d===LAST.Td||r.d===null));const q=a=>(S.find(r=>r.a===a)||{}).qp;return{I:q('I'),II:q('II'),III:q('III')}});
+ cek('Qp SCS T 100 th: AMC I < AMC II < AMC III',amc.I<amc.II&&amc.II<amc.III,amc);
+ const js=await pg.evaluate(()=>JSON.parse(document.getElementById('skdata').value));
+ cek('pilihan tersimpan di isian #skdata (ikut simpan Pekerjaan)',js.a.includes('I')&&js.a.includes('III'),js);
+ await pg.evaluate(()=>{const h=document.getElementById('skdata'),o=JSON.parse(h.value);o.a=['II'];o.h=['td','scs2'];h.value=JSON.stringify(o);h.dispatchEvent(new Event('change',{bubbles:true}))});await sleep(600);await tunggu();
+ const rs=await pg.evaluate(()=>({a:[...document.querySelectorAll('#skbox input[name="ska"]:checked')].map(e=>e.value),h:[...document.querySelectorAll('#skbox input[name="skh"]:checked')].map(e=>e.value)}));
+ cek('memulihkan #skdata mengembalikan centang',rs.a.join()==='II'&&rs.h.sort().join()==='scs2,td',rs);
+ const lb=await pg.evaluate(()=>{document.querySelectorAll('#skbox input[name="skh"],#skbox input[name="skd"],#skbox input[name="ska"]').forEach(e=>{if(!e.disabled&&!e.checked){e.checked=true;e.dispatchEvent(new Event('change',{bubbles:true}))}});return{n:HidroSkenario.jumlah(LAST,HidroSkenario.state().sel),M:HidroSkenario.MAKS,t:document.getElementById('skjm').textContent}});await sleep(700);
+ const lb2=await pg.evaluate(()=>({res:HidroSkenario.state().res,jalan:!!HidroSkenario.state().jalan}));
+ cek('pilihan melebihi batas: peringatan muncul dan tidak dihitung',lb.n>lb.M&&/melebihi batas/.test(lb.t)&&lb2.res===null&&!lb2.jalan,{lb,lb2});
+ console.log('4. Layar 360 px');
+ await pg.evaluate(()=>{const h=document.getElementById('skdata');h.value=JSON.stringify({a:['II'],h:['td','scs2','huff1'],d:[6,12],s:['S','N','I','K']});h.dispatchEvent(new Event('change',{bubbles:true}))});await sleep(600);await tunggu();
+ const ov=await pg.evaluate(()=>{const b=document.getElementById('skbox'),r=b.getBoundingClientRect(),bad=[...b.querySelectorAll('*')].filter(e=>!e.closest('.sc')&&e.getBoundingClientRect().right>r.right+1).map(e=>e.tagName+'.'+e.className).slice(0,5);return{w:document.documentElement.scrollWidth,bad}});
+ cek('tidak ada isi kartu yang keluar layar (selain tabel bergulir)',ov.w<=360&&!ov.bad.length,ov);
+ await pg.evaluate(()=>document.getElementById('skbox').scrollIntoView());await sleep(300);fs.mkdirSync((require('./folder').TMP+'/sk'),{recursive:true});await pg.locator('#skbox').screenshot({path:(require('./folder').TMP+'/sk/hp-360.png')});
+ await pg.evaluate(()=>{const b=document.querySelector('#skbox [data-skp="3"]');b.click()});await sleep(300);
+ cek('ketuk nomor skenario memilih hidrograf skenario itu',await pg.evaluate(()=>HidroSkenario.state().pilih===3&&/Hidrograf skenario 4/.test(document.getElementById('skhasil').textContent)));
+ console.log('5. Waktu hitung setara HP (CPU '+RATE+'× lebih lambat)');
+ const cdp=await c.newCDPSession(pg);await cdp.send('Emulation.setCPUThrottlingRate',{rate:RATE});
+ const ukur=async sel=>{const t0=Date.now();await pg.evaluate(s=>{const h=document.getElementById('skdata');h.value=JSON.stringify(s);h.dispatchEvent(new Event('change',{bubbles:true}))},sel);await pg.waitForFunction(()=>HidroSkenario.state().jalan,null,{timeout:20000});const t1=Date.now();await tunggu();const ms=Date.now()-t1;const n=await pg.evaluate(()=>HidroSkenario.state().res.length);return{n,ms,tunda:t1-t0}};
+ const Ts=await pg.evaluate(()=>R.T.map(String).concat(['PMF']));
+ const u1=await ukur({m:['sd','lu'],t:Ts,a:['II'],h:['td','m24','scs2','huff1'],d:[6,12,24],s:['S','N','I','K']});
+ const per=u1.ms/u1.n;cek('hitungan besar selesai < 15 s pada CPU '+RATE+'×',u1.ms<15000,u1);cek('pilihan besar benar-benar dihitung (≥ 800 kombinasi)',u1.n>=800,u1);console.log(`  ${u1.n} kombinasi: ${(u1.ms/1000).toFixed(1)} s (${per.toFixed(1)} ms per kombinasi), perkiraan 1.000 kombinasi ${(per*1000/1000).toFixed(1)} s`);
+ const lt=await pg.evaluate(()=>new Promise(r=>{const a=[];const o=new PerformanceObserver(l=>l.getEntries().forEach(e=>a.push(e.duration)));o.observe({type:'longtask'});const h=document.getElementById('skdata'),s=JSON.parse(h.value);s.a=['I','II','III'].slice(0,2);s.d=[6,24];h.value=JSON.stringify(s);h.dispatchEvent(new Event('change',{bubbles:true}));const t=setInterval(()=>{const S=HidroSkenario.state();if(S.res&&!S.jalan){clearInterval(t);o.disconnect();r(Math.max(0,...a))}},100)}));
+ console.log('  tugas terpanjang selama hitung: '+Math.round(lt)+' ms');
+ cek('layar tetap responsif saat menghitung (tugas terpanjang < 600 ms pada CPU '+RATE+'×)',lt<600,lt);
+ await cdp.send('Emulation.setCPUThrottlingRate',{rate:1});
+ cek('tidak ada galat JavaScript',!err.length,err);
+ await br.close();console.log(`\n${ok} lulus, ${gagal} gagal`);process.exit(gagal?1:0)})();

@@ -1,0 +1,42 @@
+// Uji K-S Lilliefors, peringkat AIC/BIC/RMSE, label tabel uji distribusi (tab 4)
+Uji K-S Lilliefors dan peringkat AIC, BIC, RMSE	Lilliefors K-S test and AIC, BIC, RMSE ranking	Lilliefors K-S 检验及 AIC、BIC、RMSE 排序	リリフォース K-S 検定と AIC・BIC・RMSE の順位
+Δ kritis Lilliefors	Lilliefors critical Δ	Lilliefors 临界 Δ	リリフォース臨界 Δ
+Nilai p	p-value	p 值	p 値
+terpilih	selected	已选用	選択中
+AIC terkecil	lowest AIC	AIC 最小	AIC 最小
+BIC terkecil	lowest BIC	BIC 最小	BIC 最小
+RMSE terkecil	lowest RMSE	RMSE 最小	RMSE 最小
+menghitung…	computing…	计算中…	計算中…
+tidak valid	not valid	无效	無効
+# dari # distribusi lolos K-S Lilliefors (# sampel bootstrap).	# of # distributions pass the Lilliefors K-S test (# bootstrap samples).	# 个分布中有 # 个通过 Lilliefors K-S 检验（# 个自助样本）。	# 分布中 # 分布がリリフォース K-S 検定に合格（ブートストラップ標本 # 個）。
+Mengapa ada uji ini.	Why this test.	为何进行此检验。	この検定の目的。
+Tabel Δ kritis Smirnov-Kolmogorov di atas dibuat untuk distribusi yang parameternya sudah diketahui. Bila parameter dihitung dari data yang sama, tabel itu terlalu longgar (Lilliefors, #). Di sini Δ kritis dihitung ulang dengan bootstrap parametrik: # set data dibangkitkan dari tiap distribusi, parameternya dihitung ulang dengan cara yang sama, lalu diambil persentil #% dari Δ maks-nya (seed tetap, hasil selalu sama).	The Smirnov-Kolmogorov critical Δ table above is meant for distributions whose parameters are known in advance. When the parameters are estimated from the same data, that table is too lenient (Lilliefors, #). Here the critical Δ is recomputed by parametric bootstrap: # data sets are generated from each distribution, their parameters are re-estimated the same way, and the #th percentile of their Δmax is taken (fixed seed, so results are always the same).	上方的 Smirnov-Kolmogorov 临界 Δ 表适用于参数已知的分布。若参数由同一数据估计，该表过于宽松（Lilliefors，#）。此处用参数自助法重新计算临界 Δ：由每个分布生成 # 组数据，以相同方法重新估计参数，取其 Δmax 的第 # 百分位数（固定随机种子，结果始终相同）。	上の Smirnov-Kolmogorov 臨界 Δ 表は、パラメータが既知の分布向けです。同じデータからパラメータを推定すると、この表は甘すぎます（Lilliefors, #）。ここではパラメトリック・ブートストラップで臨界 Δ を再計算します。各分布から # 組のデータを発生させ、同じ方法でパラメータを再推定し、Δmax の # パーセンタイルを取ります（乱数シード固定のため結果は常に同じ）。
+AIC, BIC, dan RMSE:	AIC, BIC and RMSE:	AIC、BIC 和 RMSE：	AIC・BIC・RMSE：
+makin kecil makin baik. Selisih AIC kurang dari # berarti kedua distribusi praktis setara. RMSE adalah selisih data terurut dengan kuantil distribusi pada posisi Weibull m/(n+#). Parameter tiap distribusi dihitung dengan caranya sendiri (momen, L-Moments, atau MLE), bukan selalu MLE, jadi AIC dan BIC bersifat perkiraan. Sel hijau = nilai terbaik; label "terpilih" = distribusi yang dipakai di #. Uji dan peringkat ini hanya informasi tambahan: pilihan distribusi untuk hujan rencana tetap mengikuti bagian Pemilihan metode hujan rencana.	smaller is better. An AIC difference below # means the two distributions are practically equivalent. RMSE is the difference between the sorted data and the distribution quantiles at the Weibull position m/(n+#). Each distribution's parameters are estimated by its own method (moments, L-Moments or MLE), not always MLE, so AIC and BIC are approximate. Green cell = best value; the "selected" label = the distribution used in #. This test and ranking are extra information only: the distribution for design rainfall still follows the Design rainfall method selection section.	越小越好。AIC 相差小于 # 表示两个分布实际上相当。RMSE 为排序数据与 Weibull 位置 m/(n+#) 处分布分位数之差。各分布参数按各自方法估计（矩法、L 矩或 MLE），并非都用 MLE，因此 AIC 和 BIC 为近似值。绿色单元格 = 最佳值；“已选用”标签 = 第 # 节使用的分布。此检验和排序仅供参考：设计降雨的分布选择仍以“设计降雨方法选择”部分为准。	小さいほど良好です。AIC の差が # 未満なら 2 つの分布は実質的に同等です。RMSE は並べ替えたデータと Weibull 位置 m/(n+#) における分布の分位点との差です。各分布のパラメータはそれぞれの方法（積率法・L 積率・MLE）で推定しており、常に MLE ではないため AIC と BIC は概算です。緑のセル＝最良値、「選択中」ラベル＝ # で使う分布。この検定と順位は参考情報で、計画降雨の分布選択は「計画降雨の手法選択」に従います。
+// HSS Gama I (tab 5)
+HSS Gama I (pembanding)	Gama I synthetic unit hydrograph (comparison)	Gama I 综合单位线（对比）	Gama I 合成単位図（比較用）
+Sri Harto (#), dikembangkan dari # DAS di Pulau Jawa. Dipakai sebagai pembanding SCS, Snyder, ITB, dan Nakayasu, tidak mengubah hasil utama.	Sri Harto (#), developed from # catchments in Java. Used for comparison with SCS, Snyder, ITB and Nakayasu; it does not change the main results.	Sri Harto（#），基于爪哇岛 # 个流域建立。用于与 SCS、Snyder、ITB 和 Nakayasu 对比，不改变主要结果。	Sri Harto（#）、ジャワ島の # 流域から作成。SCS・Snyder・ITB・Nakayasu との比較用で、主要な結果は変わりません。
+SF · Faktor sumber	SF · Source factor	SF · 源头系数	SF · 源流係数
+panjang sungai orde # / panjang semua orde	length of order-# streams / length of all orders	# 级河流长度 / 各级河流总长	次数 # の河川長 / 全次数の河川長
+SN · Frekuensi sumber	SN · Source frequency	SN · 源头频率	SN · 源流頻度
+jumlah sungai orde # / jumlah semua sungai	number of order-# streams / number of all streams	# 级河流数 / 河流总数	次数 # の河川数 / 全河川数
+JN · Jumlah pertemuan sungai	JN · Number of junctions	JN · 河流交汇数	JN · 合流点数
+= jumlah sungai orde # − #	= number of order-# streams − #	= # 级河流数 − #	= 次数 # の河川数 − #
+D · Kerapatan jaringan (km/km²)	D · Drainage density (km/km²)	D · 河网密度（km/km²）	D · 水系密度（km/km²）
+panjang semua sungai / A	total stream length / A	河流总长 / A	全河川長 / A
+WF · Faktor lebar	WF · Width factor	WF · 宽度系数	WF · 幅係数
+lebar DAS di # L / lebar di # L dari outlet	catchment width at # L / width at # L from the outlet	距出口 # L 处流域宽 / # L 处流域宽	流出点から # L の流域幅 / # L の流域幅
+RUA · Luas relatif hulu	RUA · Relative upstream area	RUA · 上游相对面积	RUA · 上流相対面積
+luas DAS di hulu garis tengah sungai (# L) / A	catchment area upstream of the river midpoint line (# L) / A	河流中点线（# L）以上流域面积 / A	河川中間線（# L）より上流の流域面積 / A
+Isi SF, SN, JN, D dari jaringan sungai	Fill SF, SN, JN, D from the river network	由河网填入 SF、SN、JN、D	河川網から SF・SN・JN・D を入力
+Diisi dari # ruas sungai (orde Strahler). WF dan RUA diukur dari peta DAS.	Filled from # river segments (Strahler order). Measure WF and RUA from the catchment map.	由 # 条河段（Strahler 分级）填入。WF 和 RUA 需从流域图量取。	# 本の河道区間（Strahler 次数）から入力。WF と RUA は流域図から計測してください。
+Belum ada jaringan sungai. Impor KML/KMZ sungai di langkah # Data.	No river network yet. Import a river KML/KMZ in step # Data.	尚无河网。请在第 # 步“数据”中导入河流 KML/KMZ。	河川網がまだありません。手順 # データで河川の KML/KMZ を取り込んでください。
+TR waktu naik	TR time to peak	TR 涨水历时	TR 立ち上がり時間
+QP rumus (m³/s/mm)	QP by formula (m³/s/mm)	QP 公式值（m³/s/mm）	QP 式による値（m³/s/mm）
+TB waktu dasar	TB base time	TB 基流历时	TB 基底時間
+K tampungan	K storage	K 调蓄系数	K 貯留係数
+SIM = WF × RUA = #. Volume hidrograf satuan dari rumus: # mm; disesuaikan ke # mm sehingga QP menjadi # m³/s/mm (sama seperti HSS lain di aplikasi).	SIM = WF × RUA = #. Unit hydrograph volume from the formula: # mm; adjusted to # mm so QP becomes # m³/s/mm (same as the other unit hydrographs in the app).	SIM = WF × RUA = #。公式单位线体积：# mm；调整为 # mm 后 QP 为 # m³/s/mm（与应用中其他单位线相同）。	SIM = WF × RUA = #。式による単位図の体積：# mm。# mm に調整し QP は # m³/s/mm（アプリ内の他の単位図と同じ）。
+SIM = WF × RUA = #. Volume hidrograf satuan dari rumus: # mm; tidak disesuaikan.	SIM = WF × RUA = #. Unit hydrograph volume from the formula: # mm; not adjusted.	SIM = WF × RUA = #。公式单位线体积：# mm；未调整。	SIM = WF × RUA = #。式による単位図の体積：# mm（調整なし）。
+Qp Gama I (m³/s)	Gama I Qp (m³/s)	Gama I Qp（m³/s）	Gama I Qp（m³/s）
+Jam puncak	Peak hour	峰现时刻（小时）	ピーク時刻（時）
+Hujan efektif jam-jaman, durasi, pola hujan, CN, dan aliran dasar sama dengan HSS lain di tab ini.	Hourly effective rainfall, duration, rainfall pattern, CN and base flow are the same as for the other unit hydrographs on this tab.	逐时净雨、历时、雨型、CN 和基流与本页其他单位线相同。	時間有効降雨・継続時間・降雨パターン・CN・基底流量は、このタブの他の単位図と同じです。

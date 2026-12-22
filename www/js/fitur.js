@@ -1,0 +1,121 @@
+// Daftar fitur aplikasi (satu sumber): dipakai layar pengenalan (kenal.js) dan boleh dipakai daftar fitur di Setelan.
+// Teks dalam bahasa Indonesia; terjemahan EN/ZH/JA di i18n-kenal.js (kunci = teks Indonesia).
+// baru: riwayat pembaruan, terbaru di atas. Tambahkan entri baru (id = tanggal ISO) setiap rilis yang membawa fitur baru.
+// Pengguna lama (sudah pernah memasang) hanya melihat slide "Pembaruan fitur" berisi entri yang lebih baru dari yang pernah dilihat.
+(function(){'use strict';
+window.HidroFitur={
+ unggul:[
+  {k:'analisa',t:'Analisa lengkap dan teruji',items:[
+   {i:'chart',t:'Hujan rencana',p:'Gumbel, Log Normal, Log Pearson III, dan GEV, lengkap dengan uji data dan uji kecocokan.'},
+   {i:'wave',t:'Hidrograf banjir',p:'HSS SCS, Snyder, ITB, dan Nakayasu, juga per sub-DAS dengan penelusuran Muskingum.'},
+   {i:'check',t:'Dibandingkan dengan HEC-HMS',p:'Pilihan "Setara HEC-HMS" memberi debit puncak yang selisihnya hanya 0,2–0,3%.'},
+   {i:'drop',t:'Debit andalan dan waduk',p:'F.J. Mock, NRECA, debit andalan bulanan, dan penelusuran waduk.'}]},
+  {k:'nyaman',t:'Nyaman dipakai',items:[
+   {i:'eye',t:'Tampilan mudah dibaca',p:'Tema cerah atau gelap, huruf bisa diperbesar, dan 4 bahasa.'},
+   {i:'save',t:'Tersimpan otomatis',p:'Setiap isian tersimpan di HP dan di cloud, bisa dilanjutkan di HP lain.'},
+   {i:'lock',t:'Aman',p:'Masuk dengan sidik jari; aplikasi terkunci sendiri saat ditinggal.'},
+   {i:'doc',t:'Laporan siap pakai',p:'Excel dengan rumus aktif, laporan Word dan PDF, serta isian HEC-HMS.'}]},
+  {k:'bersama',t:'Kerja bersama',items:[
+   {i:'globe',t:'Ruang publikasi',p:'Bagikan ringkasan hasil dan bandingkan karakteristik DAS serta curah hujan antar-DAS.'},
+   {i:'team',t:'Pekerjaan bersama',p:'Satu pekerjaan untuk 2–4 orang di HP masing-masing, dengan giliran edit agar tidak bentrok.'},
+   {i:'chat',t:'Diskusi grup',p:'Diskusi di dalam pekerjaan; hanya anggota yang disetujui pemilik yang bisa masuk.'}]}],
+
+ // modul: fitur yang sudah tersedia per modul (bab) aplikasi; ditampilkan di Setelan > Fitur yang tersedia.
+ // tab = nomor halaman (#p0..#p11) agar tiap modul bisa langsung dibuka dari daftar.
+ modul:[
+  {n:'1',tab:0,t:'Data',items:['Impor hujan GPM IMERG (Giovanni, CSV, Excel) banyak titik','Pemeriksaan kualitas data dan isian kosong','Hujan harian maksimum tahunan, bulanan, dan tahunan']},
+  {n:'2',tab:4,t:'Koreksi bias',items:['Data stasiun hujan sebagai pembanding','Metode rasio, MAE, per interval hujan, quantile mapping','Uji validitas (PBIAS, r, KGE) dan keputusan pakai data']},
+  {n:'3',tab:6,t:'DAS & hujan wilayah',items:['Batas DAS dan sungai dari KMZ/KML, DEM','Luas, panjang dan kemiringan sungai, profil memanjang','Tutupan lahan, jenis tanah, dan CN tertimbang (AMC I–III)','CN otomatis dari data global (WorldCover + HYSOGs)','Hujan wilayah per sel GPM dan per sub-DAS']},
+  {n:'4',tab:1,t:'Hujan rencana',items:['Uji pencilan, konsistensi, trend, stasioner, dan persistensi','Gumbel, Gumbel SNI, Log Normal, Log Pearson III, GEV (4 penaksir)','Uji Chi-kuadrat dan Kolmogorov-Smirnov','Anderson-Darling, PPCC, L-moment, ML, dan pencilan bawah MGBT','Faktor reduksi luas, selang kepercayaan, dan kurva IDF']},
+  {n:'5',tab:2,t:'Hidrograf banjir',items:['Waktu konsentrasi: Kirpich, Bransby Williams, NRCS, Kerby, kecepatan NRCS','Pola hujan Mononobe + ABM, Tanimoto, SCS, Huff, PSA-007, dan pola empiris','HSS SCS, Snyder, ITB-1/2, dan Nakayasu (pilihan Setara HEC-HMS)','Dua pasangan metode Modul BTB: SCS-CN + SCS dan Green-Ampt + Snyder','Aliran dasar konstan atau Recession, isian HEC-HMS, dan unduhan Excel','Keruntuhan bendungan: debit bobol dan penelusuran ke hilir','Kepekaan hidrograf terhadap CN dan lag (9 skenario)']},
+  {n:'6',tab:11,t:'Analisis lanjutan',items:['Uji sensitivitas, sub-DAS dengan Muskingum, Metode Rasional','HSS Gama I dan pembanding hujan efektif (φ, Horton, Green-Ampt)','Hujan rencana per titik GPM dan pembanding stasiun']},
+  {n:'7',tab:8,t:'Kalibrasi & validasi',items:['Kalibrasi HSS dengan debit atau TMA teramati (NSE, RSR, PBIAS)','Analisis frekuensi debit teramati','Pemilihan HSS dan cek kewajaran dengan kurva Creager']},
+  {n:'8',tab:9,t:'Penelusuran waduk',items:['Penelusuran banjir waduk, banjir desain SNI 3432, dan tinggi jagaan']},
+  {n:'9',tab:10,t:'Debit andalan',items:['ET0 Penman-Monteith FAO-56, Hargreaves, atau isian sendiri','Debit bulanan F.J. Mock atau NRECA','Debit andalan Q50, Q70, Q80, Q90 per bulan','Perkiraan debit musim dari prediksi musim BMKG']},
+  {n:'10',tab:7,t:'Plotting peta',items:['Peta DAS siap cetak (A4/A3, judul, skala)']},
+  {n:'11',tab:3,t:'Export & laporan',items:['Laporan Word dan PDF','Laporan perhitungan lengkap (PDF)','Excel hasil dan Excel analisa dengan rumus aktif']},
+  {n:'12',tab:5,t:'Readme',items:['Penjelasan rumus, padanan HEC-HMS, dan referensi','Uji acuan perhitungan (benchmark)']},
+  {n:'',tab:-1,t:'Aplikasi',items:['Akun, ingat saya, sidik jari, kunci otomatis saat ditinggal','Simpan otomatis di HP dan cloud, bisa dipakai luring','Pekerjaan bersama 2–4 orang, diskusi, dan Ruang publikasi','Ekspor dan impor pekerjaan (.hidro)','Tema cerah/gelap, kontras tinggi, ukuran huruf, 4 bahasa','Prakiraan cuaca BMKG di beranda dan pembaruan aplikasi']}],
+ petunjuk:[
+  {t:'Buat pekerjaan',p:'Ketuk tombol + di beranda, atau coba dulu contoh DAS Way Apu.'},
+  {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
+  {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
+  {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
+ baru:[{id:'2026-12-22e',items:[
+  {i:'map',t:'Elevasi outlet kini satu angka di 3.1',p:'Profil memanjang sungai dan tombol Kirim pindah ke kartu 3.1 dan mengikuti DEM batas DAS otomatis.'},
+  {i:'chart',t:'Garis profil sungai lebih halus',p:'Garis utama adalah rata-rata yang tidak turun ke arah hulu; elevasi dan S bisa memakai garis halus atau data DEM asli.'}]},
+ {id:'2026-12-22d',items:[
+  {i:'check',t:'Versi website terlihat jelas',p:'Nomor versi tampil saat aplikasi dibuka, di halaman masuk, dan di Setelan; bila sudah lama, cukup ketuk Muat ulang.'}]},
+ {id:'2026-12-22c',items:[
+  {i:'chart',t:'Kepekaan hidrograf: 9 skenario',p:'Tab 5: lihat perubahan Qp dan volume bila CN berubah 10% dan lag berubah 20%.'}]},
+ {id:'2026-12-22b',items:[
+  {i:'wave',t:'Hasil banjir selalu ikut isian terbaru',p:'Qp sub-DAS dihitung ulang saat isian tc, L, Lc, S, atau reduksi hujan berubah, dan muncul peringatan bila jaringan sungai belum ada.'}]},
+ {id:'2026-12-22a',items:[
+  {i:'wave',t:'Keruntuhan bendungan',p:'Tab 5: perkirakan debit bobol, waktu tiba, dan tinggi muka air di hilir dari tinggi dan volume tampungan.'}]},
+ {id:'2026-12-21u',items:[
+  {i:'chart',t:'Skenario otomatis: banyak kala ulang sekaligus',p:'Tab 6: Qp dan volume untuk banyak kombinasi kala ulang, kondisi CN (AMC I/II/III), durasi, pola hujan, HSS, dan model DAS (sub-DAS atau DAS utuh) dihitung sekaligus, lengkap dengan grafik, tabel, dan CSV. Angka tab 5 tidak berubah.'}]},
+ {id:'2026-12-21t',items:[
+  {i:'chart',t:'Jalankan cara HEC-HMS di dalam aplikasi',p:'Tab 5 kartu Pembanding software lain: hidrograf dihitung ulang dengan cara HEC-HMS 4.14 dari data awal yang sama (Δt bisa dipilih, sub-DAS, Muskingum, aliran dasar), lalu dibandingkan dengan hasil aplikasi. Diuji terhadap HEC-HMS asli: selisih Qp ≤ 0,7%.'},
+  {i:'chart',t:'Bandingkan dengan hasil software lain',p:'Tempel atau unggah hasil HEC-HMS, Excel, atau software lain (hujan rancangan, debit puncak, atau hidrograf). Selisih, NSE, dan PBIAS dihitung dengan tanda Layak, Perlu dicek, atau Tidak layak. Angka aplikasi tidak berubah.'}]},
+ {id:'2026-12-21s',items:[
+  {i:'map',t:'Tab 3: Karakteristik DAS kembali per kartu, lebih ringkas',p:'Subbab 3.1–3.5 tampil berurutan seperti dulu; keterangan panjang dilipat ke "Keterangan".'},
+  {i:'map',t:'Wajib sub-DAS: debit desain dihitung per sub-DAS',p:'Hujan efektif dihitung di tiap sub-DAS dengan CN masing-masing, lalu ditelusuri Muskingum dan dijumlahkan. DAS utuh tetap tampil sebagai pembanding.'},
+  {i:'map',t:'Bagi DAS jadi sub-DAS otomatis dari DEM',p:'Batas DAS otomatis kini bisa langsung dibagi menjadi sub-DAS di setiap pertemuan alur sungai, dengan pilihan ukuran kecil, sedang, atau besar.'}]},
+ {id:'2026-12-21f',items:[
+  {i:'chart',t:'Salin gambar, salin data, dan PNG di setiap grafik',p:'Setiap grafik dan tabel kini punya tombol kecil: Salin gambar (tempel ke Word/WhatsApp), Salin data (tempel ke Excel), dan unduh PNG atau CSV.'},
+  {i:'chart',t:'Skala log/linier dan pilih kurva',p:'Satu tombol mengganti sumbu grafik antara skala linier dan log. Grafik dengan banyak kurva punya kotak centang untuk memilih kurva yang tampil; data yang disalin hanya kurva yang dipilih.'}]},
+ {id:'2026-12-21e',items:[
+  {i:'chart',t:'Statistik lanjutan hujan rencana',p:'Di subbab 4.15: uji Anderson-Darling dan PPCC untuk 6 distribusi dengan cara momen, L-moment, dan ML, cara penaksiran terbaik dipilih otomatis, serta uji pencilan bawah MGBT (Bulletin 17C). Hujan rencana yang dipakai tidak berubah.'}]},
+ {id:'2026-12-21d',items:[
+  {i:'map',t:'CN otomatis dari tanah dan tutupan lahan',p:'Di kartu CN tab 3, ketuk Hitung CN otomatis: CN DAS dihitung dari peta tutupan lahan ESA WorldCover dan kelompok tanah HYSOGs untuk DAS mana pun di Indonesia, lengkap dengan AMC I–III, peringatan kualitas, dan padanan yang bisa diubah.'}]},
+ {id:'2026-12-21c',items:[
+  {i:'map',t:'Batas DAS otomatis dari titik outlet',p:'Isi atau ketuk titik outlet, aplikasi membuat batas DAS dari DEM (unduh otomatis) lengkap dengan luas, panjang aliran, dan pemeriksaan kualitas. Bisa dipakai, diunduh sebagai KML, atau dikembalikan.'},
+  {i:'doc',t:'Laporan lebih lengkap',p:'Laporan Word dan Excel kini memuat pemilihan koreksi otomatis, uji metode hujan wilayah, selang kepercayaan, batas DAS otomatis, dan Daftar cek analisa.'}]},
+ {id:'2026-12-21b',items:[
+  {i:'eye',t:'Tampilan analisa lebih bersih',p:'Kartu datar, kepala langkah ringkas, dan nilai utama tampil di subbab yang diringkas. Semua isi tetap ada; bisa dimatikan di Setelan > Tampilan.'}]},
+ {id:'2026-12-21',items:[
+  {i:'map',t:'Peta DAS 2D/3D yang lebih bersih',p:'Lapisan berkelompok dengan transparansi, label, dan unduh GeoJSON/KML; ketuk objek untuk melihat nilainya; legenda, cari nama, koordinat dan elevasi, tombol 3D, serta simpan gambar peta.'}]},
+ {id:'2026-12-16',items:[
+  {i:'ai',t:'Tombol Asisten AI melayang',p:'Ketuk tombol AI bundar untuk bertanya dari layar mana pun; geser untuk memindahkan.'}]},
+ {id:'2026-12-15',items:[
+  {i:'globe',t:'Versi website untuk laptop',p:'Buka aplikasi-hidrologi.web.app di Chrome. Pekerjaan sama dengan di HP.'},
+  {i:'wave',t:'Sub-DAS lebih teliti',p:'L, Lc, dan kemiringan diukur per sub-DAS dari DEM atau sungai.'},
+  {i:'map',t:'Peta dasar Globe 3D',p:'Pilih Sentinel-2, citra atau topografi Esri, OpenStreetMap, atau OpenTopoMap.'},
+  {i:'lock',t:'Kunci otomatis bisa diatur',p:'Di Setelan: 10 detik sampai 15 menit, atau mati.'},
+  {i:'star',t:'Lebih cepat dibuka',p:'Aplikasi dan website terbuka lebih cepat.'},
+  {i:'doc',t:'Readme diperbarui',p:'Langkah, rumus, dan istilah sesuai fitur terbaru.'}]},
+ {id:'2026-12-14h',items:[
+  {i:'globe',t:'Globe 3D',p:'Batas DAS, sub-DAS, sungai, dan titik GPM tampil di bumi 3D dengan relief medan. Tiap lapisan bisa dinyalakan/dimatikan dan punya tombol Zoom ke lapisan.'}]},
+ {id:'2026-12-14g',items:[
+  {i:'check',t:'Cek kewajaran hidrograf',p:'Kecepatan aliran L/tc, langkah waktu terhadap lag, keseimbangan volume, urutan Q100 dan PMF, serta banding dengan debit harian AWLR.'}]},
+ {id:'2026-12-14f',items:[
+  {i:'wave',t:'Metode pembanding SNI 2415:2016',p:'Melchior, Der Weduwen, Haspers, dan Jepang untuk DAS kecil, serta MAF dan Growth Factor IOH untuk Jawa dan Sumatera, di tab Analisis lanjutan.'}]},
+ {id:'2026-12-14e',items:[
+  {i:'chart',t:'Uji data hujan sesuai Modul BTB 2022',p:'Korelasi serial r1, pilihan membuang HHMT di bawah 50 mm sebelum uji, distribusi Pearson III dan Log Normal 3 parameter, serta r bulanan stasiun terhadap GPM.'}]},
+ {id:'2026-12-14d',items:[
+  {i:'check',t:'Cek PMF dan banjir desain bendungan',p:'Kurva Creager C20–C150 untuk menilai kewajaran PMF, banjir desain menurut SNI 3432:2020, kapasitas pelimpah, dan tinggi jagaan H1, H2, H3.'}]},
+ {id:'2026-12-14c',items:[
+  {i:'wave',t:'Aliran dasar Recession dan RSR',p:'Aliran dasar menyusut eksponensial seperti HEC-HMS (Modul BTB 2022 bab 5), lengkap dengan tambahan volumenya, serta RSR dan kelas kinerja tabel 6.1 di kalibrasi.'}]},
+ {id:'2026-12-14b',items:[
+  {i:'map',t:'Parameter DAS sesuai Modul BTB 2022',p:'Rasio abstraksi awal λ, batas AWC, % kedap air, tabel CN Indonesia, serta waktu konsentrasi Kerby dan kecepatan NRCS.'}]},
+ {id:'2026-12-14',items:[
+  {i:'wave',t:'Dua pasangan metode banjir',p:'Debit banjir SCS-CN + HSS SCS dibandingkan dengan Green-Ampt + HSS Snyder di tab Hidrograf, lengkap dengan isian HEC-HMS.'}]},
+ {id:'2026-12-13',items:[
+  {i:'rain',t:'Hujan rencana sesuai Modul BTB 2022',p:'Pola PSA-007 (termasuk 48 dan 72 jam), reduksi durasi WMO, cek rasio R100/R2, dan saran durasi menurut luas DAS.'}]},
+ {id:'2026-12-09c',items:[
+  {i:'rain',t:'Perkiraan debit musim hujan 2026/2027',p:'Debit bulanan musim mendatang dari prediksi musim BMKG (699 Zona Musim seluruh Indonesia) di tab Debit andalan.'}]},
+ {id:'2026-12-09b',items:[
+  {i:'wave',t:'HSS Gama I',p:'Pembanding debit banjir dengan HSS Gama I (Sri Harto) di tab Hidrograf.'}]},
+ {id:'2026-12-09',items:[
+  {i:'save',t:'Pekerjaan baru: pilih data awal',p:'Mulai kosong dengan data Anda sendiri, atau pakai data contoh DAS Way Apu untuk belajar.'}]},
+ {id:'2026-12-08c',items:[
+  {i:'chat',t:'Ruang chat',p:'Ngobrol bebas dengan semua pengguna. Tekan tahan 2 detik pada pesan untuk melihat profil atau pesan pribadi.'},
+  {i:'wave',t:'Ct dan Cp tanpa data terukur (GIUH)',p:'Perkiraan Ct dan Cp Snyder dari bentuk jaringan sungai, untuk DAS tanpa data debit.'}]},
+ {id:'2026-12-08b',items:[
+  {i:'rain',t:'Nama baru: Hidrologi Nusantara',p:'Aplikasi yang sama dengan nama dan logo baru. Semua pekerjaan dan setelan tetap tersimpan.'}]},
+ {id:'2026-12-08',items:[
+  {i:'globe',t:'Ruang publikasi dan pekerjaan bersama',p:'Bandingkan hasil antar-DAS, kerja 2–4 orang, dan diskusi grup.'},
+  {i:'check',t:'Pilihan "Setara HEC-HMS"',p:'Untuk HSS SCS dan Snyder; bawaan tetap cara aplikasi.'},
+  {i:'doc',t:'Isian HEC-HMS',p:'Nilai siap ketik dan unduhan Excel untuk menjalankan ulang di HEC-HMS.'},
+  {i:'chart',t:'Excel analisa berumus',p:'Kini juga uji data, koreksi bias, debit andalan, dan NRECA.'}]}]};
+})();

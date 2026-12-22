@@ -1,0 +1,78 @@
+// (berkas analisa_45_subdas: subtab Karakteristik DAS tab 3, wajib sub-DAS, hidrograf desain model sub-DAS, bagi sub-DAS otomatis, Des 2026)
+Batas Sub-DAS	Sub-basin boundary	子流域边界	小流域境界
+Sungai dan DEM	River and DEM	河流与 DEM	河川と DEM
+# sub-DAS · # km²	# sub-basins · # km²	# 个子流域 · # km²	# 小流域 · # km²
+CN # · # sub-DAS tanpa peta	CN # · # sub-basins without map	CN # · # 个子流域无地图	CN # · # 小流域は地図なし
+CN #–# · # sub-DAS tanpa peta	CN #–# · # sub-basins without map	CN #–# · # 个子流域无地图	CN #–# · # 小流域は地図なし
+CN # per sub-DAS	CN # per sub-basin	CN #（按子流域）	CN #（小流域ごと）
+CN #–# per sub-DAS	CN #–# per sub-basin	CN #–#（按子流域）	CN #–#（小流域ごと）
+CN # (DAS utuh)	CN # (lumped catchment)	CN #（整体流域）	CN #（流域全体）
+A # km² · model sub-DAS	A # km² · sub-basin model	A # km² · 子流域模型	A # km² · 小流域モデル
+A # km² · DAS utuh	A # km² · lumped catchment	A # km² · 整体流域	A # km² · 流域全体
+# poligon: wajib dibagi	# polygon: must be divided	# 个多边形：必须划分	# ポリゴン：分割が必要
+belum ada batas	no boundary yet	尚无边界	境界なし
+belum dihitung	not computed yet	尚未计算	未計算
+Batas DAS dan sub-DAS otomatis dari DEM	Automatic catchment and sub-basin boundaries from DEM	由 DEM 自动生成流域与子流域边界	DEM による流域・小流域境界の自動作成
+Hasil hanya pratinjau sampai Anda menekan "Pakai".	The result is only a preview until you press "Use".	在按下“使用”之前，结果仅为预览。	「使用」を押すまで結果はプレビューのみです。
+Ukuran sub-DAS	Sub-basin size	子流域大小	小流域の大きさ
+Kecil (alur dari #% luas DAS)	Small (streams from #% of catchment area)	小（河道起始于流域面积的 #%）	小（流路は流域面積の #% から）
+Sedang (#%)	Medium (#%)	中（#%）	中（#%）
+Besar (#%)	Large (#%)	大（#%）	大（#%）
+Wajib sub-DAS agar CN dan tc tiap bagian terwakili	Sub-basins are required so that the CN and tc of each part are represented	必须划分子流域，以反映各部分的 CN 和 tc	各部分の CN と tc を反映するため小流域分割が必要
+Pakai dan bagi jadi sub-DAS	Use and divide into sub-basins	使用并划分为子流域	使用して小流域に分割
+Pakai tanpa dibagi	Use without dividing	使用但不划分	分割せずに使用
+DAS dibagi menjadi # sub-DAS (ambang alur # km²).	The catchment was divided into # sub-basins (stream threshold # km²).	流域已划分为 # 个子流域（河道阈值 # km²）。	流域を # 小流域に分割しました（流路閾値 # km²）。
+DAS dibagi menjadi # sub-DAS (ambang alur # km²). Tekan Kirim A, L, Lc di Analisis DAS agar Parameter DAS ikut berubah.	The catchment was divided into # sub-basins (stream threshold # km²). Press Send A, L, Lc in Catchment analysis so the catchment parameters follow.	流域已划分为 # 个子流域（河道阈值 # km²）。请在流域分析中点击“发送 A、L、Lc”，使流域参数随之更新。	流域を # 小流域に分割しました（流路閾値 # km²）。流域解析で「A、L、Lc を送る」を押すと流域パラメータも更新されます。
+DAS terlalu kecil untuk dibagi dengan ukuran ini. Pilih ukuran sub-DAS lebih kecil.	The catchment is too small to divide at this size. Choose a smaller sub-basin size.	按此大小流域太小，无法划分。请选择更小的子流域大小。	この大きさでは流域が小さすぎて分割できません。より小さい小流域サイズを選んでください。
+Buat ulang batas DAS dulu, lalu bagi.	Delineate the catchment again first, then divide.	请先重新生成流域边界，再进行划分。	先に流域境界を作り直してから分割してください。
+CN dipakai per sub-DAS	CN used per sub-basin	按子流域使用的 CN	小流域ごとに使用する CN
+(AMC II; hujan efektif dihitung di tiap sub-DAS).	(AMC II; effective rainfall is computed in each sub-basin).	（AMC II；有效降雨在每个子流域分别计算）。	（AMC II；有効雨量は小流域ごとに計算）。
+# sub-DAS belum punya CN dari peta tutupan lahan dan memakai CN DAS # [data perlu dilengkapi].	# sub-basins have no CN from a land cover map yet and use the catchment CN # [data to be completed].	# 个子流域尚无土地覆盖图的 CN，暂用流域 CN # [需补充数据]。	# 小流域は土地被覆図の CN がなく流域 CN # を使用 [データ要補完]。
+Sumber	Source	来源	出典
+CN DAS	Catchment CN	流域 CN	流域 CN
+peta	map	地图	地図
+diubah	edited	已修改	変更済み
+CN tiap sub-DAS dapat diubah di	The CN of each sub-basin can be edited in	各子流域的 CN 可在此修改：	各小流域の CN は次で変更できます：
+Model sub-DAS	Sub-basin model	子流域模型	小流域モデル
+Qp desain tab 5 memakai model sub-DAS:	The design Qp in tab 5 uses the sub-basin model:	第 5 步的设计 Qp 采用子流域模型：	タブ 5 の設計 Qp は小流域モデルを使用：
+# sub-DAS, CN #–#, penelusuran Muskingum, kecepatan banjir v # m/s.	# sub-basins, CN #–#, Muskingum routing, flood velocity v # m/s.	# 个子流域，CN #–#，Muskingum 演算，洪水流速 v # m/s。	# 小流域、CN #–#、Muskingum 追跡、洪水流速 v # m/s。
+# sub-DAS, CN #–#, penelusuran Muskingum-Cunge.	# sub-basins, CN #–#, Muskingum-Cunge routing.	# 个子流域，CN #–#，Muskingum-Cunge 演算。	# 小流域、CN #–#、Muskingum-Cunge 追跡。
+Nilai DAS utuh di bawah dipakai untuk pembanding lumped; Ct, Cp, n, λ, dan pola hujan berlaku untuk semua sub-DAS.	The lumped catchment values below are used for the lumped comparison; Ct, Cp, n, λ and the rainfall pattern apply to all sub-basins.	下方整体流域数值用于整体（lumped）对比；Ct、Cp、n、λ 和雨型适用于所有子流域。	下の流域全体の値は一括（lumped）比較に使用；Ct、Cp、n、λ と降雨パターンは全小流域に適用。
+v belum dikalibrasi dengan debit terukur [data perlu dilengkapi].	v is not yet calibrated against measured discharge [data to be completed].	v 尚未用实测流量率定 [需补充数据]。	v は実測流量で未校正 [データ要補完]。
+Ubah per sub-DAS di	Edit per sub-basin in	按子流域修改：	小流域ごとに変更：
+Wajib sub-DAS.	Sub-basins are required.	必须划分子流域。	小流域分割が必要です。
+Batas DAS masih satu poligon.	The catchment boundary is still a single polygon.	流域边界仍为单个多边形。	流域境界はまだ 1 つのポリゴンです。
+Hujan efektif, tc, dan debit dihitung per sub-DAS agar beda CN dan jarak tiap bagian DAS terwakili.	Effective rainfall, tc and discharge are computed per sub-basin so that differences in CN and distance across the catchment are represented.	有效降雨、tc 和流量按子流域计算，以反映流域各部分 CN 与距离的差异。	有効雨量、tc、流量を小流域ごとに計算し、流域各部の CN と距離の違いを反映します。
+Impor KML/KMZ sub-DAS di #, atau bagi otomatis dari DEM.	Import a sub-basin KML/KMZ in #, or divide automatically from the DEM.	在 # 导入子流域 KML/KMZ，或由 DEM 自动划分。	# で小流域 KML/KMZ を読み込むか、DEM から自動分割します。
+Bagi otomatis jadi sub-DAS	Divide automatically into sub-basins	自动划分为子流域	小流域に自動分割
+CN masih satu nilai untuk DAS utuh (#). Bagi DAS jadi sub-DAS (subtab Batas Sub-DAS) agar CN dihitung per sub-DAS.	CN is still a single value for the whole catchment (#). Divide the catchment into sub-basins (Sub-basin boundary subtab) so that CN is computed per sub-basin.	CN 仍为整个流域的单一值（#）。请将流域划分为子流域（“子流域边界”子页），以便按子流域计算 CN。	CN はまだ流域全体で 1 つの値です（#）。流域を小流域に分割すると（小流域境界サブタブ）、CN が小流域ごとに計算されます。
+Qp desain masih dihitung sebagai DAS utuh karena DAS belum dibagi sub-DAS.	The design Qp is still computed for the lumped catchment because it has not been divided into sub-basins.	由于流域尚未划分子流域，设计 Qp 仍按整体流域计算。	流域が小流域に分割されていないため、設計 Qp は流域全体で計算されています。
+DAS belum dibagi sub-DAS.	The catchment has not been divided into sub-basins.	流域尚未划分子流域。	流域はまだ小流域に分割されていません。
+Hasil masih dihitung sebagai DAS utuh (# poligon), sehingga beda CN, tc, dan jarak tiap bagian DAS tidak terwakili. [data perlu dilengkapi] Bagi DAS di	Results are still computed for the lumped catchment (# polygon), so differences in CN, tc and distance across the catchment are not represented. [data to be completed] Divide the catchment in	结果仍按整体流域（# 个多边形）计算，无法反映流域各部分 CN、tc 与距离的差异。[需补充数据] 请在此划分流域：	結果はまだ流域全体（# ポリゴン）で計算されており、流域各部の CN、tc、距離の違いが反映されていません。[データ要補完] 流域の分割：
+Hasil masih dihitung sebagai DAS utuh (tanpa batas sub-DAS), sehingga beda CN, tc, dan jarak tiap bagian DAS tidak terwakili. [data perlu dilengkapi] Bagi DAS di	Results are still computed for the lumped catchment (no sub-basin boundary), so differences in CN, tc and distance across the catchment are not represented. [data to be completed] Divide the catchment in	结果仍按整体流域（无子流域边界）计算，无法反映流域各部分 CN、tc 与距离的差异。[需补充数据] 请在此划分流域：	結果はまだ流域全体（小流域境界なし）で計算されており、流域各部の CN、tc、距離の違いが反映されていません。[データ要補完] 流域の分割：
+Model sub-DAS: # sub-DAS, # km².	Sub-basin model: # sub-basins, # km².	子流域模型：# 个子流域，# km²。	小流域モデル：# 小流域、# km²。
+Hujan efektif dihitung per sub-DAS dengan CN masing-masing (CN #–#), hidrograf tiap sub-DAS ditelusuri Muskingum (v # m/s) ke titik tinjau lalu dijumlahkan.	Effective rainfall is computed per sub-basin with its own CN (CN #–#); each sub-basin hydrograph is routed by Muskingum (v # m/s) to the outlet and summed.	有效降雨按各子流域自身的 CN（CN #–#）计算，各子流域过程线经 Muskingum 演算（v # m/s）至控制断面后叠加。	有効雨量は各小流域の CN（CN #–#）で計算し、各小流域のハイドログラフを Muskingum（v # m/s）で地点まで追跡して合計します。
+Hujan efektif dihitung per sub-DAS dengan CN masing-masing (CN #–#), hidrograf tiap sub-DAS ditelusuri Muskingum-Cunge ke titik tinjau lalu dijumlahkan.	Effective rainfall is computed per sub-basin with its own CN (CN #–#); each sub-basin hydrograph is routed by Muskingum-Cunge to the outlet and summed.	有效降雨按各子流域自身的 CN（CN #–#）计算，各子流域过程线经 Muskingum-Cunge 演算至控制断面后叠加。	有効雨量は各小流域の CN（CN #–#）で計算し、各小流域のハイドログラフを Muskingum-Cunge で地点まで追跡して合計します。
+Pembanding DAS utuh (lumped)	Lumped catchment comparison	整体流域（lumped）对比	流域全体（lumped）との比較
+Qp DAS utuh, CN rata-rata #: SCS # · Snyder # · ITB-1 # · Nakayasu # m³/s.	Lumped Qp, average CN #: SCS # · Snyder # · ITB-1 # · Nakayasu # m³/s.	整体流域 Qp，平均 CN #：SCS # · Snyder # · ITB-1 # · Nakayasu # m³/s。	流域全体の Qp、平均 CN #：SCS # · Snyder # · ITB-1 # · Nakayasu # m³/s。
+Qp DAS utuh, CN rata-rata #: SCS # · Snyder # · ITB-2 # · Nakayasu # m³/s.	Lumped Qp, average CN #: SCS # · Snyder # · ITB-2 # · Nakayasu # m³/s.	整体流域 Qp，平均 CN #：SCS # · Snyder # · ITB-2 # · Nakayasu # m³/s。	流域全体の Qp、平均 CN #：SCS # · Snyder # · ITB-2 # · Nakayasu # m³/s。
+Hujan efektif rata-rata sub-DAS # mm, DAS utuh # mm (#%).	Average sub-basin effective rainfall # mm, lumped catchment # mm (#%).	子流域平均有效降雨 # mm，整体流域 # mm（#%）。	小流域平均の有効雨量 # mm、流域全体 # mm（#%）。
+Hujan efektif rata-rata sub-DAS # mm, DAS utuh # mm (+#%).	Average sub-basin effective rainfall # mm, lumped catchment # mm (+#%).	子流域平均有效降雨 # mm，整体流域 # mm（+#%）。	小流域平均の有効雨量 # mm、流域全体 # mm（+#%）。
+Hujan efektif rata-rata sub-DAS # mm, DAS utuh # mm.	Average sub-basin effective rainfall # mm, lumped catchment # mm.	子流域平均有效降雨 # mm，整体流域 # mm。	小流域平均の有効雨量 # mm、流域全体 # mm。
+Sebagian sub-DAS belum punya CN dari peta tutupan lahan dan memakai CN DAS [data perlu dilengkapi].	Some sub-basins have no CN from a land cover map yet and use the catchment CN [data to be completed].	部分子流域尚无土地覆盖图的 CN，暂用流域 CN [需补充数据]。	一部の小流域は土地被覆図の CN がなく流域 CN を使用 [データ要補完]。
+Hujan efektif dan Qp dari model sub-DAS (CN tiap sub-DAS); kolom CN = CN rata-rata DAS.	Effective rainfall and Qp from the sub-basin model (CN of each sub-basin); CN column = average catchment CN.	有效降雨和 Qp 来自子流域模型（各子流域 CN）；CN 列 = 流域平均 CN。	有効雨量と Qp は小流域モデル（各小流域の CN）による；CN 列 = 流域平均 CN。
+Parameter HSS di tabel bawah adalah nilai DAS utuh; parameter tiap sub-DAS ada di	The unit hydrograph parameters in the table below are lumped catchment values; the parameters of each sub-basin are in	下表中的单位线参数为整体流域数值；各子流域参数见	下表の単位図パラメータは流域全体の値です；各小流域のパラメータは次にあります：
+Model sub-DAS tidak dipakai:	Sub-basin model not used:	未使用子流域模型：	小流域モデルは未使用：
+luas DAS di Parameter DAS (# km²) berbeda lebih dari #% dari jumlah luas sub-DAS yang ikut dihitung (# km²).	the catchment area in Catchment parameters (# km²) differs by more than #% from the total area of the included sub-basins (# km²).	流域参数中的流域面积（#1 km²）与参与计算的子流域总面积（#3 km²）相差超过 #2%。	流域パラメータの流域面積（#1 km²）が計算に含める小流域の合計面積（#3 km²）と #2% 以上異なります。
+Hasil di bawah dihitung sebagai DAS utuh.	The results below are computed for the lumped catchment.	下方结果按整体流域计算。	以下の結果は流域全体として計算しています。
+Samakan luas DAS, atau atur sub-DAS yang ikut dihitung di	Make the catchment area match, or set the included sub-basins in	请统一流域面积，或在此设置参与计算的子流域：	流域面積を合わせるか、計算に含める小流域を次で設定：
+# sub-DAS, CN #, penelusuran Muskingum, kecepatan banjir v # m/s.	# sub-basins, CN #, Muskingum routing, flood velocity v # m/s.	# 个子流域，CN #，Muskingum 演算，洪水流速 v # m/s。	# 小流域、CN #、Muskingum 追跡、洪水流速 v # m/s。
+# sub-DAS, CN #, penelusuran Muskingum-Cunge.	# sub-basins, CN #, Muskingum-Cunge routing.	# 个子流域，CN #，Muskingum-Cunge 演算。	# 小流域、CN #、Muskingum-Cunge 追跡。
+Hujan efektif dihitung per sub-DAS dengan CN masing-masing (CN #), hidrograf tiap sub-DAS ditelusuri Muskingum (v # m/s) ke titik tinjau lalu dijumlahkan.	Effective rainfall is computed per sub-basin with its own CN (CN #); each sub-basin hydrograph is routed by Muskingum (v # m/s) to the outlet and summed.	有效降雨按各子流域自身的 CN（CN #）计算，各子流域过程线经 Muskingum 演算（v # m/s）至控制断面后叠加。	有効雨量は各小流域の CN（CN #）で計算し、各小流域のハイドログラフを Muskingum（v # m/s）で地点まで追跡して合計します。
+Hujan efektif dihitung per sub-DAS dengan CN masing-masing (CN #), hidrograf tiap sub-DAS ditelusuri Muskingum-Cunge ke titik tinjau lalu dijumlahkan.	Effective rainfall is computed per sub-basin with its own CN (CN #); each sub-basin hydrograph is routed by Muskingum-Cunge to the outlet and summed.	有效降雨按各子流域自身的 CN（CN #）计算，各子流域过程线经 Muskingum-Cunge 演算至控制断面后叠加。	有効雨量は各小流域の CN（CN #）で計算し、各小流域のハイドログラフを Muskingum-Cunge で地点まで追跡して合計します。
+// Batas DAS dan Batas sub-DAS dipisah jadi dua lapisan peta/layout (Des 2026)
+Batas DAS	Catchment boundary	流域边界	流域境界
+Batas sub-DAS	Sub-catchment boundary	子流域边界	サブ流域境界
+Batas sub-DAS (# sub-DAS)	Sub-catchment boundary (# sub-catchments)	子流域边界（# 个子流域）	サブ流域境界（# サブ流域）
+Zoom ke Batas DAS	Zoom to catchment boundary	缩放至流域边界	流域境界にズーム
+Zoom ke Batas sub-DAS	Zoom to sub-catchment boundary	缩放至子流域边界	サブ流域境界にズーム

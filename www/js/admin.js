@@ -1,0 +1,84 @@
+// ===== Superadmin (penyusun aplikasi) =====
+// Status admin = dokumen admin/{uid} yang hanya bisa dibuat dari Firebase Console (firestore.rules).
+// Admin bisa: melihat jumlah pengguna/publikasi, daftar akun (nama, email, nomor WA),
+// menghapus publikasi atau komentar yang tidak pantas (tombol Hapus di Ruang publikasi),
+// dan memblokir akun (blokir/{uid}: akun itu ditolak di semua koleksi; data tidak dihapus).
+// Isi pekerjaan pribadi dan chat privat tetap tidak bisa dibaca admin.
+import {doc,getDoc,getDocs,setDoc,deleteDoc,serverTimestamp,collection,query,limit,getCountFromServer} from '../lib/firebase/firebase-firestore.js';
+
+const T=(s,v)=>window.T?window.T(s,v):s,L=()=>window.HidroI18n?HidroI18n.locale():'id-ID';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C=()=>window.HidroCloud,db=()=>C().db(),me=()=>C()&&C().user&&C().user();
+const SVG=(d,w)=>`<svg viewBox="0 0 24 24" width="${w||20}" height="${w||20}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const sheet=h=>window.HidroUI&&HidroUI.sheet&&HidroUI.sheet(h);
+const IC='<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/>';
+const MAKS=500;
+
+let aktif=false,cekUid=null,akun=null,cari='',BLK=null;
+async function cek(paksa){const u=me();if(!u){aktif=false;cekUid=null;akun=null;return}if(cekUid===u.uid&&!paksa)return;cekUid=u.uid;
+ try{const d=await getDoc(doc(db(),'admin',u.uid));if(me()&&me().uid===u.uid)aktif=d.exists()}catch(_){aktif=false}
+ if(aktif)document.dispatchEvent(new Event('hidro-profil'))}
+document.addEventListener('hidro-akun',()=>{cekUid=null;aktif=false;akun=null;BLK=null;setTimeout(cek,300)});
+
+const ms=t=>t&&t.toMillis?t.toMillis():0;
+const tgl=t=>{const m=ms(t);return m?new Date(m).toLocaleDateString(L(),{day:'numeric',month:'short',year:'numeric'}):''};
+const waLink=n=>'https://wa.me/'+String(n||'').replace(/\D/g,'');
+
+function menu(){return aktif?`<button type="button" class="shi mi" data-adm="buka"><i class="mic">${SVG(IC,20)}</i><span class="mtx"><b>${T('Panel admin')}</b><span>${T('Pengguna, nomor WA, blokir akun, dan moderasi publikasi')}</span></span></button>`:''}
+
+function baris(a){if(a.dihapus)return `<div class="trow adr adx"><span class="tav">${esc(String(a.nama||a.email||'?').trim()[0]||'?').toUpperCase()}</span><span class="ttx"><b>${esc(a.nama||T('(tanpa nama)'))} <span class="adbd">${T('Akun dihapus')}</span></b><small>${esc(a.email||'')}</small>
+ <small>${T('Dihapus {t}',{t:tgl(a.dihapus)})}${a.dibuat?' · '+T('Daftar {t}',{t:tgl(a.dibuat)}):''}</small></span></div>`;
+ const bk=BLK&&BLK[a.id];
+ return `<div class="trow adr${bk?' adbl':''}"><span class="tav">${esc(String(a.nama||a.email||'?').trim()[0]||'?').toUpperCase()}</span><span class="ttx"><b>${esc(a.nama||T('(tanpa nama)'))}${bk?` <span class="adbd">${T('Diblokir')}</span>`:''}</b><small>${esc(a.email||'')}</small>
+ ${bk?`<small class="adal">${T('Alasan: {a}',{a:esc(bk.alasan||'')})}${bk.at?' · '+tgl(bk.at):''}</small>`:''}
+ <small>${a.wa?`<a href="${waLink(a.wa)}" data-luar="1" class="ablk">${esc(a.wa)}</a>`:T('Nomor WA belum diisi')}${a.dibuat?' · '+T('Daftar {t}',{t:tgl(a.dibuat)}):''}</small></span>
+ ${a.id!==me().uid?`<span class="adbt">${window.HidroPesan&&!bk?`<button type="button" class="tbs" data-adm="dm" data-u="${esc(a.id)}" data-n="${esc(a.nama||a.email||'')}">${T('Chat')}</button>`:''}
+ <button type="button" class="tbs ${bk?'adub':'adbk'}" data-adm="${bk?'unblok':'blok'}" data-u="${esc(a.id)}">${bk?T('Buka blokir'):T('Blokir')}</button></span>`:''}</div>`}
+
+function render(st){const el=document.getElementById('admv');if(!el)return;
+ const q=cari.trim().toLowerCase(),qd=q.replace(/\D/g,'').replace(/^0/,'62'),L2=(akun||[]).filter(a=>!q||[a.nama,a.email].some(v=>String(v||'').toLowerCase().includes(q))||qd.length>=3&&String(a.wa||'').replace(/\D/g,'').includes(qd));
+ el.innerHTML=`<div class="adst"><div><b>${Array.isArray(akun)&&typeof st.pengguna==='number'?st.pengguna-akun.filter(a=>a.dihapus||BLK&&BLK[a.id]).length:(st.pengguna??'…')}</b><span>${T('Pengguna aktif')}</span></div><div><b>${st.publik??'…'}</b><span>${T('Publikasi')}</span></div><div><b>${st.tim??'…'}</b><span>${T('Grup kerja')}</span></div><div class="adsx"><b>${Array.isArray(akun)?akun.filter(a=>a.dihapus).length:'…'}</b><span>${T('Akun dihapus')}</span></div><div class="adsx adsb"><b>${BLK?Object.keys(BLK).length:'…'}</b><span>${T('Diblokir')}</span></div></div>
+ <input id="adcari" type="search" placeholder="${T('Cari nama, email, atau nomor WA')}" value="${esc(cari)}">
+ ${akun===null?`<div class="skl skh"><i></i><i></i><i></i></div>`:akun===false?`<p class="tsm er">${T('Daftar pengguna tidak bisa dimuat. Pastikan aturan Firestore terbaru sudah ditempel.')}</p>`:`<div class="tsec">${L2.map(baris).join('')||`<p class="tsm">${T('Tidak ada yang cocok.')}</p>`}</div>`}
+ <p class="tsm">${T('Hapus publikasi atau komentar yang tidak pantas langsung dari Ruang publikasi: sebagai admin, tombol Hapus muncul di semua publikasi.')}</p>`;
+ const c=document.getElementById('adcari');if(c&&st.fokus){c.focus();c.setSelectionRange(c.value.length,c.value.length)}}
+
+let ST={};
+async function buka(){if(!aktif)return;ST={};
+ sheet(`<h3 class="mhd">${T('Panel admin')}</h3><div id="admv"></div>`);render(ST);
+ const hit=async n=>{try{return (await getCountFromServer(collection(db(),n))).data().count}catch(_){return '–'}};
+ Promise.all([hit('users'),hit('publik'),hit('tim')]).then(([a,b,c])=>{ST={pengguna:a,publik:b,tim:c};render(ST)});
+ if(akun===null||akun===false){try{const s=await getDocs(query(collection(db(),'users'),limit(MAKS)));akun=[];s.forEach(d=>{const x=d.data();akun.push({id:d.id,nama:x.nama||'',email:x.email||'',wa:x.wa||'',dibuat:x.dibuat||null,dihapus:x.dihapus||null})});
+  akun.sort((a,b)=>ms(b.dibuat)-ms(a.dibuat)||String(a.nama).localeCompare(String(b.nama)))}catch(_){akun=false}}
+ if(BLK===null){try{const s=await getDocs(collection(db(),'blokir'));BLK={};s.forEach(d=>{BLK[d.id]=d.data()})}catch(_){BLK={}}}
+ render(ST)}
+
+// ---------- blokir akun ----------
+const cari1=id=>(akun||[]).find(a=>a.id===id)||{id};
+function blokSheet(id){const a=cari1(id);
+ sheet(`<h3 class="mhd akmr">${T('Blokir akun?')}</h3><div class="akx"><p class="aktx"><b>${esc(a.nama||T('(tanpa nama)'))}</b><br><small>${esc(a.email||'')}</small></p>
+ <p class="aktx tsm">${T('Akun ini tidak bisa lagi membuka pekerjaan cloud, publikasi, grup kerja, dan chat. Saat membuka aplikasi, pemiliknya melihat alasan di bawah. Data akun tidak dihapus dan blokir bisa dibuka kapan saja.')}</p>
+ <label class="pfl">${T('Alasan (wajib, terlihat oleh pemilik akun)')}<textarea id="adal" maxlength="300" rows="3"></textarea></label>
+ <div id="admsg" class="pfmsg" role="status"></div><div class="akbt"><button type="button" class="akno" data-adm="buka">${T('Batal')}</button><button type="button" class="akhp" data-adm="blokok" data-u="${esc(id)}" disabled>${T('Blokir akun')}</button></div></div>`)}
+function unblokSheet(id){const a=cari1(id),bk=(BLK||{})[id]||{};
+ sheet(`<h3 class="mhd">${T('Buka blokir?')}</h3><div class="akx"><p class="aktx"><b>${esc(a.nama||T('(tanpa nama)'))}</b><br><small>${esc(a.email||'')}</small></p>
+ ${bk.alasan?`<p class="aktx tsm">${T('Alasan: {a}',{a:esc(bk.alasan)})}</p>`:''}<p class="aktx tsm">${T('Akun ini bisa memakai semua fitur lagi setelah membuka ulang aplikasi.')}</p>
+ <div id="admsg" class="pfmsg" role="status"></div><div class="akbt"><button type="button" class="akno" data-adm="buka">${T('Batal')}</button><button type="button" class="pfsv" data-adm="unblokok" data-u="${esc(id)}">${T('Buka blokir')}</button></div></div>`)}
+const amsg=(x,ok)=>{const el=document.getElementById('admsg');if(el){el.className='pfmsg'+(ok?' ok':'');el.textContent=x}};
+async function blokir(id,b){const al=(document.getElementById('adal').value||'').trim().replace(/\s+/g,' '),a=cari1(id);if(al.length<5)return amsg(T('Alasan minimal 5 karakter.'));
+ b.disabled=true;amsg(T('Memblokir…'),1);
+ try{await setDoc(doc(db(),'blokir',id),{alasan:al,oleh:me().uid,at:serverTimestamp(),nama:String(a.nama||'').slice(0,80),email:String(a.email||'').slice(0,120)});
+  BLK=BLK||{};BLK[id]={alasan:al,at:{toMillis:()=>Date.now()}};buka()}
+ catch(e){b.disabled=false;amsg(e&&e.code==='permission-denied'?T('Akun ini tidak bisa diblokir (admin, atau aturan Firestore terbaru belum ditempel).'):T('Gagal memblokir. Periksa koneksi lalu coba lagi.'))}}
+async function unblokir(id,b){b.disabled=true;amsg(T('Membuka blokir…'),1);
+ try{await deleteDoc(doc(db(),'blokir',id));if(BLK)delete BLK[id];buka()}catch(e){b.disabled=false;amsg(T('Gagal membuka blokir. Periksa koneksi lalu coba lagi.'))}}
+document.addEventListener('input',e=>{if(e.target.id!=='adal')return;const b=document.querySelector('[data-adm="blokok"]');if(b)b.disabled=e.target.value.trim().length<5});
+
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-adm]');if(!b)return;
+ if(b.dataset.adm==='buka')return buka();
+ if(b.dataset.adm==='blok')return blokSheet(b.dataset.u);if(b.dataset.adm==='unblok')return unblokSheet(b.dataset.u);
+ if(b.dataset.adm==='blokok')return blokir(b.dataset.u,b);if(b.dataset.adm==='unblokok')return unblokir(b.dataset.u,b);
+ if(b.dataset.adm==='dm'&&window.HidroPesan)HidroPesan.buka(b.dataset.u,b.dataset.n)});
+document.addEventListener('input',e=>{if(e.target.id!=='adcari')return;cari=e.target.value;render(Object.assign({},ST,{fokus:1}))});
+
+window.HidroAdmin={aktif:()=>aktif,menu,buka,cek};

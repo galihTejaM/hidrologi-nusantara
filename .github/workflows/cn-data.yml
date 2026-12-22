@@ -1,0 +1,53 @@
+name: Bangun ubin HSG (CN otomatis)
+
+# Mengunduh HYSOGs250m (NASA ORNL DAAC, perlu akun Earthdata gratis) sekali saja,
+# memotongnya per 1 derajat untuk Indonesia, lalu menyimpan hasilnya ke cn-data/hsg di cabang yang sama.
+# Jalan bila tools/cn-data/** berubah atau dijalankan manual. Tanpa secret EARTHDATA_TOKEN langkah dilewati.
+on:
+  push:
+    paths: ["tools/cn-data/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  hsg:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unduh HYSOGs250m dengan token Earthdata
+        id: unduh
+        env:
+          TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "Secret EARTHDATA_TOKEN belum diisi, langkah dilewati."; echo "ada=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ -f cn-data/indeks.json ] && grep -q '"hsg"' cn-data/indeks.json && [ "$(ls cn-data/hsg 2>/dev/null | wc -l)" -gt 50 ]; then echo "Ubin HSG sudah ada."; echo "ada=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          U=https://data.ornldaac.earthdata.nasa.gov/protected/global_soil/Global_Hydrologic_Soil_Group/data/HYSOGs250m.tif
+          curl -fL --retry 4 -H "Authorization: Bearer $TOKEN" -o "$RUNNER_TEMP/HYSOGs250m.tif" "$U" || {
+            echo "Unduh berkas tif gagal, mencoba paket zip"
+            curl -fL --retry 4 -H "Authorization: Bearer $TOKEN" -o "$RUNNER_TEMP/hysogs.zip" https://data.ornldaac.earthdata.nasa.gov/protected/bundle/Global_Hydrologic_Soil_Group_1566.zip
+            unzip -j -o "$RUNNER_TEMP/hysogs.zip" '*HYSOGs250m.tif' -d "$RUNNER_TEMP"
+          }
+          ls -la "$RUNNER_TEMP"/HYSOGs250m.tif
+          sha256sum "$RUNNER_TEMP"/HYSOGs250m.tif
+          echo "ada=1" >> "$GITHUB_OUTPUT"
+
+      - name: Potong per 1 derajat (Indonesia)
+        if: steps.unduh.outputs.ada == '1'
+        run: |
+          pip install -q rasterio numpy
+          python3 tools/cn-data/bangun_cn_data.py --hsg "$RUNNER_TEMP/HYSOGs250m.tif" --keluar cn-data
+          ls cn-data/hsg | wc -l
+          du -sh cn-data/hsg
+
+      - name: Simpan ke cabang
+        if: steps.unduh.outputs.ada == '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cn-data
+          git commit -m "Ubin HSG HYSOGs250m Indonesia untuk CN otomatis (dibangun otomatis)" || exit 0
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

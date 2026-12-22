@@ -1,0 +1,14 @@
+Buang HHMT < # mm sebelum uji (Modul # BTB #)	Drop annual maxima < # mm before testing (BTB Module # #)	检验前剔除 < # mm 的年最大日雨量（BTB 模块 # #）	検定前に年最大日雨量 < # mm を除外（BTB モジュール # #）
+Data tersisa kurang dari # tahun, uji tidak dapat dijalankan.	Fewer than # years remain; the tests cannot be run.	剩余数据少于 # 年，无法进行检验。	残りのデータが # 年未満のため検定できません。
+Dibuang dari uji:	Dropped from tests:	检验中剔除：	検定から除外：
+Analisis frekuensi tetap memakai semua tahun.	Frequency analysis still uses all years.	频率分析仍使用全部年份。	頻度解析は引き続き全年を使用します。
+Ada # tahun dengan HHMT < # mm.	# years have an annual maximum < # mm.	有 # 年的年最大日雨量 < # mm。	年最大日雨量 < # mm の年が # 年あります。
+Tidak ada HHMT < # mm.	No annual maximum is below # mm.	没有 < # mm 的年最大日雨量。	# mm 未満の年最大日雨量はありません。
+Korelasi serial r1 (Box-Jenkins)	Serial correlation r1 (Box-Jenkins)	序列相关 r1（Box-Jenkins）	系列相関 r1（Box-Jenkins）
+Uji tambahan: RAPS, Mann-Kendall, korelasi serial Spearman, Pettitt, SNHT	Additional tests: RAPS, Mann-Kendall, Spearman serial correlation, Pettitt, SNHT	附加检验：RAPS、Mann-Kendall、Spearman 序列相关、Pettitt、SNHT	追加検定：RAPS、Mann-Kendall、Spearman 系列相関、Pettitt、SNHT
+Uji tambahan: RAPS, Mann-Kendall, korelasi serial Spearman, Pettitt, SNHT (ada yang tidak lolos)	Additional tests: RAPS, Mann-Kendall, Spearman serial correlation, Pettitt, SNHT (some failed)	附加检验：RAPS、Mann-Kendall、Spearman 序列相关、Pettitt、SNHT（部分未通过）	追加検定：RAPS、Mann-Kendall、Spearman 系列相関、Pettitt、SNHT（一部不合格）
+r bulanan (Modul #: > #)	monthly r (Module #: > #)	月相关 r（模块 #：> #）	月相関 r（モジュール #：> #）
+r bulanan: korelasi jumlah hujan bulanan stasiun dan GPM (bulan dengan ≥ #% hari berpasangan). Modul # BTB # subbab # menyarankan stasiun dengan r ≤ # tidak dipakai sebagai acuan koreksi.	monthly r: correlation of monthly rainfall totals between gauge and GPM (months with ≥ #% paired days). BTB Module # # section # advises not to use gauges with r ≤ # as the correction reference.	月相关 r：雨量站与 GPM 月降雨总量的相关系数（配对天数 ≥ #% 的月份）。BTB 模块 # # 第 # 节建议 r ≤ # 的雨量站不作为校正参照。	月相関 r：観測所と GPM の月雨量合計の相関（対になる日が ≥ #% の月）。BTB モジュール # # # 節は r ≤ # の観測所を補正の基準にしないよう勧めています。
+r bulanan ≤ #: pertimbangkan untuk tidak dicentang.	monthly r ≤ #: consider unticking.	月相关 r ≤ #：建议取消勾选。	月相関 r ≤ #：チェックを外すことを検討してください。
+Cs > #: terpenuhi	Cs > #: met	Cs > #：满足	Cs > #：適合
+Cs > #: tidak terpenuhi	Cs > #: not met	Cs > #：不满足	Cs > #：不適合

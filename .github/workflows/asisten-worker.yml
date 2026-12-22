@@ -1,0 +1,94 @@
+name: Pasang server Asisten AI (Cloudflare Workers)
+
+# Memasang server/asisten-worker ke akun Cloudflare gratis milik pemilik aplikasi.
+# Rahasia GitHub yang diperlukan (Settings > Secrets and variables > Actions):
+#   CLOUDFLARE_API_TOKEN   token Cloudflare (template "Edit Cloudflare Workers" + Workers AI)
+#   CLOUDFLARE_ACCOUNT_ID  Account ID Cloudflare
+# Kunci Gemini TIDAK disimpan di GitHub: ditempel langsung di Cloudflare
+# (Workers & Pages > asisten-hidrologi > Settings > Variables and Secrets > GEMINI_API_KEY).
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "server/asisten-worker/**"
+      - "www/js/asisten-pengetahuan.js"
+      - ".github/workflows/asisten-worker.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: asisten-worker
+  cancel-in-progress: false
+
+jobs:
+  pasang:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server/asisten-worker
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Periksa rahasia Cloudflare
+        id: cek
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::warning::Rahasia CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID belum diisi. Server tidak dipasang."
+            echo "ada=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "ada=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.cek.outputs.ada == '1'
+        with:
+          node-version: 22
+
+      - name: Pasang dependensi
+        if: steps.cek.outputs.ada == '1'
+        run: npm install --no-audit --no-fund
+
+      - name: Siapkan KV KUOTA (dibuat sekali, lalu dipakai ulang)
+        if: steps.cek.outputs.ada == '1'
+        run: |
+          cari() { npx wrangler kv namespace list 2>/dev/null | node -e '
+            let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{
+              const a=JSON.parse(s.slice(s.search(/^\[/m)));
+              const k=a.find(n=>/(^|-)KUOTA$/.test(n.title));
+              process.stdout.write(k?k.id:"");});'; }
+          ID=$(cari || true)
+          if [ -z "$ID" ]; then
+            npx wrangler kv namespace create KUOTA
+            ID=$(cari)
+          fi
+          [ -n "$ID" ] || { echo "::error::KV KUOTA gagal dibuat"; exit 1; }
+          sed -i "s/GANTI_DENGAN_ID_KV/$ID/" wrangler.toml
+          echo "KV KUOTA: $ID"
+
+      - name: Pasang Worker
+        if: steps.cek.outputs.ada == '1'
+        run: npx wrangler deploy 2>&1 | tee /tmp/pasang.txt
+
+      - name: Alamat server
+        if: steps.cek.outputs.ada == '1'
+        run: |
+          URL=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' /tmp/pasang.txt | head -1)
+          echo "ALAMAT SERVER: $URL"
+          echo "### Alamat server Asisten AI: $URL" >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$URL" ]; then
+            # alamat workers.dev yang baru dibuat butuh beberapa detik sampai aktif
+            for i in $(seq 1 12); do
+              KODE=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$URL/tanya" -H 'Content-Type: application/json' -d '{}')
+              echo "Uji tanpa login (harus 401), percobaan $i: $KODE"
+              [ "$KODE" = "401" ] && break
+              sleep 10
+            done
+            [ "$KODE" = "401" ] || { echo "::error::Server tidak menjawab 401"; exit 1; }
+          fi

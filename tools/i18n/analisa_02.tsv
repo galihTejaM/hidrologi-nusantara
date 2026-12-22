@@ -1,0 +1,108 @@
+// Debit andalan (tab 8), ET0, F.J. Mock, NRECA
+GPM IMERG · HSS SCS-CN · Snyder · ITB · Nakayasu	GPM IMERG · SCS-CN · Snyder · ITB · Nakayasu unit hydrographs	GPM IMERG · SCS-CN · Snyder · ITB · Nakayasu 单位线	GPM IMERG · SCS-CN · Snyder · ITB · 中安 単位図
+GPM #	GPM #	GPM #	GPM #
+Evapotranspirasi potensial (ET0)	Reference evapotranspiration (ET0)	参考蒸散量 (ET0)	基準蒸発散量 (ET0)
+ET0 bulanan untuk neraca air. Penman-Monteith FAO-56 (Allen dkk., #) adalah metode baku; Hargreaves dipakai bila hanya ada data suhu. Lintang #° dan elevasi # m dari DAS (dapat diubah).	Monthly ET0 for the water balance. Penman-Monteith FAO-56 (Allen et al., #) is the standard method; Hargreaves is used when only temperature data exist. Latitude #° and elevation # m from the catchment (editable).	用于水量平衡的月 ET0。Penman-Monteith FAO-56（Allen 等，#）为标准方法；仅有气温资料时使用 Hargreaves。纬度 #°、高程 # m 取自流域（可修改）。	水収支用の月別 ET0。Penman-Monteith FAO-56（Allen ら, #）が標準法で、気温データしかない場合は Hargreaves を使います。緯度 #°、標高 # m は流域から取得（変更可）。
+Penman-Monteith FAO-56	Penman-Monteith FAO-56	Penman-Monteith FAO-56	Penman-Monteith FAO-56
+Isi ET0 manual	Enter ET0 manually	手动输入 ET0	ET0 を手入力
+Lintang (°)	Latitude (°)	纬度 (°)	緯度 (°)
+negatif = lintang selatan	negative = south latitude	负值 = 南纬	負 = 南緯
+Elevasi (m)	Elevation (m)	高程 (m)	標高 (m)
+untuk tekanan udara	for air pressure	用于气压	気圧の計算用
+Nilai iklim awal adalah angka umum daerah tropis dataran rendah, bukan data stasiun. Ganti dengan data klimatologi BMKG terdekat (rata-rata bulanan).	Initial climate values are generic tropical lowland figures, not station data. Replace them with the nearest BMKG climatology (monthly means).	初始气候值为热带低地的一般数值，并非测站资料。请替换为最近的 BMKG 气候资料（月平均）。	初期の気候値は熱帯低地の一般的な値で、観測所データではありません。最寄りの BMKG 気候データ（月平均）に置き換えてください。
+Data iklim	Climate data	气候资料	気候データ
+Suhu rata-rata (°C)	Mean temperature (°C)	平均气温 (°C)	平均気温 (°C)
+Kelembapan relatif (%)	Relative humidity (%)	相对湿度 (%)	相対湿度 (%)
+Kecepatan angin u₂ (m/s)	Wind speed u₂ (m/s)	风速 u₂ (m/s)	風速 u₂ (m/s)
+Penyinaran n/N (%)	Sunshine n/N (%)	日照 n/N (%)	日照率 n/N (%)
+Ra (MJ/m²/hari)	Ra (MJ/m²/day)	Ra (MJ/m²/天)	Ra (MJ/m²/日)
+ET0 (mm/hari)	ET0 (mm/day)	ET0 (mm/天)	ET0 (mm/日)
+Tmaks − Tmin (°C)	Tmax − Tmin (°C)	Tmax − Tmin (°C)	Tmax − Tmin (°C)
+ET0 (mm/hari) isian	ET0 input (mm/day)	ET0 输入 (mm/天)	ET0 入力 (mm/日)
+PM: ET0 = [#Δ(Rn − G) + γ·#/(T + #)·u₂(es − ea)] / [Δ + γ(# + #,34u₂)], G = # (bulanan), Rs = (# + #,5n/N)Ra. Hargreaves: ET0 = #·#,408Ra·(T + #)·√(Tmaks − Tmin).	PM: ET0 = [0.408Δ(Rn − G) + γ·900/(T + 273)·u₂(es − ea)] / [Δ + γ(1 + 0.34u₂)], G = 0 (monthly), Rs = (0.25 + 0.5n/N)Ra. Hargreaves: ET0 = 0.0023·0.408Ra·(T + 17.8)·√(Tmax − Tmin).	PM：ET0 = [0.408Δ(Rn − G) + γ·900/(T + 273)·u₂(es − ea)] / [Δ + γ(1 + 0.34u₂)]，G = 0（按月），Rs = (0.25 + 0.5n/N)Ra。Hargreaves：ET0 = 0.0023·0.408Ra·(T + 17.8)·√(Tmax − Tmin)。	PM：ET0 = [0.408Δ(Rn − G) + γ·900/(T + 273)·u₂(es − ea)] / [Δ + γ(1 + 0.34u₂)]、G = 0（月単位）、Rs = (0.25 + 0.5n/N)Ra。Hargreaves：ET0 = 0.0023·0.408Ra·(T + 17.8)·√(Tmax − Tmin)。
+Debit bulanan F.J. Mock	F.J. Mock monthly discharge	F.J. Mock 月流量	F.J. Mock 月流量
+Debit bulanan NRECA	NRECA monthly discharge	NRECA 月流量	NRECA 月流量
+Hujan bulanan dan jumlah hari hujan (≥ # mm) dari deret hujan wilayah GPM #–#; A = # km². Parameter perlu dikalibrasi dengan debit bulanan teramati bila ada.	Monthly rainfall and number of rain days (≥ # mm) from the GPM areal rainfall series #–#; A = # km². Parameters should be calibrated against observed monthly discharge when available.	月降雨及降雨日数（≥ # mm）取自 GPM 面雨量序列 #–#；A = # km²。如有实测月流量，应据此率定参数。	月雨量と降雨日数（≥ # mm）は GPM 流域平均雨量 #–# から算出、A = # km²。観測月流量があればパラメータをキャリブレーションしてください。
+Hujan bulanan dan jumlah hari hujan (≥ # mm) dari deret hujan wilayah GPM #–# terkoreksi; A = # km². Parameter perlu dikalibrasi dengan debit bulanan teramati bila ada.	Monthly rainfall and number of rain days (≥ # mm) from the corrected GPM areal rainfall series #–#; A = # km². Parameters should be calibrated against observed monthly discharge when available.	月降雨及降雨日数（≥ # mm）取自校正后的 GPM 面雨量序列 #–#；A = # km²。如有实测月流量，应据此率定参数。	月雨量と降雨日数（≥ # mm）は補正後の GPM 流域平均雨量 #–# から算出、A = # km²。観測月流量があればパラメータをキャリブレーションしてください。
+Model neraca air	Water balance model	水量平衡模型	水収支モデル
+keduanya lazim di Indonesia untuk data debit pendek	both are common in Indonesia for short flow records	两者在印尼常用于流量资料较短的情况	どちらも流量記録が短い場合にインドネシアで一般的
+Permukaan terbuka m (%)	Exposed surface m (%)	裸露地表 m (%)	裸地面積率 m (%)
+# hutan; #–# lahan terbuka/erosi; #–# pertanian	# forest; #–# open/eroded land; #–# farmland	# 森林；#–# 裸地/侵蚀地；#–# 农田	# 森林、#–# 裸地・侵食地、#–# 農地
+Koefisien infiltrasi i	Infiltration coefficient i	入渗系数 i	浸透係数 i
+#–#; tanah porus lebih tinggi	#–#; higher for porous soil	#–#；多孔土壤取较高值	#–#、透水性の高い土ほど大きい
+Kapasitas lengas tanah SMC (mm)	Soil moisture capacity SMC (mm)	土壤蓄水容量 SMC (mm)	土壌水分容量 SMC (mm)
+lazim #–# mm	typically #–# mm	一般 #–# mm	通常 #–# mm
+Konstanta resesi k	Recession constant k	退水常数 k	減水定数 k
+#–#; lazim #–#	#–#; typically #–#	#–#；一般 #–#	#–#、通常 #–#
+Tampungan air tanah awal (mm)	Initial groundwater storage (mm)	初始地下水蓄量 (mm)	初期地下水貯留量 (mm)
+kondisi awal Januari tahun pertama	initial condition in January of the first year	第一年一月的初始状态	初年 1 月の初期条件
+Faktor limpasan badai PF (%)	Storm runoff factor PF (%)	暴雨径流因子 PF (%)	降雨直接流出係数 PF (%)
+bagian hujan langsung menjadi limpasan; # bila diabaikan	share of rainfall that becomes direct runoff; # if ignored	直接形成径流的降雨比例；忽略时取 #	直接流出となる雨量の割合、無視する場合は #
+Soil moisture storage W0 (mm)	Soil moisture storage W0 (mm)	土壤蓄水量 W0 (mm)	土壌水分貯留量 W0 (mm)
+lengas tanah awal W0 (mm); lazim dicoba # mm, cek W Januari ≈ Desember	initial soil moisture W0 (mm); # mm is a common first trial, check January W ≈ December	初始土壤含水 W0 (mm)；常先试 # mm，检查一月 W ≈ 十二月	初期土壌水分 W0 (mm)、まず # mm で試算し 1 月の W ≈ 12 月を確認
+Air tanah awal (mm)	Initial groundwater (mm)	初始地下水 (mm)	初期地下水 (mm)
+PSUB (bagian ke air tanah)	PSUB (share to groundwater)	PSUB（进入地下水比例）	PSUB（地下水への配分）
+# tanah kedap – # tanah porus	0.3 tight soil – 0.9 porous soil	0.3 不透水土 – 0.9 多孔土	0.3 不透水性 – 0.9 透水性の土
+GWF (aliran air tanah)	GWF (groundwater flow)	GWF（地下水出流）	GWF（地下水流出）
+# akuifer lulus air – # kedap	0.2 permeable aquifer – 0.8 tight	0.2 透水含水层 – 0.8 不透水	0.2 透水性帯水層 – 0.8 不透水性
+Koefisien reduksi PET (Kc)	PET reduction coefficient (Kc)	PET 折减系数 (Kc)	PET 低減係数 (Kc)
+# bila tanpa koreksi tanaman	# if no crop correction	无作物修正时取 #	作物補正なしは #
+Debit rata-rata	Mean discharge	平均流量	平均流量
+Debit andalan Q50	Dependable flow Q50	保证流量 Q50	確保流量 Q50
+Debit andalan Q70	Dependable flow Q70	保证流量 Q70	確保流量 Q70
+Debit andalan Q80	Dependable flow Q80	保证流量 Q80	確保流量 Q80
+Debit andalan Q90	Dependable flow Q90	保证流量 Q90	確保流量 Q90
+Keandalan debit andalan	Dependable flow reliability	保证流量保证率	確保流量の信頼度
+Q50 (terlampaui #% waktu)	Q50 (exceeded #% of time)	Q50（#% 时间超过）	Q50（#% の期間で超過）
+Q70 (terlampaui #% waktu)	Q70 (exceeded #% of time)	Q70（#% 时间超过）	Q70（#% の期間で超過）
+Q80 (terlampaui #% waktu)	Q80 (exceeded #% of time)	Q80（#% 时间超过）	Q80（#% の期間で超過）
+Q90 (terlampaui #% waktu)	Q90 (exceeded #% of time)	Q90（#% 时间超过）	Q90（#% の期間で超過）
+Q80 lazim untuk irigasi; Q90 untuk air baku	Q80 is common for irrigation; Q90 for raw water supply	灌溉一般用 Q80；原水供水用 Q90	灌漑は通常 Q80、上水原水は Q90
+Bulan	Month	月份	月
+Tahunan	Annual	全年	年間
+Hujan rata-rata (mm)	Mean rainfall (mm)	平均降雨 (mm)	平均雨量 (mm)
+Debit rata-rata (m³/s)	Mean discharge (m³/s)	平均流量 (m³/s)	平均流量 (m³/s)
+Debit andalan Q50 (m³/s)	Dependable flow Q50 (m³/s)	保证流量 Q50 (m³/s)	確保流量 Q50 (m³/s)
+Debit andalan Q70 (m³/s)	Dependable flow Q70 (m³/s)	保证流量 Q70 (m³/s)	確保流量 Q70 (m³/s)
+Debit andalan Q80 (m³/s)	Dependable flow Q80 (m³/s)	保证流量 Q80 (m³/s)	確保流量 Q80 (m³/s)
+Debit andalan Q90 (m³/s)	Dependable flow Q90 (m³/s)	保证流量 Q90 (m³/s)	確保流量 Q90 (m³/s)
+Q90 (m³/s)	Q90 (m³/s)	Q90 (m³/s)	Q90 (m³/s)
+Debit andalan tiap bulan: debit # tahun diurutkan dari terbesar, peluang terlampaui m/(n + #), lalu diambil nilai pada peluang #% (interpolasi). Kolom tahunan memakai semua bulan (kurva durasi debit).	Dependable flow per month: # years of discharge sorted from largest, exceedance probability m/(n + #), then the value at #% probability is taken (interpolated). The annual column uses all months (flow duration curve).	各月保证流量：# 年流量从大到小排序，超越概率 m/(n + #)，再取 #% 概率对应值（插值）。全年列使用所有月份（流量历时曲线）。	月別確保流量：# 年分の流量を大きい順に並べ、超過確率 m/(n + #) で #% の値を補間して求めます。年間列は全月を使用（流況曲線）。
+Kurva durasi debit (semua bulan)	Flow duration curve (all months)	流量历时曲线（所有月份）	流況曲線（全月）
+Peluang terlampaui (%)	Exceedance probability (%)	超越概率 (%)	超過確率 (%)
+Debit (m³/s)	Discharge (m³/s)	流量 (m³/s)	流量 (m³/s)
+Perhitungan F.J. Mock tahun	F.J. Mock calculation for year	F.J. Mock 计算，年份	F.J. Mock 計算（年）
+Perhitungan NRECA tahun	NRECA calculation for year	NRECA 计算，年份	NRECA 計算（年）
+Komponen	Component	项目	項目
+Hujan P (mm)	Rainfall P (mm)	降雨 P (mm)	雨量 P (mm)
+Hari hujan n	Rain days n	降雨日数 n	降雨日数 n
+Ep = ET0 × hari (mm)	Ep = ET0 × days (mm)	Ep = ET0 × 天数 (mm)	Ep = ET0 × 日数 (mm)
+ΔE = Ep·(m/#)(# − n) (mm)	ΔE = Ep·(m/#)(# − n) (mm)	ΔE = Ep·(m/#)(# − n) (mm)	ΔE = Ep·(m/#)(# − n) (mm)
+Ea = Ep − ΔE (mm)	Ea = Ep − ΔE (mm)	Ea = Ep − ΔE (mm)	Ea = Ep − ΔE (mm)
+ΔS = P − Ea (mm)	ΔS = P − Ea (mm)	ΔS = P − Ea (mm)	ΔS = P − Ea (mm)
+Lengas tanah akhir SM (mm)	End soil moisture SM (mm)	期末土壤含水 SM (mm)	期末土壌水分 SM (mm)
+Kelebihan air WS (mm)	Water surplus WS (mm)	水分盈余 WS (mm)	余剰水 WS (mm)
+Infiltrasi I = i·WS (mm)	Infiltration I = i·WS (mm)	入渗 I = i·WS (mm)	浸透 I = i·WS (mm)
+Tampungan air tanah V = kV₋₁ + #(# + k)I (mm)	Groundwater storage V = kV₋₁ + #(# + k)I (mm)	地下水蓄量 V = kV₋₁ + #(# + k)I (mm)	地下水貯留 V = kV₋₁ + #(# + k)I (mm)
+Aliran dasar BF = I − ΔV (mm)	Baseflow BF = I − ΔV (mm)	基流 BF = I − ΔV (mm)	基底流出 BF = I − ΔV (mm)
+Limpasan langsung DRO = WS − I (mm)	Direct runoff DRO = WS − I (mm)	直接径流 DRO = WS − I (mm)	直接流出 DRO = WS − I (mm)
+Limpasan badai SRO (mm)	Storm runoff SRO (mm)	暴雨径流 SRO (mm)	降雨直接流出 SRO (mm)
+Total limpasan R = BF + DRO + SRO (mm)	Total runoff R = BF + DRO + SRO (mm)	总径流 R = BF + DRO + SRO (mm)	総流出 R = BF + DRO + SRO (mm)
+Debit Q = R·A / (hari·#) (m³/s)	Discharge Q = R·A / (days·#) (m³/s)	流量 Q = R·A / (天数·#) (m³/s)	流量 Q = R·A / (日数·#) (m³/s)
+Debit bulanan semua tahun (m³/s)	Monthly discharge, all years (m³/s)	各年月流量 (m³/s)	全年の月流量 (m³/s)
+Sertakan hasil debit andalan di laporan (tab #)	Include dependable flow results in the report (tab #)	在报告中包含保证流量结果（第 # 页）	確保流量の結果を報告書に含める（タブ #）
+Metode F.J. Mock (Mock, #): neraca air bulanan dengan evapotranspirasi terbatas, lengas tanah, infiltrasi, dan tampungan air tanah. Satu deret kontinu dari tahun pertama sampai terakhir; lengas tanah awal = SMC.	F.J. Mock method (Mock, #): monthly water balance with limited evapotranspiration, soil moisture, infiltration and groundwater storage. One continuous series from the first to the last year; initial soil moisture = SMC.	F.J. Mock 法（Mock，#）：考虑有限蒸散、土壤含水、入渗和地下水蓄量的月水量平衡。从第一年到最后一年连续计算；初始土壤含水 = SMC。	F.J. Mock 法（Mock, #）：蒸発散の制限、土壌水分、浸透、地下水貯留を考慮した月水収支。初年から最終年まで連続計算し、初期土壌水分 = SMC。
+PET = ET0 × hari × Kc (mm)	PET = ET0 × days × Kc (mm)	PET = ET0 × 天数 × Kc (mm)	PET = ET0 × 日数 × Kc (mm)
+Soil moisture storage awal W (mm)	Initial soil moisture storage W (mm)	期初土壤蓄水量 W (mm)	期首土壌水分貯留量 W (mm)
+Wi = W / Nominal	Wi = W / Nominal	Wi = W / Nominal	Wi = W / Nominal
+AET (mm)	AET (mm)	AET (mm)	AET (mm)
+Neraca air WB = P − AET (mm)	Water balance WB = P − AET (mm)	水量平衡 WB = P − AET (mm)	水収支 WB = P − AET (mm)
+Rasio kelebihan kelengasan	Excess moisture ratio	超额水分比	余剰水分比
+Kelebihan kelengasan EM (mm)	Excess moisture EM (mm)	超额水分 EM (mm)	余剰水分 EM (mm)
+Perubahan tampungan = WB − EM (mm)	Storage change = WB − EM (mm)	蓄量变化 = WB − EM (mm)	貯留変化 = WB − EM (mm)
+Soil moisture storage akhir (mm)	End soil moisture storage (mm)	期末土壤蓄水量 (mm)	期末土壌水分貯留量 (mm)
+Imbuhan air tanah = PSUB·EM (mm)	Groundwater recharge = PSUB·EM (mm)	地下水补给 = PSUB·EM (mm)	地下水涵養 = PSUB·EM (mm)
+Tampungan air tanah akhir (mm)	End groundwater storage (mm)	期末地下水蓄量 (mm)	期末地下水貯留量 (mm)
+Aliran air tanah = GWF·tampungan akhir (mm)	Groundwater flow = GWF·end storage (mm)	地下水出流 = GWF·期末蓄量 (mm)	地下水流出 = GWF·期末貯留 (mm)
+Aliran langsung = EM − imbuhan (mm)	Direct flow = EM − recharge (mm)	直接径流 = EM − 补给 (mm)	直接流出 = EM − 涵養 (mm)
+Total aliran (mm)	Total flow (mm)	总流量 (mm)	総流出 (mm)

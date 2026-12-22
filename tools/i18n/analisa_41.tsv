@@ -1,0 +1,80 @@
+// (berkas analisa_41: batas DAS otomatis)
+// Batas DAS otomatis dari titik outlet (2026-12-21): js/delineasi.js, bagian akhir kartu 3.1
+Batas DAS otomatis dari titik outlet	Automatic catchment boundary from outlet point	由出口点自动生成流域边界	流出点からの流域界自動作成
+Batas DAS dibuat dari DEM dengan arah aliran D8.	The catchment boundary is derived from a DEM using D8 flow directions.	流域边界由 DEM 按 D8 流向生成。	流域界は DEM から D8 流向で作成されます。
+Hasil hanya pratinjau sampai Anda menekan "Pakai sebagai batas DAS".	The result is only a preview until you press "Use as catchment boundary".	在您点击“用作流域边界”之前，结果仅为预览。	「流域界として使用」を押すまで、結果はプレビューのみです。
+Lintang outlet	Outlet latitude	出口纬度	流出点の緯度
+Bujur outlet	Outlet longitude	出口经度	流出点の経度
+Sumber DEM	DEM source	DEM 来源	DEM の入手元
+DEM global (SRTM, unduh otomatis)	Global DEM (SRTM, automatic download)	全球 DEM（SRTM，自动下载）	全球 DEM（SRTM、自動ダウンロード）
+DEM pekerjaan (belum ada)	Project DEM (not available)	项目 DEM（暂无）	プロジェクト DEM（未登録）
+DEM pekerjaan	Project DEM	项目 DEM	プロジェクト DEM
+Jangkauan dari outlet	Search radius from outlet	距出口的范围	流出点からの範囲
+Perbesar bila DAS terpotong	Increase if the catchment is cut off	若流域被截断请增大	流域が切れる場合は広げる
+Pakai outlet sungai	Use river outlet	使用河流出口	河川の流出点を使用
+Pilih di peta	Pick on map	在地图上选择	地図で選択
+Batal pilih di peta	Cancel map picking	取消地图选择	地図での選択を取消
+Buat batas DAS	Delineate catchment	生成流域边界	流域界を作成
+Buat ulang	Recompute	重新生成	再作成
+Jangkauan diperbesar otomatis ke # km agar DAS tidak terpotong.	Search radius automatically increased to # km so the catchment is not cut off.	范围已自动扩大到 # km，以免流域被截断。	流域が切れないよう範囲を # km に自動拡大しました。
+luas DAS (D8)	catchment area (D8)	流域面积（D8）	流域面積（D8）
+panjang aliran terpanjang	longest flow path	最长汇流路径	最長流路長
+elevasi outlet – tertinggi	elevation outlet – highest	高程 出口 – 最高	標高 流出点 – 最高
+kualitas batas	boundary quality	边界质量	境界の品質
+BAIK	GOOD	良好	良好
+TERPOTONG	CUT OFF	被截断	切断
+Batas otomatis	Automatic boundary	自动边界	自動境界
+Batas DAS saat ini	Current catchment boundary	当前流域边界	現在の流域界
+Outlet	Outlet	出口	流出点
+Pemeriksaan	Check	检查项	チェック
+Batas DEM	DEM extent	DEM 范围	DEM の範囲
+DAS utuh di dalam DEM.	The catchment lies entirely within the DEM.	流域完整位于 DEM 内。	流域は DEM 内に完全に収まっています。
+# sel tepi menyentuh batas DEM atau sel kosong: DAS terpotong.	# edge cells touch the DEM border or empty cells: the catchment is cut off.	# 个边缘像元接触 DEM 边界或空像元：流域被截断。	# 個の縁セルが DEM の端または空セルに接しています：流域が切れています。
+Perbesar jangkauan.	Increase the search radius.	请扩大范围。	範囲を広げてください。
+Pakai DEM global atau DEM yang lebih luas.	Use the global DEM or a larger DEM.	请使用全球 DEM 或范围更大的 DEM。	全球 DEM またはより広い DEM を使用してください。
+Geser outlet	Outlet snapping	出口偏移	流出点の移動
+Outlet digeser # m ke alur utama terdekat.	Outlet moved # m to the nearest main channel.	出口移动了 # m 至最近的主河道。	流出点を最寄りの主流路へ # m 移動しました。
+Pastikan titik outlet tepat di sungai.	Make sure the outlet point lies on the river.	请确认出口点位于河道上。	流出点が河道上にあることを確認してください。
+Jumlah sel	Number of cells	像元数	セル数
+# sel ±# m;	# cells ±# m;	# 个像元 ±# m；	# セル ±# m；
+ketidakpastian luas akibat ukuran sel ±#%.	area uncertainty due to cell size ±#%.	像元大小导致的面积不确定度 ±#%。	セルサイズによる面積の不確かさ ±#%。
+Daerah datar/cekungan	Flat areas/depressions	平坦区/洼地	平坦地・窪地
+#% luas berada di cekungan yang diisi DEM (> # m).	#% of the area lies in depressions filled in the DEM (> # m).	#% 的面积位于 DEM 填洼区域（> # m）。	面積の #% が DEM で埋められた窪地（> # m）にあります。
+Arah aliran di rawa, sawah, atau dataran pasang surut kurang pasti; periksa dengan peta sungai.	Flow directions in swamps, rice fields or tidal flats are uncertain; check against the river map.	沼泽、稻田或潮滩的流向不确定；请与河网图对照。	湿地・水田・干潟の流向は不確かです。河川図と照合してください。
+Banding batas DAS yang ada	Comparison with existing boundary	与现有边界比较	既存の流域界との比較
+Luas # km² → selisih #%; IoU #.	Area # km² → difference #%; IoU #.	面积 # km² → 差 #%；IoU #。	面積 # km² → 差 #%；IoU #。
+Periksa outlet dan DEM sebelum mengganti batas.	Check the outlet and DEM before replacing the boundary.	替换边界前请检查出口和 DEM。	境界を置き換える前に流出点と DEM を確認してください。
+Pakai sebagai batas DAS	Use as catchment boundary	用作流域边界	流域界として使用
+Unduh KML	Download KML	下载 KML	KML をダウンロード
+Simpan juga DEM ini sebagai DEM pekerjaan	Also save this DEM as the project DEM	同时将此 DEM 保存为项目 DEM	この DEM をプロジェクト DEM としても保存
+# poligon sub-DAS saat ini akan diganti satu poligon batas DAS.	The current # sub-catchment polygons will be replaced by one catchment polygon.	当前 # 个子流域多边形将被一个流域多边形替换。	現在の # 個の小流域ポリゴンは 1 つの流域ポリゴンに置き換えられます。
+Batas lama dapat dikembalikan sesudahnya.	The old boundary can be restored afterwards.	之后可恢复原边界。	後で元の境界に戻せます。
+Kembalikan batas sebelumnya	Restore previous boundary	恢复原边界	以前の境界に戻す
+Outlet terpakai	Outlet used	采用的出口	使用した流出点
+Kemiringan rata-rata aliran terpanjang # m/m.	Average slope of the longest flow path # m/m.	最长汇流路径平均坡度 # m/m。	最長流路の平均勾配 # m/m。
+Untuk menyunting batas, unduh KML, ubah di Google Earth atau QGIS, lalu impor lagi di # Impor data.	To edit the boundary, download the KML, edit it in Google Earth or QGIS, then import it again in # Import data.	如需编辑边界，请下载 KML，在 Google Earth 或 QGIS 中修改，再在 # 导入数据中重新导入。	境界を編集するには KML をダウンロードし、Google Earth または QGIS で修正して # データ取込で再度取り込みます。
+DEM:	DEM:	DEM：	DEM：
+Terrain Tiles (AWS Open Data, Terrarium), zoom # (±# m), dari SRTM # m untuk Indonesia; ketelitian tegak SRTM ±# m (Rodríguez dkk., #), di hutan lebat elevasi mengikuti tajuk.	Terrain Tiles (AWS Open Data, Terrarium), zoom # (±# m), from SRTM # m for Indonesia; SRTM vertical accuracy ±# m (Rodríguez et al., #); in dense forest the elevation follows the canopy.	Terrain Tiles（AWS Open Data，Terrarium），缩放级 #（±# m），印度尼西亚来自 SRTM # m；SRTM 垂直精度 ±# m（Rodríguez 等，#），茂密森林处高程为树冠高程。	Terrain Tiles（AWS Open Data、Terrarium）、ズーム #（±# m）、インドネシアは SRTM # m；SRTM の鉛直精度 ±# m（Rodríguez ら、#）、密林では標高が樹冠を表します。
+Arah aliran D8 priority-flood (Barnes dkk., #), sama dengan GIUH.	D8 flow directions with priority-flood (Barnes et al., #), same as GIUH.	D8 流向，priority-flood 算法（Barnes 等，#），与 GIUH 相同。	D8 流向、priority-flood 法（Barnes ら、#）、GIUH と同じ。
+Outlet digeser ke alur utama terdekat (sel dengan aliran ≥ #% aliran terbesar) dalam ±# sel (maks. # m).	The outlet is snapped to the nearest main channel (cells with flow ≥ #% of the largest) within ±# cells (max. # m).	出口被吸附到 ±#2 个像元（最大 #3 m）内最近的主河道（汇流 ≥ 最大值 #1% 的像元）。	流出点は ±#2 セル（最大 #3 m）以内の最寄りの主流路（最大流量の #1% 以上のセル）へ移動します。
+Luas = jumlah luas sel; garis batas disederhanakan Douglas–Peucker # sel.	Area = sum of cell areas; boundary line simplified with Douglas–Peucker # cell.	面积 = 像元面积之和；边界线经 Douglas–Peucker # 像元简化。	面積 = セル面積の合計；境界線は Douglas–Peucker # セルで簡略化。
+IoU = luas irisan ÷ luas gabungan batas otomatis dan batas saat ini (# = sama persis).	IoU = intersection area ÷ union area of the automatic and current boundaries (# = identical).	IoU = 自动边界与当前边界的交集面积 ÷ 并集面积（# = 完全相同）。	IoU = 自動境界と現在の境界の重なり面積 ÷ 合併面積（# = 完全一致）。
+Batas DAS otomatis dari DEM	Automatic catchment boundary from DEM	由 DEM 自动生成的流域边界	DEM からの自動流域界
+Mengunduh DEM… #/#	Downloading DEM… #/#	正在下载 DEM… #/#	DEM をダウンロード中… #/#
+Menghitung arah aliran…	Computing flow directions…	正在计算流向…	流向を計算中…
+DAS terpotong; jangkauan diperbesar ke # km…	Catchment cut off; radius increased to # km…	流域被截断；范围扩大到 # km…	流域が切れたため範囲を # km に拡大中…
+Memperhalus resolusi DEM di sekitar DAS…	Refining DEM resolution around the catchment…	正在细化流域周边的 DEM 分辨率…	流域周辺の DEM 解像度を細かくしています…
+Isi lintang dan bujur outlet (derajat desimal).	Enter the outlet latitude and longitude (decimal degrees).	请输入出口纬度和经度（十进制度）。	流出点の緯度と経度を入力してください（10 進度）。
+Outlet dipilih dari peta.	Outlet picked from the map.	已从地图选择出口。	地図から流出点を選択しました。
+Outlet diambil dari ujung hilir sungai utama.	Outlet taken from the downstream end of the main river.	出口取自干流下游端点。	流出点を本川の下流端から取得しました。
+Jaringan sungai belum dapat dibaca.	The river network cannot be read yet.	尚无法读取河网。	河川網をまだ読み取れません。
+Ketuk lokasi outlet di peta ini.	Tap the outlet location on this map.	请在此地图上点击出口位置。	この地図で流出点の位置をタップしてください。
+Batas otomatis # km² dipakai sebagai batas DAS. Tekan Kirim A, L, Lc di Analisis DAS agar Parameter DAS ikut berubah.	Automatic boundary # km² is now the catchment boundary. Press Send A, L, Lc in Catchment analysis to update the catchment parameters.	自动边界 # km² 已用作流域边界。请在流域分析中点击“发送 A、L、Lc”以更新流域参数。	自動境界 # km² を流域界として使用しました。流域解析の「A, L, Lc を送る」を押して流域パラメータを更新してください。
+Batas otomatis # km² dipakai sebagai batas DAS. Isi luas A di Parameter DAS bila ingin memakai luas ini.	Automatic boundary # km² is now the catchment boundary. Enter area A in Catchment parameters if you want to use this area.	自动边界 # km² 已用作流域边界。如需采用此面积，请在流域参数中填写面积 A。	自動境界 # km² を流域界として使用しました。この面積を使う場合は流域パラメータの面積 A に入力してください。
+Batas DAS sebelumnya dikembalikan.	The previous catchment boundary has been restored.	已恢复原流域边界。	以前の流域界に戻しました。
+Gagal: DEM global tidak dapat diunduh (perlu internet).	Failed: the global DEM could not be downloaded (internet required).	失败：无法下载全球 DEM（需要联网）。	失敗：全球 DEM をダウンロードできません（インターネットが必要）。
+Gagal: Titik outlet di luar jangkauan DEM.	Failed: the outlet point is outside the DEM extent.	失败：出口点超出 DEM 范围。	失敗：流出点が DEM の範囲外です。
+Gagal: Tidak ada nilai elevasi di sekitar titik outlet (nodata).	Failed: no elevation values around the outlet point (nodata).	失败：出口点周围没有高程值（nodata）。	失敗：流出点の周囲に標高値がありません（nodata）。
+Gagal: DEM pekerjaan belum ada.	Failed: no project DEM yet.	失败：尚无项目 DEM。	失敗：プロジェクト DEM がまだありません。
+Batas DAS otomatis	Automatic catchment boundary	自动流域边界	自動流域界
+Simpan DEM global dan batas DAS sebagai pekerjaan.	Save the global DEM and catchment boundary to the project.	将全球 DEM 和流域边界保存到项目。	全球 DEM と流域界をプロジェクトに保存。

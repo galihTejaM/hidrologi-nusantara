@@ -1,0 +1,120 @@
+// Diagram alur Readme (versi lebar dan versi HP satu kolom), Des 2026
+Awal	Begin	开始	開始
+Simpan	Save	保存	保存
+Masuk akun, lalu buat Pekerjaan baru	Sign in, then create a new project	登录，然后新建项目	ログインして新規プロジェクトを作成
+Data awal: Mulai kosong atau Pakai data contoh	Initial data: start empty or use sample data	初始数据：空白开始或使用示例数据	初期データ：空で開始またはサンプルデータを使用
+Data awal: kosong atau data contoh	Initial data: empty or sample data	初始数据：空白或示例数据	初期データ：空またはサンプル
+Impor data (semua berkas di 1.1)	Import data (all files in 1.1)	导入数据（所有文件在 1.1）	データ取込（全ファイルは 1.1）
+GPM harian · stasiun hujan · KML/KMZ batas DAS dan sungai	Daily GPM · rain gauges · KML/KMZ catchment boundary and rivers	GPM 日数据 · 雨量站 · KML/KMZ 流域边界与河流	日 GPM · 雨量観測所 · KML/KMZ 流域境界と河川
+DEM · tutupan lahan · jenis tanah · hujan jam-jaman	DEM · land cover · soil type · hourly rainfall	DEM · 土地覆被 · 土壤类型 · 逐时降雨	DEM · 土地被覆 · 土壌種別 · 時間雨量
+GPM harian, stasiun hujan,	Daily GPM, rain gauges,	GPM 日数据、雨量站、	日 GPM、雨量観測所、
+KML/KMZ batas DAS dan sungai,	KML/KMZ catchment boundary and rivers,	KML/KMZ 流域边界与河流、	KML/KMZ 流域境界と河川、
+DEM, tutupan lahan, jenis tanah,	DEM, land cover, soil type,	DEM、土地覆被、土壤类型、	DEM、土地被覆、土壌種別、
+hujan jam-jaman	hourly rainfall	逐时降雨	時間雨量
+ANALISIS HUJAN	RAINFALL ANALYSIS	降雨分析	降雨解析
+KARAKTERISTIK DAS	CATCHMENT CHARACTERISTICS	流域特征	流域特性
+CABANG 1	BRANCH 1	分支 1	流れ 1
+CABANG 2	BRANCH 2	分支 2	流れ 2
+Data hujan harian GPM	Daily GPM rainfall data	GPM 日降雨数据	GPM 日雨量データ
+Pilih rentang tahun	Choose the year range	选择年份范围	年の範囲を選択
+Periksa kualitas dan kelengkapan data	Check data quality and completeness	检查数据质量与完整性	データの品質と完全性を確認
+Periksa kualitas dan kelengkapan	Check quality and completeness	检查质量与完整性	品質と完全性を確認
+Koreksi bias GPM	GPM bias correction	GPM 偏差校正	GPM バイアス補正
+Bandingkan dengan stasiun hujan	Compare with rain gauges	与雨量站比较	雨量観測所と比較
+Rasio, MAE, per interval, quantile mapping	Ratio, MAE, per interval, quantile mapping	比值、MAE、分区间、分位数映射	比率、MAE、区間別、quantile mapping
+Rasio, MAE, per interval,	Ratio, MAE, per interval,	比值、MAE、分区间、	比率、MAE、区間別、
+quantile mapping	quantile mapping	分位数映射	quantile mapping
+Validitas	Validity	有效性	妥当性
+memadai?	adequate?	是否足够？	十分か？
+Tidak:	No:	否：	いいえ：
+ubah metode	change method	更换方法	手法を変更
+atau periksa data	or check data	或检查数据	またはデータ確認
+Hujan wilayah	Areal rainfall	面雨量	流域平均雨量
+Bobot % luas sub-DAS terhadap sel GPM	Weight = % sub-catchment area per GPM cell	权重 = 各 GPM 网格内子流域面积 %	重み = GPM セル内の小流域面積 %
+Centang “Pakai bobot”	Tick “Use weights”	勾选“使用权重”	「重みを使用」にチェック
+Ya / bersyarat: centang	Yes / conditional: tick	是 / 有条件：勾选	はい / 条件付き：チェック
+“Pakai GPM terkoreksi”	“Use corrected GPM”	“使用校正后 GPM”	「補正後 GPM を使用」
+Uji outlier Grubbs-Beck	Grubbs-Beck outlier test	Grubbs-Beck 异常值检验	Grubbs-Beck 外れ値検定
+Uji Chi², K-S, Lilliefors; AIC, BIC, RMSE	Chi², K-S, Lilliefors tests; AIC, BIC, RMSE	Chi²、K-S、Lilliefors 检验；AIC、BIC、RMSE	Chi²・K-S・Lilliefors 検定；AIC、BIC、RMSE
+Uji konsistensi, trend, stasioner, persistensi	Consistency, trend, stationarity, persistence tests	一致性、趋势、平稳性、持续性检验	一貫性・トレンド・定常性・持続性の検定
+Uji konsistensi, trend, stasioner,	Consistency, trend, stationarity,	一致性、趋势、平稳性、	一貫性・トレンド・定常性・
+persistensi	persistence tests	持续性检验	持続性の検定
+Gumbel, LP III, Log Normal, GEV-Max (4 metode)	Gumbel, LP III, Log Normal, GEV-Max (4 methods)	Gumbel、LP III、Log Normal、GEV-Max（4 种方法）	Gumbel、LP III、Log Normal、GEV-Max（4 手法）
+Gumbel, LP III, Log Normal, GEV-Max	Gumbel, LP III, Log Normal, GEV-Max	Gumbel、LP III、Log Normal、GEV-Max	Gumbel、LP III、Log Normal、GEV-Max
+Hujan rencana wilayah R_T	Areal design rainfall R_T	设计面雨量 R_T	計画流域平均雨量 R_T
+Kala ulang 1,01–1000 tahun; PMP	Return periods 1.01–1000 years; PMP	重现期 1.01–1000 年；PMP	再現期間 1.01–1000 年；PMP
+ARF, faktor 1,13, selang kepercayaan, IDF	ARF, factor 1.13, confidence interval, IDF	ARF、系数 1.13、置信区间、IDF	ARF、係数 1.13、信頼区間、IDF
+ARF, faktor 1,13, selang kepercayaan,	ARF, factor 1.13, confidence interval,	ARF、系数 1.13、置信区间、	ARF、係数 1.13、信頼区間、
+Pola: Mononobe-ABM, Tanimoto, SCS II, empiris	Patterns: Mononobe-ABM, Tanimoto, SCS II, empirical	雨型：Mononobe-ABM、Tanimoto、SCS II、经验	パターン：Mononobe-ABM、Tanimoto、SCS II、経験
+Mononobe-ABM, Tanimoto, SCS II,	Mononobe-ABM, Tanimoto, SCS II,	Mononobe-ABM、Tanimoto、SCS II、	Mononobe-ABM、Tanimoto、SCS II、
+empiris	empirical	经验雨型	経験パターン
+Topografi	Topography	地形	地形
+DEM, sungai	DEM, rivers	DEM、河流	DEM、河川
+→ HSG A–D	→ HSG A–D	→ HSG A–D	→ HSG A–D
+→ kelas TR-55	→ TR-55 classes	→ TR-55 类别	→ TR-55 区分
+→ TR-55	→ TR-55	→ TR-55	→ TR-55
+A, L, Lc, S dari KMZ dan DEM	A, L, Lc, S from KMZ and DEM	A、L、Lc、S 来自 KMZ 和 DEM	A、L、Lc、S は KMZ と DEM から
+CN tertimbang luas (TR-55, AMC II)	Area-weighted CN (TR-55, AMC II)	面积加权 CN（TR-55，AMC II）	面積加重 CN（TR-55、AMC II）
+Opsional: koreksi CN terhadap lereng	Optional: slope correction of CN	可选：CN 坡度修正	任意：CN の勾配補正
+GIUH (pilihan)	GIUH (optional)	GIUH（可选）	GIUH（任意）
+Ct, Cp Snyder dari orde sungai	Snyder Ct, Cp from stream orders	由河流级别求 Snyder Ct、Cp	河川次数から Snyder Ct、Cp
+untuk DAS tanpa data debit	for catchments without discharge data	适用于无流量数据流域	流量データのない流域向け
+Estimasi parameter model	Model parameter estimation	模型参数估计	モデルパラメータ推定
+A, L, Lc, S, CN dikirim dari tab 3	A, L, Lc, S, CN sent from tab 3	A、L、Lc、S、CN 由第 3 页发送	A、L、Lc、S、CN はタブ 3 から送信
+Ct, Cp (isi sendiri atau GIUH), AMC	Ct, Cp (manual or GIUH), AMC	Ct、Cp（手动或 GIUH）、AMC	Ct、Cp（手入力または GIUH）、AMC
+Hidrograf banjir rencana	Design flood hydrograph	设计洪水过程线	計画洪水ハイドログラフ
+Hujan efektif SCS-CN	SCS-CN effective rainfall	SCS-CN 有效降雨	SCS-CN 有効降雨
+HSS SCS, Snyder, ITB, Nakayasu → Qp dan PMF	SCS, Snyder, ITB, Nakayasu SUH → Qp and PMF	SCS、Snyder、ITB、Nakayasu 综合单位线 → Qp 与 PMF	SCS・Snyder・ITB・Nakayasu 合成単位図 → Qp と PMF
+HSS SCS, Snyder, ITB, Nakayasu	SCS, Snyder, ITB, Nakayasu SUH	SCS、Snyder、ITB、Nakayasu 综合单位线	SCS・Snyder・ITB・Nakayasu 合成単位図
+→ Qp dan PMF	→ Qp and PMF	→ Qp 与 PMF	→ Qp と PMF
+Pembanding: HSS Gama I	Comparison: Gama I SUH	对比：Gama I 综合单位线	比較：Gama I 合成単位図
+Sensitivitas, sub-DAS + Muskingum, Rasional	Sensitivity, sub-catchments + Muskingum, Rational	敏感性、子流域 + Muskingum、推理公式	感度、小流域 + Muskingum、合理式
+Sensitivitas, sub-DAS + Muskingum,	Sensitivity, sub-catchments + Muskingum,	敏感性、子流域 + Muskingum、	感度、小流域 + Muskingum、
+Rasional	Rational method	推理公式	合理式
+Ada data debit/TMA	Observed discharge/water	有实测流量/水位	流量・水位の
+teramati?	level data available?	数据吗？	観測データあり？
+Kalibrasi parameter	Parameter calibration	参数率定	パラメータ較正
+CN dan faktor waktu kT, NSE, PBIAS, KGE	CN and time factor kT, NSE, PBIAS, KGE	CN 与时间系数 kT、NSE、PBIAS、KGE	CN と時間係数 kT、NSE、PBIAS、KGE
+CN dan faktor waktu kT	CN and time factor kT	CN 与时间系数 kT	CN と時間係数 kT
+NSE, PBIAS, KGE	NSE, PBIAS, KGE	NSE、PBIAS、KGE	NSE、PBIAS、KGE
+Kalibrasi otomatis terhadap debit atau TMA	Automatic calibration to discharge or water level	按流量或水位自动率定	流量または水位への自動較正
+Kalibrasi otomatis terhadap	Automatic calibration to	按流量或水位	流量または水位への
+debit atau TMA	discharge or water level	自动率定	自動較正
+Memenuhi fungsi objektif?	Objective function met?	满足目标函数？	目的関数を満たす？
+ubah parameter	change parameters	调整参数	パラメータを変更
+Validasi	Validation	验证	検証
+Parameter terkalibrasi pada kejadian lain	Calibrated parameters on other events	率定参数用于其他场次	較正パラメータを他の事象に適用
+Parameter terkalibrasi pada	Calibrated parameters on	率定参数用于	較正パラメータを
+kejadian lain	other events	其他场次	他の事象に適用
+Frekuensi debit teramati (AWLR)	Observed flow frequency (AWLR)	实测流量频率（AWLR）	観測流量の頻度（AWLR）
+Pakai parameter terkalibrasi di tab 5	Use calibrated parameters in tab 5	在第 5 页使用率定参数	タブ 5 で較正パラメータを使用
+Penelusuran banjir waduk	Reservoir flood routing	水库洪水演算	貯水池洪水追跡
+Outflow, TMA maksimum, semua kala ulang dan PMF	Outflow, maximum water level, all return periods and PMF	出流、最高水位、所有重现期与 PMF	放流量、最高水位、全再現期間と PMF
+Outflow, TMA maksimum,	Outflow, maximum water level,	出流、最高水位、	放流量、最高水位、
+semua kala ulang dan PMF	all return periods and PMF	所有重现期与 PMF	全再現期間と PMF
+Tidak: pakai	No: use	否：使用	いいえ：
+parameter awal	initial parameters	初始参数	初期パラメータ
+ET0 Penman-Monteith; F.J. Mock atau NRECA	ET0 Penman-Monteith; F.J. Mock or NRECA	ET0 Penman-Monteith；F.J. Mock 或 NRECA	ET0 Penman-Monteith；F.J. Mock または NRECA
+ET0 Penman-Monteith	ET0 Penman-Monteith	ET0 Penman-Monteith	ET0 Penman-Monteith
+Debit bulanan F.J. Mock atau NRECA	Monthly flow: F.J. Mock or NRECA	月流量：F.J. Mock 或 NRECA	月流量：F.J. Mock または NRECA
+Debit andalan Q80/Q90, kurva durasi debit	Dependable flow Q80/Q90, flow duration curve	可靠流量 Q80/Q90、流量历时曲线	確保流量 Q80/Q90、流況曲線
+Debit andalan Q80/Q90, kurva durasi	Dependable flow Q80/Q90, duration curve	可靠流量 Q80/Q90、历时曲线	確保流量 Q80/Q90、流況曲線
+Perkiraan debit musim (prediksi musim BMKG)	Seasonal flow outlook (BMKG season forecast)	季节流量预估（BMKG 季节预报）	季節流量予測（BMKG 季節予報）
+Perkiraan debit musim (BMKG)	Seasonal flow outlook (BMKG)	季节流量预估（BMKG）	季節流量予測（BMKG）
+A4/A3, legenda, lampiran data	A4/A3, legend, data appendix	A4/A3、图例、数据附录	A4/A3、凡例、データ付録
+A4/A3, legenda,	A4/A3, legend,	A4/A3、图例、	A4/A3、凡例、
+lampiran data	data appendix	数据附录	データ付録
+Export dan laporan	Export and report	导出与报告	出力とレポート
+Export, laporan	Export, report	导出、报告	出力、レポート
+Excel, Word, PDF, isian HEC-HMS	Excel, Word, PDF, HEC-HMS inputs	Excel、Word、PDF、HEC-HMS 输入	Excel、Word、PDF、HEC-HMS 入力
+Excel, Word, PDF,	Excel, Word, PDF,	Excel、Word、PDF、	Excel、Word、PDF、
+isian HEC-HMS	HEC-HMS inputs	HEC-HMS 输入	HEC-HMS 入力
+Simpan dan bagikan	Save and share	保存与分享	保存と共有
+Tersimpan otomatis di HP dan cloud	Saved automatically on phone and cloud	自动保存到手机和云端	端末とクラウドに自動保存
+Kerja bersama 2–4 orang, Ruang publikasi	Team work for 2–4 people, Publication room	2–4 人协作、发布空间	2–4 人の共同作業、公開ルーム
+Kerja bersama 2–4 orang	Team work for 2–4 people	2–4 人协作	2–4 人の共同作業
+Ruang publikasi	Publication room	发布空间	公開ルーム
+Tab #	Tab #	第 # 页	タブ #
+Selesai	Finish	结束	終了
+NSE > 0,5; |PBIAS| < 25%	NSE > 0.5; |PBIAS| < 25%	NSE > 0.5；|PBIAS| < 25%	NSE > 0.5；|PBIAS| < 25%
+Ya	Yes	是	はい

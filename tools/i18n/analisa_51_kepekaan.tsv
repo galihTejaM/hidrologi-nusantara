@@ -1,0 +1,46 @@
+// (berkas analisa_51_kepekaan: kartu Kepekaan hidrograf terhadap CN dan lag di tab 5, Des 2026)
+Kepekaan hidrograf terhadap CN dan lag	Hydrograph sensitivity to CN and lag	过程线对 CN 与滞时的敏感性	CN とラグに対するハイドログラフの感度
+Sembilan skenario: garis dasar, CN ±#%, lag ±#%, dan kombinasinya. Hasil tab # tidak berubah.	Nine scenarios: baseline, CN ±#%, lag ±#%, and their combinations. Tab # results do not change.	九种情景：基准、CN ±#%、滞时 ±#% 及其组合。第 # 步的结果不变。	9 つのシナリオ：基準、CN ±#%、ラグ ±#%、およびその組合せ。タブ # の結果は変わりません。
+Hidrograf tab # belum dapat dihitung.	The tab # hydrograph cannot be computed yet.	第 # 步的过程线尚无法计算。	タブ # のハイドログラフはまだ計算できません。
+Belum ada limpasan langsung pada hujan rencana ini, jadi kepekaan tidak dapat dinilai.	This design rainfall produces no direct runoff, so sensitivity cannot be assessed.	该设计降雨未产生直接径流，无法评价敏感性。	この計画降雨では直接流出が生じないため、感度を評価できません。
+Qp garis dasar	Baseline Qp	基准 Qp	基準の Qp
+Qp terkecil	Lowest Qp	最小 Qp	最小 Qp
+Qp terbesar	Highest Qp	最大 Qp	最大 Qp
+Qp lebih peka terhadap CN.	Qp is more sensitive to CN.	Qp 对 CN 更敏感。	Qp は CN の影響をより強く受けます。
+Qp lebih peka terhadap lag.	Qp is more sensitive to lag.	Qp 对滞时更敏感。	Qp はラグの影響をより強く受けます。
+lag ±#%	lag ±#%	滞时 ±#%	ラグ ±#%
+lag #%	lag #%	滞时 #%	ラグ #%
+lag +#%	lag +#%	滞时 +#%	ラグ +#%
+CN #%, lag #%	CN #%, lag #%	CN #%，滞时 #%	CN #%、ラグ #%
+CN #%, lag +#%	CN #%, lag +#%	CN #%，滞时 +#%	CN #%、ラグ +#%
+CN +#%, lag #%	CN +#%, lag #%	CN +#%，滞时 #%	CN +#%、ラグ #%
+CN +#%, lag +#%	CN +#%, lag +#%	CN +#%，滞时 +#%	CN +#%、ラグ +#%
+Garis dasar	Baseline	基准	基準
+Qp garis dasar tidak sama dengan tab # (# m³/s). Jangan pakai hasil kartu ini.	Baseline Qp differs from tab # (# m³/s). Do not use the results of this card.	基准 Qp 与第 # 步（# m³/s）不一致，请勿使用本卡片结果。	基準の Qp がタブ #（# m³/s）と一致しません。このカードの結果は使用しないでください。
+Skenario	Scenario	情景	シナリオ
+Selisih Qp	Qp change	Qp 变化	Qp の変化
+Selisih volume	Volume change	洪量变化	流出量の変化
+CN dibatasi paling besar #, jadi kenaikan CN sebagian kurang dari #%.	CN is capped at #, so some CN increases are less than #%.	CN 上限为 #，因此部分 CN 增幅小于 #%。	CN の上限は # のため、一部の CN の増加は #% 未満です。
+Kualitas analisa: uji kepekaan.	Analysis quality: sensitivity test.	分析质量：敏感性试验。	解析の品質：感度試験。
+Rentang ±#% dan ±#% adalah rentang uji, bukan batas kesalahan.	The ±#% and ±#% ranges are test ranges, not error bounds.	±#% 和 ±#% 是试验范围，不是误差界限。	±#% と ±#% は試験範囲であり、誤差の限界ではありません。
+Kesalahan sebenarnya perlu data debit banjir teramati (tab #).	The actual error requires observed flood discharge data (tab #).	实际误差需要实测洪水流量资料（第 # 步）。	実際の誤差の評価には観測洪水流量データが必要です（タブ #）。
+Cara hitung dan asumsi	Method and assumptions	计算方法与假设	計算方法と仮定
+CN dasar #.	Baseline CN #.	基准 CN 为 #。	基準 CN は #。
+CN dasar tiap sub-DAS # s.d. #.	Baseline CN per sub-basin # to #.	各子流域基准 CN 为 # 至 #。	小流域ごとの基準 CN は # ～ #。
+Hidrograf dari model sub-DAS dan penelusuran Muskingum, sama dengan tab #.	Hydrographs come from the sub-basin model with Muskingum routing, the same as tab #.	过程线由子流域模型和 Muskingum 演算得到，与第 # 步相同。	ハイドログラフは小流域モデルとマスキンガム追跡によるもので、タブ # と同じです。
+Hidrograf dari DAS utuh, sama dengan tab #.	Hydrographs come from the lumped catchment, the same as tab #.	过程线由整体流域计算，与第 # 步相同。	ハイドログラフは流域全体によるもので、タブ # と同じです。
+Lag = waktu respons HSS: tc untuk SCS, tp untuk Snyder, TL untuk ITB, tg untuk Nakayasu. Waktu tempuh di alur sungai antar sub-DAS tidak dikalikan.	Lag = unit hydrograph response time: tc for SCS, tp for Snyder, TL for ITB, tg for Nakayasu. Channel travel time between sub-basins is not scaled.	滞时 = 单位线响应时间：SCS 用 tc，Snyder 用 tp，ITB 用 TL，Nakayasu 用 tg。子流域间河道传播时间不作缩放。	ラグ = 単位図の応答時間：SCS は tc、Snyder は tp、ITB は TL、中安は tg。小流域間の河道流下時間は変えません。
+CN dan lag diubah terpisah: perubahan CN tidak ikut mengubah lag. Lag tidak mengubah volume limpasan, hanya bentuk dan puncak hidrograf.	CN and lag are changed separately: a CN change does not alter lag. Lag does not change runoff volume, only the hydrograph shape and peak.	CN 与滞时分别改变：CN 的变化不影响滞时。滞时不改变径流量，只改变过程线形状和洪峰。	CN とラグは別々に変えます。CN を変えてもラグは変わりません。ラグは流出量を変えず、ハイドログラフの形とピークだけを変えます。
+Untuk PMF, CN AMC II diubah dulu lalu dijadikan AMC III.	For the PMF, the AMC II CN is changed first and then converted to AMC III.	对于 PMF，先改变 AMC II 的 CN，再换算为 AMC III。	PMF では、AMC II の CN を変えてから AMC III に換算します。
+Hujan rencana, pola hujan, dan aliran dasar tetap. Parameter lain satu per satu ada di tab #, Uji sensitivitas debit puncak.	Design rainfall, rainfall pattern and baseflow stay fixed. Other parameters are tested one at a time in tab #, Peak discharge sensitivity test.	设计降雨、雨型和基流保持不变。其他参数的逐一分析见第 # 步“洪峰流量敏感性分析”。	計画降雨・降雨パターン・基底流は固定です。他のパラメータの個別の検討はタブ # の「ピーク流量の感度分析」にあります。
+Kepekaan hidrograf	Hydrograph sensitivity	过程线敏感性	ハイドログラフの感度
+# skenario: CN ±#%, lag ±#%, dan kombinasinya; hujan, pola, dan aliran dasar tetap	# scenarios: CN ±#%, lag ±#%, and their combinations; rainfall, pattern and baseflow fixed	# 种情景：CN ±#%、滞时 ±#% 及其组合；降雨、雨型和基流不变	# シナリオ：CN ±#%、ラグ ±#%、およびその組合せ。降雨・パターン・基底流は固定
+Tab #; memakai rumus dan model DAS yang sama dengan Qp tab #	Tab #; uses the same formulas and catchment model as the tab # Qp	第 # 步；所用公式和流域模型与第 # 步 Qp 相同	タブ #。タブ # の Qp と同じ式と流域モデルを使用
+Garis berwarna putus-putus = nilai diturunkan; garis abu tipis = kombinasi.	Dashed coloured lines = reduced value; thin grey lines = combinations.	彩色虚线 = 数值减小；灰色细线 = 组合。	色付きの破線 = 値を下げた場合、灰色の細線 = 組合せ。
+Tujuan: melihat perubahan debit banjir bila CN atau lag meleset.	Purpose: see how flood discharge changes if CN or lag is off.	目的：了解 CN 或滞时有偏差时洪水流量的变化。	目的：CN やラグがずれた場合の洪水流量の変化を確認します。
+Fungsi dan tujuan kartu ini	Function and purpose of this card	本卡片的功能与目的	このカードの機能と目的
+Menunjukkan parameter yang paling menentukan Qp, agar parameter itu diperiksa atau dikalibrasi lebih dulu.	Shows which parameter controls Qp the most, so it can be checked or calibrated first.	指出对 Qp 影响最大的参数，以便优先核查或率定。	Qp を最も左右するパラメータを示し、優先して確認または校正できるようにします。
+Memberi rentang Qp dan volume sebagai bahan pertimbangan perencanaan, bukan hanya satu angka.	Gives a range of Qp and volume to support design decisions, not just a single number.	给出 Qp 和洪量的范围供设计参考，而不只是单一数值。	単一の値だけでなく、設計判断の材料となる Qp と流出量の範囲を示します。
+Memperlihatkan perubahan bentuk hidrograf dan waktu puncak, misalnya untuk menilai tampungan dan peringatan dini.	Shows changes in hydrograph shape and time to peak, for example when assessing storage and early warning.	显示过程线形状和峰现时间的变化，例如用于评估调蓄和预警。	貯留や早期警報の検討などのために、ハイドログラフの形とピーク時刻の変化を示します。
+Menjadi bahan penjelasan kepada pemeriksa tentang ketidakpastian CN dan lag.	Helps explain CN and lag uncertainty to reviewers.	有助于向审查人员说明 CN 与滞时的不确定性。	CN とラグの不確実性を審査者に説明する資料になります。
+Kartu ini tidak menggantikan kalibrasi dan tidak menetapkan debit banjir rencana. Debit rencana tetap dari Hidrograf banjir di tab #.	This card does not replace calibration and does not set the design flood. The design discharge still comes from the Flood hydrograph in tab #.	本卡片不能代替率定，也不确定设计洪水。设计流量仍取自第 # 步的洪水过程线。	このカードは校正の代わりにはならず、計画洪水流量を決めるものでもありません。計画流量は引き続きタブ # の洪水ハイドログラフによります。

@@ -1,0 +1,65 @@
+// Perkiraan debit musim dari prediksi musim BMKG (tab 8, js/musim.js)
+Perkiraan debit musim #/# (prakiraan BMKG)	Seasonal discharge outlook #/# (BMKG forecast)	#/# 季节流量展望（BMKG 预报）	#/# 季節流量見通し（BMKG 予報）
+Memakai sifat hujan Zona Musim (ZOM) dari buku BMKG dan debit bulanan di atas.	Uses the rainfall category of BMKG Seasonal Zones (ZOM) from the BMKG outlook book and the monthly discharge above.	采用 BMKG 预报手册中季节区（ZOM）的降雨属性及上方的月流量。	BMKG 予報冊子の季節区（ZOM）の降雨区分と上記の月流量を使用します。
+#. ZOM yang menutupi DAS	#. Seasonal zones (ZOM) covering the catchment	#. 覆盖流域的季节区（ZOM）	#. 流域を覆う季節区（ZOM）
+Sifat hujan	Rainfall category	降雨属性	降雨区分
+Awal musim	Season onset	雨季开始	雨季開始
+Lama (dasarian)	Length (dekads)	长度（旬）	長さ（旬）
+Bobot luas (%)	Area weight (%)	面积权重（%）	面積重み（%）
+Sep–Feb (# musim)	Sep–Feb (# season)	9月–2月（# 个季节）	9月–2月（# 季節）
+Isi bobot sesuai perkiraan luas DAS di tiap ZOM (lihat peta ZOM di buku BMKG).	Enter weights from the estimated catchment area in each ZOM (see the ZOM map in the BMKG book).	按各 ZOM 内流域面积估计填写权重（参见 BMKG 手册中的 ZOM 地图）。	各 ZOM 内の流域面積の推定に応じて重みを入力してください（BMKG 冊子の ZOM 地図を参照）。
+Belum ada ZOM dipilih.	No ZOM selected yet.	尚未选择 ZOM。	ZOM がまだ選択されていません。
+Atas Normal	Above Normal	高于正常	平年より多い
+Bawah Normal	Below Normal	低于正常	平年より少ない
+Mencari ZOM dari lokasi DAS…	Finding ZOM from the catchment location…	正在根据流域位置查找 ZOM…	流域の位置から ZOM を検索中…
+Batas DAS belum ada. Cari ZOM dengan nama kabupaten di kotak pencarian.	No catchment boundary yet. Search ZOM by regency name in the search box.	尚无流域边界。请在搜索框中按县名搜索 ZOM。	流域境界がまだありません。検索欄で県名から ZOM を検索してください。
+Lokasi DAS:	Catchment location:	流域位置：	流域の位置：
+Tidak ada ZOM yang namanya cocok; cari manual.	No ZOM name matches; search manually.	没有名称匹配的 ZOM；请手动搜索。	名前が一致する ZOM はありません。手動で検索してください。
+Lokasi DAS tidak dikenali; cari manual.	Catchment location not recognised; search manually.	无法识别流域位置；请手动搜索。	流域の位置を認識できません。手動で検索してください。
+Saran ZOM gagal dimuat:	Failed to load ZOM suggestions:	ZOM 建议加载失败：	ZOM 候補の読み込みに失敗しました：
+Cari ZOM: nama kabupaten, kecamatan, atau kode	Search ZOM: regency, district, or code	搜索 ZOM：县、区或代码	ZOM を検索：県・郡・コード
+Cari ZOM	Search ZOM	搜索 ZOM	ZOM を検索
+#. Periode musim	#. Season period	#. 季节时段	#. 季節期間
+Mulai	Start	开始	開始
+# bulan	# months	# 个月	# か月
+Diisi otomatis dari awal dan lama musim ZOM utama.	Filled automatically from the onset and length of the main ZOM season.	根据主要 ZOM 的雨季开始与长度自动填写。	主な ZOM の雨季開始と長さから自動入力されます。
+Periode diubah manual.	Period changed manually.	时段已手动修改。	期間は手動で変更されています。
+Kembalikan dari ZOM	Reset from ZOM	按 ZOM 恢复	ZOM から戻す
+Zona satu musim: sifat hujan BMKG untuk Sep–Feb.	Single-season zone: BMKG rainfall category for Sep–Feb.	单季节区：BMKG 降雨属性为 9月–2月。	単一季節区：BMKG の降雨区分は 9月–2月。
+Musim hujan sudah berjalan sebelum November; periode dihitung mulai Nov.	The rainy season began before November; the period is counted from Nov.	雨季在 11 月前已开始；时段从 11 月起算。	雨季は 11 月より前に始まっています。期間は 11 月から数えます。
+#. Hasil	#. Results	#. 结果	#. 結果
+Tambahkan ZOM yang menutupi DAS untuk melihat perkiraan debit.	Add the ZOM covering the catchment to see the discharge outlook.	添加覆盖流域的 ZOM 以查看流量展望。	流域を覆う ZOM を追加すると流量見通しが表示されます。
+debit tengah rata-rata (m³/s)	mean of median discharge (m³/s)	中位流量平均值（m³/s）	中央値流量の平均（m³/s）
+rata-rata semua tahun (m³/s)	all-year mean (m³/s)	全部年份平均（m³/s）	全年平均（m³/s）
+hujan musim thd normal	seasonal rain vs normal	季节降雨相对正常值	季節雨量の平年比
+tahun analog	analogue years	相似年	類似年
+skala	scaling	缩放	スケーリング
+tahun analog < #	analogue years < #	相似年 < #	類似年 < #
+Gabungan ZOM:	Combined ZOM:	ZOM 组合：	ZOM の組み合わせ：
+Hujan musim mulai	Seasonal rainfall from	季节降雨始于	季節雨量の開始
+(# bulan) diperkirakan > # % dari normal.	(# months) is expected to be > # % of normal.	（# 个月）预计为正常值的 > # %。	（# か月）は平年の > # % と見込まれます。
+(# bulan) diperkirakan #–# % dari normal.	(# months) is expected to be #–# % of normal.	（# 个月）预计为正常值的 #–# %。	（# か月）は平年の #–# % と見込まれます。
+Normal = rata-rata hujan musim GPM #–# = # mm (BMKG memakai normal #–#).	Normal = mean GPM seasonal rainfall #–# = # mm (BMKG uses the #–# normal).	正常值 = GPM 季节降雨平均 #–# = # mm（BMKG 采用 #–# 正常值）。	平年値 = GPM 季節雨量の平均 #–# = # mm（BMKG は #–# 平年値を使用）。
+Rasio hujan musim tiap tahun	Seasonal rainfall ratio per year	各年季节降雨比	各年の季節雨量比
+(garis bawah = tahun analog):	(underlined = analogue year):	（下划线 = 相似年）：	（下線 = 類似年）：
+Hampir semua tahun masuk rentang karena ZOM yang dipilih berbeda sifat atau rentangnya lebar. Hasilnya mendekati kondisi rata-rata. Periksa bobot luas tiap ZOM.	Almost every year falls in the range because the selected ZOM have different categories or the range is wide. The result is close to average conditions. Check the area weight of each ZOM.	由于所选 ZOM 属性不同或范围较宽，几乎所有年份都在范围内。结果接近平均状况。请检查各 ZOM 的面积权重。	選択した ZOM の区分が異なるか範囲が広いため、ほぼ全ての年が範囲に入ります。結果は平均的な状態に近くなります。各 ZOM の面積重みを確認してください。
+Tahun yang hujan musimnya masuk rentang ini kurang dari #.	Fewer than # years have seasonal rainfall in this range.	季节降雨落在此范围内的年份少于 #。	この範囲に入る季節雨量の年は # 年未満です。
+Debit dihitung dengan cara skala: hujan musim semua tahun dikalikan # / # / #, lalu F.J. Mock dihitung ulang dan diambil median tiap bulan.	Discharge is computed by scaling: seasonal rainfall of all years is multiplied by # / # / #, F.J. Mock is rerun and the monthly median is taken.	采用缩放法计算流量：所有年份季节降雨乘以 # / # / #，重新运行 F.J. Mock 并取各月中位数。	スケーリングで流量を計算：全年の季節雨量に # / # / # を掛け、F.J. Mock を再計算して各月の中央値を取ります。
+Debit dihitung dengan cara skala: hujan musim semua tahun dikalikan # / # / #, lalu NRECA dihitung ulang dan diambil median tiap bulan.	Discharge is computed by scaling: seasonal rainfall of all years is multiplied by # / # / #, NRECA is rerun and the monthly median is taken.	采用缩放法计算流量：所有年份季节降雨乘以 # / # / #，重新运行 NRECA 并取各月中位数。	スケーリングで流量を計算：全年の季節雨量に # / # / # を掛け、NRECA を再計算して各月の中央値を取ります。
+Debit tengah (median)	Median discharge	中位流量	中央値流量
+Terendah	Lowest	最低	最小
+Tengah	Median	中位	中央値
+Rata-rata semua tahun	All-year mean	全部年份平均	全年平均
+Debit dalam m³/s dari F.J. Mock dengan parameter di atas.	Discharge in m³/s from F.J. Mock with the parameters above.	流量（m³/s）来自采用上方参数的 F.J. Mock。	流量（m³/s）は上記パラメータの F.J. Mock によります。
+Debit dalam m³/s dari NRECA dengan parameter di atas.	Discharge in m³/s from NRECA with the parameters above.	流量（m³/s）来自采用上方参数的 NRECA。	流量（m³/s）は上記パラメータの NRECA によります。
+Terendah, tengah (median), dan tertinggi dari # tahun analog.	Lowest, median and highest of # analogue years.	# 个相似年的最低、中位和最高值。	# 類似年の最小・中央値・最大。
+Ini skenario, bukan angka pasti.	This is a scenario, not an exact figure.	这是情景，而非确定数值。	これはシナリオであり、確定値ではありません。
+Prakiraan BMKG berupa kategori tanpa angka peluang. Batas ZOM tidak sama dengan batas DAS.	The BMKG outlook is categorical with no stated probability. ZOM boundaries differ from catchment boundaries.	BMKG 预报为类别形式，未给出概率。ZOM 边界与流域边界不同。	BMKG の予報は区分のみで確率は示されていません。ZOM の境界は流域境界と一致しません。
+Ketepatan debit bergantung pada kalibrasi F.J. Mock dengan debit terukur.	Discharge accuracy depends on calibrating F.J. Mock against measured flow.	流量精度取决于用实测流量率定 F.J. Mock。	流量の精度は実測流量による F.J. Mock の較正に依存します。
+Ketepatan debit bergantung pada kalibrasi NRECA dengan debit terukur.	Discharge accuracy depends on calibrating NRECA against measured flow.	流量精度取决于用实测流量率定 NRECA。	流量の精度は実測流量による NRECA の較正に依存します。
+Perbarui ZOM tiap BMKG menerbitkan buku prediksi baru.	Update the ZOM data whenever BMKG publishes a new outlook book.	每当 BMKG 发布新的预报手册时更新 ZOM。	BMKG が新しい予報冊子を発行するたびに ZOM を更新してください。
+Sumber:	Source:	来源：	出典：
+Nama wilayah:	Region names:	地区名称：	地域名：
+Perkiraan debit bulanan musim #/#	Monthly discharge outlook for season #/#	#/# 季节月流量展望	#/# 季節の月流量見通し
+Puncak	Peak	峰值	ピーク
+Lama	Length	长度	長さ

@@ -1,0 +1,86 @@
+// Keruntuhan bendungan (tab 5, keruntuhan-kartu.js)
+Keruntuhan bendungan	Dam breach	溃坝	ダム決壊
+D. Keruntuhan bendungan	D. Dam breach	D. 溃坝	D. ダム決壊
+Perkiraan debit bobol bendungan urugan dan penelusurannya ke hilir, untuk penapisan awal. Hasil banjir rencana tidak berubah.	Estimated breach discharge of an embankment dam and its routing downstream, for initial screening. Design flood results do not change.	估算土石坝溃口流量并向下游演算，用于初步筛查。设计洪水结果不变。	フィルダムの決壊流量を推定し下流へ追跡します（一次スクリーニング用）。計画洪水の結果は変わりません。
+Mode bobol	Breach mode	溃坝方式	決壊形態
+Limpas di atas puncak (overtopping)	Overtopping	漫顶	越流
+Rembesan (piping)	Piping	管涌	パイピング
+Tinggi air di atas dasar bukaan hw (m)	Water depth above breach bottom hw (m)	溃口底以上水深 hw（m）	決壊口底からの水深 hw（m）
+Volume tampungan saat runtuh Vw (juta m³)	Storage volume at failure Vw (million m³)	溃坝时库容 Vw（百万 m³）	決壊時の貯水量 Vw（百万 m³）
+Bahan timbunan	Embankment material	坝体材料	堤体材料
+Tanah homogen, mudah tererosi	Homogeneous earthfill, easily erodible	均质土，易冲蚀	均一土質、侵食されやすい
+Berinti kedap air atau urugan batu	Impervious core or rockfill	防渗心墙或堆石	遮水コア型またはロックフィル
+Isian pilihan: bukaan, luas genangan, debit awal	Optional inputs: breach, reservoir area, initial flow	可选输入：溃口、水库面积、初始流量	任意入力：決壊口、湛水面積、初期流量
+Tinggi bukaan hb (m)	Breach height hb (m)	溃口高度 hb（m）	決壊口の高さ hb（m）
+sama dengan hw	same as hw	与 hw 相同	hw と同じ
+Lebar bukaan rata-rata B (m)	Average breach width B (m)	溃口平均宽度 B（m）	決壊口の平均幅 B（m）
+Waktu bukaan tf (jam)	Breach formation time tf (h)	溃口形成时间 tf（h）	決壊口の形成時間 tf（h）
+Luas muka air waduk (km²)	Reservoir surface area (km²)	水库水面面积（km²）	貯水池の水面積（km²）
+Debit sungai awal (m³/s)	Initial river flow (m³/s)	河道初始流量（m³/s）	河川の初期流量（m³/s）
+Debit puncak yang dipakai	Peak discharge used	采用的洪峰流量	採用するピーク流量
+Froehlich (#), bawaan	Froehlich (#), default	Froehlich（#），默认	Froehlich（#）、既定
+Lebar dan waktu bukaan isian	Entered breach width and time	输入的溃口宽度和时间	入力した決壊口の幅と時間
+Titik tinjau di hilir	Downstream points	下游计算点	下流の検討地点
+Titik #	Point #	点 #	地点 #
+Nama titik	Point name	点名称	地点名
+mis. Desa A	e.g. Village A	例如 A 村	例：A 村
+Jarak dari bendungan (km)	Distance from dam (km)	距坝距离（km）	ダムからの距離（km）
+Kemiringan dasar sungai (m/m)	Riverbed slope (m/m)	河床坡度（m/m）	河床勾配（m/m）
+Lebar dasar sungai (m)	Riverbed width (m)	河底宽度（m）	河床幅（m）
+Kemiringan tebing z (H:V)	Bank side slope z (H:V)	边坡系数 z（H:V）	側岸勾配 z（H:V）
+Kekasaran Manning n	Manning roughness n	曼宁糙率 n	マニングの粗度係数 n
+Elevasi dasar sungai (m), opsional	Riverbed elevation (m), optional	河底高程（m），可选	河床標高（m）、任意
+Hapus titik	Remove point	删除该点	地点を削除
++ Tambah titik hilir	+ Add downstream point	+ 添加下游点	+ 下流地点を追加
+Isi tinggi air dan volume tampungan untuk menghitung debit bobol.	Enter water depth and storage volume to compute the breach discharge.	输入水深和库容以计算溃坝流量。	水深と貯水量を入力すると決壊流量を計算します。
+[data perlu dilengkapi]	[data to be completed]	[数据待补充]	[データ要補完]
+Qp bobol	Breach Qp	溃坝 Qp	決壊 Qp
+waktu puncak	time to peak	峰现时间	ピーク時刻
+lama pengosongan	emptying time	泄空历时	貯水の流出時間
+rentang #% Froehlich	Froehlich #% range	Froehlich #% 区间	Froehlich の #% 範囲
+# jam	# h	# 小时	# 時間
+Perlu dicek.	Needs checking.	需核查。	要確認。
+Perlu dicek	Needs checking	需核查	要確認
+Sejalan.	Consistent.	一致。	整合。
+Sejalan	Consistent	一致	整合
+Ada rumus pemeriksa di luar rentang #% Froehlich. Pakai rentang debit, bukan satu angka, dan periksa data bendungan.	A checking formula falls outside the Froehlich #% range. Use a discharge range, not a single number, and check the dam data.	有校核公式超出 Froehlich #% 区间。请采用流量范围而非单一数值，并核查大坝数据。	照査式が Froehlich の #% 範囲を外れています。単一値ではなく流量の範囲を用い、ダムのデータを確認してください。
+Kedua rumus pemeriksa berada di dalam rentang #% Froehlich.	Both checking formulas are within the Froehlich #% range.	两个校核公式均在 Froehlich #% 区间内。	2 つの照査式はいずれも Froehlich の #% 範囲内です。
+Qp melebihi batas atas aliran lewat bukaan yang terbentuk seketika. Periksa lebar bukaan dan tinggi air.	Qp exceeds the upper limit of flow through an instantly formed breach. Check the breach width and water depth.	Qp 超过瞬时溃口的流量上限。请检查溃口宽度和水深。	Qp が瞬時決壊の流量上限を超えています。決壊口の幅と水深を確認してください。
+Waktu bukaan # jam terlalu panjang untuk volume dan Qp ini.	A breach time of # h is too long for this volume and Qp.	对于该库容和 Qp，溃口形成时间 # 小时过长。	この貯水量と Qp に対して形成時間 # 時間は長すぎます。
+Waktu puncak dibatasi # jam agar volume tetap terjaga.	Time to peak is limited to # h so that volume is conserved.	峰现时间限制为 # 小时，以保持水量守恒。	体積を保存するため、ピーク時刻を # 時間に制限しました。
+Perbandingan rumus	Formula comparison	公式对比	式の比較
+Rumus	Formula	公式	式
+Lebar B (m)	Width B (m)	宽度 B（m）	幅 B（m）
+Waktu tf (jam)	Time tf (h)	时间 tf（h）	時間 tf（h）
+Hasil	Result	结果	結果
+Dipakai	Used	采用	採用
+Acuan	Reference	参考	基準
+Hidrograf keruntuhan bendungan	Dam breach hydrograph	溃坝流量过程线	ダム決壊ハイドログラフ
+Waktu sejak bukaan mulai (jam)	Time since breach start (h)	溃口开始后时间（h）	決壊開始からの時間（h）
+Di bendungan	At the dam	坝址处	ダム地点
+Debit dan muka air di hilir	Downstream discharge and water level	下游流量与水位	下流の流量と水位
+Titik	Point	点	地点
+Jarak (km)	Distance (km)	距离（km）	距離（km）
+Tiba (jam)	Arrival (h)	到达（h）	到達（h）
+Puncak (jam)	Peak (h)	峰现（h）	ピーク（h）
+Kedalaman (m)	Depth (m)	水深（m）	水深（m）
+Elevasi muka air (m)	Water level elevation (m)	水位高程（m）	水位標高（m）
+Kecepatan (m/s)	Velocity (m/s)	流速（m/s）	流速（m/s）
+Reduksi Qp (%)	Qp reduction (%)	Qp 削减（%）	Qp 低減（%）
+Tiba = saat kenaikan debit mencapai #% dari kenaikan puncaknya.	Arrival = when the discharge rise reaches #% of its peak rise.	到达 = 流量涨幅达到峰值涨幅 #% 的时刻。	到達 = 流量の増加がピーク増加量の #% に達した時刻。
+Tambahkan titik hilir untuk melihat waktu tiba dan tinggi muka air.	Add a downstream point to see arrival time and water level.	添加下游点以查看到达时间和水位。	下流地点を追加すると到達時間と水位を表示します。
+Titik belum dihitung karena jarak, kemiringan, atau lebar belum terisi:	Points not computed because distance, slope or width is missing:	因缺少距离、坡度或宽度而未计算的点：	距離・勾配・幅が未入力のため計算していない地点：
+Kualitas analisa: penapisan awal.	Analysis quality: initial screening.	分析质量：初步筛查。	解析の精度：一次スクリーニング。
+Gunakan model dinamis 2D dan data survei untuk peta genangan atau rencana tindak darurat.	Use a 2D dynamic model and survey data for inundation maps or emergency action plans.	编制淹没图或应急预案时，请使用二维动力模型和测量数据。	浸水想定図や緊急行動計画には 2D 動的モデルと測量データを用いてください。
+Selisih volume penelusuran terbesar #%.	Largest routing volume error #%.	演算水量最大误差 #%。	追跡計算の体積誤差は最大 #%。
+Sungai landai.	Mild river slope.	河道坡缓。	緩勾配河川。
+Qp Muskingum-Cunge di hilir bisa terlalu kecil. Qp pembanding gelombang difusi:	Downstream Muskingum-Cunge Qp may be too low. Diffusion-wave Qp for comparison:	下游 Muskingum-Cunge 的 Qp 可能偏小。扩散波对比 Qp：	下流の Muskingum-Cunge による Qp は過小の可能性があります。拡散波による比較 Qp：
+Asumsi dan rujukan	Assumptions and references	假设与参考文献	仮定と参考文献
+Rumus empiris ini hanya untuk bendungan urugan, bukan bendungan beton.	These empirical formulas are for embankment dams only, not concrete dams.	这些经验公式仅适用于土石坝，不适用于混凝土坝。	これらの経験式はフィルダム専用で、コンクリートダムには使えません。
+Hidrograf berbentuk segitiga dengan luas sama dengan volume tampungan: waktu dasar = #·Vw/Qp.	The hydrograph is a triangle whose area equals the storage volume: base time = #·Vw/Qp.	过程线为三角形，其面积等于库容：历时 = #·Vw/Qp。	ハイドログラフは面積が貯水量に等しい三角形です：基底時間 = #·Vw/Qp。
+Qp Von Thun & Gillette dan Qp isian dihitung dari lebar dan waktu bukaan dengan persamaan Wetmore & Fread (#).	The Von Thun & Gillette Qp and the entered-breach Qp are computed from breach width and time with the Wetmore & Fread (#) equation.	Von Thun & Gillette 的 Qp 和输入溃口的 Qp 由溃口宽度和时间按 Wetmore & Fread（#）公式计算。	Von Thun & Gillette の Qp と入力値による Qp は、決壊口の幅と時間から Wetmore & Fread（#）の式で計算します。
+Luas muka air waduk belum diisi, jadi diperkirakan #·Vw/hw = # km².	Reservoir surface area is not entered, so it is estimated as #·Vw/hw = # km².	未输入水库水面面积，按 #·Vw/hw = # km² 估算。	貯水池の水面積が未入力のため、#·Vw/hw = # km² と推定しました。
+Penelusuran memakai Muskingum-Cunge parameter tetap dengan penampang trapesium. Kedalaman dihitung dengan Manning pada debit puncak; bantaran, jembatan, dan aliran balik tidak dihitung.	Routing uses constant-parameter Muskingum-Cunge with a trapezoidal section. Depth is computed with Manning at peak discharge; floodplains, bridges and backwater are not included.	演算采用梯形断面的常参数 Muskingum-Cunge 法。水深按洪峰流量用曼宁公式计算；不考虑滩地、桥梁和回水。	追跡は台形断面の定パラメータ Muskingum-Cunge 法です。水深はピーク流量でマニング式により計算し、氾濫原・橋梁・背水は考慮しません。
+Hitungan gagal. Periksa isian.	Calculation failed. Check the inputs.	计算失败。请检查输入。	計算に失敗しました。入力を確認してください。
+Froehlich (#), diperiksa dengan MacDonald & Langridge-Monopolis (#) dan Von Thun & Gillette (#); hidrograf segitiga bervolume tetap; Muskingum-Cunge ke hilir	Froehlich (#), checked with MacDonald & Langridge-Monopolis (#) and Von Thun & Gillette (#); volume-conserving triangular hydrograph; Muskingum-Cunge downstream	Froehlich（#），用 MacDonald & Langridge-Monopolis（#）和 Von Thun & Gillette（#）校核；水量守恒的三角形过程线；Muskingum-Cunge 向下游演算	Froehlich（#）、MacDonald & Langridge-Monopolis（#）と Von Thun & Gillette（#）で照査；体積保存の三角形ハイドログラフ；Muskingum-Cunge で下流へ追跡
+Tab #; penapisan awal bendungan urugan	Tab #; initial screening of embankment dams	第 # 步；土石坝初步筛查	タブ #；フィルダムの一次スクリーニング

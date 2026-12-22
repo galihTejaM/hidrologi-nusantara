@@ -1,0 +1,8 @@
+// Model sub-DAS: sumber L/Lc/S, sub-DAS sangat kecil, tc manual (PR sub-DAS terukur)
+sungai + batas	river + boundary	河流 + 边界	河川 + 境界
+skala √A	scaled √A	按 √A 缩放	√A 換算
+S DAS	catchment S	全流域 S	流域の S
+⚠ sangat kecil	⚠ very small	⚠ 极小	⚠ 非常に小さい
+Sub-DAS sangat kecil (< # km² atau < #% luas total):	Very small sub-catchments (< # km² or < #% of total area):	极小的子流域（< # km² 或 < 总面积的 #%）：	非常に小さい支流域（< # km² または全面積の < #%）：
+. Biasanya ini sisa potongan poligon saat batas sub-DAS dibuat. Periksa batasnya, atau hilangkan centang Ikut bila memang bukan sub-DAS.	. These are usually polygon slivers left when the sub-catchment boundaries were made. Check the boundaries, or untick Include if it is not a real sub-catchment.	。这通常是划分子流域边界时留下的多边形碎片。请检查边界；若并非真正的子流域，请取消勾选“参与”。	。通常は支流域境界の作成時に残ったポリゴンの断片です。境界を確認し、実際の支流域でなければ「含める」のチェックを外してください。
+tc manual (# jam) berlaku untuk DAS utuh. Tiap sub-DAS memakai tc manual × tc Kirpich sub-DAS / tc Kirpich DAS.	Manual tc (# h) applies to the whole catchment. Each sub-catchment uses manual tc × Kirpich tc of the sub-catchment / Kirpich tc of the catchment.	手动 tc（# 小时）适用于全流域。各子流域采用 手动 tc × 子流域 Kirpich tc / 全流域 Kirpich tc。	手動 tc（# 時間）は流域全体に適用。各支流域は 手動 tc × 支流域の Kirpich tc / 流域の Kirpich tc を使用。

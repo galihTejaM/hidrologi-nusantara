@@ -1,0 +1,49 @@
+// Paket P2 Modul 2 BTB 2022 (Des 2026): dua pasangan metode SCS-CN + SCS lawan Green-Ampt + Snyder (pasangan.js, kartu #pmbox tab 5)
+Dua pasangan metode (Modul # BTB #)	Two method pairs (BTB Module # #)	两组方法对比（BTB 模块 # #）	2 組の手法比較（BTB モジュール # #）
+Modul # menghitung banjir dengan dua pasangan lalu membandingkannya:	Module # computes the flood with two method pairs and compares them:	模块 # 用两组方法计算洪水并进行比较：	モジュール # は 2 組の手法で洪水を計算し比較します：
+SCS-CN + HSS SCS (hasil utama di atas) dan	SCS-CN + SCS unit hydrograph (main result above) and	SCS-CN + SCS 单位线（上方主要结果）以及	SCS-CN + SCS 単位図（上の主結果）と
+Green-Ampt + HSS Snyder. Hujan jam-jamannya sama.	Green-Ampt + Snyder unit hydrograph. The hourly rainfall is the same.	Green-Ampt + Snyder 单位线。逐时降雨相同。	Green-Ampt + Snyder 単位図。時間雨量は同じです。
+# m³/s	# m³/s	# m³/s	# m³/s
+Qp pasangan #, jam ke-#	Qp pair #, hour #	第 # 组 Qp，第 # 小时	組 # の Qp、# 時間目
+Qp pasangan #, jam ke-# (+#%)	Qp pair #, hour # (+#%)	第 # 组 Qp，第 # 小时（+#%）	組 # の Qp、# 時間目（+#%）
+Qp pasangan #, jam ke-# (#%)	Qp pair #, hour # (#%)	第 # 组 Qp，第 # 小时（#%）	組 # の Qp、# 時間目（#%）
+# / # mm	# / # mm	# / # mm	# / # mm
+hujan efektif # / # (# tahun)	effective rainfall # / # (# years)	有效降雨 # / #（# 年）	有効雨量 # / #（# 年）
+hujan efektif # / # (PMF)	effective rainfall # / # (PMF)	有效降雨 # / #（PMF）	有効雨量 # / #（PMF）
+Jenis tanah (Green-Ampt)	Soil type (Green-Ampt)	土壤类型（Green-Ampt）	土壌種別（Green-Ampt）
+Otomatis	Automatic	自动	自動
+Otomatis dari HSG A	Automatic from HSG A	按 HSG A 自动	HSG A から自動
+Otomatis dari HSG B	Automatic from HSG B	按 HSG B 自动	HSG B から自動
+Otomatis dari HSG C	Automatic from HSG C	按 HSG C 自动	HSG C から自動
+Otomatis dari HSG D	Automatic from HSG D	按 HSG D 自动	HSG D から自動
+Se untuk PMF (#–#)	Se for PMF (#–#)	PMF 的 Se（#–#）	PMF の Se（#–#）
+PMF memakai CN AMC III (basah)	PMF uses CN AMC III (wet)	PMF 采用 CN AMC III（湿润）	PMF は CN AMC III（湿潤）を使用
+Kedap air (%)	Impervious (%)	不透水 (%)	不浸透 (%)
+tanpa kehilangan	no losses	无损失	損失なし
+Lag Snyder tp	Snyder lag tp	Snyder 滞时 tp	Snyder 遅れ時間 tp
+#·tc (Modul #)	#·tc (Module #)	#·tc（模块 #）	#·tc（モジュール #）
+Ct·(L·Lc)^n (isian #)	Ct·(L·Lc)^n (input #)	Ct·(L·Lc)^n（输入 #）	Ct·(L·Lc)^n（入力 #）
+tp # jam = # × #	tp # h = # × #	tp # 小时 = # × #	tp # 時間 = # × #
+tp # jam	tp # h	tp # 小时	tp # 時間
+Modul #: #–#, bawaan #	Module #: #–#, default #	模块 #：#–#，默认 #	モジュール #：#–#、既定 #
+Waktu (jam)	Time (h)	时间（小时）	時間（h）
+Debit Q (m³/s)	Discharge Q (m³/s)	流量 Q (m³/s)	流量 Q (m³/s)
+Hidrograf dua pasangan metode	Hydrographs of the two method pairs	两组方法的过程线	2 組の手法のハイドログラフ
+# SCS-CN + SCS · Qp # m³/s	# SCS-CN + SCS · Qp # m³/s	# SCS-CN + SCS · Qp # m³/s	# SCS-CN + SCS · Qp # m³/s
+# Green-Ampt + Snyder · Qp # m³/s	# Green-Ampt + Snyder · Qp # m³/s	# Green-Ampt + Snyder · Qp # m³/s	# Green-Ampt + Snyder · Qp # m³/s
+# tahun, hujan # mm selama # jam.	# years, rainfall # mm over # h.	# 年，降雨 # mm，历时 # 小时。	# 年、雨量 # mm、# 時間。
+PMF, hujan # mm selama # jam.	PMF, rainfall # mm over # h.	PMF，降雨 # mm，历时 # 小时。	PMF、雨量 # mm、# 時間。
+Pe # SCS-CN (mm)	Pe # SCS-CN (mm)	Pe # SCS-CN (mm)	Pe # SCS-CN (mm)
+Pe # Green-Ampt (mm)	Pe # Green-Ampt (mm)	Pe # Green-Ampt (mm)	Pe # Green-Ampt (mm)
+Qp # (m³/s)	Qp # (m³/s)	Qp # (m³/s)	Qp # (m³/s)
+Selisih # thd #	Difference # vs #	差值 # 相对 #	差 # 対 #
+= Qp lebih besar. HSS Snyder setara HEC-HMS: tp # jam, tpR # jam, Cp #, Qp HSS # m³/s/mm.	= larger Qp. HEC-HMS-equivalent Snyder unit hydrograph: tp # h, tpR # h, Cp #, unit-hydrograph Qp # m³/s/mm.	= 较大的 Qp。等效 HEC-HMS 的 Snyder 单位线：tp # 小时，tpR # 小时，Cp #，单位线 Qp # m³/s/mm。	= 大きい方の Qp。HEC-HMS 相当の Snyder 単位図：tp # 時間、tpR # 時間、Cp #、単位図 Qp # m³/s/mm。
+Pasangan # lebih besar di semua kala ulang. Bila ada data debit atau TMA, pilih pasangan yang lebih cocok di tab # (Kalibrasi). Tanpa data teramati, Modul # menyarankan parameter tanah diukur di lapangan (uji infiltrasi).	Pair # is larger at every return period. If discharge or water-level data exist, choose the better-fitting pair in tab # (Calibration). Without observed data, Module # recommends measuring soil parameters in the field (infiltration test).	第 # 组在所有重现期均较大。如有流量或水位资料，请在第 # 页（率定）选择拟合更好的一组。无观测资料时，模块 # 建议在现场测定土壤参数（入渗试验）。	すべての再現期間で組 # が大きくなります。流量または水位データがあれば、タブ #（キャリブレーション）でより適合する組を選んでください。観測データがない場合、モジュール # は土壌パラメータの現地測定（浸透試験）を推奨しています。
+Pasangan # lebih kecil di semua kala ulang. Bila ada data debit atau TMA, pilih pasangan yang lebih cocok di tab # (Kalibrasi). Tanpa data teramati, Modul # menyarankan parameter tanah diukur di lapangan (uji infiltrasi).	Pair # is smaller at every return period. If discharge or water-level data exist, choose the better-fitting pair in tab # (Calibration). Without observed data, Module # recommends measuring soil parameters in the field (infiltration test).	第 # 组在所有重现期均较小。如有流量或水位资料，请在第 # 页（率定）选择拟合更好的一组。无观测资料时，模块 # 建议在现场测定土壤参数（入渗试验）。	すべての再現期間で組 # が小さくなります。流量または水位データがあれば、タブ #（キャリブレーション）でより適合する組を選んでください。観測データがない場合、モジュール # は土壌パラメータの現地測定（浸透試験）を推奨しています。
+Bila ada data debit atau TMA, pilih pasangan yang lebih cocok di tab # (Kalibrasi). Tanpa data teramati, Modul # menyarankan parameter tanah diukur di lapangan (uji infiltrasi).	If discharge or water-level data exist, choose the better-fitting pair in tab # (Calibration). Without observed data, Module # recommends measuring soil parameters in the field (infiltration test).	如有流量或水位资料，请在第 # 页（率定）选择拟合更好的一组。无观测资料时，模块 # 建议在现场测定土壤参数（入渗试验）。	流量または水位データがあれば、タブ #（キャリブレーション）でより適合する組を選んでください。観測データがない場合、モジュール # は土壌パラメータの現地測定（浸透試験）を推奨しています。
+Isian HEC-HMS pasangan #	HEC-HMS inputs for pair #	第 # 组的 HEC-HMS 输入	組 # の HEC-HMS 入力
+mm/jam	mm/h	mm/小时	mm/時
+jam	h	小时	時間
+Loss: Green and Ampt; Transform: Snyder (Standard). Saturated Content = porositas total η; Initial Content = η − Δθ, dengan Δθ = (# − Se)·θe.	Loss: Green and Ampt; Transform: Snyder (Standard). Saturated Content = total porosity η; Initial Content = η − Δθ, with Δθ = (# − Se)·θe.	Loss：Green and Ampt；Transform：Snyder (Standard)。Saturated Content = 总孔隙度 η；Initial Content = η − Δθ，其中 Δθ = (# − Se)·θe。	Loss：Green and Ampt、Transform：Snyder (Standard)。Saturated Content = 全間隙率 η、Initial Content = η − Δθ、Δθ = (# − Se)·θe。
+Modul # Analisis Debit Banjir	Module # Flood Discharge Analysis	模块 # 洪水流量分析	モジュール # 洪水流量解析
+, Ditjen SDA, bab # (Green-Ampt, tabel #) dan #–# (Snyder); Rawls, W.J., Brakensiek, D.L. & Miller, N. (#),	, Directorate General of Water Resources, chapter # (Green-Ampt, table #) and #–# (Snyder); Rawls, W.J., Brakensiek, D.L. & Miller, N. (#),	，水资源总局，第 # 章（Green-Ampt，表 #）及 #–#（Snyder）；Rawls, W.J., Brakensiek, D.L. & Miller, N. (#),	、水資源総局、第 # 章（Green-Ampt、表 #）および #–#（Snyder）；Rawls, W.J., Brakensiek, D.L. & Miller, N. (#),

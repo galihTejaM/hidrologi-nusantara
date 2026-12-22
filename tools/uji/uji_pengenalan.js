@@ -1,0 +1,9 @@
+const puppeteer=require('puppeteer-core');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox'],headless:'new'});const pg=await b.newPage();await pg.setViewport({width:390,height:844,deviceScaleFactor:2,isMobile:true,hasTouch:true});const errs=[];pg.on('pageerror',e=>errs.push(e.message));
+ await pg.evaluateOnNewDocument(()=>{if(!sessionStorage.getItem('x')){sessionStorage.setItem('x',1);localStorage.clear();localStorage.setItem('hidro-bahasa','id');localStorage.setItem('hidro-cuaca','off')}});await pg.goto('http://127.0.0.1:8784/index.html');await pg.waitForFunction(()=>!document.getElementById('boot'));await sleep(900);
+ for(let i=0;i<3;i++){await pg.screenshot({path:(require('./folder').TMP+'/pt/kenal')+i+'.png'});console.log(i,await pg.evaluate(()=>document.querySelector('#kenal .kns[aria-hidden="false"] h2').textContent+' | '+document.querySelector('#kenal .kng').textContent));await pg.tap('#kenal .kng');await sleep(500)}
+ console.log('tertutup:',await pg.evaluate(()=>!document.getElementById('kenal')),'flag:',await pg.evaluate(()=>localStorage.getItem('hidro-kenal')));
+ await pg.reload();await pg.waitForFunction(()=>!document.getElementById('boot'));await sleep(900);console.log('muncul lagi setelah muat ulang:',await pg.evaluate(()=>!!document.getElementById('kenal')));
+ await pg.evaluate(()=>HidroKenal.buka());await sleep(400);
+ await pg.evaluate(()=>localStorage.setItem('hidro-bahasa','en'));await pg.reload();await pg.waitForFunction(()=>!document.getElementById('boot'));await sleep(600);await pg.evaluate(()=>HidroKenal.buka());await sleep(400);await pg.tap('#kenal .kng');await sleep(500);await pg.screenshot({path:(require('./folder').TMP+'/pt/kenal_en.png')});
+ console.log(errs);await b.close()})();

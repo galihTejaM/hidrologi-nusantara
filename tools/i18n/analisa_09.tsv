@@ -1,0 +1,162 @@
+// Hidrograf (tab 5) bagian A
+PILIHAN PERHITUNGAN (tetap terlihat saat menggulir)	CALCULATION OPTIONS (stay visible while scrolling)	计算选项（滚动时保持可见）	計算オプション（スクロール中も表示）
+(tahun)	(years)	（年）	（年）
+PMF (dari PMP)	PMF (from PMP)	PMF（由 PMP）	PMF（PMP から）
+CN untuk PMF	CN for PMF	PMF 所用 CN	PMF の CN
+AMC III (basah, disarankan)	AMC III (wet, recommended)	AMC III（湿润，推荐）	AMC III（湿潤、推奨）
+Sama dengan CN (AMC II)	Same as CN (AMC II)	与 CN 相同（AMC II）	CN と同じ（AMC II）
+Hanya bila kala ulang = PMF	Only when return period = PMF	仅当重现期 = PMF 时	再現期間 = PMF の場合のみ
+Metode:	Method:	方法：	手法：
+Ubah di #	Change in #	在 # 中修改	# で変更
+Pola:	Pattern:	雨型：	パターン：
+, durasi	, duration	，历时	、継続時間
+# jam	# h	# 小时	# 時間
+A. Masukan dan parameter	A. Inputs and parameters	A. 输入与参数	A. 入力とパラメータ
+Parameter DAS	Catchment parameters	流域参数	流域パラメータ
+Nilai awal A, L, dan Lc dihitung dari batas DTA Hulu Bendungan dan sungai Way Apu (KMZ bawaan di tab #). S = # (Taylor–Schwarz) memakai perkiraan elevasi # / # / # m dari nilai Z ruas sungai pada KMZ; unggah DEM di tab # untuk nilai yang lebih teliti. CN, Ct, Cp, F, n, dan durasi hujan masih contoh: ganti dengan data DAS Anda.	Initial A, L and Lc are computed from the Way Apu dam upstream catchment boundary and rivers (built-in KMZ in tab #). S = # (Taylor–Schwarz) uses estimated elevations # / # / # m from the Z values of river reaches in the KMZ; upload a DEM in tab # for more accurate values. CN, Ct, Cp, F, n and rainfall duration are still examples: replace them with your catchment data.	A、L 和 Lc 初值由 Way Apu 坝上游集水区边界与河流（第 # 页内置 KMZ）计算。S = #（Taylor–Schwarz）采用 KMZ 中河段 Z 值估计的高程 # / # / # m；在第 # 页上传 DEM 可获得更精确的值。CN、Ct、Cp、F、n 和降雨历时仍为示例：请替换为您的流域数据。	A、L、Lc の初期値は Way Apu ダム上流域境界と河川（タブ # の組み込み KMZ）から計算。S = #（Taylor–Schwarz）は KMZ の河道 Z 値から推定した標高 # / # / # m を使用。より正確な値にはタブ # で DEM をアップロードしてください。CN、Ct、Cp、F、n、降雨継続時間はまだ例なので、対象流域のデータに置き換えてください。
+Karakteristik DAS	Catchment characteristics	流域特征	流域特性
+Diukur dari peta DAS sampai titik tinjau.	Measured from the catchment map to the point of interest.	由流域图量至控制断面。	流域図で対象地点まで計測。
+Luas DAS	Catchment area	流域面积	流域面積
+(km²)	(km²)	(km²)	(km²)
+Luas tangkapan sampai titik tinjau	Catchment area up to the point of interest	控制断面以上集水面积	対象地点までの集水面積
+Panjang sungai utama	Main river length	干流长度	本川長
+(km)	(km)	(km)	(km)
+Dari hulu terjauh ke titik tinjau	From the farthest upstream point to the point of interest	从最远上游到控制断面	最上流端から対象地点まで
+Kemiringan sungai	River slope	河道坡度	河川勾配
+Kemiringan rata-rata sungai utama	Mean slope of the main river	干流平均坡度	本川の平均勾配
+Jarak ke titik berat	Distance to centroid	至形心距离	重心までの距離
+Dari titik tinjau ke titik berat DAS, menyusuri sungai	From the point of interest to the catchment centroid, along the river	沿河道从控制断面至流域形心	対象地点から流域重心まで河川沿い
+#–#; lihat tabel CN di bawah	#–#; see the CN table below	#–#；见下方 CN 表	#–#、下の CN 表を参照
+Hitung kemiringan sungai dari elevasi	Compute river slope from elevations	由高程计算河道坡度	標高から河川勾配を計算
+Panjang sungai utama diambil dari kolom L di atas. Elevasi dalam meter di atas muka laut (dari peta topografi atau DEM).	Main river length is taken from L above. Elevations in metres above sea level (from a topographic map or DEM).	干流长度取自上方 L。高程单位为海拔米（取自地形图或 DEM）。	本川長は上の L を使用。標高は海抜 m（地形図または DEM から）。
+Elevasi hulu	Upstream elevation	上游高程	上流端標高
+Ujung hulu sungai utama	Upstream end of the main river	干流上游端	本川の上流端
+Elevasi titik tengah	Midpoint elevation	中点高程	中間点標高
+Pada ½ L dari hilir	At ½ L from downstream	距下游 ½ L 处	下流から ½ L の地点
+Elevasi hilir	Downstream elevation	下游高程	下流端標高
+Titik tinjau (outlet)	Point of interest (outlet)	控制断面（出口）	対象地点（流域出口）
+Cara	Method	方法	方法
+Hitungan (m/m)	Computed (m/m)	计算值 (m/m)	計算値 (m/m)
+Kemiringan rata-rata (hulu − hilir) / L	Mean slope (upstream − downstream) / L	平均坡度（上游 − 下游）/ L	平均勾配（上流 − 下流）/ L
+Pakai	Use	使用	使う
+Ruas hilir (hilir → tengah)	Lower reach (downstream → middle)	下游河段（下游 → 中点）	下流区間（下流 → 中間）
+Ruas hulu (tengah → hulu)	Upper reach (middle → upstream)	上游河段（中点 → 上游）	上流区間（中間 → 上流）
+Kemiringan ekivalen (Taylor–Schwarz)	Equivalent slope (Taylor–Schwarz)	等效坡度（Taylor–Schwarz）	等価勾配（Taylor–Schwarz）
+Disarankan memakai kemiringan ekivalen bila profil sungai cekung (hulu jauh lebih curam): ruas hulu #× ruas hilir. Kemiringan rata-rata sederhana cenderung terlalu curam sehingga tc lebih pendek dan debit puncak lebih besar.	Use the equivalent slope when the river profile is concave (much steeper upstream): upper reach #× the lower reach. The simple mean slope tends to be too steep, giving a shorter tc and a larger peak.	当河道纵剖面下凹（上游陡得多）时建议采用等效坡度：上游河段为下游河段的 #×。简单平均坡度往往偏陡，使 tc 偏短、洪峰偏大。	河川縦断が凹形（上流がはるかに急）なら等価勾配を推奨：上流区間は下流区間の #×。単純平均勾配は急すぎて tc が短く、ピーク流量が大きくなりがちです。
+Informasi dari peta: KMZ dan DEM	Information from maps: KMZ and DEM	地图信息：KMZ 与 DEM	地図からの情報：KMZ と DEM
+Sungai utama = jalur terpanjang dari outlet ke hulu pada jaringan # ruas (total # km). Elevasi sementara diambil dari nilai Z tiap ruas sungai pada KMZ; unggah DEM untuk nilai yang lebih teliti.	Main river = longest path from outlet to source in a network of # reaches (total # km). Provisional elevations come from the Z values of each river reach in the KMZ; upload a DEM for more accurate values.	干流 = # 段河网中从出口到源头的最长路径（共 # km）。暂用 KMZ 中各河段 Z 值作为高程；上传 DEM 可获得更精确的值。	本川 = # 区間の河川網で流域出口から源頭までの最長経路（計 # km）。標高は暫定的に KMZ の各河道の Z 値を使用。より正確にするには DEM をアップロードしてください。
+Outlet: #, # (ubah di tab #).	Outlet: #, # (change in tab #).	出口：#, #（在第 # 页修改）。	流域出口：#, #（タブ # で変更）。
+Luas DAS A	Catchment area A	流域面积 A	流域面積 A
+# km²	# km²	# km²	# km²
+Jumlah poligon yang dicentang	Sum of ticked polygons	所勾选多边形之和	チェックした多角形の合計
+Panjang sungai utama L	Main river length L	干流长度 L	本川長 L
+# km	# km	# km	# km
+Outlet sampai ujung hulu ruas terpanjang	Outlet to the upstream end of the longest path	出口至最长路径上游端	流域出口から最長経路の上流端まで
+Jarak ke titik berat Lc	Distance to centroid Lc	至形心距离 Lc	重心までの距離 Lc
+Menyusuri sungai utama, dari outlet ke titik terdekat dengan titik berat DAS	Along the main river, from the outlet to the point nearest the catchment centroid	沿干流从出口到最接近流域形心的点	本川沿いに流域出口から流域重心に最も近い点まで
+Elevasi hulu / tengah / hilir	Upstream / middle / downstream elevation	上游 / 中点 / 下游高程	上流 / 中間 / 下流の標高
+Perkiraan dari nilai Z ruas sungai pada KMZ; tengah dari kurva interpolasi di ½ L	Estimated from KMZ river-reach Z values; middle from the interpolated curve at ½ L	由 KMZ 河段 Z 值估计；中点取插值曲线 ½ L 处	KMZ の河道 Z 値から推定、中間は ½ L での補間曲線から
+Kemiringan rata-rata (hulu − hilir)/L	Mean slope (upstream − downstream)/L	平均坡度（上游 − 下游）/L	平均勾配（上流 − 下流）/L
+Kemiringan ekivalen (Taylor–Schwarz, # ruas)	Equivalent slope (Taylor–Schwarz, # reaches)	等效坡度（Taylor–Schwarz，# 段）	等価勾配（Taylor–Schwarz、# 区間）
+Dari elevasi hulu, tengah, hilir	From upstream, middle and downstream elevations	由上游、中点、下游高程	上流・中間・下流の標高から
+Kemiringan ekivalen dari profil (# ruas)	Equivalent slope from profile (# reaches)	由纵剖面得到的等效坡度（# 段）	縦断からの等価勾配（# 区間）
+Perlu DEM	Needs DEM	需要 DEM	DEM が必要
+Profil memanjang sungai utama (perkiraan dari nilai Z ruas sungai pada KMZ). Garis biru: kurva interpolasi; garis putus: nilai Z per ruas.	Main river longitudinal profile (estimated from KMZ river-reach Z values). Blue line: interpolated curve; dashed line: Z value per reach.	干流纵剖面（由 KMZ 河段 Z 值估计）。蓝线：插值曲线；虚线：各河段 Z 值。	本川の縦断図（KMZ の河道 Z 値から推定）。青線：補間曲線、破線：区間ごとの Z 値。
+Pakai A, L, Lc, elevasi, dan S untuk parameter di atas	Use A, L, Lc, elevations and S for the parameters above	将 A、L、Lc、高程和 S 用于上方参数	A、L、Lc、標高、S を上のパラメータに使う
+Catatan: jaringan sungai hasil delineasi biasanya berawal dari ambang luas tertentu, sehingga L bisa lebih pendek dari jarak sampai batas DAS. Periksa jalurnya di peta (garis biru tebal).	Note: a delineated river network usually starts at a certain area threshold, so L can be shorter than the distance to the catchment divide. Check the path on the map (thick blue line).	注：提取的河网通常始于一定面积阈值，因此 L 可能短于至流域分水岭的距离。请在地图上检查路径（粗蓝线）。	注：抽出した河川網は通常ある集水面積しきい値から始まるため、L は流域界までの距離より短くなることがあります。地図上の経路（太い青線）を確認してください。
+Hujan rencana	Design rainfall	设计暴雨	計画降雨
+Hujan harian rencana yang diubah menjadi hujan jam-jaman.	Design daily rainfall converted to hourly rainfall.	将设计日降雨转换为逐时降雨。	計画日雨量を時間雨量に変換します。
+Metode hujan rencana	Design rainfall method	设计暴雨方法	計画降雨の手法
+Distribusi dari tab #	Distribution from tab #	第 # 页的分布	タブ # の分布
+Kappa κ	Kappa κ	Kappa κ	Kappa κ
+Hanya untuk GEV kappa specified	Only for GEV kappa specified	仅用于指定 kappa 的 GEV	kappa 指定 GEV のみ
+Pilihan hujan rencana dipindah supaya dekat dengan hasilnya:	Design rainfall options were moved closer to their results:	设计暴雨选项已移至靠近其结果的位置：	計画降雨の選択肢は結果の近くに移動しました：
+metode hujan rencana	design rainfall method	设计暴雨方法	計画降雨の手法
+di kartu # (tab #),	in card # (tab #),	在卡片 #（第 # 页），	はカード #（タブ #）、
+kala ulang	return period	重现期	再現期間
+dan	and	和	と
+di bilah pilihan di atas tab ini,	in the options bar above this tab,	在本页上方的选项栏，	はこのタブ上部の選択バー、
+durasi	duration	历时	継続時間
+pola hujan jam-jaman	hourly rainfall pattern	逐时雨型	時間雨量パターン
+di kartu #. Nilai κ untuk GEV kappa specified diubah di kartu uji K-S (tab #).	in card #. The κ for GEV kappa specified is changed in the K-S test card (tab #).	在卡片 #。指定 kappa GEV 的 κ 在 K-S 检验卡片（第 # 页）中修改。	はカード # にあります。kappa 指定 GEV の κ は K-S 検定カード（タブ #）で変更します。
+HSS SCS	SCS unit hydrograph	SCS 单位线	SCS 単位図
+Tp = D/# + #·tc; pilih rumus waktu konsentrasi tc.	Tp = D/# + #·tc; choose the time of concentration formula tc.	Tp = D/# + #·tc；选择汇流时间 tc 公式。	Tp = D/# + #·tc、到達時間 tc の式を選択。
+Rumus waktu konsentrasi tc	Time of concentration formula tc	汇流时间 tc 公式	到達時間 tc の式
+Kirpich (DAS kecil)	Kirpich (small catchments)	Kirpich（小流域）	Kirpich（小流域）
+Lihat tabel pembanding di hasil	See the comparison table in the results	见结果中的对比表	結果の比較表を参照
+tc manual	Manual tc	手动 tc	tc 手入力
+(jam)	(h)	(h)	(h)
+Dari kalibrasi atau kecepatan aliran	From calibration or flow velocity	来自率定或流速	キャリブレーションまたは流速から
+Kemiringan lahan rata-rata Y	Mean land slope Y	平均坡面坡度 Y	平均地表勾配 Y
+Untuk NRCS lag; kosong = kemiringan sungai × #	For NRCS lag; empty = river slope × #	用于 NRCS 滞时；留空 = 河道坡度 × #	NRCS ラグ用、空欄 = 河川勾配 × #
+Bentuk kurva	Curve shape	曲线形状	曲線の形
+Segitiga (Tb = # Tp)	Triangular (Tb = # Tp)	三角形（Tb = # Tp）	三角形（Tb = # Tp）
+Kurvilinier SCS (Tb = # Tp)	SCS curvilinear (Tb = # Tp)	SCS 曲线形（Tb = # Tp）	SCS 曲線形（Tb = # Tp）
+Volume dijaga tepat # mm	Volume kept exactly # mm	体积严格保持 # mm	体積はちょうど # mm に保持
+HSS Snyder	Snyder unit hydrograph	Snyder 单位线	Snyder 単位図
+tp = F·Ct·(L·Lc)^n; Ct dan Cp perlu dikalibrasi.	tp = F·Ct·(L·Lc)^n; Ct and Cp need calibration.	tp = F·Ct·(L·Lc)^n；Ct 和 Cp 需率定。	tp = F·Ct·(L·Lc)^n、Ct と Cp はキャリブレーションが必要。
+Koefisien Ct	Coefficient Ct	系数 Ct	係数 Ct
+Waktu tunda; lihat tabel Ct, Cp di bawah	Lag time; see the Ct, Cp table below	滞时；见下方 Ct、Cp 表	遅れ時間、下の Ct・Cp 表を参照
+Koefisien Cp	Coefficient Cp	系数 Cp	係数 Cp
+Koefisien puncak	Peak coefficient	洪峰系数	ピーク係数
+Faktor tp (F)	tp factor (F)	tp 系数 (F)	tp 係数 (F)
+# = Ct langsung dalam jam (praktik Indonesia); # = bentuk SI Chow dkk. (#)	# = Ct directly in hours (Indonesian practice); # = SI form of Chow et al. (#)	# = Ct 直接以小时计（印尼惯例）；# = Chow 等 (#) 的 SI 形式	# = Ct を時間で直接（インドネシアの慣行）、# = Chow ら (#) の SI 形式
+Pangkat n	Exponent n	指数 n	指数 n
+Baku # (kisaran #–#)	Standard # (range #–#)	标准 #（范围 #–#）	標準 #（範囲 #–#）
+Segitiga	Triangular	三角形	三角形
+Kurva tipe gamma (faktor X)	Gamma-type curve (factor X)	伽马型曲线（系数 X）	ガンマ型曲線（係数 X）
+Faktor bentuk X	Shape factor X	形状系数 X	形状係数 X
+Hanya kurva tipe gamma	Gamma-type curve only	仅伽马型曲线	ガンマ型曲線のみ
+Pilih X dari karakter DAS	Choose X from catchment character	按流域特征选择 X	流域の特性から X を選ぶ
+(isi manual)	(enter manually)	（手动输入）	（手入力）
+Perkotaan / terjal: #	Urban / steep: #	城市 / 陡峭：#	都市・急峻：#
+Alami / standar: #	Natural / standard: #	自然 / 标准：#	自然・標準：#
+Datar / hutan: #	Flat / forest: #	平坦 / 森林：#	平坦・森林：#
+Mengisi kolom X	Fills the X field	填入 X 栏	X 欄に入力
+HSS ITB	ITB unit hydrograph	ITB 单位线	ITB 単位図
+Natakusumah dkk. (#): TL = Ct·#·L^#; Tp = TL + #·Tr.	Natakusumah et al. (#): TL = Ct·#·L^#; Tp = TL + #·Tr.	Natakusumah 等 (#)：TL = Ct·#·L^#；Tp = TL + #·Tr。	Natakusumah ら (#)：TL = Ct·#·L^#、Tp = TL + #·Tr。
+Varian	Variant	变体	種類
+ITB-1 (satu persamaan)	ITB-1 (single equation)	ITB-1（单一方程）	ITB-1（単一式）
+ITB-2 (lengkung naik dan turun)	ITB-2 (rising and falling limbs)	ITB-2（涨水段与退水段）	ITB-2（上昇部と下降部）
+Bawaan #; kalibrasi waktu	Default #; time calibration	默认 #；时间率定	既定 #、時間のキャリブレーション
+Bawaan # (kisaran #–#)	Default # (range #–#)	默认 #（范围 #–#）	既定 #（範囲 #–#）
+Faktor bentuk α	Shape factor α	形状系数 α	形状係数 α
+Bawaan ITB-1: #; ITB-2: #	Default ITB-1: #; ITB-2: #	默认 ITB-1：#；ITB-2：#	既定 ITB-1：#、ITB-2：#
+Faktor bentuk β	Shape factor β	形状系数 β	形状係数 β
+Hanya ITB-2, bawaan #	ITB-2 only, default #	仅 ITB-2，默认 #	ITB-2 のみ、既定 #
+HSS Nakayasu	Nakayasu unit hydrograph	Nakayasu 单位线	中安単位図
+Parameter α	Parameter α	参数 α	パラメータ α
+# (naik lambat, turun cepat) – # (naik cepat, turun lambat); bawaan #	# (slow rise, fast fall) – # (fast rise, slow fall); default #	#（涨慢落快）– #（涨快落慢）；默认 #	#（上昇遅く下降速い）– #（上昇速く下降遅い）、既定 #
+Satuan waktu hujan tr	Rainfall time unit tr	降雨时段 tr	降雨単位時間 tr
+Bawaan # jam = langkah hyetograf; sebagian buku memakai #–#·tg	Default # h = hyetograph step; some textbooks use #–#·tg	默认 # 小时 = 雨量过程线步长；部分教材用 #–#·tg	既定 # 時間 = ハイエトグラフの刻み、#–#·tg とする教科書もある
+Aliran dasar	Baseflow	基流	基底流量
+Debit dasar konstan yang ditambahkan pada semua hidrograf banjir rencana dan PMF.	Constant baseflow added to all design flood hydrographs and the PMF.	叠加到所有设计洪水过程线和 PMF 上的恒定基流。	すべての計画洪水ハイドログラフと PMF に加える一定の基底流量。
+Aliran dasar Qb	Baseflow Qb	基流 Qb	基底流量 Qb
+Dari debit musim hujan teramati atau Qb = #·A^#·D^# (Gama I, D = kerapatan jaringan km/km²)	From observed wet-season discharge or Qb = #·A^#·D^# (Gama I, D = drainage density km/km²)	取自实测雨季流量或 Qb = #·A^#·D^#（Gama I，D = 河网密度 km/km²）	観測した雨季流量から、または Qb = #·A^#·D^#（Gama I、D = 水系密度 km/km²）
+Kerapatan jaringan D	Drainage density D	河网密度 D	水系密度 D
+(km/km²)	(km/km²)	(km/km²)	(km/km²)
+Diisi untuk menghitung Qb rumus Gama I	Fill in to compute Qb with the Gama I formula	填写以用 Gama I 公式计算 Qb	Gama I 式で Qb を求める場合に入力
+Hitung Qb Gama I	Compute Gama I Qb	计算 Gama I Qb	Gama I の Qb を計算
+Tabel CN dan kalkulator CN gabungan (SCS)	CN table and composite CN calculator (SCS)	CN 表与综合 CN 计算器（SCS）	CN 表と合成 CN 計算（SCS）
+Pilih tutupan lahan dan kelompok tanah hidrologi (A–D) untuk tiap bagian DAS, isi luasnya, lalu CN gabungan dihitung tertimbang luas. Untuk jenis lahan yang tidak ada di tabel (misalnya sawah atau perkebunan), pilih baris yang paling mirip dan beri catatan asumsi di laporan Anda.	Choose the land cover and hydrologic soil group (A–D) for each part of the catchment, enter its area, and the composite CN is area-weighted. For land types not in the table (e.g. rice fields or plantations), choose the closest row and note the assumption in your report.	为流域各部分选择土地覆盖和水文土壤组（A–D），填写面积，综合 CN 按面积加权计算。表中没有的土地类型（如稻田或种植园）请选最相近的行，并在报告中注明假设。	流域の各部分について土地被覆と水文土壌群（A–D）を選び面積を入力すると、合成 CN を面積加重で求めます。表にない土地（水田、農園など）は最も近い行を選び、報告書に仮定を記してください。
+Kelompok tanah	Soil group	土壤组	土壌群
+Luas (km²)	Area (km²)	面积 (km²)	面積 (km²)
+CN (AMC II)	CN (AMC II)	CN（AMC II）	CN（AMC II）
+Ruang terbuka / taman, tutupan <#% (buruk)	Open space / parks, cover <#% (poor)	开敞地 / 公园，覆盖 <#%（差）	空地・公園、被覆 <#%（不良）
+Ruang terbuka / taman, tutupan #–#% (sedang)	Open space / parks, cover #–#% (fair)	开敞地 / 公园，覆盖 #–#%（中）	空地・公園、被覆 #–#%（普通）
+Ruang terbuka / taman, tutupan >#% (baik)	Open space / parks, cover >#% (good)	开敞地 / 公园，覆盖 >#%（好）	空地・公園、被覆 >#%（良好）
+Area kedap air (atap, parkir, jalan beton)	Impervious areas (roofs, parking, concrete roads)	不透水面（屋顶、停车场、混凝土路）	不浸透域（屋根、駐車場、コンクリート道路）
+Jalan aspal (termasuk bahu)	Paved roads (including shoulders)	沥青路（含路肩）	舗装道路（路肩を含む）
+Jalan kerikil	Gravel roads	碎石路	砂利道
+Jalan tanah	Dirt roads	土路	未舗装道路
+Komersial dan bisnis (#% kedap)	Commercial and business (#% impervious)	商业区（#% 不透水）	商業・業務地（不浸透 #%）
+Industri (#% kedap)	Industrial (#% impervious)	工业区（#% 不透水）	工業地（不浸透 #%）
+Permukiman padat, kavling ≤#/# acre (#% kedap)	Dense residential, lots ≤#/# acre (#% impervious)	高密度住宅，地块 ≤#/# 英亩（#% 不透水）	高密度住宅、区画 ≤#/# エーカー（不浸透 #%）
+Permukiman kavling #/# acre (#% kedap)	Residential, #/# acre lots (#% impervious)	住宅，地块 #/# 英亩（#% 不透水）	住宅、区画 #/# エーカー（不浸透 #%）
+Permukiman kavling # acre (#% kedap)	Residential, # acre lots (#% impervious)	住宅，地块 # 英亩（#% 不透水）	住宅、区画 # エーカー（不浸透 #%）
+Lahan baru dikupas / tanah gundul	Newly graded / bare soil	新平整地 / 裸土	造成直後の土地・裸地
+Tanaman semusim, baris lurus, buruk	Row crops, straight row, poor	行播作物，直行，差	畑作物、直線畝、不良
+Tanaman semusim, baris lurus, baik	Row crops, straight row, good	行播作物，直行，好	畑作物、直線畝、良好
+Tanaman semusim, kontur, buruk	Row crops, contoured, poor	行播作物，等高，差	畑作物、等高線栽培、不良
+Tanaman semusim, kontur, baik	Row crops, contoured, good	行播作物，等高，好	畑作物、等高線栽培、良好
+Padang penggembalaan, buruk	Pasture, poor	牧场，差	放牧地、不良

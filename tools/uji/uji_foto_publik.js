@@ -1,0 +1,44 @@
+// Uji foto profil di Ruang publikasi: profilPublik/{uid} (foto 96 px) ditulis saat profil disimpan,
+// dibaca pengguna lain untuk avatar detail publikasi dan komentar; aturan menolak tulis milik orang lain.
+// Siapkan: emulator (auth,firestore; demo-hidro) dan  npx http-server www -p 8790
+const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const U='http://127.0.0.1:8790/index.html',FS='http://127.0.0.1:8080/v1/projects/demo-hidro/databases/(default)/documents';
+const CFG='window.HIDRO_FIREBASE={apiKey:"demo-key",authDomain:"demo-hidro.firebaseapp.com",projectId:"demo-hidro",appId:"1:1:web:1",emulator:true};';
+const OWN={Authorization:'Bearer owner','Content-Type':'application/json'};
+let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{gagal++;console.log('  ✗',n,info===undefined?'':JSON.stringify(info))}};
+const verif=async(pg,email)=>{await pg.waitForSelector('[data-g="vcek"]',{timeout:20000});const r=await (await fetch('http://127.0.0.1:9099/emulator/v1/projects/demo-hidro/oobCodes')).json();const c=r.oobCodes.filter(x=>x.email===email&&x.requestType==='VERIFY_EMAIL').pop();await fetch(c.oobLink.replace('localhost','127.0.0.1'));await pg.click('[data-g="vcek"]')};
+(async()=>{await fetch('http://127.0.0.1:8080/emulator/v1/projects/demo-hidro:securityRules',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({rules:{files:[{name:'firestore.rules',content:require('fs').readFileSync(__dirname+'/../../firestore.rules','utf8')}]}})});
+ await fetch('http://127.0.0.1:9099/emulator/v1/projects/demo-hidro/accounts',{method:'DELETE'});await fetch('http://127.0.0.1:8080/emulator/v1/projects/demo-hidro/databases/(default)/documents',{method:'DELETE'});
+ const br=await chromium.launch();
+ const buka=async(nama,email)=>{const c=await br.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});await c.route('**/js/firebase-config.js',r=>r.fulfill({contentType:'application/javascript',body:CFG}));
+  await c.addInitScript(()=>{localStorage.setItem('hidro-bahasa','id');localStorage.setItem('hidro-kenal','1');localStorage.setItem('hidro-kenal-baru','9999')});
+  const pg=await c.newPage();pg.err=[];pg.on('pageerror',e=>pg.err.push(e.message));await pg.goto(U);await pg.waitForSelector('#gform',{timeout:20000});
+  await pg.click('[data-g="up"]');await pg.fill('#gnm',nama);await pg.fill('#gwa','081234567890');await pg.fill('#gem',email);await pg.fill('#gpw','rahasia123');await pg.fill('#gpw2','rahasia123');await pg.click('#gsub');await verif(pg,email);
+  await pg.waitForFunction(()=>!document.documentElement.classList.contains('locked')&&window.HidroCloud.user(),null,{timeout:20000});await sleep(1500);pg.uid=await pg.evaluate(()=>HidroCloud.user().uid);return pg};
+ const A=await buka('Galih Foto','galih@uji.id'),B=await buka('Budi Lihat','budi@uji.id');
+ console.log('1. Simpan foto profil');
+ await A.evaluate(async()=>{const c=document.createElement('canvas');c.width=c.height=320;const x=c.getContext('2d');x.fillStyle='#e11d48';x.fillRect(0,0,320,320);x.fillStyle='#fde047';x.beginPath();x.arc(160,160,90,0,7);x.fill();await HidroCloud.simpanProfil({foto:c.toDataURL('image/jpeg',.82)})});await sleep(1500);
+ const pp=await (await fetch(`${FS}/profilPublik/${A.uid}`,{headers:OWN})).json();const f=pp.fields&&pp.fields.foto.stringValue||'';
+ cek('profilPublik berisi nama + foto kecil JPEG (< 30.000 karakter)',pp.fields&&pp.fields.nama.stringValue==='Galih Foto'&&f.startsWith('data:image/jpeg;base64,')&&f.length<30000,{n:f.length});
+ cek('profilPublik tanpa email/WA',pp.fields&&!pp.fields.email&&!pp.fields.wa,Object.keys(pp.fields||{}));
+ console.log('2. Aturan');
+ const r1=await B.evaluate(async uid=>{try{const {doc,setDoc,serverTimestamp}=await import('./lib/firebase/firebase-firestore.js');await setDoc(doc(HidroCloud.db(),'profilPublik',uid),{nama:'palsu',foto:'',diubah:serverTimestamp()});return 'lolos'}catch(e){return e.code}},A.uid);
+ cek('orang lain tidak bisa mengubah profilPublik',r1==='permission-denied',r1);
+ const r2=await B.evaluate(async uid=>{try{const {doc,setDoc,serverTimestamp}=await import('./lib/firebase/firebase-firestore.js');await setDoc(doc(HidroCloud.db(),'profilPublik',uid),{nama:'Budi',foto:'javascript:alert(1)',diubah:serverTimestamp()});return 'lolos'}catch(e){return e.code}},B.uid);
+ cek('foto bukan JPEG data URL ditolak',r2==='permission-denied',r2);
+ const r3=await B.evaluate(async uid=>{try{const {doc,setDoc,serverTimestamp}=await import('./lib/firebase/firebase-firestore.js');await setDoc(doc(HidroCloud.db(),'profilPublik',uid),{nama:'Budi',foto:'',wa:'+62812',diubah:serverTimestamp()});return 'lolos'}catch(e){return e.code}},B.uid);
+ cek('isian tambahan (WA) ditolak',r3==='permission-denied',r3);
+ console.log('3. Avatar di Ruang publikasi');
+ const pid=A.uid+'_pjfoto';const val=v=>typeof v==='number'?{doubleValue:v}:typeof v==='object'?{mapValue:{fields:Object.fromEntries(Object.entries(v).map(([k,x])=>[k,val(x)]))}}:{stringValue:String(v)};
+ const now={timestampValue:new Date().toISOString()};
+ await fetch(`${FS}/publik/${pid}`,{method:'PATCH',headers:OWN,body:JSON.stringify({fields:{uid:val(A.uid),judul:val('DAS Foto'),pembuat:val('Galih Foto'),instansi:val(''),lokasi:val('Ambon'),prov:val('Maluku'),catatan:val(''),das:val({A:100,CN:75}),hujan:val({rerata:90}),banjir:val({scs:300,Tk:'2'}),profil:val({nama:'Galih Foto',email:'galih@uji.id'}),dibuat:now,diubah:now}})});
+ await fetch(`${FS}/publik/${pid}/komentar/k1`,{method:'PATCH',headers:OWN,body:JSON.stringify({fields:{uid:val(A.uid),nama:val('Galih Foto'),teks:val('Data dari pos hujan setempat'),at:now}})});
+ await B.click('[data-ui="publik"]');await B.waitForSelector('.pbc',{timeout:10000});await B.click('.pbc .pbt');await sleep(2500);
+ const av=await B.evaluate(()=>{const p=document.querySelector('.pbpf .tav img'),k=document.querySelector('.pbkm .tav img');return {p:!!p&&p.src.startsWith('data:image/jpeg'),k:!!k,lebar:p?p.naturalWidth:0}});
+ cek('detail publikasi: foto profil pembuat tampil (bukan huruf)',av.p,av);cek('komentar: foto profil tampil',av.k,av);cek('foto kecil 96 px',av.lebar===96,av.lebar);
+ await B.screenshot({path:(require('./folder').TMP+'/pt/foto_publik.png')});
+ console.log('4. Hapus foto');
+ await A.evaluate(()=>HidroCloud.simpanProfil({foto:''}));await sleep(1200);
+ const pp2=await (await fetch(`${FS}/profilPublik/${A.uid}`,{headers:OWN})).json();cek('hapus foto: profilPublik.foto kosong',pp2.fields&&pp2.fields.foto.stringValue==='');
+ cek('tanpa galat JS',!A.err.length&&!B.err.length,[A.err,B.err]);
+ console.log(`${ok} lulus, ${gagal} gagal`);await br.close();process.exit(gagal?1:0)})();

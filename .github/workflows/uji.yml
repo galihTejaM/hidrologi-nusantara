@@ -1,0 +1,42 @@
+name: Pagar uji angka dan rumus
+
+# Menjalankan npm test (tools/uji/jalankan_uji.js) pada setiap push dan pull request.
+# Bila gagal, berarti angka hasil analisa atau rumus berubah: periksa sebelum digabung.
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uji-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  uji:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pasang Playwright (di luar proyek, tanpa mengubah package.json)
+        run: |
+          npm install --prefix /tmp/pw --no-save --no-audit --no-fund playwright@1.63.0
+          /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
+          pip install openpyxl
+
+      - name: Jalankan pagar uji
+        env:
+          NODE_PATH: /tmp/pw/node_modules
+        run: npm test

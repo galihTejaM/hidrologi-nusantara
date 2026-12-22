@@ -1,0 +1,87 @@
+// Paket P3 Modul 2 BTB 2022 (Des 2026): λ, AWC, kedap air, CN Indonesia, tc Kerby–Kirpich dan NRCS kecepatan
+Waktu konsentrasi tc (Kerby–Kirpich) / tp / TL / tg (jam)	Time of concentration tc (Kerby–Kirpich) / tp / TL / tg (h)	汇流时间 tc（Kerby–Kirpich）/ tp / TL / tg（小时）	到達時間 tc（Kerby–Kirpich）/ tp / TL / tg（時間）
+Waktu konsentrasi tc (NRCS kecepatan) / tp / TL / tg (jam)	Time of concentration tc (NRCS velocity) / tp / TL / tg (h)	汇流时间 tc（NRCS 流速法）/ tp / TL / tg（小时）	到達時間 tc（NRCS 流速法）/ tp / TL / tg（時間）
+Kerby–Kirpich (dipakai)	Kerby–Kirpich (used)	Kerby–Kirpich（采用）	Kerby–Kirpich（採用）
+NRCS kecepatan (dipakai)	NRCS velocity (used)	NRCS 流速法（采用）	NRCS 流速法（採用）
+Kerby–Kirpich: tc = # jam (pembanding rumus lain di tabel di atas).	Kerby–Kirpich: tc = # h (other formulas compared in the table above).	Kerby–Kirpich：tc = # 小时（其他公式对比见上表）。	Kerby–Kirpich：tc = # 時間（他の式との比較は上の表）。
+NRCS kecepatan: tc = # jam (pembanding rumus lain di tabel di atas).	NRCS velocity: tc = # h (other formulas compared in the table above).	NRCS 流速法：tc = # 小时（其他公式对比见上表）。	NRCS 流速法：tc = # 時間（他の式との比較は上の表）。
+Q = #·C·I·A (Q m³/s, I mm/jam, A km²), dengan I = intensitas hujan pada durasi sama dengan waktu konsentrasi tc = # jam (Kerby–Kirpich) dari kurva IDF tab #. Metode Rasional lazim dibatasi untuk DAS kecil; untuk DAS ini (# km²) hasilnya hanya pembanding.	Q = #·C·I·A (Q m³/s, I mm/h, A km²), where I = rainfall intensity for a duration equal to the time of concentration tc = # h (Kerby–Kirpich) from the IDF curve in tab #. The Rational method is usually limited to small catchments; for this catchment (# km²) the result is only a comparison.	Q = #·C·I·A（Q m³/s，I mm/h，A km²），其中 I 为历时等于汇流时间 tc = # 小时（Kerby–Kirpich）的降雨强度，取自第 # 页 IDF 曲线。推理公式通常仅限小流域；对本流域（# km²）结果仅作对比。	Q = #·C·I·A（Q m³/s、I mm/h、A km²）、I は到達時間 tc = # 時間（Kerby–Kirpich）に等しい継続時間の降雨強度で、タブ # の IDF 曲線から。合理式は通常小流域に限られ、この流域（# km²）では比較用にとどまります。
+Q = #·C·I·A (Q m³/s, I mm/jam, A km²), dengan I = intensitas hujan pada durasi sama dengan waktu konsentrasi tc = # jam (NRCS kecepatan) dari kurva IDF tab #. Metode Rasional lazim dibatasi untuk DAS kecil; untuk DAS ini (# km²) hasilnya hanya pembanding.	Q = #·C·I·A (Q m³/s, I mm/h, A km²), where I = rainfall intensity for a duration equal to the time of concentration tc = # h (NRCS velocity) from the IDF curve in tab #. The Rational method is usually limited to small catchments; for this catchment (# km²) the result is only a comparison.	Q = #·C·I·A（Q m³/s，I mm/h，A km²），其中 I 为历时等于汇流时间 tc = # 小时（NRCS 流速法）的降雨强度，取自第 # 页 IDF 曲线。推理公式通常仅限小流域；对本流域（# km²）结果仅作对比。	Q = #·C·I·A（Q m³/s、I mm/h、A km²）、I は到達時間 tc = # 時間（NRCS 流速法）に等しい継続時間の降雨強度で、タブ # の IDF 曲線から。合理式は通常小流域に限られ、この流域（# km²）では比較用にとどまります。
+SCS-CN: S = #/CN − #, Ia = # S, Pe = (P − Ia)²/(P − Ia + S) kumulatif; CN # (AMC II).	SCS-CN: S = #/CN − #, Ia = # S, Pe = (P − Ia)²/(P − Ia + S) cumulative; CN # (AMC II).	SCS-CN：S = #/CN − #，Ia = # S，Pe = (P − Ia)²/(P − Ia + S)（累积）；CN #（AMC II）。	SCS-CN：S = #/CN − #、Ia = # S、Pe = (P − Ia)²/(P − Ia + S)（累加）；CN #（AMC II）。
+C dari SCS-CN memakai CN # dan Ia = # S, sehingga konsisten dengan hidrograf; Qp HSS sudah termasuk aliran dasar # m³/s.	C from SCS-CN uses CN # and Ia = # S, consistent with the hydrograph; UH Qp already includes baseflow # m³/s.	由 SCS-CN 求 C 时采用 CN # 和 Ia = # S，与过程线一致；单位线洪峰已含基流 # m³/s。	SCS-CN による C は CN # と Ia = # S を用い、ハイドログラフと整合；単位図の Qp は基底流量 # m³/s を含みます。
+Tidak dihitung terpisah; sudah termasuk dalam abstraksi awal Ia = # S	Not computed separately; already included in the initial abstraction Ia = # S	不单独计算；已包含在初损 Ia = # S 中	個別には計算せず、初期損失 Ia = # S に含まれる
+Rasio abstraksi awal λ	Initial abstraction ratio λ	初损比 λ	初期損失比 λ
+Ia = λ·S; Modul # BTB: #–#, umum #	Ia = λ·S; BTB Module #: #–#, typically #	Ia = λ·S；BTB 模块 #：#–#，常用 #	Ia = λ·S；BTB モジュール #：#–#、通常 #
+Kedap air	Impervious	不透水	不浸透
+Permukiman #%, tubuh air #%, lainnya #–#%	Settlement #%, water bodies #%, others #–#%	居住区 #%，水体 #%，其他 #–#%	住宅地 #%、水域 #%、その他 #–#%
+Batas S oleh AWC	S limited by AWC	S 受 AWC 限制	AWC による S の上限
+Air tersedia tanah HWSD; S = min(S, AWC)	HWSD soil available water; S = min(S, AWC)	HWSD 土壤有效水；S = min(S, AWC)	HWSD の土壌有効水分；S = min(S, AWC)
+tanpa batas	no limit	不限制	上限なし
+S dibatasi AWC: # → # mm (Modul # BTB #).	S limited by AWC: # → # mm (BTB Module # #).	S 受 AWC 限制：# → # mm（BTB 模块 # #）。	AWC により S を制限：# → # mm（BTB モジュール # #）。
+Kedap air #%: Pe = k·P + (# − k)·Pe CN.	Impervious #%: Pe = k·P + (# − k)·Pe CN.	不透水 #%：Pe = k·P + (# − k)·Pe CN。	不浸透 #%：Pe = k·P + (# − k)·Pe CN。
+kedap air	impervious	不透水	不浸透
+Acuan tebakan padanan CN	Reference for automatic CN matching	CN 自动匹配依据	CN 自動対応の基準
+TR-55 (USDA)	TR-55 (USDA)	TR-55 (USDA)	TR-55 (USDA)
+Indonesia (Modul # BTB #)	Indonesia (BTB Module # #)	印度尼西亚（BTB 模块 # #）	インドネシア（BTB モジュール # #）
+Indonesia: tabel # Ramadan dkk. (#) dan % kedap air tabel #	Indonesia: table # Ramadan et al. (#) and % impervious table #	印度尼西亚：表 # Ramadan 等 (#) 及不透水率表 #	インドネシア：表 # Ramadan ら (#) と不浸透率 表 #
+Padanan tabel CN	CN table match	CN 表对应	CN 表の対応
+Pakai kedap air	Use impervious	采用不透水率	不浸透率を使用
+Pakai kedap air tertimbang #%	Use area-weighted impervious #%	采用面积加权不透水率 #%	面積加重不浸透率 #% を使用
+Modul # BTB # tabel #, hanya dari padanan Indonesia (CN TR-55 permukiman sudah memuat bagian kedap).	BTB Module # # table #, only from Indonesian matches (TR-55 residential CN already includes impervious area).	BTB 模块 # # 表 #，仅来自印度尼西亚对应项（TR-55 居住区 CN 已包含不透水部分）。	BTB モジュール # # 表 #、インドネシア対応のみ（TR-55 住宅地の CN は不浸透分を含む）。
+kedap air tertimbang (Modul #)	weighted impervious (Module #)	加权不透水率（模块 #）	加重不浸透率（モジュール #）
+Lihat tabel CN lengkap (AMC II)	See the full CN table (AMC II)	查看完整 CN 表（AMC II）	CN 表の全体を見る（AMC II）
+Pilih tutupan lahan dan kelompok tanah hidrologi (A–D) untuk tiap bagian DAS, isi luasnya, lalu CN gabungan dihitung tertimbang luas. Baris berawalan “Indonesia:” memakai tabel CN Modul # BTB # (Ramadan dkk., #), termasuk sawah dan kebun.	Choose the land cover and hydrologic soil group (A–D) for each part of the catchment, enter its area, and the composite CN is area-weighted. Rows starting with “Indonesia:” use the CN table of BTB Module # # (Ramadan et al., #), including paddy fields and gardens.	为流域各部分选择土地覆盖和水文土壤组 (A–D)，输入面积，按面积加权计算综合 CN。以“Indonesia:”开头的行采用 BTB 模块 # # 的 CN 表（Ramadan 等，#），含稻田和园地。	流域の各部分の土地被覆と水文土壌群 (A–D) を選び面積を入力すると、面積加重で合成 CN を計算します。「Indonesia:」で始まる行は BTB モジュール # # の CN 表（Ramadan ら、#）を使い、水田や園地を含みます。
+Tutupan lahan Indonesia	Indonesian land cover	印度尼西亚土地覆盖	インドネシアの土地被覆
+Sumber: Balai Teknik Bendungan (#), Modul # Analisis Debit Banjir, tabel # (Ramadan dkk., #) dan tabel #.	Source: Dam Engineering Center (#), Module # Flood Discharge Analysis, table # (Ramadan et al., #) and table #.	来源：大坝技术中心 (#)，模块 # 洪水流量分析，表 #（Ramadan 等，#）及表 #。	出典：ダム技術センター (#)、モジュール # 洪水流量解析、表 #（Ramadan ら、#）および表 #。
+Indonesia: Permukiman	Indonesia: Settlement	印度尼西亚：居住区	インドネシア：住宅地
+Indonesia: Kebun	Indonesia: Garden	印度尼西亚：园地	インドネシア：園地
+Indonesia: Rawa	Indonesia: Swamp	印度尼西亚：沼泽	インドネシア：湿地
+Indonesia: Semak belukar	Indonesia: Shrubland	印度尼西亚：灌丛	インドネシア：低木林
+Indonesia: Padang rumput / tanah kosong	Indonesia: Grassland / bare land	印度尼西亚：草地 / 裸地	インドネシア：草地 / 裸地
+Indonesia: Tanah ladang	Indonesia: Dryland field	印度尼西亚：旱地	インドネシア：畑地
+Indonesia: Air tawar	Indonesia: Fresh water	印度尼西亚：淡水	インドネシア：淡水
+Indonesia: Hutan	Indonesia: Forest	印度尼西亚：森林	インドネシア：森林
+Indonesia: Sawah irigasi	Indonesia: Irrigated paddy	印度尼西亚：灌溉稻田	インドネシア：灌漑水田
+Indonesia: Sawah tadah hujan	Indonesia: Rainfed paddy	印度尼西亚：雨养稻田	インドネシア：天水田
+Indonesia: Pasir darat	Indonesia: Inland sand	印度尼西亚：内陆沙地	インドネシア：内陸砂地
+Permukiman	Settlement	居住区	住宅地
+Kebun	Garden	园地	園地
+Rawa	Swamp	沼泽	湿地
+Padang rumput / tanah kosong	Grassland / bare land	草地 / 裸地	草地 / 裸地
+Tanah ladang	Dryland field	旱地	畑地
+Air tawar	Fresh water	淡水	淡水
+Sawah irigasi	Irrigated paddy	灌溉稻田	灌漑水田
+Sawah tadah hujan	Rainfed paddy	雨养稻田	天水田
+Pasir darat	Inland sand	内陆沙地	内陸砂地
+Kerby–Kirpich	Kerby–Kirpich	Kerby–Kirpich	Kerby–Kirpich
+NRCS kecepatan	NRCS velocity	NRCS 流速法	NRCS 流速法
+NRCS kecepatan (sheet, shallow, alur)	NRCS velocity (sheet, shallow, channel)	NRCS 流速法（片流、浅沟流、河道）	NRCS 流速法（シート流、浅い集中流、河道）
+Untuk NRCS, Kerby; kosong = kemiringan sungai × #	For NRCS, Kerby; blank = river slope × #	用于 NRCS、Kerby；空 = 河道坡度 × #	NRCS・Kerby 用；空欄 = 河床勾配 × #
+Panjang aliran permukaan Lo	Overland flow length Lo	坡面流长度 Lo	表面流長さ Lo
+Kerby: dari punggung bukit ke alur, ±# m	Kerby: from ridge to channel, ±# m	Kerby：从山脊到沟道，约 # m	Kerby：尾根から流路まで、約 # m
+Koefisien hambatan Kerby N	Kerby retardance coefficient N	Kerby 阻滞系数 N	Kerby 抵抗係数 N
+# licin · # lahan olah · # rumput · #–# hutan	# smooth · # cultivated · # grass · #–# forest	# 光滑 · # 耕地 · # 草地 · #–# 森林	# 滑らか · # 耕地 · # 草地 · #–# 森林
+Panjang sheet flow	Sheet flow length	片流长度	シート流の長さ
+TR-55: maks. # ft (±# m)	TR-55: max. # ft (±# m)	TR-55：最大 # ft（约 # m）	TR-55：最大 # ft（約 # m）
+n Manning sheet flow	Manning n for sheet flow	片流 Manning n	シート流の Manning n
+# rumput pendek · # rumput rapat · # hutan jarang · # hutan lebat	# short grass · # dense grass · # light woods · # dense woods	# 短草 · # 密草 · # 疏林 · # 密林	# 短い草 · # 密な草 · # 疎林 · # 密林
+Panjang shallow flow	Shallow flow length	浅沟流长度	浅い集中流の長さ
+Aliran alur kecil sebelum sungai utama	Flow in small rills before the main river	进入主河道前的小沟流	本川に至る前の小流路の流れ
+n Manning sungai	Manning n of the river	河道 Manning n	河道の Manning n
+# bersih · # alami · # berbatu/bervegetasi	# clean · # natural · # stony/vegetated	# 清洁 · # 天然 · # 多石/有植被	# きれい · # 自然 · # 礫/植生あり
+Jari-jari hidraulik sungai R	River hydraulic radius R	河道水力半径 R	河道の径深 R
+Saat banjir; V = R^(#/#)·S^#/n	At flood flow; V = R^(#/#)·S^#/n	洪水时；V = R^(#/#)·S^#/n	洪水時；V = R^(#/#)·S^#/n
+tc = #·(Lo·N/√So)^# menit + Kirpich alur	tc = #·(Lo·N/√So)^# min + Kirpich for the channel	tc = #·(Lo·N/√So)^# 分钟 + 河道 Kirpich	tc = #·(Lo·N/√So)^# 分 + 河道に Kirpich
+Aliran permukaan Lo # m (Kerby ±# m), N #: # jam + Kirpich # jam	Overland flow Lo # m (Kerby ±# m), N #: # h + Kirpich # h	坡面流 Lo # m（Kerby 约 # m），N #：# 小时 + Kirpich # 小时	表面流 Lo # m（Kerby 約 # m）、N #：# 時間 + Kirpich # 時間
+tc = t sheet + t shallow + t alur	tc = t sheet + t shallow + t channel	tc = t 片流 + t 浅沟流 + t 河道	tc = t シート流 + t 浅い集中流 + t 河道
+sheet # jam (L # m, n #, P2 # mm); shallow # jam (V # m/s); alur # jam (Manning V # m/s)	sheet # h (L # m, n #, P2 # mm); shallow # h (V # m/s); channel # h (Manning V # m/s)	片流 # 小时（L # m，n #，P2 # mm）；浅沟流 # 小时（V # m/s）；河道 # 小时（Manning V # m/s）	シート流 # 時間（L # m、n #、P2 # mm）；浅い集中流 # 時間（V # m/s）；河道 # 時間（Manning V # m/s）
+Saran untuk luas # km²: NRCS kecepatan atau Bransby-Williams; Kirpich dan NRCS lag di luar rentang asalnya. Kerby hanya untuk aliran permukaan (±# m), jadi alurnya disambung Kirpich.	Suggestion for # km²: NRCS velocity or Bransby-Williams; Kirpich and NRCS lag are outside their original range. Kerby is only for overland flow (±# m), so the channel is continued with Kirpich.	面积 # km² 的建议：NRCS 流速法或 Bransby-Williams；Kirpich 和 NRCS lag 超出其原始适用范围。Kerby 仅适用于坡面流（约 # m），因此河道部分接 Kirpich。	面積 # km² の推奨：NRCS 流速法または Bransby-Williams。Kirpich と NRCS lag は元の適用範囲外です。Kerby は表面流（約 # m）のみなので、河道は Kirpich で接続します。
+Saran untuk luas # km²: NRCS lag atau Kerby–Kirpich (DAS ≤ # km²). Kerby hanya untuk aliran permukaan (±# m), jadi alurnya disambung Kirpich.	Suggestion for # km²: NRCS lag or Kerby–Kirpich (catchment ≤ # km²). Kerby is only for overland flow (±# m), so the channel is continued with Kirpich.	面积 # km² 的建议：NRCS lag 或 Kerby–Kirpich（流域 ≤ # km²）。Kerby 仅适用于坡面流（约 # m），因此河道部分接 Kirpich。	面積 # km² の推奨：NRCS lag または Kerby–Kirpich（流域 ≤ # km²）。Kerby は表面流（約 # m）のみなので、河道は Kirpich で接続します。
+Saran untuk luas # km²: Kirpich atau Kerby–Kirpich (DAS sangat kecil). Kerby hanya untuk aliran permukaan (±# m), jadi alurnya disambung Kirpich.	Suggestion for # km²: Kirpich or Kerby–Kirpich (very small catchment). Kerby is only for overland flow (±# m), so the channel is continued with Kirpich.	面积 # km² 的建议：Kirpich 或 Kerby–Kirpich（极小流域）。Kerby 仅适用于坡面流（约 # m），因此河道部分接 Kirpich。	面積 # km² の推奨：Kirpich または Kerby–Kirpich（非常に小さい流域）。Kerby は表面流（約 # m）のみなので、河道は Kirpich で接続します。
+AMC II; setara S dibatasi AWC	AMC II; equivalent for S limited by AWC	AMC II；等效于受 AWC 限制的 S	AMC II；AWC で制限した S に相当
+AMC III; setara S dibatasi AWC	AMC III; equivalent for S limited by AWC	AMC III；等效于受 AWC 限制的 S	AMC III；AWC で制限した S に相当
+Hutan	Forest	森林	森林
+Semak belukar	Shrubland	灌丛	低木林
+= #·S	= #·S	= #·S	= #·S
+Badan air (sungai, danau, waduk, tambak, rawa)	Water body (river, lake, reservoir, fishpond, swamp)	水体（河流、湖泊、水库、鱼塘、沼泽）	水域（河川、湖沼、貯水池、養殖池、湿地）
+Lag # menit: HEC-HMS meminta Δt ≤ #·lag. Pakai Δt lebih kecil di HEC-HMS dan bandingkan hanya debit puncaknya.	Lag # min: HEC-HMS requires Δt ≤ #·lag. Use a smaller Δt in HEC-HMS and compare only the peak discharge.	滞时 # 分钟：HEC-HMS 要求 Δt ≤ #·lag。请在 HEC-HMS 中使用较小的 Δt，并只比较洪峰流量。	遅れ時間 # 分：HEC-HMS は Δt ≤ #·lag を要求します。HEC-HMS では小さい Δt を使い、ピーク流量のみ比較してください。

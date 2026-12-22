@@ -1,0 +1,7 @@
+const puppeteer=require('puppeteer-core');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox'],headless:'new'});const pg=await b.newPage();await pg.setViewport({width:390,height:844,deviceScaleFactor:2,isMobile:true,hasTouch:true});const errs=[];pg.on('pageerror',e=>errs.push(e.message));
+ await pg.evaluateOnNewDocument(()=>{localStorage.setItem('hidro-bahasa','id');localStorage.setItem('hidro-cuaca','off')});await pg.goto('http://127.0.0.1:8784/index.html');await pg.waitForFunction(()=>!document.getElementById('boot'));await sleep(800);
+ await pg.evaluate(()=>{const h=document.getElementById('home');h.innerHTML='<div class="skl skh"><i></i><i></i><i></i></div>'});await sleep(400);await pg.screenshot({path:(require('./folder').TMP+'/pt/skel_home.png')});
+ await pg.reload();await pg.waitForFunction(()=>!document.getElementById('boot'));await sleep(800);await pg.evaluate(()=>document.querySelector('[data-ho="__contoh"]').click());await sleep(1500);
+ await pg.evaluate(()=>{document.documentElement.classList.add('restoring');const k=document.createElement('div');k.id='skel';k.className='skl';k.innerHTML='<i></i><i></i><i></i>';document.body.append(k)});await sleep(500);await pg.screenshot({path:(require('./folder').TMP+'/pt/skel_proj.png')});
+ console.log(errs);await b.close()})();

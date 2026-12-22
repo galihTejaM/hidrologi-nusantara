@@ -1,0 +1,15 @@
+const puppeteer=require('puppeteer-core');const sleep=ms=>new Promise(r=>setTimeout(r,ms));const EM='k'+Date.now()+'@contoh.id';const U='http://127.0.0.1:8773/index.html';
+(async()=>{const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox'],headless:'new'});const pg=await b.newPage();await pg.setViewport({width:412,height:860,deviceScaleFactor:1});
+ const errs=[];pg.on('pageerror',e=>errs.push(e.message));await pg.evaluateOnNewDocument(()=>localStorage.setItem('hidro-bahasa','id'));
+ const st=()=>pg.evaluate(()=>({locked:document.documentElement.classList.contains('locked'),lock:!!document.getElementById('glkf'),form:!!document.getElementById('gform')}));
+ const away=ms=>pg.evaluate(ms=>{let h=true;Object.defineProperty(document,'hidden',{configurable:true,get:()=>h});document.dispatchEvent(new Event('visibilitychange'));const n=Date.now;Date.now=()=>n()+ms;h=false;document.dispatchEvent(new Event('visibilitychange'));Date.now=n},ms);
+ await pg.goto(U);await sleep(2500);console.log('awal',await st());await pg.screenshot({path:(require('./folder').TMP+'/pt/k_login.png')});
+ await pg.click('[data-g="up"]');await sleep(200);await pg.type('#gem',EM);await pg.type('#gpw','rahasia123');await pg.type('#gpw2','rahasia123');await pg.click('#gsub');await sleep(3500);console.log('setelah daftar',await st());await pg.screenshot({path:(require('./folder').TMP+'/pt/k_home.png')});
+ await away(5000);await sleep(300);console.log('ditinggal 5 dtk',await st());
+ await away(11000);await sleep(300);console.log('ditinggal 11 dtk',await st());await pg.screenshot({path:(require('./folder').TMP+'/pt/k_lock.png')});
+ await pg.type('#glpw','salah999');await pg.click('#glsub');await sleep(1500);console.log('sandi salah:',await pg.$eval('#gmsg',e=>e.innerText),await st());
+ await pg.$eval('#glpw',e=>e.value='');await pg.type('#glpw','rahasia123');await pg.click('#glsub');await sleep(2000);console.log('sandi benar',await st());
+ await pg.evaluate(()=>{const i=document.createElement('input');i.type='file';document.body.appendChild(i);i.addEventListener('click',e=>e.preventDefault());i.click()});await away(60000);await sleep(300);console.log('pilih berkas 60 dtk',await st());
+ await pg.reload();await sleep(3000);console.log('dibuka ulang',await st());
+ await pg.type('#glpw','rahasia123');await pg.click('#glsub');await sleep(2500);console.log('buka lagi',await st());
+ console.log('errors',errs);await b.close()})();

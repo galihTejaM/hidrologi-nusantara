@@ -1,0 +1,90 @@
+// (berkas analisa_48_skenario: kartu Skenario otomatis tab 6, banyak kala ulang/AMC/durasi/pola/HSS/model DAS, Des 2026)
+Skenario otomatis	Automatic scenarios	自动情景	自動シナリオ
+Banyak skenario dihitung sekaligus dengan rumus tab #, lalu Qp dan volumenya dibandingkan. Pilihan di bawah tidak mengubah hasil tab #.	Many scenarios are computed at once with the tab # formulas, then their Qp and volume are compared. The choices below do not change the tab # results.	使用第 # 步的公式一次计算多个情景，并比较其 Qp 与洪量。下列选项不会改变第 # 步的结果。	タブ # と同じ式で多数のシナリオを一度に計算し、Qp と流出量を比較します。以下の選択はタブ # の結果を変えません。
+Model DAS	Catchment model	流域模型	流域モデル
+Sub-DAS (Muskingum)	Sub-basins (Muskingum)	子流域（Muskingum）	小流域（マスキンガム）
+DAS utuh (CN rata-rata)	Lumped catchment (average CN)	整体流域（平均 CN）	流域全体（平均 CN）
+(tab #)	(tab #)	（第 # 步）	（タブ #）
+(kritis)	(critical)	（临界）	（臨界）
+semua	all	全选	すべて
+kosongkan	clear	清空	クリア
+# th	# yr	# 年	# 年
+Kondisi CN (AMC)	CN condition (AMC)	CN 条件（AMC）	CN 条件（AMC）
+· CN #	· CN #	· CN #	· CN #
+Metode HSS	Unit hydrograph method	单位线方法	単位図法
+Gama I (isi dulu kartu HSS Gama I)	Gama I (fill in the Gama I card first)	Gama I（请先填写 Gama I 卡片）	Gama I（先に Gama I カードを入力）
+Gama I (DAS utuh)	Gama I (lumped catchment)	Gama I（整体流域）	Gama I（流域全体）
+# kombinasi	# combinations	# 个组合	# 通り
+# kombinasi, melebihi batas #. Kurangi pilihan.	# combinations, above the limit of #. Reduce the choices.	# 个组合，超过上限 #。请减少选项。	# 通りで上限 # を超えています。選択を減らしてください。
+Menghitung # dari # kombinasi…	Computing # of # combinations…	正在计算 # / # 个组合…	# / # 通りを計算中…
+Batal	Cancel	取消	キャンセル
+Hitungan dibatalkan.	Computation cancelled.	计算已取消。	計算を中止しました。
+Hitung lagi	Compute again	重新计算	再計算
+Belum ada kombinasi. Centang paling sedikit satu pilihan di setiap baris.	No combinations yet. Tick at least one option in every row.	尚无组合。请在每一行至少勾选一项。	組合せがありません。各行で少なくとも 1 つ選択してください。
+Qp terbesar:	Largest Qp:	最大 Qp：	最大 Qp：
+Qp terkecil:	Smallest Qp:	最小 Qp：	最小 Qp：
+DAS utuh	Lumped catchment	整体流域	流域全体
+sub-DAS	sub-basins	子流域	小流域
+Sub-DAS	Sub-basins	子流域	小流域
+skenario dihitung	scenarios computed	已计算情景	計算したシナリオ
+# jam (tetap)	# h (fixed)	# 小时（固定）	# 時間（固定）
+# (tetap)	# (fixed)	#（固定）	#（固定）
+Baris bertanda ★ sama dengan tab #:	Rows marked ★ equal tab #:	标 ★ 的行与第 # 步相同：	★ の行はタブ # と同じ：
+Kombinasi tab # tidak termasuk pilihan, jadi tidak ada baris ★.	The tab # combination is not among the choices, so there is no ★ row.	所选组合不含第 # 步的组合，因此没有 ★ 行。	タブ # の組合せが選択に含まれないため ★ の行はありません。
+Selisih DAS utuh terhadap sub-DAS	Lumped catchment versus sub-basins	整体流域与子流域之差	流域全体と小流域の差
+Positif = DAS utuh lebih besar.	Positive = lumped catchment is larger.	正值 = 整体流域较大。	正 = 流域全体の方が大きい。
+Rentang selisih Qp semua skenario: #% s.d. #%.	Qp difference range over all scenarios: #% to #%.	所有情景的 Qp 差值范围：#% 至 #%。	全シナリオの Qp 差の範囲：#%～#%。
+Pe sub-DAS / DAS utuh (mm)	Pe sub-basins / lumped (mm)	Pe 子流域 / 整体（mm）	Pe 小流域 / 全体（mm）
+Qp SCS sub-DAS / DAS utuh (m³/s)	Qp SCS sub-basins / lumped (m³/s)	Qp SCS 子流域 / 整体（m³/s）	Qp SCS 小流域 / 全体（m³/s）
+Qp Snyder sub-DAS / DAS utuh (m³/s)	Qp Snyder sub-basins / lumped (m³/s)	Qp Snyder 子流域 / 整体（m³/s）	Qp Snyder 小流域 / 全体（m³/s）
+Qp ITB-1 sub-DAS / DAS utuh (m³/s)	Qp ITB-1 sub-basins / lumped (m³/s)	Qp ITB-1 子流域 / 整体（m³/s）	Qp ITB-1 小流域 / 全体（m³/s）
+Qp ITB-2 sub-DAS / DAS utuh (m³/s)	Qp ITB-2 sub-basins / lumped (m³/s)	Qp ITB-2 子流域 / 整体（m³/s）	Qp ITB-2 小流域 / 全体（m³/s）
+Qp Nakayasu sub-DAS / DAS utuh (m³/s)	Qp Nakayasu sub-basins / lumped (m³/s)	Qp Nakayasu 子流域 / 整体（m³/s）	Qp Nakayasu 小流域 / 全体（m³/s）
+Δ Qp SCS (%)	Δ Qp SCS (%)	Δ Qp SCS（%）	Δ Qp SCS（%）
+Δ Qp Snyder (%)	Δ Qp Snyder (%)	Δ Qp Snyder（%）	Δ Qp Snyder（%）
+Δ Qp ITB-1 (%)	Δ Qp ITB-1 (%)	Δ Qp ITB-1（%）	Δ Qp ITB-1（%）
+Δ Qp ITB-2 (%)	Δ Qp ITB-2 (%)	Δ Qp ITB-2（%）	Δ Qp ITB-2（%）
+Δ Qp Nakayasu (%)	Δ Qp Nakayasu (%)	Δ Qp Nakayasu（%）	Δ Qp Nakayasu（%）
+Δ volume (%)	Δ volume (%)	Δ 洪量（%）	Δ 流出量（%）
+Tabel ini memakai:	This table uses:	本表采用：	この表の条件：
+durasi # jam	duration # h	历时 # 小时	継続時間 # 時間
+(ubah di pilihan grafik di bawah).	(change it in the chart options below).	（可在下方图表选项中更改）。	（下のグラフ設定で変更）。
+Selisih timbul karena rumus SCS-CN tidak linier (CN rata-rata ≠ rata-rata hujan efektif) dan karena DAS utuh tidak menelusuri waktu tempuh tiap sub-DAS.	The difference arises because the SCS-CN equation is non-linear (average CN ≠ average effective rainfall) and because the lumped model does not route the travel time of each sub-basin.	差异源于 SCS-CN 公式的非线性（平均 CN ≠ 净雨的平均值），以及整体流域未演算各子流域的汇流时间。	差は SCS-CN 式が非線形であること（平均 CN ≠ 有効雨量の平均）と、流域全体モデルが各小流域の流下時間を追跡しないことによります。
+Grafik debit puncak vs kala ulang	Peak discharge versus return period chart	洪峰流量与重现期关系图	ピーク流量と再現期間のグラフ
+Kondisi CN	CN condition	CN 条件	CN 条件
+Durasi (jam)	Duration (h)	历时（小时）	継続時間（時間）
+Kala ulang (tahun, skala log)	Return period (years, log scale)	重现期（年，对数坐标）	再現期間（年、対数目盛）
+PMF (tidak digambar): SCS # m³/s, Snyder # m³/s, ITB-1 # m³/s, Nakayasu # m³/s.	PMF (not plotted): SCS # m³/s, Snyder # m³/s, ITB-1 # m³/s, Nakayasu # m³/s.	PMF（未绘出）：SCS # m³/s，Snyder # m³/s，ITB-1 # m³/s，Nakayasu # m³/s。	PMF（描画なし）：SCS # m³/s、Snyder # m³/s、ITB-1 # m³/s、Nakayasu # m³/s。
+Grafik Qp vs kala ulang perlu paling sedikit 2 kala ulang (selain PMF).	The Qp versus return period chart needs at least 2 return periods (other than PMF).	Qp–重现期图至少需要 2 个重现期（PMF 除外）。	Qp–再現期間グラフには PMF 以外の再現期間が 2 つ以上必要です。
+Tabel semua skenario	Table of all scenarios	全部情景表	全シナリオの表
+Urutkan	Sort	排序	並べ替え
+Urutan skenario	Scenario order	情景顺序	シナリオ順
+Qp terbesar dulu	Largest Qp first	Qp 从大到小	Qp の大きい順
+Qp terkecil dulu	Smallest Qp first	Qp 从小到大	Qp の小さい順
+Volume terbesar dulu	Largest volume first	洪量从大到小	流出量の大きい順
+No	No.	序号	No.
+Model	Model	模型	モデル
+AMC (CN)	AMC (CN)	AMC（CN）	AMC（CN）
+P (mm)	P (mm)	P（mm）	P（mm）
+Pe (mm)	Pe (mm)	Pe（mm）	Pe（mm）
+Qp (m³/s)	Qp (m³/s)	Qp（m³/s）	Qp（m³/s）
+Volume (juta m³)	Volume (million m³)	洪量（百万 m³）	流出量（百万 m³）
+Tampilkan semua (# baris)	Show all (# rows)	显示全部（# 行）	すべて表示（# 行）
+Unduh CSV semua skenario	Download CSV of all scenarios	下载全部情景 CSV	全シナリオの CSV をダウンロード
+Sub-DAS: CN per sub-DAS sesuai AMC, hidrograf tiap sub-DAS ditelusuri Muskingum lalu dijumlahkan (seperti tab #).	Sub-basins: CN of each sub-basin per AMC, each sub-basin hydrograph routed with Muskingum and then summed (as in tab #).	子流域：各子流域 CN 按 AMC 取值，各子流域过程线经 Muskingum 演算后叠加（同第 # 步）。	小流域：各小流域の CN を AMC に応じて用い、各ハイドログラフをマスキンガムで追跡して合計（タブ # と同じ）。
+DAS utuh: satu CN rata-rata tertimbang luas dan satu HSS untuk seluruh DAS.	Lumped catchment: one area-weighted average CN and one unit hydrograph for the whole catchment.	整体流域：全流域采用一个面积加权平均 CN 和一条单位线。	流域全体：面積加重平均の CN 1 つと単位図 1 つを流域全体に用います。
+HSS Gama I hanya dihitung sebagai DAS utuh.	The Gama I unit hydrograph is computed for the lumped catchment only.	Gama I 单位线仅按整体流域计算。	Gama I 単位図は流域全体としてのみ計算します。
+Hidrograf skenario #	Hydrograph of scenario #	情景 # 的过程线	シナリオ # のハイドログラフ
+Hidrograf skenario # ★	Hydrograph of scenario # ★	情景 # 的过程线 ★	シナリオ # のハイドログラフ ★
+Ketuk nomor di tabel untuk melihat skenario lain; garis putus-putus = HSS lain pada hujan yang sama.	Tap a number in the table to see another scenario; dashed lines = other unit hydrographs with the same rainfall.	点击表中序号查看其他情景；虚线 = 相同降雨下的其他单位线。	表の番号をタップすると別のシナリオを表示；破線 = 同じ降雨での他の単位図。
+Volume = volume limpasan langsung (tanpa aliran dasar).	Volume = direct runoff volume (without baseflow).	洪量 = 直接径流量（不含基流）。	流出量 = 直接流出量（基底流を除く）。
+Rumus hujan efektif, HSS, aliran dasar, dan sub-DAS sama dengan tab #; isian tab # tidak berubah.	Effective rainfall, unit hydrograph, baseflow and sub-basin formulas are the same as tab #; tab # inputs are not changed.	净雨、单位线、基流和子流域公式与第 # 步相同；第 # 步的输入不变。	有効雨量・単位図・基底流・小流域の式はタブ # と同じで、タブ # の入力は変わりません。
+Skenario: Qp vs kala ulang	Scenarios: Qp versus return period	情景：Qp 与重现期	シナリオ：Qp と再現期間
+Skenario: hidrograf	Scenarios: hydrograph	情景：过程线	シナリオ：ハイドログラフ
+Lihat hidrograf skenario #	View hydrograph of scenario #	查看情景 # 的过程线	シナリオ # のハイドログラフを表示
+SCS # m³/s	SCS # m³/s	SCS # m³/s	SCS # m³/s
+Snyder # m³/s	Snyder # m³/s	Snyder # m³/s	Snyder # m³/s
+ITB-1 # m³/s	ITB-1 # m³/s	ITB-1 # m³/s	ITB-1 # m³/s
+ITB-2 # m³/s	ITB-2 # m³/s	ITB-2 # m³/s	ITB-2 # m³/s
+Nakayasu # m³/s	Nakayasu # m³/s	Nakayasu # m³/s	Nakayasu # m³/s
+Pola hujan	Rainfall pattern	雨型	降雨パターン

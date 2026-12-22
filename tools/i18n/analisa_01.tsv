@@ -1,0 +1,228 @@
+// kunci (teks Indonesia, angka = #)	English	中文	日本語
+Pekerjaan saya	My projects	我的项目	マイプロジェクト
+Belum ada pekerjaan	No projects yet	还没有项目	プロジェクトはまだありません
+Ketuk tombol + untuk membuat pekerjaan pertama, misalnya satu pekerjaan per DAS atau per kegiatan.	Tap + to create your first project, for example one project per catchment or per assignment.	点击 + 创建第一个项目，例如每个流域或每项工作一个项目。	＋をタップして最初のプロジェクトを作成します（流域ごと、業務ごとなど）。
+Data GPM #–# dan batas DAS bawaan	GPM data #–# and built-in catchment boundary	GPM 数据 #–# 及内置流域边界	GPM データ #–# と組み込みの流域境界
+Impor berkas pekerjaan (.hidro)	Import project file (.hidro)	导入项目文件 (.hidro)	プロジェクトファイルを読み込む (.hidro)
+Versi #-lokal	Version #-local	版本 #-本地	バージョン #-ローカル
+Pekerjaan tersimpan aman di akun Anda dan bisa dibuka di perangkat lain.	Projects are stored safely in your account and can be opened on other devices.	项目安全保存在您的账户中，可在其他设备上打开。	プロジェクトはアカウントに安全に保存され、他の端末でも開けます。
+Analisa Data GPM IMERG: Hujan Rencana dan Hidrograf	GPM IMERG Data Analysis: Design Rainfall and Hydrograph	GPM IMERG 数据分析：设计暴雨与过程线	GPM IMERG データ解析：計画降雨とハイドログラフ
+# sub-DAS	# sub-catchments	# 个子流域	サブ流域 # 個
+mm/hari	mm/day	mm/天	mm/日
+#. Koreksi bias	#. Bias correction	#. 偏差校正	#. バイアス補正
+#. DAS & hujan wilayah	#. Catchment & areal rainfall	#. 流域与面雨量	#. 流域と流域平均雨量
+#. Kalibrasi & validasi	#. Calibration & validation	#. 率定与验证	#. キャリブレーションと検証
+#. Penelusuran waduk	#. Reservoir routing	#. 水库调洪演算	#. 貯水池追跡
+#. Plotting peta	#. Map plotting	#. 地图绘制	#. 地図プロット
+#. Export & laporan	#. Export & report	#. 导出与报告	#. エクスポートと報告書
+#. Readme	#. Readme	#. 说明	#. 説明
+#. Data	#. Data	#. 数据	#. データ
+#. Hujan rencana	#. Design rainfall	#. 设计暴雨	#. 計画降雨
+#. Hidrograf banjir	#. Flood hydrograph	#. 洪水过程线	#. 洪水ハイドログラフ
+#. Debit andalan	#. Dependable flow	#. 保证流量	#. 確保流量
+Lanjut ke #. Readme	Next: #. Readme	下一步：#. 说明	次へ：#. 説明
+Pekerjaan baru	New project	新建项目	新規プロジェクト
+Kembali ke daftar pekerjaan	Back to project list	返回项目列表	プロジェクト一覧に戻る
+Menu pekerjaan	Project menu	项目菜单	プロジェクトメニュー
+Buka atau ringkas bagian ini	Expand or collapse this section	展开或折叠此部分	このセクションを開く／閉じる
+Ukuran maksimum DEM	Maximum DEM size	DEM 最大尺寸	DEM の最大サイズ
+Satuan hujan jam-jaman	Hourly rainfall unit	逐时降雨单位	時間雨量の単位
+Hujan harian maksimum tahunan	Annual maximum daily rainfall	年最大日降雨	年最大日雨量
+Hujan bulanan	Monthly rainfall	月降雨	月雨量
+Uji pencilan	Outlier test	离群值检验	外れ値検定
+Kurva frekuensi	Frequency curve	频率曲线	頻度曲線
+Selang kepercayaan	Confidence interval	置信区间	信頼区間
+Kurva hujan rencana	Design rainfall curve	设计暴雨曲线	計画降雨曲線
+Profil memanjang sungai utama	Main river longitudinal profile	干流纵剖面	本川縦断図
+Kurva massa tak berdimensi	Dimensionless mass curve	无量纲累积曲线	無次元累加曲線
+Hietograf	Hyetograph	雨量过程线	ハイエトグラフ
+Debit puncak vs kala ulang	Peak discharge vs return period	洪峰流量与重现期	ピーク流量と再現期間
+MAE terhadap k	MAE versus k	MAE 随 k 变化	k に対する MAE
+Probabilitas terlampaui hujan harian maksimum tahunan, stasiun dan titik GPM sebelum koreksi	Exceedance probability of annual maximum daily rainfall, gauges and GPM points before correction	年最大日降雨超越概率（雨量站与 GPM 点，校正前）	年最大日雨量の超過確率（観測所と GPM 点、補正前）
+Probabilitas terlampaui hujan harian maksimum tahunan, stasiun dan titik GPM setelah koreksi	Exceedance probability of annual maximum daily rainfall, gauges and GPM points after correction	年最大日降雨超越概率（雨量站与 GPM 点，校正后）	年最大日雨量の超過確率（観測所と GPM 点、補正後）
+Hujan harian maksimum tahunan areal	Areal annual maximum daily rainfall	面平均年最大日降雨	流域平均年最大日雨量
+Diagram alur: impor data, cabang analisis hujan (data GPM, koreksi bias, hujan wilayah, analisis frekuensi, hujan rencana, hyetograf) dan cabang karakteristik DAS (topografi, jenis tanah, tutupan lahan, parameter DAS, CN), bergabung menjadi hidrograf banjir rencana, lalu kalibrasi dan validasi bila ada data teramati, penelusuran waduk, plotting peta, serta ekspor dan laporan	Flowchart: data import, the rainfall branch (GPM data, bias correction, areal rainfall, frequency analysis, design rainfall, hyetograph) and the catchment branch (topography, soil type, land cover, catchment parameters, CN) merge into the design flood hydrograph, followed by calibration and validation when observed data exist, reservoir routing, map plotting, and export and report	流程图：数据导入、降雨分支（GPM 数据、偏差校正、面雨量、频率分析、设计暴雨、雨量过程线）与流域特征分支（地形、土壤类型、土地覆盖、流域参数、CN）汇合为设计洪水过程线，然后在有实测数据时进行率定与验证，再进行水库调洪演算、地图绘制以及导出与报告	フロー図：データ読み込み、降雨の流れ（GPM データ、バイアス補正、流域平均雨量、頻度解析、計画降雨、ハイエトグラフ）と流域特性の流れ（地形、土壌、土地被覆、流域パラメータ、CN）が計画洪水ハイドログラフで合流し、観測データがあればキャリブレーションと検証、続いて貯水池追跡、地図プロット、エクスポートと報告書
+Tata letak peta siap cetak	Print-ready map layout	可打印地图版式	印刷用地図レイアウト
+Halaman #: lampiran data sekunder	Page #: secondary data appendix	第 # 页：二手数据附录	#ページ：二次データ付録
+Debit bulanan	Monthly discharge	月流量	月流量
+#. Bias	#. Bias	#. 偏差	#. バイアス
+#. DAS	#. Catchment	#. 流域	#. 流域
+#. Hujan	#. Rainfall	#. 降雨	#. 降雨
+#. Hidrograf	#. Hydrograph	#. 过程线	#. ハイドログラフ
+Memakai data bawaan (belum ada berkas diunggah)	Using built-in data (no file uploaded yet)	使用内置数据（尚未上传文件）	組み込みデータを使用中（ファイル未アップロード）
+Belum diimpor	Not imported yet	尚未导入	未読み込み
+Ukuran maksimum DEM hasil potong (pilih sebelum impor)	Maximum size of clipped DEM (choose before import)	裁剪后 DEM 最大尺寸（导入前选择）	切り出し後の DEM 最大サイズ（読み込み前に選択）
+Saran ini sudah dipakai	This suggestion is already applied	已采用此建议	この提案は適用済みです
+Ubah di # Impor data	Change in # Data import	在 # 数据导入 中修改	# データ読み込みで変更
+Zoom ke Batas DAS / sub-DAS	Zoom to catchment / sub-catchment boundary	缩放至流域/子流域边界	流域／サブ流域境界にズーム
+Zoom ke Sungai	Zoom to rivers	缩放至河流	河川にズーム
+Zoom ke Sel GPM	Zoom to GPM cells	缩放至 GPM 网格	GPM セルにズーム
+Zoom ke Titik GPM	Zoom to GPM points	缩放至 GPM 点	GPM 点にズーム
+Zoom ke % luas sub-DAS per sel GPM	Zoom to % sub-catchment area per GPM cell	缩放至各 GPM 网格子流域面积 %	GPM セルごとのサブ流域面積 % にズーム
+Perbesar	Zoom in	放大	拡大
+Perkecil	Zoom out	缩小	縮小
+Tampilan penuh	Full view	全幅显示	全体表示
+Judul kop, misalnya nama jurnal atau judul laporan	Header title, e.g. journal name or report title	页眉标题，例如期刊名或报告标题	ヘッダー見出し（例：誌名、報告書名）
+Nama Penulis Pertama, Nama Penulis Kedua	First Author Name, Second Author Name	第一作者姓名, 第二作者姓名	第一著者名, 第二著者名
+Program Studi, Fakultas, Universitas, Kota	Study Programme, Faculty, University, City	专业, 学院, 大学, 城市	学科, 学部, 大学, 都市
+nama@email.ac.id	name@email.ac.id	name@email.ac.id	name@email.ac.id
+Nama penyusun atau instansi	Author or agency name	编写人或单位名称	作成者または機関名
+misalnya Ambon	e.g. Ambon	例如 Ambon	例：Ambon
+Kosong = memakai teks otomatis dari data aplikasi, dengan isian [ … ] untuk letak administrasi dan demografi.	Empty = automatic text from app data, with [ … ] placeholders for administrative location and demographics.	留空 = 使用应用数据自动生成文字，行政位置与人口信息以 [ … ] 占位。	空欄 = アプリのデータから自動作成した文を使用（行政位置と人口は [ … ] で記入）。
+otomatis dari metode	automatic from method	由方法自动确定	手法から自動
+Jam Hujan (mm) Debit (m3/s) TMA (m) # # # # # # ...	Hour Rain (mm) Discharge (m3/s) WL (m) # # # # # # ...	时 降雨(mm) 流量(m3/s) 水位(m) # # # # # # ...	時 雨量(mm) 流量(m3/s) 水位(m) # # # # # # ...
+Format sama dengan kejadian kalibrasi	Same format as the calibration event	格式与率定场次相同	キャリブレーション事例と同じ形式
+Tahun Debit (m3/s) # # # # ...	Year Discharge (m3/s) # # # # ...	年份 流量(m3/s) # # # # ...	年 流量(m3/s) # # # # ...
+perkiraan	estimate	估计	推定
+Elevasi Tampungan # # # # # # ...	Elevation Storage # # # # # # ...	高程 库容 # # # # # # ...	標高 貯水量 # # # # # # ...
+= mercu	= crest	= 堰顶	= 越流頂
+Impor data	Data import	数据导入	データ読み込み
+diringkas · klik untuk membuka	collapsed · click to open	已折叠 · 点击展开	折りたたみ中 · クリックで開く
+terbaca	loaded	已读取	読み込み済み
+gagal	failed	失败	失敗
+○ data contoh	○ sample data	○ 示例数据	○ サンプルデータ
+┆ belum diimpor	┆ not imported	┆ 未导入	┆ 未読み込み
+Format berkas	File format	文件格式	ファイル形式
+.xlsx/.csv, kolom tanggal + satu kolom per titik GPM (sel kosong = tidak ada data); satu sheet per titik dan unduhan Giovanni juga dikenali. Kolom selain “GPM …” dibaca sebagai stasiun. Sheet	.xlsx/.csv, a date column + one column per GPM point (empty cell = no data); one sheet per point and Giovanni downloads are also recognised. Columns other than “GPM …” are read as gauges. Sheet	.xlsx/.csv，日期列 + 每个 GPM 点一列（空单元格 = 无数据）；也可识别每点一个工作表及 Giovanni 下载文件。“GPM …”以外的列视为雨量站。工作表	.xlsx/.csv、日付列＋GPM 点ごとに 1 列（空欄＝データなし）。点ごとのシートや Giovanni のダウンロードも認識します。「GPM …」以外の列は観測所として読みます。シート
+(opsional): pasangan nama–nilai A, L, S, Lc, CN, Ct, Cp, F, Td. Berkas tersimpan di perangkat dan, bila masuk akun, di cloud akun Anda.	(optional): name–value pairs A, L, S, Lc, CN, Ct, Cp, F, Td. Files are stored on the device and, when signed in, in your account's cloud.	（可选）：名称–数值对 A, L, S, Lc, CN, Ct, Cp, F, Td。文件保存在设备上，登录后也保存在您的云端账户。	（任意）：名前と値の組 A, L, S, Lc, CN, Ct, Cp, F, Td。ファイルは端末に保存され、ログイン時はアカウントのクラウドにも保存されます。
+Data hujan GPM	GPM rainfall data	GPM 降雨数据	GPM 雨量データ
+wajib	required	必需	必須
+Excel/CSV · dipakai di semua langkah	Excel/CSV · used in all steps	Excel/CSV · 所有步骤使用	Excel/CSV · 全ステップで使用
+Data contoh (bawaan) · # titik GPM, #–#	Sample data (built-in) · # GPM points, #–#	示例数据（内置）· # 个 GPM 点，#–#	サンプルデータ（組み込み）· GPM 点 # 個、#–#
+Pakai data contoh	Use sample data	使用示例数据	サンプルデータを使う
+Data stasiun hujan	Rain gauge data	雨量站数据	雨量観測所データ
+untuk koreksi bias	for bias correction	用于偏差校正	バイアス補正用
+Excel/CSV · dipakai di tab #	Excel/CSV · used in tab #	Excel/CSV · 用于第 # 页	Excel/CSV · タブ # で使用
+Data contoh (bawaan) · # stasiun	Sample data (built-in) · # gauges	示例数据（内置）· # 个雨量站	サンプルデータ（組み込み）· 観測所 # 箇所
+Batas DAS, sub-DAS, dan sungai	Catchment, sub-catchment boundaries and rivers	流域、子流域边界与河流	流域・サブ流域境界と河川
+wajib untuk tab #, #, #	required for tabs #, #, #	第 #、#、# 页必需	タブ #、#、# で必須
+KML/KMZ · dipakai di tab #, #, #	KML/KMZ · used in tabs #, #, #	KML/KMZ · 用于第 #、#、# 页	KML/KMZ · タブ #、#、# で使用
+Batas DAS bawaan (Way Apu) · # sub-DAS, # ruas sungai	Built-in catchment boundary (Way Apu) · # sub-catchments, # river reaches	内置流域边界（Way Apu）· # 个子流域，# 段河道	組み込み流域境界（Way Apu）· サブ流域 # 個、河道 # 区間
+DEM (elevasi)	DEM (elevation)	DEM（高程）	DEM（標高）
+opsional	optional	可选	任意
+GeoTIFF/ASCII grid · dipakai di tab #, #	GeoTIFF/ASCII grid · used in tabs #, #	GeoTIFF/ASCII 栅格 · 用于第 #、# 页	GeoTIFF/ASCII グリッド · タブ #、# で使用
+Belum ada	None yet	暂无	未登録
+maks. # × # sel	max. # × # cells	最大 # × # 像元	最大 # × # セル
+maks. # × # sel (disarankan)	max. # × # cells (recommended)	最大 # × # 像元（推荐）	最大 # × # セル（推奨）
+Tutupan lahan	Land cover	土地覆盖	土地被覆
+opsional, untuk CN	optional, for CN	可选，用于 CN	任意、CN 用
+KML/KMZ atau shapefile dalam ZIP · dipakai di tab #, #, #	KML/KMZ or zipped shapefile · used in tabs #, #, #	KML/KMZ 或 ZIP 中的 shapefile · 用于第 #、#、# 页	KML/KMZ または ZIP 内の shapefile · タブ #、#、# で使用
+Jenis tanah	Soil type	土壤类型	土壌種別
+Data hujan jam-jaman	Hourly rainfall data	逐时降雨数据	時間雨量データ
+opsional, untuk pola distribusi hujan	optional, for rainfall distribution pattern	可选，用于雨型分配	任意、降雨配分パターン用
+CSV/Excel: kolom tanggal-jam, lalu hujan (boleh beberapa stasiun, dirata-rata) · dipakai di tab #	CSV/Excel: date-time column, then rainfall (several gauges allowed, averaged) · used in tab #	CSV/Excel：日期时间列，然后是降雨（可多站，取平均）· 用于第 # 页	CSV/Excel：日時列の後に雨量（複数観測所可、平均）· タブ # で使用
+mm per interval	mm per interval	每时段 mm	間隔あたり mm
+intensitas mm/jam	intensity mm/h	强度 mm/h	強度 mm/h
+Kualitas data	Data quality	数据质量	データ品質
+Dari tahun	From year	起始年份	開始年
+Sampai tahun	To year	结束年份	終了年
+Data tersedia #–#. Rentang ini berlaku untuk seluruh analisa: statistik, hujan rencana, uji kecocokan, koefisien koreksi, dan hidrograf.	Data available #–#. This range applies to the whole analysis: statistics, design rainfall, goodness-of-fit tests, correction factors, and hydrographs.	可用数据 #–#。此范围适用于全部分析：统计、设计暴雨、拟合检验、校正系数和过程线。	利用可能なデータ #–#。この期間は解析全体（統計、計画降雨、適合度検定、補正係数、ハイドログラフ）に適用されます。
+nilai kosong / fill / non-angka	empty / fill / non-numeric values	空值 / 填充值 / 非数字	空欄・欠測値・非数値
+nilai negatif (dibuang)	negative values (discarded)	负值（已剔除）	負の値（除外）
+hari dalam rentang data	days in data range	数据范围内天数	データ期間の日数
+titik / seri	points / series	点 / 序列	点／系列
+Titik	Point	点	点
+Rata-rata (mm/hr)	Mean (mm/day)	平均 (mm/天)	平均 (mm/日)
+Maks harian (mm)	Daily max (mm)	日最大 (mm)	日最大 (mm)
+Hari hujan ≥# mm (%)	Rain days ≥# mm (%)	降雨日 ≥# mm (%)	降雨日 ≥# mm (%)
+Hujan tahunan (mm)	Annual rainfall (mm)	年降雨 (mm)	年雨量 (mm)
+Lihat tabel lengkap · # baris	View full table · # rows	查看完整表格 · # 行	表全体を見る · # 行
+Hujan harian maksimum tahunan (rata-rata semua titik)	Annual maximum daily rainfall (mean of all points)	年最大日降雨（所有点平均）	年最大日雨量（全点平均）
+Hujan harian maksimum areal	Areal maximum daily rainfall	面平均最大日降雨	流域平均最大日雨量
+Rata-rata # mm	Mean # mm	平均 # mm	平均 # mm
+Tertinggi	Highest	最高	最高
+(# mm), terendah	(# mm), lowest	(# mm)，最低	(# mm)、最低
+(# mm). Batang oranye = tertinggi.	(# mm). Orange bar = highest.	(# mm)。橙色柱 = 最高。	(# mm)。オレンジの棒 = 最高。
+Rata-rata hujan bulanan	Mean monthly rainfall	月平均降雨	月平均雨量
+Hujan bulanan rata-rata	Mean monthly rainfall	月平均降雨	月平均雨量
+Rata-rata # mm/bulan	Mean # mm/month	平均 # mm/月	平均 # mm/月
+Total	Total	合计	合計
+# mm/tahun	# mm/year	# mm/年	# mm/年
+. Terbasah	. Wettest	。最湿	。最多雨
+(# mm), terkering	(# mm), driest	(# mm)，最干	(# mm)、最少雨
+(# mm).	(# mm).	(# mm)。	(# mm)。
+Hujan tahunan per titik	Annual rainfall per point	各点年降雨	点別年雨量
+Hujan tahunan rata-rata	Mean annual rainfall	年平均降雨	年平均雨量
+Selisih antar titik hanya	The difference between points is only	各点之间差异仅为	点間の差はわずか
+dari rata-ratanya (selisih titik tertinggi dan terendah).	of the mean (difference between highest and lowest point).	（最高点与最低点之差相对平均值）。	（最高点と最低点の差の平均比）です。
+Hujan wilayah dihitung sebagai rata-rata aritmetik semua titik pada tiap tanggal (bobot tab # belum dipakai). Data GPM belum dikoreksi bias terhadap stasiun hujan (tab #).	Areal rainfall is computed as the arithmetic mean of all points on each date (tab # weights not yet applied). GPM data are not yet bias-corrected against rain gauges (tab #).	面雨量按每日所有点的算术平均计算（尚未使用第 # 页的权重）。GPM 数据尚未对照雨量站进行偏差校正（第 # 页）。	流域平均雨量は各日の全点の算術平均です（タブ # の重みは未使用）。GPM データは雨量観測所に対してまだバイアス補正されていません（タブ #）。
+Lengkap (Km dari regresi, koreksi pencilan dan panjang data)	Full (Km from regression, outlier and record-length corrections)	完整（Km 由回归得出，含离群值与资料长度修正）	完全（Km は回帰式、外れ値と資料長の補正あり）
+Sederhana (X̄ + Km·S, Km tetap)	Simple (X̄ + Km·S, fixed Km)	简化（X̄ + Km·S，Km 固定）	簡易（X̄ + Km·S、Km 固定）
+sel grid (persentase luas sub-DAS terhadap sel GPM)	grid cells (sub-catchment area percentage per GPM cell)	网格（子流域在 GPM 网格中的面积百分比）	グリッドセル（GPM セルに対するサブ流域面積割合）
+poligon Thiessen (nonaktif: titik GPM teratur)	Thiessen polygons (disabled: GPM points are regular)	泰森多边形（不可用：GPM 点规则分布）	ティーセン多角形（無効：GPM 点は等間隔）
+isohyet (interpolasi IDW)	isohyets (IDW interpolation)	等雨量线（IDW 插值）	等雨量線（IDW 補間）
+rata-rata aritmetik	arithmetic mean	算术平均	算術平均
+Rata-rata hujan maksimum tahunan	Mean annual maximum rainfall	年最大降雨平均值	年最大雨量の平均
+Hujan harian pada tanggal	Daily rainfall on date	指定日期日降雨	指定日の日雨量
+Lanskap	Landscape	横向	横向き
+Potret	Portrait	纵向	縦向き
+# dpi (cetak tajam)	# dpi (sharp print)	# dpi（高清打印）	# dpi（高精細印刷）
+Nilai semua HSS dengan data kalibrasi	Evaluate all unit hydrographs with calibration data	用率定数据评估所有单位线	キャリブレーションデータで全単位図を評価
+Plotting peta	Map plotting	地图绘制	地図プロット
+Lapisan	Layers	图层	レイヤー
+centang untuk tampil ·	tick to show ·	勾选以显示 ·	チェックで表示 ·
+zoom ke lapisan	zoom to layer	缩放至图层	レイヤーにズーム
+Batas DAS / sub-DAS	Catchment / sub-catchment boundary	流域/子流域边界	流域／サブ流域境界
+Sungai	Rivers	河流	河川
+Sel GPM	GPM cells	GPM 网格	GPM セル
+% luas sub-DAS per sel GPM	% sub-catchment area per GPM cell	各 GPM 网格子流域面积 %	GPM セルごとのサブ流域面積 %
+Ukuran kertas	Paper size	纸张大小	用紙サイズ
+Orientasi	Orientation	方向	向き
+Nama DAS (untuk nama berkas)	Catchment name (for file name)	流域名称（用于文件名）	流域名（ファイル名用）
+Judul peta	Map title	地图标题	地図タイトル
+Subjudul (kosong = otomatis)	Subtitle (empty = automatic)	副标题（留空 = 自动）	サブタイトル（空欄 = 自動）
+Resolusi unduhan	Download resolution	下载分辨率	ダウンロード解像度
+Geser peta di dalam bingkai dengan menyeret, perbesar/perkecil dengan roda tetikus atau tombol di panel lapisan. Judul, legenda, arah utara, skala, dan keterangan tetap di tempat; skala dan koordinat tepi menyesuaikan otomatis.	Drag to pan the map inside the frame; zoom with the mouse wheel or the buttons in the layer panel. Title, legend, north arrow, scale and notes stay in place; the scale and edge coordinates adjust automatically.	拖动可在图框内平移地图，用鼠标滚轮或图层面板按钮缩放。标题、图例、指北针、比例尺和说明位置固定；比例尺与边框坐标自动调整。	枠内の地図はドラッグで移動、マウスホイールまたはレイヤーパネルのボタンで拡大縮小します。タイトル・凡例・方位・縮尺・注記は固定され、縮尺と枠の座標は自動調整されます。
+Halaman # — Lampiran data sekunder (ikut dalam PDF)	Page # — Secondary data appendix (included in PDF)	第 # 页 — 二手数据附录（包含在 PDF 中）	#ページ — 二次データ付録（PDF に含む）
+Unduh PDF A4	Download A4 PDF	下载 A4 PDF	A4 PDF をダウンロード
+Unduh PNG	Download PNG	下载 PNG	PNG をダウンロード
+Unduh SVG	Download SVG	下载 SVG	SVG をダウンロード
+Pusatkan ulang peta	Re-centre map	地图重新居中	地図を中央に戻す
+Nama berkas:	File name:	文件名：	ファイル名：
+Peta tanpa citra dasar. Skala sumbu disesuaikan dengan garis lintang.	Map without base imagery. Axis scale is adjusted for latitude.	地图无底图影像。坐标轴比例已按纬度调整。	背景画像なしの地図です。軸の縮尺は緯度に合わせて調整されています。
+Kalibrasi dan validasi HSS (debit/TMA teramati)	Unit hydrograph calibration and validation (observed discharge/water level)	单位线率定与验证（实测流量/水位）	単位図のキャリブレーションと検証（観測流量・水位）
+Tempel data kejadian banjir jam-jaman dari Excel: kolom hujan rata-rata DAS (mm/jam), debit teramati (m³/s), dan bila ada TMA waduk (m). Kolom waktu di depan boleh ada. Parameter yang dikalibrasi: CN (kehilangan) dan faktor waktu k	Paste an hourly flood event from Excel: columns for catchment-average rainfall (mm/h), observed discharge (m³/s), and reservoir water level (m) if available. A leading time column is allowed. Calibrated parameters: CN (losses) and time factor k	从 Excel 粘贴逐时洪水场次：流域平均降雨 (mm/h)、实测流量 (m³/s) 以及水库水位 (m，如有) 各列。前面可带时间列。率定参数：CN（损失）和时间因子 k	Excel から時間単位の洪水事例を貼り付けます：流域平均雨量 (mm/h)、観測流量 (m³/s)、あれば貯水池水位 (m) の列。先頭に時刻列があっても構いません。キャリブレーション対象：CN（損失）と時間係数 k
+(hidrograf satuan diregangkan k	(the unit hydrograph is stretched k	（单位线拉伸 k	（単位図を k
+kali dengan volume tetap). Kejadian kedua dipakai untuk validasi dengan parameter hasil kalibrasi.	times with constant volume). The second event is used for validation with the calibrated parameters.	倍，体积不变）。第二场次用率定后的参数进行验证。	倍に伸ばし、体積は一定）。2 つ目の事例はキャリブレーション後のパラメータで検証に使います。
+HSS yang dikalibrasi	Unit hydrograph to calibrate	待率定单位线	キャリブレーションする単位図
+Fungsi objektif	Objective function	目标函数	目的関数
+NSE debit (dengan batas PBIAS ±#%)	Discharge NSE (with PBIAS limit ±#%)	流量 NSE（PBIAS 限制 ±#%）	流量 NSE（PBIAS 制限 ±#%）
+NSE TMA waduk (perlu data waduk)	Reservoir water level NSE (needs reservoir data)	水库水位 NSE（需要水库数据）	貯水池水位 NSE（貯水池データが必要）
+Konstan = debit teramati jam pertama	Constant = observed discharge in the first hour	常数 = 第一小时实测流量	一定 = 最初の 1 時間の観測流量
+Aliran dasar manual (m³/s)	Manual baseflow (m³/s)	手动基流 (m³/s)	基底流量（手入力、m³/s）
+Kejadian kalibrasi	Calibration event	率定场次	キャリブレーション事例
+Kejadian validasi (opsional)	Validation event (optional)	验证场次（可选）	検証事例（任意）
+Kalibrasi otomatis	Automatic calibration	自动率定	自動キャリブレーション
+Kembali ke parameter awal	Reset to initial parameters	恢复初始参数	初期パラメータに戻す
+Tempel data kejadian kalibrasi untuk mulai. Data harus jam-jaman dan hujan sudah berupa rata-rata DAS.	Paste a calibration event to start. Data must be hourly and rainfall must already be the catchment average.	粘贴率定场次数据以开始。数据须为逐时，降雨须为流域平均值。	開始するにはキャリブレーション事例を貼り付けてください。データは時間単位、雨量は流域平均である必要があります。
+Analisis frekuensi debit teramati	Frequency analysis of observed discharge	实测流量频率分析	観測流量の頻度解析
+Bila ada data debit (AWLR) jangka panjang, debit rencana dapat dihitung langsung dari debit maksimum tahunan, lalu dibandingkan dengan debit puncak HSS dari hujan rencana. Ini validasi tingkat frekuensi, pelengkap kalibrasi per kejadian.	If long-term discharge (AWLR) data exist, design discharge can be computed directly from annual maximum discharge and compared with unit hydrograph peaks from design rainfall. This is a frequency-level validation that complements event calibration.	如有长期流量 (AWLR) 资料，可直接由年最大流量计算设计流量，并与设计暴雨推求的单位线洪峰比较。这是频率层面的验证，可补充场次率定。	長期の流量 (AWLR) データがあれば、年最大流量から計画流量を直接求め、計画降雨による単位図のピーク流量と比較できます。事例ごとのキャリブレーションを補う頻度レベルの検証です。
+Debit maksimum tahunan	Annual maximum discharge	年最大流量	年最大流量
+Distribusi yang dibandingkan	Distribution compared	对比分布	比較する分布
+Terbaik dari uji kecocokan	Best from goodness-of-fit test	拟合检验最优	適合度検定で最良
+Tempel debit maksimum tahunan (satu baris per tahun: tahun dan debit m³/s, atau debit saja). Minimal # tahun; disarankan ≥ # tahun.	Paste annual maximum discharge (one row per year: year and discharge m³/s, or discharge only). Minimum # years; ≥ # years recommended.	粘贴年最大流量（每年一行：年份和流量 m³/s，或仅流量）。至少 # 年；建议 ≥ # 年。	年最大流量を貼り付けます（1 年 1 行：年と流量 m³/s、または流量のみ）。最低 # 年、推奨 ≥ # 年。
+Penelusuran banjir waduk (level pool, modified Puls)	Reservoir flood routing (level pool, modified Puls)	水库洪水演算（水平库面法，修正 Puls 法）	貯水池洪水追跡（レベルプール法、修正 Puls 法）
+Hidrograf inflow dari HSS dan kala ulang terpilih ditelusuri melalui tampungan waduk dan pelimpah: (2S₂/Δt + O₂) = I₁ + I₂ + (2S₁/Δt − O₁), Δt = # jam. Debit pelimpah O = C·B·(H − El. mercu)	The inflow hydrograph from the selected unit hydrograph and return period is routed through reservoir storage and spillway: (2S₂/Δt + O₂) = I₁ + I₂ + (2S₁/Δt − O₁), Δt = # h. Spillway discharge O = C·B·(H − crest El.)	由选定单位线和重现期得到的入库过程线经水库库容与溢洪道演算：(2S₂/Δt + O₂) = I₁ + I₂ + (2S₁/Δt − O₁)，Δt = # 小时。溢洪道流量 O = C·B·(H − 堰顶高程)	選択した単位図と再現期間の流入ハイドログラフを貯水池と洪水吐で追跡します：(2S₂/Δt + O₂) = I₁ + I₂ + (2S₁/Δt − O₁)、Δt = # 時間。洪水吐流量 O = C·B·(H − 越流頂標高)
+ditambah debit keluar tetap (intake/outlet) bila ada.	plus a constant outflow (intake/outlet) if any.	另加固定出流（取水/放水），如有。	さらに一定の放流（取水・放流口）があれば加算。
+Hidrograf inflow	Inflow hydrograph	入库过程线	流入ハイドログラフ
+Isi lengkung kapasitas (minimal # baris, tampungan naik), elevasi mercu, dan lebar pelimpah untuk menjalankan penelusuran.	Enter the capacity curve (at least # rows, increasing storage), crest elevation and spillway width to run the routing.	输入库容曲线（至少 # 行，库容递增）、堰顶高程和溢洪道宽度以运行演算。	追跡を実行するには容量曲線（# 行以上、貯水量は増加順）、越流頂標高、洪水吐幅を入力してください。
+Lengkung kapasitas: elevasi (m), tampungan (juta m³)	Capacity curve: elevation (m), storage (million m³)	库容曲线：高程 (m)，库容 (百万 m³)	容量曲線：標高 (m)、貯水量 (百万 m³)
+Elevasi mercu pelimpah (m)	Spillway crest elevation (m)	溢洪道堰顶高程 (m)	洪水吐越流頂標高 (m)
+Lebar efektif pelimpah B (m)	Effective spillway width B (m)	溢洪道有效宽度 B (m)	洪水吐有効幅 B (m)
+Koefisien debit C	Discharge coefficient C	流量系数 C	流量係数 C
+SI, pelimpah ambang lebar–ogee #–#	SI, broad-crested to ogee spillway #–#	SI，宽顶堰至 WES 堰 #–#	SI、広頂堰〜オジー堰 #–#
+Muka air awal (m)	Initial water level (m)	初始水位 (m)	初期水位 (m)
+Debit keluar tetap (m³/s)	Constant outflow (m³/s)	固定出流 (m³/s)	一定放流量 (m³/s)
+Kala ulang dan pola hujan mengikuti tab #; parameter terkalibrasi berlaku setelah "Pakai parameter terkalibrasi" di tab #	Return period and rainfall pattern follow tab #; calibrated parameters apply after "Use calibrated parameters" in tab #	重现期和雨型沿用第 # 页；在第 # 页点击“使用率定参数”后率定参数生效	再現期間と降雨パターンはタブ # に従います。キャリブレーション値はタブ # の「キャリブレーション値を使う」の後に適用されます
+Jan	Jan	1月	1月
+Feb	Feb	2月	2月
+Mar	Mar	3月	3月
+Apr	Apr	4月	4月
+Mei	May	5月	5月
+Jun	Jun	6月	6月
+Jul	Jul	7月	7月
+Agu	Aug	8月	8月
+Sep	Sep	9月	9月
+Okt	Oct	10月	10月
+Nov	Nov	11月	11月
+Des	Dec	12月	12月

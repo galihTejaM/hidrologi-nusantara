@@ -1,0 +1,146 @@
+// Hidrograf (tab 5) CN, Snyder, pola hujan, hyetograf
+Padang penggembalaan, sedang	Pasture, fair	牧场，中	放牧地、普通
+Padang penggembalaan, baik	Pasture, good	牧场，好	放牧地、良好
+Padang rumput (meadow), baik	Meadow, good	草地，好	採草地、良好
+Semak belukar, buruk	Brush, poor	灌丛，差	低木林、不良
+Semak belukar, sedang	Brush, fair	灌丛，中	低木林、普通
+Semak belukar, baik	Brush, good	灌丛，好	低木林、良好
+Kebun / hutan-rumput, buruk	Woods–grass / orchard, poor	果园 / 林草地，差	果樹園・林地草地、不良
+Kebun / hutan-rumput, sedang	Woods–grass / orchard, fair	果园 / 林草地，中	果樹園・林地草地、普通
+Kebun / hutan-rumput, baik	Woods–grass / orchard, good	果园 / 林草地，好	果樹園・林地草地、良好
+Hutan, tutupan buruk	Woods, poor cover	森林，覆盖差	森林、被覆不良
+Hutan, tutupan sedang	Woods, fair cover	森林，覆盖中	森林、被覆普通
+Hutan, tutupan baik	Woods, good cover	森林，覆盖好	森林、被覆良好
+Pekarangan / rumah perdesaan	Farmsteads	农家院落	農家の屋敷地
++ Tambah baris	+ Add row	+ 添加行	+ 行を追加
+Kondisi kelembapan tanah awal (AMC)	Antecedent moisture condition (AMC)	前期土壤湿润条件 (AMC)	先行土壌水分条件 (AMC)
+AMC II (normal)	AMC II (normal)	AMC II（正常）	AMC II（標準）
+AMC I (kering)	AMC I (dry)	AMC I（干）	AMC I（乾燥）
+AMC III (basah)	AMC III (wet)	AMC III（湿）	AMC III（湿潤）
+CN gabungan (AMC II)	Composite CN (AMC II)	综合 CN（AMC II）	合成 CN（AMC II）
+CN akhir (sesuai AMC)	Final CN (per AMC)	最终 CN（按 AMC）	最終 CN（AMC 反映）
+total luas	total area	总面积	総面積
+Pakai CN akhir di parameter	Use final CN in parameters	在参数中使用最终 CN	最終 CN をパラメータに使う
+Pakai CN dan luas total	Use CN and total area	使用 CN 和总面积	CN と総面積を使う
+Lihat tabel CN lengkap (AMC II, Ia = # S)	View full CN table (AMC II, Ia = # S)	查看完整 CN 表（AMC II，Ia = # S）	CN 表全体を見る（AMC II、Ia = # S）
+Sumber: USDA-NRCS, TR-55 Urban Hydrology for Small Watersheds (#), Tabel #-2. Kelompok tanah: A = pasir/kerikil (infiltrasi tinggi), B = lanau berpasir (sedang), C = lempung berpasir (lambat), D = lempung liat atau tanah tipis di atas batuan (sangat lambat). Konversi AMC: CN(I) = #·CN/(# − #·CN); CN(III) = #·CN/(# + #·CN).	Source: USDA-NRCS, TR-55 Urban Hydrology for Small Watersheds (#), Table #-2. Soil groups: A = sand/gravel (high infiltration), B = silty sand (moderate), C = sandy clay loam (slow), D = clay or thin soil over rock (very slow). AMC conversion: CN(I) = #·CN/(# − #·CN); CN(III) = #·CN/(# + #·CN).	来源：USDA-NRCS，TR-55 Urban Hydrology for Small Watersheds (#)，表 #-2。土壤组：A = 砂/砾（入渗高），B = 粉砂（中等），C = 砂质黏壤土（慢），D = 黏土或岩石上的薄层土（很慢）。AMC 换算：CN(I) = #·CN/(# − #·CN)；CN(III) = #·CN/(# + #·CN)。	出典：USDA-NRCS, TR-55 Urban Hydrology for Small Watersheds (#)、表 #-2。土壌群：A = 砂・礫（浸透大）、B = シルト質砂（中）、C = 砂質粘土ローム（遅い）、D = 粘土または岩上の薄い土（非常に遅い）。AMC 換算：CN(I) = #·CN/(# − #·CN)、CN(III) = #·CN/(# + #·CN)。
+Tabel koefisien Ct dan Cp Snyder	Snyder Ct and Cp coefficient table	Snyder Ct 与 Cp 系数表	Snyder の係数 Ct・Cp 表
+Rujukan / kondisi	Reference / condition	参考 / 条件	出典・条件
+Nilai dipakai	Value used	采用值	使用値
+A. Rujukan buku Indonesia (rumus: tp = Ct·(L·Lc)^#; Qp = #·Cp·A/tp per mm)	A. Indonesian textbook reference (formula: tp = Ct·(L·Lc)^#; Qp = #·Cp·A/tp per mm)	A. 印尼教材参考（公式：tp = Ct·(L·Lc)^#；Qp = #·Cp·A/tp 每 mm）	A. インドネシアの教科書（式：tp = Ct·(L·Lc)^#、Qp = #·Cp·A/tp（mm あたり））
+, Usaha Nasional, Surabaya. Rentang ini dipakai luas pada kajian di Indonesia, misalnya DAS Ranoyapo, Sulawesi Utara (Siby dkk., #) dan Sub-DAS Cisimeut, Banten (Jurnal Fondasi, #). Nilai dipakai = titik tengah rentang.	, Usaha Nasional, Surabaya. This range is widely used in Indonesian studies, e.g. the Ranoyapo catchment, North Sulawesi (Siby et al., #) and the Cisimeut sub-catchment, Banten (Jurnal Fondasi, #). Value used = midpoint of the range.	，Usaha Nasional，泗水。该范围在印尼研究中广泛使用，例如北苏拉威西 Ranoyapo 流域（Siby 等，#）和万丹 Cisimeut 子流域（Jurnal Fondasi，#）。采用值 = 范围中点。	、Usaha Nasional、スラバヤ。この範囲はインドネシアの研究で広く使われています（例：北スラウェシの Ranoyapo 流域（Siby ら, #）、バンテンの Cisimeut サブ流域（Jurnal Fondasi, #））。使用値 = 範囲の中央。
+Terapkan	Apply	应用	適用
+B. Hasil kalibrasi pada DAS di Indonesia (berlaku untuk DAS asalnya, pakai sebagai pembanding)	B. Calibration results for Indonesian catchments (valid for their own catchment, use for comparison)	B. 印尼流域率定结果（适用于原流域，作对比用）	B. インドネシアの流域でのキャリブレーション結果（その流域に限る、比較用）
+Sub-DAS Napel, DAS Bengawan Solo (Barid dan Ichsan,	Napel sub-catchment, Bengawan Solo (Barid and Ichsan,	Bengawan Solo 流域 Napel 子流域（Barid 和 Ichsan，	Bengawan Solo 流域 Napel サブ流域（Barid・Ichsan,
+#): # → #, hutan berkurang	#): # → #, forest decreased	#）：# → #，森林减少	#）：# → #、森林減少
+C. Menurut karakteristik DAS (tabel dari pengguna, dikaitkan ke Triatmodjo #,	C. By catchment character (user table, attributed to Triatmodjo #,	C. 按流域特征（用户提供的表，引自 Triatmodjo #，	C. 流域特性別（利用者提供の表、Triatmodjo # に基づく、
+, Beta Offset; belum terverifikasi ke bukunya)	, Beta Offset; not yet verified against the book)	，Beta Offset；尚未与原书核对）	、Beta Offset、原典では未確認）
+Pegunungan / terjal	Mountainous / steep	山地 / 陡峭	山地・急峻
+Perbukitan	Hilly	丘陵	丘陵
+Lahan datar	Flat land	平地	平地
+Perkotaan	Urban	城市	都市
+Ct menggambarkan kelandaian dan penyimpanan DAS (makin besar, makin lambat respons); Cp umumnya berbanding terbalik dengan Ct.	Ct reflects catchment slope and storage (larger means slower response); Cp is generally inversely related to Ct.	Ct 反映流域坡度与调蓄（越大响应越慢）；Cp 一般与 Ct 成反比。	Ct は流域の勾配と貯留を表し（大きいほど応答が遅い）、Cp は一般に Ct に反比例します。
+Cara memilih.	How to choose.	如何选择。	選び方。
+Untuk DAS yang belum punya data banjir, mulailah dari rentang Soemarto (A). Pilih Ct mendekati # dan Cp mendekati # untuk DAS kecil, curam, dan cepat tanggap, serta Ct mendekati # dan Cp mendekati # untuk DAS besar dan landai. Hasil kalibrasi (B) menunjukkan nilai yang benar-benar terukur di DAS Indonesia: Ct sekitar #–# dan Cp sekitar #–#. Kelompok C memakai rentang Cp Snyder klasik (#–#) yang lebih rendah dari Soemarto, jadi debit puncaknya akan lebih kecil. Sebutkan rujukan yang Anda pakai di laporan.	For catchments without flood data, start from the Soemarto range (A). Choose Ct near # and Cp near # for small, steep, fast-responding catchments, and Ct near # and Cp near # for large, gentle catchments. Calibration results (B) show values actually measured in Indonesian catchments: Ct about #–# and Cp about #–#. Group C uses the classic Snyder Cp range (#–#), lower than Soemarto, so peaks will be smaller. Cite the reference you use in your report.	对无洪水资料的流域，从 Soemarto 范围 (A) 开始。小、陡、响应快的流域取 Ct 接近 #、Cp 接近 #；大而平缓的流域取 Ct 接近 #、Cp 接近 #。率定结果 (B) 显示印尼流域实测值：Ct 约 #–#，Cp 约 #–#。C 组采用经典 Snyder Cp 范围 (#–#)，低于 Soemarto，因此洪峰更小。请在报告中注明所用参考。	洪水データのない流域は Soemarto の範囲 (A) から始めます。小さく急で応答の速い流域は Ct を # 付近、Cp を # 付近、大きく緩やかな流域は Ct を # 付近、Cp を # 付近にします。キャリブレーション結果 (B) はインドネシアの流域で実測された値で、Ct は約 #–#、Cp は約 #–# です。C は Soemarto より低い古典的 Snyder の Cp 範囲 (#–#) なのでピークは小さくなります。使用した出典を報告書に記載してください。
+Kategori DAS (faktor bentuk X)	Catchment category (shape factor X)	流域类别（形状系数 X）	流域区分（形状係数 X）
+X rata-rata	Mean X	X 平均值	X の平均
+Rentang	Range	范围	範囲
+Respons	Response	响应	応答
+Perkotaan / terjal	Urban / steep	城市 / 陡峭	都市・急峻
+puncak cepat, kurva tajam	fast peak, sharp curve	洪峰快，曲线尖	ピークが速く鋭い
+Alami / standar	Natural / standard	自然 / 标准	自然・標準
+respons sedang	moderate response	中等响应	中程度の応答
+Datar / hutan	Flat / forest	平坦 / 森林	平坦・森林
+puncak lambat, kurva landai	slow peak, gentle curve	洪峰慢，曲线平缓	ピークが遅く緩やか
+X adalah pangkat pada kurva q = Qp·[(t/Tp)·e^(#−t/Tp)]^X di bagian bentuk kurva HSS Snyder. Makin besar X, makin runcing puncaknya. Sumber nilai: lembar kerja pengguna (mengutip Triatmodjo #), belum diverifikasi ke bukunya. Kolom “Koefisien Manning #–#” pada tabel sebelumnya sebenarnya adalah pangkat n pada tp = Ct·(L·Lc)^n, bukan koefisien Manning.	X is the exponent in q = Qp·[(t/Tp)·e^(#−t/Tp)]^X in the Snyder curve-shape section. Larger X gives a sharper peak. Source of values: the user's worksheet (citing Triatmodjo #), not yet verified against the book. The “Manning coefficient #–#” column in the earlier table is actually the exponent n in tp = Ct·(L·Lc)^n, not a Manning coefficient.	X 是 Snyder 曲线形状中 q = Qp·[(t/Tp)·e^(#−t/Tp)]^X 的指数。X 越大，洪峰越尖。数值来源：用户工作表（引自 Triatmodjo #），尚未与原书核对。前表中“Manning 系数 #–#”一列实际是 tp = Ct·(L·Lc)^n 中的指数 n，而非 Manning 系数。	X は Snyder の曲線形状 q = Qp·[(t/Tp)·e^(#−t/Tp)]^X の指数で、大きいほどピークが鋭くなります。値の出典：利用者のワークシート（Triatmodjo # を引用）、原典では未確認。前の表の「Manning 係数 #–#」の列は実際には tp = Ct·(L·Lc)^n の指数 n で、Manning 係数ではありません。
+Pada studi Bengawan Solo dan Progo, Ct turun ketika tutupan hutan berkurang atau guna lahan berubah (respons lebih cepat), sedangkan arah perubahan Cp tidak selalu sama. Faktor F pada tombol Terapkan diisi #, sesuai rumus yang dipakai rujukan di atas.	In the Bengawan Solo and Progo studies, Ct decreased when forest cover fell or land use changed (faster response), while Cp did not always change in the same direction. The Apply button sets factor F to #, matching the formula used by the references above.	在 Bengawan Solo 和 Progo 研究中，森林覆盖减少或土地利用变化时 Ct 下降（响应更快），而 Cp 的变化方向不一定相同。“应用”按钮将系数 F 设为 #，与上述参考所用公式一致。	Bengawan Solo と Progo の研究では、森林被覆の減少や土地利用の変化で Ct が下がり（応答が速まる）、Cp の変化方向は一定ではありませんでした。「適用」ボタンは上の文献の式に合わせて係数 F を # にします。
+Kalibrasi dari data teramati (opsional)	Calibration from observed data (optional)	由实测资料率定（可选）	観測データによるキャリブレーション（任意）
+Waktu lag teramati tp (jam)	Observed lag time tp (h)	实测滞时 tp (h)	観測遅れ時間 tp (h)
+Debit puncak HSS teramati (m³/s per mm)	Observed unit hydrograph peak (m³/s per mm)	实测单位线洪峰 (m³/s/mm)	観測単位図ピーク (m³/s/mm)
+Isi data teramati; Ct dihitung dari L, Lc, dan F, Cp dari luas DAS A pada parameter di atas.	Enter observed data; Ct is computed from L, Lc and F, Cp from catchment area A in the parameters above.	输入实测资料；Ct 由 L、Lc 和 F 计算，Cp 由上方参数中的流域面积 A 计算。	観測データを入力すると、Ct は L・Lc・F から、Cp は上のパラメータの流域面積 A から計算されます。
+Distribusi hujan jam-jaman (pola temporal)	Hourly rainfall distribution (temporal pattern)	逐时降雨分配（时程雨型）	時間雨量の配分（時間パターン）
+Pola hujan jam-jaman	Hourly rainfall pattern	逐时雨型	時間雨量パターン
+Mononobe + ABM, R24 dalam Td	Mononobe + ABM, R24 within Td	Mononobe + ABM，R24 分布于 Td 内	Mononobe + ABM、R24 を Td 内に
+Mononobe + ABM, IDF # jam	Mononobe + ABM, # h IDF	Mononobe + ABM，# 小时 IDF	Mononobe + ABM、# 時間 IDF
+Tadashi Tanimoto (# jam)	Tadashi Tanimoto (# h)	Tadashi Tanimoto（# 小时）	谷本正（# 時間）
+SCS Tipe II (# jam)	SCS Type II (# h)	SCS II 型（# 小时）	SCS タイプ II（# 時間）
+Seragam dalam Td	Uniform within Td	Td 内均匀	Td 内で一様
+Empiris dari data jam-jaman (impor data di #)	Empirical from hourly data (import in #)	由逐时资料得到的经验雨型（在 # 导入）	時間データからの経験形（# で読み込み）
+Tanimoto dan SCS II memakai durasi tetap (# dan # jam)	Tanimoto and SCS II use fixed durations (# and # h)	Tanimoto 和 SCS II 使用固定历时（# 和 # 小时）	谷本と SCS II は継続時間が固定（# と # 時間）
+Durasi hujan	Rainfall duration	降雨历时	降雨継続時間
+#–# jam	#–# h	#–# 小时	#–# 時間
+Pola distribusi menentukan bagaimana hujan harian rencana dibagi per jam sebelum dihitung hujan efektif dan hidrografnya. Mononobe disusun dengan ABM (blok hujan terbesar di tengah); pola lain dipakai langsung sesuai urutan jamnya.	The pattern determines how design daily rainfall is split into hours before effective rainfall and the hydrograph are computed. Mononobe is arranged with ABM (largest block in the middle); other patterns are used directly in their hourly order.	雨型决定设计日降雨如何按小时分配，然后计算有效降雨和过程线。Mononobe 用交替区块法排列（最大块居中）；其他雨型按其小时顺序直接使用。	パターンは、有効雨量とハイドログラフを求める前に計画日雨量を時間ごとにどう分けるかを決めます。Mononobe は ABM（最大ブロックを中央）で配列し、他のパターンは時間順のまま使います。
+Jeda kering pemisah kejadian (IET)	Inter-event dry time (IET)	场次间隔干期 (IET)	事象分離の無降雨時間 (IET)
+jam tanpa hujan (≥ # mm/jam)	hours without rain (≥ # mm/h)	无雨小时数（≥ # mm/h）	無降雨時間（≥ # mm/h）
+Hujan minimum per kejadian	Minimum rainfall per event	每场最小降雨	事象あたりの最小雨量
+mm, kejadian lebih kecil diabaikan	mm, smaller events are ignored	mm，较小场次忽略	mm、それ未満の事象は無視
+Impor data hujan jam-jaman di # untuk membentuk pola empiris setempat.	Import hourly rainfall data in # to build a local empirical pattern.	在 # 导入逐时降雨资料以建立本地经验雨型。	# で時間雨量データを読み込むと現地の経験パターンを作れます。
+Mononobe + ABM (# jam) (dipakai)	Mononobe + ABM (# h) (in use)	Mononobe + ABM（# 小时）（采用中）	Mononobe + ABM（# 時間）（使用中）
+Tanimoto (# jam)	Tanimoto (# h)	Tanimoto（# 小时）	谷本（# 時間）
+Seragam (# jam)	Uniform (# h)	均匀（# 小时）	一様（# 時間）
+Kurva lebih curam di awal berarti hujan terkonsentrasi di awal kejadian. Mononobe + ABM menempatkan blok terbesar di tengah durasi.	A curve steeper at the start means rain is concentrated early in the event. Mononobe + ABM places the largest block in the middle of the duration.	曲线前段越陡表示降雨集中在场次初期。Mononobe + ABM 将最大块置于历时中间。	最初が急な曲線は降雨が事象の初めに集中していることを示します。Mononobe + ABM は最大ブロックを継続時間の中央に置きます。
+Rasio hujan per jam (%)	Hourly rainfall ratio (%)	逐时降雨比例 (%)	時間雨量の比率 (%)
+Jam ke-	Hour	第 … 小时	時間目
+Mononobe + ABM (# jam)	Mononobe + ABM (# h)	Mononobe + ABM（# 小时）	Mononobe + ABM（# 時間）
+Jumlah	Total	合计	合計
+Tanimoto: #; #; #; #; #; #; #; #% untuk jam ke-# s.d. # (hujan harian turun dalam # jam; lazim di Indonesia). SCS Tipe II: rasio kumulatif # jam dari TR-55 (USDA-SCS, #). Pola empiris: kejadian dipisah dengan IET, kurva massa tiap kejadian dinormalkan terhadap durasi dan total hujannya, lalu dirata-rata (pendekatan Huff, #), dan dibagi ke T	Tanimoto: #; #; #; #; #; #; #; #% for hours # to # (daily rainfall falls within # hours; common in Indonesia). SCS Type II: # hour cumulative ratios from TR-55 (USDA-SCS, #). Empirical pattern: events are separated by IET, each event's mass curve is normalised by its duration and total, then averaged (Huff approach, #), and split into T	Tanimoto：#；#；#；#；#；#；#；#%，依次对应第 # 至 # 小时（日降雨在 # 小时内降完；印尼常用）。SCS II 型：TR-55 的 # 小时累积比例（USDA-SCS，#）。经验雨型：按 IET 划分场次，各场累积曲线按历时和总雨量归一化后取平均（Huff 法，#），再分配到 T	谷本：#、#、#、#、#、#、#、#%（# ～ # 時間目、日雨量が # 時間で降る、インドネシアで一般的）。SCS タイプ II：TR-55 の # 時間累加比（USDA-SCS, #）。経験パターン：IET で事象を分け、各事象の累加曲線を継続時間と総雨量で正規化して平均し（Huff 法, #）、T
+jam. Data intensitas (mm/jam) dikalikan lama interval untuk mendapat tebal hujan; data per # menit dijumlahkan per jam.	hours. Intensity data (mm/h) are multiplied by the interval length to get depth; # minute data are summed per hour.	小时。强度资料 (mm/h) 乘以时段长得到雨深；# 分钟资料按小时求和。	時間に配分。強度データ (mm/h) は間隔の長さを掛けて雨量深にし、# 分データは 1 時間ごとに合計します。
+Saran durasi hujan rencana	Suggested design rainfall duration	建议设计降雨历时	計画降雨継続時間の提案
+Jumlah hujan rencana tetap sama (# mm); yang berubah hanya lamanya hujan itu turun. Makin pendek durasinya, makin deras hujannya dan makin besar debit puncaknya. Syaratnya, durasi tidak boleh lebih pendek dari waktu konsentrasi (tc = # jam), yaitu waktu yang dibutuhkan air dari ujung DAS untuk sampai ke titik tinjau. Bila lebih pendek, hujan sudah berhenti sebelum air dari ujung DAS tiba.	The design rainfall total stays the same (# mm); only how long it falls changes. The shorter the duration, the heavier the rain and the larger the peak. The duration must not be shorter than the time of concentration (tc = # h), the time water needs to travel from the far end of the catchment to the point of interest. If shorter, the rain stops before water from the far end arrives.	设计暴雨总量不变（# mm），变化的只是降雨持续时间。历时越短，雨越急，洪峰越大。但历时不得短于汇流时间（tc = # 小时），即水从流域最远端流到控制断面所需时间。若更短，最远端的水尚未到达降雨就已停止。	計画降雨の総量は同じ（# mm）で、変わるのは降る時間だけです。継続時間が短いほど強い雨になりピーク流量は大きくなります。ただし継続時間は到達時間（tc = # 時間：流域の最遠端から対象地点まで水が届く時間）より短くしてはいけません。短いと最遠端の水が届く前に雨がやんでしまいます。
+durasi disarankan	suggested duration	建议历时	推奨継続時間
+waktu konsentrasi tc	time of concentration tc	汇流时间 tc	到達時間 tc
+belum ada data hujan jam-jaman	no hourly rainfall data yet	尚无逐时降雨资料	時間雨量データなし
+durasi dipakai sekarang	duration currently used	当前历时	現在の継続時間
+Durasi yang dipakai sekarang # jam, lebih pendek dari tc.	The duration currently used is # h, shorter than tc.	当前历时 # 小时，短于 tc。	現在の継続時間は # 時間で tc より短いです。
+Disarankan # jam karena durasi terpendek dari pilihan #, #, #, #, dan # jam yang tidak kurang dari waktu konsentrasi.	# h is suggested because it is the shortest of the options #, #, #, # and # h that is not less than the time of concentration.	建议 # 小时，因为它是 #、#、#、#、# 小时选项中不小于汇流时间的最短历时。	# 時間を推奨：#、#、#、#、# 時間の選択肢のうち到達時間以上で最短のため。
+Pakai durasi # jam	Use # h duration	使用 # 小时历时	継続時間 # 時間を使う
+Durasi hujan (jam)	Rainfall duration (h)	降雨历时 (h)	降雨継続時間 (h)
+Hujan jam terderas (mm)	Heaviest hourly rainfall (mm)	最大时段降雨 (mm)	最大時間雨量 (mm)
+Terlalu pendek (< tc)	Too short (< tc)	过短（< tc）	短すぎる（< tc）
+# (dipakai)	# (in use)	#（采用中）	#（使用中）
+Disarankan	Recommended	推荐	推奨
+Memenuhi, debit lebih kecil	Acceptable, smaller discharge	满足，流量较小	適合、流量は小さめ
+Aturan saran: dari durasi yang tidak kurang dari tc, durasi terpendek memberi debit puncak terbesar yang masih wajar, sehingga paling aman untuk desain. Durasi lebih panjang menghasilkan debit lebih kecil. Bila data hujan jam-jaman diimpor di #, lama kejadian hujan setempat (kartu pola temporal di atas) lebih diutamakan. Kala ulang # tahun, CN #.	Suggestion rule: among durations not less than tc, the shortest gives the largest plausible peak, so it is safest for design. Longer durations give smaller discharge. If hourly rainfall data are imported in #, the local event duration (temporal pattern card above) takes precedence. Return period # years, CN #.	建议规则：在不小于 tc 的历时中，最短历时给出仍合理的最大洪峰，因而对设计最安全。历时越长流量越小。若在 # 导入了逐时降雨资料，则优先采用本地降雨场次历时（上方时程雨型卡片）。重现期 # 年，CN #。	提案の規則：tc 以上の継続時間のうち最短のものが妥当な範囲で最大のピークを与えるため、設計上最も安全です。長いほど流量は小さくなります。# で時間雨量データを読み込んだ場合は現地の降雨事象の長さ（上の時間パターンカード）を優先します。再現期間 # 年、CN #。
+B. Hasil perhitungan	B. Results	B. 计算结果	B. 計算結果
+Hyetograf hujan rencana	Design rainfall hyetograph	设计暴雨雨量过程线	計画降雨ハイエトグラフ
+Hujan harian rencana R	Design daily rainfall R	设计日降雨 R	計画日雨量 R
+(GEV-Max, T = # tahun, dari tab #) diubah menjadi hujan jam-jaman dengan rumus Mononobe, disusun dengan Alternating Block Method (ABM), lalu dikurangi abstraksi dengan metode SCS-CN menjadi hujan efektif.	(GEV-Max, T = # years, from tab #) is converted to hourly rainfall with the Mononobe formula, arranged with the Alternating Block Method (ABM), then reduced by SCS-CN abstraction to effective rainfall.	（GEV-Max，T = # 年，来自第 # 页）用 Mononobe 公式转换为逐时降雨，按交替区块法 (ABM) 排列，再用 SCS-CN 法扣除损失得到有效降雨。	（GEV-Max、T = # 年、タブ # から）を Mononobe 式で時間雨量に変換し、交互ブロック法 (ABM) で配列、SCS-CN 法で損失を差し引いて有効雨量にします。
+# mm	# mm	# mm	# mm
+R24 rencana	Design R24	设计 R24	計画 R24
+hujan # jam	# h rainfall	# 小时降雨	# 時間雨量
+hujan efektif total	total effective rainfall	有效降雨总量	有効雨量合計
+koefisien limpasan Pe/P	runoff coefficient Pe/P	径流系数 Pe/P	流出係数 Pe/P
+Hujan efektif	Effective rainfall	有效降雨	有効雨量
+Langkah dan rumus	Steps and formulas	步骤与公式	手順と数式
+Intensitas Mononobe:	Mononobe intensity:	Mononobe 强度：	Mononobe 強度：
+, sehingga R	, so R	，因此 R	、よって R
+(seluruh R	(all of R	（全部 R	（R
+turun dalam T	falls within T	在 T	は T
+= # jam).	= # h).	= # 小时内降完）。	= # 時間で降る）。
+Hujan per jam:	Hourly rainfall:	逐时降雨：	時間雨量：
+; rasio = ΔR	; ratio = ΔR	；比例 = ΔR	、比 = ΔR
+Alternating Block Method:	Alternating Block Method:	交替区块法：	交互ブロック法：
+blok ΔR diurutkan dari terbesar; blok terbesar di tengah durasi (jam ke-#), blok berikutnya diletakkan bergantian di kiri dan kanan.	ΔR blocks are sorted from largest; the largest block goes in the middle of the duration (hour #), and following blocks alternate left and right.	ΔR 区块从大到小排序；最大块置于历时中间（第 # 小时），其余区块交替放在左右两侧。	ΔR ブロックを大きい順に並べ、最大ブロックを継続時間の中央（# 時間目）に置き、次のブロックを左右交互に配置します。
+Hujan efektif SCS-CN (AMC II):	SCS-CN effective rainfall (AMC II):	SCS-CN 有效降雨（AMC II）：	SCS-CN 有効雨量（AMC II）：
+S = #/CN − # = # mm; Ia = # S = # mm; Pe kumulatif = (P − Ia)² / (P − Ia + S) untuk P > Ia, selain itu #; hujan efektif per jam = selisih Pe kumulatif (CN = #).	S = #/CN − # = # mm; Ia = # S = # mm; cumulative Pe = (P − Ia)² / (P − Ia + S) for P > Ia, otherwise #; hourly effective rainfall = difference of cumulative Pe (CN = #).	S = #/CN − # = # mm；Ia = # S = # mm；P > Ia 时累积 Pe = (P − Ia)² / (P − Ia + S)，否则为 #；逐时有效降雨 = 累积 Pe 之差（CN = #）。	S = #/CN − # = # mm、Ia = # S = # mm、P > Ia なら累加 Pe = (P − Ia)² / (P − Ia + S)、それ以外は #、時間有効雨量 = 累加 Pe の差（CN = #）。
+Tabel #. Distribusi hujan jam-jaman Mononobe	Table #. Mononobe hourly rainfall distribution	表 #. Mononobe 逐时降雨分配	表 #. Mononobe 時間雨量配分
+t (jam)	t (h)	t (h)	t (h)
+(mm/jam)	(mm/h)	(mm/h)	(mm/h)
+kumulatif (mm)	cumulative (mm)	累积 (mm)	累加 (mm)
+Rasio (%)	Ratio (%)	比例 (%)	比率 (%)
+Peringkat blok	Block rank	区块序号	ブロック順位
+Tabel #. Hyetograf ABM dan hujan efektif (T = # tahun)	Table #. ABM hyetograph and effective rainfall (T = # years)	表 #. ABM 雨量过程线与有效降雨（T = # 年）	表 #. ABM ハイエトグラフと有効雨量（T = # 年）
+Blok (peringkat)	Block (rank)	区块（序号）	ブロック（順位）
+P kumulatif (mm)	Cumulative P (mm)	累积 P (mm)	累加 P (mm)
+Pe kumulatif (mm)	Cumulative Pe (mm)	累积 Pe (mm)	累加 Pe (mm)
+Hujan efektif Pe (mm)	Effective rainfall Pe (mm)	有效降雨 Pe (mm)	有効雨量 Pe (mm)
+Kehilangan (mm)	Losses (mm)	损失 (mm)	損失 (mm)
+Tabel #. Hyetograf hujan rencana semua kala ulang (mm)	Table #. Design rainfall hyetographs, all return periods (mm)	表 #. 各重现期设计暴雨雨量过程线 (mm)	表 #. 全再現期間の計画降雨ハイエトグラフ (mm)
+Distribusi GEV-Max; kolom PMF memakai PMP Hershfield (# mm); kolom tebal = yang dipakai hidrograf.	GEV-Max distribution; the PMF column uses Hershfield PMP (# mm); bold column = used by the hydrograph.	GEV-Max 分布；PMF 列采用 Hershfield PMP（# mm）；粗体列 = 过程线所用。	GEV-Max 分布、PMF 列は Hershfield PMP（# mm）、太字の列 = ハイドログラフで使用。
+Tabel #. Hujan efektif semua kala ulang (mm)	Table #. Effective rainfall, all return periods (mm)	表 #. 各重现期有效降雨 (mm)	表 #. 全再現期間の有効雨量 (mm)
+CN = # untuk kala ulang; PMF memakai CN # (AMC III = #·CN/(# + #·CN)). Jam dengan nilai # berarti hujan kumulatif belum melampaui Ia.	CN = # for return periods; the PMF uses CN # (AMC III = #·CN/(# + #·CN)). Hours with value # mean cumulative rainfall has not yet exceeded Ia.	各重现期 CN = #；PMF 采用 CN #（AMC III = #·CN/(# + #·CN)）。值为 # 的小时表示累积降雨尚未超过 Ia。	再現期間は CN = #、PMF は CN #（AMC III = #·CN/(# + #·CN)）。値が # の時間は累加雨量がまだ Ia を超えていないことを示します。
+Rujukan: Sosrodarsono, S. & Takeda, K. (#),	References: Sosrodarsono, S. & Takeda, K. (#),	参考文献：Sosrodarsono, S. & Takeda, K. (#),	参考文献：Sosrodarsono, S. & Takeda, K. (#),
+, Pradnya Paramita (rumus Mononobe); Chow, V.T., Maidment, D.R. & Mays, L.W. (#),	, Pradnya Paramita (Mononobe formula); Chow, V.T., Maidment, D.R. & Mays, L.W. (#),	，Pradnya Paramita（Mononobe 公式）；Chow, V.T., Maidment, D.R. & Mays, L.W. (#),	、Pradnya Paramita（Mononobe 式）、Chow, V.T., Maidment, D.R. & Mays, L.W. (#),
+, McGraw-Hill, §# (Alternating Block Method) dan §# (metode SCS); USDA-NRCS (#),	, McGraw-Hill, §# (Alternating Block Method) and §# (SCS method); USDA-NRCS (#),	，McGraw-Hill，§#（交替区块法）和 §#（SCS 法）；USDA-NRCS (#),	、McGraw-Hill、§#（交互ブロック法）と §#（SCS 法）、USDA-NRCS (#),
+Part #, Bab # (persamaan limpasan CN).	Part #, Chapter # (CN runoff equation).	Part #，第 # 章（CN 径流方程）。	Part #、第 # 章（CN 流出式）。
+Hidrograf banjir	Flood hydrograph	洪水过程线	洪水ハイドログラフ

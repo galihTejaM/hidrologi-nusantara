@@ -1,0 +1,8 @@
+// Kartu Cek kewajaran hidrograf: perkiraan selisih Qp akibat Δt dan tambahan volume ekor Recession (2026-12-16)
+Δt kasar, Qp beda #% (kecil) ✓	Δt coarse, Qp differs #% (small) ✓	Δt 偏粗，Qp 相差 #%（很小）✓	Δt が粗い、Qp の差 #%（小さい）✓
+Δt terlalu kasar, Qp beda #% !	Δt too coarse, Qp differs #% !	Δt 过粗，Qp 相差 #% !	Δt が粗すぎる、Qp の差 #% !
+Tambahan volume dari ekor Recession (aliran dasar), Q100	Extra volume from the Recession tail (baseflow), Q100	Recession 退水尾部（基流）增加的水量，Q100	Recession 逓減部（基底流量）による追加量、Q100
+informasi	information	信息	情報
+tidak mengubah Qp ✓	does not change Qp ✓	不改变 Qp ✓	Qp は変わらない ✓
+Bila syarat ini tidak terpenuhi, Qp Q100 dihitung ulang dengan Δt # jam; selisih sampai #% dianggap kecil.	If this condition is not met, Q100 Qp is recomputed with Δt # h; a difference up to #% is considered small.	若不满足此条件，则以 Δt # 小时重新计算 Q100 的 Qp；相差不超过 #% 视为很小。	この条件を満たさない場合、Δt # 時間で Q100 の Qp を再計算します。差が #% 以下なら小さいとみなします。
+Dengan aliran dasar Recession, debit di bawah ambang diganti kurva resesi; tambahan volumenya berasal dari aliran dasar, bukan hujan efektif.	With Recession baseflow, flow below the threshold is replaced by the recession curve; the extra volume comes from baseflow, not effective rainfall.	采用 Recession 基流时，低于阈值的流量由退水曲线代替；增加的水量来自基流，而非有效降雨。	Recession 基底流量では、しきい値以下の流量は逓減曲線に置き換わります。追加量は有効雨量ではなく基底流量によるものです。

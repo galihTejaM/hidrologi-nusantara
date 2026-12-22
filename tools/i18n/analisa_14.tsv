@@ -1,0 +1,45 @@
+// GIUH (HSS Snyder, tabel koefisien): Ct dan Cp untuk DAS tanpa data debit
+Tanpa data debit: GIUH dari jaringan sungai	No discharge data: GIUH from the river network	无实测流量：由河网推求 GIUH	流量データなし：河川網から GIUH
+Ct dan Cp dihitung dari bentuk jaringan sungai DAS ini (Rodríguez-Iturbe dan Valdés, #).	Ct and Cp are computed from the shape of this catchment's river network (Rodríguez-Iturbe and Valdés, #).	Ct 和 Cp 由本流域河网形态计算（Rodríguez-Iturbe 与 Valdés，#）。	Ct と Cp をこの流域の河川網の形から算出（Rodríguez-Iturbe・Valdés、#）。
+Perlu garis sungai lengkap dengan anak-anak sungainya (KML/KMZ) di tab Peta.	Requires river lines including tributaries (KML/KMZ) in the Map tab.	需要在“地图”页导入含支流的河流线（KML/KMZ）。	地図タブで支川を含む河川線（KML/KMZ）が必要です。
+Jaringan sungai baru berorde #.	The river network is only order #.	河网仅为 # 级。	河川網はまだ次数 # です。
+Jaringan sungai baru satu ruas.	The river network has only one reach.	河网仅有一段。	河川網は 1 区間のみです。
+GIUH butuh minimal orde # (anak sungai yang bertemu). Unggah jaringan sungai yang lebih rinci.	GIUH needs at least order # (joining tributaries). Upload a more detailed river network.	GIUH 至少需要 # 级河网（有支流汇入）。请上传更详细的河网。	GIUH には次数 # 以上（支川の合流）が必要です。より詳細な河川網を読み込んでください。
+Orde	Order	级别	次数
+Panjang (km)	Length (km)	长度（km）	長さ（km）
+Rasio Horton	Horton ratios	Horton 比	Horton 比
+Dalam kisaran alami.	Within the natural range.	在自然范围内。	自然な範囲内。
+Di luar kisaran alami (RB #–#, RL #–#, RA #–#); jaringan sungai mungkin kurang rinci.	Outside the natural range (RB #–#, RL #–#, RA #–#); the river network may lack detail.	超出自然范围（RB #–#，RL #–#，RA #–#）；河网可能不够详细。	自然な範囲外（RB #–#、RL #–#、RA #–#）。河川網が粗い可能性があります。
+Kecepatan aliran saat banjir v	Flood flow velocity v	洪水流速 v	洪水時の流速 v
+Opsional. Sungai alami umumnya #–# m/s saat banjir	Optional. Natural rivers are usually #–# m/s during floods	可选。天然河流洪水时一般为 #–# m/s	任意。自然河川の洪水時は通常 #–# m/s
+tp (jam)	tp (h)	tp（小时）	tp（時間）
+lambat	slow	慢	遅い
+sedang	moderate	中等	中程度
+cepat	fast	快	速い
+isian Anda	your input	您的输入	入力値
+Cara membaca.	How to read.	阅读方法。	読み方。
+Cp hanya dari bentuk jaringan sungai, jadi sama untuk semua v. Kecepatan v hanya mengubah Ct: makin cepat aliran, makin cepat banjir datang. Bila ragu, pakai baris "sedang" dan bandingkan dengan HSS SCS, Nakayasu, dan ITB.	Cp comes only from the river network's shape, so it is the same for every v. Velocity v only changes Ct: the faster the flow, the sooner the flood arrives. If unsure, use the "moderate" row and compare with the SCS, Nakayasu, and ITB unit hydrographs.	Cp 只取决于河网形态，因此对所有 v 都相同。流速 v 只改变 Ct：流速越快，洪水来得越早。如不确定，请用“中等”一行，并与 SCS、Nakayasu、ITB 单位线比较。	Cp は河川網の形だけで決まるため、どの v でも同じです。流速 v は Ct だけを変えます。流れが速いほど洪水は早く到達します。迷ったら「中程度」の行を使い、SCS・Nakayasu・ITB 単位図と比較してください。
+Luas tiap sungai didekati dari panjang alur di hulunya. Ct memakai F # dan n # yang sedang dipakai.	Each stream's area is approximated from the channel length upstream of it. Ct uses the current F # and n #.	各河流的汇水面积按其上游河道长度近似。Ct 采用当前的 F # 和 n #。	各河川の集水面積は上流の水路長から近似。Ct は現在の F # と n # を使用。
+mis. #	e.g. #	例如 #	例：#
+// GIUH di tab DAS: sumber luas (DEM, Sub-DAS, panjang alur), sinkron data impor
+Perlu garis sungai lengkap dengan anak-anak sungainya (KML/KMZ) di 1.1 Impor data.	Requires river lines including tributaries (KML/KMZ) in 1.1 Import data.	需要在 1.1 导入数据中导入含支流的河流线（KML/KMZ）。	1.1 データ取込で支流を含む河川ライン（KML/KMZ）が必要です。
+Data yang dipakai:	Data used:	所用数据：	使用データ：
+# ruas sungai	# river reaches	# 段河流	河川 # 区間
+# Sub-DAS	# sub-catchments	# 个子流域	サブ流域 #
+outlet #, #	outlet #, #	出口 #, #	流出口 #, #
+Luas tiap sungai dari DEM	Stream areas from the DEM	各河流面积取自 DEM	各河川の面積は DEM から
+(akumulasi aliran D8).	(D8 flow accumulation).	（D8 汇流累积）。	（D8 流量累積）。
+Luas tangkapan di outlet # km².	Catchment area at the outlet # km².	出口处汇水面积 # km²。	流出口の集水面積 # km²。
+Luas batas DAS # km².	Catchment boundary area # km².	流域边界面积 # km²。	流域境界の面積 # km²。
+Luas tiap sungai dari poligon Sub-DAS	Stream areas from the sub-catchment polygons	各河流面积取自子流域多边形	各河川の面積はサブ流域ポリゴンから
+(luas poligon dibagi ke ruas sungai di dalamnya menurut panjang, lalu dijumlah ke hilir).	(each polygon's area is split among the reaches inside it by length, then summed downstream).	（多边形面积按长度分配给其中的河段，再向下游累加）。	（ポリゴン面積を内部の河川区間に長さで配分し、下流へ累積）。
+Luas tiap sungai didekati dari panjang alur di hulunya.	Each stream's area is approximated from the channel length upstream of it.	各河流面积按其上游河道长度近似。	各河川の面積は上流の河道長から近似。
+Unggah batas Sub-DAS atau DEM agar lebih teliti.	Upload sub-catchment boundaries or a DEM for better accuracy.	上传子流域边界或 DEM 可提高精度。	サブ流域境界または DEM を取り込むと精度が上がります。
+DEM tidak dipakai: luas tangkapannya #% dari luas batas DAS. Periksa outlet atau sistem koordinat DEM.	DEM not used: its catchment area is #% of the boundary area. Check the outlet or the DEM coordinate system.	未使用 DEM：其汇水面积为流域边界面积的 #%。请检查出口或 DEM 坐标系。	DEM は不使用：集水面積が流域境界の #% です。流出口または DEM の座標系を確認してください。
+Tombol Pakai mengisi Ct dan Cp di Parameter DAS (tab #). Ct memakai A # km², L # km, Lc # km, F #, dan n #.	The Use button fills Ct and Cp in the catchment parameters (tab #). Ct uses A # km², L # km, Lc # km, F # and n #.	“采用”按钮会把 Ct 和 Cp 填入流域参数（第 # 页）。Ct 使用 A # km²、L # km、Lc # km、F # 和 n #。	「使用」ボタンで Ct と Cp を流域パラメータ（タブ #）に入力します。Ct は A # km²、L # km、Lc # km、F #、n # を使用。
+Parameter DAS berbeda dengan hasil peta:	Catchment parameters differ from the map results:	流域参数与地图结果不同：	流域パラメータが地図の結果と異なります：
+Ketuk tombol Kirim A, L, Lc di atas agar sama.	Tap the Send A, L, Lc button above to match them.	点击上方“发送 A、L、Lc”按钮使其一致。	上の「A, L, Lc を送る」ボタンで一致させてください。
+Ct # dan Cp # dipakai di Parameter DAS.	Ct # and Cp # applied to the catchment parameters.	Ct # 和 Cp # 已用于流域参数。	Ct # と Cp # を流域パラメータに適用しました。
+Tanpa data debit?	No discharge data?	没有流量资料？	流量データがない場合
+Perkiraan Ct dan Cp dari jaringan sungai (GIUH) ada di tab #. DAS & hujan wilayah.	Ct and Cp estimates from the river network (GIUH) are in tab #. Catchment & areal rainfall.	由河网估算的 Ct 和 Cp（GIUH）位于第 # 页“流域与面雨量”。	河川網による Ct・Cp の推定（GIUH）はタブ #「流域と流域平均雨量」にあります。
+Buka GIUH	Open GIUH	打开 GIUH	GIUH を開く

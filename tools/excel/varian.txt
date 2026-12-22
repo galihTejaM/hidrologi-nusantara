@@ -1,0 +1,8 @@
+{"iSS":"curv","iSN":"alx","iTc":"bw","iM":"lp3","iT":"7"}
+{"iSN":"gam","iIv":"2","iTc":"nrcs","iM":"gumbelS","iT":"5","iHy":"m24","iTd":"5"}
+{"iHy":"tani","iM":"logn","iT":"3","iQb":"12.5"}
+{"iHy":"scs2","iM":"gevL","iT":"8","iSS":"curv"}
+{"iHy":"unif","iTd":"9","iM":"gumbel","iT":"6","iSN":"alx"}
+{"iT":"pmf"}
+{"iM":"gevK","iT":"7","iTd":"24","iSN":"gam","iX":"3.5"}
+{"iTd":"1","iCN":"88","iA":"35","iL":"9","iLc":"4","iS":"0.02"}

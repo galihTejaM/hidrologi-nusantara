@@ -1,0 +1,10 @@
+node_modules/
+android/app/build/
+*.apk
+.DS_Store
+firebase-debug.log
+firestore-debug.log
+*.jks
+*.keystore
+hosting/
+www/asset-manifest.json

@@ -1,0 +1,78 @@
+// DAS & hujan wilayah (tab 3)
+Batas DAS, sungai, dan DEM	Catchment boundary, rivers and DEM	流域边界、河流与 DEM	流域境界・河川・DEM
+Berkas diimpor di # Impor data (tab #). Poligon dibaca sebagai sub-DAS (bagian bernama sama digabung), garis sebagai jaringan sungai, dan titik bernama sama dengan titik GPM (misalnya “GPM #”) sebagai koordinat titik.	Files are imported in # Data import (tab #). Polygons are read as sub-catchments (parts with the same name are merged), lines as the river network, and points named like GPM points (e.g. “GPM #”) as point coordinates.	文件在 # 数据导入（第 # 页）中导入。多边形读作子流域（同名部分合并），线读作河网，与 GPM 点同名的点（如“GPM #”）读作点坐标。	ファイルは # データ読み込み（タブ #）で読み込みます。多角形はサブ流域（同名部分は結合）、線は河川網、GPM 点と同名の点（例「GPM #」）は点座標として読みます。
+Batas DAS dan sungai (KML/KMZ)	Catchment boundary and rivers (KML/KMZ)	流域边界与河流 (KML/KMZ)	流域境界と河川 (KML/KMZ)
+# sub-DAS, # ruas sungai	# sub-catchments, # river reaches	# 个子流域，# 段河道	サブ流域 # 個、河道 # 区間
+DEM (opsional): GeoTIFF atau ASCII grid	DEM (optional): GeoTIFF or ASCII grid	DEM（可选）：GeoTIFF 或 ASCII 栅格	DEM（任意）：GeoTIFF または ASCII グリッド
+Dipotong otomatis ke batas DAS agar ringan	Automatically clipped to the catchment to stay light	自动裁剪至流域边界以减小体积	軽くするため流域境界で自動切り出し
+Data bawaan: DTA Hulu Bendungan Way Apu dan Sungai DAS Way Apu (KMZ), # sub-DAS dan # ruas sungai. Unggah KML/KMZ lain untuk menggantinya.	Built-in data: Way Apu Dam upstream catchment and Way Apu rivers (KMZ), # sub-catchments and # river reaches. Upload another KML/KMZ to replace it.	内置数据：Way Apu 坝上游集水区及 Way Apu 流域河流 (KMZ)，# 个子流域和 # 段河道。上传其他 KML/KMZ 以替换。	組み込みデータ：Way Apu ダム上流域と Way Apu 流域の河川 (KMZ)、サブ流域 # 個と河道 # 区間。別の KML/KMZ をアップロードすると置き換わります。
+Ikut hitung	Include	计入	計算に含める
+Jika berkas memuat batas DAS keseluruhan dan sub-DAS sekaligus, hilangkan centang pada batas keseluruhan agar luas tidak terhitung ganda.	If the file contains both the whole catchment and its sub-catchments, untick the whole boundary so the area is not counted twice.	如果文件同时包含整个流域和子流域，请取消勾选整个流域边界，以免面积重复计算。	ファイルに流域全体とサブ流域の両方がある場合は、面積の二重計上を避けるため全体境界のチェックを外してください。
+Sel GPM dan metode hujan wilayah	GPM cells and areal rainfall method	GPM 网格与面雨量方法	GPM セルと流域平均雨量の手法
+Isi batas sel tiap titik GPM, lalu pilih metode pembagian hujan ke sub-DAS. Hasilnya bobot tiap titik untuk tiap sub-DAS (hujan wilayah), yang dapat dipakai pada seluruh analisis.	Enter the cell bounds of each GPM point, then choose how rainfall is distributed to sub-catchments. The result is a weight per point for each sub-catchment (areal rainfall) that can be used throughout the analysis.	输入每个 GPM 点的网格边界，再选择将降雨分配到子流域的方法。结果是每个子流域中各点的权重（面雨量），可用于全部分析。	各 GPM 点のセル境界を入力し、サブ流域への雨量配分方法を選びます。結果は各サブ流域に対する各点の重み（流域平均雨量）で、解析全体に使えます。
+Batas sel (grid) GPM, derajat desimal	GPM cell (grid) bounds, decimal degrees	GPM 网格边界（十进制度）	GPM セル（グリッド）境界、十進度
+Sel	Cell	网格	セル
+Bujur barat	West longitude	西经界	西端経度
+Lintang selatan	South latitude	南纬界	南端緯度
+Bujur timur	East longitude	东经界	東端経度
+Lintang utara	North latitude	北纬界	北端緯度
+Tiap baris adalah satu sel GPM IMERG (bawaan #° × #°, sekitar # km): batas barat, selatan, timur, dan utara. Lintang selatan bernilai negatif. Nilai bawaan sudah diisi sesuai grid GPM # sampai # Anda. Peta Thiessen dan isohyet memakai titik tengah sel.	Each row is one GPM IMERG cell (default #° × #°, about # km): west, south, east and north bounds. South latitudes are negative. Defaults are filled from your GPM grid # to #. Thiessen and isohyet maps use cell centres.	每行为一个 GPM IMERG 网格（默认 #° × #°，约 # km）：西、南、东、北边界。南纬为负值。默认值已按您的 GPM 网格 # 至 # 填写。泰森与等雨量线图使用网格中心点。	各行は GPM IMERG セル 1 つ（既定 #° × #°、約 # km）の西・南・東・北の境界です。南緯は負の値。既定値は GPM グリッド # ～ # に合わせて入力済みです。ティーセン図と等雨量線図はセル中心を使います。
+Peta dasar (Leaflet).	Base map (Leaflet).	底图 (Leaflet)。	背景地図 (Leaflet)。
+Bawaan menampilkan wilayah Indonesia. Untuk mengisi koordinat dengan klik: pilih titik pada daftar, lalu klik lokasinya di peta.	Shows Indonesia by default. To set coordinates by clicking: choose a point in the list, then click its location on the map.	默认显示印尼范围。点击填写坐标：在列表中选择点，再在地图上点击其位置。	既定ではインドネシア全域を表示します。クリックで座標を入れるには、一覧で点を選び地図上の位置をクリックします。
+Peta dasar	Base map	底图	背景地図
+Topografi (OpenTopoMap)	Topography (OpenTopoMap)	地形图 (OpenTopoMap)	地形図 (OpenTopoMap)
+Citra satelit (Esri)	Satellite imagery (Esri)	卫星影像 (Esri)	衛星画像 (Esri)
+Klik peta untuk menempatkan titik	Click the map to place a point	点击地图放置点	地図をクリックして点を配置
+(tidak aktif)	(off)	（未启用）	（無効）
+Metode dan tampilan	Method and display	方法与显示	手法と表示
+Metode hujan wilayah	Areal rainfall method	面雨量方法	流域平均雨量の手法
+Cara membagi bobot hujan tiap titik GPM ke sub-DAS.	How the rainfall weight of each GPM point is distributed to sub-catchments.	各 GPM 点降雨权重分配到子流域的方式。	各 GPM 点の雨量の重みをサブ流域に配分する方法。
+Metode	Method	方法	手法
+Titik GPM berupa grid teratur: Thiessen dinonaktifkan, pakai sel grid (persentase luas sub-DAS terhadap sel GPM). Bobot = luas irisan sel GPM dengan sub-DAS	GPM points form a regular grid: Thiessen is disabled, grid cells are used (sub-catchment area percentage per GPM cell). Weight = intersection area of GPM cell and sub-catchment	GPM 点为规则网格：停用泰森法，改用网格（子流域在 GPM 网格中的面积百分比）。权重 = GPM 网格与子流域相交面积	GPM 点は等間隔グリッドのためティーセンは無効、グリッドセル（GPM セルに対するサブ流域面積割合）を使用。重み = GPM セルとサブ流域の重なり面積
+Nilai hujan pada titik dan isohyet	Rainfall values at points and isohyets	点雨量值与等雨量线	点の雨量値と等雨量線
+Angka di samping titik GPM, isohyet, dan hujan rencana per sub-DAS.	Numbers beside GPM points, isohyets, and design rainfall per sub-catchment.	GPM 点旁数值、等雨量线及各子流域设计暴雨。	GPM 点横の数値、等雨量線、サブ流域別の計画降雨。
+Nilai yang dipetakan	Mapped value	制图数值	地図に表示する値
+Distribusi hujan rencana	Design rainfall distribution	设计暴雨分布	計画降雨の分布
+Juga dipakai kolom hujan rencana tiap sub-DAS	Also used for the design rainfall column of each sub-catchment	也用于各子流域设计暴雨列	各サブ流域の計画降雨列にも使用
+Tampilan sel GPM	GPM cell display	GPM 网格显示	GPM セルの表示
+Isi warna sel: #%	Cell fill: #%	网格填充：#%	セルの塗り：#%
+# = transparan	# = transparent	# = 透明	# = 透明
+Ukuran sel (derajat)	Cell size (degrees)	网格大小（度）	セルサイズ（度）
+Untuk titik yang ditempatkan lewat klik/KML	For points placed by click/KML	用于通过点击/KML 放置的点	クリック／KML で配置した点用
+Bobot dan hujan wilayah sub-DAS	Sub-catchment weights and areal rainfall	子流域权重与面雨量	サブ流域の重みと流域平均雨量
+Metode: sel grid (persentase luas sub-DAS terhadap sel GPM). Hujan rencana memakai GEV-Max dari deret maksimum tahunan sub-DAS pada rentang #–#, dengan GPM sebelum terkoreksi.	Method: grid cells (sub-catchment area percentage per GPM cell). Design rainfall uses GEV-Max on each sub-catchment's annual maximum series for #–#, with uncorrected GPM.	方法：网格（子流域在 GPM 网格中的面积百分比）。设计暴雨对各子流域 #–# 年最大序列采用 GEV-Max，使用未校正 GPM。	手法：グリッドセル（GPM セルに対するサブ流域面積割合）。計画降雨はサブ流域の #–# 年最大系列に GEV-Max を適用（補正前 GPM）。
+GPM # (%)	GPM # (%)	GPM # (%)	GPM # (%)
+Jumlah (%)	Sum (%)	合计 (%)	合計 (%)
+Hujan pada tanggal terpilih (mm)	Rainfall on selected date (mm)	所选日期降雨 (mm)	選択日の雨量 (mm)
+Rata-rata maks. tahunan (mm)	Mean annual max. (mm)	年最大平均 (mm)	年最大の平均 (mm)
+Hujan rencana T = # th (mm)	Design rainfall T = # yr (mm)	设计暴雨 T = # 年 (mm)	計画降雨 T = # 年 (mm)
+Seluruh DAS (terbobot luas)	Whole catchment (area-weighted)	全流域（面积加权）	流域全体（面積加重）
+Jumlah bobot kurang dari #% berarti sebagian sub-DAS berada di luar daerah pengaruh titik yang berkoordinat. Hujan rencana per sub-DAS hanya memakai tahun dengan data minimal # hari.	A weight sum below #% means part of the sub-catchment lies outside the influence area of points with coordinates. Design rainfall per sub-catchment uses only years with at least # days of data.	权重之和小于 #% 表示部分子流域位于有坐标点影响范围之外。各子流域设计暴雨仅使用资料至少 # 天的年份。	重みの合計が #% 未満なら、サブ流域の一部が座標のある点の影響範囲外です。サブ流域別の計画降雨は # 日以上データのある年のみ使用します。
+Pakai bobot seluruh DAS ini sebagai hujan areal pada semua analisis (langkah #, #, dan #)	Use these whole-catchment weights as areal rainfall in all analyses (steps #, # and #)	在所有分析（步骤 #、# 和 #）中使用此全流域权重作为面雨量	この流域全体の重みを全解析（ステップ #、#、#）の流域平均雨量に使う
+Bila dicentang, hujan areal tidak lagi rata-rata aritmetik # titik, melainkan jumlah terbobot. Titik tanpa koordinat mendapat bobot #. Hapus centang untuk kembali ke rata-rata aritmetik.	When ticked, areal rainfall is no longer the arithmetic mean of # points but a weighted sum. Points without coordinates get weight #. Untick to return to the arithmetic mean.	勾选后，面雨量不再是 # 个点的算术平均，而是加权和。无坐标的点权重为 #。取消勾选可恢复算术平均。	チェックすると流域平均雨量は # 点の算術平均ではなく加重和になります。座標のない点の重みは #。チェックを外すと算術平均に戻ります。
+Persentase luas sub-DAS terhadap sel GPM	Sub-catchment area percentage per GPM cell	子流域在 GPM 网格中的面积百分比	GPM セルに対するサブ流域面積割合
+Metode sel grid (persentase luas sub-DAS terhadap sel GPM): tiap sub-DAS dipotong dengan batas setiap sel GPM; persentase = luas irisan ÷ luas sub-DAS. Persentase ini menjadi bobot hujan tiap sel untuk sub-DAS tersebut. Titik GPM tersusun dalam grid teratur, sehingga metode ini dipakai sebagai pengganti poligon Thiessen.	Grid cell method (sub-catchment area percentage per GPM cell): each sub-catchment is intersected with every GPM cell; percentage = intersection area ÷ sub-catchment area. This percentage becomes the rainfall weight of the cell for that sub-catchment. GPM points form a regular grid, so this method replaces Thiessen polygons.	网格法（子流域在 GPM 网格中的面积百分比）：每个子流域与各 GPM 网格相交；百分比 = 相交面积 ÷ 子流域面积。该百分比即该网格对该子流域的降雨权重。GPM 点为规则网格，因此以此法代替泰森多边形。	グリッドセル法（GPM セルに対するサブ流域面積割合）：各サブ流域を各 GPM セルで切り出し、割合 = 重なり面積 ÷ サブ流域面積。この割合がそのサブ流域に対するセルの雨量の重みです。GPM 点は等間隔グリッドなので、ティーセン多角形の代わりにこの手法を使います。
+Tertutup sel (%)	Covered by cells (%)	网格覆盖 (%)	セル被覆 (%)
+Seluruh DAS	Whole catchment	全流域	流域全体
+Baris "Seluruh DAS" = luas irisan setiap sel dengan seluruh DAS ÷ luas DAS. Kolom "Tertutup sel" kurang dari #% berarti sebagian sub-DAS berada di luar sel GPM yang berkoordinat; bobotnya dinormalkan terhadap bagian yang tertutup.	The "Whole catchment" row = intersection area of each cell with the whole catchment ÷ catchment area. A "Covered by cells" value below #% means part of the sub-catchment lies outside GPM cells with coordinates; its weights are normalised to the covered part.	“全流域”行 = 各网格与全流域相交面积 ÷ 流域面积。“网格覆盖”小于 #% 表示部分子流域位于有坐标 GPM 网格之外；其权重按覆盖部分归一化。	「流域全体」行 = 各セルと流域全体の重なり面積 ÷ 流域面積。「セル被覆」が #% 未満ならサブ流域の一部が座標のある GPM セル外にあり、重みは被覆部分で正規化されます。
+Tabel bobot titik GPM untuk seluruh DAS	GPM point weights for the whole catchment	全流域 GPM 点权重表	流域全体の GPM 点の重み
+Metode: sel grid (persentase luas sub-DAS terhadap sel GPM). Luas DAS A = # km². Bobot Wᵢ = Aᵢ / A; hujan wilayah P = Σ Wᵢ·Pᵢ. GPM belum terkoreksi. Rentang #–#, tahun dengan data minimal # hari.	Method: grid cells (sub-catchment area percentage per GPM cell). Catchment area A = # km². Weight Wᵢ = Aᵢ / A; areal rainfall P = Σ Wᵢ·Pᵢ. GPM not corrected. Range #–#, years with at least # days of data.	方法：网格（子流域在 GPM 网格中的面积百分比）。流域面积 A = # km²。权重 Wᵢ = Aᵢ / A；面雨量 P = Σ Wᵢ·Pᵢ。GPM 未校正。范围 #–#，资料至少 # 天的年份。	手法：グリッドセル（GPM セルに対するサブ流域面積割合）。流域面積 A = # km²。重み Wᵢ = Aᵢ / A、流域平均雨量 P = Σ Wᵢ·Pᵢ。GPM は未補正。期間 #–#、# 日以上データのある年。
+Pusat sel (BT; LS)	Cell centre (E; S)	网格中心（东经; 南纬）	セル中心（東経; 南緯）
+Luas pengaruh Aᵢ (km²)	Influence area Aᵢ (km²)	影响面积 Aᵢ (km²)	影響面積 Aᵢ (km²)
+Bobot Wᵢ (%)	Weight Wᵢ (%)	权重 Wᵢ (%)	重み Wᵢ (%)
+Rata-rata maks. tahunan Pᵢ (mm)	Mean annual max. Pᵢ (mm)	年最大平均 Pᵢ (mm)	年最大の平均 Pᵢ (mm)
+Perbandingan dua cara menghitung hujan wilayah	Comparison of two ways to compute areal rainfall	两种面雨量计算方法比较	流域平均雨量の 2 つの算出法の比較
+(a) Bobot dikalikan nilai tiap titik (jumlah baris tabel di atas)	(a) Weights times each point's value (sum of table rows above)	(a) 权重乘以各点数值（上表各行之和）	(a) 重み × 各点の値（上表の行の合計）
+(b) Bobot dikalikan hujan harian, lalu maksimum tahunan hujan wilayah, lalu analisis frekuensi	(b) Weights times daily rainfall, then annual maximum of areal rainfall, then frequency analysis	(b) 权重乘以日降雨，再取面雨量年最大值，再做频率分析	(b) 重み × 日雨量 → 流域平均雨量の年最大 → 頻度解析
+Selisih (a) terhadap (b)	Difference of (a) from (b)	(a) 相对 (b) 的差异	(a) と (b) の差
+Dipakai tab Analisis frekuensi & hidrograf saat ini: rata-rata aritmetik # titik GPM	Currently used by the frequency analysis & hydrograph tabs: arithmetic mean of # GPM points	频率分析与过程线页当前使用：# 个 GPM 点算术平均	頻度解析・ハイドログラフのタブで現在使用中：GPM # 点の算術平均
+Bobot ini	These weights are	这些权重	この重みは
+belum	not yet	尚未	まだ
+dipakai analisis: tab Analisis frekuensi dan hidrograf masih memakai rata-rata aritmetik. Centang "Pakai bobot seluruh DAS ini sebagai hujan areal" agar hidrograf memakai cara (b). Distribusi dan kala ulang mengikuti pilihan “Metode dan tampilan” bagian B; distribusi bawaan sama dengan pilihan di tab Hidrograf. Cara (b) lebih tepat: hujan maksimum di tiap titik tidak terjadi pada hari yang sama, sehingga cara (a) cenderung menaksir terlalu besar. Rujukan: Thiessen (#), Monthly Weather Review; NPTEL Hydrology Modul #; NWS Basic Hydrology Unit #.	used in the analysis: the frequency analysis and hydrograph tabs still use the arithmetic mean. Tick "Use these whole-catchment weights as areal rainfall" so the hydrograph uses method (b). Distribution and return period follow the “Method and display” choice in part B; the default distribution matches the Hydrograph tab. Method (b) is more correct: maximum rainfall at each point does not occur on the same day, so method (a) tends to overestimate. References: Thiessen (#), Monthly Weather Review; NPTEL Hydrology Module #; NWS Basic Hydrology Unit #.	用于分析：频率分析和过程线页仍使用算术平均。勾选“在所有分析中使用此全流域权重作为面雨量”使过程线采用方法 (b)。分布和重现期依 B 部分“方法与显示”的选择；默认分布与过程线页相同。方法 (b) 更准确：各点最大降雨并非发生在同一天，因此方法 (a) 往往高估。参考：Thiessen (#)，Monthly Weather Review；NPTEL Hydrology 模块 #；NWS Basic Hydrology Unit #。	解析に使われていません：頻度解析とハイドログラフのタブは算術平均のままです。「この流域全体の重みを流域平均雨量に使う」にチェックするとハイドログラフは (b) を使います。分布と再現期間は B の「手法と表示」に従い、既定の分布はハイドログラフのタブと同じです。各点の最大雨量は同じ日に起こらないため (a) は過大になりがちで、(b) の方が適切です。参考：Thiessen (#), Monthly Weather Review、NPTEL Hydrology Module #、NWS Basic Hydrology Unit #。
+Analisis DAS dari KMZ dan DEM	Catchment analysis from KMZ and DEM	基于 KMZ 和 DEM 的流域分析	KMZ と DEM による流域解析
+Titik outlet (hilir)	Outlet point (downstream)	出口点（下游）	流域出口（下流）
+#, # (ujung aliran)	#, # (flow end)	#, #（水流终点）	#, #（流下端）
+Otomatis: titik tempat semua aliran berakhir	Automatic: the point where all flow ends	自动：所有水流汇集的终点	自動：すべての流れが行き着く点
+Kirim A, L, Lc, elevasi, dan S ke Parameter DAS (tab #)	Send A, L, Lc, elevation and S to Catchment parameters (tab #)	将 A、L、Lc、高程和 S 发送到流域参数（第 # 页）	A、L、Lc、標高、S を流域パラメータ（タブ #）へ送る
+Tutupan lahan, jenis tanah, dan CN	Land cover, soil type and CN	土地覆盖、土壤类型与 CN	土地被覆・土壌・CN
+CN (SCS/NRCS TR-55, kondisi kelembapan AMC II) dihitung dari tumpang susun batas sub-DAS, tutupan lahan, dan kelompok hidrologi tanah (HSG A–D), lalu dirata-rata tertimbang luas: CN = Σ(CNᵢ·Aᵢ)/ΣAᵢ. Padanan kelas bertanda “tebakan” diisi otomatis dari nama kelas; periksa dan ubah bila perlu.	CN (SCS/NRCS TR-55, moisture condition AMC II) is computed by overlaying sub-catchment boundaries, land cover and hydrologic soil groups (HSG A–D), then area-weighted: CN = Σ(CNᵢ·Aᵢ)/ΣAᵢ. Class matches marked “guess” are filled automatically from class names; check and change them if needed.	CN（SCS/NRCS TR-55，前期湿润条件 AMC II）由子流域边界、土地覆盖和水文土壤组（HSG A–D）叠加计算，再按面积加权：CN = Σ(CNᵢ·Aᵢ)/ΣAᵢ。标为“推测”的类别对应关系由类名自动填写；请检查并按需修改。	CN（SCS/NRCS TR-55、先行湿潤状態 AMC II）はサブ流域境界、土地被覆、水文土壌群（HSG A–D）を重ね合わせ、面積加重平均します：CN = Σ(CNᵢ·Aᵢ)/ΣAᵢ。「推定」と付いたクラス対応はクラス名から自動入力されたものです。確認し必要なら変更してください。

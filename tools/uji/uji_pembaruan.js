@@ -1,0 +1,5 @@
+const puppeteer=require('puppeteer-core');(async()=>{const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox'],headless:'new'});const pg=await b.newPage();await pg.setViewport({width:412,height:860,deviceScaleFactor:2});
+await pg.setRequestInterception(true);pg.on('request',r=>{if(r.url().startsWith('https://demo-hidro.web.app/version.json'))r.respond({status:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:JSON.stringify({build:12,version:'0.1.12',notes:'Tampilan HP modern',url:'https://demo-hidro.web.app/apk/analisa-hidrologi.apk?v=12'})});else r.continue()});
+pg.on('pageerror',e=>console.log('ERR',e.message));await pg.goto('http://127.0.0.1:8766/index.html');await new Promise(r=>setTimeout(r,2000));
+const res=await pg.evaluate(()=>HidroUpdate.check(true));console.log(JSON.stringify(res));await pg.evaluate(()=>document.documentElement.classList.remove('locked'));await new Promise(r=>setTimeout(r,500));await pg.screenshot({path:(require('./folder').TMP+'/pt/upd.png')});
+console.log(await pg.$eval('#upd',e=>e.innerText.replace(/\n/g,'|')));await b.close()})();

@@ -1,0 +1,96 @@
+/* ===== Tampilan bersih (Des 2026) =====
+   Konsep tata letak alat rekayasa: kartu datar bergaris tipis, kepala langkah ringkas,
+   ringkasan nilai di judul subbab yang diringkas, kotak angka netral, tabel rapat. Hanya gaya: tidak ada teks,
+   angka, atau isian yang dihapus. Aktif bila <html class="rapi"> (Setelan > Tampilan > Tampilan bersih). */
+
+/* --- kartu --- */
+html.rapi main section .card,html.rapi main section details.card{border-radius:14px!important;box-shadow:0 1px 2px rgba(16,24,40,.05)!important;padding:14px 16px!important;border:1px solid var(--bd)!important}
+html.rapi main section .cc>h2{font-size:15.5px;line-height:1.35;font-weight:700;gap:2px 0;margin-bottom:10px}
+html.rapi main section .cc:not(.min)>h2{padding-bottom:10px;border-bottom:1px solid var(--bd)}
+html.rapi main section h2 .stn{font-size:11.5px;padding:1px 6px;border-radius:6px;margin-right:8px;vertical-align:1px}
+html.rapi main section .cc{position:relative}
+html.rapi main section .cc>h2{padding-right:36px}
+html.rapi main section .cc>h2 .ccb{position:absolute;right:8px;top:9px;width:30px!important;height:30px!important;border-radius:8px!important;background:transparent;border-color:transparent}
+html.rapi main section .cc>h2:hover .ccb{border-color:var(--bd)}
+html.rapi main section .cc.min{padding-top:11px!important;padding-bottom:11px!important}
+html.rapi main section .cc.min>h2{margin:0}
+/* subbab diringkas: ringkasan nilai di baris kedua, rata kiri setelah nomor */
+html.rapi main section .cc.min>h2 .cch{order:9;flex-basis:100%;margin:3px 0 0 0;font-size:12.5px;line-height:1.4;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.rapi main section .cc.min>h2 .cch.ccv{color:var(--c1);font-weight:600}
+html.rapi main section .cc.min>h2 .cch.cchw{color:#b45309}
+@media (prefers-color-scheme:dark){html.rapi main section .cc.min>h2 .cch.cchw{color:#fbbf24}}
+html.rapi main section .sub{font-size:13px;line-height:1.5;margin-bottom:10px}
+
+/* --- kelompok subbab A/B/C --- */
+html.rapi main section .grp{font-size:11.5px;letter-spacing:.08em;margin:20px 2px 8px}
+
+/* --- kotak angka: netral, label di bawah, garis warna tipis --- */
+html.rapi main .k{gap:8px}
+html.rapi main .k>div{background:var(--sf)!important;border:1px solid var(--bd)!important;border-radius:10px!important;padding:9px 11px 9px 12px!important;position:relative;overflow:hidden}
+html.rapi main .k>div::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c1)}
+html.rapi main .k>div:nth-child(4n+2)::before{background:var(--c3)}
+html.rapi main .k>div:nth-child(4n+3)::before{background:var(--c4)}
+html.rapi main .k>div:nth-child(4n+4)::before{background:var(--c2)}
+html.rapi main .k>div b{color:var(--tx)!important;font-size:18px;letter-spacing:-.2px}
+html.rapi main .k>div span{font-size:11.5px}
+html.rapi main .k>div.kmx{box-shadow:inset 0 0 0 2px var(--c3)}
+
+/* --- tabel rapat --- */
+html.rapi main section table th{font-size:11.5px;font-weight:700;color:var(--mu);background:color-mix(in srgb,var(--c1) 5%,var(--sf));border-bottom:1px solid var(--bd)}
+html.rapi main section table td,html.rapi main section table th{padding:6px 9px}
+html.rapi main section table tbody tr:hover td{background:color-mix(in srgb,var(--c1) 5%,transparent)}
+
+/* --- peringatan dan catatan --- */
+html.rapi main section .w{border-left-width:3px;border-radius:8px;background:color-mix(in srgb,var(--c2) 7%,var(--sf));font-size:13px}
+html.rapi main section details.nrc>summary{font-size:12.5px}
+html.rapi main section .w.rk{--rkbg:color-mix(in srgb,var(--c2) 7%,var(--sf));-webkit-line-clamp:3}
+
+/* --- kepala langkah (kotak alur) --- */
+html.rapi main .flow{background:var(--sf)!important;border:1px solid var(--bd)!important;border-top:3px solid var(--c1)!important;border-radius:14px!important;box-shadow:0 1px 2px rgba(16,24,40,.05)!important;padding:12px 14px!important;color:var(--tx)!important}
+html.rapi main .flow::after{display:none}
+html.rapi main .flow .fhd{align-items:center}
+html.rapi main .flow .fno{width:28px!important;height:28px!important;font-size:14px!important;background:var(--c1)!important;color:#fff!important}
+html.rapi main .flow .fhd>div>b{font-size:17px!important;color:var(--tx)!important}
+html.rapi main .flow details.fio{margin-top:2px}
+html.rapi main .flow details.fio>summary{font-size:12.5px;color:var(--mu);cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:4px}
+html.rapi main .flow details.fio>summary::-webkit-details-marker{display:none}
+html.rapi main .flow details.fio>summary{position:relative;padding-right:16px}
+html.rapi main .flow details.fio>summary::after{right:2px!important;width:6px!important;height:6px!important;border-width:1.8px!important}
+html.rapi main .flow details.fio>.sm{margin-top:4px}
+html.rapi main .flow .fch{flex-wrap:wrap!important;overflow:visible!important;margin:10px 0 0!important;padding:0!important;gap:5px}
+html.rapi main .flow .fchip{font-size:11.5px!important;padding:3px 9px!important;border-radius:999px;white-space:normal;line-height:1.35}
+html.rapi main .flow .fbtn{padding:4px 11px;font-size:12px;border-radius:999px}
+html.rapi main .flow>.sm{margin-top:6px}
+html.rapi main .flow .fnav{margin-top:10px!important}
+html.rapi main .flow .fnav .fnx{padding:8px 14px!important;border-radius:10px!important;box-shadow:none!important;font-size:14px}
+html.rapi main .flow .fcc .btn{font-size:12px;padding:5px 9px;border-radius:8px}
+/* hasil debit puncak tab 5 di kepala langkah */
+html.rapi main .flow .fres{border-radius:12px}
+html.rapi main .flow .frt{background:var(--sf)!important;border:1px solid var(--bd);border-radius:10px;border-top:3px solid currentColor}
+html.rapi main .flow .frt.c1{color:var(--t1b)}html.rapi main .flow .frt.c2{color:var(--t2b)}html.rapi main .flow .frt.c3{color:var(--t3b)}html.rapi main .flow .frt.c4{color:var(--t4b)}
+html.rapi main .flow .frt b{color:var(--tx)!important;font-size:22px}
+html.rapi main .flow .frt.frc b{color:var(--mu)!important;font-size:19px}
+html.rapi main .flow .frt.frp{border-color:var(--c1);border-top-color:var(--c1);background:color-mix(in srgb,var(--c1) 6%,var(--sf))!important}
+
+/* --- ringkasan di kop (sub-DAS, tahun, satuan + indikator tab) --- */
+html.rapi #sub .sbc{border-radius:10px!important;font-size:12.5px!important;padding:4px 10px!important;font-weight:600}
+
+/* --- HP --- */
+@media (max-width:760px){
+ /* kop: kapsul jadi kisi rapi, tidak ada yang terpotong di kanan */
+ html.rapi #sub{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px!important;justify-content:stretch;padding:12px 10px 4px!important}
+ html.rapi #sub .sbxg{display:contents!important}
+ html.rapi #sub .sbc{min-width:0;justify-content:center;text-align:center;padding:5px 6px!important;font-size:12px!important;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
+ html.rapi #sub .sbc>i{flex:none}
+ html.rapi main section .card,html.rapi main section details.card{padding:12px 13px!important;border-radius:12px!important}
+ html.rapi main .flow{padding:11px 12px!important}
+ html.rapi main .flow .fnav .fnx{width:100%}
+ html.rapi main .k{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html.rapi main .k>div b{font-size:17px}
+}
+/* --- desktop --- */
+@media (min-width:1100px){
+ html.rapi body>main .flow{padding:16px 20px!important;background:var(--sf)!important}
+ html.rapi body>main section .cc>h2{font-size:16px}
+ html.rapi body>main .flow .fnav{justify-content:space-between}
+}

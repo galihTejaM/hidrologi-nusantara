@@ -1,0 +1,126 @@
+// Hidrograf (tab 5) hasil, tc, sensitivitas, sub-DAS, Rasional
+Alexeyev (Snyder-Alexeyev)	Alexeyev (Snyder-Alexeyev)	Alexeyev（Snyder-Alexeyev）	Alexeyev（Snyder-Alexeyev）
+Soemarto (#); Triatmodjo (#): tg = #·L^# (L < # km) atau # + #·L; Tp = tg + #·tr; T0,3 = α·tg; Qp = A·Ro/(#·(#·Tp + T0,3)).	Soemarto (#); Triatmodjo (#): tg = #·L^# (L < # km) or # + #·L; Tp = tg + #·tr; T0.3 = α·tg; Qp = A·Ro/(#·(#·Tp + T0.3)).	Soemarto（#）；Triatmodjo（#）：tg = #·L^#（L < # km）或 # + #·L；Tp = tg + #·tr；T0.3 = α·tg；Qp = A·Ro/(#·(#·Tp + T0.3))。	Soemarto（#）；Triatmodjo（#）：tg = #·L^#（L < # km）または # + #·L；Tp = tg + #·tr；T0.3 = α·tg；Qp = A·Ro/(#·(#·Tp + T0.3))。
+DAS Tukad Pakerisan, Gianyar, Bali (Jurnal Spektran Vol. # No. #, #)	Tukad Pakerisan catchment, Gianyar, Bali (Jurnal Spektran Vol. # No. #, #)	巴厘岛 Gianyar 的 Tukad Pakerisan 流域（Jurnal Spektran 第 # 卷第 # 期，#）	バリ州ギャニャール、Tukad Pakerisan 流域（Jurnal Spektran Vol. # No. #, #）
+Sub-DAS Mendut, DAS Progo, Jawa Tengah (Thahir, UMY #): # → #	Mendut sub-catchment, Progo basin, Central Java (Thahir, UMY #): # → #	中爪哇 Progo 流域 Mendut 子流域（Thahir，UMY #）：# → #	中部ジャワ、Progo 流域 Mendut 支流域（Thahir, UMY #）：# → #
+Sub-DAS Serenan, Bengawan Solo Hulu (Afanda, UMY #): # → #, guna lahan berubah	Serenan sub-catchment, Upper Bengawan Solo (Afanda, UMY #): # → #, land use changed	Bengawan Solo 上游 Serenan 子流域（Afanda，UMY #）：# → #，土地利用已变化	Bengawan Solo 上流 Serenan 支流域（Afanda, UMY #）：# → #、土地利用が変化
+Qp SCS, jam ke-#	Qp SCS, hour #	SCS 洪峰，第 # 小时	SCS ピーク、# 時間目
+Qp Snyder, jam ke-#	Qp Snyder, hour #	Snyder 洪峰，第 # 小时	Snyder ピーク、# 時間目
+Qp ITB-1, jam ke-#	Qp ITB-1, hour #	ITB-1 洪峰，第 # 小时	ITB-1 ピーク、# 時間目
+Qp ITB-2, jam ke-#	Qp ITB-2, hour #	ITB-2 洪峰，第 # 小时	ITB-2 ピーク、# 時間目
+Qp Nakayasu, jam ke-#	Qp Nakayasu, hour #	Nakayasu 洪峰，第 # 小时	Nakayasu ピーク、# 時間目
+aliran dasar (sudah termasuk)	baseflow (included)	基流（已计入）	基底流量（含む）
+SCS · Qp # m³/s, jam #	SCS · Qp # m³/s, hour #	SCS · 洪峰 # m³/s，第 # 小时	SCS · ピーク # m³/s、# 時間目
+Snyder · Qp # m³/s, jam #	Snyder · Qp # m³/s, hour #	Snyder · 洪峰 # m³/s，第 # 小时	Snyder · ピーク # m³/s、# 時間目
+ITB-1 · Qp # m³/s, jam #	ITB-1 · Qp # m³/s, hour #	ITB-1 · 洪峰 # m³/s，第 # 小时	ITB-1 · ピーク # m³/s、# 時間目
+ITB-2 · Qp # m³/s, jam #	ITB-2 · Qp # m³/s, hour #	ITB-2 · 洪峰 # m³/s，第 # 小时	ITB-2 · ピーク # m³/s、# 時間目
+Nakayasu · Qp # m³/s, jam #	Nakayasu · Qp # m³/s, hour #	Nakayasu · 洪峰 # m³/s，第 # 小时	Nakayasu · ピーク # m³/s、# 時間目
+Parameter HSS (D = # jam)	Unit hydrograph parameters (D = # h)	单位线参数（D = # 小时）	単位図のパラメータ（D = # 時間）
+Waktu konsentrasi tc (Kirpich) / tp / TL / tg (jam)	Time of concentration tc (Kirpich) / tp / TL / tg (h)	汇流时间 tc（Kirpich）/ tp / TL / tg（小时）	到達時間 tc（Kirpich）/ tp / TL / tg（時間）
+Waktu puncak Tp (jam)	Time to peak Tp (h)	峰现时间 Tp（小时）	ピーク時間 Tp（時間）
+Debit puncak HSS (m³/s/mm)	Unit hydrograph peak (m³/s/mm)	单位线洪峰（m³/s/mm）	単位図ピーク流量（m³/s/mm）
+(rumus #)	(formula #)	（公式 #）	（式 #）
+Waktu dasar Tb (jam)	Base time Tb (h)	基底时间 Tb（小时）	基底時間 Tb（時間）
+segitiga	triangular	三角形	三角形
+α #; tr # jam; T0,3 # jam	α #; tr # h; T0.3 # h	α #；tr # 小时；T0.3 # 小时	α #；tr # 時間；T0.3 # 時間
+Luas kurva tak berdimensi A	Dimensionless curve area A	无量纲曲线面积 A	無次元曲線の面積 A
+HSS	UH	单位线	単位図
+Pembanding waktu konsentrasi dan pengaruhnya pada HSS SCS	Time of concentration comparison and its effect on the SCS UH	汇流时间比较及其对 SCS 单位线的影响	到達時間の比較と SCS 単位図への影響
+Rumus	Formula	公式	式
+Persamaan	Equation	方程	式
+tc (jam)	tc (h)	tc（小时）	tc（時間）
+Tp SCS (jam)	Tp SCS (h)	Tp SCS（小时）	Tp SCS（時間）
+Keberlakuan	Applicability	适用范围	適用範囲
+Kirpich (dipakai)	Kirpich (used)	Kirpich（采用）	Kirpich（採用）
+menit (L dalam m)	min (L in m)	分钟（L 以 m 计）	分（L は m）
+DAS kecil (asal: #–# km² lahan pertanian); cenderung terlalu pendek untuk DAS besar	Small catchments (origin: #–# km² farmland); tends to be too short for large catchments	小流域（来源：#–# km² 农田）；对大流域往往偏短	小流域（元は #–# km² の農地）；大流域では短すぎる傾向
+) menit (L km, A km², S m/km)	) min (L km, A km², S m/km)	）分钟（L km，A km²，S m/km）	) 分（L km、A km²、S m/km）
+DAS pedesaan sedang–besar (Pilgrim & Cordery, Australian Rainfall and Runoff)	Medium–large rural catchments (Pilgrim & Cordery, Australian Rainfall and Runoff)	中大型农村流域（Pilgrim & Cordery，Australian Rainfall and Runoff）	中〜大規模の農村流域（Pilgrim & Cordery, Australian Rainfall and Runoff）
+) jam; tc = t	) h; tc = t	）小时；tc = t	) 時間；tc = t
+DAS hingga ±# km² menurut NEH-15; Y = #% (dari kemiringan sungai, sebaiknya kemiringan lahan rata-rata)	Catchments up to ±# km² per NEH-15; Y = #% (from river slope; average land slope is better)	按 NEH-15 适用于约 # km² 以内的流域；Y = #%（取自河道坡度，最好用平均地面坡度）	NEH-15 では約 # km² までの流域；Y = #%（河川勾配から算出、平均地表勾配が望ましい）
+Pembanding HSS lain	Other UH comparison	其他单位线对比	他の単位図との比較
+waktu tunda HSS lain; tc yang wajar untuk DAS ini sebanding dengan nilai ini	lag time of other UHs; a reasonable tc for this catchment is comparable to this value	其他单位线的滞时；本流域合理的 tc 应与此值相当	他の単位図の遅れ時間；この流域の妥当な tc はこの値と同程度
+Pilih rumus di parameter HSS SCS. Selisih antarrumus menunjukkan ketidakpastian tc; bila ada data debit, tc terbaik diperoleh dari kalibrasi (tab #).	Choose the formula in the SCS UH parameters. The spread between formulas shows the uncertainty of tc; with discharge data, the best tc comes from calibration (tab #).	在 SCS 单位线参数中选择公式。各公式之间的差异反映 tc 的不确定性；若有流量资料，最佳 tc 由率定得到（第 # 页）。	SCS 単位図のパラメータで式を選びます。式ごとの差は tc の不確かさを示します。流量データがあれば、最適な tc は検定で求めます（タブ #）。
+Debit puncak banjir rencana semua kala ulang dan PMF	Design flood peaks for all return periods and PMF	各重现期设计洪峰及 PMF	全再現期間の計画洪水ピーク流量と PMF
+HSS ITB-1	ITB-1 UH	ITB-1 单位线	ITB-1 単位図
+HSS ITB-2	ITB-2 UH	ITB-2 单位线	ITB-2 単位図
+PMF (tidak digambar karena jauh di atas skala): SCS # m³/s, Snyder # m³/s, ITB-1 # m³/s, Nakayasu # m³/s.	PMF (not plotted, far above scale): SCS # m³/s, Snyder # m³/s, ITB-1 # m³/s, Nakayasu # m³/s.	PMF（远超坐标范围，未绘出）：SCS # m³/s，Snyder # m³/s，ITB-1 # m³/s，Nakayasu # m³/s。	PMF（スケールを大きく超えるため未描画）：SCS # m³/s、Snyder # m³/s、ITB-1 # m³/s、Nakayasu # m³/s。
+Hujan efektif (mm)	Effective rainfall (mm)	有效降雨（mm）	有効雨量（mm）
+Hujan rencana GEV-Max, durasi # jam (Mononobe + ABM). PMF memakai PMP Hershfield deret hujan wilayah dengan CN AMC III. Pilih “PMF” pada kala ulang untuk melihat hidrograf PMF.	GEV-Max design rainfall, duration # h (Mononobe + ABM). PMF uses the Hershfield PMP of the areal rainfall series with CN AMC III. Choose “PMF” under return period to see the PMF hydrograph.	GEV-Max 设计降雨，历时 # 小时（Mononobe + ABM）。PMF 采用面雨量序列的 Hershfield PMP，CN 取 AMC III。在重现期中选择“PMF”可查看 PMF 过程线。	GEV-Max 計画雨量、継続時間 # 時間（Mononobe + ABM）。PMF は流域平均雨量系列の Hershfield PMP と CN AMC III を使用。再現期間で「PMF」を選ぶと PMF ハイドログラフを表示します。
+Catatan metode dan rumus yang dipakai pada hasil ini	Notes on the methods and formulas used for this result	本结果所用方法与公式说明	この結果に用いた手法と式の注記
+GEV-Max, T = # tahun = # mm.	GEV-Max, T = # years = # mm.	GEV-Max，T = # 年 = # mm。	GEV-Max、T = # 年 = # mm。
+, seluruh R	, total R	，总 R	、総 R
+= # jam, disusun Alternating Block Method.	= # h, arranged by the Alternating Block Method.	= # 小时，按交替区块法排列。	= # 時間、交互ブロック法で配列。
+SCS-CN: S = #/CN − #, Ia = #,2S, Pe = (P − Ia)²/(P − Ia + S) kumulatif; CN # (AMC II).	SCS-CN: S = #/CN − #, Ia = #.2S, Pe = (P − Ia)²/(P − Ia + S) cumulative; CN # (AMC II).	SCS-CN：S = #/CN − #，Ia = #.2S，Pe = (P − Ia)²/(P − Ia + S)（累积）；CN #（AMC II）。	SCS-CN：S = #/CN − #、Ia = #.2S、Pe = (P − Ia)²/(P − Ia + S)（累加）；CN #（AMC II）。
+Waktu konsentrasi	Time of concentration	汇流时间	到達時間
+Kirpich: tc = # jam (pembanding rumus lain di tabel di atas).	Kirpich: tc = # h (other formulas compared in the table above).	Kirpich：tc = # 小时（其他公式对比见上表）。	Kirpich：tc = # 時間（他の式との比較は上の表）。
+Tp = D/# + #,6tc = # jam; Qp = #·A/Tp; segitiga, Tb = #,67Tp.	Tp = D/# + #.6tc = # h; Qp = #·A/Tp; triangular, Tb = #.67Tp.	Tp = D/# + #.6tc = # 小时；Qp = #·A/Tp；三角形，Tb = #.67Tp。	Tp = D/# + #.6tc = # 時間；Qp = #·A/Tp；三角形、Tb = #.67Tp。
+(F = #, Ct = #, n = #); tpR = tp + #(# − tr); Qp = #·Cp·A/tpR (Cp = #); segitiga, Tb dari volume # mm.	(F = #, Ct = #, n = #); tpR = tp + #(# − tr); Qp = #·Cp·A/tpR (Cp = #); triangular, Tb from a # mm volume.	（F = #，Ct = #，n = #）；tpR = tp + #(# − tr)；Qp = #·Cp·A/tpR（Cp = #）；三角形，Tb 由 # mm 体积求得。	（F = #、Ct = #、n = #）；tpR = tp + #(# − tr)；Qp = #·Cp·A/tpR（Cp = #）；三角形、Tb は # mm の体積から。
+Natakusumah dkk. (#): TL = Ct·#·L	Natakusumah et al. (#): TL = Ct·#·L	Natakusumah 等（#）：TL = Ct·#·L	Natakusumah ら（#）：TL = Ct·#·L
+, Tp = TL + #,5Tr; Qp = R·A/(#·Tp·A	, Tp = TL + #.5Tr; Qp = R·A/(#·Tp·A	，Tp = TL + #.5Tr；Qp = R·A/(#·Tp·A	、Tp = TL + #.5Tr；Qp = R·A/(#·Tp·A
+; Tb dipotong saat q < #.	; Tb is cut where q < #.	；q < # 时截断 Tb。	；q < # で Tb を打ち切り。
+tg = # + #·L = # jam; Tp = tg + #,8tr; T	tg = # + #·L = # h; Tp = tg + #.8tr; T	tg = # + #·L = # 小时；Tp = tg + #.8tr；T	tg = # + #·L = # 時間；Tp = tg + #.8tr；T
+= α·tg (α = #); Qp = A/(#(#,3Tp + T	= α·tg (α = #); Qp = A/(#(#.3Tp + T	= α·tg（α = #）；Qp = A/(#(#.3Tp + T	= α·tg（α = #）；Qp = A/(#(#.3Tp + T
+, naik Qp(t/Tp)	, rising Qp(t/Tp)	，上升段 Qp(t/Tp)	、上昇部 Qp(t/Tp)
+, turun #	, falling #	，下降段 #	、下降部 #
+dan dua lengkung berikutnya.	and the next two limbs.	及其后两段曲线。	とその後の 2 区間。
+Konvolusi	Convolution	卷积	畳み込み
+Hidrograf = Σ hujan efektif jam ke-i × ordinat HSS (D = # jam, langkah # jam). Ordinat kurvilinier, Alexeyev, gamma, ITB, dan Nakayasu dinormalkan agar volumenya tepat # mm, sehingga Qp efektif dapat sedikit berbeda dari rumus.	Hydrograph = Σ effective rainfall of hour i × UH ordinate (D = # h, step # h). Curvilinear, Alexeyev, gamma, ITB and Nakayasu ordinates are normalised to exactly # mm volume, so the effective Qp may differ slightly from the formula.	过程线 = Σ 第 i 小时有效降雨 × 单位线纵坐标（D = # 小时，步长 # 小时）。曲线型、Alexeyev、伽马、ITB 与 Nakayasu 纵坐标已归一化为体积恰为 # mm，故实际洪峰可能与公式略有差异。	ハイドログラフ = Σ i 時間目の有効雨量 × 単位図縦距（D = # 時間、刻み # 時間）。曲線型、Alexeyev、ガンマ、ITB、Nakayasu の縦距は体積がちょうど # mm になるよう正規化するため、実際の Qp は式とわずかに異なることがあります。
+Tidak dipakai (Qb = #); isi di parameter bagian # bila diperlukan.	Not used (Qb = #); fill it in the parameters of section # if needed.	未使用（Qb = #）；如需要请在第 # 部分参数中填写。	未使用（Qb = #）；必要ならセクション # のパラメータで入力。
+C. Analisis lanjutan	C. Further analysis	C. 进一步分析	C. 詳細解析
+Uji sensitivitas debit puncak	Peak discharge sensitivity test	洪峰流量敏感性分析	ピーク流量の感度分析
+Setiap parameter diubah satu per satu (one-at-a-time) dari nilai dasarnya, parameter lain tetap; hujan rencana T = # tahun (# mm), CN #, Td # jam, aliran dasar # m³/s.	Each parameter is changed one at a time from its base value, others fixed; design rainfall T = # years (# mm), CN #, Td # h, baseflow # m³/s.	每个参数从基准值逐一变动（一次一个），其余不变；设计降雨 T = # 年（# mm），CN #，Td # 小时，基流 # m³/s。	各パラメータを基準値から一つずつ変化させ、他は固定；計画雨量 T = # 年（# mm）、CN #、Td # 時間、基底流量 # m³/s。
+HSS untuk diagram tornado	UH for the tornado chart	龙卷风图所用单位线	トルネード図の単位図
+Parameter (urut pengaruh terbesar)	Parameter (largest effect first)	参数（按影响从大到小）	パラメータ（影響の大きい順）
+Rendah	Low	低	低
+Tinggi	High	高	高
+Qp rendah – tinggi (m³/s)	Qp low – high (m³/s)	洪峰 低 – 高（m³/s）	Qp 低 – 高（m³/s）
+Tornado, Qp dasar # m³/s	Tornado, base Qp # m³/s	龙卷风图，基准洪峰 # m³/s	トルネード図、基準 Qp # m³/s
+Hujan rencana (selang kepercayaan #%)	Design rainfall (#% confidence interval)	设计降雨（#% 置信区间）	計画雨量（#% 信頼区間）
+Waktu respons (tc, Ct, TL, tg) ± #%	Response time (tc, Ct, TL, tg) ± #%	响应时间（tc、Ct、TL、tg）± #%	応答時間（tc、Ct、TL、tg）± #%
+Durasi hujan Td ± # jam	Rainfall duration Td ± # h	降雨历时 Td ± # 小时	降雨継続時間 Td ± # 時間
+Koefisien puncak Cp Snyder dan ITB ± #%	Snyder and ITB peak coefficient Cp ± #%	Snyder 与 ITB 洪峰系数 Cp ± #%	Snyder・ITB のピーク係数 Cp ± #%
+α Nakayasu (# dan #)	Nakayasu α (# and #)	Nakayasu α（# 和 #）	Nakayasu α（# と #）
+Ringkasan semua HSS	Summary of all UHs	所有单位线汇总	全単位図のまとめ
+SCS: Qp rendah – tinggi (m³/s)	SCS: Qp low – high (m³/s)	SCS：洪峰 低 – 高（m³/s）	SCS：Qp 低 – 高（m³/s）
+Snyder: Qp rendah – tinggi (m³/s)	Snyder: Qp low – high (m³/s)	Snyder：洪峰 低 – 高（m³/s）	Snyder：Qp 低 – 高（m³/s）
+ITB-1: Qp rendah – tinggi (m³/s)	ITB-1: Qp low – high (m³/s)	ITB-1：洪峰 低 – 高（m³/s）	ITB-1：Qp 低 – 高（m³/s）
+ITB-2: Qp rendah – tinggi (m³/s)	ITB-2: Qp low – high (m³/s)	ITB-2：洪峰 低 – 高（m³/s）	ITB-2：Qp 低 – 高（m³/s）
+Nakayasu: Qp rendah – tinggi (m³/s)	Nakayasu: Qp low – high (m³/s)	Nakayasu：洪峰 低 – 高（m³/s）	Nakayasu：Qp 低 – 高（m³/s）
+Nilai dasar	Base value	基准值	基準値
+Pengaruh pola hujan jam-jaman	Effect of the hourly rainfall pattern	逐时雨型的影响	時間雨量パターンの影響
+Pola	Pattern	雨型	パターン
+Mononobe + ABM (Td) (dipakai)	Mononobe + ABM (Td) (used)	Mononobe + ABM（Td）（采用）	Mononobe + ABM（Td）（採用）
+Tanimoto # jam	Tanimoto # h	Tanimoto # 小时	谷本 # 時間
+SCS Tipe II # jam	SCS Type II # h	SCS II 型 # 小时	SCS タイプ II # 時間
+Seragam (Td)	Uniform (Td)	均匀（Td）	一様（Td）
+Batang ke kanan (jingga) = debit naik, ke kiri (biru) = debit turun; panjang batang relatif terhadap perubahan terbesar. Parameter dengan pengaruh terbesar perlu ditetapkan paling hati-hati atau dikalibrasi (tab #).	Bars to the right (orange) = discharge rises, to the left (blue) = discharge falls; bar length is relative to the largest change. Parameters with the largest effect should be set most carefully or calibrated (tab #).	向右的条（橙色）= 流量增大，向左（蓝色）= 流量减小；条长相对于最大变化。影响最大的参数需最谨慎地确定或率定（第 # 页）。	右向きの棒（橙）= 流量増、左向き（青）= 流量減；棒の長さは最大変化に対する相対値。影響の大きいパラメータほど慎重に設定するか検定してください（タブ #）。
+Model sub-DAS dan penelusuran Muskingum	Sub-catchment model and Muskingum routing	子流域模型与 Muskingum 演算	支流域モデルと Muskingum 追跡
+Setiap sub-DAS dihitung hidrografnya sendiri (HSS dan hujan rencana yang sama, CN masing-masing), lalu ditelusuri ke titik tinjau dengan Muskingum dan dijumlahkan. Nilai awal A dari peta sub-DAS; L, Lc, dan S diukur per sub-DAS: dari jalur aliran terpanjang DEM bila ada; tanpa DEM dari sungai di dalam sub-DAS ditambah garis lurus ke titik batas terjauh, dengan S dari nilai Z ruas KMZ (perkiraan); bila tidak ada sungai, L dan Lc diskalakan √(A	Each sub-catchment gets its own hydrograph (same UH and design rainfall, its own CN), then is routed to the outlet with Muskingum and summed. Initial A comes from the sub-catchment map; L, Lc and S are measured per sub-catchment: from the DEM longest flow path when a DEM is available; without a DEM from the river inside the sub-catchment plus a straight line to the farthest boundary point, with S from the KMZ reach Z values (estimate); where there is no river, L and Lc are scaled by √(A	每个子流域单独计算过程线（相同单位线与设计降雨，各自 CN），再用 Muskingum 演算至控制点并叠加。A 初值取自子流域图；L、Lc 和 S 按子流域量测：有 DEM 时取 DEM 最长汇流路径；无 DEM 时取子流域内河流加至最远边界点的直线，S 取 KMZ 河段 Z 值（估算）；无河流时 L 和 Lc 按 √(A	各支流域で個別にハイドログラフを計算し（同じ単位図と計画雨量、CN は個別）、Muskingum で着目点まで追跡して合計します。A の初期値は支流域図から；L、Lc、S は支流域ごとに計測：DEM があれば DEM の最長流路、DEM がなければ支流域内の河川に最遠の境界点までの直線を加え、S は KMZ 河道区間の Z 値から（推定）；河川がない場合、L と Lc は √(A
+/A) dari nilai DAS dan S memakai S DAS. Sumber tiap nilai ditandai di tabel. CN dari analisis tutupan lahan bila ada. Ganti dengan nilai terukur bila punya. Panjang alur Lr = jarak menyusuri sungai dari sub-DAS ke titik tinjau; nilai awal diperkirakan dari titik sungai utama terdekat ke pusat sub-DAS (# = langsung di titik tinjau).	/A) from the catchment values and S uses the catchment S. The source of each value is marked in the table. CN from the land-cover analysis if available. Replace with measured values if you have them. Reach length Lr = distance along the river from the sub-catchment to the outlet; initial value estimated from the main-river point nearest the sub-catchment centre (# = directly at the outlet).	/A) 由全流域值缩放，S 取全流域 S。表中标注了各值的来源。CN 取自土地覆盖分析（如有）。如有实测值请替换。河段长 Lr = 沿河从子流域到控制点的距离；初值由距子流域中心最近的干流点估算（# = 直接位于控制点）。	/A) で流域値から換算し、S は流域の S を使います。各値の出典は表に表示。CN は土地被覆解析があればその値。実測値があれば置き換えてください。流路長 Lr = 支流域から着目点まで川沿いの距離；初期値は支流域中心に最も近い本川地点から推定（# = 着目点に直結）。
+Kecepatan rambat banjir v	Flood wave celerity v	洪水波速 v	洪水伝播速度 v
+K = Lr/v; lazim #–# m/s	K = Lr/v; typically #–# m/s	K = Lr/v；常用 #–# m/s	K = Lr/v；一般に #–# m/s
+Kembalikan nilai awal	Reset to initial values	恢复初始值	初期値に戻す
+Sub-DAS	Sub-catchment	子流域	支流域
+Ikut	Include	计入	含める
+K (jam)	K (h)	K（小时）	K（時間）
+Qp lokal (m³/s)	Local Qp (m³/s)	局部洪峰（m³/s）	局所 Qp（m³/s）
+Qp di titik tinjau (m³/s)	Qp at outlet (m³/s)	控制点洪峰（m³/s）	着目点の Qp（m³/s）
+Waktu puncak di titik tinjau (jam)	Time to peak at outlet (h)	控制点峰现时间（小时）	着目点のピーク時刻（時間）
+Gabungan sub-DAS + Muskingum · Qp # m³/s, jam #	Combined sub-catchments + Muskingum · Qp # m³/s, hour #	子流域叠加 + Muskingum · 洪峰 # m³/s，第 # 小时	支流域合成 + Muskingum · Qp # m³/s、# 時間目
+DAS utuh (lumped) · Qp # m³/s, jam #	Whole catchment (lumped) · Qp # m³/s, hour #	全流域（集总）· 洪峰 # m³/s，第 # 小时	流域全体（集中型）· Qp # m³/s、# 時間目
+Muskingum (McCarthy, #; Chow dkk., #): O₂ = C₀I₂ + C₁I₁ + C₂O₁, C₀ = (Δt − 2KX)/D, C₁ = (Δt + 2KX)/D, C₂ = (2K(# − X) − Δt)/D, D = 2K(# − X) + Δt, Δt = # jam. Bila 2KX > Δt alur dibagi beberapa ruas agar stabil. Hujan rencana # mm dipakai sama di semua sub-DAS (tanpa distribusi spasial). Aliran dasar # m³/s ditambahkan sekali pada hidrograf gabungan.	Muskingum (McCarthy, #; Chow et al., #): O₂ = C₀I₂ + C₁I₁ + C₂O₁, C₀ = (Δt − 2KX)/D, C₁ = (Δt + 2KX)/D, C₂ = (2K(# − X) − Δt)/D, D = 2K(# − X) + Δt, Δt = # h. If 2KX > Δt the reach is split into several segments for stability. The # mm design rainfall is applied equally to all sub-catchments (no spatial distribution). Baseflow # m³/s is added once to the combined hydrograph.	Muskingum（McCarthy，#；Chow 等，#）：O₂ = C₀I₂ + C₁I₁ + C₂O₁，C₀ = (Δt − 2KX)/D，C₁ = (Δt + 2KX)/D，C₂ = (2K(# − X) − Δt)/D，D = 2K(# − X) + Δt，Δt = # 小时。若 2KX > Δt，则将河段分成若干段以保持稳定。设计降雨 # mm 在所有子流域相同（不考虑空间分布）。基流 # m³/s 只在叠加过程线中加一次。	Muskingum（McCarthy, #；Chow ら, #）：O₂ = C₀I₂ + C₁I₁ + C₂O₁、C₀ = (Δt − 2KX)/D、C₁ = (Δt + 2KX)/D、C₂ = (2K(# − X) − Δt)/D、D = 2K(# − X) + Δt、Δt = # 時間。2KX > Δt の場合は安定のため流路を複数区間に分割。計画雨量 # mm は全支流域に同一適用（空間分布なし）。基底流量 # m³/s は合成ハイドログラフに一度だけ加算。
+Metode Rasional (pembanding DAS kecil)	Rational method (small-catchment comparison)	推理公式法（小流域对比）	合理式（小流域の比較）
+Q = #·C·I·A (Q m³/s, I mm/jam, A km²), dengan I = intensitas hujan pada durasi sama dengan waktu konsentrasi tc = # jam (Kirpich) dari kurva IDF tab #. Metode Rasional lazim dibatasi untuk DAS kecil; untuk DAS ini (# km²) hasilnya hanya pembanding.	Q = #·C·I·A (Q m³/s, I mm/h, A km²), where I = rainfall intensity for a duration equal to the time of concentration tc = # h (Kirpich) from the IDF curve in tab #. The Rational method is usually limited to small catchments; for this catchment (# km²) the result is only a comparison.	Q = #·C·I·A（Q m³/s，I mm/h，A km²），其中 I 为历时等于汇流时间 tc = # 小时（Kirpich）的降雨强度，取自第 # 页 IDF 曲线。推理公式通常仅限小流域；对本流域（# km²）结果仅作对比。	Q = #·C·I·A（Q m³/s、I mm/h、A km²）、I は到達時間 tc = # 時間（Kirpich）に等しい継続時間の降雨強度で、タブ # の IDF 曲線から。合理式は通常小流域に限られ、この流域（# km²）では比較用にとどまります。
+Koefisien limpasan C	Runoff coefficient C	径流系数 C	流出係数 C
+Dari SCS-CN: C = Pe/R24 (berubah tiap kala ulang)	From SCS-CN: C = Pe/R24 (varies by return period)	由 SCS-CN：C = Pe/R24（随重现期变化）	SCS-CN から：C = Pe/R24（再現期間ごとに変化）
+C manual	Manual C	手动 C	手入力 C
+Dari tabel koefisien limpasan tata guna lahan	From the land-use runoff coefficient table	由土地利用径流系数表	土地利用別流出係数表から
+I pada tc (mm/jam)	I at tc (mm/h)	tc 时的 I（mm/h）	tc での I（mm/h）
+Q Rasional (m³/s)	Rational Q (m³/s)	推理公式 Q（m³/s）	合理式 Q（m³/s）
+C dari SCS-CN memakai CN # dan Ia = #,2S, sehingga konsisten dengan hidrograf; Qp HSS sudah termasuk aliran dasar # m³/s.	C from SCS-CN uses CN # and Ia = #.2S, consistent with the hydrograph; UH Qp already includes baseflow # m³/s.	由 SCS-CN 求 C 时采用 CN # 和 Ia = #.2S，与过程线一致；单位线洪峰已含基流 # m³/s。	SCS-CN による C は CN # と Ia = #.2S を用い、ハイドログラフと整合；単位図の Qp は基底流量 # m³/s を含みます。
+Chi-kuadrat:	Chi-square:	卡方：	カイ二乗：
+Uji kecocokan	Goodness-of-fit tests	拟合优度检验	適合度検定
+)); naik Qp(t/Tp)	)); rising Qp(t/Tp)	))；上升段 Qp(t/Tp)	))；上昇部 Qp(t/Tp)
+Langkah (sama dengan sheet PMP di Excel): (#) Xn dan Sn = rata-rata dan simpangan baku sampel maksimum tahunan; (#) hitung ulang tanpa nilai maksimum, termasuk bila nilai maksimum kembar (Xn-m, Sn-m) lalu koreksi pencilan dengan rasio Xn-m/Xn dan Sn-m/Sn memakai koefisien a dan b menurut jumlah tahun N (N ≥ #, #, #, #); (#) koreksi panjang data #^((#,00762N+#)^(#/#)) untuk Xn dan #^((#,00886N+#)^(#/#)) untuk Sn (bernilai # bila N ≥ #); (#) Km = #^((#·Xn terkoreksi + #)^(#/#)); (#) Xm = Xn terkoreksi + Km·Sn terkoreksi, PMP = #·Xm (faktor interval pengamatan tetap). Deret pendek (N < #) tidak bermakna, misalnya stasiun dengan #–# tahun data. Stasiun memakai tahun dengan data minimal # hari. Koefisien a, b dan persamaan koreksi bersifat tetap (dari Excel pengguna, sumber aslinya tidak tercantum); verifikasi dengan literatur bila dipakai untuk wilayah dengan iklim berbeda.	Steps (same as the PMP sheet in Excel): (#) Xn and Sn = mean and standard deviation of the annual maximum sample; (#) recompute without the maximum value, including when the maximum is tied (Xn-m, Sn-m), then apply the outlier correction with the ratios Xn-m/Xn and Sn-m/Sn using coefficients a and b by number of years N (N ≥ #, #, #, #); (#) record-length correction #^((#.00762N+#)^(#/#)) for Xn and #^((#.00886N+#)^(#/#)) for Sn (equal to # when N ≥ #); (#) Km = #^((#·corrected Xn + #)^(#/#)); (#) Xm = corrected Xn + Km·corrected Sn, PMP = #·Xm (fixed observation-interval factor). Short series (N < #) are not meaningful, e.g. stations with #–# years of data. Stations use years with at least # days of data. Coefficients a, b and the correction equations are fixed (from the user's Excel, original source not stated); verify against literature before using them for regions with a different climate.	步骤（与 Excel 中 PMP 表相同）：(#) Xn 和 Sn = 年最大值样本的均值和标准差；(#) 去掉最大值后重新计算（最大值并列时同样处理）（Xn-m，Sn-m），再按年数 N（N ≥ #，#，#，#）用系数 a、b 以比值 Xn-m/Xn 和 Sn-m/Sn 修正异常值；(#) 资料长度修正：Xn 用 #^((#.00762N+#)^(#/#))，Sn 用 #^((#.00886N+#)^(#/#))（N ≥ # 时为 #）；(#) Km = #^((#·修正后 Xn + #)^(#/#))；(#) Xm = 修正后 Xn + Km·修正后 Sn，PMP = #·Xm（固定观测时段系数）。短序列（N < #）无意义，例如只有 #–# 年资料的站点。站点只采用资料至少 # 天的年份。系数 a、b 及修正公式为固定值（来自用户 Excel，原始出处未注明）；用于气候不同的地区前请对照文献核实。	手順（Excel の PMP シートと同じ）：(#) Xn と Sn = 年最大値標本の平均と標準偏差；(#) 最大値を除いて再計算し（最大値が重複する場合も含む）（Xn-m、Sn-m）、年数 N（N ≥ #、#、#、#）に応じた係数 a、b で比 Xn-m/Xn と Sn-m/Sn により外れ値補正；(#) データ長補正：Xn は #^((#.00762N+#)^(#/#))、Sn は #^((#.00886N+#)^(#/#))（N ≥ # では #）；(#) Km = #^((#·補正後 Xn + #)^(#/#))；(#) Xm = 補正後 Xn + Km·補正後 Sn、PMP = #·Xm（観測間隔係数は固定）。短い系列（N < #）は意味がなく、例えば #–# 年分のデータしかない観測所です。観測所はデータが # 日以上ある年を使用。係数 a、b と補正式は固定値（利用者の Excel より、原典は不明）；気候の異なる地域で使う場合は文献で確認してください。
+Dihitung pada logaritma hujan maksimum tahunan: batas = #^(ȳ ± Kn·s), dengan Kn = # + #,28446n^# − #,49835n^# + #,491436n^# − #,037911n (Bulletin 17B). Rumus Kn disusun untuk n #–#, sehingga untuk n < # hasilnya hanya indikatif. Pencilan atas sebaiknya tidak dibuang begitu saja bila kejadiannya nyata (tercatat juga di stasiun atau GPM lain); pilihan “Keluarkan pencilan atas dan bawah” disediakan untuk melihat kepekaan hasil.	Computed on the logarithm of annual maximum rainfall: limit = #^(ȳ ± Kn·s), with Kn = # + #.28446n^# − #.49835n^# + #.491436n^# − #.037911n (Bulletin 17B). The Kn formula was fitted for n #–#, so for n < # the result is only indicative. A high outlier should not simply be removed if the event is real (also recorded at other stations or GPM); the option “Remove high and low outliers” is provided to check the sensitivity of the result.	基于年最大降雨的对数计算：界限 = #^(ȳ ± Kn·s)，其中 Kn = # + #.28446n^# − #.49835n^# + #.491436n^# − #.037911n（Bulletin 17B）。Kn 公式适用于 n = #–#，n < # 时结果仅供参考。若高异常值对应真实事件（其他站点或 GPM 亦有记录），不宜直接剔除；提供“剔除高、低异常值”选项用于检验结果敏感性。	年最大雨量の対数で計算：限界 = #^(ȳ ± Kn·s)、Kn = # + #.28446n^# − #.49835n^# + #.491436n^# − #.037911n（Bulletin 17B）。Kn 式は n #–# 向けに作られたため、n < # では参考値にとどまります。上側の外れ値が実際の事象（他の観測所や GPM でも記録）であれば安易に除外しないでください。「上下の外れ値を除外」オプションは結果の感度を見るためのものです。

@@ -1,0 +1,297 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function login() { return request.auth != null; }
+    // akun yang diblokir superadmin (blokir/{uid}) ditolak di semua koleksi
+    function masuk() { return login() && !exists(/databases/$(database)/documents/blokir/$(request.auth.uid)); }
+    function saya() { return request.auth.uid; }
+    function baru() { return request.resource.data; }
+    function ubahHanya(ks) { return baru().diff(resource.data).affectedKeys().hasOnly(ks); }
+    function teks(v, maks) { return v is string && v.size() <= maks; }
+
+    // ---------- Superadmin (penyusun aplikasi) ----------
+    // admin/{uid} hanya bisa dibuat dari Firebase Console, tidak bisa dari aplikasi.
+    function admin() { return masuk() && exists(/databases/$(database)/documents/admin/$(saya())); }
+    match /admin/{uid} {
+      allow get: if masuk() && saya() == uid;
+    }
+    // blokir/{uid}: dibuat/dihapus superadmin. Pemilik akun boleh membaca alasannya.
+    // Admin tidak bisa memblokir dirinya sendiri atau admin lain.
+    match /blokir/{uid} {
+      allow get: if login() && (saya() == uid || admin());
+      allow list: if admin();
+      allow create: if admin() && uid != saya() && !exists(/databases/$(database)/documents/admin/$(uid))
+        && baru().keys().hasOnly(['alasan','oleh','at','nama','email'])
+        && teks(baru().alasan, 300) && baru().alasan.size() >= 5 && baru().oleh == saya() && baru().at == request.time
+        && teks(baru().nama, 80) && teks(baru().email, 120);
+      allow delete: if admin();
+    }
+
+    // ---------- Pekerjaan pribadi: hanya pemilik akun ----------
+    // foto profil kecil (±96 px) dan nama yang boleh dilihat pengguna lain (publikasi, komentar); tanpa email/WA
+    match /profilPublik/{uid} {
+      allow read: if masuk();
+      function ppSah() {
+        return masuk() && saya() == uid && baru().keys().hasOnly(['nama','foto','diubah','namaAt'])
+          && teks(baru().nama, 80) && teks(baru().foto, 30000)
+          && (baru().foto == '' || baru().foto.matches('data:image/jpeg;base64,[A-Za-z0-9+/=]+'))
+          && baru().diubah == request.time;
+      }
+      allow create: if ppSah() && (!('namaAt' in baru()) || baru().namaAt == request.time);
+      // ganti nama: maks 12 karakter dan paling cepat 30 hari sejak ganti terakhir (namaAt = waktu server)
+      allow update: if ppSah() && (
+        (baru().nama == resource.data.nama && baru().get('namaAt', null) == resource.data.get('namaAt', null))
+        || (baru().nama != resource.data.nama && teks(baru().nama, 12) && baru().nama.size() >= 2 && baru().namaAt == request.time
+            && (!('namaAt' in resource.data) || request.time > resource.data.namaAt + duration.value(30, 'd'))));
+      allow delete: if masuk() && (saya() == uid || admin());
+    }
+    match /users/{uid}/{document=**} {
+      allow read, write: if masuk() && saya() == uid;
+    }
+    // Data akun (nama, email, nomor WA): pemilik + superadmin. Isi pekerjaan tetap hanya pemilik.
+    match /users/{uid} {
+      allow read: if admin();
+    }
+
+    // ---------- Ruang publikasi: ringkasan hasil, dibaca semua pengguna yang masuk ----------
+    // id dokumen = {uid}_{id pekerjaan}, jadi satu pekerjaan hanya punya satu publikasi.
+    match /publik/{pid} {
+      function pubSah() {
+        let d = baru();
+        return d.keys().hasOnly(['uid','pembuat','instansi','judul','lokasi','prov','catatan','das','hujan','banjir','dibuat','diubah','tz','data','profil'])
+          && (!('tz' in d) || teks(d.tz, 10))
+          && (!('data' in d) || (d.data is map && d.data.size() <= 8 && (!('namaStasiun' in d.data) || (d.data.namaStasiun is list && d.data.namaStasiun.size() <= 30))))
+          && (!('profil' in d) || (d.profil is map && d.profil.keys().hasOnly(['nama','email']) && teks(d.profil.nama, 80) && teks(d.profil.email, 120)))
+          && d.uid == saya() && pid.matches(saya() + '_[A-Za-z0-9]{4,40}')
+          && teks(d.judul, 100) && d.judul.size() > 0 && teks(d.pembuat, 80) && teks(d.instansi, 120)
+          && teks(d.lokasi, 160) && teks(d.prov, 60) && teks(d.catatan, 400)
+          && d.das is map && d.das.size() <= 12 && d.hujan is map && d.hujan.size() <= 14
+          && d.banjir is map && d.banjir.size() <= 10 && d.diubah == request.time;
+      }
+      allow read: if masuk();
+      allow create: if masuk() && pubSah() && baru().dibuat == request.time;
+      allow update: if masuk() && resource.data.uid == saya() && pubSah() && baru().dibuat == resource.data.dibuat;
+      allow delete: if masuk() && (resource.data.uid == saya() || admin());
+
+      // tanggapan: satu reaksi emoji per orang (id dokumen = uid), dan komentar
+      function pemilikPub() { return get(/databases/$(database)/documents/publik/$(pid)).data.uid == saya(); }
+      match /reaksi/{uid} {
+        allow read: if masuk();
+        allow create, update: if masuk() && uid == saya() && baru().keys().hasOnly(['e','at'])
+          && baru().e in ['👍','❤️','👏','😮','🤔'] && baru().at == request.time
+          && exists(/databases/$(database)/documents/publik/$(pid));
+        allow delete: if masuk() && (uid == saya() || pemilikPub() || admin());
+      }
+      // detail hasil (tabel semua kala ulang, hidrograf, statistik) hanya dibaca di halaman detail
+      match /detail/{d} {
+        allow read: if masuk();
+        allow create, update: if masuk() && d == 'isi' && pemilikPub()
+          && baru().keys().hasOnly(['v','dt','itV','dist','qT','hg','stat','uji','efektif','tc'])
+          && baru().qT is list && baru().qT.size() <= 12 && baru().hg is map && baru().hg.size() <= 12
+          && baru().uji is list && baru().uji.size() <= 12
+          // nilai yang ditampilkan sebagai teks di halaman detail harus bertipe angka/pilihan (cegah sisipan HTML)
+          && (!('dt' in baru()) || baru().dt is number)
+          && (!('itV' in baru()) || baru().itV in ['1', '2'])
+          && (!('dist' in baru()) || teks(baru().dist, 40))
+          && (!('efektif' in baru()) || (baru().efektif is map
+              && (baru().efektif.get('durasi', null) == null || baru().efektif.durasi is number)
+              && (baru().efektif.get('pola', null) == null || teks(baru().efektif.pola, 60))));
+        allow delete: if masuk() && (pemilikPub() || admin());
+      }
+      match /komentar/{k} {
+        allow read: if masuk();
+        allow create: if masuk() && baru().keys().hasOnly(['uid','nama','teks','at']) && baru().uid == saya()
+          && teks(baru().nama, 80) && teks(baru().teks, 500) && baru().teks.size() > 0 && baru().at == request.time
+          && exists(/databases/$(database)/documents/publik/$(pid));
+        allow delete: if masuk() && (resource.data.uid == saya() || pemilikPub() || admin());
+      }
+    }
+
+    // ---------- Pekerjaan bersama (maks. 4 orang) ----------
+    // tim/{id}: pemilik, anggota (daftar uid), nama {uid: nama}, minta {uid: {...}}, kunci (giliran edit).
+    // Giliran edit berlaku 5 menit sejak diperbarui (waktu server), jadi tidak terpengaruh jam HP.
+    function timDoc(tid) { return get(/databases/$(database)/documents/tim/$(tid)).data; }
+    function anggotaTim(tid) { return masuk() && saya() in timDoc(tid).anggota; }
+    function pemegangKunci(tid) {
+      let t = timDoc(tid);
+      return masuk() && saya() in t.anggota && t.get('kunci', null) != null
+        && t.kunci.uid == saya() && t.kunci.at > request.time - duration.value(5, 'm');
+    }
+
+    match /tim/{tid} {
+      function kunciSah() {
+        let k0 = resource.data.get('kunci', null);
+        let k1 = baru().get('kunci', null);
+        return k1 == k0
+          || (k1 == null && (k0 == null || k0.uid == saya()))
+          || (k1 != null && k1.keys().hasOnly(['uid','nama','at']) && k1.uid == saya() && k1.at == request.time && teks(k1.nama, 80)
+              && (k0 == null || k0.uid == saya() || k0.at < request.time - duration.value(5, 'm')));
+      }
+      function pesanAkhirSah() {
+        let p = baru().get('pesanAkhir', null);
+        return p == resource.data.get('pesanAkhir', null) || (p != null && p.keys().hasOnly(['uid','nama','at']) && p.uid == saya() && p.at == request.time && teks(p.nama, 80));
+      }
+      function kodeSah() {
+        let m = baru().minta[saya()];
+        let u = get(/databases/$(database)/documents/undangan/$(m.kode)).data;
+        return m.keys().hasOnly(['nama','email','kode','at']) && teks(m.nama, 80) && teks(m.email, 120) && m.at == request.time
+          && m.email == request.auth.token.get('email', '')
+          && u.tim == tid && u.sampai > request.time;
+      }
+      allow read: if masuk() && saya() in resource.data.anggota;
+      allow create: if masuk() && baru().pemilik == saya() && baru().anggota == [saya()]
+        && baru().keys().hasOnly(['pemilik','anggota','nama','minta','judul','dibuat','kunci','kode','pesanAkhir'])
+        && baru().minta == {} && teks(baru().judul, 100) && baru().dibuat == request.time;
+      allow update: if masuk() && (
+        // pemilik: setujui/tolak permintaan, keluarkan anggota, kode undangan (tidak bisa mengganti pemilik)
+        (resource.data.pemilik == saya() && baru().pemilik == saya() && baru().anggota is list
+          && baru().anggota.size() <= 4 && saya() in baru().anggota
+          // anggota baru hanya dari orang yang sudah minta bergabung (tidak bisa menambahkan orang tanpa persetujuannya)
+          && baru().anggota.toSet().difference(resource.data.anggota.toSet()).hasOnly(resource.data.minta.keys()) && baru().minta.size() <= 10 && kunciSah() && pesanAkhirSah()
+          && ubahHanya(['anggota','nama','minta','judul','kunci','kode','pesanAkhir']))
+        // anggota: ambil/lepas giliran edit, tanda pesan terakhir
+        || (saya() in resource.data.anggota && ubahHanya(['kunci','pesanAkhir']) && kunciSah() && pesanAkhirSah())
+        // anggota (bukan pemilik): keluar dari pekerjaan bersama
+        || (saya() in resource.data.anggota && saya() != resource.data.pemilik && ubahHanya(['anggota','nama','kunci'])
+          && baru().anggota == resource.data.anggota.removeAll([saya()]) && !(saya() in baru().nama)
+          && (baru().get('kunci', null) == null || baru().kunci == resource.data.get('kunci', null)))
+        // calon anggota: kirim permintaan bergabung dengan kode undangan yang masih berlaku
+        || (!(saya() in resource.data.anggota) && ubahHanya(['minta'])
+          && baru().minta.diff(resource.data.minta).affectedKeys().hasOnly([saya()])
+          && saya() in baru().minta && baru().minta.size() <= 10 && kodeSah())
+      );
+      allow delete: if masuk() && resource.data.pemilik == saya();
+
+      // isi pekerjaan dan potongan berkas: dibaca anggota, ditulis hanya pemegang giliran edit
+      match /data/{d} {
+        allow read: if anggotaTim(tid);
+        // pemegang giliran edit hanya boleh menulis; menghapus hanya pemilik (aturan delete di bawah)
+        allow create, update: if pemegangKunci(tid);
+        allow delete: if masuk() && timDoc(tid).pemilik == saya();
+      }
+      match /berkas/{c} {
+        allow read: if anggotaTim(tid);
+        allow create, update: if pemegangKunci(tid);
+        allow delete: if masuk() && timDoc(tid).pemilik == saya();
+      }
+      // grup diskusi
+      match /pesan/{m} {
+        allow read: if anggotaTim(tid);
+        allow create: if anggotaTim(tid) && baru().keys().hasOnly(['uid','nama','teks','at'])
+          && baru().uid == saya() && teks(baru().nama, 80) && teks(baru().teks, 1000) && baru().teks.size() > 0
+          && baru().at == request.time;
+        allow delete: if masuk() && (resource.data.uid == saya() || timDoc(tid).pemilik == saya());
+      }
+    }
+
+    // ---------- Ruang chat umum: semua pengguna masuk bisa membaca dan menulis ----------
+    // ruang/{id} {uid, teks, at, admin?, dihapus?}. Dihapus oleh pengirimnya; superadmin menghapus atau menandai dihapus.
+    // Ruang chat maksimal 350 pesan: id pesan = slot (n mod 350) dari penghitung ruangInfo/hitung,
+    // jadi pesan baru menimpa pesan paling lama, satu per satu (tanpa Cloud Functions).
+    // Pesan, penghitung, dan skor/{uid} (jumlah kontribusi untuk pangkat) ditulis bersama dalam satu transaksi.
+    function rgInfo() { return /databases/$(database)/documents/ruangInfo/hitung; }
+    function rgN() { return exists(rgInfo()) ? get(rgInfo()).data.n : 0; }
+    function rgNaik() { return getAfter(rgInfo()).data.n == rgN() + 1; }
+    function rgSlot() { return string(rgN() % 350); }
+    function rgPesanku() {
+      let m = getAfter(/databases/$(database)/documents/ruang/$(rgSlot())).data;
+      return m.uid == saya() && m.at == request.time;
+    }
+    // Nama pengirim tidak disimpan di pesan: dibaca dari profilPublik/{uid}, jadi tidak bisa dipalsukan.
+    // admin: true hanya boleh ditulis superadmin (gelar Admin emas). Akun yang dibisukan (bisu/{uid}.sampai > sekarang) tidak bisa mengirim.
+    // Saringan kata kasar/jorok (kata utuh, juga dengan awalan di-/nge- dan akhiran -nya/-mu/...). Daftar sama dengan KASAR di www/js/ruang.js.
+    function rgKasar(t) {
+      return t.lower().matches('(?s).*(^|[^a-z])(di|nge|ng)?(memek|mmek|kontol|kntl|jembut|jembud|cok|jancok|jancuk|dancok|dancuk|cuk|puki|pukimak|kimak|ngentot|ngentod|entot|entod|ngewe|colmek|coli|toket|pepek|peler|titit|itil|tempik|lonte|perek|sundal|jablay|bokep|bangsat|bajingan|asu)(nya|mu|ku|lah|kah|in|an|i|lu)?([^a-z]|$).*');
+    }
+    match /ruang/{id} {
+      allow read: if masuk();
+      allow create, update: if masuk() && baru().keys().hasOnly(['uid','teks','at','admin'])
+        && baru().uid == saya()
+        && teks(baru().teks, 1000) && baru().teks.size() >= 1 && baru().at == request.time
+        && !rgKasar(baru().teks)
+        && (!('admin' in baru()) || (baru().admin == true && exists(/databases/$(database)/documents/admin/$(saya()))))
+        && !(exists(/databases/$(database)/documents/bisu/$(saya()))
+             && get(/databases/$(database)/documents/bisu/$(saya())).data.sampai > request.time)
+        && id == rgSlot() && rgNaik();
+      // admin menghapus pesan orang lain: isi dikosongkan dan diberi tanda dihapus (tampil "Pesan dihapus oleh admin.")
+      allow update: if admin() && resource.data.uid != saya() && !('dihapus' in resource.data)
+        && baru().diff(resource.data).affectedKeys().hasOnly(['teks','dihapus'])
+        && baru().teks == '' && baru().dihapus == request.time;
+      allow delete: if masuk() && (resource.data.uid == saya() || admin());
+    }
+    match /ruangInfo/{d} {
+      allow read: if masuk();
+      allow create, update: if masuk() && d == 'hitung' && baru().keys().hasOnly(['n']) && baru().n == rgN() + 1 && rgPesanku();
+    }
+    // arsip/{id}: salinan setiap pesan Ruang chat (ditulis bersama pesannya), hanya superadmin yang bisa membaca.
+    // Arsip lebih dari 30 hari terhapus sendiri: siapa pun yang mengirim pesan ikut menghapus beberapa arsip kedaluwarsa.
+    match /arsip/{id} {
+      allow get: if admin();
+      // pengguna biasa hanya boleh me-list arsip pesannya sendiri (untuk membersihkan yang kedaluwarsa);
+      // isi arsip orang lain, termasuk pesan yang sudah dihapus, hanya terbaca superadmin
+      allow list: if admin() || (masuk() && resource.data.uid == saya());
+      allow create: if masuk() && baru().keys().hasOnly(['uid','nama','teks','at','admin'])
+        && baru().uid == saya() && baru().at == request.time && teks(baru().nama, 80) && teks(baru().teks, 1000)
+        && (!('admin' in baru()) || baru().admin == true)
+        && rgNaik() && getAfter(/databases/$(database)/documents/ruang/$(rgSlot())).data.teks == baru().teks;
+      // isi arsip tetap utuh; admin hanya menandai pesan yang dihapusnya
+      allow update: if admin() && !('dihapus' in resource.data)
+        && baru().diff(resource.data).affectedKeys().hasOnly(['dihapus','dihapusOleh'])
+        && baru().dihapus == request.time && baru().dihapusOleh == saya();
+      allow delete: if admin() || (masuk() && resource.data.at < request.time - duration.value(30, 'd'));
+    }
+    // skor/{uid} {n}: jumlah pesan yang pernah dikirim (tidak berkurang bila pesan terhapus); naik 1 hanya bersama pesan baru.
+    match /skor/{uid} {
+      allow read: if masuk();
+      allow create: if masuk() && uid == saya() && baru().keys().hasOnly(['n']) && baru().n == 1 && rgNaik() && rgPesanku();
+      allow update: if masuk() && uid == saya() && baru().keys().hasOnly(['n']) && baru().n == resource.data.n + 1 && rgNaik() && rgPesanku();
+      allow delete: if masuk() && (uid == saya() || admin());
+    }
+    // bisu/{uid}: superadmin membisukan pengguna di Ruang chat 2 jam – 7 hari. Pemilik akun boleh membaca alasannya.
+    match /bisu/{uid} {
+      allow get: if login() && (saya() == uid || admin());
+      allow list: if admin();
+      allow create, update: if admin() && uid != saya() && !exists(/databases/$(database)/documents/admin/$(uid))
+        && baru().keys().hasOnly(['sampai','alasan','oleh','at'])
+        && baru().oleh == saya() && baru().at == request.time
+        && baru().sampai is timestamp && baru().sampai > request.time && baru().sampai <= request.time + duration.value(7, 'd') + duration.value(10, 'm')
+        && teks(baru().alasan, 120) && baru().alasan.size() >= 2;
+      allow delete: if admin();
+    }
+
+    // ---------- Chat privat antar-pengguna ----------
+    // dm/{uidA}_{uidB} (uid diurutkan): hanya kedua orang itu yang bisa membaca dan menulis.
+    function dmDoc(id) { return get(/databases/$(database)/documents/dm/$(id)).data; }
+    match /dm/{id} {
+      // get dokumen yang belum ada diizinkan (untuk memeriksa sebelum membuat), isinya tetap tertutup
+      allow get: if masuk() && (resource == null || saya() in resource.data.anggota);
+      allow list: if masuk() && saya() in resource.data.anggota;
+      allow create: if masuk() && baru().keys().hasOnly(['anggota','nama','akhir','baca','dibuat'])
+        && baru().anggota is list && baru().anggota.size() == 2 && saya() in baru().anggota
+        && baru().anggota[0] < baru().anggota[1] && id == baru().anggota[0] + '_' + baru().anggota[1]
+        && baru().nama is map && baru().nama.size() <= 2 && baru().dibuat == request.time;
+      allow update: if masuk() && saya() in resource.data.anggota && ubahHanya(['akhir','baca','nama'])
+        && baru().get('baca', {}).diff(resource.data.get('baca', {})).affectedKeys().hasOnly([saya()])
+        && baru().nama.diff(resource.data.nama).affectedKeys().hasOnly([saya()])
+        && (baru().get('akhir', null) == resource.data.get('akhir', null)
+            || (baru().akhir.keys().hasOnly(['uid','teks','at']) && baru().akhir.uid == saya() && baru().akhir.at == request.time && teks(baru().akhir.teks, 120)));
+      match /pesan/{m} {
+        allow read: if masuk() && saya() in dmDoc(id).anggota;
+        allow create: if masuk() && saya() in dmDoc(id).anggota && baru().keys().hasOnly(['uid','teks','at'])
+          && baru().uid == saya() && teks(baru().teks, 1000) && baru().teks.size() > 0 && baru().at == request.time;
+        allow delete: if masuk() && resource.data.uid == saya();
+      }
+    }
+
+    // kode undangan: hanya bisa dibaca bila kodenya diketahui (tidak bisa didaftar/ditebak massal)
+    match /undangan/{kode} {
+      allow get: if masuk();
+      allow list: if false;
+      allow create: if masuk() && baru().pemilik == saya() && kode.matches('[A-Z2-9]{8}')
+        && baru().keys().hasOnly(['tim','pemilik','pemilikNama','judul','sampai'])
+        && timDoc(baru().tim).pemilik == saya() && baru().sampai is timestamp
+        && baru().sampai < request.time + duration.value(49, 'h') && teks(baru().judul, 100) && teks(baru().pemilikNama, 80);
+      allow delete: if masuk() && resource.data.pemilik == saya();
+    }
+  }
+}

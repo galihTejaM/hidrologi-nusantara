@@ -1,0 +1,25 @@
+{
+  "name": "aplikasi-hidrologi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Aplikasi analisa hidrologi: GPM IMERG, HSS SCS-CN, Snyder, ITB, Nakayasu",
+  "scripts": {
+    "test": "node tools/uji/jalankan_uji.js",
+    "sync": "cap sync android",
+    "test:proyek": "node tools/uji/uji_proyek.js"
+  },
+  "dependencies": {
+    "@aparajita/capacitor-biometric-auth": "10.0.0",
+    "@capacitor/android": "8.3.8",
+    "@capacitor/browser": "8.0.5",
+    "@capacitor/core": "8.3.8",
+    "@capacitor/filesystem": "8.1.6",
+    "@capacitor/geolocation": "8.2.6",
+    "@capacitor/share": "8.0.3",
+    "@capgo/capacitor-social-login": "8.7.13"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "8.3.8"
+  }
+}

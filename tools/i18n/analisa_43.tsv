@@ -1,0 +1,77 @@
+// (berkas analisa_43: statistik lanjutan hujan rencana)
+// Statistik lanjutan (2026-12-21): js/statistik-lanjutan.js, kartu 4.15 (AD, PPCC, L-moment, ML, MGBT)
+Statistik lanjutan: Anderson-Darling, PPCC, L-moment, ML, MGBT	Advanced statistics: Anderson-Darling, PPCC, L-moments, ML, MGBT	高级统计：Anderson-Darling、PPCC、L-矩、ML、MGBT	高度な統計：Anderson-Darling、PPCC、L-モーメント、ML、MGBT
+metode dipakai (AD, PPCC)	method in use (AD, PPCC)	所用方法（AD、PPCC）	使用中の手法（AD、PPCC）
+pencilan bawah MGBT	MGBT low outliers	MGBT 低异常值	MGBT 低外れ値
+kombinasi layak	acceptable combinations	合格组合	適合する組み合わせ
+Metode dipakai	The method in use	所用方法	使用中の手法
+lolos uji Anderson-Darling	passes the Anderson-Darling test	通过 Anderson-Darling 检验	Anderson-Darling 検定に合格
+(p = #)	(p = #)	（p = #）	（p = #）
+dan PPCC	and PPCC	和 PPCC	と PPCC
+(p = #).	(p = #).	（p = #）。	（p = #）。
+Dari # kombinasi distribusi dan cara penaksiran,	Of # combinations of distribution and estimation method,	在 # 个分布与参数估计方法的组合中，	分布と推定法の # 通りの組み合わせのうち、
+layak; jumlah peringkat A² dan PPCC terkecil:	are acceptable; smallest sum of A² and PPCC ranks:	个合格；A² 与 PPCC 排名之和最小的是：	通りが適合；A² と PPCC の順位和が最小：
+(L-moment)	(L-moments)	（L-矩）	（L-モーメント）
+(Momen)	(Moments)	（矩法）	（積率法）
+(ML)	(ML)	（ML）	（ML）
+, R100 = # mm	, R100 = # mm	，R100 = # mm	、R100 = # mm
+, R100 = # mm.	, R100 = # mm.	，R100 = # mm。	、R100 = # mm。
+(metode dipakai	(method in use	（所用方法	（使用中の手法
+MGBT (Bulletin 17C): tidak ada pencilan bawah.	MGBT (Bulletin 17C): no low outliers.	MGBT（Bulletin 17C）：无低异常值。	MGBT（Bulletin 17C）：低外れ値なし。
+Rincian (# kombinasi, MGBT)	Details (# combinations, MGBT)	详情（# 个组合，MGBT）	詳細（# 通り、MGBT）
+Penaksiran	Estimation	参数估计	推定法
+Layak	Acceptable	合格	適合
+Momen	Moments	矩法	積率法
+L-moment	L-moments	L-矩	L-モーメント
+Layak = parameter sah, p AD ≥ #, dan p PPCC ≥ #.	Acceptable = valid parameters, AD p ≥ #, and PPCC p ≥ #.	合格 = 参数有效、AD 的 p ≥ # 且 PPCC 的 p ≥ #。	適合 = パラメータが有効、AD の p ≥ #、かつ PPCC の p ≥ #。
+"dipilih" = cara penaksiran dengan A² terkecil di antara yang layak untuk distribusi itu.	"selected" = the estimation method with the smallest A² among the acceptable ones for that distribution.	“选定” = 该分布合格方法中 A² 最小的参数估计方法。	「選択」= その分布で適合する推定法のうち A² が最小のもの。
+Baris Momen memakai rumus yang sama dengan tabel hujan rencana, jadi R-nya sama.	Moments rows use the same formulas as the design rainfall table, so their R values are identical.	矩法行与设计降雨表使用相同公式，因此 R 值相同。	積率法の行は確率降雨量表と同じ式を使うため、R は同じ値です。
+MGBT: uji pencilan bawah berganda (Bulletin 17C)	MGBT: multiple low-outlier test (Bulletin 17C)	MGBT：多重低异常值检验（Bulletin 17C）	MGBT：複数低外れ値検定（Bulletin 17C）
+X (mm)	X (mm)	X（mm）	X（mm）
+Bukan pencilan	Not an outlier	非异常值	外れ値ではない
+Pencilan bawah	Low outlier	低异常值	低外れ値
+= (log X₍ₖ₎ − rata-rata log data di atasnya)/simpangan baku log data di atasnya (Cohn dkk., #), untuk k = # sampai ⌊n/#⌋ =	= (log X₍ₖ₎ − mean of the logs above it)/standard deviation of the logs above it (Cohn et al., #), for k = # to ⌊n/#⌋ =	= (log X₍ₖ₎ − 其上方数据对数的平均值)/其上方数据对数的标准差（Cohn 等，#），k = # 至 ⌊n/#⌋ =	= (log X₍ₖ₎ − それより大きいデータの対数の平均)/それより大きいデータの対数の標準偏差（Cohn ら、#）、k = # から ⌊n/#⌋ =
+Sapuan keluar dari median: k terbesar dengan p < # =	Outward sweep from the median: largest k with p < # =	从中位数向外扫描：p < # 的最大 k =	中央値から外向きの走査：p < # となる最大の k =
+sapuan masuk dari data terkecil: jumlah k berurutan dengan p < # =	inward sweep from the smallest value: number of consecutive k with p < # =	从最小值向内扫描：连续满足 p < # 的 k 个数 =	最小値から内向きの走査：p < # が連続する k の数 =
+Jumlah pencilan bawah = yang terbesar dari keduanya (England dkk., #).	Number of low outliers = the larger of the two (England et al., #).	低异常值个数 = 两者中的较大值（England 等，#）。	低外れ値の数 = 両者の大きい方（England ら、#）。
+Nilai p dari simulasi Monte Carlo	p-values from a Monte Carlo simulation of	p 值来自蒙特卡洛模拟，	p 値はモンテカルロ・シミュレーション
+sampel normal baku berukuran n (distribusi nol eksak, benih tetap).	standard normal samples of size n (exact null distribution, fixed seed).	个容量为 n 的标准正态样本（精确零分布，固定随机种子）。	個の大きさ n の標準正規標本による（厳密な帰無分布、固定シード）。
+Hasil ini informasi: tabel hujan rencana tetap memakai semua data; Bulletin 17C menyensor pencilan bawah dengan EMA, yang belum ada di aplikasi ini.	This result is informative: the design rainfall table still uses all data; Bulletin 17C censors low outliers with EMA, which this app does not yet provide.	此结果仅供参考：设计降雨表仍使用全部数据；Bulletin 17C 用 EMA 对低异常值作删失处理，本应用尚未提供。	この結果は参考情報です：確率降雨量表は全データを使用します。Bulletin 17C は低外れ値を EMA で打ち切り処理しますが、本アプリには未搭載です。
+Anderson-Darling: A² = −n − (#/n) Σ (2i − #)[ln F(x₍ᵢ₎) + ln(# − F(x₍ₙ₊₁₋ᵢ₎))], lebih peka pada ekor sebaran daripada Smirnov-Kolmogorov (Stephens, #).	Anderson-Darling: A² = −n − (#/n) Σ (2i − #)[ln F(x₍ᵢ₎) + ln(# − F(x₍ₙ₊₁₋ᵢ₎))], more sensitive to the distribution tails than Smirnov-Kolmogorov (Stephens, #).	Anderson-Darling：A² = −n − (#/n) Σ (2i − #)[ln F(x₍ᵢ₎) + ln(# − F(x₍ₙ₊₁₋ᵢ₎))]，对分布尾部比 Smirnov-Kolmogorov 更敏感（Stephens，#）。	Anderson-Darling：A² = −n − (#/n) Σ (2i − #)[ln F(x₍ᵢ₎) + ln(# − F(x₍ₙ₊₁₋ᵢ₎))]、Smirnov-Kolmogorov より分布の裾に敏感（Stephens、#）。
+PPCC: korelasi data terurut dengan kuantil sebaran pada posisi plot Gringorten (Gumbel, GEV), Blom (Log Normal, LN3), dan Cunnane (Pearson III, LP3) (Stedinger dkk., #).	PPCC: correlation of the ordered data with distribution quantiles at the Gringorten (Gumbel, GEV), Blom (Log Normal, LN3) and Cunnane (Pearson III, LP3) plotting positions (Stedinger et al., #).	PPCC：排序数据与分布分位数的相关系数，绘点位置采用 Gringorten（Gumbel、GEV）、Blom（Log Normal、LN3）和 Cunnane（Pearson III、LP3）（Stedinger 等，#）。	PPCC：順位付けしたデータと分布の分位点との相関。プロット位置は Gringorten（Gumbel、GEV）、Blom（Log Normal、LN3）、Cunnane（Pearson III、LP3）（Stedinger ら、#）。
+Karena parameter ditaksir dari data yang sama, nilai p dihitung dengan bootstrap parametrik	Because the parameters are estimated from the same data, p-values are computed with a parametric bootstrap of	由于参数由同一数据估计，p 值采用参数自助法计算，样本数	パラメータを同じデータから推定するため、p 値はパラメトリック・ブートストラップで算出（
+sampel	samples	个	標本
+(Stute dkk., #): data acak dibangkitkan dari sebaran hasil taksiran, ditaksir ulang dengan cara yang sama, lalu A² dan r dihitung ulang.	(Stute et al., #): random data are generated from the fitted distribution, re-estimated with the same method, and A² and r are recomputed.	（Stute 等，#）：从拟合分布生成随机数据，用同一方法重新估计，再重新计算 A² 和 r。	、Stute ら、#）：推定した分布から乱数データを生成し、同じ方法で再推定して A² と r を再計算します。
+L-moment: Hosking dan Wallis (#) lampiran A. ML: Nelder-Mead; GEV ML ditolak bila data < # tahun atau κ < # (aturan yang sama dengan kartu MLE untuk GEV); Pearson III ML ditolak bila |Cs| ≥ # karena likelihood tidak terbatas.	L-moments: Hosking and Wallis (#) appendix A. ML: Nelder-Mead; GEV ML is rejected when data < # years or κ < # (same rule as the MLE for GEV card); Pearson III ML is rejected when |Cs| ≥ # because the likelihood is unbounded.	L-矩：Hosking 和 Wallis（#）附录 A。ML：Nelder-Mead；数据少于 # 年或 κ < # 时拒绝 GEV ML（与 GEV 的 MLE 卡片规则相同）；|Cs| ≥ # 时似然无界，拒绝 Pearson III ML。	L-モーメント：Hosking・Wallis（#）付録 A。ML：Nelder-Mead。データ < # 年または κ < # の場合 GEV ML は不採用（GEV の MLE カードと同じ規則）。|Cs| ≥ # では尤度が有界でないため Pearson III ML は不採用。
+Parameter GEV mengikuti Hosking: F = exp{−[# − κ(x − ξ)/α]^(#/κ)}; κ di kartu MLE untuk GEV bertanda kebalikannya.	GEV parameters follow Hosking: F = exp{−[# − κ(x − ξ)/α]^(#/κ)}; κ in the MLE for GEV card has the opposite sign.	GEV 参数采用 Hosking 形式：F = exp{−[# − κ(x − ξ)/α]^(#/κ)}；GEV 的 MLE 卡片中的 κ 符号相反。	GEV のパラメータは Hosking 形式：F = exp{−[# − κ(x − ξ)/α]^(#/κ)}。GEV の MLE カードの κ は符号が逆です。
+L-moment GEV di sini memakai pendekatan Hosking dkk. (#), sehingga sedikit berbeda dari kolom GEV-Max (L-Moments) Hydrognomon di tabel hujan rencana.	GEV L-moments here use the approximation of Hosking et al. (#), so they differ slightly from the Hydrognomon GEV-Max (L-Moments) column in the design rainfall table.	此处 GEV 的 L-矩采用 Hosking 等（#）的近似式，因此与设计降雨表中 Hydrognomon 的 GEV-Max (L-Moments) 列略有差异。	ここでの GEV の L-モーメントは Hosking ら（#）の近似式を使うため、確率降雨量表の Hydrognomon GEV-Max (L-Moments) 列とわずかに異なります。
+tidak punya padanan langsung di tabel ini (κ isian atau Yn/Sn); lihat baris GEV atau Gumbel.	has no direct counterpart in this table (user κ or Yn/Sn); see the GEV or Gumbel rows.	在本表中没有直接对应项（自定 κ 或 Yn/Sn）；请参看 GEV 或 Gumbel 行。	この表に直接対応する行はありません（入力 κ または Yn/Sn）。GEV または Gumbel の行を参照してください。
+MGBT (Bulletin 17C) menandai	MGBT (Bulletin 17C) flags	MGBT（Bulletin 17C）标出	MGBT（Bulletin 17C）は
+pencilan bawah	low outliers	个低异常值	個の低外れ値を検出
+batas bawah	lower threshold	下限阈值	下限しきい値
+Tidak	No	否	いいえ
+ada data di luar batas sebaran	some data lie outside the distribution bounds	有数据超出分布界限	分布の範囲外のデータあり
+taksiran ulang bootstrap sering gagal	bootstrap re-estimation often fails	自助法重新估计常失败	ブートストラップ再推定が頻繁に失敗
+Cs ≤ # (perlu kemencengan positif)	Cs ≤ # (requires positive skewness)	Cs ≤ #（需要正偏度）	Cs ≤ #（正の歪度が必要）
+likelihood tidak punya puncak	likelihood has no maximum	似然函数无极大值	尤度に最大値がない
+Tidak lolos	Fails	未通过	不合格
+tidak lolos	fails	未通过	不合格
+Anderson-Darling (p = #)	Anderson-Darling (p = #)	Anderson-Darling（p = #）	Anderson-Darling（p = #）
+PPCC (p = #).	PPCC (p = #).	PPCC（p = #）。	PPCC（p = #）。
+: ada data di luar batas sebaran.	: some data lie outside the distribution bounds.	：有数据超出分布界限。	：分布の範囲外のデータあり。
+: Cs ≤ # (perlu kemencengan positif).	: Cs ≤ # (requires positive skewness).	：Cs ≤ #（需要正偏度）。	：Cs ≤ #（正の歪度が必要）。
+Statistik lanjutan memerlukan paling sedikit # tahun data.	Advanced statistics require at least # years of data.	高级统计至少需要 # 年数据。	高度な統計には少なくとも # 年のデータが必要です。
+: taksiran ulang bootstrap sering gagal.	: bootstrap re-estimation often fails.	：自助法重新估计常失败。	：ブートストラップ再推定が頻繁に失敗。
+: likelihood tidak punya puncak.	: likelihood has no maximum.	：似然函数无极大值。	：尤度に最大値がない。
+: data < # tahun.	: data < # years.	：数据少于 # 年。	：データ < # 年。
+bentuk α ≤ # (|Cs| ≥ #)	shape α ≤ # (|Cs| ≥ #)	形状参数 α ≤ #（|Cs| ≥ #）	形状 α ≤ #（|Cs| ≥ #）
+κ < −# (ekor atas terlalu berat)	κ < −# (upper tail too heavy)	κ < −#（上尾过重）	κ < −#（上側の裾が重すぎる）
+kuantil tidak dapat dihitung	quantiles cannot be computed	无法计算分位数	分位点を計算できない
+tidak dapat ditaksir	cannot be estimated	无法估计	推定できない
+ada data ≤ #	some data ≤ #	有数据 ≤ #	# 以下のデータあり
+Menghitung uji bootstrap…	Computing bootstrap tests…	正在计算自助法检验…	ブートストラップ検定を計算中…
+Statistik lanjutan (AD, PPCC, MGBT)	Advanced statistics (AD, PPCC, MGBT)	高级统计（AD、PPCC、MGBT）	高度な統計（AD、PPCC、MGBT）
+Metode dipakai lolos Anderson-Darling dan PPCC	The method in use passes Anderson-Darling and PPCC	所用方法通过 Anderson-Darling 和 PPCC 检验	使用中の手法は Anderson-Darling と PPCC に合格
+Metode dipakai tidak lolos Anderson-Darling atau PPCC	The method in use fails Anderson-Darling or PPCC	所用方法未通过 Anderson-Darling 或 PPCC 检验	使用中の手法は Anderson-Darling または PPCC に不合格
+MGBT: # pencilan bawah	MGBT: # low outliers	MGBT：# 个低异常值	MGBT：低外れ値 # 個
+MGBT: tidak ada pencilan bawah	MGBT: no low outliers	MGBT：无低异常值	MGBT：低外れ値なし

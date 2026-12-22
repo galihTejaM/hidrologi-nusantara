@@ -1,0 +1,22 @@
+// Uji batas ekor quantile mapping (Des 2026)
+(x)) (Panofsky & Brier, #; Gudmundsson dkk., #). Di atas persentil # dipakai rasio tetap #. Fungsi dibuat dari # hari berpasangan.	(x)) (Panofsky & Brier, #; Gudmundsson et al., #). Above percentile # a fixed ratio # is used. The function is built from # paired days.	(x))（Panofsky & Brier，#；Gudmundsson 等，#）。第 # 百分位以上使用固定比值 #。函数由 # 个配对日建立。	(x))（Panofsky & Brier、#；Gudmundsson ほか、#）。# パーセンタイルより上では固定比 # を使います。関数は # 組の対応日から作成。
+Persentil #: sampai kuantil tertinggi	Percentile #: up to the highest quantile	第 # 百分位：至最高分位数	# パーセンタイル：最高分位まで
+Persentil #: rasio tetap di atasnya	Percentile #: fixed ratio above it	第 # 百分位：其上用固定比值	# パーセンタイル：その上は固定比
+Tidak yakin? Tekan Uji batas ekor di bawah.	Not sure? Press Test tail limit below.	不确定？请按下方的“检验尾部界限”。	迷ったら下の「裾境界を検定」を押してください。
+Uji batas ekor	Test tail limit	检验尾部界限	裾境界を検定
+Uji ulang batas ekor	Re-test tail limit	重新检验尾部界限	裾境界を再検定
+Membandingkan P100 sampai P95 dengan data stasiun Anda, lalu menyarankan satu.	Compares P100 to P95 against your station data, then suggests one.	将 P100 至 P95 与您的雨量站数据比较，并推荐其一。	P100〜P95 を観測所データと比較し、1 つを推奨します。
+Batas ekor	Tail limit	尾部界限	裾境界
+Faktor di atas batas	Factor above the limit	界限以上的系数	境界より上の係数
+R100 ÷ R2	R100 ÷ R2	R100 ÷ R2	R100 ÷ R2
+Galat maks tahunan, RMSE (mm)	Annual maximum error, RMSE (mm)	年最大值误差 RMSE（mm）	年最大値の誤差 RMSE（mm）
+Bias maks tahunan (mm)	Annual maximum bias (mm)	年最大值偏差（mm）	年最大値のバイアス（mm）
+R100 uji silang (mm)	Cross-validated R100 (mm)	交叉验证 R100（mm）	交差検証 R100（mm）
+(disarankan)	(suggested)	（推荐）	（推奨）
+Stasiun langsung (pembanding)	Station directly (reference)	雨量站直接计算（对照）	観測所から直接（比較用）
+Uji silang: tiap tahun (# tahun) disisihkan bergantian, fungsi dibuat dari tahun lain, lalu maks tahunan GPM terkoreksi dibandingkan dengan maks stasiun. Disarankan: RMSE terkecil dengan R100 tidak lebih dari #% di bawah R100 stasiun (angka merah).	Cross-validation: each year (# years) is left out in turn, the function is built from the other years, then the corrected GPM annual maximum is compared with the station maximum. Suggested: the smallest RMSE whose R100 is no more than #% below the station R100 (red numbers).	交叉验证：每年（共 # 年）轮流留出，用其他年份建立函数，再将校正后 GPM 年最大值与雨量站最大值比较。推荐：RMSE 最小且 R100 不低于雨量站 R100 超过 #%（红色数字）。	交差検証：各年（# 年）を順に除外し、他の年で関数を作り、補正後 GPM の年最大値を観測所の最大値と比較します。推奨：R100 が観測所 R100 より #% を超えて低くないもののうち RMSE 最小（赤字の数値）。
+Data berpasangan hanya # tahun penuh, jadi hasil uji ini lemah. Pertimbangkan juga R100 stasiun di sekitar DAS.	Paired data cover only # full years, so this test is weak. Also consider the R100 of stations around the catchment.	配对数据仅有 # 个完整年份，检验结果较弱。请同时参考流域周边雨量站的 R100。	対応データは完全な年が # 年のみのため、この検定は弱いです。流域周辺の観測所の R100 も考慮してください。
+Semua batas memberi R100 lebih dari #% di bawah R100 stasiun; yang disarankan adalah R100 terbesar.	Every limit gives an R100 more than #% below the station R100; the largest R100 is suggested.	所有界限的 R100 都低于雨量站 R100 超过 #%；推荐 R100 最大者。	すべての境界で R100 が観測所 R100 より #% を超えて低いため、R100 が最大のものを推奨します。
+Hari berpasangan stasiun dan GPM terlalu sedikit untuk uji batas ekor.	Too few paired station and GPM days for the tail limit test.	雨量站与 GPM 的配对日太少，无法检验尾部界限。	観測所と GPM の対応日が少なすぎて裾境界を検定できません。
+Periksa apakah ekor atas terpotong oleh maks stasiun yang pendek; jalankan Uji batas ekor di #.	Check whether the upper tail is capped by the short station record maximum; run Test tail limit in #.	请检查上尾是否被较短雨量站记录的最大值截断；请在 # 中运行“检验尾部界限”。	上側の裾が短い観測所記録の最大値で打ち切られていないか確認し、# で「裾境界を検定」を実行してください。
+Menghitung…	Calculating…	计算中…	計算中…

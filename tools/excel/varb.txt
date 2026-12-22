@@ -1,0 +1,6 @@
+BC.use=true;BC.meth='rasio';BC.mode='global';bcCompute();refreshAll()
+BC.use=true;BC.meth='rasio';BC.mode='monthly';bcCompute();refreshAll()
+BC.use=true;BC.meth='bin';BC.mode='global';bcCompute();refreshAll()
+BC.use=true;BC.meth='qm';BC.mode='global';bcCompute();refreshAll()
+BC.use=false;refreshAll();DA.et='harg';refreshAll()
+DA.et='man';DA.ETm=[3,3.2,3.4,3.6,3.8,4,4.2,4.4,4.6,4.8,5,5.2];DA.PF=5;refreshAll()

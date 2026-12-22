@@ -1,0 +1,30 @@
+// Paket P4 Modul 2 BTB 2022 (Des 2026): aliran dasar Recession, RSR dan tabel 6.1
+Ditambahkan pada semua hidrograf banjir rencana dan PMF: konstan, atau Recession sesuai Modul # BTB # (bab #) dan HEC-HMS.	Added to every design flood hydrograph and the PMF: constant, or Recession following BTB Module # (#, chapter #) and HEC-HMS.	叠加到所有设计洪水过程线和 PMF：恒定值，或按 BTB 模块 #（#，第 # 章）和 HEC-HMS 的 Recession 法。	すべての計画洪水ハイドログラフと PMF に加算：一定値、または BTB モジュール #（#、第 # 章）と HEC-HMS に基づく Recession 法。
+Metode aliran dasar	Baseflow method	基流方法	基底流量の方法
+Konstan	Constant	恒定	一定
+Recession (HEC-HMS)	Recession (HEC-HMS)	Recession（HEC-HMS）	Recession（HEC-HMS）
+Recession: Qt = Q0·k^(t/#); setelah puncak, debit di bawah ambang surut eksponensial	Recession: Qt = Q0·k^(t/#); after the peak, flow below the threshold recedes exponentially	Recession：Qt = Q0·k^(t/#)；峰值后低于阈值的流量按指数消退	Recession：Qt = Q0·k^(t/#)；ピーク後、しきい値を下回る流量は指数的に減衰
+Aliran dasar Qb / Q0 awal	Baseflow Qb / initial Q0	基流 Qb / 初始 Q0	基底流量 Qb / 初期 Q0
+(per hari)	(per day)	（每日）	（日あたり）
+Recession constant k	Recession constant k	退水常数 k	逓減定数 k
+Rasio debit hari ini terhadap kemarin. Nilai lazim: air tanah #; aliran antara #–#; limpasan permukaan #–# (Pilgrim & Cordery, #)	Ratio of today's flow to yesterday's. Typical values: groundwater #; interflow #–#; surface runoff #–# (Pilgrim & Cordery, #)	当日流量与前一日之比。典型值：地下水 #；壤中流 #–#；地表径流 #–#（Pilgrim & Cordery，#）	前日流量に対する当日流量の比。標準値：地下水 #、中間流 #–#、表面流出 #–#（Pilgrim & Cordery、#）
+Ambang rasio terhadap puncak	Threshold ratio to peak	阈值（与峰值之比）	しきい値（ピーク比）
+Modul #: disarankan ratio to peak, mis. # × Qp	Module #: ratio to peak recommended, e.g. # × Qp	模块 #：建议使用峰值比，例如 # × Qp	モジュール #：ピーク比を推奨、例 # × Qp
+aliran dasar awal Q0, Recession (sudah termasuk)	initial baseflow Q0, Recession (included)	初始基流 Q0，Recession（已计入）	初期基底流量 Q0、Recession（含む）
+Recession (Modul # BTB # bab #; HEC-HMS): Qb(t) = Q0·k^(t/#), Q0 = # m³/s, k = # per hari.	Recession (BTB Module # # chapter #; HEC-HMS): Qb(t) = Q0·k^(t/#), Q0 = # m³/s, k = # per day.	Recession（BTB 模块 # # 第 # 章；HEC-HMS）：Qb(t) = Q0·k^(t/#)，Q0 = # m³/s，k = # 每日。	Recession（BTB モジュール # # 第 # 章；HEC-HMS）：Qb(t) = Q0·k^(t/#)、Q0 = # m³/s、k = #（日あたり）。
+Setelah puncak, saat debit total turun sampai # × Qp, debit total = Q ambang·k^(Δt/#).	After the peak, once total flow falls to # × Qp, total flow = Q threshold·k^(Δt/#).	峰值后，当总流量降至 # × Qp 时，总流量 = Q 阈值·k^(Δt/#)。	ピーク後、総流量が # × Qp まで下がると、総流量 = Q しきい値·k^(Δt/#)。
+Berlaku pada semua hidrograf dan tabel debit puncak.	Applied to all hydrographs and the peak discharge table.	适用于所有过程线和洪峰流量表。	すべてのハイドログラフとピーク流量表に適用。
+Aliran dasar Recession: k = # per hari, ambang # × Qp.	Recession baseflow: k = # per day, threshold # × Qp.	Recession 基流：k = # 每日，阈值 # × Qp。	Recession 基底流量：k = #（日あたり）、しきい値 # × Qp。
+= k per hari	= k per day	= k（每日）	= k（日あたり）
+Kinerja Modul BTB # (tabel #, NSE utama)	Performance, BTB Module # (table #, NSE first)	性能，BTB 模块 #（表 #，以 NSE 为主）	性能、BTB モジュール #（表 #、NSE 優先）
+RSR sangat baik	RSR very good	RSR 非常好	RSR 非常に良い
+RSR baik	RSR good	RSR 良好	RSR 良い
+RSR memuaskan	RSR satisfactory	RSR 满意	RSR 満足
+RSR tidak memuaskan	RSR unsatisfactory	RSR 不满意	RSR 不満足
+PBIAS sangat baik	PBIAS very good	PBIAS 非常好	PBIAS 非常に良い
+PBIAS baik	PBIAS good	PBIAS 良好	PBIAS 良い
+PBIAS memuaskan	PBIAS satisfactory	PBIAS 满意	PBIAS 満足
+PBIAS tidak memuaskan	PBIAS unsatisfactory	PBIAS 不满意	PBIAS 不満足
+RSR = √Σ(Qobs − Qsim)² / √Σ(Qobs − Q̄obs)² = √(# − NSE) (Modul # BTB #, subbab #).	RSR = √Σ(Qobs − Qsim)² / √Σ(Qobs − Q̄obs)² = √(# − NSE) (BTB Module # #, section #).	RSR = √Σ(Qobs − Qsim)² / √Σ(Qobs − Q̄obs)² = √(# − NSE)（BTB 模块 # #，第 # 节）。	RSR = √Σ(Qobs − Qsim)² / √Σ(Qobs − Q̄obs)² = √(# − NSE)（BTB モジュール # #、# 節）。
+Batas tabel # Modul: NSE > # / # / #, RSR ≤ # / # / #, |PBIAS| < # / # / #%. Karena RSR = √(# − NSE), RSR ≤ # setara NSE ≥ #, jadi kelas RSR lebih ketat daripada kelas NSE.	Module table # limits: NSE > # / # / #, RSR ≤ # / # / #, |PBIAS| < # / # / #%. Since RSR = √(# − NSE), RSR ≤ # equals NSE ≥ #, so the RSR classes are stricter than the NSE classes.	模块表 # 界限：NSE > # / # / #，RSR ≤ # / # / #，|PBIAS| < # / # / #%。由于 RSR = √(# − NSE)，RSR ≤ # 等同 NSE ≥ #，因此 RSR 分级比 NSE 分级更严格。	モジュール表 # の境界：NSE > # / # / #、RSR ≤ # / # / #、|PBIAS| < # / # / #%。RSR = √(# − NSE) なので RSR ≤ # は NSE ≥ # に相当し、RSR の区分は NSE の区分より厳しい。
+Ekor resesi menambah volume # juta m³ (#% volume limpasan langsung HSS SCS); nilai k besar memperbesar volume banjir untuk penelusuran waduk.	The recession tail adds # million m³ (#% of the SCS UH direct runoff volume); a large k enlarges the flood volume used in reservoir routing.	退水尾部增加水量 # 百万 m³（SCS 单位线直接径流量的 #%）；k 值越大，用于水库调洪的洪水总量越大。	逓減の尾部で容量が # 百万 m³ 増加（SCS 単位図の直接流出量の #%）；k が大きいほど貯水池追跡に用いる洪水量が大きくなる。

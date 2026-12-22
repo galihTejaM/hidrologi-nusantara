@@ -1,0 +1,87 @@
+// Paket P5 Modul 2 BTB 2022 (Des 2026): kurva Creager, banjir desain SNI 3432:2020, tinggi jagaan
+Kewajaran debit puncak: kurva Creager	Peak discharge plausibility: Creager curve	洪峰流量合理性：Creager 曲线	ピーク流量の妥当性：Creager 曲線
+Modul # BTB # subbab #: debit PMF dianggap wajar bila titiknya di antara kurva C20 dan C150. Di atas C150 terlalu besar, di bawah C20 terlalu kecil, sehingga analisis perlu ditinjau ulang.	BTB Module # # section #: a PMF is plausible when its point lies between the C20 and C150 curves. Above C150 it is too large, below C20 too small, and the analysis should be reviewed.	BTB 模块 # # 第 # 节：PMF 点位于 C20 与 C150 曲线之间视为合理。高于 C150 偏大，低于 C20 偏小，需要复核分析。	BTB モジュール # # # 節：PMF の点が C20 と C150 の曲線の間にあれば妥当。C150 より上は過大、C20 より下は過小で、解析の見直しが必要。
+# dari # HSS memberi PMF di luar batas C20–C150.	# of # unit hydrographs give a PMF outside C20–C150.	# 条单位线中有 # 条的 PMF 超出 C20–C150。	# つの単位図のうち # つの PMF が C20–C150 の範囲外。
+Periksa PMP, ARF, CN AMC III, dan waktu konsentrasi sebelum memakai PMF itu.	Check the PMP, ARF, CN AMC III and time of concentration before using that PMF.	使用该 PMF 前请检查 PMP、ARF、CN AMC III 和汇流时间。	その PMF を使う前に PMP、ARF、CN AMC III、到達時間を確認してください。
+PMF keempat HSS berada di antara C20 dan C150.	The PMF of all four unit hydrographs lies between C20 and C150.	四条单位线的 PMF 均在 C20 与 C150 之间。	すべての単位図の PMF が C20 と C150 の間にある。
+PMP belum tersedia, jadi hanya Q1000 yang dinilai.	PMP is not available yet, so only Q1000 is assessed.	尚无 PMP，因此仅评估 Q1000。	PMP がまだないため Q1000 のみ評価。
+Luas DAS (km², skala log)	Catchment area (km², log scale)	流域面积（km²，对数刻度）	流域面積（km²、対数目盛）
+Debit puncak (m³/s, skala log)	Peak discharge (m³/s, log scale)	洪峰流量（m³/s，对数刻度）	ピーク流量（m³/s、対数目盛）
+Titik penuh = PMF, titik kosong = Q1000; garis tebal = batas C20 dan C150. Luas DAS # km².	Filled dots = PMF, open dots = Q1000; thick lines = C20 and C150 limits. Catchment area # km².	实心点 = PMF，空心点 = Q1000；粗线 = C20 与 C150 界限。流域面积 # km²。	塗りつぶし点 = PMF、白抜き点 = Q1000；太線 = C20 と C150 の境界。流域面積 # km²。
+Qp PMF (m³/s)	PMF Qp (m³/s)	PMF Qp (m³/s)	PMF Qp (m³/s)
+C Creager PMF	Creager C, PMF	Creager C（PMF）	Creager C（PMF）
+Penilaian PMF	PMF assessment	PMF 评价	PMF の評価
+Qp Q1000 (m³/s)	Q1000 Qp (m³/s)	Q1000 Qp (m³/s)	Q1000 Qp (m³/s)
+C Creager Q1000	Creager C, Q1000	Creager C（Q1000）	Creager C（Q1000）
+di atas C150: terlalu besar !	above C150: too large !	高于 C150：偏大 !	C150 より上：過大 !
+di bawah C20: terlalu kecil !	below C20: too small !	低于 C20：偏小 !	C20 より下：過小 !
+wajar (C20–C150) ✓	plausible (C20–C150) ✓	合理（C20–C150）✓	妥当（C20–C150）✓
+Q = #·C·A^(#·A^#) dengan Q dalam ft³/s dan A dalam mi² (Creager dkk., #; Modul # BTB #). Rumus di modul ditulis dengan m³/s dan km² tanpa konversi; di sini dikonversi: Q = #·C·(#·A)^(#·A^#) m³/s, A dalam km².	Q = #·C·A^(#·A^#) with Q in ft³/s and A in mi² (Creager et al., #; BTB Module # #). The module writes it with m³/s and km² without conversion; here it is converted: Q = #·C·(#·A)^(#·A^#) m³/s, A in km².	Q = #·C·A^(#·A^#)，Q 单位 ft³/s，A 单位 mi²（Creager 等，#；BTB 模块 # #）。模块以 m³/s 和 km² 书写但未换算；此处已换算：Q = #·C·(#·A)^(#·A^#) m³/s，A 单位 km²。	Q = #·C·A^(#·A^#)、Q は ft³/s、A は mi²（Creager ら、#；BTB モジュール # #）。モジュールは換算せず m³/s と km² で記載；ここでは換算：Q = #·C·(#·A)^(#·A^#) m³/s、A は km²。
+Banjir desain dan tinggi jagaan (SNI #:#)	Design flood and freeboard (SNI #:#)	设计洪水与超高（SNI #:#）	設計洪水と余裕高（SNI #:#）
+Modul # BTB # bab #: periode ulang banjir desain menurut tabel # (bendungan lama) dan # (bendungan baru), syarat kapasitas pelimpah, dan tinggi jagaan pada muka air normal (H1), banjir Q1000 atau # PMF (H2), serta PMF (H3).	BTB Module # # chapter #: design flood return period from table # (existing dams) and # (new dams), spillway capacity requirements, and freeboard at normal water level (H1), the Q1000 or # PMF flood (H2), and the PMF (H3).	BTB 模块 # # 第 # 章：按表 #（既有大坝）和 #（新建大坝）确定设计洪水重现期、溢洪道泄量要求，以及正常水位（H1）、Q1000 或 # PMF 洪水（H2）和 PMF（H3）时的超高。	BTB モジュール # # 第 # 章：表 #（既設ダム）と #（新設ダム）による設計洪水の再現期間、洪水吐容量の条件、常時満水位（H1）、Q1000 または # PMF（H2）、PMF（H3）時の余裕高。
+Bendungan	Dam	大坝	ダム
+Baru (pelimpah didesain dengan PMF, setelah SNI #:#)	New (spillway designed for PMF, after SNI #:#)	新建（溢洪道按 PMF 设计，SNI #:# 之后）	新設（洪水吐を PMF で設計、SNI #:# 以降）
+Lama (direncanakan sebelum SNI #:#)	Existing (planned before SNI #:#)	既有（SNI #:# 之前规划）	既設（SNI #:# 以前に計画）
+Tipe bendungan	Dam type	坝型	ダム形式
+Urukan (termasuk komposit dan CFRD)	Embankment (incl. composite and CFRD)	土石坝（含组合坝和面板堆石坝）	フィル（複合、CFRD を含む）
+Beton (gaya berat, penopang, busur, campuran)	Concrete (gravity, buttress, arch, mixed)	混凝土坝（重力、支墩、拱、混合）	コンクリート（重力、バットレス、アーチ、複合）
+Tinggi bendungan h	Dam height h	坝高 h	ダム高 h
+Kecil: h < # m; besar: h ≥ # m	Small: h < # m; large: h ≥ # m	小型：h < # m；大型：h ≥ # m	小規模：h < # m；大規模：h ≥ # m
+Tingkat konsekuensi hilir	Downstream consequence level	下游后果等级	下流の被害規模
+Besar (kelas bahaya sangat tinggi atau tinggi)	High (very high or high hazard class)	大（极高或高危险等级）	大（危険度 非常に高い・高い）
+Kecil (kelas bahaya sedang atau rendah)	Low (moderate or low hazard class)	小（中等或低危险等级）	小（危険度 中・低）
+Pelimpah	Spillway	溢洪道	洪水吐
+Ikut isian pintu di atas	Follow the gate inputs above	按上方闸门输入	上のゲート入力に従う
+Tanpa pintu	Ungated	无闸门	ゲートなし
+Dengan pintu	Gated	有闸门	ゲート付き
+Komponen tinggi jagaan H1 dan H2 (opsional)	Freeboard components for H1 and H2 (optional)	H1 和 H2 超高分量（可选）	H1・H2 余裕高の構成（任意）
+Tinggi gelombang angin Hw	Wind wave height Hw	风浪高 Hw	風波高 Hw
+Kenaikan muka air karena angin Hs	Wind set-up Hs	风壅水高 Hs	吹き寄せ高 Hs
+Rayapan gelombang Hr	Wave run-up Hr	波浪爬高 Hr	波の打ち上げ高 Hr
+Gelombang karena gempa He	Earthquake wave height He	地震涌浪高 He	地震波高 He
+Cadangan ketidakpastian hu	Uncertainty allowance hu	不确定性余量 hu	不確実性余裕 hu
+Biasanya #–# m	Usually #–# m	通常 #–# m	通常 #–# m
+Cadangan konsolidasi hc	Consolidation allowance hc	固结余量 hc	圧密余裕 hc
+Isi tinggi bendungan untuk menentukan banjir desain.	Enter the dam height to determine the design flood.	请输入坝高以确定设计洪水。	設計洪水を決めるためダム高を入力してください。
+Q1000 atau # PMF (terbesar)	Q1000 or # PMF (larger)	Q1000 或 # PMF（取大者）	Q1000 または # PMF（大きい方）
+# PMF	# PMF	# PMF	# PMF
+banjir desain (tabel #, urukan besar, konsekuensi besar)	design flood (table #, large embankment, high consequence)	设计洪水（表 #，大型土石坝，后果大）	設計洪水（表 #、大規模フィル、被害 大）
+banjir desain (tabel #, urukan besar, konsekuensi kecil)	design flood (table #, large embankment, low consequence)	设计洪水（表 #，大型土石坝，后果小）	設計洪水（表 #、大規模フィル、被害 小）
+banjir desain (tabel #, urukan kecil, konsekuensi besar)	design flood (table #, small embankment, high consequence)	设计洪水（表 #，小型土石坝，后果大）	設計洪水（表 #、小規模フィル、被害 大）
+banjir desain (tabel #, urukan kecil, konsekuensi kecil)	design flood (table #, small embankment, low consequence)	设计洪水（表 #，小型土石坝，后果小）	設計洪水（表 #、小規模フィル、被害 小）
+banjir desain (tabel #, bendungan beton, konsekuensi besar)	design flood (table #, concrete dam, high consequence)	设计洪水（表 #，混凝土坝，后果大）	設計洪水（表 #、コンクリートダム、被害 大）
+banjir desain (tabel #, bendungan beton, konsekuensi kecil)	design flood (table #, concrete dam, low consequence)	设计洪水（表 #，混凝土坝，后果小）	設計洪水（表 #、コンクリートダム、被害 小）
+inflow puncak banjir desain, HSS	design flood peak inflow, unit hydrograph	设计洪水入库洪峰，单位线	設計洪水のピーク流入量、単位図
+, HSS	, unit hydrograph	，单位线	、単位図
+Outflow puncak (m³/s)	Peak outflow (m³/s)	出库洪峰 (m³/s)	ピーク放流量 (m³/s)
+inflow puncak banjir desain	design flood peak inflow	设计洪水入库洪峰	設計洪水のピーク流入量
+(Q1000 lebih besar)	(Q1000 is larger)	（Q1000 较大）	（Q1000 が大きい）
+(# PMF lebih besar)	(# PMF is larger)	（# PMF 较大）	（# PMF が大きい）
+outflow puncak pelimpah	spillway peak outflow	溢洪道出库洪峰	洪水吐ピーク放流量
+TMA maksimum banjir desain	maximum reservoir level, design flood	设计洪水最高库水位	設計洪水の最高水位
+Kala ulang atau PMP untuk banjir desain ini belum tersedia di analisis frekuensi (tab #).	The return period or PMP for this design flood is not yet available in the frequency analysis (tab #).	频率分析（第 # 页）中尚无该设计洪水所需的重现期或 PMP。	この設計洪水の再現期間または PMP が頻度解析（タブ #）にまだない。
+Kondisi	Condition	工况	条件
+Inflow puncak (m³/s)	Peak inflow (m³/s)	入库洪峰 (m³/s)	ピーク流入量 (m³/s)
+TMA maks (m)	Max. level (m)	最高水位 (m)	最高水位 (m)
+Tinggi jagaan tersedia ≥ syarat	Available freeboard ≥ required	现有超高 ≥ 要求	確保余裕高 ≥ 必要値
+H1 muka air normal # m	H1 normal water level # m	H1 正常水位 # m	H1 常時満水位 # m
+H2 banjir Q1000 atau # PMF (# PMF)	H2 flood Q1000 or # PMF (# PMF)	H2 洪水 Q1000 或 # PMF（# PMF）	H2 洪水 Q1000 または # PMF（# PMF）
+H2 banjir Q1000 atau # PMF (Q1000)	H2 flood Q1000 or # PMF (Q1000)	H2 洪水 Q1000 或 # PMF（Q1000）	H2 洪水 Q1000 または # PMF（Q1000）
+H2 banjir Q1000 atau # PMF	H2 flood Q1000 or # PMF	H2 洪水 Q1000 或 # PMF	H2 洪水 Q1000 または # PMF
+H3 banjir PMF (pelimpah tanpa pintu)	H3 PMF flood (ungated spillway)	H3 PMF 洪水（无闸门溢洪道）	H3 PMF 洪水（ゲートなし洪水吐）
+H3 banjir PMF (pelimpah berpintu)	H3 PMF flood (gated spillway)	H3 PMF 洪水（有闸门溢洪道）	H3 PMF 洪水（ゲート付き洪水吐）
+Kapasitas pelimpah ≥ #% banjir desain (urukan besar)	Spillway capacity ≥ #% of design flood (large embankment)	溢洪道泄量 ≥ 设计洪水的 #%（大型土石坝）	洪水吐容量 ≥ 設計洪水の #%（大規模フィル）
+outflow # m³/s = #% inflow ✓	outflow # m³/s = #% of inflow ✓	出流 # m³/s = 入流的 #% ✓	放流量 # m³/s = 流入量の #% ✓
+outflow # m³/s = #% inflow !	outflow # m³/s = #% of inflow !	出流 # m³/s = 入流的 #% !	放流量 # m³/s = 流入量の #% !
+Kapasitas pelimpah = # × Q100 (beton)	Spillway capacity = # × Q100 (concrete)	溢洪道泄量 = # × Q100（混凝土坝）	洪水吐容量 = # × Q100（コンクリート）
+kapasitas pada puncak # m³/s, # × Q100 = # m³/s !	capacity at dam crest # m³/s, # × Q100 = # m³/s !	坝顶处泄量 # m³/s，# × Q100 = # m³/s !	堤頂での容量 # m³/s、# × Q100 = # m³/s !
+kapasitas pada puncak # m³/s, # × Q100 = # m³/s ✓	capacity at dam crest # m³/s, # × Q100 = # m³/s ✓	坝顶处泄量 # m³/s，# × Q100 = # m³/s ✓	堤頂での容量 # m³/s、# × Q100 = # m³/s ✓
+isi elevasi puncak bendungan	enter the dam crest elevation	请输入坝顶高程	堤頂標高を入力
+Kapasitas pelimpah (urukan kecil)	Spillway capacity (small embankment)	溢洪道泄量（小型土石坝）	洪水吐容量（小規模フィル）
+tidak ada batas minimum	no minimum	无最低要求	最小値なし
+Isi elevasi puncak bendungan di kartu penelusuran untuk menilai tinggi jagaan.	Enter the dam crest elevation in the routing card to assess freeboard.	请在调洪卡片中输入坝顶高程以评估超高。	余裕高を評価するには追跡カードに堤頂標高を入力してください。
+Isi lengkung kapasitas dan pelimpah di kartu penelusuran waduk di atas agar outflow, TMA, dan tinggi jagaan dapat dinilai.	Fill in the storage curve and spillway in the reservoir routing card above so outflow, water level and freeboard can be assessed.	请在上方水库调洪卡片中填写库容曲线和溢洪道，以评估出流、水位和超高。	出流量・水位・余裕高を評価するため、上の貯水池追跡カードに容量曲線と洪水吐を入力してください。
+H1 = #·Hw + Hs + Hr + He + hu + hc = # m; H2 = #·Hw + Hs + Hr + hu + hc = # m; H3 > # m.	H1 = #·Hw + Hs + Hr + He + hu + hc = # m; H2 = #·Hw + Hs + Hr + hu + hc = # m; H3 > # m.	H1 = #·Hw + Hs + Hr + He + hu + hc = # m；H2 = #·Hw + Hs + Hr + hu + hc = # m；H3 > # m。	H1 = #·Hw + Hs + Hr + He + hu + hc = # m；H2 = #·Hw + Hs + Hr + hu + hc = # m；H3 > # m。
+Hidrograf memakai HSS	Hydrographs use the unit hydrograph	过程线采用单位线	ハイドログラフに用いる単位図
+(pilihan HSS penelusuran), pola hujan, ARF, dan aliran dasar yang sama dengan tab #; # PMF dan # PMF dari hujan # dan # PMP.	(the routing unit hydrograph choice), with the same rainfall pattern, ARF and baseflow as tab #; # PMF and # PMF come from # and # PMP rainfall.	（调洪单位线选择），雨型、ARF 和基流与第 # 页相同；# PMF 和 # PMF 由 # 和 # PMP 降雨计算。	（追跡用の単位図選択）、降雨波形・ARF・基底流量はタブ # と同じ；# PMF と # PMF は #・# PMP の降雨から。
+Batas kelas tinggi mengikuti tabel #–# Modul (#–# m dan ≥ # m); teks Modul menulis # m.	Height class limits follow Module tables #–# (#–# m and ≥ # m); the Module text says # m.	坝高分级界限按模块表 #–#（#–# m 和 ≥ # m）；模块正文写的是 # m。	高さ区分の境界はモジュール表 #–#（#–# m と ≥ # m）に従う；モジュール本文は # m と記載。

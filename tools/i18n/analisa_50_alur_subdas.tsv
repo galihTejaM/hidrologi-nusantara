@@ -1,0 +1,4 @@
+Jarak alur semua sub-DAS masih 0.	The channel distance of every sub-basin is still 0.	所有子流域的河道距离仍为 0。	すべての小流域の河道距離が 0 のままです。
+Banjir dijumlahkan tanpa penelusuran sungai, Qp bisa jauh terlalu tinggi.	Floods are summed without channel routing, so Qp can be far too high.	洪水未经河道演算直接相加，Qp 可能明显偏高。	洪水が河道追跡なしで合計されるため、Qp が大幅に過大になる可能性があります。
+[data perlu dilengkapi] Lengkapi jaringan sungai di	[data needed] Complete the river network in	[需补充数据] 请补全河网：	[データ要補完] 河川網を補ってください：
+K dan X dari Muskingum-Cunge dengan debit acuan HSS SCS.	K and X come from Muskingum-Cunge with the SCS unit hydrograph reference discharge.	K 和 X 由 Muskingum-Cunge 法按 SCS 单位线参考流量计算。	K と X は SCS 単位図の基準流量を用いた Muskingum-Cunge 法による値です。

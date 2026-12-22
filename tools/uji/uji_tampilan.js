@@ -1,0 +1,13 @@
+const puppeteer=require('puppeteer-core');const sleep=ms=>new Promise(r=>setTimeout(r,ms));const U='http://127.0.0.1:8766/index.html';const EM='ui'+Date.now()+'@contoh.id';
+(async()=>{const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox'],headless:'new'});const pg=await b.newPage();await pg.setViewport({width:412,height:860,deviceScaleFactor:2,isMobile:true,hasTouch:true});pg.on('pageerror',e=>console.log('ERR',e.message));pg.on('dialog',d=>d.accept('DAS Way Apu - Bendungan'));
+await pg.goto(U);await sleep(2500);await pg.click('[data-g="up"]');await pg.type('#gem',EM);await pg.type('#gpw','rahasia123');await pg.type('#gpw2','rahasia123');await pg.click('#gsub');await sleep(3000);
+await pg.screenshot({path:(require('./folder').TMP+'/pt/s1_home_kosong.png')});
+await Promise.all([pg.waitForNavigation(),pg.click('.fab')]);await sleep(5000);await pg.screenshot({path:(require('./folder').TMP+'/pt/s2_proyek.png')});
+await pg.evaluate(()=>{const e=document.getElementById('iCN');e.value='80';e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))});await sleep(2000);
+await pg.click('#bnav [data-tab="4"]');await sleep(1500);await pg.screenshot({path:(require('./folder').TMP+'/pt/s3_hidrograf.png')});
+await pg.click('#bnav [data-ui="tabs"]');await sleep(600);await pg.screenshot({path:(require('./folder').TMP+'/pt/s4_sheet.png')});await pg.click('#sheet [data-tab="5"]');await sleep(1200);
+const nb=await pg.$eval('#bnav',e=>e.innerText.replace(/\n/g,'|'));console.log('bnav',nb);
+await pg.click('[data-ui="menu"]');await sleep(600);await pg.screenshot({path:(require('./folder').TMP+'/pt/s5_menu.png')});
+await Promise.all([pg.waitForNavigation(),pg.click('#sheet [data-ui="home"]')]);await sleep(3500);await pg.screenshot({path:(require('./folder').TMP+'/pt/s6_home.png')});
+console.log(await pg.$eval('#home',e=>e.innerText.slice(0,300).replace(/\n/g,'|')));
+await pg.click('[data-ho="__contoh"]');await sleep(1500);console.log('contoh',await pg.$eval('#pjbar',e=>e.innerText.replace(/\n/g,'|')));await b.close()})();

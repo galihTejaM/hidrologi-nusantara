@@ -1,0 +1,105 @@
+// Kajian aplikasi pembanding (2026-12-21): Daftar cek analisa, Uji metode hujan wilayah, generator koreksi otomatis (jumlah peringkat), pita selang kepercayaan
+Daftar cek analisa	Analysis checklist	分析检查清单	解析チェックリスト
+Ringkasan pemeriksaan dari semua langkah sebelum hasil diekspor.	Summary of checks from all steps before results are exported.	导出结果前对所有步骤的检查汇总。	結果を出力する前の全ステップのチェック概要。
+# butir perlu diperiksa	# items need review	# 项需要检查	# 項目に確認が必要
+dari # butir.	out of # items.	（共 # 项）。	（全 # 項目）。
+# PERIKSA	# REVIEW	# 项需检查	# 要確認
+Semua butir OK	All items OK	所有项目均 OK	すべて OK
+OK	OK	OK	OK
+PERIKSA	REVIEW	需检查	要確認
+SALAH	ERROR	错误	エラー
+INFO	INFO	信息	情報
+Lihat	View	查看	表示
+Panjang data hujan maksimum tahunan	Length of the annual maximum rainfall record	年最大降雨资料长度	年最大雨量データの長さ
+# tahun (#–#)	# years (#–#)	# 年（#–#）	# 年（#–#）
+dianjurkan ≥ # tahun, kurang dari # tahun tidak andal untuk kala ulang # tahun	≥ # years recommended; fewer than # years is unreliable for the #-year return period	建议 ≥ # 年；少于 # 年对 # 年重现期不可靠	≥ # 年を推奨。# 年未満は # 年確率に対して信頼性が低い
+Tidak ada data stasiun hujan; GPM dipakai tanpa koreksi	No rain gauge data; GPM is used without correction	无雨量站资料；GPM 未经校正使用	雨量観測所データなし。GPM を補正なしで使用
+Data stasiun ada, tetapi GPM terkoreksi belum dipakai (centang di langkah keputusan tab #)	Gauge data exist, but corrected GPM is not used yet (tick it in the decision step of tab #)	有雨量站资料，但尚未使用校正后的 GPM（在第 # 页决策步骤中勾选）	観測所データはあるが、補正済み GPM は未使用（タブ # の判断ステップでチェック）
+status validitas:	validity status:	有效性状态：	妥当性：
+(# dari # kriteria belum terpenuhi)	(# of # criteria not met)	（# / # 项标准未满足）	（# / # 基準を満たさない）
+Batas DAS belum diimpor; hujan wilayah = rata-rata aritmetik semua titik GPM	Catchment boundary not imported; areal rainfall = arithmetic mean of all GPM points	未导入流域边界；面雨量 = 所有 GPM 点的算术平均	流域境界が未取込。流域平均雨量 = 全 GPM 点の算術平均
+Bobot hujan wilayah belum dipakai; analisis masih memakai rata-rata aritmetik	Areal rainfall weights are not used yet; the analysis still uses the arithmetic mean	尚未使用面雨量权重；分析仍使用算术平均	流域平均雨量の重みは未使用。解析はまだ算術平均を使用
+Dipakai:	In use:	使用中：	使用中：
+Uji metode hujan wilayah memilih:	Areal rainfall method test selects:	面雨量方法检验选择：	流域平均雨量手法の検定の選択：
+Berbobot, metode:	Weighted, method:	加权，方法：	重み付き、手法：
+(sesuai Uji metode hujan wilayah)	(matches the areal rainfall method test)	（与面雨量方法检验一致）	（流域平均雨量手法の検定と一致）
+Pencilan (Grubbs-Beck)	Outliers (Grubbs-Beck)	离群值（Grubbs-Beck）	外れ値（Grubbs-Beck）
+Periksa kebenaran data tahun itu; pencilan atas yang benar tetap dipakai	Verify the data of that year; a genuine high outlier is kept	请核实该年资料；真实的高离群值予以保留	その年のデータを確認。真の上側外れ値は使用し続ける
+Tidak ada pencilan (batas #–# mm)	No outliers (limits #–# mm)	无离群值（界限 #–# mm）	外れ値なし（境界 #–# mm）
+Uji konsistensi dan kelayakan data	Consistency and data suitability tests	一致性与资料适用性检验	一貫性・データ適合性の検定
+Semua uji pedoman lolos	All guideline tests pass	所有规范检验均通过	指針の検定はすべて合格
+Ada uji pedoman yang tidak lolos	Some guideline tests fail	部分规范检验未通过	不合格の指針検定あり
+(tidak termasuk uji kecocokan)	(not included in the goodness-of-fit tests)	（不在拟合优度检验范围内）	（適合度検定の対象外）
+lolos uji Smirnov-Kolmogorov, Chi-kuadrat, dan syarat parameter statistik	passes the Smirnov-Kolmogorov and Chi-square tests and the statistical parameter conditions	通过 Smirnov-Kolmogorov 与卡方检验及统计参数条件	Smirnov-Kolmogorov 検定、カイ二乗検定、統計パラメータ条件に合格
+lolos uji kecocokan, tetapi syarat Cs dan Ck tidak terpenuhi	passes the goodness-of-fit tests, but the Cs and Ck conditions are not met	通过拟合优度检验，但未满足 Cs 与 Ck 条件	適合度検定に合格したが、Cs・Ck 条件を満たさない
+tidak lolos uji kecocokan; pertimbangkan	fails the goodness-of-fit tests; consider	未通过拟合优度检验；可考虑	適合度検定に不合格。次を検討
+Kewajaran hujan rencana	Plausibility of design rainfall	设计暴雨合理性	計画降雨の妥当性
+R100 = # mm	R100 = # mm	R100 = # mm	R100 = # mm
+R100 ÷ R2 = # (patokan kasar #–#, Modul # BTB #)	R100 ÷ R2 = # (rough benchmark #–#, BTB Module # #)	R100 ÷ R2 = #（粗略参考 #–#，BTB 模块 # #）	R100 ÷ R2 = #（目安 #–#、BTB モジュール # #）
+R100 = # mm melebihi rekor dunia hujan # jam (±#.# mm); periksa satuan dan data	R100 = # mm exceeds the world record #-hour rainfall (±#,# mm); check units and data	R100 = # mm 超过 # 小时降雨世界纪录（±#,# mm）；请检查单位与资料	R100 = # mm が # 時間雨量の世界記録（±#,# mm）を超過。単位とデータを確認
+Luas DAS di hidrograf	Catchment area in the hydrograph	过程线中的流域面积	ハイドログラフの流域面積
+A = # km², sama dengan analisis DAS	A = # km², same as the catchment analysis	A = # km²，与流域分析一致	A = # km²、流域解析と同じ
+A tab # = # km², analisis DAS = # km²	A in tab # = # km², catchment analysis = # km²	第 # 页 A = # km²，流域分析 = # km²	タブ # の A = # km²、流域解析 = # km²
+CN di hidrograf	CN in the hydrograph	过程线中的 CN	ハイドログラフの CN
+CN = #, sama dengan tutupan lahan dan jenis tanah	CN = #, same as land cover and soil type	CN = #，与土地覆盖及土壤类型一致	CN = #、土地被覆と土壌種別と同じ
+CN tab # = #, hasil tutupan lahan = #	CN in tab # = #, from land cover = #	第 # 页 CN = #，土地覆盖结果 = #	タブ # の CN = #、土地被覆の結果 = #
+tc Kirpich dipakai untuk DAS # km²; rumus ini untuk DAS kecil (#–# ha)	Kirpich tc is used for a # km² catchment; this formula is for small catchments (#–# ha)	对 # km² 流域使用了 Kirpich tc；该公式适用于小流域（#–# ha）	# km² の流域に Kirpich tc を使用。この式は小流域（#–# ha）用
+Kewajaran hidrograf banjir	Plausibility of the flood hydrograph	洪水过程线合理性	洪水ハイドログラフの妥当性
+Kecepatan, langkah waktu, dan volume wajar	Velocity, time step, and volume are plausible	流速、时间步长与水量均合理	流速、時間刻み、体積は妥当
+Kecepatan L/tc # m/s di luar #–# m/s	Velocity L/tc # m/s outside #–# m/s	流速 L/tc # m/s 超出 #–# m/s	流速 L/tc # m/s が #–# m/s の範囲外
+Δt # jam terlalu kasar untuk salah satu HSS	Δt # h is too coarse for one of the unit hydrographs	Δt # 小时对某一单位线过粗	Δt # 時間は一部の単位図に対して粗すぎる
+Volume hidrograf tidak sama dengan Pe × A	Hydrograph volume does not equal Pe × A	过程线水量不等于 Pe × A	ハイドログラフの体積が Pe × A と一致しない
+OK = memenuhi patokan. PERIKSA = perlu pertimbangan teknis Anda. SALAH = ada yang keliru dan perlu diperbaiki sebelum dipakai. Daftar ini hanya membaca hasil; keputusan tetap pada penyusun analisa.	OK = meets the benchmark. REVIEW = needs your engineering judgement. ERROR = something is wrong and must be fixed before use. This list only reads results; the decision stays with the analyst.	OK = 满足参考标准。需检查 = 需要您的工程判断。错误 = 存在问题，使用前须修正。本清单只读取结果，决定权仍在分析编制者。	OK = 目安を満たす。要確認 = 技術的判断が必要。エラー = 誤りがあり使用前に修正が必要。このリストは結果を読むだけで、判断は解析者が行う。
+Aplikasi menentukan batas interval, batas hujan ringan, dan faktor dari data Anda, menguji # kandidat metode dengan uji silang, lalu memilih metode dengan jumlah peringkat terbaik dari # ukuran.	The app sets the interval limits, light-rain threshold, and factors from your data, tests # candidate methods by cross-validation, then selects the method with the best rank sum over # measures.	程序根据您的资料确定区间界限、小雨阈值与系数，用交叉验证检验 # 种候选方法，然后选择 # 项指标排名之和最优的方法。	アプリはデータから区間境界、弱雨閾値、係数を決め、# 候補手法を交差検証で検定し、# 指標の順位合計が最良の手法を選ぶ。
+Hasil generator koreksi otomatis	Automatic correction generator result	自动校正生成结果	自動補正ジェネレーターの結果
+Hasil:	Result:	结果：	結果：
+Hasil: koreksi tidak disarankan untuk data ini.	Result: correction is not recommended for these data.	结果：不建议对该资料进行校正。	結果：このデータには補正を推奨しない。
+Kandidat	Candidate	候选	候補
+Galat sebaran (MAE peluang terlampaui) ↓	Distribution error (exceedance probability MAE) ↓	分布误差（超越概率 MAE）↓	分布誤差（超過確率 MAE）↓
+PBIAS (%) ↓	PBIAS (%) ↓	PBIAS (%) ↓	PBIAS (%) ↓
+KGE ↑	KGE ↑	KGE ↑	KGE ↑
+RMSE harian (mm) ↓	Daily RMSE (mm) ↓	日 RMSE (mm) ↓	日 RMSE (mm) ↓
+Bias P99 harian (%) ↓	Daily P99 bias (%) ↓	日 P99 偏差 (%) ↓	日 P99 バイアス (%) ↓
+Bias rata-rata maks. tahunan (%) ↓	Bias of mean annual maximum (%) ↓	年最大值均值偏差 (%) ↓	年最大平均のバイアス (%) ↓
+Jumlah peringkat	Rank sum	排名之和	順位合計
+dipilih	selected	已选	選択
+Rasio total (satu koefisien)	Total ratio (single coefficient)	总量比（单一系数）	総量比（単一係数）
+Rasio total bulanan (# koefisien)	Monthly total ratio (# coefficients)	逐月总量比（# 个系数）	月別総量比（# 係数）
+Satu koefisien, trial and error MAE (harian)	Single coefficient, MAE trial and error (daily)	单一系数，MAE 试错法（日）	単一係数、MAE 試行錯誤（日）
+Satu koefisien, trial and error MAE (maksimum tahunan)	Single coefficient, MAE trial and error (annual maximum)	单一系数，MAE 试错法（年最大）	単一係数、MAE 試行錯誤（年最大）
+Per interval hujan (otomatis)	Per rainfall interval (automatic)	按降雨区间（自动）	降雨区間別（自動）
+Uji silang dua lipatan: faktor dibuat dari paruh pertama hari berpasangan lalu diuji pada paruh kedua, dan sebaliknya; angka = rata-rata kedua lipatan. Angka dalam kurung = peringkat (# terbaik) pada ukuran itu; ↓ makin kecil makin baik, ↑ makin besar makin baik, bias dinilai dari nilai mutlaknya. Metode dipilih dari jumlah peringkat enam ukuran yang terkecil (bila sama, galat sebaran terkecil). Bias P99 dan bias maksimum tahunan menilai hujan ekstrem yang menentukan hujan rencana.	Two-fold cross-validation: factors are built from the first half of the paired days and tested on the second half, and vice versa; values = mean of both folds. Numbers in brackets = rank (# best) on that measure; ↓ smaller is better, ↑ larger is better, biases are judged by absolute value. The method with the smallest rank sum over the six measures is selected (ties: smallest distribution error). The P99 bias and annual maximum bias assess the extreme rainfall that governs design rainfall.	二折交叉验证：用前一半配对日建立系数并在后一半检验，反之亦然；数值为两折平均。括号内为该指标排名（# 为最优）；↓ 越小越好，↑ 越大越好，偏差按绝对值评判。选择六项指标排名之和最小的方法（相同时取分布误差最小者）。P99 偏差与年最大值偏差评价决定设计暴雨的极端降雨。	2 分割交差検証：対応日の前半で係数を作り後半で検定し、逆も行う。値は両分割の平均。括弧内はその指標の順位（# が最良）。↓ 小さいほど良い、↑ 大きいほど良い、バイアスは絶対値で評価。6 指標の順位合計が最小の手法を選択（同点は分布誤差が最小）。P99 バイアスと年最大バイアスは計画降雨を決める極端降雨を評価する。
+Uji metode hujan wilayah	Areal rainfall method test	面雨量方法检验	流域平均雨量手法の検定
+Memilih metode hujan wilayah dari data, bukan dari kebiasaan.	Selects the areal rainfall method from the data, not from habit.	依据资料而非习惯选择面雨量方法。	習慣ではなくデータから流域平均雨量手法を選ぶ。
+Hujan rencana R100 memakai distribusi dari Pemilihan metode:	Design rainfall R100 uses the distribution from Method selection:	设计暴雨 R100 采用方法选择中的分布：	計画降雨 R100 は手法選択の分布を使用：
+Uji ulang	Re-test	重新检验	再検定
+Membandingkan sel grid, Thiessen, isohyet, dan aritmetik pada data GPM pekerjaan ini, lalu memilih satu.	Compares grid cells, Thiessen, isohyets, and arithmetic mean on this project's GPM data, then selects one.	在本项目 GPM 资料上比较网格、泰森、等雨量线与算术平均，然后选择一种。	このプロジェクトの GPM データでグリッドセル、ティーセン、等雨量線、算術平均を比較し、1 つを選ぶ。
+metode terpilih	selected method	所选方法	選択された手法
+metode terpilih (sudah dipakai)	selected method (already in use)	所选方法（已在使用）	選択された手法（使用中）
+cakupan sel GPM terkecil di sub-DAS aktif	smallest GPM cell coverage in active sub-catchments	活动子流域中 GPM 网格的最小覆盖率	有効なサブ流域での GPM セルの最小被覆率
+titik GPM · # tahun	GPM points · # years	个 GPM 点 · # 年	GPM 点 · # 年
+Alasan:	Reason:	理由：	理由：
+cakupan sel GPM terhadap setiap sub-DAS aktif #% (≥ #%), sehingga bobot persentase luas sel adalah rata-rata luas yang eksak untuk data grid. Metode lain hanya mendekati nilai ini.	GPM cell coverage of every active sub-catchment is #% (≥ #%), so cell area percentage weights give the exact areal average for gridded data. Other methods only approximate it.	GPM 网格对每个活动子流域的覆盖率为 #%（≥ #%），因此网格面积百分比权重是网格资料的精确面平均。其他方法只是近似。	有効な各サブ流域への GPM セル被覆率は #%（≥ #%）なので、セル面積割合の重みはグリッドデータの正確な面平均となる。他の手法は近似にすぎない。
+cakupan sel GPM hanya #% (< #%), sehingga sel grid tidak menutup seluruh DAS.	GPM cell coverage is only #% (< #%), so the grid cells do not cover the whole catchment.	GPM 网格覆盖率仅 #%（< #%），网格未覆盖整个流域。	GPM セル被覆率は #%（< #%）のみで、グリッドセルが流域全体を覆っていない。
+Dipilih metode titik dengan jumlah peringkat terkecil pada uji tinggalkan-satu-titik:	The point method with the smallest rank sum in the leave-one-out test is selected:	选择留一检验中排名之和最小的点方法：	一点除外検定で順位合計が最小の点手法を選択：
+(jumlah peringkat #).	(rank sum #).	（排名之和 #）。	（順位合計 #）。
+Bobot hujan wilayah belum dipakai analisis; centang "Pakai bobot" di subbab	Areal rainfall weights are not used in the analysis yet; tick "Use weights" in subsection	分析尚未使用面雨量权重；请在小节中勾选"使用权重"	流域平均雨量の重みは解析に未使用。小節で「重みを使用」をチェック
+A. Hujan wilayah tiap metode dibanding acuan sel grid	A. Areal rainfall of each method versus the grid-cell reference	A. 各方法面雨量与网格基准比较	A. 各手法の流域平均雨量とグリッドセル基準の比較
+R100 (mm)	R100 (mm)	R100 (mm)	R100 (mm)
+Selisih maks. tahunan (%)	Annual maximum difference (%)	年最大值差异 (%)	年最大の差 (%)
+Selisih R100 (%)	R100 difference (%)	R100 差异 (%)	R100 の差 (%)
+RMSE harian (mm)	Daily RMSE (mm)	日 RMSE (mm)	日 RMSE (mm)
+(acuan)	(reference)	（基准）	（基準）
+B. Uji tinggalkan-satu-titik	B. Leave-one-out test	B. 留一检验	B. 一点除外検定
+|Bias maks. tahunan| (%) ↓	|Annual maximum bias| (%) ↓	|年最大值偏差| (%) ↓	|年最大バイアス| (%) ↓
+A: selisih terhadap sel grid; makin kecil makin dekat dengan rata-rata luas eksak. B: hujan harian tiap titik GPM ditebak dari titik lain (aritmetik = rata-rata titik lain, Thiessen = titik terdekat, isohyet = IDW pangkat #), menunjukkan seberapa baik metode titik mewakili tempat yang tidak teramati. Angka dalam kurung = peringkat (# terbaik).	A: difference from grid cells; smaller means closer to the exact areal average. B: daily rainfall at each GPM point is estimated from the other points (arithmetic = mean of the others, Thiessen = nearest point, isohyets = IDW power #), showing how well a point method represents unobserved places. Numbers in brackets = rank (# best).	A：与网格的差异，越小越接近精确面平均。B：用其他点估计每个 GPM 点的日降雨（算术 = 其他点平均，泰森 = 最近点，等雨量线 = IDW 幂次 #），反映点方法代表未观测位置的能力。括号内为排名（# 为最优）。	A：グリッドセルとの差。小さいほど正確な面平均に近い。B：各 GPM 点の日雨量を他の点から推定（算術 = 他点の平均、ティーセン = 最近点、等雨量線 = IDW べき #）し、点手法が未観測地点をどの程度代表するかを示す。括弧内は順位（# が最良）。
+GPM terkoreksi.	GPM corrected.	GPM 已校正。	GPM 補正済み。
+GPM belum terkoreksi.	GPM not corrected.	GPM 未校正。	GPM 未補正。
+Titik GPM kurang dari #, sehingga uji B lemah.	Fewer than # GPM points, so test B is weak.	GPM 点少于 # 个，检验 B 较弱。	GPM 点が # 未満のため、検定 B は弱い。
+Rujukan: Thiessen (#); Chow dkk. (#) Applied Hydrology bab #; WMO-No. # (#) bab #; KGE: Gupta dkk. (#). Sel grid dipakai sebagai acuan karena GPM IMERG adalah nilai rata-rata sel #°, sehingga rata-rata berbobot luas sel yang jatuh di DAS adalah hujan wilayah yang sebenarnya dari data itu.	References: Thiessen (#); Chow et al. (#) Applied Hydrology ch. #; WMO-No. # (#) ch. #; KGE: Gupta et al. (#). Grid cells are the reference because GPM IMERG values are #° cell averages, so the area-weighted mean of the cells within the catchment is the true areal rainfall of those data.	参考文献：Thiessen (#)；Chow 等 (#) Applied Hydrology 第 # 章；WMO-No. # (#) 第 # 章；KGE：Gupta 等 (#)。以网格为基准，因为 GPM IMERG 为 #° 网格平均值，流域内网格的面积加权平均即为该资料真实的面雨量。	参考文献：Thiessen (#)、Chow ほか (#) Applied Hydrology 第 # 章、WMO-No. # (#) 第 # 章、KGE：Gupta ほか (#)。GPM IMERG は #° セル平均値であるため、流域内セルの面積加重平均がそのデータの真の流域平均雨量となり、グリッドセルを基準とする。
+Selang kepercayaan #%	Confidence interval #%	置信区间 #%	信頼区間 #%
+R100 #–# mm	R100 #–# mm	R100 #–# mm	R100 #–# mm
+// Peta DAS 2D/3D (2026-12-21): Readme
+Peta DAS 2D/3D.	Catchment map 2D/3D.	流域地图 2D/3D。	流域マップ 2D/3D。
+Menu Lainnya atau tombol di bawah peta tab #: peta layar penuh dengan lapisan berkelompok (centang, transparansi, label, zoom ke lapisan, unduh GeoJSON/KML), info nilai saat objek diketuk, legenda, pencarian nama, koordinat dan elevasi, tombol 3D, dan simpan gambar. Peta dasar: Tanpa, Jalan, Satelit, Hibrida, Topografi, Citra Esri, Topografi Esri. Perlu internet.	More menu or the button under the map in tab #: a full-screen map with grouped layers (tick, transparency, labels, zoom to layer, GeoJSON/KML download), values shown when a feature is tapped, legend, name search, coordinates and elevation, a 3D button and save picture. Base maps: None, Streets, Satellite, Hybrid, Topographic, Esri Imagery, Esri Topographic. Requires internet.	“更多”菜单或第 # 步地图下方的按钮：全屏地图，分组图层（勾选、透明度、标注、缩放至图层、下载 GeoJSON/KML），点击要素显示数值，图例、名称搜索、坐标与高程、3D 按钮和保存图片。底图：无、街道、卫星、混合、地形图、Esri 影像、Esri 地形图。需要联网。	「その他」メニューまたはタブ # の地図の下のボタン：グループ化されたレイヤー（表示、透過率、ラベル、レイヤーにズーム、GeoJSON/KML ダウンロード）、地物をタップして値を表示、凡例、名前検索、座標と標高、3D ボタン、画像保存を備えた全画面マップ。背景地図：なし、道路、衛星、ハイブリッド、地形図、Esri 画像、Esri 地形図。インターネットが必要です。
+Peta DAS 2D/3D dan peta dasar memerlukan internet. Sentinel-2 cloudless hanya boleh dipakai untuk keperluan non-komersial.	The 2D/3D catchment map and base maps need internet. Sentinel-2 cloudless may only be used for non-commercial purposes.	2D/3D 流域地图和底图需要联网。Sentinel-2 cloudless 仅可用于非商业用途。	2D/3D 流域マップと背景地図にはインターネットが必要です。Sentinel-2 cloudless は非商用目的でのみ使用できます。

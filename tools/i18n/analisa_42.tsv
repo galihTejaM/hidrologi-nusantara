@@ -1,0 +1,82 @@
+// (berkas analisa_42: CN otomatis dari data global)
+// CN otomatis (2026-12-21): js/cn-otomatis.js, kartu 3.3 Tutupan lahan, jenis tanah, dan CN
+CN otomatis dari data global	Automatic CN from global data	基于全球数据的自动 CN	全球データによる CN 自動算定
+Hitung CN DAS langsung dari peta tutupan lahan ESA WorldCover dan kelompok tanah HYSOGs, tanpa mengunggah berkas.	Compute the catchment CN directly from ESA WorldCover land cover and HYSOGs soil groups, without uploading files.	直接根据 ESA WorldCover 土地覆盖和 HYSOGs 土壤分组计算流域 CN，无需上传文件。	ESA WorldCover の土地被覆と HYSOGs の土壌群から、ファイルをアップロードせずに流域 CN を直接算定します。
+Hitung CN otomatis	Calculate CN automatically	自动计算 CN	CN を自動計算
+Kembalikan data sebelumnya	Restore previous data	恢复之前的数据	以前のデータに戻す
+Lapisan tidak dapat dihitung.	The layers could not be computed.	无法计算图层。	レイヤーを計算できません。
+CN tertimbang DAS	Area-weighted catchment CN	流域面积加权 CN	流域の面積加重 CN
+(AMC I).	(AMC I).	（AMC I）。	（AMC I）。
+(AMC II).	(AMC II).	（AMC II）。	（AMC II）。
+(AMC III).	(AMC III).	（AMC III）。	（AMC III）。
+(AMC I, terkoreksi lereng).	(AMC I, slope-corrected).	（AMC I，经坡度修正）。	（AMC I、勾配補正済み）。
+(AMC II, terkoreksi lereng).	(AMC II, slope-corrected).	（AMC II，经坡度修正）。	（AMC II、勾配補正済み）。
+(AMC III, terkoreksi lereng).	(AMC III, slope-corrected).	（AMC III，经坡度修正）。	（AMC III、勾配補正済み）。
+Dominan:	Dominant:	主要类别：	優占：
+Angka lain belum berubah sampai Anda menekan Pakai.	Other values do not change until you press Use.	在您点击“使用”之前，其他数值不会改变。	「使用」を押すまで他の値は変わりません。
+CN belum dapat dihitung: kelompok tanah belum tersedia.	CN cannot be computed yet: soil groups are not available.	尚无法计算 CN：土壤分组数据不可用。	CN をまだ算定できません：土壌群データがありません。
+CN AMC I (kering)	CN AMC I (dry)	CN AMC I（干燥）	CN AMC I（乾燥）
+CN AMC II (normal)	CN AMC II (normal)	CN AMC II（正常）	CN AMC II（標準）
+CN AMC III (basah)	CN AMC III (wet)	CN AMC III（湿润）	CN AMC III（湿潤）
+Kondisi AMC yang dikirim	AMC condition to send	要发送的 AMC 条件	送る AMC 条件
+Peringatan kualitas (#)	Quality warnings (#)	质量提示（#）	品質の注意（#）
+Resolusi: tutupan lahan ±# m, kelompok tanah ±# m. Data tanah global ini cocok untuk kajian DAS; untuk detail lokal, pakai peta tanah setempat bila ada.	Resolution: land cover ±# m, soil groups ±# m. These global soil data suit catchment-scale studies; for local detail, use a local soil map if available.	分辨率：土地覆盖 ±# m，土壤分组 ±# m。此全球土壤数据适用于流域尺度研究；如需局部细节，请使用当地土壤图（如有）。	解像度：土地被覆 ±# m、土壌群 ±# m。この全球土壌データは流域規模の検討に適しています。局所的な詳細には、現地の土壌図があればそれを使ってください。
+DAS luas: tutupan lahan dikumpulkan #×# sel agar ringan.	Large catchment: land cover aggregated #×# cells to stay light.	流域较大：土地覆盖按 #×# 像元聚合以减轻计算。	大流域：計算を軽くするため土地被覆を #×# セルに集約しました。
+DAS kecil: hanya sekitar # sel tanah # m, sehingga CN peka terhadap beberapa sel di tepi DAS.	Small catchment: only about # soil cells of # m, so the CN is sensitive to a few cells at the catchment edge.	流域较小：仅约 # 个 # m 土壤像元，CN 对流域边缘的少数像元较敏感。	小流域：# m の土壌セルが約 # 個しかなく、CN は流域境界付近の少数のセルに敏感です。
+Kelas belum dipetakan ke tabel CN (tidak ikut dihitung):	Classes not yet matched to the CN table (excluded):	尚未对应到 CN 表的类别（不参与计算）：	CN 表に未対応の分類（計算から除外）：
+Kelas diabaikan:	Ignored classes:	已忽略的类别：	無視した分類：
+#% luas DAS tidak ikut dihitung (tanpa data atau kelas belum dipetakan).	#% of the catchment area is excluded (no data or unmatched classes).	#% 的流域面积未参与计算（无数据或类别未对应）。	流域面積の #% は計算外です（データなし、または未対応の分類）。
+Lahan pertanian #%: WorldCover tidak membedakan sawah dan tegalan. Periksa padanannya bila sebagian besar berupa sawah.	Cropland #%: WorldCover does not separate paddy fields from dry fields. Check the matching if most of it is paddy.	耕地 #%：WorldCover 不区分水田与旱地。若大部分为水田，请检查对应关系。	耕作地 #%：WorldCover は水田と畑を区別しません。大部分が水田なら対応付けを確認してください。
+Lahan terbangun #%: kepadatan permukiman tidak diketahui dari citra; periksa padanannya.	Built-up #%: settlement density is not known from imagery; check the matching.	建设用地 #%：影像无法得知居住密度，请检查对应关系。	市街地 #%：画像から住宅密度は分かりません。対応付けを確認してください。
+#% luas bertanah HSG ganda (muka air tanah dangkal) dan dihitung sebagai D (tidak didrainase). Ubah ke kelompok pertama bila lahan didrainase.	#% of the area has dual HSG (shallow water table) and is treated as D (undrained). Change to the first group if the land is drained.	#% 的面积为双重 HSG（浅地下水位），按 D（未排水）计算。若土地已排水，请改为第一个分组。	面積の #% は二重 HSG（浅い地下水位）で、D（排水なし）として扱っています。排水されている土地なら最初の群に変更してください。
+#% luas bertanah HSG ganda (muka air tanah dangkal) dan dihitung sebagai D (tidak didrainase). Ubah ke kelompok pertama bila lahan didrainase. Bila semuanya dianggap didrainase, CN AMC II = #.	#% of the area has dual HSG (shallow water table) and is treated as D (undrained). Change to the first group if the land is drained. If all of it is treated as drained, CN AMC II = #.	#% 的面积为双重 HSG（浅地下水位），按 D（未排水）计算。若土地已排水，请改为第一个分组。若全部视为已排水，CN AMC II = #。	面積の #% は二重 HSG（浅い地下水位）で、D（排水なし）として扱っています。排水されている土地なら最初の群に変更してください。すべて排水ありとすると CN AMC II = #。
+HYSOGs250m menggolongkan hampir seluruh DAS ini ke HSG C/D (umum di Indonesia karena tekstur liat pada SoilGrids). Tanah vulkanik berpori (andosol, regosol) di lapangan bisa termasuk A/B; bandingkan dengan peta tanah setempat bila ada.	HYSOGs250m classifies almost the whole catchment as HSG C/D (common in Indonesia because of clayey SoilGrids textures). Porous volcanic soils (andosols, regosols) may be A/B in the field; compare with a local soil map if available.	HYSOGs250m 将该流域几乎全部划为 HSG C/D（由于 SoilGrids 质地偏黏，这在印度尼西亚很常见）。多孔火山土（火山灰土、粗骨土）在实地可能属于 A/B；如有当地土壤图请加以对比。	HYSOGs250m はこの流域のほぼ全体を HSG C/D に分類しています（SoilGrids の粘土質の土性によりインドネシアでは一般的）。多孔質の火山性土壌（黒ボク土、レゴソル）は現地では A/B の場合があります。現地の土壌図があれば比較してください。
+Kelompok tanah global belum tersedia; dipakai jenis tanah unggahan Anda.	Global soil groups are not available; your uploaded soil map is used.	全球土壤分组不可用；使用您上传的土壤图。	全球土壌群が利用できないため、アップロードした土壌図を使います。
+Kelompok tanah global belum tersedia [data perlu dilengkapi]. Unggah peta jenis tanah di # agar CN dapat dihitung.	Global soil groups are not available [data to be completed]. Upload a soil map in # so the CN can be computed.	全球土壤分组不可用［数据待补充］。请在 # 上传土壤图以计算 CN。	全球土壌群が利用できません［データ要補完］。CN を算定するには # で土壌図をアップロードしてください。
+Tutupan lahan menggambarkan kondisi tahun #.	Land cover reflects conditions in #.	土地覆盖反映 # 年的状况。	土地被覆は # 年の状況を表します。
+# ubin tutupan lahan tidak tersedia (laut atau di luar cakupan).	# land cover tiles are unavailable (sea or outside coverage).	# 个土地覆盖瓦片不可用（海洋或超出覆盖范围）。	土地被覆タイル # 枚が利用できません（海域または範囲外）。
+Pemetaan kelas tutupan lahan × HSG ke CN (bisa diubah)	Matching of land cover × HSG classes to CN (editable)	土地覆盖 × HSG 类别与 CN 的对应（可修改）	土地被覆 × HSG 分類と CN の対応（変更可）
+Padanan bawaan mengikuti acuan TR-55. Ubah bila kondisi lapangan berbeda; CN dihitung ulang langsung.	Default matching follows TR-55. Change it if field conditions differ; the CN is recomputed immediately.	默认对应遵循 TR-55。若实地条件不同请修改；CN 会立即重新计算。	既定の対応は TR-55 に従います。現地条件が異なれば変更してください。CN はすぐに再計算されます。
+Padanan bawaan mengikuti acuan Indonesia (Modul # BTB #). Ubah bila kondisi lapangan berbeda; CN dihitung ulang langsung.	Default matching follows the Indonesian reference (BTB Module # #). Change it if field conditions differ; the CN is recomputed immediately.	默认对应遵循印度尼西亚标准（BTB 模块 # #）。若实地条件不同请修改；CN 会立即重新计算。	既定の対応はインドネシア基準（BTB モジュール # #）に従います。現地条件が異なれば変更してください。CN はすぐに再計算されます。
+Kelompok tanah (data)	Soil group (data)	土壤分组（数据）	土壌群（データ）
+HSG dipakai	HSG used	采用的 HSG	使用する HSG
+Kelas tutupan lahan	Land cover class	土地覆盖类别	土地被覆分類
+(pilih)	(choose)	（选择）	（選択）
+Abaikan	Ignore	忽略	無視
+Tercakup (%)	Covered (%)	覆盖（%）	被覆率（%）
+CN II terkoreksi lereng	Slope-corrected CN II	经坡度修正的 CN II	勾配補正 CN II
+CN = Σ(CNᵢ·Aᵢ)/ΣAᵢ dari # kombinasi tutupan lahan × HSG.	CN = Σ(CNᵢ·Aᵢ)/ΣAᵢ from # land cover × HSG combinations.	CN = Σ(CNᵢ·Aᵢ)/ΣAᵢ，来自 # 种土地覆盖 × HSG 组合。	CN = Σ(CNᵢ·Aᵢ)/ΣAᵢ（土地被覆 × HSG の組み合わせ # 通り）。
+Sumber data:	Data sources:	数据来源：	データ出典：
+Pakai CN # dan lapisan ini	Use CN # and these layers	使用 CN # 及这些图层	CN # とこれらのレイヤーを使用
+Hitung ulang	Recalculate	重新计算	再計算
+Tutup	Close	关闭	閉じる
+Mengunduh data…	Downloading data…	正在下载数据…	データをダウンロード中…
+Mengunduh tutupan lahan (#/#)…	Downloading land cover (#/#)…	正在下载土地覆盖（#/#）…	土地被覆をダウンロード中（#/#）…
+Mengunduh kelompok tanah (#/#)…	Downloading soil groups (#/#)…	正在下载土壤分组（#/#）…	土壌群をダウンロード中（#/#）…
+Memasang lapisan…	Installing layers…	正在加载图层…	レイヤーを設定中…
+Terpakai: CN = # dikirim ke Parameter DAS (tab #); lapisan tutupan lahan dan kelompok tanah terpasang.	Applied: CN = # sent to Catchment parameters (tab #); land cover and soil group layers installed.	已应用：CN = # 已发送到流域参数（第 # 步）；土地覆盖和土壤分组图层已加载。	適用済み：CN = # を流域パラメータ（タブ #）へ送り、土地被覆と土壌群のレイヤーを設定しました。
+Sebagian lapisan gagal terpasang; periksa kartu di bawah.	Some layers failed to install; check the card below.	部分图层加载失败；请检查下方卡片。	一部のレイヤーを設定できませんでした。下のカードを確認してください。
+Data sebelumnya dikembalikan.	Previous data restored.	已恢复之前的数据。	以前のデータに戻しました。
+Gagal:	Failed:	失败：	失敗：
+Batas DAS belum ada.	There is no catchment boundary yet.	尚无流域边界。	流域界がまだありません。
+DAS terlalu luas untuk dihitung di HP (kotak > #° × #°).	The catchment is too large to compute on a phone (box > #° × #°).	流域过大，无法在手机上计算（范围 > #° × #°）。	流域が大きすぎてスマートフォンでは計算できません（範囲 > #° × #°）。
+Data tutupan lahan tidak tersedia untuk lokasi ini (cakupan: Indonesia).	Land cover data are not available for this location (coverage: Indonesia).	此位置无土地覆盖数据（覆盖范围：印度尼西亚）。	この場所の土地被覆データはありません（範囲：インドネシア）。
+geografis (WGS84)	geographic (WGS84)	地理坐标（WGS84）	地理座標（WGS84）
+Pohon / hutan (WorldCover 10)	Tree cover / forest (WorldCover 10)	树木 / 森林（WorldCover 10）	樹木 / 森林（WorldCover 10）
+Semak belukar (WorldCover 20)	Shrubland (WorldCover 20)	灌木地（WorldCover 20）	低木地（WorldCover 20）
+Padang rumput (WorldCover 30)	Grassland (WorldCover 30)	草地（WorldCover 30）	草地（WorldCover 30）
+Lahan pertanian (WorldCover 40)	Cropland (WorldCover 40)	耕地（WorldCover 40）	耕作地（WorldCover 40）
+Lahan terbangun (WorldCover 50)	Built-up (WorldCover 50)	建设用地（WorldCover 50）	市街地（WorldCover 50）
+Lahan terbuka / vegetasi jarang (WorldCover 60)	Bare / sparse vegetation (WorldCover 60)	裸地 / 稀疏植被（WorldCover 60）	裸地 / 疎らな植生（WorldCover 60）
+Salju dan es (WorldCover 70)	Snow and ice (WorldCover 70)	冰雪（WorldCover 70）	雪氷（WorldCover 70）
+Badan air permanen (WorldCover 80)	Permanent water bodies (WorldCover 80)	永久水体（WorldCover 80）	恒常的な水域（WorldCover 80）
+Lahan basah herba (WorldCover 90)	Herbaceous wetland (WorldCover 90)	草本湿地（WorldCover 90）	草本湿地（WorldCover 90）
+Mangrove (WorldCover 95)	Mangroves (WorldCover 95)	红树林（WorldCover 95）	マングローブ（WorldCover 95）
+Lumut dan lichen (WorldCover 100)	Moss and lichen (WorldCover 100)	苔藓和地衣（WorldCover 100）	コケと地衣類（WorldCover 100）
+HSG A/D (muka air tanah dangkal)	HSG A/D (shallow water table)	HSG A/D（浅地下水位）	HSG A/D（浅い地下水位）
+HSG B/D (muka air tanah dangkal)	HSG B/D (shallow water table)	HSG B/D（浅地下水位）	HSG B/D（浅い地下水位）
+HSG C/D (muka air tanah dangkal)	HSG C/D (shallow water table)	HSG C/D（浅地下水位）	HSG C/D（浅い地下水位）
+HSG D/D (muka air tanah dangkal)	HSG D/D (shallow water table)	HSG D/D（浅地下水位）	HSG D/D（浅い地下水位）
+// Peta CN (lapisan raster di Plotting peta dan Peta DAS)
+CN AMC II (#–#; skala #–#)	CN AMC II (#–#; scale #–#)	CN AMC II（#–#；色阶 #–#）	CN AMC II（#–#、スケール #–#）
+CN AMC II terkoreksi lereng (#–#; skala #–#)	Slope-corrected CN AMC II (#–#; scale #–#)	经坡度修正的 CN AMC II（#–#；色阶 #–#）	勾配補正 CN AMC II（#–#、スケール #–#）

@@ -1,0 +1,46 @@
+// Pagar uji (npm test): menyalakan server statis www/ di port 8790, lalu menjalankan uji angka dan rumus
+// yang tidak butuh akun Firebase atau internet. Keluar dengan kode 1 bila ada satu saja yang gagal.
+//   npm test                          semua uji pagar
+//   npm test -- uji_angka_kunci       hanya uji yang disebut
+// Uji tampilan dan uji yang butuh emulator Firebase tetap dijalankan terpisah (lihat README bagian Uji).
+const http=require('http'),fs=require('fs'),path=require('path'),{spawn}=require('child_process');
+const AKAR=path.join(__dirname,'..','..'),WWW=path.join(AKAR,'www'),PORT=8790;
+const PAGAR=[
+ 'uji_angka_kunci',        // angka hasil data contoh Way Apu sama persis dengan tools/uji/acuan/angka-kunci.json
+ 'uji_rumus_lanjut',       // statistik, uji data, GEV/LP3, PMP, ARF, Clark/Snyder, koreksi bias vs acuan independen
+ 'uji_hitung_acuan',       // frekuensi, tc, SCS-CN, HSS SCS/Snyder/ITB/Nakayasu, konvolusi, volume
+ 'uji_statistik_gama',     // HSS Gama I vs contoh hitungan acuan
+ 'uji_statistik_lanjutan', // AD, PPCC, L-moment, ML, MGBT vs lmoments3/scipy
+ 'uji_arf_kala_ulang',     // ARF per kala ulang
+ 'uji_sub_das',            // parameter HSS per sub-DAS, Muskingum
+ 'uji_profil_sungai',      // elevasi outlet dan profil sungai mengikuti batas otomatis 3.1; Qp tetap sampai Kirim ditekan
+ 'uji_ikut_berubah',       // Qp ikut setiap isian yang berubah, sama di tab 5, kartu sub-DAS, HEC-HMS; peringatan jarak alur
+ 'uji_skenario',           // skenario otomatis
+ 'uji_buka_pekerjaan',     // isian sub-DAS pulih sama saat pekerjaan dibuka, tidak ada kartu yang menggambar ulang terus-menerus
+ 'uji_debit_andalan',      // Mock, NRECA, Q80/Q90
+ 'uji_musim',              // perkiraan debit musim BMKG
+ 'uji_keruntuhan',         // keruntuhan bendungan vs HEC TD-39, Wahl (2004), dan solusi analitik
+ 'uji_kepekaan',           // kepekaan CN dan lag: dasar = Qp tab 5, skenario = tab 5 dengan isian diubah, hitungan terpisah
+ 'uji_pembanding',         // mesin cara HEC-HMS vs HEC-HMS asli
+];
+const MIME={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.mjs':'application/javascript; charset=utf-8',
+ '.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.txt':'text/plain; charset=utf-8','.png':'image/png',
+ '.svg':'image/svg+xml','.ico':'image/x-icon','.webmanifest':'application/manifest+json','.wasm':'application/wasm','.bin':'application/octet-stream'};
+function server(){return new Promise((ok,no)=>{const s=http.createServer((q,r)=>{
+  let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';const f=path.join(WWW,path.normalize(p));
+  if(!f.startsWith(WWW)){r.writeHead(403);return r.end()}
+  fs.readFile(f,(e,b)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'Content-Type':MIME[path.extname(f)]||'application/octet-stream','Cache-Control':'no-store'});r.end(b)})});
+ s.once('error',e=>e.code==='EADDRINUSE'?ok(null):no(e));s.listen(PORT,'127.0.0.1',()=>ok(s))})}
+function jalankan(n){return new Promise(ok=>{const t0=Date.now();const p=spawn(process.execPath,[path.join(__dirname,n+'.js')],{cwd:AKAR,stdio:['ignore','pipe','pipe']});
+ let out='';p.stdout.on('data',d=>out+=d);p.stderr.on('data',d=>out+=d);
+ p.on('close',kode=>{const baris=out.trim().split('\n').filter(x=>x.trim()&&!/^\[agent-proxy\]|^- |^If |^Use the/.test(x));
+  ok({n,kode,detik:Math.round((Date.now()-t0)/1000),ringkas:baris.slice(-1)[0]||'',gagal:baris.filter(x=>/✗/.test(x)),ekor:baris.slice(-15)})})})}
+(async()=>{fs.mkdirSync((require('./folder').TMP+'/pt'),{recursive:true});
+ const pilih=process.argv.slice(2).map(x=>x.replace(/\.js$/,'')),daftar=pilih.length?pilih:PAGAR;
+ const s=await server();console.log(s?`Server www/ di http://127.0.0.1:${PORT}`:`Port ${PORT} sudah dipakai, memakai server yang ada`);
+ const hasil=[];for(const n of daftar){process.stdout.write(`▶ ${n} … `);const h=await jalankan(n);hasil.push(h);
+  console.log(`${h.kode===0?'LULUS':'GAGAL'} (${h.detik} dtk) ${h.ringkas.trim()}`);
+  if(h.kode!==0){(h.gagal.length?h.gagal:h.ekor).slice(0,15).forEach(x=>console.log('    '+x.trim()))}}
+ if(s)s.close();const g=hasil.filter(h=>h.kode!==0);
+ console.log(`\nPagar uji: ${hasil.length-g.length} dari ${hasil.length} lulus`+(g.length?`; gagal: ${g.map(h=>h.n).join(', ')}`:''));
+ process.exit(g.length?1:0)})();

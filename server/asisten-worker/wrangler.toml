@@ -1,0 +1,42 @@
+name = "asisten-hidrologi"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+FIREBASE_PROJECT_ID = "aplikasi-hidrologi"
+# Penyedia AI:
+#   "gemini"     = uji coba gratis, Gemini Flash (perlu GEMINI_API_KEY gratis dari aistudio.google.com);
+#                  bila kuota Gemini habis, otomatis pindah ke Workers AI
+#   "workers-ai" = uji coba gratis, tanpa kunci API
+#   "claude"     = Claude (perlu ANTHROPIC_API_KEY, berbayar, setelah ada donatur)
+#   "hostlinku"  = HostLinku, format OpenAI (perlu HOSTLINKU_API_KEY, berbayar dari reseller)
+# Boleh berupa urutan dipisah koma: dicoba dari kiri; bila gagal/saldo habis pindah ke berikutnya.
+# Selama HOSTLINKU_API_KEY belum diisi, hostlinku dilewati (server tetap memakai Gemini seperti sebelumnya).
+PENYEDIA = "hostlinku,gemini,workers-ai"
+# HostLinku (format OpenAI). Ganti di sini bila reseller mengubah alamat atau nama model.
+HOSTLINKU_BASE_URL = "https://api.hostlinku.com/v1"
+MODEL_HOSTLINKU = "deepseek-v4-1-flash-hyper"
+# Model Gemini paket gratis. Batas harian paket gratis dilihat di Google AI Studio.
+MODEL_GEMINI = "gemini-3.8-flash"
+# Model gratis Workers AI (cadangan). Gemma 4 26B: kira-kira 27 Neuron per pertanyaan pendek, jadi jatah 10.000 Neuron/hari cukup untuk kira-kira 300 pertanyaan (semua pengguna).
+MODEL_GRATIS = "@cf/google/gemma-4-26b-a4b-it"
+# Model Claude (dipakai bila PENYEDIA = "claude"). Harga per 1 juta token (Des 2026): claude-opus-5-5 $4/$20, claude-sonnet-5-5 $2/$10, claude-haiku-5-5 $0,10/$0,50.
+MODEL = "claude-haiku-5-5"
+# Batas pertanyaan per akun per hari (menjaga biaya dari donatur)
+KUOTA_HARIAN = "20"
+
+# Penyimpanan hitungan kuota harian. Buat dulu: npx wrangler kv namespace create KUOTA
+# lalu ganti id di bawah dengan id yang muncul.
+[[kv_namespaces]]
+binding = "KUOTA"
+id = "GANTI_DENGAN_ID_KV"
+
+# Workers AI (gratis 10.000 Neuron/hari, tanpa kunci API)
+[ai]
+binding = "AI"
+
+# Kunci API TIDAK ditulis di berkas ini. Simpan sebagai rahasia:
+#   npx wrangler secret put GEMINI_API_KEY      (untuk "gemini")
+#   npx wrangler secret put ANTHROPIC_API_KEY   (untuk "claude")
+#   HOSTLINKU_API_KEY: ditempel di dasbor Cloudflare (Settings > Variables and Secrets), tipe Secret

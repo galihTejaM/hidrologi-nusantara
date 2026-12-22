@@ -1,0 +1,51 @@
+Cek kewajaran hidrograf	Hydrograph plausibility check	洪水过程线合理性检查	ハイドログラフの妥当性チェック
+Pemeriksaan cepat sebelum hasil dipakai: kecepatan aliran, langkah waktu hitungan, keseimbangan volume, dan urutan debit Q100 terhadap PMF.	Quick checks before using the results: flow velocity, computation time step, volume balance, and the order of Q100 versus PMF.	使用结果前的快速检查：流速、计算时间步长、水量平衡，以及 Q100 与 PMF 的大小顺序。	結果を使う前の簡易チェック：流速、計算時間ステップ、体積収支、Q100 と PMF の大小関係。
+# butir perlu ditinjau.	# items need review.	# 项需要复核。	# 項目の見直しが必要です。
+Semua butir wajar.	All items are plausible.	所有项目均合理。	すべての項目が妥当です。
+Butir	Item	项目	項目
+Batas	Limit	界限	基準
+Kecepatan rata-rata V = L/tc	Mean velocity V = L/tc	平均流速 V = L/tc	平均流速 V = L/tc
+wajar ✓	plausible ✓	合理 ✓	妥当 ✓
+lambat !	slow !	偏慢 !	遅い !
+cepat !	fast !	偏快 !	速い !
+≥ # jam	≥ # h	≥ # 小时	≥ # 時間
+terpenuhi ✓	met ✓	满足 ✓	適合 ✓
+Δt terlalu kasar !	Δt too coarse !	Δt 过粗 !	Δt が粗すぎる !
+seimbang ✓	balanced ✓	平衡 ✓	収支一致 ✓
+tidak seimbang !	not balanced !	不平衡 !	収支不一致 !
+naik	increasing	递增	増加
+berurutan ✓	in order ✓	顺序正确 ✓	順序どおり ✓
+tidak berurutan !	out of order !	顺序错误 !	順序が逆 !
+V = L/tc memakai panjang sungai utama dan waktu konsentrasi	V = L/tc uses the main river length and time of concentration	V = L/tc 采用主河道长度和汇流时间	V = L/tc は本川長と到達時間を使用
+Kecepatan sungai alami lazimnya #–# m/s; di luar itu periksa L, kemiringan, dan rumus tc.	Natural river velocities are usually #–# m/s; outside this range check L, slope and the tc formula.	天然河流流速通常为 #–# m/s；超出此范围请检查 L、坡度和 tc 公式。	自然河川の流速は通常 #–# m/s。範囲外なら L、勾配、tc の式を確認。
+Langkah waktu hitungan aplikasi # jam; HEC-HMS dan NRCS menyarankan Δt ≤ # × lag agar puncak tidak terpotong (lag SCS = #·tc, Snyder tp, ITB TL, Nakayasu tg).	The app computes with a # h time step; HEC-HMS and NRCS recommend Δt ≤ # × lag so the peak is not clipped (SCS lag = #·tc, Snyder tp, ITB TL, Nakayasu tg).	本应用计算时间步长为 # 小时；HEC-HMS 和 NRCS 建议 Δt ≤ # × 滞时，以免削平洪峰（SCS 滞时 = #·tc，Snyder tp，ITB TL，Nakayasu tg）。	アプリの計算時間ステップは # 時間。ピークが削られないよう HEC-HMS と NRCS は Δt ≤ # × 遅れ時間を推奨（SCS 遅れ = #·tc、Snyder tp、ITB TL、Nakayasu tg）。
+Volume limpasan langsung = luas hidrograf di atas aliran dasar, harus sama dengan hujan efektif × luas DAS.	Direct runoff volume = hydrograph area above baseflow; it must equal effective rainfall × catchment area.	直接径流量 = 基流以上的过程线面积，应等于有效降雨 × 流域面积。	直接流出量 = 基底流量より上のハイドログラフ面積で、有効雨量 × 流域面積と一致すべき。
+Q # PMF di bawah Q100 menandakan hujan PMP, ARF, atau CN PMF tidak konsisten dengan hujan rencana.	Q # PMF below Q100 indicates that the PMP rainfall, ARF or PMF CN is inconsistent with the design rainfall.	Q # PMF 低于 Q100 说明 PMP 降雨、ARF 或 PMF CN 与设计降雨不一致。	Q # PMF が Q100 を下回る場合、PMP 雨量・ARF・PMF の CN が計画雨量と整合していません。
+Jenis data debit	Discharge data type	流量资料类型	流量データの種類
+Debit puncak sesaat (AWLR jam-jaman)	Instantaneous peak discharge (hourly AWLR)	瞬时洪峰流量（逐时水位站）	瞬間ピーク流量（毎時 AWLR）
+Debit rata-rata harian maksimum	Maximum daily mean discharge	最大日平均流量	最大日平均流量
+Data harian dibandingkan dengan rata-rata # jam terbesar hidrograf HSS (puncak sesaat selalu lebih besar dari rata-rata harian).	Daily data are compared with the largest #-hour mean of the unit hydrograph flood (an instantaneous peak is always larger than the daily mean).	日资料与单位线洪水过程的最大 # 小时平均值比较（瞬时洪峰总是大于日平均值）。	日データは単位図洪水の最大 # 時間平均と比較します（瞬間ピークは常に日平均より大きい）。
+Angka dalam kurung = rasio Qp HSS terhadap debit teramati pada kala ulang yang sama. Rasio jauh dari # berarti parameter HSS (CN, tc, Ct, Cp) atau hujan rencana perlu ditinjau, misalnya lewat kalibrasi di atas. Rumus distribusi sama dengan tab #.	Numbers in brackets = ratio of unit hydrograph Qp to observed discharge at the same return period. A ratio far from # means the unit hydrograph parameters (CN, tc, Ct, Cp) or design rainfall need review, e.g. through the calibration above. Distribution formulas are the same as in tab #.	括号内数字 = 单位线 Qp 与同一重现期实测流量之比。比值远离 # 说明单位线参数（CN、tc、Ct、Cp）或设计降雨需要复核，例如通过上方的率定。分布公式与第 # 页相同。	括弧内 = 同じ再現期間での単位図 Qp と観測流量の比。# から大きく離れる場合は単位図パラメータ（CN、tc、Ct、Cp）または計画雨量を、上の校正などで見直してください。分布式はタブ # と同じです。
+data debit maksimum tahunan	annual maximum discharge data	年最大流量资料	年最大流量データ
+distribusi terbaik (Δ maks terkecil yang lolos uji)	best distribution (smallest Δmax that passes the tests)	最佳分布（通过检验且 Δmax 最小）	最良の分布（検定合格で Δmax 最小）
+Debit rencana semua distribusi	Design discharge of all distributions	所有分布的设计流量	全分布の計画流量
+Δt # jam ≤ # × lag HSS SCS (# jam)	Δt # h ≤ # × lag of SCS UH (# h)	Δt # 小时 ≤ # × SCS 单位线滞时（# 小时）	Δt # 時間 ≤ # × SCS 単位図の遅れ時間（# 時間）
+Volume limpasan langsung Q100 HSS SCS ÷ (Pe·A)	Direct runoff volume Q100 SCS UH ÷ (Pe·A)	Q100 SCS 单位线直接径流量 ÷ (Pe·A)	Q100 SCS 単位図の直接流出量 ÷ (Pe·A)
+Urutan Q100 < Q # PMF < QPMF, HSS SCS	Order Q100 < Q # PMF < QPMF, SCS UH	顺序 Q100 < Q # PMF < QPMF，SCS 单位线	順序 Q100 < Q # PMF < QPMF、SCS 単位図
+Q # jam SCS (rasio)	#-h Q SCS (ratio)	# 小时 Q SCS（比值）	# 時間 Q SCS（比）
+Δt # jam ≤ # × lag HSS Snyder (# jam)	Δt # h ≤ # × lag of Snyder UH (# h)	Δt # 小时 ≤ # × Snyder 单位线滞时（# 小时）	Δt # 時間 ≤ # × Snyder 単位図の遅れ時間（# 時間）
+Volume limpasan langsung Q100 HSS Snyder ÷ (Pe·A)	Direct runoff volume Q100 Snyder UH ÷ (Pe·A)	Q100 Snyder 单位线直接径流量 ÷ (Pe·A)	Q100 Snyder 単位図の直接流出量 ÷ (Pe·A)
+Urutan Q100 < Q # PMF < QPMF, HSS Snyder	Order Q100 < Q # PMF < QPMF, Snyder UH	顺序 Q100 < Q # PMF < QPMF，Snyder 单位线	順序 Q100 < Q # PMF < QPMF、Snyder 単位図
+Q # jam Snyder (rasio)	#-h Q Snyder (ratio)	# 小时 Q Snyder（比值）	# 時間 Q Snyder（比）
+Δt # jam ≤ # × lag HSS ITB-1 (# jam)	Δt # h ≤ # × lag of ITB-1 UH (# h)	Δt # 小时 ≤ # × ITB-1 单位线滞时（# 小时）	Δt # 時間 ≤ # × ITB-1 単位図の遅れ時間（# 時間）
+Volume limpasan langsung Q100 HSS ITB-1 ÷ (Pe·A)	Direct runoff volume Q100 ITB-1 UH ÷ (Pe·A)	Q100 ITB-1 单位线直接径流量 ÷ (Pe·A)	Q100 ITB-1 単位図の直接流出量 ÷ (Pe·A)
+Urutan Q100 < Q # PMF < QPMF, HSS ITB-1	Order Q100 < Q # PMF < QPMF, ITB-1 UH	顺序 Q100 < Q # PMF < QPMF，ITB-1 单位线	順序 Q100 < Q # PMF < QPMF、ITB-1 単位図
+Q # jam ITB-1 (rasio)	#-h Q ITB-1 (ratio)	# 小时 Q ITB-1（比值）	# 時間 Q ITB-1（比）
+Δt # jam ≤ # × lag HSS ITB-2 (# jam)	Δt # h ≤ # × lag of ITB-2 UH (# h)	Δt # 小时 ≤ # × ITB-2 单位线滞时（# 小时）	Δt # 時間 ≤ # × ITB-2 単位図の遅れ時間（# 時間）
+Volume limpasan langsung Q100 HSS ITB-2 ÷ (Pe·A)	Direct runoff volume Q100 ITB-2 UH ÷ (Pe·A)	Q100 ITB-2 单位线直接径流量 ÷ (Pe·A)	Q100 ITB-2 単位図の直接流出量 ÷ (Pe·A)
+Urutan Q100 < Q # PMF < QPMF, HSS ITB-2	Order Q100 < Q # PMF < QPMF, ITB-2 UH	顺序 Q100 < Q # PMF < QPMF，ITB-2 单位线	順序 Q100 < Q # PMF < QPMF、ITB-2 単位図
+Q # jam ITB-2 (rasio)	#-h Q ITB-2 (ratio)	# 小时 Q ITB-2（比值）	# 時間 Q ITB-2（比）
+Δt # jam ≤ # × lag HSS Nakayasu (# jam)	Δt # h ≤ # × lag of Nakayasu UH (# h)	Δt # 小时 ≤ # × Nakayasu 单位线滞时（# 小时）	Δt # 時間 ≤ # × Nakayasu 単位図の遅れ時間（# 時間）
+Volume limpasan langsung Q100 HSS Nakayasu ÷ (Pe·A)	Direct runoff volume Q100 Nakayasu UH ÷ (Pe·A)	Q100 Nakayasu 单位线直接径流量 ÷ (Pe·A)	Q100 Nakayasu 単位図の直接流出量 ÷ (Pe·A)
+Urutan Q100 < Q # PMF < QPMF, HSS Nakayasu	Order Q100 < Q # PMF < QPMF, Nakayasu UH	顺序 Q100 < Q # PMF < QPMF，Nakayasu 单位线	順序 Q100 < Q # PMF < QPMF、Nakayasu 単位図
+Q # jam Nakayasu (rasio)	#-h Q Nakayasu (ratio)	# 小时 Q Nakayasu（比值）	# 時間 Q Nakayasu（比）

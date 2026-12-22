@@ -1,0 +1,266 @@
+# AGENTS.md: Hidrologi Nusantara
+
+Panduan untuk agen AI (Codex, Cursor, Gemini CLI, Claude Code, Copilot, dll.) dan pengembang baru.
+Baca berkas ini dulu, lalu buka hanya berkas yang relevan dengan tugas (hemat token; berkas besar seperti `laporan-analisa.js` 109 KB jangan dibaca utuh).
+Ditulis dari isi branch `apk-android` per 21 Des 2026 (commit ec19f39). Hal yang belum pasti ditandai **[perlu dicek]**.
+
+---
+
+## 1. Ringkasan proyek
+
+- **Nama aplikasi:** Hidrologi Nusantara, subjudul "Analisa Hujan dan Banjir". Paket Android `id.hidrologi.analisa`.
+- **Tujuan:** analisa hidrologi yang mudah dan akurat untuk **DAS mana pun di Indonesia**: hujan satelit GPM IMERG, koreksi bias,
+  hujan rencana, hidrograf banjir (HSS SCS, Snyder, ITB, Nakayasu, Gama I, GIUH), sub-DAS + Muskingum, penelusuran waduk,
+  debit andalan. Acuan: SNI 2415:2016, Modul Balai Teknik Bendungan 2022, padanan HEC-HMS 4.14.
+- **Pengguna:** mahasiswa sampai lansia, sebagian besar memakai HP Android. Pemilik/penyusun: engineer hidrologi, berkomunikasi dalam Bahasa Indonesia.
+- **Bentuk:** satu sumber web (`www/`) dipakai untuk APK (Capacitor) dan website https://aplikasi-hidrologi.web.app (Firebase Hosting).
+- **Data contoh:** DAS Way Apu (Pulau Buru, Maluku), menjadi acuan uji angka.
+- **Sifat:** gratis dan non-komersial. Semua layanan harus paket gratis (Firebase Spark, Cloudflare Workers gratis).
+- **Bahasa tampilan:** Indonesia (bawaan), English, 中文, 日本語.
+
+## 2. Peta struktur
+
+```
+www/                 aplikasi web (satu sumber APK + website)
+  index.html         memuat ±84 <script> berurutan (urutan penting, banyak fungsi global)
+  css/               app.css (dasar), desktop.css (≥1100 px), rapi.css (tampilan bersih, html.rapi, dimuat terakhir),
+                     bersama.css, asisten.css
+  js/ (dulu app-01..18, nama baru tahap C)  urutan muat: inti-dasar.js (noJ, tpPat, hyCalc, chart(), CHO, PG) → uji-data-arf.js
+                     (uji data, ARF, PMP) → frekuensi.js (HM, distribusi, computeR) → koreksi-bias.js (RAW→GPMALL, koreksi bias,
+                     QM, generator) → fungsi per bab: peta-das.js, plotting-peta.js, cn-tanah.js, laporan-analisa.js (rpBuild0,
+                     rpDocx), peta-gis.js (Leaflet, KMZ, DEM, rivNet, pgRender), readme.js, hidrograf.js (hyHtml, qAll, tc, calc)
+                     → inti.js (54 KB: status let/const, HUB impor, perintah saat-buka, pendengar kejadian; urutan asli);
+                     kartu-ringkas.js = FORD (urutan subbab), ccNilai; hujan-jam-jaman.js; kalibrasi-waduk.js; selang-kepercayaan.js
+                     (bootstrap + tombol Qb Gama); sensitivitas-subdas.js = sub-DAS (sbRows, sdRun, sdDesain); idf-rasional.js;
+                     ketersediaan-air.js (ET0, Mock); uji-acuan.js = benchRun (Validasi rumus); pemilihan-hss.js; durasi-hujan.js
+                     (durKritis); tanda-saran.js; saran-distribusi.js; bilah-tab5.js; laporan-perhitungan.js = laporan Word/PDF
+  js/<fitur>.js      modul fitur (pola window.HidroXxx):
+                     cloud.js (login, sinkron Firestore, kunci layar, natPlug), project.js (HidroProyek simpan/pulihkan),
+                     form-proyek.js, kosong.js (Pekerjaan kosong), tahan.js (tahan gambar ulang saat pulihkan),
+                     bersama.js / publik.js / ruang.js / pesan.js / admin.js (kerja bersama, publikasi, chat, admin),
+                     i18n.js (T(), ISTILAH), i18n-dom.js (penerjemah DOM bab analisa), i18n-*.js (kamus per modul),
+                     fitur.js (slide Pembaruan fitur), kenal.js (pengenalan), ui.js, tema.js, indikator.js, ringkas.js,
+                     tabel.js, alat-grafik.js, globe.js (Peta DAS 2D/3D MapLibre), delineasi.js (batas DAS otomatis D8), profil-sungai.js (elevasi outlet + garis profil halus),
+                     cn-otomatis.js, giuh.js, gama.js, sni2415.js, bendungan.js, musim.js, hec-hms.js, hms-mesin.js
+                     (mesin cara HEC-HMS, tanpa DOM), pembanding.js, skenario.js, statistik-lanjutan.js, cek-hidrograf.js,
+                     excel-analisa.js (Excel berumus hidup), asisten*.js + ai-melayang.js + pemandu.js (Asisten AI),
+                     cuaca.js, updater.js (cek version.json), firebase-config.js (kunci publik Firebase/App Check)
+  data/              wayapu.js (data contoh, ±800 KB), i18n-analisa.js (DIBANGUN dari TSV, jangan diedit tangan),
+                     zom-pmh.json, desa.txt, wilayah-nama.txt
+  lib/               pustaka dibundel (jalan offline): Firebase, Leaflet, MapLibre (malas), SheetJS (diganti 0.20.3 di CI),
+                     ExcelJS (malas)
+  img/               ikon tombol halaman masuk
+  version.json       placeholder lokal; versi asli ditulis workflow
+android/             proyek Capacitor (kunci tanda tangan APK hanya di Secret KUNCI_APK, tidak boleh masuk repo; SHA-1 24:58:B7…5A:FD harus tetap)
+assets/              sumber ikon dan splash (@capacitor/assets)
+cn-data/             ubin 1°×1° tutupan lahan (ESA WorldCover) + HSG (HYSOGs250m) untuk CN otomatis; hanya di Hosting, tidak masuk APK
+server/asisten-worker/  Cloudflare Worker perantara Asisten AI (kunci API hanya rahasia Worker)
+tools/               uji dan pembangun:
+  uji/               uji_*.js (105 uji Playwright/Node, lihat §3, §6), jalankan_uji.js (npm test), acuan/angka-kunci.json,
+                     folder.js (folder kerja uji: UJI_TMP, bawaan /tmp), banding_hasil.js, lewati_pengenalan.js (prapemuat uji puppeteer lama)
+  ukur/              ukur kinerja (CPU diperlambat), ukur_buka_pekerjaan.js, ukur_penyimpanan.js
+  bangun/            buat_manifest.js (checksum aset, dipakai CI), cap_versi.js (nomor versi ke meta versi-aplikasi di index.html, dipakai CI), buat_desa.md (asal www/data/desa.txt)
+  i18n/              analisa_NN*.tsv (±49 berkas) + bangun_kamus.js → www/data/i18n-analisa.js
+  excel/             uji Excel berumus (LibreOffice headless untuk hitung ulang)
+  hec-hms/           uji mesin vs HEC-HMS 4.14 asli (uji_mesin.js, jalan_wayapu.py)
+  cn-data/           bangun_cn_data.py;  zom/: data ZOM BMKG
+firestore.rules      aturan keamanan Firestore
+firebase.json, .firebaserc   Hosting (folder `hosting/` dibuat CI), header cache/CORS, port emulator (auth 9099, firestore 8080)
+capacitor.config.json        appId, webDir www, plugin SocialLogin (Google)
+.github/workflows/   apk.yml (APK + website + rules), cn-data.yml (ubin HSG, secret EARTHDATA_TOKEN),
+                     asisten-worker.yml (pasang Worker, secret CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID)
+```
+
+### Firestore (ringkas)
+`users/{uid}` (profil; `wa` privat) + `users/{uid}/projects/*` (Pekerjaan, dipecah chunk), `tim/{id}` (kerja bersama 2–4 orang,
+giliran edit 5 menit) + `data/isi`, `berkas/*`, `pesan/*`; `undangan/{KODE}`; `publik/{uid}_{id}` + `detail/isi`, `reaksi`, `komentar`;
+`ruang/` (chat umum); `dm/{uidA}_{uidB}`; `profilPublik/{uid}`; `admin/{uid}` (dibuat manual di Console); `blokir/{uid}`.
+
+### Build dan rilis (`.github/workflows/apk.yml`)
+1. Jalan pada **push ke cabang mana pun**: `npm ci` → pasang SheetJS 0.20.3 dari cdn.sheetjs.com (npm 0.18.5 kena CVE) →
+   tulis `www/version.json` → `tools/bangun/buat_manifest.js` → `npx cap sync android` → `./gradlew assembleRelease` (gagal bila debuggable).
+2. Nomor build = nomor run + 370 (melanjutkan repo lama). Versi `0.M.P` dari nomor build: M = run/100 + 1, P = run % 100. Nama berkas `hidrologi-nusantara-ver0.M.P.apk`. versionCode = nomor build.
+3. Repo ini publik: APK percobaan hanya menjadi artefak build 3 hari, tidak pernah menjadi rilis.
+4. **Hanya `apk-android` / `main`**: APK ke repo publik `galihTejaM/analisa-hidrologi-rilis` (secret `RILIS_TOKEN`, simpan 5 rilis),
+   deploy website resmi + `version.json` (berisi url APK; dibaca pemberi tahu pembaruan di APK) + coba deploy `firestore:rules`.
+5. Cabang lain (PR): hanya website **pratinjau 14 hari** (alamat di Summary Actions). Tidak boleh terbit ke rilis publik.
+6. Deploy rules otomatis biasanya **gagal izin** (akun layanan hanya punya izin Hosting): setiap perubahan `firestore.rules`
+   harus **ditempel manual** oleh pemilik di Firebase Console > Firestore > Rules. Sebutkan ini di laporan PR.
+7. APK tidak boleh di Hosting (Spark melarang executable); APK diunduh dari rilis GitHub.
+
+## 3. Perintah penting
+
+```bash
+npm ci                                   # dependensi Capacitor
+npx http-server www -p 8790 -s           # server lokal (atau: python3 -m http.server 8790 -d www)
+node tools/uji/uji_<nama>.js             # satu uji (Playwright, butuh server di 8790)
+npm test                                 # pagar uji: 16 uji angka/rumus (wajib lulus)
+node tools/uji/uji_rumus_lanjut.js       # rumus vs acuan independen (334 cek)
+node tools/uji/uji_subtab_subdas.js      # memeriksa angka kunci Qp Way Apu (518,9 / 636,7)
+node tools/i18n/bangun_kamus.js          # bangun ulang www/data/i18n-analisa.js setelah ubah TSV
+node tools/ukur/ukur_kinerja_hp.js       # ukur kinerja dengan CPU diperlambat
+npx -y firebase-tools@latest emulators:start --only firestore,auth --project demo-hidro   # untuk uji akun/cloud (butuh Java)
+npx cap sync android && (cd android && ./gradlew assembleRelease)                       # build APK lokal (biasanya cukup lewat CI)
+```
+- **Pagar uji `npm test`** (`tools/uji/jalankan_uji.js`): menyalakan server `www/` sendiri lalu menjalankan 16 uji angka dan rumus tanpa akun
+  dan internet (±7 menit); juga otomatis di GitHub Actions (`.github/workflows/uji.yml`) pada setiap push dan PR. Wajib lulus sebelum digabung.
+  Satu uji saja: `npm test -- uji_angka_kunci`. `tools/uji/uji_angka_kunci.js` mencocokkan 58 besaran × 4 kondisi data contoh Way Apu dengan
+  `tools/uji/acuan/angka-kunci.json` (toleransi relatif 1e-9); acuan hanya diperbarui (`--perbarui`) bila rumus sengaja diubah dengan persetujuan pengguna.
+  Folder kerja uji (tangkapan layar, unduhan) = `UJI_TMP`, bawaan `/tmp`. Uji tampilan dan uji emulator tidak termasuk pagar: jalankan sendiri yang terkait perubahan.
+- Uji emulator mengganti `js/firebase-config.js` lewat `route` dengan `projectId:"demo-hidro", emulator:true` (contoh: `tools/uji/uji_alur_inti.js`).
+  Dependensi uji tambahan bila perlu: `npm i axe-core @firebase/rules-unit-testing firebase` di folder terpisah lalu `NODE_PATH`.
+- `uji_xss_lanjut.js` menghapus semua akun/dokumen emulator: jangan jalankan paralel dengan uji lain.
+- Beberapa uji lama sudah gagal sebelum perubahan terbaru (mis. `uji_giuh`, `uji_saran_tab4`, 1 butir `uji_sajian`); `uji_tampilan_bersih` kadang gagal acak "4.5" (ulangi).
+  Laporkan sebagai "sudah gagal sebelumnya", jangan diubah agar lulus.
+
+## 4. ATURAN PEKERJAAN UPDATE APLIKASI (wajib, berlaku untuk semua pekerjaan baru)
+
+### A. Alur kerja
+1. Perubahan tampilan atau fitur baru: kirim rencana singkat (maks 10 baris, bahasa sederhana, satu rekomendasi) dan tunggu persetujuan pengguna sebelum menulis kode.
+2. Satu PR untuk satu tujuan, berbasis branch `apk-android`. Jangan menggabungkan (merge) tanpa kata "gabung" dari pengguna.
+3. Sebelum digabung: selaraskan dengan PR lain yang sudah masuk, jalankan ulang uji, pastikan build APK lulus.
+4. Build percobaan dari PR yang belum digabung tidak boleh terbit ke rilis publik APK.
+
+### B. Akurasi hidrologi
+1. Angka hasil analisa tidak boleh berubah tanpa persetujuan pengguna. Buktikan dengan uji banding sebelum dan sesudah; angka kunci: Qp Way Apu (SCS T2 per sub-DAS **518,9 m³/s**, DAS utuh **636,7 m³/s**).
+2. Dilarang memanipulasi data, parameter, rumus, atau toleransi uji. Bila uji gagal, cari akar masalahnya.
+3. Rumus baru wajib diuji terhadap acuan independen (pustaka, SciPy, HEC-HMS, atau hitungan tangan) dan rujukannya dicatat.
+4. Data yang belum ada ditandai `[data perlu dilengkapi]`; asumsi ditulis jelas.
+5. Hasil akhir mengikuti format: distribusi terpilih, justifikasi, tabel hujan rancangan, kesimpulan kualitas analisa.
+
+### C. Tampilan dan pengalaman pengguna
+1. Pengguna: mahasiswa sampai lansia, jadi tampilan segar, ringkas, mudah dibaca, tidak bertele-tele; keterangan panjang dilipat, satu kalimat inti tetap tampil.
+2. Uji di HP 360 px dan laptop, tema terang dan gelap, kontras teks cukup (minimal 4,5:1), tombol dapat disentuh.
+3. Dukung 4 bahasa (Indonesia, English, Mandarin, Jepang): kamus terjemahan ikut diperbarui; di tampilan Indonesia "proyek" ditulis "Pekerjaan".
+4. Tambah entri slide "Pembaruan fitur" untuk setiap fitur baru, satu kalimat pendek per butir.
+5. Jangan menampilkan nama software pembanding pihak lain di tampilan atau kode.
+6. Fitur baru tidak boleh mengubah pilihan atau isian pekerjaan yang sudah tersimpan; id isian tetap, dan diuji simpan-pulihkan lintas versi.
+
+### D. Kode
+1. Nama berkas deskriptif; jangan menambah fungsi global baru tanpa perlu; pisahkan rumus dari tampilan.
+2. Beri komentar singkat untuk rumus beserta rujukannya; tidak ada sisa `console.log` atau TODO.
+3. Semua layanan dan pustaka harus gratis (Firebase paket Spark); jangan menambah pustaka berat tanpa alasan, dan muat data besar hanya saat dipakai.
+4. Jangan memasukkan rahasia (token, kunci) ke kode atau repositori.
+5. Kinerja HP: ukur dengan CPU diperlambat 4x dan 6x untuk perubahan yang berpotensi berat; sebutkan hasil ukur.
+
+### E. Pengujian
+1. Tambahkan atau perbarui uji otomatis untuk setiap perubahan; uji lama harus tetap lulus.
+2. Uji tampilan memeriksa HP 360 px dan laptop dengan data contoh Way Apu dan pekerjaan kosong.
+3. Laporkan jumlah uji yang lulus, dan sebutkan uji yang tidak bisa dijalankan beserta alasannya.
+
+### F. Laporan hasil ke pengguna
+1. Satu paragraf: apa yang berubah, angka ukur, apa yang belum selesai atau perlu data tambahan.
+2. Bahasa Indonesia sederhana, tanpa uraian cara kerja; sertakan tangkapan layar HP bila berupa tampilan.
+3. Sebut tautan PR dan sampaikan bila build APK belum selesai atau gagal.
+4. Perubahan yang butuh keputusan pengguna ditanyakan dengan satu rekomendasi.
+
+### G. Catatan proyek
+1. Simpan hal baru yang perlu diingat sesi berikutnya ke catatan proyek (memori agen, atau bagian §9 berkas ini lewat PR dokumentasi).
+2. Pengingat jadwal (mis. App Check) dihormati sesuai waktunya.
+
+### Gaya analisa (dari aturan proyek)
+Bertindak sebagai tenaga ahli hidrologi senior: formal, teknis, sistematis, runtut, gaya laporan hidrologi profesional; bahasa
+Indonesia/English/日本語/中文 sesuai kebutuhan. Setiap hasil analisa: (1) distribusi terpilih, (2) justifikasi teknis,
+(3) tabel curah hujan rancangan final, (4) `[data perlu dilengkapi]` bila data kurang; sajikan dalam subbagian rapi dengan
+tabel + interpretasi, akhiri dengan kesimpulan kualitas analisa yang mengikuti hasil hitungan.
+
+## 5. Konvensi teknis (jebakan yang pernah terjadi)
+
+**Tampilan dan CSS**
+- Nama kelas `ok`, `er`, `w`, `nt` punya `::before` (ikon kotak pesan). Jangan dipakai pada wadah grid/flex: muncul item tambahan (kartu 1.1 pernah pecah per kata).
+- Nama kelas/id yang sudah terpakai: `.skl` (skeleton loader; pakai nama lain), id `slbox` (kemiringan sungai). Cek `grep` sebelum memberi nama baru.
+- Warna tema hanya variabel yang ada: `--sf`, `--tx`, `--c1`, `--ac` (bukan `--card`/`--pri`). Gaya yang disuntik JS perlu selektor `:root[data-theme="dark"]` juga (tema manual menulis ulang media query).
+- Gaya tampilan bersih di `rapi.css`, semua aturan berawalan `html.rapi`.
+- Catatan panjang: 1–3 kalimat inti, rincian di `<details class="nrc"><summary>Rincian…</summary><div>…</div></details>` (jangan di dalam `<p>`).
+- Ikon garis SVG `IKW` (inti-dasar.js). Di string kutip tunggal tulis `'+IKW+'`, bukan `${IKW}`; `tools/uji/uji_teks_templat.js` memeriksa sisa `${`.
+- Grafik lewat `chart()` (inti-dasar.js; opsi `nolog`, `nopick`, `rank`, `ylog`, `xlo/xhi`); tombol Salin/PNG/skala dipasang otomatis oleh `alat-grafik.js`.
+- Desktop ≥1100 px: `desktop.css`; jangan menambah kotak KPI besar di dalam kartu (pengguna menolak), pakai kapsul indikator di kepala.
+- Tab 3: kartu 3.1–3.4 terpisah (sungai utama, profil memanjang, dan tombol Kirim ada di 3.1; elevasinya mengikuti batas otomatis lewat `profil-sungai.js`, pilihan `#rvdasar` garis halus/DEM asli); **jangan usulkan subtab lagi** (sudah dicoba dan dibatalkan pengguna).
+
+**Urutan dan penomoran**
+- Urutan subbab per tab ada di `FORD` (kartu-ringkas.js). Nomor subbab dirujuk lewat `noJ(tab, judul, cadangan)`, jangan menulis nomor mati.
+- Tab: 1 Data, 2 Koreksi bias, 3 DAS & hujan wilayah, 4 Hujan rencana, 5 Hidrograf banjir, 6 Analisis lanjutan (section `#p11`), 7 Kalibrasi,
+  8 Penelusuran waduk, 9 Debit andalan, 10 Plotting peta, 11 Export & laporan, 12 Readme.
+
+**Simpan dan pulihkan (project.js)**
+- Snapshot semua input/select di `main`; kunci = `#id` atau `idBagian|data-…`. **Selalu beri id tetap** pada isian baru; jangan ganti/pindahkan id lama.
+- Status kompleks simpan di `<input type="hidden">` berisi JSON (pola `#pbdata`, `#skdata`); chip/checkbox pembantu tanpa id agar tidak tersimpan dobel.
+- Selama pulihkan, gambar ulang ditahan oleh `tahan.js`. **Jangan tahan `render()`/`calc()` saat boot** (kartu sub-DAS hilang).
+- Uji simpan-pulihkan: `tools/uji/uji_pilihan_tersimpan.js`; lintas versi = sajikan `www` versi lama (`git archive`) lalu baru di origin sama via `page.route`.
+
+**Terjemahan**
+- Teks UI pendek: `T('teks Indonesia')` dengan kamus di `i18n*.js`. Kata "proyek" diganti otomatis menjadi "Pekerjaan" (`ISTILAH` di i18n.js) hanya di tampilan Indonesia.
+- Teks bab analisa: tambahkan baris `kunci<TAB>English<TAB>中文<TAB>日本語` ke TSV baru `tools/i18n/analisa_NN_<topik>.tsv`; angka ditulis `#` (`#1`..`#9` untuk urutan); komentar `//`. Lalu `node tools/i18n/bangun_kamus.js`.
+- Excel dan laporan Word/PDF tetap bahasa Indonesia. Kode yang membaca angka harus memakai angka mentah, bukan teks berformat bahasa (desimal koma vs titik).
+
+**Slide Pembaruan fitur**: tambah entri di atas `baru:[…]` di `www/js/fitur.js`: `{id:'YYYY-MM-DD<huruf>',items:[{i:'ikon',t:'judul',p:'satu kalimat'}]}`
+  (id dibanding sebagai string, harus lebih besar dari entri teratas), terjemahan di `i18n-kenal.js`. Fitur admin (blokir akun) tidak dimasukkan.
+
+**Uji Playwright**: set `localStorage hidro-kenal=1` dan `hidro-kenal-baru=9999` (atau id terbaru) lewat `addInitScript`, kalau tidak layar pengenalan menutupi beranda.
+  Uji HP pakai viewport 360 (atau 390) dengan `isMobile`, `hasTouch`. Port server 8790.
+
+**Native (APK)**: aplikasi tidak memuat `@capacitor/core`; plugin native diakses lewat `Capacitor.Plugins[nama]` (`natPlug()` di cloud.js), bukan `registerPlugin`. Stub uji harus meniru ini.
+
+**Firebase**: App Check reCAPTCHA Enterprise untuk web (`HIDRO_APPCHECK` di firebase-config.js) masih **mode Monitoring. Jangan Enforce** sebelum APK terdaftar
+  (Play Integrity butuh Play Store). Kunci di `firebase-config.js` adalah kunci publik web (bukan rahasia). Rahasia lain hanya di GitHub Secrets / Cloudflare.
+
+**Excel berumus** (`excel-analisa.js`, ExcelJS dimuat malas): nama berkas `excel_analisa-Hidrologi_<nama pekerjaan>_<tanggal>.xlsx`; nama sel tidak boleh mirip alamat
+  sel (b1, L2) dan tidak peka huruf besar; hindari fungsi Excel baru (pakai NORMSINV, GAMMAINV); tulis `EXP(0-(x)^p)`.
+
+**Kinerja**: lambatnya buka pekerjaan karena gambar ulang semua tab, bukan rumus. Data besar dan pustaka berat dimuat saat dipakai (`lib/maplibre` dilewati manifest). Pengamat DOM (`MutationObserver`) tidak boleh memicu gambar ulangnya sendiri: `idle()` di project.js menunggu halaman tenang, sehingga gambar ulang berantai menahan tiap tahap buka pekerjaan sampai batas 15 detik (diperiksa `uji_buka_pekerjaan.js`).
+
+## 6. Angka kunci dan acuan uji (DAS Way Apu, data contoh)
+
+| Besaran | Nilai | Catatan |
+|---|---|---|
+| Qp SCS T2, model sub-DAS (dipakai tab 5) | **518,9 m³/s** (jam ke-8) | angka kunci, `uji_subtab_subdas.js` toleransi 0,5 |
+| Qp SCS T2, DAS utuh (pembanding) | **636,7 m³/s** (jam ke-7) | angka kunci |
+| Hujan T2 / CN | 96,4 mm / 75 | |
+| Qp Snyder T2 sub-DAS / DAS utuh | 369,0 / 248,0 m³/s | |
+| Qp SCS T10/T100/T1000 sub-DAS | 1031,2 / 1567,0 / 1975,8 m³/s | DAS utuh 1289,2 / 1976,8 / 2503,0 |
+| CN II otomatis (WorldCover + HYSOGs) | 80,18 (acuan independen 80,19) | `uji_cn_otomatis.js` |
+| Statistik lanjutan | 18/18 layak; terbaik P3 L-moment, R100 201,3 mm | acuan lmoments3 + SciPy |
+| Mesin cara HEC-HMS vs HEC-HMS 4.14 asli | 17 kasus, ΔQp −0,7…0 % | `tools/hec-hms/uji_mesin.js` |
+
+Uji acuan lain: `uji_rumus_lanjut.js` (statistik, GOF, GEV, LP3, PMP, ARF, Clark, metrik), `uji_hitung_acuan.js`, `banding_hasil.js` (banding sebelum/sesudah),
+`uji_sub_das.js`, `uji_statistik_lanjutan.js`, `uji_pembanding.js`, `uji_skenario.js`, tools/excel (selisih Excel vs aplikasi < 1e-13).
+Setiap perubahan yang menyentuh hitungan: tunjukkan angka di atas **tidak berubah** (atau minta persetujuan bila memang harus berubah).
+
+## 7. Fitur dan status (per 21 Des 2026)
+
+**Sudah ada (digabung ke `apk-android`):** login email/Google + verifikasi email, sidik jari, kunci otomatis; Pekerjaan (simpan lokal + cloud, sinkron antar perangkat,
+data awal kosong/contoh); impor GPM/stasiun/KML/KMZ/DEM/tutupan lahan/tanah; koreksi bias (rasio, MAE, quantile mapping); batas DAS otomatis dari outlet (D8)
+dan pembagian sub-DAS; CN TR-55/Indonesia + CN otomatis + peta CN; GIUH; hujan wilayah (sel grid, Thiessen, isohyet); uji data (Grubbs-Beck, Pettitt, SNHT,
+Mann-Kendall), uji kecocokan (K-S, Chi², Lilliefors), distribusi Gumbel/LP3/P3/LN2/LN3/GEV, statistik lanjutan 4.15 (AD, PPCC, L-moment, ML, MGBT), PMP, ARF
+per kala ulang, IDF; pola hujan, tc, 4 HSS + Gama I, sub-DAS Muskingum(-Cunge), Green-Ampt, cek kewajaran, durasi kritis, isian HEC-HMS, pembanding software
+lain + mesin cara HEC-HMS (5.10), kepekaan CN dan lag (5.8, `kepekaan.js` mesin + `kepekaan-kartu.js` kartu, 9 skenario), keruntuhan bendungan (5.11, `keruntuhan.js` rumus + `keruntuhan-kartu.js` kartu), skenario otomatis (tab 6), kalibrasi, penelusuran waduk + tinggi jagaan, debit andalan (Mock, NRECA, musim BMKG),
+peta cetak, Peta DAS 2D/3D (MapLibre), Excel berumus, laporan Word/PDF + jurnal, kerja bersama 2–4 orang, Ruang publikasi, Ruang chat, pesan pribadi,
+panel admin, Asisten AI (Worker; Gemini/Workers AI/penyedia lain gratis) + tombol AI melayang, cuaca beranda, tampilan bersih, alat grafik, 4 bahasa.
+
+**Belum / tertunda:**
+- PR 78 penyimpanan DEM/tanah di Cloudflare R2: **draft, ditunda** (aktivasi R2 butuh kartu). Jangan digabung.
+- Kerapian kode tahap A–E (npm test + CI, rapikan tools/, nama berkas app-NN deskriptif, muat malas wayapu/i18n-analisa, pecah inti.js): tahap A selesai (PR 106: `npm test` + CI `uji.yml` + `tools/uji/acuan/angka-kunci.json`); tahap B selesai (tools/ dipecah ke uji/, ukur/, bangun/; /tmp → UJI_TMP; .editorconfig); tahap C selesai (app-NN diberi nama deskriptif, app-03/07/18 digabung, urutan muat sama); tahap D dilewati atas keputusan pengguna (kamus terjemahan sudah dimuat hanya untuk EN/ZH/JA; data contoh hanya ±3% waktu buka); tahap E: langkah 1 (4 pecahan awal) dan langkah 2 (135 fungsi ke 7 berkas per bab; inti.js tinggal 54 KB) selesai; pemisahan rumus dari tampilan di dalam berkas belum.
+- HSS Limantara: ditunda atas permintaan pengguna. Genangan 2D, impor SHP/DXF, ukur jarak/luas: usulan, belum disetujui.
+- Skenario otomatis belum masuk laporan Word/Excel. Kunci tanda tangan rilis baru ditunda sampai Play Store.
+- App Check: tetap Monitoring (lihat §5).
+
+## 8. Yang tidak boleh dilakukan
+
+- Mengubah angka hasil, rumus, parameter, data contoh, atau toleransi uji agar uji lulus, atau tanpa persetujuan pengguna.
+- Merge PR tanpa kata "gabung" dari pengguna; menggabungkan beberapa tujuan dalam satu PR; mendorong langsung ke `apk-android`/`main`.
+- Membuat build cabang usulan terbit ke repo publik `analisa-hidrologi-rilis` atau mengubah `version.json` resmi dari cabang usulan.
+- Enforce App Check; menaruh APK di Firebase Hosting; menambah layanan/pustaka berbayar atau berat tanpa alasan.
+- Menaruh token/kunci rahasia (RILIS_TOKEN, FIREBASE_SERVICE_ACCOUNT, EARTHDATA_TOKEN, Cloudflare, GEMINI/penyedia AI) di kode, log, atau chat.
+- Mengganti/menghapus id isian lama, memindahkan kartu bertabel tanpa id, atau mengubah format simpan tanpa uji lintas versi.
+- Mengedit `www/data/i18n-analisa.js` dengan tangan (bangun dari TSV); menulis "proyek" di tampilan Indonesia; menampilkan nama software pembanding pihak lain.
+- Menulis kode fitur sebelum rencana disetujui; meninggalkan `console.log`/TODO; menambah fungsi global tanpa perlu.
+- Menganggap `firestore.rules` sudah aktif setelah merge: pemilik harus menempelnya manual.
+- Membaca seluruh `laporan-analisa.js`, `wayapu.js`, `i18n-analisa.js`, `cn-data/`, atau `lib/` ke konteks (boros token); pakai `grep -n` lalu baca potongan.
+
+## 9. Kebiasaan kerja agen
+
+- Mulai dari `git fetch origin apk-android` dan cabang baru dari sana. Judul PR dan commit dalam Bahasa Indonesia, ringkas.
+- Cari dulu: `grep -n "namaFungsi\|#idIsian" www/js/*.js`. Rumus baru taruh di modul tanpa DOM (pola `hms-mesin.js`), tampilan terpisah.
+- Fitur baru biasanya menyentuh: modul `www/js/<fitur>.js` + `<script>` di index.html + `FORD` (bila kartu baru) + TSV terjemahan + `fitur.js` + uji `tools/uji_<fitur>.js`
+  (+ laporan `laporan-perhitungan.js`/Excel `excel-analisa.js` bila hasilnya perlu dilaporkan, + Readme tab 12 dan diagram alur bila alur berubah).
+- Laporan ke pengguna: satu paragraf Bahasa Indonesia sederhana + tautan PR + jumlah uji lulus + tangkapan layar HP (360 px) bila tampilan.

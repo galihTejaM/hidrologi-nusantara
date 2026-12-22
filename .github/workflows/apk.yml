@@ -1,0 +1,156 @@
+name: Bangun APK Android
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Pasang dependensi
+        run: npm ci
+
+      - name: Pasang SheetJS 0.20.3 dari sumber resmi
+        # npm berhenti di 0.18.5 (CVE-2023-30533, CVE-2024-22363); versi baru hanya ada di cdn.sheetjs.com
+        run: |
+          curl -fsSL -o /tmp/xlsx.tgz https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz
+          sha256sum /tmp/xlsx.tgz
+          mkdir -p /tmp/xlsx && tar xzf /tmp/xlsx.tgz -C /tmp/xlsx
+          grep -q '"version": "0.20.3"' /tmp/xlsx/package/package.json
+          cp /tmp/xlsx/package/dist/xlsx.full.min.js www/lib/xlsx.full.min.js
+          cp /tmp/xlsx/package/LICENSE www/lib/xlsx.LICENSE.txt
+
+      - name: Tulis nomor versi
+        run: |
+          # Nomor build melanjutkan repo lama (versionCode harus selalu naik agar HP menerima pembaruan).
+          BUILD_NO=$(( GITHUB_RUN_NUMBER + 370 ))
+          echo "BUILD_NO=$BUILD_NO" >> "$GITHUB_ENV"
+          # Versi 0.M.P: tiap 100 build naik satu (build 1–99 = 0.1.x, 100–199 = 0.2.x, 200–299 = 0.3.x, ...).
+          # Pemeriksa pembaruan memakai nomor build, jadi urutan tetap benar.
+          VER="0.$(( BUILD_NO / 100 + 1 )).$(( BUILD_NO % 100 ))"
+          echo "VER=$VER" >> "$GITHUB_ENV"
+          echo "{\"build\":${BUILD_NO},\"version\":\"${VER}\",\"sha\":\"${GITHUB_SHA::7}\"}" > www/version.json
+          cat www/version.json
+          node tools/bangun/cap_versi.js
+          node tools/bangun/buat_manifest.js
+
+      - name: Salin aplikasi web ke proyek Android
+        run: |
+          npx cap sync android
+          node tools/bangun/cap_versi.js --periksa android/app/src/main/assets/public
+
+      - name: Siapkan kunci tanda tangan APK (Secret KUNCI_APK, base64)
+        env:
+          KUNCI_APK: ${{ secrets.KUNCI_APK }}
+        run: |
+          if [ -n "$KUNCI_APK" ]; then
+            printf '%s' "$KUNCI_APK" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/kunci-apk.keystore"
+            echo "KUNCI_APK_BERKAS=$RUNNER_TEMP/kunci-apk.keystore" >> "$GITHUB_ENV"
+          elif [ "$GITHUB_REF_NAME" = "main" ] || [ "$GITHUB_REF_NAME" = "apk-android" ]; then
+            echo "::error::Secret KUNCI_APK belum diisi. APK resmi tidak boleh ditandatangani kunci lain."; exit 1
+          else
+            echo "Secret KUNCI_APK belum diisi: APK percobaan memakai kunci debug sementara."
+          fi
+
+      - name: Bangun APK release (kunci tanda tangan sama dengan APK sebelumnya)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+          # pastikan APK benar-benar release (tidak debuggable) dan tampilkan sidik jari kuncinya (SHA-1 harus sama dengan di Firebase)
+          A=app/build/outputs/apk/release/app-release.apk; BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          if "$BT/aapt" dump badging "$A" | grep -q application-debuggable; then echo "APK masih debuggable"; exit 1; fi
+          "$BT/apksigner" verify --print-certs "$A" | grep -E "SHA-1|SHA-256" | tee "$RUNNER_TEMP/sertifikat.txt"
+          # APK dengan kunci berbeda tidak bisa menimpa aplikasi yang sudah terpasang, jadi hentikan sebelum terbit
+          if [ -n "$KUNCI_APK_BERKAS" ]; then
+            rm -f "$KUNCI_APK_BERKAS"
+            grep -qi "2458b74fd98107b7274914d220438b4d81df5afd" "$RUNNER_TEMP/sertifikat.txt" || { echo "::error::Sidik jari kunci APK berbeda dari APK sebelumnya"; exit 1; }
+          fi
+
+      - name: Beri nama APK
+        run: |
+          mkdir -p out
+          cp android/app/build/outputs/apk/release/app-release.apk "out/hidrologi-nusantara-ver${VER}.apk"
+
+      # Salinan APK di Actions hanya cadangan (APK resmi ada di repo analisa-hidrologi-rilis). Kuota penyimpanan artefak akun bisa penuh;
+      # jangan sampai itu menggagalkan penerbitan rilis dan website di langkah berikutnya.
+      - uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: apk-release
+          path: out/*.apk
+          retention-days: 3
+
+      - name: Terbitkan APK ke repo publik analisa-hidrologi-rilis (bila RILIS_TOKEN tersedia)
+        id: rilis
+        env:
+          GH_TOKEN: ${{ secrets.RILIS_TOKEN }}
+          REPO: galihTejaM/analisa-hidrologi-rilis
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "Secret RILIS_TOKEN belum diisi, langkah ini dilewati."; echo "url=https://github.com/${REPO}/releases/latest" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # Hanya cabang utama yang terbit ke repo publik. version.json di website resmi hanya diperbarui dari cabang utama,
+          # jadi bila build cabang usulan (PR) ikut terbit, aturan "simpan 5 rilis" menghapus APK yang sedang ditunjuk
+          # version.json dan tombol unduh di aplikasi berujung 404 (kejadian 21 Des 2026: v0.4.10 terhapus oleh build 311–315).
+          BR="${GITHUB_REF_NAME}"
+          if [ "$BR" != "apk-android" ] && [ "$BR" != "main" ]; then echo "Cabang usulan ($BR): tidak diterbitkan ke repo publik. APK percobaan ada di artefak build ini."; echo "url=https://github.com/${REPO}/releases/latest" >> "$GITHUB_OUTPUT"; exit 0; fi
+          TAG="v${VER}"
+          gh release create "$TAG" "out/hidrologi-nusantara-ver${VER}.apk" --repo "$REPO" --latest \
+            --title "Hidrologi Nusantara ${VER}" \
+            --notes "$(git log -1 --pretty=%s)"
+          # simpan 5 rilis terakhir saja
+          gh release list --repo "$REPO" --limit 100 --json tagName --jq '.[5:][].tagName' | while read t; do gh release delete "$t" --repo "$REPO" --yes --cleanup-tag || true; done
+          echo "url=https://github.com/${REPO}/releases/download/${TAG}/hidrologi-nusantara-ver${VER}.apk" >> "$GITHUB_OUTPUT"
+
+      - name: Terbitkan website + pembaruan ke Firebase Hosting (bila kunci layanan tersedia)
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          APKURL: ${{ steps.rilis.outputs.url }}
+        run: |
+          if [ -z "$SA" ]; then echo "Secret FIREBASE_SERVICE_ACCOUNT belum diisi, langkah ini dilewati."; exit 0; fi
+          # Hosting = versi website (isi www yang sama dengan APK, satu sumber) + version.json untuk pemeriksa pembaruan APK.
+          # Paket Spark melarang file executable (APK) di Hosting, jadi APK tetap diunduh dari rilis GitHub.
+          rm -rf hosting && cp -r www hosting
+          # ubin CN otomatis (tutupan lahan + HSG Indonesia) hanya di website, tidak dimasukkan ke APK
+          if [ -d cn-data ]; then cp -r cn-data hosting/cn-data; fi
+          MSG=$(git log -1 --pretty=%s | cut -d';' -f1 | cut -d':' -f1 | head -c 90 | sed 's/"/\\"/g')
+          echo "{\"build\":${BUILD_NO},\"version\":\"${VER}\",\"sha\":\"${GITHUB_SHA::7}\",\"notes\":\"${MSG}\",\"date\":\"$(date -u +%Y-%m-%dT%H:%MZ)\",\"url\":\"${APKURL}\"}" > hosting/version.json
+          cat hosting/version.json
+          # website, APK, dan version.json harus menunjukkan nomor versi yang sama
+          node tools/bangun/cap_versi.js --periksa hosting
+          echo "$SA" > "$RUNNER_TEMP/sa.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
+          BR="${GITHUB_REF_NAME}"
+          if [ "$BR" = "apk-android" ] || [ "$BR" = "main" ]; then
+            # cabang utama: website resmi https://aplikasi-hidrologi.web.app dan pemberitahuan pembaruan APK
+            npx -y firebase-tools@latest deploy --only hosting --project aplikasi-hidrologi --non-interactive
+            echo "### Website diperbarui: https://aplikasi-hidrologi.web.app" >> "$GITHUB_STEP_SUMMARY"
+            # aturan keamanan Firestore (publikasi, pekerjaan bersama). Bila akun layanan belum punya izin
+            # "Firebase Rules Admin", langkah ini dilewati; aturan bisa ditempel manual di Firebase Console.
+            npx -y firebase-tools@latest deploy --only firestore:rules --project aplikasi-hidrologi --non-interactive || echo "Aturan Firestore belum terpasang otomatis (izin akun layanan). Tempel firestore.rules di Console > Firestore > Rules."
+          else
+            # cabang usulan (PR): alamat pratinjau terpisah 14 hari, website resmi dan pengguna APK tidak terpengaruh
+            CH=$(echo "$BR" | tr 'A-Z' 'a-z' | sed 's/[^a-z0-9-]/-/g' | sed 's/^claude-project-thread-//' | cut -c1-30 | sed 's/-*$//')
+            npx -y firebase-tools@latest hosting:channel:deploy "$CH" --expires 14d --project aplikasi-hidrologi --non-interactive --json > "$RUNNER_TEMP/ch.json" || true
+            URL=$(node -e "const r=require(process.argv[1]).result;console.log(Object.values(r)[0].url)" "$RUNNER_TEMP/ch.json" 2>/dev/null || true)
+            if [ -z "$URL" ]; then cat "$RUNNER_TEMP/ch.json"; echo "Pratinjau website gagal (izin akun layanan?). APK tetap jadi."; rm -f "$RUNNER_TEMP/sa.json"; exit 0; fi
+            echo "Pratinjau website: $URL"
+            echo "### Pratinjau website (14 hari): $URL" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          rm -f "$RUNNER_TEMP/sa.json"

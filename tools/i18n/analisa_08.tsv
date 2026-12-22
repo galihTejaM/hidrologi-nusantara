@@ -1,0 +1,107 @@
+// Hujan rencana (tab 4) bagian C-D
+Hujan harian maksimum rencana (mm)	Design maximum daily rainfall (mm)	设计最大日降雨 (mm)	計画最大日雨量 (mm)
+n = # tahun: mean #, simpangan baku #, skewness log #. Log Normal memakai parameter logaritma data, X	n = # years: mean #, standard deviation #, log skewness #. Log Normal uses the parameters of the log data, X	n = # 年：均值 #，标准差 #，对数偏态 #。对数正态使用数据对数的参数，X	n = # 年：平均 #、標準偏差 #、対数歪度 #。対数正規はデータの対数のパラメータを使用、X
+) dengan Ȳ = # dan S	) with Ȳ = # and S	)，其中 Ȳ = #，S	)、Ȳ = #、S
+= # (SNI #:#); sebagai pembanding, Log Normal cara momen data asli memberi R100 = # mm.	= # (SNI #:#); for comparison, Log Normal by moments of the original data gives R100 = # mm.	= #（SNI #:#）；作为对比，按原始数据矩法的对数正态给出 R100 = # mm。	= #（SNI #:#）。比較として、元データの積率法による対数正規では R100 = # mm。
+Kala ulang (th)	Return period (yr)	重现期（年）	再現期間（年）
+Kolom “kappa specified” memakai κ = # (ubah di kartu uji K-S).	The “kappa specified” columns use κ = # (change it in the K-S test card).	“指定 kappa”列使用 κ = #（在 K-S 检验卡片中修改）。	「kappa 指定」の列は κ = # を使用（K-S 検定カードで変更）。
+Dengan data # tahun, hasil kala ulang besar (di atas # tahun, apalagi #–# tahun) sangat tidak pasti karena merupakan ekstrapolasi jauh di luar rentang data. Perpanjang seri data bila memungkinkan sebelum dipakai untuk desain.	With # years of data, results for long return periods (above # years, let alone #–# years) are very uncertain because they are far extrapolations beyond the data range. Extend the data series if possible before using them for design.	仅有 # 年资料时，长重现期（超过 # 年，更不用说 #–# 年）结果很不确定，因为是远超资料范围的外推。如有可能，用于设计前请延长资料序列。	データが # 年だと、長い再現期間（# 年超、まして #–# 年）の結果はデータ範囲を大きく超える外挿で非常に不確かです。設計に使う前に可能ならデータ系列を延長してください。
+Kurva frekuensi hujan harian maksimum	Frequency curve of maximum daily rainfall	最大日降雨频率曲线	最大日雨量の頻度曲線
+Titik = hujan maksimum tahunan hasil pengamatan, diplot dengan kala ulang T = (n+#)/m. Makin dekat kurva ke titik, makin sesuai distribusinya. Centang atau hapus centang untuk menampilkan atau menyembunyikan distribusi.	Points = observed annual maximum rainfall, plotted at return period T = (n+#)/m. The closer a curve is to the points, the better the distribution fits. Tick or untick to show or hide a distribution.	点 = 实测年最大降雨，按重现期 T = (n+#)/m 绘制。曲线越接近点，分布越合适。勾选或取消勾选以显示或隐藏分布。	点 = 観測された年最大雨量、再現期間 T = (n+#)/m でプロット。曲線が点に近いほど分布が適合しています。チェックで分布の表示・非表示を切り替えます。
+Data pengamatan (Weibull)	Observed data (Weibull)	实测数据（Weibull）	観測データ（Weibull）
+Centang semua	Tick all	全选	すべて選択
+Hapus semua	Clear all	全部取消	すべて解除
+Hanya GEV-Max	GEV-Max only	仅 GEV-Max	GEV-Max のみ
+Tabel data pengamatan, plotting position Weibull (n = #)	Observed data table, Weibull plotting position (n = #)	实测数据表，Weibull 绘点位置 (n = #)	観測データ表、Weibull プロッティング位置 (n = #)
+Data diurutkan dari terbesar ke terkecil; peringkat m; peluang terlampaui P = m/(n + #); kala ulang T = (n + #)/m.	Data sorted from largest to smallest; rank m; exceedance probability P = m/(n + #); return period T = (n + #)/m.	数据从大到小排序；序号 m；超越概率 P = m/(n + #)；重现期 T = (n + #)/m。	データを大きい順に並べ、順位 m、超過確率 P = m/(n + #)、再現期間 T = (n + #)/m。
+Peringkat m	Rank m	序号 m	順位 m
+T = (n+#)/m (tahun)	T = (n+#)/m (years)	T = (n+#)/m（年）	T = (n+#)/m（年）
+Faktor reduksi luas (ARF) dan hujan rencana wilayah	Areal reduction factor (ARF) and areal design rainfall	面积折减系数 (ARF) 与面设计暴雨	面積低減係数 (ARF) と流域計画降雨
+ARF mengubah hujan titik menjadi hujan rata-rata wilayah. Hujan GPM areal pada aplikasi ini sudah berupa rata-rata sel grid (masing-masing ±# km²), sehingga ARF bersifat pilihan; pakai bila hujan rencana dianggap mewakili hujan titik atau bila pedoman proyek mensyaratkan.	ARF converts point rainfall to areal mean rainfall. Areal GPM rainfall in this app is already a grid-cell average (each ±# km²), so ARF is optional; use it when design rainfall is considered to represent point rainfall or when project guidelines require it.	ARF 将点雨量转换为面平均雨量。本应用中的 GPM 面雨量已是网格平均（每格约 # km²），因此 ARF 为可选；当设计暴雨被视为点雨量或项目规范要求时使用。	ARF は点雨量を流域平均雨量に換算します。本アプリの GPM 流域平均雨量は既にグリッドセルの平均（各 ±# km²）なので ARF は任意です。計画降雨を点雨量とみなす場合や、業務の指針で求められる場合に使います。
+Metode ARF	ARF method	ARF 方法	ARF の手法
+Tidak dipakai (ARF = #)	Not used (ARF = #)	不使用（ARF = #）	使用しない（ARF = #）
+Isi manual	Enter manually	手动输入	手入力
+Durasi # jam, luas DAS A = # km² (tab #)	Duration # h, catchment area A = # km² (tab #)	历时 # 小时，流域面积 A = # km²（第 # 页）	継続時間 # 時間、流域面積 A = # km²（タブ #）
+ARF manual	Manual ARF	手动 ARF	手入力 ARF
+ARF juga untuk PMP	Apply ARF to PMP too	PMP 也使用 ARF	PMP にも ARF を適用
+Faktor # (jam tetap)	Factor # (fixed hours)	系数 #（固定时段）	係数 #（定時観測）
+Hujan harian jam tetap → hujan # jam sesungguhnya (Weiss, #; WMO, #). PMP sudah memakai #.	Fixed-hour daily rainfall → true # hour rainfall (Weiss, #; WMO, #). PMP already uses #.	固定时段日降雨 → 实际 # 小时降雨（Weiss，#；WMO，#）。PMP 已采用 #。	定時観測の日雨量 → 実際の # 時間雨量（Weiss, #、WMO, #）。PMP は既に # を使用。
+ARF yang dipakai	ARF in use	采用的 ARF	使用する ARF
+faktor jam tetap pada hujan rencana	fixed-hour factor on design rainfall	设计暴雨的固定时段系数	計画降雨の定時観測係数
+Kala ulang	Return period	重现期	再現期間
+Faktor jam tetap	Fixed-hour factor	固定时段系数	定時観測係数
+Hujan rencana wilayah (mm)	Areal design rainfall (mm)	面设计暴雨 (mm)	流域計画降雨 (mm)
+# tahun	# years	# 年	# 年
+# (sudah di PMP)	# (already in PMP)	#（已含于 PMP）	#（PMP に含む）
+Hujan rencana wilayah = R24 × ARF × faktor jam tetap (kolom terakhir), dipakai pada hyetograf, hidrograf, dan PMF di tab #. Distribusi mengikuti pilihan di tab #.	Areal design rainfall = R24 × ARF × fixed-hour factor (last column), used for the hyetograph, hydrograph and PMF in tab #. The distribution follows the choice in tab #.	面设计暴雨 = R24 × ARF × 固定时段系数（最后一列），用于第 # 页的雨量过程线、过程线和 PMF。分布依第 # 页的选择。	流域計画降雨 = R24 × ARF × 定時観測係数（最終列）。タブ # のハイエトグラフ、ハイドログラフ、PMF に使用。分布はタブ # の選択に従います。
+Selang kepercayaan hujan dan debit rencana	Confidence intervals of design rainfall and discharge	设计暴雨与设计流量置信区间	計画降雨と計画流量の信頼区間
+Bootstrap non-parametrik (Efron & Tibshirani, #): deret # hujan maksimum tahunan diambil ulang acak dengan pengembalian sebanyak B kali, parameter distribusi ditaksir ulang pada tiap sampel, lalu batas bawah dan atas diambil dari persentil #% dan #%. Debit puncak memakai hyetograf, CN, ARF, dan HSS yang sama dengan tab #.	Non-parametric bootstrap (Efron & Tibshirani, #): the series of # annual maxima is resampled randomly with replacement B times, distribution parameters are re-estimated for each sample, and the lower and upper bounds are taken from the #% and #% percentiles. Peak discharge uses the same hyetograph, CN, ARF and unit hydrographs as tab #.	非参数 bootstrap（Efron & Tibshirani，#）：对 # 个年最大降雨序列有放回地随机重抽 B 次，每个样本重新估计分布参数，下限和上限取 #% 和 #% 分位数。洪峰流量使用与第 # 页相同的雨量过程线、CN、ARF 和单位线。	ノンパラメトリック・ブートストラップ（Efron & Tibshirani, #）：年最大 # 個の系列を復元抽出で B 回ランダムに再標本化し、各標本で分布パラメータを再推定、下限と上限を #% と #% のパーセンタイルから取ります。ピーク流量はタブ # と同じハイエトグラフ、CN、ARF、単位図を使います。
+Bawaan mengikuti pilihan di tab #	Default follows the choice in tab #	默认沿用第 # 页的选择	既定はタブ # の選択に従う
+Tingkat kepercayaan	Confidence level	置信水平	信頼水準
+Jumlah sampel B	Number of samples B	样本数 B	標本数 B
+Batas bawah #%	Lower bound #%	下限 #%	下限 #%
+GEV-Max (taksiran)	GEV-Max (estimate)	GEV-Max（估计值）	GEV-Max（推定値）
+Batas atas #%	Upper bound #%	上限 #%	上限 #%
+Selang makin lebar pada kala ulang besar karena ekstrapolasi jauh dari panjang data.	The interval widens at long return periods because of extrapolation far beyond the record length.	重现期越长区间越宽，因为外推远超资料长度。	再現期間が長いほど、資料長を大きく超える外挿のため区間は広がります。
+Batas bawah (mm)	Lower bound (mm)	下限 (mm)	下限 (mm)
+Taksiran (mm)	Estimate (mm)	估计值 (mm)	推定値 (mm)
+Batas atas (mm)	Upper bound (mm)	上限 (mm)	上限 (mm)
+Galat baku (mm)	Standard error (mm)	标准误差 (mm)	標準誤差 (mm)
+Lebar selang (% taksiran)	Interval width (% of estimate)	区间宽度（占估计值 %）	区間幅（推定値の %）
+# tahun *	# years *	# 年 *	# 年 *
+Kolom Qp: batas bawah – taksiran – batas atas, dengan CN # (AMC II). * Kala ulang lebih dari 2n = # tahun: ekstrapolasi jauh, taksirannya sangat tidak pasti. Hujan rencana di tab # tetap memakai taksiran; batas atas dapat dipakai untuk kajian risiko atau sebagai pembanding dalam laporan.	Qp columns: lower bound – estimate – upper bound, with CN # (AMC II). * Return period above 2n = # years: far extrapolation, the estimate is very uncertain. Design rainfall in tab # still uses the estimate; the upper bound can be used for risk studies or as a comparison in reports.	Qp 列：下限 – 估计值 – 上限，CN #（AMC II）。* 重现期超过 2n = # 年：外推较远，估计值很不确定。第 # 页设计暴雨仍用估计值；上限可用于风险研究或报告中的对比。	Qp 列：下限 – 推定値 – 上限、CN #（AMC II）。* 再現期間が 2n = # 年超：大きな外挿で推定は非常に不確か。タブ # の計画降雨は推定値を使います。上限はリスク検討や報告書での比較に使えます。
+Kurva IDF (intensitas–durasi–frekuensi)	IDF curve (intensity–duration–frequency)	IDF 曲线（强度–历时–频率）	IDF 曲線（強度–継続時間–頻度）
+Intensitas hujan rencana untuk berbagai durasi, dipakai metode Rasional dan perencanaan drainase. Sumber: rumus Mononobe I = (R24/#)·(#/t)^(#/#) dari hujan rencana GEV-Max. Tiap kala ulang dicocokkan dengan rumus Talbot, Sherman, dan Ishiguro (kuadrat terkecil, t dalam menit, I dalam mm/jam); rumus dengan simpangan rata-rata terkecil dipilih.	Design rainfall intensity for various durations, used by the Rational method and drainage design. Source: Mononobe formula I = (R24/#)·(#/t)^(#/#) from GEV-Max design rainfall. Each return period is fitted with the Talbot, Sherman and Ishiguro formulas (least squares, t in minutes, I in mm/h); the formula with the smallest mean deviation is chosen.	各种历时的设计暴雨强度，用于推理公式法和排水设计。来源：由 GEV-Max 设计暴雨按 Mononobe 公式 I = (R24/#)·(#/t)^(#/#) 计算。各重现期用 Talbot、Sherman 和 Ishiguro 公式拟合（最小二乘，t 单位分钟，I 单位 mm/h）；选平均偏差最小的公式。	各継続時間の計画降雨強度で、合理式と排水計画に使います。出典：GEV-Max 計画降雨からの Mononobe 式 I = (R24/#)·(#/t)^(#/#)。各再現期間を Talbot・Sherman・石黒式で当てはめ（最小二乗、t は分、I は mm/h）、平均偏差が最小の式を選びます。
+Sumber data	Data source	数据来源	データの出典
+Mononobe dari hujan harian rencana	Mononobe from design daily rainfall	由设计日降雨按 Mononobe 计算	計画日雨量からの Mononobe
+Data hujan jam-jaman (impor di #)	Hourly rainfall data (import in #)	逐时降雨数据（在 # 导入）	時間雨量データ（# で読み込み）
+Rumus untuk metode Rasional	Formula for the Rational method	推理公式法所用公式	合理式に使う式
+Terbaik (simpangan terkecil)	Best (smallest deviation)	最佳（偏差最小）	最良（偏差最小）
+T = # tahun (Sherman)	T = # years (Sherman)	T = # 年（Sherman）	T = # 年（Sherman）
+Durasi (menit)	Duration (min)	历时（分钟）	継続時間（分）
+T # (mm/jam)	T # (mm/h)	T # (mm/h)	T # (mm/h)
+Parameter rumus intensitas	Intensity formula parameters	强度公式参数	強度式のパラメータ
+Terbaik	Best	最佳	最良
+Δ = simpangan absolut rata-rata (mm/jam) antara data dan rumus. Talbot I = a/(t + b); Sherman I = a/tⁿ; Ishiguro I = a/(√t + b) (Sosrodarsono & Takeda, #). Karena dihitung dari Mononobe, IDF ini adalah turunan hujan harian; IDF dari data jam-jaman atau menitan setempat lebih tepat untuk drainase.	Δ = mean absolute deviation (mm/h) between data and formula. Talbot I = a/(t + b); Sherman I = a/tⁿ; Ishiguro I = a/(√t + b) (Sosrodarsono & Takeda, #). Since it comes from Mononobe, this IDF is derived from daily rainfall; an IDF from local hourly or minute data is better for drainage.	Δ = 数据与公式之间的平均绝对偏差 (mm/h)。Talbot I = a/(t + b)；Sherman I = a/tⁿ；Ishiguro I = a/(√t + b)（Sosrodarsono & Takeda，#）。由于由 Mononobe 计算，此 IDF 源自日降雨；用于排水时，以本地逐时或逐分钟资料得到的 IDF 更合适。	Δ = データと式の平均絶対偏差 (mm/h)。Talbot I = a/(t + b)、Sherman I = a/tⁿ、石黒 I = a/(√t + b)（Sosrodarsono & Takeda, #）。Mononobe から求めているため、この IDF は日雨量からの派生です。排水には現地の時間・分単位データによる IDF の方が適切です。
+D. Pembanding	D. Comparisons	D. 对比	D. 比較
+Hujan rencana per titik GPM: GEV-Max (# metode penaksiran parameter) dan PMP	Design rainfall per GPM point: GEV-Max (# parameter estimation methods) and PMP	各 GPM 点设计暴雨：GEV-Max（# 种参数估计方法）与 PMP	GPM 点別の計画降雨：GEV-Max（# 種類のパラメータ推定法）と PMP
+Setiap titik GPM dihitung dari deret hujan harian maksimum tahunannya sendiri (#–#). Data yang dipakai:	Each GPM point is computed from its own annual maximum daily rainfall series (#–#). Data used:	每个 GPM 点由其自身的年最大日降雨序列计算（#–#）。所用数据：	各 GPM 点は自身の年最大日雨量系列（#–#）から計算します。使用データ：
+GPM sebelum terkoreksi	uncorrected GPM	未校正 GPM	補正前 GPM
+. Ubah di tab Koreksi bias. Satuan mm.	. Change it in the Bias correction tab. Units mm.	。在偏差校正页修改。单位 mm。	。バイアス補正のタブで変更。単位 mm。
+Metode PMP (Hershfield)	PMP method (Hershfield)	PMP 方法（Hershfield）	PMP の手法（Hershfield）
+Km (hanya metode sederhana)	Km (simple method only)	Km（仅简化方法）	Km（簡易法のみ）
+PMP = # × (Xn′ + Km·Sn′), dengan Xn′ dan Sn′ rata-rata dan simpangan baku maksimum tahunan yang sudah dikoreksi pencilan dan panjang data, dan Km dari regresi terhadap Xn′ (Hershfield #, sesuai sheet PMP di Excel). Rincian tiap langkah ada di tabel bawah. Rasio R100/R2 = hujan # tahun ÷ hujan # tahun.	PMP = # × (Xn′ + Km·Sn′), where Xn′ and Sn′ are the mean and standard deviation of annual maxima corrected for outliers and record length, and Km comes from a regression on Xn′ (Hershfield #, matching the PMP sheet in Excel). Step details are in the table below. Ratio R100/R2 = # year rainfall ÷ # year rainfall.	PMP = # × (Xn′ + Km·Sn′)，Xn′ 和 Sn′ 为经离群值与资料长度修正后的年最大值均值和标准差，Km 由对 Xn′ 的回归得到（Hershfield #，与 Excel 的 PMP 工作表一致）。各步骤详见下表。比值 R100/R2 = # 年降雨 ÷ # 年降雨。	PMP = # × (Xn′ + Km·Sn′)。Xn′ と Sn′ は外れ値と資料長で補正した年最大値の平均と標準偏差、Km は Xn′ に対する回帰式から（Hershfield #、Excel の PMP シートと同じ）。各手順の詳細は下表。比 R100/R2 = # 年雨量 ÷ # 年雨量。
+Kala ulang (tahun)	Return period (years)	重现期（年）	再現期間（年）
+Rincian PMP Hershfield lengkap (titik GPM, GPM areal, stasiun)	Full Hershfield PMP details (GPM points, areal GPM, gauges)	Hershfield PMP 完整详情（GPM 点、GPM 面雨量、雨量站）	Hershfield PMP の詳細（GPM 点、GPM 流域平均、観測所）
+Jenis	Type	类型	種類
+Deret	Series	序列	系列
+N (tahun)	N (years)	N（年）	N（年）
+Xn terkoreksi (mm)	Corrected Xn (mm)	修正后 Xn (mm)	補正後 Xn (mm)
+Sn terkoreksi (mm)	Corrected Sn (mm)	修正后 Sn (mm)	補正後 Sn (mm)
+Titik GPM	GPM point	GPM 点	GPM 点
+GPM areal	Areal GPM	GPM 面雨量	GPM 流域平均
+GPM areal sebelum terkoreksi	Areal GPM before correction	校正前 GPM 面雨量	補正前の GPM 流域平均
+GPM areal terkoreksi	Corrected areal GPM	校正后 GPM 面雨量	補正後の GPM 流域平均
+Stasiun	Gauge	雨量站	観測所
+Kurva hujan rencana: GPM dan stasiun	Design rainfall curves: GPM and gauges	设计暴雨曲线：GPM 与雨量站	計画降雨曲線：GPM と観測所
+Hujan rancangan untuk tiap kala ulang (#–#), dihitung dari deret hujan harian maksimum tahunan masing-masing sumber. Garis tanpa putus: GPM setelah dikoreksi. Garis putus-putus: GPM sebelum dikoreksi (termasuk titik GPM individual). Garis putus-titik-putus: stasiun hujan. Tahun dengan data kurang dari # hari tidak dipakai untuk stasiun maupun titik GPM.	Design rainfall for each return period (#–#), computed from each source's annual maximum daily rainfall series. Solid lines: corrected GPM. Dashed lines: uncorrected GPM (including individual GPM points). Dash-dot lines: rain gauges. Years with fewer than # days of data are not used for gauges or GPM points.	各重现期（#–#）设计暴雨，由各来源年最大日降雨序列计算。实线：校正后 GPM。虚线：校正前 GPM（含单个 GPM 点）。点划线：雨量站。资料少于 # 天的年份不用于雨量站和 GPM 点。	各再現期間（#–#）の計画降雨を各データ源の年最大日雨量系列から計算。実線：補正後 GPM。破線：補正前 GPM（個別 GPM 点を含む）。一点鎖線：雨量観測所。データが # 日未満の年は観測所・GPM 点とも使いません。
+Metode distribusi	Distribution method	分布方法	分布の手法
+Uji pencilan Grubbs-Beck	Grubbs-Beck outlier test	Grubbs-Beck 离群值检验	Grubbs-Beck 外れ値検定
+Tandai saja (semua data dipakai)	Flag only (all data used)	仅标记（使用全部数据）	印のみ（全データ使用）
+Keluarkan pencilan bawah (Bulletin 17B)	Exclude low outliers (Bulletin 17B)	剔除低离群值（Bulletin 17B）	下側の外れ値を除外（Bulletin 17B）
+Keluarkan pencilan atas dan bawah	Exclude high and low outliers	剔除高、低离群值	上側と下側の外れ値を除外
+Sembunyikan deret kurang dari # tahun	Hide series shorter than # years	隐藏少于 # 年的序列	# 年未満の系列を非表示
+Skala kala ulang	Return period scale	重现期刻度	再現期間の目盛
+Linear (#–#)	Linear (#–#)	线性 (#–#)	線形 (#–#)
+Logaritmik (#–#)	Logarithmic (#–#)	对数 (#–#)	対数 (#–#)
+Sampel pendek:	Short samples:	样本较短：	短い標本：
+n = # th	n = # yr	n = # 年	n = # 年
+GPM # (sebelum terkoreksi)	GPM # (uncorrected)	GPM #（校正前）	GPM #（補正前）
+data < # tahun	data < # years	资料 < # 年	データ < # 年
+n = # th ·	n = # yr ·	n = # 年 ·	n = # 年 ·
+sampel pendek	short sample	样本较短	短い標本
+Uji pencilan Grubbs-Beck (taraf #%)	Grubbs-Beck outlier test (#% level)	Grubbs-Beck 离群值检验（#% 水平）	Grubbs-Beck 外れ値検定（有意水準 #%）
+Pencilan	Outliers	离群值	外れ値
+tidak ada	none	无	なし
+#: # mm (atas)	#: # mm (high)	#：# mm（偏高）	#：# mm（上側）
+Sampel stasiun biasanya pendek, sehingga kala ulang besar (lebih dari # tahun) sangat tidak pasti. Titik GPM tidak ikut tampil kecuali dicentang. Bila metode kappa specified atau L-Moments gagal untuk suatu deret, kurvanya tidak digambar.	Gauge samples are usually short, so long return periods (more than # years) are very uncertain. GPM points are hidden unless ticked. If the kappa-specified or L-moments method fails for a series, its curve is not drawn.	雨量站样本通常较短，因此长重现期（超过 # 年）很不确定。除非勾选，否则不显示 GPM 点。若某序列的指定 kappa 或 L 矩方法失败，则不绘制其曲线。	観測所の標本は通常短いため、長い再現期間（# 年超）は非常に不確かです。GPM 点はチェックしない限り表示されません。kappa 指定または L 積率法が失敗した系列の曲線は描かれません。

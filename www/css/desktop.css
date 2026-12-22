@@ -1,0 +1,72 @@
+/* ===== Tata letak layar lebar (Chrome desktop, tablet mendatar) =====
+   Dimuat hanya bila layar >= 1100 px (atribut media di index.html), jadi tampilan HP tidak berubah.
+   - Menu langkah 1–12 pindah ke kolom kiri yang menempel saat digulir (tidak lagi 3 baris di atas).
+   - Isi memakai lebar layar (sampai 1760 px), sehingga isian parameter (grid auto-fill) otomatis berkolom
+     dan tabel lebar muat tanpa digeser.
+   - Kartu ringkas (Data awal, kotak status) dua kolom bila cukup lebar. */
+:root{--dk-nav:228px}
+body>main{max-width:min(1760px,100%);padding:16px 24px 40px;display:grid;grid-template-columns:var(--dk-nav) minmax(0,1fr);column-gap:22px;align-items:start}
+body>main>*{grid-column:2;min-width:0}
+body>main>#pjbar.tb{grid-column:1/-1;margin:-16px -24px 12px;padding-left:16px;padding-right:16px}
+/* menu langkah: kolom kiri, menempel di bawah kepala */
+body>main>nav#nv{grid-column:1;grid-row:2/span 40;position:sticky;top:78px;margin:0;flex-direction:column;flex-wrap:nowrap;gap:2px;padding:8px;max-height:calc(100vh - 96px);overflow-y:auto;overscroll-behavior:contain}
+body>main>nav#nv button{width:100%;justify-content:flex-start;text-align:left;padding:9px 12px;font-size:14px;line-height:1.25;white-space:normal}
+/* isi lebih lega: kartu, tabel, dan grafik memakai lebar penuh */
+main section .g,main section .dg{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+main section table{font-size:13px}
+main section table th,main section table td{white-space:normal}
+/* tabel sempit (≤5 kolom) tidak direntang selebar layar agar angka mudah dibaca berdampingan */
+main section table:not(:has(tr>:nth-child(6))){max-width:1000px}
+/* bilah berikutnya: di tengah kolom isi, bukan di tengah layar */
+#nextbar{left:calc(var(--dk-nav) + 24px);bottom:20px}
+/* penunjuk tetikus: elemen yang bisa diklik terlihat bisa diklik */
+nav button,.btn,summary,[data-i],.cc>h2{cursor:pointer}
+/* gulir halus dengan tetikus: bilah gulir tabel tipis tapi terlihat */
+main ::-webkit-scrollbar{height:10px;width:10px}
+main ::-webkit-scrollbar-thumb{background:var(--bd);border-radius:6px}
+/* grafik SVG (viewBox 640 px) tidak membesar sampai teksnya raksasa: tinggi dibatasi, gambar tetap di tengah */
+main section svg[viewBox]:not(.leaflet-zoom-animated):not(.leaflet-container svg){max-height:min(440px,56vh)}
+#lfmap{height:560px}
+
+/* ===== Tampilan premium layar lebar (Des 2026) =====
+   Huruf sistem modern, kepala biru tua, menu samping bergaya aplikasi desktop, kartu dengan bayangan lembut,
+   tabel dengan kepala kolom tenang dan sorot baris. Semua warna dari variabel tema, jadi mode gelap ikut. */
+:root{--dk-r:16px;--dk-sh:0 1px 2px rgba(15,23,42,.05),0 10px 28px -14px rgba(15,23,42,.18);--dk-hov:color-mix(in srgb,var(--c1) 7%,var(--sf));--dk-th:color-mix(in srgb,var(--bd) 28%,var(--sf))}
+body{font-family:"Inter","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.003em}
+h1,h2,h3,.cc>h2{letter-spacing:-.012em}
+/* kepala: biru tua elegan dengan garis cahaya tipis */
+body>main>#pjbar.tb{background:linear-gradient(120deg,#0b1736 0%,#13306e 45%,#1d4ed8 100%)!important;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 10px 30px -12px rgba(11,23,54,.55)!important;padding-top:12px;padding-bottom:12px;border-radius:0 0 18px 18px}
+/* menu samping */
+body>main>nav#nv{background:var(--sf);border:1px solid color-mix(in srgb,var(--bd) 70%,transparent);border-radius:var(--dk-r);box-shadow:var(--dk-sh);-webkit-backdrop-filter:none;backdrop-filter:none;padding:12px 10px}
+body>main>nav#nv::before{content:"Langkah analisa";display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);padding:2px 12px 8px}
+html[lang="en"] body>main>nav#nv::before{content:"Analysis steps"}html[lang="zh"] body>main>nav#nv::before{content:"分析步骤"}html[lang="ja"] body>main>nav#nv::before{content:"解析ステップ"}
+body>main>nav#nv button{position:relative;border:0;border-radius:10px;color:var(--tx);font-weight:500;transition:background .15s,color .15s}
+body>main>nav#nv button:hover{background:var(--dk-hov);border:0}
+body>main>nav#nv button.on{background:color-mix(in srgb,var(--c1) 12%,var(--sf));color:var(--c1);font-weight:650;box-shadow:none;border:0}
+body>main>nav#nv button.on::before{content:"";position:absolute;left:-10px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--c1)}
+body>main>nav#nv button.on svg{color:var(--c1)}
+/* kartu */
+main section .card,main section details.card{border-radius:var(--dk-r)!important;border:1px solid color-mix(in srgb,var(--bd) 70%,transparent)!important;box-shadow:var(--dk-sh)!important;padding:20px 20px!important;transition:box-shadow .2s}
+main section .card:hover{box-shadow:0 1px 2px rgba(15,23,42,.06),0 16px 36px -16px rgba(15,23,42,.24)!important}
+main section .cc>h2{font-size:17px;font-weight:650}
+main section .stn{border:0;background:color-mix(in srgb,var(--c1) 12%,var(--sf));border-radius:7px;padding:2px 7px}
+main section .grp{color:var(--c1);margin-top:26px}
+main section .grp::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--c1) 35%,transparent),transparent)}
+/* kartu langkah (kepala tiap tab) */
+body>main .flow{background:linear-gradient(135deg,var(--sf) 0%,color-mix(in srgb,var(--c1) 9%,var(--sf)) 100%)!important;border:1px solid color-mix(in srgb,var(--c1) 18%,var(--bd))!important;box-shadow:var(--dk-sh)!important;padding:22px 24px!important}
+/* isian */
+main section input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),main section select{min-height:42px;border-radius:10px;border:1px solid var(--bd);background:var(--sf);-webkit-backdrop-filter:none;backdrop-filter:none;transition:border-color .15s,box-shadow .15s}
+main section input:not([type=checkbox]):not([type=radio]):hover,main section select:hover{border-color:color-mix(in srgb,var(--c1) 45%,var(--bd))}
+main section input:focus,main section select:focus{outline:none;border-color:var(--c1);box-shadow:0 0 0 4px color-mix(in srgb,var(--c1) 16%,transparent)}
+/* tabel */
+main section table{border-collapse:separate;border-spacing:0}
+main section table th{background:var(--dk-th);font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.04em;color:var(--mu);border-bottom:1px solid var(--bd)}
+main section table th:first-child{border-top-left-radius:10px}main section table th:last-child{border-top-right-radius:10px}
+main section table tbody tr:hover td{background:var(--dk-hov)}
+main section table td{border-bottom:1px solid color-mix(in srgb,var(--bd) 55%,transparent)}
+/* tombol */
+main .btn{border-radius:10px;box-shadow:none;transition:background .15s,border-color .15s,transform .1s}
+main .btn:hover{border-color:color-mix(in srgb,var(--c1) 45%,var(--bd))}
+main .btn:active{transform:translateY(1px)}
+#nextbar .nbx{background:linear-gradient(135deg,#1d4ed8,#2563eb);box-shadow:0 12px 28px -10px rgba(29,78,216,.6)}
+main section table th,main section table td{padding-left:8px;padding-right:8px}

@@ -1,0 +1,57 @@
+// Uji penyederhanaan tab 1–5 di HP 360 px (Des 2026, U1–U4):
+// U1 Pekerjaan "Mulai kosong": tab 1 tidak menampilkan data contoh, tab 6 menampilkan kartu "Belum ada data hujan GPM";
+// U2 hanya subbab inti terbuka bawaan, subbab berperingatan bertanda, tombol "Ubah di" tetap membuka subbab;
+// U3 tabel kecil yang tidak muat jadi daftar "nama: nilai", tabel lebar berkolom pertama tetap;
+// U4 tab 5: satu debit puncak bertanda "Dipakai", peringatan tc ringkas (bisa dibuka).
+// Siapkan: npx http-server www -p 8790 -s   lalu: node tools/uji/uji_hp_sederhana.js
+const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{gagal++;console.log('  ✗',n,info===undefined?'':JSON.stringify(info))}};
+const U='http://127.0.0.1:8790/index.html';
+(async()=>{const br=await chromium.launch();const err=[];
+ const ctx=async contoh=>{const c=await br.newContext({viewport:{width:360,height:800}});await c.route('**/js/firebase-config.js',r=>r.fulfill({contentType:'application/javascript',body:''}));
+  await c.addInitScript(m=>{localStorage.setItem('hidro-bahasa','id');localStorage.setItem('hidro-kenal','1');localStorage.setItem('hidro-kenal-baru','9999');if(m)sessionStorage.setItem('hidro-contoh','1')},contoh);
+  const pg=await c.newPage();pg.on('pageerror',e=>err.push(e.message));pg.on('dialog',d=>d.accept());await pg.goto(U);return pg};
+ const tab=(pg,p)=>pg.evaluate(p=>document.querySelector(`#nv button[data-i="${p}"]`).click(),p).then(()=>sleep(1500));
+
+ console.log('1. U1 Pekerjaan kosong');
+ let pg=await ctx(false);await sleep(4500);await pg.evaluate(()=>HidroUI.newForm());await pg.waitForSelector('#np-nama');await pg.fill('#np-nama','DAS Kosong');
+ await pg.$eval('input[name="np-awal"][value="kosong"]',e=>e.click());await Promise.all([pg.waitForNavigation({timeout:20000}),pg.click('#np-ok')]);
+ await pg.waitForFunction(()=>window.HidroProyek&&HidroProyek.current()&&!document.documentElement.classList.contains('restoring'),null,{timeout:60000});await sleep(2000);
+ await tab(pg,0);const k1=await pg.evaluate(()=>({imp:!!document.getElementById('imp').offsetParent,dat:!!document.getElementById('dat').offsetParent}));
+ cek('tab 1: kartu impor tampil, kartu kualitas data/grafik contoh tersembunyi',k1.imp&&!k1.dat,k1);
+ for(const p of [4,6,1,2,11]){await tab(pg,p);const v=await pg.evaluate(p=>({sec:!!document.getElementById('p'+p).offsetParent,kgk:!!(document.getElementById('kgk')||{}).offsetParent}),p);
+  cek(`tab p${p}: isi contoh tersembunyi, kartu "Belum ada data hujan GPM" tampil`,!v.sec&&v.kgk,v)}
+ await pg.context().close();
+
+ console.log('2. U2 subbab inti');
+ pg=await ctx(true);await pg.waitForFunction(()=>typeof LAST!=='undefined'&&LAST,null,{timeout:60000});await sleep(2500);
+ const INTI={4:['2.1','2.2','2.4'],6:['3.1','3.3','3.5'],1:['4.1','4.5','4.6'],2:['5.1','5.5']};
+ for(const p of [4,6,1,2]){await tab(pg,p);const s=await pg.evaluate(p=>[...document.querySelectorAll(`#p${p} .cc`)].filter(b=>b.querySelector('.stn')).map(b=>[b.querySelector('.stn').textContent,!b.classList.contains('min')]),p);
+  const buka=s.filter(x=>x[1]).map(x=>x[0]);cek(`p${p}: yang terbuka hanya ${INTI[p].join(', ')}`,JSON.stringify(buka)===JSON.stringify(INTI[p]),buka)}
+ await tab(pg,2);const bw=await pg.evaluate(()=>[...document.querySelectorAll('#p2 .cc.min')].filter(b=>b.querySelector('.cchw')).map(b=>b.querySelector('h2').dataset.k));
+ cek('subbab diringkas yang berisi peringatan diberi tanda (5.3 durasi)',bw.some(k=>/^Durasi hujan/.test(k)),bw);
+ await pg.evaluate(()=>document.querySelector('[data-goto="2|tpbox"]').click());await sleep(1500);
+ cek('tombol "Ubah di 5.2" membuka subbab yang diringkas',await pg.evaluate(()=>!document.getElementById('tpbox').classList.contains('min')));
+ const tinggi={};for(const p of [4,6,1,2]){await tab(pg,p);await pg.evaluate(()=>scrollTo(0,0));tinggi[p]=await pg.evaluate(p=>+(document.getElementById('p'+p).getBoundingClientRect().height/800).toFixed(1),p)}
+ console.log('    panjang gulir (layar 800 px):',JSON.stringify(tinggi));
+
+ console.log('3. U3 tabel di HP');
+ await tab(pg,6);const t3=await pg.evaluate(()=>{const d=document.querySelector('#rivcard details.sdlt');d.open=true;const t=d.querySelector('table');
+  const td=[...t.querySelectorAll('td[data-l]')].find(c=>/km²/.test(c.textContent));const r=td&&td.getBoundingClientRect();return{kv:t.classList.contains('tkv'),lbl:td&&td.dataset.l,kanan:r&&r.right<=360,muat:t.scrollWidth<=t.parentElement.clientWidth+2}});
+ cek('3.1 Parameter sungai jadi daftar "nama: nilai", nilai km² terlihat di layar',t3.kv&&t3.lbl==='Nilai'&&t3.kanan&&t3.muat,t3);
+ await tab(pg,4);const t2=await pg.evaluate(()=>{const ts=[...document.querySelectorAll('#p4 table.tsk')];const t=ts[0];if(!t)return{n:0};const c=t.querySelector('td');return{n:ts.length,pos:getComputedStyle(c).position}});
+ cek('tabel lebar tab 2: kolom pertama tetap saat digeser (sticky)',t2.n>0&&t2.pos==='sticky',t2);
+ const sisa=await pg.evaluate(()=>[...document.querySelectorAll('main table.tkv')].filter(t=>t.offsetParent&&t.scrollWidth>t.parentElement.clientWidth+2).length);
+ cek('tabel daftar tidak perlu digeser ke samping',sisa===0,sisa);
+
+ console.log('4. U4 debit puncak tab 5');
+ await tab(pg,2);const q=await pg.evaluate(()=>{const f=document.querySelector('#flow .fres');return{pakai:[...f.querySelectorAll('.frt.frp')].map(e=>e.querySelector('span').textContent),banding:f.querySelectorAll('.frt.frc').length,
+  ring:(f.querySelector('details.frw summary')||{}).textContent||'',buka:!!(f.querySelector('details.frw')||{}).open}});
+ cek('satu Qp bertanda "Dipakai" (SCS, acuan SNI bila belum dikalibrasi), tiga pembanding',q.pakai.length===1&&/^SCS/.test(q.pakai[0])&&q.banding===3,q);
+ cek('peringatan tc diringkas satu baris dan tertutup',/tc Kirpich hanya untuk DAS kecil/.test(q.ring)&&!q.buka,q);
+ await pg.evaluate(()=>{KV.cn=78;KV.hss='N';flowShow(2)});await sleep(600);
+ const q2=await pg.evaluate(()=>[...document.querySelectorAll('#flow .frt.frp')].map(e=>e.textContent));
+ cek('setelah kalibrasi (langkah 7) yang dipakai = HSS terkalibrasi',q2.length===1&&/Snyder/.test(q2[0])&&/terkalibrasi/.test(q2[0]),q2);
+
+ cek('tanpa galat halaman',err.length===0,err);
+ console.log(`\n${ok} lulus, ${gagal} gagal`);await br.close();process.exit(gagal?1:0)})();

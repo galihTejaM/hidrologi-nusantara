@@ -1,0 +1,33 @@
+# Aturan dasar penulisan berkas (dibaca otomatis oleh VS Code, Android Studio, dll.).
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{js,mjs,css,html,json,yml,md}]
+indent_style = space
+indent_size = 1
+
+[*.py]
+indent_style = space
+indent_size = 4
+
+[*.tsv]
+# kolom dipisah TAB; jangan diubah menjadi spasi
+indent_style = tab
+trim_trailing_whitespace = false
+
+[*.md]
+trim_trailing_whitespace = false
+
+[{www/lib/**,www/data/**,android/**,cn-data/**}]
+# pustaka pihak ketiga, data, dan berkas buatan alat: jangan diformat ulang
+charset = unset
+end_of_line = unset
+insert_final_newline = unset
+trim_trailing_whitespace = unset
+indent_style = unset
+indent_size = unset

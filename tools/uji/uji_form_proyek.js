@@ -1,0 +1,11 @@
+const puppeteer=require('puppeteer-core');const sleep=ms=>new Promise(r=>setTimeout(r,ms));const U='http://127.0.0.1:8766/index.html';const EM='f'+Date.now()+'@contoh.id';
+(async()=>{const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox'],headless:'new'});const pg=await b.newPage();await pg.setViewport({width:412,height:860,deviceScaleFactor:2,isMobile:true,hasTouch:true});pg.on('pageerror',e=>console.log('ERR',e.message));
+await pg.goto(U);await sleep(2500);await pg.click('[data-g="up"]');await pg.$eval('#gem',e=>e.value='');await pg.type('#gem',EM);await pg.type('#gpw','rahasia123');await pg.type('#gpw2','rahasia123');await pg.click('#gsub');await sleep(3000);
+await pg.click('.fab');await sleep(600);await pg.click('#np-ok');await sleep(200);console.log('validasi:',await pg.$eval('#np-e1',e=>e.innerText));
+await pg.type('#np-nama','Bendungan Way Apu');await pg.type('#np-desk','Analisa banjir rancangan untuk desain pelimpah');await pg.select('#np-prov','Maluku');await sleep(200);await pg.type('#np-lok','Kab. Buru, DAS Way Apu');await pg.$eval('#np-pemb',e=>e.value='');await pg.type('#np-pemb','Galih Teja M., S.T.');
+console.log('crs',await pg.$eval('#np-crs',e=>e.value),'tz',await pg.$eval('input[name="np-tz"]:checked',e=>e.value),await pg.$eval('#np-crs-s',e=>e.innerText));
+await pg.screenshot({path:(require('./folder').TMP+'/pt/form1.png')});await pg.evaluate(()=>document.querySelector('.npb').scrollTop=9999);await sleep(300);await pg.screenshot({path:(require('./folder').TMP+'/pt/form2.png')});
+await Promise.all([pg.waitForNavigation(),pg.click('#np-ok')]);await sleep(4000);console.log('topbar',await pg.$eval('#pjbar',e=>e.innerText.replace(/\n/g,'|')));
+const m=await pg.evaluate(()=>HidroProyek.current().meta);console.log(JSON.stringify(m));
+await pg.click('[data-ui="menu"]');await sleep(500);await pg.click('#sheet [data-ui="info"]');await sleep(600);console.log('edit nama',await pg.$eval('#np-nama',e=>e.value),await pg.$eval('#np-crs',e=>e.value));await pg.click('[data-np="x"]');await sleep(400);
+await Promise.all([pg.waitForNavigation(),pg.click('[data-ui="home"]')]);await sleep(3000);await pg.screenshot({path:(require('./folder').TMP+'/pt/form3.png')});console.log(await pg.$eval('.hlist',e=>e.innerText.slice(0,200).replace(/\n/g,'|')));await b.close()})();

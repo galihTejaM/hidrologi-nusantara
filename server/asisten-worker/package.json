@@ -1,0 +1,9 @@
+{
+  "name": "asisten-hidrologi",
+  "private": true,
+  "type": "module",
+  "description": "Server perantara Asisten AI Hidrologi Nusantara (Cloudflare Workers). Kunci API Claude hanya disimpan di sini.",
+  "scripts": { "dev": "wrangler dev", "deploy": "wrangler deploy" },
+  "dependencies": { "@anthropic-ai/sdk": "latest" },
+  "devDependencies": { "wrangler": "latest" }
+}

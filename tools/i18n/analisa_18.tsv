@@ -1,0 +1,198 @@
+// Paket A (js/sajian.js, kurva frekuensi, cek volume HSS): grafik data, kepekaan tahun, asal PMP, durasi kritis
+Data hujan harian maksimum tahunan	Annual maximum daily rainfall data	年最大日降雨数据	年最大日雨量データ
+Periksa tahun ekstrem dan kecenderungan data sebelum menghitung hujan rencana.	Check extreme years and data trends before computing design rainfall.	在计算设计降雨前检查极端年份和数据趋势。	計画雨量を計算する前に、極端な年とデータの傾向を確認します。
+rata-rata	average	平均	平均
+tertinggi, tahun #	highest, year #	最高，# 年	最大、# 年
+terendah, tahun #	lowest, year #	最低，# 年	最小、# 年
+Hujan harian maks. (mm)	Max. daily rainfall (mm)	最大日降雨 (mm)	最大日雨量 (mm)
+Hujan maks. tahunan	Annual max. rainfall	年最大降雨	年最大雨量
+Tren Sen	Sen trend	Sen 趋势	Sen 傾向
+rata-rata # mm	average # mm	平均 # mm	平均 # mm
+Batang oranye = tahun dengan hujan tertinggi. Garis putus-putus ungu = garis tren Sen.	Orange bar = year with the highest rainfall. Dashed purple line = Sen trend line.	橙色柱 = 降雨最大的年份。紫色虚线 = Sen 趋势线。	オレンジの棒 = 雨量が最大の年。紫の破線 = Sen の傾向線。
+Tren:	Trend:	趋势：	傾向：
+turun # mm per # tahun (kemiringan Sen). Uji Mann-Kendall Z = #: tren	down # mm per # years (Sen slope). Mann-Kendall test Z = #: the trend is	每 # 年下降 # mm（Sen 斜率）。Mann-Kendall 检验 Z = #：趋势	# 年あたり # mm 減少（Sen の傾き）。Mann-Kendall 検定 Z = #：傾向は
+naik # mm per # tahun (kemiringan Sen). Uji Mann-Kendall Z = #: tren	up # mm per # years (Sen slope). Mann-Kendall test Z = #: the trend is	每 # 年上升 # mm（Sen 斜率）。Mann-Kendall 检验 Z = #：趋势	# 年あたり # mm 増加（Sen の傾き）。Mann-Kendall 検定 Z = #：傾向は
+tidak nyata	not significant	不显著	有意でない
+pada taraf #% (|Z| ≤ #), data dapat dianggap stasioner.	at the #% level (|Z| ≤ #); the data can be treated as stationary.	（#% 显著性水平，|Z| ≤ #），数据可视为平稳。	（有意水準 #%、|Z| ≤ #）。データは定常とみなせます。
+turun # mm per # tahun (kemiringan Sen). Uji Mann-Kendall Z = #:	down # mm per # years (Sen slope). Mann-Kendall test Z = #:	每 # 年下降 # mm（Sen 斜率）。Mann-Kendall 检验 Z = #：	# 年あたり # mm 減少（Sen の傾き）。Mann-Kendall 検定 Z = #：
+naik # mm per # tahun (kemiringan Sen). Uji Mann-Kendall Z = #:	up # mm per # years (Sen slope). Mann-Kendall test Z = #:	每 # 年上升 # mm（Sen 斜率）。Mann-Kendall 检验 Z = #：	# 年あたり # mm 増加（Sen の傾き）。Mann-Kendall 検定 Z = #：
+tren nyata	significant trend	趋势显著	有意な傾向
+pada taraf #% (|Z| > #). Data mungkin tidak stasioner; periksa kartu uji di bawah.	at the #% level (|Z| > #). The data may not be stationary; check the test card below.	（#% 显著性水平，|Z| > #）。数据可能不平稳；请查看下方的检验卡片。	（有意水準 #%、|Z| > #）。データは非定常の可能性があります。下の検定カードを確認してください。
+Sebaran data (histogram)	Data distribution (histogram)	数据分布（直方图）	データの分布（ヒストグラム）
+Kelas hujan (mm)	Rainfall class (mm)	降雨分组 (mm)	雨量階級 (mm)
+Jumlah tahun	Number of years	年数	年数
+# kelas selebar # mm (aturan Sturges). Ekor panjang ke kanan berarti data menceng ke kanan, yang umum pada hujan ekstrem.	# classes # mm wide (Sturges' rule). A long right tail means right-skewed data, which is common for extreme rainfall.	# 个分组，宽 # mm（Sturges 规则）。右侧长尾表示数据右偏，这在极端降雨中很常见。	# 階級、幅 # mm（スタージェスの公式）。右に長い裾はデータが右に歪んでいることを示し、極端な雨量ではよくあります。
+Kemiringan Sen b = median[(x	Sen slope b = median[(x	Sen 斜率 b = median[(x	Sen の傾き b = median[(x
+)] untuk semua pasangan i < j (Sen, #). Mann-Kendall S = ΣΣ sgn(x	)] for all pairs i < j (Sen, #). Mann-Kendall S = ΣΣ sgn(x	)]，对所有 i < j 的数对（Sen, #）。Mann-Kendall S = ΣΣ sgn(x	)]、すべての組 i < j について（Sen, #）。Mann-Kendall S = ΣΣ sgn(x
+), Var(S) = [n(n − #)(2n + #) − Σ t(t − #)(2t + #)]/#, Z = (S ∓ #)/√Var(S). Jumlah kelas histogram k = # + # log n (Sturges).	), Var(S) = [n(n − #)(2n + #) − Σ t(t − #)(2t + #)]/#, Z = (S ∓ #)/√Var(S). Number of histogram classes k = # + # log n (Sturges).	), Var(S) = [n(n − #)(2n + #) − Σ t(t − #)(2t + #)]/#, Z = (S ∓ #)/√Var(S)。直方图分组数 k = # + # log n（Sturges）。	), Var(S) = [n(n − #)(2n + #) − Σ t(t − #)(2t + #)]/#, Z = (S ∓ #)/√Var(S)。ヒストグラムの階級数 k = # + # log n（スタージェス）。
+Kepekaan hujan rencana terhadap tahun tertentu	Sensitivity of design rainfall to particular years	设计降雨对特定年份的敏感性	特定の年に対する計画雨量の感度
+Ketuk tahun untuk mengeluarkannya sementara, lalu bandingkan hasilnya berdampingan. Tahun diurutkan dari hujan terbesar.	Tap a year to leave it out temporarily, then compare the results side by side. Years are sorted from the largest rainfall.	点击年份可暂时排除该年，然后并排比较结果。年份按降雨从大到小排列。	年をタップすると一時的に除外し、結果を並べて比較できます。年は雨量の大きい順に並んでいます。
+Ketuk tahun untuk mengeluarkannya sementara, lalu bandingkan hasilnya berdampingan. Tahun diurutkan dari hujan terbesar; garis putus-putus = pencilan Grubbs-Beck.	Tap a year to leave it out temporarily, then compare the results side by side. Years are sorted from the largest rainfall; dashed outline = Grubbs-Beck outlier.	点击年份可暂时排除该年，然后并排比较结果。年份按降雨从大到小排列；虚线框 = Grubbs-Beck 异常值。	年をタップすると一時的に除外し、結果を並べて比較できます。年は雨量の大きい順；破線 = Grubbs-Beck の外れ値。
+Semua # tahun	All # years	全部 # 年	全 # 年
+Ringkas	Show fewer	收起	折りたたむ
+T (tahun)	T (years)	T（年）	T（年）
+Semua (mm)	All data (mm)	全部数据 (mm)	全データ (mm)
+Tanpa (mm)	Without (mm)	排除后 (mm)	除外後 (mm)
+Ketuk satu atau beberapa tahun di atas untuk melihat hasil tanpa tahun itu.	Tap one or more years above to see the results without them.	点击上方一个或多个年份，查看排除这些年份后的结果。	上の年を 1 つ以上タップすると、その年を除いた結果が表示されます。
+Sisa data # tahun, terlalu sedikit (minimal # tahun).	Only # years remain, too few (minimum # years).	仅剩 # 年数据，太少（至少 # 年）。	残りのデータは # 年で少なすぎます（最低 # 年）。
+tidak dapat dihitung untuk sisa data ini. Pilih distribusi lain di #.	cannot be computed for the remaining data. Choose another distribution in #.	无法用剩余数据计算。请在 # 中选择其他分布。	は残りのデータでは計算できません。# で別の分布を選んでください。
+Hasil tidak terlalu bergantung pada tahun itu. Data asli tidak diubah.	The results do not depend much on that year. The original data are unchanged.	结果对该年份依赖不大。原始数据未改变。	結果はその年にあまり依存しません。元データは変更されません。
+Hasil sangat bergantung pada tahun itu: pastikan kejadiannya benar (cocokkan dengan stasiun atau berita banjir) sebelum memutuskan. Data asli tidak diubah.	The results depend strongly on that year: make sure the event is real (check against stations or flood reports) before deciding. The original data are unchanged.	结果在很大程度上取决于该年份：决定前请确认该事件真实（与雨量站或洪水报道核对）。原始数据未改变。	結果はその年に大きく依存します。判断する前に、その事象が実在するか（観測所や洪水の報道と照合）確認してください。元データは変更されません。
+Kembalikan semua tahun	Restore all years	恢复所有年份	すべての年を戻す
+Asal angka PMP Hershfield	Where the Hershfield PMP figures come from	Hershfield PMP 数值的来源	Hershfield PMP の数値の出どころ
+Deret hujan wilayah: N = # tahun, Xn = # mm, Sn = # mm → PMP = # mm. Titik oranye = nilai yang dibaca untuk data ini.	Areal rainfall series: N = # years, Xn = # mm, Sn = # mm → PMP = # mm. Orange dots = values read for these data.	面雨量序列：N = # 年，Xn = # mm，Sn = # mm → PMP = # mm。橙色点 = 本数据读取的数值。	流域平均雨量系列：N = # 年、Xn = # mm、Sn = # mm → PMP = # mm。オレンジの点 = このデータで読み取った値。
+Lihat # grafik pembacaan faktor	View the # factor charts	查看 # 张系数读取图	係数読み取りグラフ # 枚を見る
+Faktor k1	Factor k1	系数 k1	係数 k1
+Faktor k2	Factor k2	系数 k2	係数 k2
+Faktor Km	Factor Km	系数 Km	係数 Km
+Koreksi panjang data	Record length correction	数据长度修正	データ長の補正
+Bacaan deret wilayah	Reading for the areal series	面雨量序列读数	流域平均系列の読み取り値
+k1 = # pada Xn-m/Xn = # (rata-rata tanpa nilai terbesar dibanding rata-rata semua data).	k1 = # at Xn-m/Xn = # (mean without the largest value relative to the mean of all data).	k1 = #，Xn-m/Xn = #（去掉最大值后的平均值与全部数据平均值之比）。	k1 = #、Xn-m/Xn = #（最大値を除いた平均と全データの平均の比）。
+k2 = # pada Sn-m/Sn = # (simpangan baku tanpa nilai terbesar dibanding semua data).	k2 = # at Sn-m/Sn = # (standard deviation without the largest value relative to all data).	k2 = #，Sn-m/Sn = #（去掉最大值后的标准差与全部数据之比）。	k2 = #、Sn-m/Sn = #（最大値を除いた標準偏差と全データの比）。
+Panjang data N (tahun)	Record length N (years)	数据长度 N（年）	データ長 N（年）
+Faktor koreksi	Correction factor	修正系数	補正係数
+fN rata-rata	fN mean	fN 平均值	fN 平均
+fN simpangan baku	fN standard deviation	fN 标准差	fN 標準偏差
+N = # tahun: fN rata-rata #, fN simpangan baku #. Makin panjang data, koreksi makin kecil (mendekati #).	N = # years: fN mean #, fN standard deviation #. The longer the record, the smaller the correction (closer to #).	N = # 年：fN 平均值 #，fN 标准差 #。数据越长，修正越小（接近 #）。	N = # 年：fN 平均 #、fN 標準偏差 #。データが長いほど補正は小さくなります（# に近づく）。
+Km = # pada Xn terkoreksi = # mm. Xm = Xn + Km·Sn = # mm; PMP = #·Xm = # mm.	Km = # at corrected Xn = # mm. Xm = Xn + Km·Sn = # mm; PMP = #·Xm = # mm.	Km = #，修正后 Xn = # mm。Xm = Xn + Km·Sn = # mm；PMP = #·Xm = # mm。	Km = #（補正後 Xn = # mm）。Xm = Xn + Km·Sn = # mm、PMP = #·Xm = # mm。
+Kurva adalah rumus pendekatan grafik Hershfield (WMO) yang dipakai aplikasi untuk menghitung PMP. Faktor # mengubah hujan pengamatan harian tetap menjadi hujan # jam sembarang.	The curves are the approximations of the Hershfield (WMO) charts that the app uses to compute PMP. The factor # converts fixed-day observed rainfall into any-# hour rainfall.	曲线为本应用计算 PMP 所用的 Hershfield（WMO）图近似公式。系数 # 将固定日观测降雨换算为任意 # 小时降雨。	曲線はアプリが PMP の計算に使う Hershfield（WMO）図の近似式です。係数 # は定時日雨量を任意の # 時間雨量に換算します。
+Durasi hujan kritis	Critical storm duration	临界降雨历时	臨界降雨継続時間
+Durasi hujan #–# jam dicoba satu per satu dengan HSS, CN, dan kala ulang # tahun yang sama. Durasi yang memberi debit puncak terbesar adalah durasi kritis, biasanya dipakai sebagai debit rencana.	Storm durations of #–# hours are tried one by one with the same unit hydrographs, CN and # year return period. The duration that gives the largest peak flow is the critical duration, usually used for the design flood.	逐一试算 #–# 小时的降雨历时，单位线、CN 和 # 年重现期保持不变。产生最大洪峰的历时即临界历时，通常用于设计洪水。	#–# 時間の降雨継続時間を、同じ単位図・CN・再現期間 # 年で 1 つずつ試算します。ピーク流量が最大になる継続時間が臨界継続時間で、通常は計画洪水に使います。
+Durasi hujan #–# jam dicoba satu per satu dengan HSS, CN, dan PMF yang sama. Durasi yang memberi debit puncak terbesar adalah durasi kritis, biasanya dipakai sebagai debit rencana.	Storm durations of #–# hours are tried one by one with the same unit hydrographs, CN and PMF. The duration that gives the largest peak flow is the critical duration, usually used for the design flood.	逐一试算 #–# 小时的降雨历时，单位线、CN 和 PMF 保持不变。产生最大洪峰的历时即临界历时，通常用于设计洪水。	#–# 時間の降雨継続時間を、同じ単位図・CN・PMF で 1 つずつ試算します。ピーク流量が最大になる継続時間が臨界継続時間で、通常は計画洪水に使います。
+Total hujan menurut durasi	Total rainfall by duration	按历时的总降雨	継続時間別の総雨量
+Mononobe: R24 × (D/#)^(#/#)	Mononobe: R24 × (D/#)^(#/#)	Mononobe：R24 × (D/#)^(#/#)	Mononobe：R24 × (D/#)^(#/#)
+R24 penuh turun dalam D jam	Full R24 falling within D hours	全部 R24 在 D 小时内降落	R24 全量が D 時間で降る
+SCS: Qp # m³/s · tertinggi	SCS: Qp # m³/s · highest	SCS：Qp # m³/s · 最高	SCS：Qp # m³/s · 最大
+Snyder: Qp # m³/s · tertinggi	Snyder: Qp # m³/s · highest	Snyder：Qp # m³/s · 最高	Snyder：Qp # m³/s · 最大
+ITB-1: Qp # m³/s · tertinggi	ITB-1: Qp # m³/s · highest	ITB-1：Qp # m³/s · 最高	ITB-1：Qp # m³/s · 最大
+ITB-2: Qp # m³/s · tertinggi	ITB-2: Qp # m³/s · highest	ITB-2：Qp # m³/s · 最高	ITB-2：Qp # m³/s · 最大
+Nakayasu: Qp # m³/s · tertinggi	Nakayasu: Qp # m³/s · highest	Nakayasu：Qp # m³/s · 最高	Nakayasu：Qp # m³/s · 最大
+Durasi hujan D (jam)	Storm duration D (hours)	降雨历时 D（小时）	降雨継続時間 D（時間）
+Debit puncak Qp (m³/s)	Peak flow Qp (m³/s)	洪峰流量 Qp (m³/s)	ピーク流量 Qp (m³/s)
+Debit puncak menurut durasi hujan	Peak flow by storm duration	按降雨历时的洪峰流量	降雨継続時間別のピーク流量
+Durasi pendek: hujan deras tetapi totalnya kecil. Durasi panjang: total besar tetapi tersebar. Puncak kurva adalah durasi kritis.	Short duration: intense rain but a small total. Long duration: a large total but spread out. The peak of the curve is the critical duration.	短历时：雨强大但总量小。长历时：总量大但分散。曲线峰值即临界历时。	短い継続時間：強い雨だが総量は小さい。長い継続時間：総量は大きいが分散する。曲線の頂点が臨界継続時間です。
+Seluruh R24 dipaksa turun dalam D jam, sehingga durasi pendek hampir selalu memberi debit terbesar. Pilihan ini cocok untuk menguji batas atas.	All of R24 is forced to fall within D hours, so short durations almost always give the largest flow. This option suits an upper-bound check.	全部 R24 被强制在 D 小时内降落，因此短历时几乎总是产生最大流量。此选项适合检验上限。	R24 全量を D 時間で降らせるため、短い継続時間がほぼ常に最大流量になります。上限の確認に適しています。
+Debit puncak masih naik sampai durasi # jam. Artinya DAS ini lambat merespons (waktu dasar HSS panjang), sehingga durasi kritisnya # jam atau lebih. Pakai # jam; naik-turun kecil antara jam ganjil dan genap berasal dari penyusunan blok hujan (ABM).	Peak flow keeps rising up to a # hour duration. This catchment responds slowly (long unit hydrograph base time), so its critical duration is # hours or more. Use # hours; the small ups and downs between odd and even hours come from the rainfall block arrangement (ABM).	洪峰流量一直上升到 # 小时历时。说明该流域响应缓慢（单位线底宽长），临界历时为 # 小时或更长。请采用 # 小时；奇偶小时之间的小幅起伏来自雨量块排列（ABM）。	ピーク流量は継続時間 # 時間まで上昇し続けます。この流域は応答が遅い（単位図の基底時間が長い）ため、臨界継続時間は # 時間以上です。# 時間を使ってください。奇数時間と偶数時間の小さな上下は降雨ブロックの配置（ABM）によるものです。
+Durasi # jam yang dipakai sekarang sudah durasi kritis.	The # hour duration in use is already the critical duration.	当前使用的 # 小时历时已是临界历时。	現在の継続時間 # 時間はすでに臨界継続時間です。
+Sekarang dipakai # jam (R24 penuh).	Currently using # hours (full R24).	当前使用 # 小时（全部 R24）。	現在は # 時間（R24 全量）。
+Sekarang dipakai # jam (Mononobe).	Currently using # hours (Mononobe).	当前使用 # 小时（Mononobe）。	現在は # 時間（Mononobe）。
+Sekarang dipakai # jam (pola lain).	Currently using # hours (other pattern).	当前使用 # 小时（其他雨型）。	現在は # 時間（他のパターン）。
+Tabel durasi #–# jam	Table of #–# hour durations	#–# 小时历时表	継続時間 #–# 時間の表
+D (jam)	D (hours)	D（小时）	D（時間）
+Lengkapi parameter DAS agar hidrograf dapat dihitung.	Complete the catchment parameters so the hydrograph can be computed.	请补全流域参数以便计算过程线。	ハイドログラフを計算できるよう流域パラメータを入力してください。
+Sumbu kala ulang	Return period axis	重现期坐标轴	再現期間の軸
+Skala log (biasa)	Log scale (standard)	对数坐标（常规）	対数目盛（標準）
+Kertas probabilitas Gumbel	Gumbel probability paper	Gumbel 概率纸	Gumbel 確率紙
+Kertas probabilitas Normal	Normal probability paper	正态概率纸	正規確率紙
+Kala ulang (tahun), sumbu kertas Gumbel	Return period (years), Gumbel paper axis	重现期（年），Gumbel 概率纸坐标	再現期間（年）、Gumbel 確率紙の軸
+Kala ulang (tahun), sumbu kertas Normal	Return period (years), Normal paper axis	重现期（年），正态概率纸坐标	再現期間（年）、正規確率紙の軸
+Qp SCS, jam ke-# · tertinggi	Qp SCS, hour # · highest	Qp SCS，第 # 小时 · 最高	Qp SCS、# 時間目 · 最大
+Qp Snyder, jam ke-# · tertinggi	Qp Snyder, hour # · highest	Qp Snyder，第 # 小时 · 最高	Qp Snyder、# 時間目 · 最大
+Qp ITB-1, jam ke-# · tertinggi	Qp ITB-1, hour # · highest	Qp ITB-1，第 # 小时 · 最高	Qp ITB-1、# 時間目 · 最大
+Qp ITB-2, jam ke-# · tertinggi	Qp ITB-2, hour # · highest	Qp ITB-2，第 # 小时 · 最高	Qp ITB-2、# 時間目 · 最大
+Qp Nakayasu, jam ke-# · tertinggi	Qp Nakayasu, hour # · highest	Qp Nakayasu，第 # 小时 · 最高	Qp Nakayasu、# 時間目 · 最大
+Cek volume HSS (mm, seharusnya #)	Unit hydrograph volume check (mm, should be #)	单位线体积检查（mm，应为 #）	単位図の体積チェック（mm、本来は #）
+Hijau	Green	绿色	緑
+= Qp tertinggi di antara keempat HSS pada kala ulang itu.	= highest Qp among the four unit hydrographs at that return period.	= 该重现期下四种单位线中最高的 Qp。	= その再現期間で 4 つの単位図のうち最大の Qp。
+: # tahun dibanding # tahun, tanpa tahun	: # years compared with # years, without year(s)	：# 年与 # 年对比，排除年份	：# 年と # 年の比較、除外した年
+Hujan rencana # tahun naik #%.	The # year design rainfall rises by #%.	# 年设计降雨上升 #%。	# 年確率の計画雨量は #% 増加。
+Hujan rencana # tahun turun #%.	The # year design rainfall falls by #%.	# 年设计降雨下降 #%。	# 年確率の計画雨量は #% 減少。
+
+// Paket B: plotting position, Pettitt/SNHT, pembanding kehilangan, pintu waduk, Muskingum-Cunge, pola hujan
+Titik = hujan maksimum tahunan hasil pengamatan, diplot dengan kala ulang T = #/P, P =	Dots = observed annual maximum rainfall, plotted at return period T = #/P, P =	点 = 观测年最大降雨，按重现期 T = #/P 绘制，P =	点 = 観測された年最大雨量で、再現期間 T = #/P にプロット、P =
+. Makin dekat kurva ke titik, makin sesuai distribusinya. Centang atau hapus centang untuk menampilkan atau menyembunyikan distribusi.	. The closer the curve to the dots, the better the distribution fits. Tick or untick to show or hide a distribution.	。曲线越接近点，分布越合适。勾选或取消勾选以显示或隐藏分布。	。曲線が点に近いほど分布の適合が良好です。チェックで分布を表示・非表示にします。
+Pada sumbu Gumbel, distribusi Gumbel tampak sebagai garis lurus. Titik data yang membentuk garis lurus menandakan data cocok dengan Gumbel.	On the Gumbel axis the Gumbel distribution appears as a straight line. Data dots forming a straight line mean the data fit Gumbel.	在 Gumbel 坐标上，Gumbel 分布呈直线。数据点呈直线表示数据符合 Gumbel 分布。	Gumbel 軸では Gumbel 分布が直線になります。データ点が直線に並べば Gumbel に適合しています。
+Pada sumbu Normal, distribusi Normal tampak sebagai garis lurus. Lengkungan titik data ke atas menandakan data menceng ke kanan (umum pada hujan ekstrem).	On the Normal axis the Normal distribution appears as a straight line. Data dots curving upward mean right-skewed data (common for extreme rainfall).	在正态坐标上，正态分布呈直线。数据点向上弯曲表示数据右偏（极端降雨中常见）。	正規軸では正規分布が直線になります。データ点が上に曲がるのは右に歪んだデータを示します（極端な雨量でよくあります）。
+Data diurutkan dari terbesar ke terkecil; peringkat m; peluang terlampaui P =	Data sorted from largest to smallest; rank m; exceedance probability P =	数据按从大到小排序；序号 m；超过概率 P =	データを大きい順に並べ、順位 m、超過確率 P =
+; kala ulang T = #/P.	; return period T = #/P.	；重现期 T = #/P。	、再現期間 T = #/P。
+T = #/P (tahun)	T = #/P (years)	T = #/P（年）	T = #/P（年）
+P (%)	P (%)	P (%)	P (%)
+Plotting position titik data	Plotting position of data points	数据点绘图位置	データ点のプロット位置
+Hanya menggeser titik data; kurva dan hujan rencana tidak berubah.	Only moves the data dots; curves and design rainfall do not change.	仅移动数据点；曲线和设计降雨不变。	データ点だけが動き、曲線と計画雨量は変わりません。
+Tabel data pengamatan, plotting position # (n = #)	Observed data table, plotting position # (n = #)	观测数据表，绘图位置 #（n = #）	観測データ表、プロット位置 #（n = #）
+Uji titik perubahan (homogenitas)	Change-point tests (homogeneity)	变点检验（均一性）	変化点検定（均質性）
+Batas (#%)	Limit (#%)	界限（#%）	限界（#%）
+Perubahan sesudah | mulai tahun	Change after | from year	变化发生在之后 | 起始年	変化：この年の後 | 開始年
+Rata-rata sebelum → sesudah (mm)	Mean before → after (mm)	前 → 后平均值 (mm)	前 → 後の平均 (mm)
+p = # (batas #)	p = # (limit #)	p = #（界限 #）	p = #（限界 #）
+homogen	homogeneous	均一	均質
+ada perubahan	change detected	存在变化	変化あり
+T₀ kritis = #	critical T₀ = #	临界 T₀ = #	臨界 T₀ = #
+Kedua uji tidak menemukan perubahan rata-rata yang nyata: data dapat dianggap homogen.	Neither test finds a significant change in the mean: the data can be treated as homogeneous.	两项检验均未发现均值显著变化：数据可视为均一。	どちらの検定でも平均の有意な変化は見られず、データは均質とみなせます。
+Ada indikasi perubahan rata-rata. Periksa apakah ada pergantian alat, pindah lokasi stasiun, atau perubahan tata guna lahan sekitar tahun itu.	There are signs of a change in the mean. Check for instrument changes, station relocation, or land-use changes around that year.	有均值变化的迹象。请检查该年前后是否更换仪器、迁移站点或土地利用变化。	平均の変化の兆候があります。その年前後に計器の交換、観測所の移設、土地利用の変化がなかったか確認してください。
+Uji titik perubahan perlu minimal # tahun data.	Change-point tests need at least # years of data.	变点检验至少需要 # 年数据。	変化点検定には最低 # 年のデータが必要です。
+), Var(S) = [n(n − #)(2n + #) − Σ t(t − #)(2t + #)]/#, Z = (S ∓ #)/√Var(S). Jumlah kelas histogram k = # + # log n (Sturges). Pettitt: U	), Var(S) = [n(n − #)(2n + #) − Σ t(t − #)(2t + #)]/#, Z = (S ∓ #)/√Var(S). Number of histogram classes k = # + # log n (Sturges). Pettitt: U	), Var(S) = [n(n − #)(2n + #) − Σ t(t − #)(2t + #)]/#, Z = (S ∓ #)/√Var(S)。直方图分组数 k = # + # log n（Sturges）。Pettitt：U	), Var(S) = [n(n − #)(2n + #) − Σ t(t − #)(2t + #)]/#, Z = (S ∓ #)/√Var(S)。ヒストグラムの階級数 k = # + # log n（スタージェス）。Pettitt：U
+(Alexandersson, #); nilai kritis dari # simulasi deret normal acak.	(Alexandersson, #); critical value from # simulations of random normal series.	（Alexandersson, #）；临界值来自 # 次随机正态序列模拟。	（Alexandersson, #）。臨界値は正規乱数系列 # 回のシミュレーションから。
+Pembanding hujan efektif: indeks φ, Horton, Green-Ampt	Effective rainfall comparison: φ index, Horton, Green-Ampt	有效降雨对比：φ 指数、Horton、Green-Ampt	有効雨量の比較：φ インデックス、Horton、Green-Ampt
+Hujan jam-jaman dan HSS sama dengan hasil utama (SCS-CN). Kartu ini hanya pembanding; hasil utama tidak berubah.	Hourly rainfall and unit hydrographs are the same as the main result (SCS-CN). This card is for comparison only; the main result does not change.	逐时降雨和单位线与主结果（SCS-CN）相同。本卡片仅供对比，主结果不变。	時間雨量と単位図は主結果（SCS-CN）と同じです。このカードは比較用で、主結果は変わりません。
+Metode kehilangan	Loss method	损失方法	損失の方法
+Indeks φ (phi)	φ index (phi)	φ 指数 (phi)	φ インデックス (phi)
+Indeks φ	φ index	φ 指数	φ インデックス
+Indeks φ (mm/jam)	φ index (mm/h)	φ 指数 (mm/h)	φ インデックス (mm/h)
+kehilangan tetap tiap jam	constant loss each hour	每小时固定损失	毎時一定の損失
+hujan total	total rainfall	总降雨	総雨量
+hujan efektif SCS-CN (CN #)	SCS-CN effective rainfall (CN #)	SCS-CN 有效降雨（CN #）	SCS-CN 有効雨量（CN #）
+hujan efektif Indeks φ (+#%)	φ index effective rainfall (+#%)	φ 指数有效降雨（+#%）	φ インデックス有効雨量（+#%）
+hujan efektif Indeks φ (#%)	φ index effective rainfall (#%)	φ 指数有效降雨（#%）	φ インデックス有効雨量（#%）
+hujan efektif Horton (+#%)	Horton effective rainfall (+#%)	Horton 有效降雨（+#%）	Horton 有効雨量（+#%）
+hujan efektif Horton (#%)	Horton effective rainfall (#%)	Horton 有效降雨（#%）	Horton 有効雨量（#%）
+hujan efektif Green-Ampt (+#%)	Green-Ampt effective rainfall (+#%)	Green-Ampt 有效降雨（+#%）	Green-Ampt 有効雨量（+#%）
+hujan efektif Green-Ampt (#%)	Green-Ampt effective rainfall (#%)	Green-Ampt 有效降雨（#%）	Green-Ampt 有効雨量（#%）
+Hujan	Rainfall	降雨	雨量
+Efektif SCS-CN	SCS-CN effective	SCS-CN 有效	SCS-CN 有効
+Efektif Indeks φ	φ index effective	φ 指数有效	φ インデックス有効
+Efektif Horton	Horton effective	Horton 有效	Horton 有効
+Efektif Green-Ampt	Green-Ampt effective	Green-Ampt 有效	Green-Ampt 有効
+Hujan dan hujan efektif	Rainfall and effective rainfall	降雨与有效降雨	雨量と有効雨量
+Debit puncak (m³/s)	Peak flow (m³/s)	洪峰流量 (m³/s)	ピーク流量 (m³/s)
+SCS-CN (hasil utama)	SCS-CN (main result)	SCS-CN（主结果）	SCS-CN（主結果）
+Indeks φ yang memberi hujan efektif sama dengan SCS-CN:	φ index that gives the same effective rainfall as SCS-CN:	与 SCS-CN 有效降雨相同的 φ 指数：	SCS-CN と同じ有効雨量になる φ インデックス：
+# mm/jam	# mm/h	# mm/h	# mm/h
+. φ biasanya dikalibrasi dari kejadian banjir teramati.	. φ is usually calibrated from observed flood events.	。φ 通常由实测洪水事件率定。	。φ は通常、観測洪水イベントから校正します。
+f0 kapasitas awal (mm/jam)	f0 initial capacity (mm/h)	f0 初始入渗能力 (mm/h)	f0 初期浸透能 (mm/h)
+fc kapasitas akhir (mm/jam)	fc final capacity (mm/h)	fc 稳定入渗能力 (mm/h)	fc 最終浸透能 (mm/h)
+k peluruhan (#/jam)	k decay (#/h)	k 衰减系数 (#/h)	k 減衰係数 (#/h)
+. Nilai f0, fc, dan k sebaiknya dari uji infiltrasi double ring di lokasi.	. f0, fc and k are best taken from double-ring infiltration tests on site.	。f0、fc 和 k 最好取自现场双环入渗试验。	。f0、fc、k は現地の二重リング浸透試験から求めるのが望ましいです。
+Pasir	Sand	砂土	砂
+Pasir berlempung	Loamy sand	壤质砂土	ローム質砂
+Lempung berpasir	Sandy loam	砂壤土	砂質ローム
+Lempung	Loam	壤土	ローム
+Lempung berdebu	Silt loam	粉壤土	シルト質ローム
+Lempung liat berpasir	Sandy clay loam	砂质黏壤土	砂質粘土ローム
+Lempung liat	Clay loam	黏壤土	粘土ローム
+Lempung liat berdebu	Silty clay loam	粉质黏壤土	シルト質粘土ローム
+Liat berpasir	Sandy clay	砂质黏土	砂質粘土
+Liat berdebu	Silty clay	粉质黏土	シルト質粘土
+Liat	Clay	黏土	粘土
+K # mm/jam · ψ # mm · θe #	K # mm/h · ψ # mm · θe #	K # mm/h · ψ # mm · θe #	K # mm/h · ψ # mm · θe #
+Kejenuhan awal Se (#–#)	Initial saturation Se (#–#)	初始饱和度 Se（#–#）	初期飽和度 Se（#–#）
+# = kering, # = jenuh	# = dry, # = saturated	# = 干燥，# = 饱和	# = 乾燥、# = 飽和
+. Parameter tanah dari Rawls dkk. (#); untuk desain, sebaiknya diukur di lapangan (uji infiltrasi).	. Soil parameters from Rawls et al. (#); for design, measure them in the field (infiltration tests).	。土壤参数取自 Rawls 等（#）；设计时最好现场测定（入渗试验）。	。土壌パラメータは Rawls ら（#）による。設計には現地測定（浸透試験）が望ましいです。
+Pintu atau lubang pengeluaran, dan tinggi jagaan (opsional)	Outlet gate or orifice, and freeboard (optional)	泄水闸门或孔口，以及超高（可选）	放流ゲート・オリフィスと余裕高（任意）
+Elevasi ambang bawah bukaan (m)	Opening sill elevation (m)	开口底槛高程 (m)	開口部下端の標高 (m)
+Lebar bukaan b (m)	Opening width b (m)	开口宽度 b (m)	開口幅 b (m)
+Tinggi bukaan a (m)	Opening height a (m)	开口高度 a (m)	開口高 a (m)
+Jumlah pintu	Number of gates	闸门数量	ゲート数
+Koefisien debit Cd	Discharge coefficient Cd	流量系数 Cd	流量係数 Cd
+lubang/pintu #–#	orifice/gate #–#	孔口/闸门 #–#	オリフィス/ゲート #–#
+Elevasi puncak bendungan/tanggul (m)	Dam/embankment crest elevation (m)	坝顶/堤顶高程 (m)	ダム・堤防天端標高 (m)
+Tinggi jagaan minimum (m)	Minimum freeboard (m)	最小超高 (m)	最小余裕高 (m)
+Debit pintu dijumlahkan dengan debit pelimpah. Tinggi jagaan = elevasi puncak − TMA maksimum.	Gate flow is added to the spillway flow. Freeboard = crest elevation − maximum water level.	闸门流量与溢洪道流量相加。超高 = 顶部高程 − 最高水位。	ゲート流量は洪水吐流量に加算されます。余裕高 = 天端標高 − 最高水位。
+tinggi jagaan (minimum # m)	freeboard (minimum # m)	超高（最小 # m）	余裕高（最小 # m）
+Tinggi jagaan (m)	Freeboard (m)	超高 (m)	余裕高 (m)
+Cara menentukan K dan X	How K and X are set	K 和 X 的确定方法	K と X の決め方
+Kecepatan rambat v (isi X sendiri)	Wave speed v (enter X yourself)	波速 v（自行填写 X）	伝播速度 v（X は手入力）
+Muskingum-Cunge dari penampang sungai	Muskingum-Cunge from the river cross-section	由河道断面计算 Muskingum-Cunge	河道断面から Muskingum-Cunge
+Lebar dasar B	Bottom width B	底宽 B	底幅 B
+Kemiringan tebing z	Side slope z	边坡 z	側面勾配 z
+Kemiringan dasar S0	Bed slope S0	底坡 S0	河床勾配 S0
+awal = S DAS	default = catchment S	默认 = 流域 S	初期値 = 流域の S
+n Manning	Manning's n	Manning n	マニング n
+sungai alam #–#	natural rivers #–#	天然河道 #–#	自然河川 #–#
+Muskingum-Cunge (Cunge, #; Ponce, #): kedalaman normal y dari rumus Manning pada debit acuan Qr = (Qb + Qp lokal)/#, cepat rambat c = dQ/dA, K = Δx/c, X = ½[# − Qr/(T·S₀·c·Δx)], T lebar muka air; alur dibagi beberapa ruas Δx sampai X ≥ #. K di tabel = jumlah semua ruas.	Muskingum-Cunge (Cunge, #; Ponce, #): normal depth y from Manning at the reference flow Qr = (Qb + local Qp)/#, celerity c = dQ/dA, K = Δx/c, X = ½[# − Qr/(T·S₀·c·Δx)], T top width; the reach is split into sub-reaches Δx until X ≥ #. K in the table = sum over all sub-reaches.	Muskingum-Cunge（Cunge, #；Ponce, #）：以参考流量 Qr = (Qb + 局部 Qp)/# 由 Manning 公式求正常水深 y，波速 c = dQ/dA，K = Δx/c，X = ½[# − Qr/(T·S₀·c·Δx)]，T 为水面宽；河段细分为 Δx 直至 X ≥ #。表中 K = 各子河段之和。	Muskingum-Cunge（Cunge, #；Ponce, #）：基準流量 Qr = (Qb + 局所 Qp)/# でマニング式から等流水深 y、伝播速度 c = dQ/dA、K = Δx/c、X = ½[# − Qr/(T·S₀·c·Δx)]、T は水面幅。X ≥ # になるまで区間 Δx に分割。表の K は全区間の合計。
+SCS Tipe I (# jam)	SCS Type I (# h)	SCS I 型（# 小时）	SCS タイプ I（# 時間）
+SCS Tipe IA (# jam)	SCS Type IA (# h)	SCS IA 型（# 小时）	SCS タイプ IA（# 時間）
+SCS Tipe III (# jam)	SCS Type III (# h)	SCS III 型（# 小时）	SCS タイプ III（# 時間）
+Huff kuartil # (puncak awal)	Huff quartile # (early peak)	Huff 第 # 四分位（早峰）	Huff 第 # 四分位（前方ピーク）
+Huff kuartil #	Huff quartile #	Huff 第 # 四分位	Huff 第 # 四分位
+Huff kuartil # (puncak akhir)	Huff quartile # (late peak)	Huff 第 # 四分位（晚峰）	Huff 第 # 四分位（後方ピーク）

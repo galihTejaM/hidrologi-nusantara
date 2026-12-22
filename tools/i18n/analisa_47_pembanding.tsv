@@ -1,0 +1,102 @@
+// (berkas analisa_47_pembanding: kartu Pembanding software lain tab 5, cara HEC-HMS, Des 2026)
+C. HEC-HMS dan pembanding software lain	C. HEC-HMS and comparison with other software	C. HEC-HMS 与其他软件对比	C. HEC-HMS と他ソフトとの比較
+Pembanding software lain	Comparison with other software	与其他软件对比	他ソフトとの比較
+Hasil aplikasi dibandingkan berdampingan dengan cara HEC-HMS atau hasil software lain. Angka aplikasi tidak berubah.	App results are compared side by side with the HEC-HMS method or results from other software. App numbers are not changed.	应用结果与 HEC-HMS 方法或其他软件结果并列对比。应用数值不会改变。	アプリの結果を HEC-HMS 方式または他ソフトの結果と並べて比較します。アプリの数値は変わりません。
+A. Cara HEC-HMS (data awal sama)	A. HEC-HMS method (same input data)	A. HEC-HMS 方法（相同输入数据）	A. HEC-HMS 方式（同じ入力データ）
+Transform (HSS)	Transform (UH)	转换（单位线）	変換（単位図）
+Langkah waktu Δt	Time step Δt	时间步长 Δt	時間間隔 Δt
+# menit	# min	# 分钟	# 分
+Jalankan cara HEC-HMS	Run HEC-HMS method	运行 HEC-HMS 方法	HEC-HMS 方式で計算
+Semua kala ulang berselisih ≤ #%.	All return periods differ by ≤ #%.	所有重现期差异 ≤ #%。	すべての再現期間で差 ≤ #%。
+# dari # kala ulang berselisih lebih dari #%.	# of # return periods differ by more than #%.	# 个重现期中有 # 个差异超过 #%。	# 件中 # 件の再現期間で差が #% を超えます。
+Δt # menit	Δt # min	Δt # 分钟	Δt # 分
+(otomatis, ≤ # × lag)	(automatic, ≤ # × lag)	（自动，≤ # × 滞时）	（自動、≤ # × 遅れ時間）
+, # sub-DAS + Muskingum	, # sub-catchments + Muskingum	，# 个子流域 + Muskingum	、# 小流域 + Muskingum
+, DAS utuh	, whole catchment	，整个流域	、流域全体
+, HSS SCS.	, SCS UH.	，SCS 单位线。	、SCS 単位図。
+, HSS Snyder.	, Snyder UH.	，Snyder 单位线。	、Snyder 単位図。
+R24 (mm)	R24 (mm)	R24 (mm)	R24 (mm)
+Qp aplikasi (m³/s)	App Qp (m³/s)	应用 Qp (m³/s)	アプリ Qp (m³/s)
+Qp HEC-HMS (m³/s)	HEC-HMS Qp (m³/s)	HEC-HMS Qp (m³/s)	HEC-HMS Qp (m³/s)
+jam #	hour #	第 # 小时	# 時
+# th	# yr	# 年	# 年
+Hidrograf # th	Hydrograph # yr	# 年过程线	ハイドログラフ # 年
+Hidrograf PMF	PMF hydrograph	PMF 过程线	PMF ハイドログラフ
+Aplikasi, HSS SCS	App, SCS UH	应用，SCS 单位线	アプリ、SCS 単位図
+Aplikasi, HSS Snyder	App, Snyder UH	应用，Snyder 单位线	アプリ、Snyder 単位図
+Aplikasi, HSS ITB	App, ITB UH	应用，ITB 单位线	アプリ、ITB 単位図
+Aplikasi, HSS Nakayasu	App, Nakayasu UH	应用，Nakayasu 单位线	アプリ、中安単位図
+Cara HEC-HMS, Δt # menit	HEC-HMS method, Δt # min	HEC-HMS 方法，Δt # 分钟	HEC-HMS 方式、Δt # 分
+Hidrograf aplikasi dan cara HEC-HMS	App and HEC-HMS method hydrographs	应用与 HEC-HMS 方法过程线	アプリと HEC-HMS 方式のハイドログラフ
+Ukuran	Measure	指标	指標
+Cara HEC-HMS	HEC-HMS method	HEC-HMS 方法	HEC-HMS 方式
+Waktu puncak (jam)	Time to peak (h)	峰现时间（小时）	ピーク時刻（時間）
+Volume (juta m³)	Volume (million m³)	体积（百万 m³）	体積（百万 m³）
+Perlu dicek	Needs checking	需核查	要確認
+Tidak layak	Not acceptable	不可接受	不適
+Cara HEC-HMS adalah rumus mesin HEC-HMS # yang ditulis ulang di aplikasi (bukan keluaran resmi HEC-HMS).	The HEC-HMS method is the HEC-HMS # computation engine rewritten in the app (not official HEC-HMS output).	HEC-HMS 方法是在应用中重写的 HEC-HMS # 计算引擎（并非 HEC-HMS 官方输出）。	HEC-HMS 方式は、アプリ内で書き直した HEC-HMS # の計算エンジンです（HEC-HMS の公式出力ではありません）。
+Diuji terhadap HEC-HMS # asli pada # kasus (Δt #–# menit, SCS, Snyder, Recession, # sub-DAS + Muskingum): selisih Qp ≤ #%, waktu puncak sama, NSE ≥ #.	Tested against the original HEC-HMS # in # cases (Δt #–# min, SCS, Snyder, Recession, # sub-catchments + Muskingum): Qp difference ≤ #%, same time to peak, NSE ≥ #.	已对照原版 HEC-HMS # 测试 # 个案例（Δt #–# 分钟，SCS、Snyder、Recession、# 个子流域 + Muskingum）：Qp 差异 ≤ #%，峰现时间相同，NSE ≥ #。	オリジナルの HEC-HMS # と # ケースで検証（Δt #–# 分、SCS、Snyder、Recession、# 小流域 + Muskingum）：Qp の差 ≤ #%、ピーク時刻一致、NSE ≥ #。
+Hujan Specified Hyetograph jam-jaman dibagi rata ke tiap Δt; HSS SCS memakai kurva NEH-4 (Standard); Snyder dibentuk lewat Clark.	Hourly Specified Hyetograph rainfall is split evenly over each Δt; the SCS UH uses the NEH-4 curve (Standard); Snyder is built through Clark.	逐时 Specified Hyetograph 降雨均分到每个 Δt；SCS 单位线采用 NEH-4 曲线（Standard）；Snyder 通过 Clark 构建。	時間単位の Specified Hyetograph 降雨を各 Δt に均等配分。SCS 単位図は NEH-4 曲線（Standard）、Snyder は Clark で作成。
+Aliran dasar dibagi ke sub-DAS menurut luas, seperti isian HEC-HMS per Subbasin.	Baseflow is split among sub-catchments by area, as in HEC-HMS per-Subbasin input.	基流按面积分配到各子流域，与 HEC-HMS 逐 Subbasin 输入相同。	基底流量は面積比で小流域に配分（HEC-HMS の Subbasin ごとの入力と同じ）。
+Simpan sebagai data pembanding	Save as comparison data	保存为对比数据	比較データとして保存
+Sembunyikan	Hide	隐藏	非表示
+Cara HEC-HMS gagal dihitung:	HEC-HMS method failed:	HEC-HMS 方法计算失败：	HEC-HMS 方式の計算に失敗：
+B. Hasil software lain	B. Results from other software	B. 其他软件结果	B. 他ソフトの結果
+Hujan rancangan per kala ulang (mm)	Design rainfall per return period (mm)	各重现期设计降雨 (mm)	再現期間別の計画降雨 (mm)
+Debit puncak per kala ulang (m³/s)	Peak flow per return period (m³/s)	各重现期洪峰流量 (m³/s)	再現期間別のピーク流量 (m³/s)
+Hidrograf banjir (m³/s)	Flood hydrograph (m³/s)	洪水过程线 (m³/s)	洪水ハイドログラフ (m³/s)
+, HSS SCS	, SCS UH	，SCS 单位线	、SCS 単位図
+, HSS Snyder	, Snyder UH	，Snyder 单位线	、Snyder 単位図
+, HSS ITB	, ITB UH	，ITB 单位线	、ITB 単位図
+, HSS Nakayasu	, Nakayasu UH	，Nakayasu 单位线	、中安単位図
+, # th	, # yr	，# 年	、# 年
+, PMF	, PMF	，PMF	、PMF
+Hapus	Delete	删除	削除
+Hapus data pembanding	Delete comparison data	删除对比数据	比較データを削除
+Aplikasi (mm)	App (mm)	应用 (mm)	アプリ (mm)
+Pembanding (mm)	Comparison (mm)	对比 (mm)	比較 (mm)
+Aplikasi (m³/s)	App (m³/s)	应用 (m³/s)	アプリ (m³/s)
+Pembanding (m³/s)	Comparison (m³/s)	对比 (m³/s)	比較 (m³/s)
+Pembanding	Comparison	对比	比較
+Jam aplikasi	App hour	应用时刻	アプリ時刻
+Jam pembanding	Comparison hour	对比时刻	比較時刻
+kala ulang tidak ada di aplikasi	return period not in the app	应用中无此重现期	アプリにない再現期間
+# baris berselisih lebih dari #% atau tidak dapat dibandingkan.	# rows differ by more than #% or cannot be compared.	# 行差异超过 #% 或无法对比。	# 行で差が #% を超えるか比較できません。
+Semua baris berselisih ≤ #%.	All rows differ by ≤ #%.	所有行差异 ≤ #%。	すべての行で差 ≤ #%。
+Aplikasi: R24 hujan rencana yang dipakai hidrograf (metode terpilih, sudah dikali ARF).	App: design R24 used by the hydrograph (selected method, ARF applied).	应用：过程线所用设计 R24（选定方法，已乘 ARF）。	アプリ：ハイドログラフに用いる計画 R24（選択手法、ARF 適用済み）。
+Aplikasi: debit puncak tabel semua kala ulang (tab #).	App: peak flows from the all-return-period table (tab #).	应用：所有重现期表中的洪峰流量（标签 #）。	アプリ：全再現期間表のピーク流量（タブ #）。
+Tidak ada baris yang terbaca. Format: kala ulang, nilai (dan jam puncak bila ada) per baris.	No rows could be read. Format: return period, value (and peak hour if any) per row.	未读取到任何行。格式：每行重现期、数值（如有可加峰现时刻）。	読み取れた行がありません。形式：1 行に再現期間、値（あればピーク時刻）。
+Hidrograf tidak terbaca. Format: waktu (jam, atau tanggal dan jam) lalu debit per baris.	Hydrograph could not be read. Format: time (hour, or date and time) then flow per row.	无法读取过程线。格式：每行时间（小时，或日期和时刻）然后流量。	ハイドログラフを読み取れません。形式：1 行に時刻（時間、または日付と時刻）と流量。
+Hidrograf aplikasi untuk kala ulang ini tidak tersedia.	The app hydrograph for this return period is not available.	该重现期的应用过程线不可用。	この再現期間のアプリのハイドログラフはありません。
+Waktu baris pertama data pembanding = jam # aplikasi.	First row of the comparison data = app hour #.	对比数据第一行 = 应用第 # 小时。	比較データの 1 行目 = アプリの # 時。
+Volume aplikasi dihitung sampai akhir hidrograf aplikasi, volume pembanding sepanjang data yang ditempel.	App volume is computed to the end of the app hydrograph; comparison volume over the pasted data.	应用体积计算至应用过程线结束；对比体积按粘贴数据长度计算。	アプリの体積はアプリのハイドログラフ終端まで、比較の体積は貼り付けたデータの範囲で計算。
+Tambah data dari software lain	Add data from other software	添加其他软件数据	他ソフトのデータを追加
+Nama software dan versi	Software name and version	软件名称和版本	ソフト名とバージョン
+mis. HEC-HMS #, Excel	e.g. HEC-HMS #, Excel	例如 HEC-HMS #、Excel	例：HEC-HMS #、Excel
+Jenis data	Data type	数据类型	データの種類
+Dibanding HSS	Compare with UH	对比单位线	比較する単位図
+Kala ulang hidrograf	Hydrograph return period	过程线重现期	ハイドログラフの再現期間
+Jam awal data	Data start hour	数据起始时刻	データ開始時刻
+Waktu baris pertama pada sumbu jam aplikasi.	Time of the first row on the app hour axis.	第一行在应用时间轴上的时刻。	1 行目のアプリ時間軸上の時刻。
+Tempel tabel (salin dari Excel atau HEC-HMS)	Paste table (copy from Excel or HEC-HMS)	粘贴表格（从 Excel 或 HEC-HMS 复制）	表を貼り付け（Excel または HEC-HMS からコピー）
+Hujan/debit: kala ulang lalu nilai (jam puncak boleh di kolom ketiga). Hidrograf: waktu (jam, atau tanggal dan jam) lalu debit; tabel HEC-HMS bisa ditempel langsung.	Rainfall/flow: return period then value (peak hour may go in the third column). Hydrograph: time (hour, or date and time) then flow; HEC-HMS tables can be pasted directly.	降雨/流量：重现期然后数值（峰现时刻可放第三列）。过程线：时间（小时，或日期和时刻）然后流量；可直接粘贴 HEC-HMS 表格。	降雨/流量：再現期間、値（ピーク時刻は 3 列目に可）。ハイドログラフ：時刻（時間、または日付と時刻）、流量。HEC-HMS の表はそのまま貼り付け可。
+Unggah CSV/XLSX	Upload CSV/XLSX	上传 CSV/XLSX	CSV/XLSX をアップロード
+Tambahkan	Add	添加	追加
+Isi contoh Excel HEC-HMS Way Apu	Fill Way Apu HEC-HMS Excel example	填入 Way Apu HEC-HMS Excel 示例	Way Apu HEC-HMS Excel の例を入力
+Contoh terisi. Tekan Tambahkan.	Example filled. Press Add.	示例已填入。请按“添加”。	例を入力しました。「追加」を押してください。
+Tempel tabel atau unggah berkas dulu.	Paste a table or upload a file first.	请先粘贴表格或上传文件。	先に表を貼り付けるかファイルをアップロードしてください。
+Data terlalu panjang.	Data is too long.	数据过长。	データが長すぎます。
+Tabel tidak terbaca. Periksa format.	Table could not be read. Check the format.	无法读取表格。请检查格式。	表を読み取れません。形式を確認してください。
+Data pembanding sudah terlalu banyak. Hapus sebagian dulu.	Too much comparison data. Delete some first.	对比数据过多。请先删除一部分。	比較データが多すぎます。先に一部を削除してください。
+Pustaka Excel belum dimuat, coba lagi sebentar.	Excel library not loaded yet, try again shortly.	Excel 库尚未加载，请稍后再试。	Excel ライブラリが未読み込みです。少し待って再試行してください。
+Berkas terbaca. Tekan Tambahkan.	File read. Press Add.	文件已读取。请按“添加”。	ファイルを読み込みました。「追加」を押してください。
+Berkas gagal dibaca.	File could not be read.	文件读取失败。	ファイルを読み込めませんでした。
+Batas toleransi	Tolerance limits	容差界限	許容範囲
+Layak bila selisih ≤ (%)	Acceptable if difference ≤ (%)	差异 ≤ (%) 时可接受	差 ≤ (%) なら妥当
+Perlu dicek bila selisih ≤ (%)	Needs checking if difference ≤ (%)	差异 ≤ (%) 时需核查	差 ≤ (%) なら要確認
+Hidrograf layak bila NSE ≥	Hydrograph acceptable if NSE ≥	NSE ≥ 时过程线可接受	NSE ≥ ならハイドログラフ妥当
+dan |PBIAS| ≤ (%)	and |PBIAS| ≤ (%)	且 |PBIAS| ≤ (%)	かつ |PBIAS| ≤ (%)
+NSE dan PBIAS mengikuti Moriasi dkk. (#): NSE > # dan |PBIAS| < #% sangat baik; NSE > # dan |PBIAS| < #% memuaskan (Perlu dicek). Waktu puncak dianggap sama bila bergeser ≤ # jam.	NSE and PBIAS follow Moriasi et al. (#): NSE > # and |PBIAS| < #% very good; NSE > # and |PBIAS| < #% satisfactory (Needs checking). Time to peak is considered equal if shifted ≤ # h.	NSE 和 PBIAS 依据 Moriasi 等 (#)：NSE > # 且 |PBIAS| < #% 为很好；NSE > # 且 |PBIAS| < #% 为满意（需核查）。峰现时间偏移 ≤ # 小时视为相同。	NSE と PBIAS は Moriasi ら (#) に従う：NSE > # かつ |PBIAS| < #% で非常に良好、NSE > # かつ |PBIAS| < #% で満足（要確認）。ピーク時刻のずれ ≤ # 時間は同じとみなす。
+Kartu Pembanding software lain (tab #) menjalankan cara HEC-HMS di dalam aplikasi: rumus HEC-HMS # ditulis ulang (hujan dibagi rata ke Δt, SCS-CN, HSS SCS NEH-4, Snyder lewat Clark, Recession, Muskingum).	The Comparison with other software card (tab #) runs the HEC-HMS method inside the app: HEC-HMS # formulas rewritten (rainfall split evenly over Δt, SCS-CN, SCS UH NEH-4, Snyder through Clark, Recession, Muskingum).	“与其他软件对比”卡片（标签 #）在应用内运行 HEC-HMS 方法：重写 HEC-HMS # 公式（降雨均分到 Δt、SCS-CN、SCS 单位线 NEH-4、Snyder 经 Clark、Recession、Muskingum）。	「他ソフトとの比較」カード（タブ #）はアプリ内で HEC-HMS 方式を実行します：HEC-HMS # の式を書き直し（降雨を Δt に均等配分、SCS-CN、SCS 単位図 NEH-4、Clark 経由の Snyder、Recession、Muskingum）。
+Diuji terhadap HEC-HMS # asli pada # kasus (Δt #–# menit, DAS # dan # km², # sub-DAS): selisih Qp # sampai #%, waktu puncak sama, NSE ≥ #.	Tested against the original HEC-HMS # in # cases (Δt #–# min, catchments # and # km², # sub-catchments): Qp difference # to #%, same time to peak, NSE ≥ #.	已对照原版 HEC-HMS # 测试 # 个案例（Δt #–# 分钟，流域 # 和 # km²，# 个子流域）：Qp 差异 # 至 #%，峰现时间相同，NSE ≥ #。	オリジナルの HEC-HMS # と # ケースで検証（Δt #–# 分、流域 # と # km²、# 小流域）：Qp の差 # ～ #%、ピーク時刻一致、NSE ≥ #。
+Kartu yang sama menerima hasil software lain yang ditempel atau diunggah, lalu menilai selisihnya (Layak ≤ #%, Perlu dicek ≤ #%) dan hidrograf dengan NSE dan PBIAS (Moriasi dkk., #).	The same card accepts pasted or uploaded results from other software and grades the difference (Acceptable ≤ #%, Needs checking ≤ #%) and hydrographs by NSE and PBIAS (Moriasi et al., #).	同一卡片可接收粘贴或上传的其他软件结果，并评定差异（可接受 ≤ #%，需核查 ≤ #%），过程线用 NSE 和 PBIAS 评定（Moriasi 等，#）。	同じカードで他ソフトの結果を貼り付け・アップロードでき、差（妥当 ≤ #%、要確認 ≤ #%）とハイドログラフを NSE と PBIAS（Moriasi ら、#）で評価します。

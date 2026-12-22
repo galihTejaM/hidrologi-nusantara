@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="versi-aplikasi" content="" data-build="0">
+<title>Hidrologi Nusantara: Analisa Hujan dan Banjir</title>
+<script src="js/firebase-config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/i18n-bersama.js"></script>
+<script src="js/i18n-kenal.js"></script>
+<script src="js/i18n-fitur.js"></script>
+<script src="js/i18n-asisten.js"></script>
+<script>if(window.HidroI18n&&HidroI18n.lang!=="id")document.write('<script src="data/i18n-analisa.js"><\/script><script src="js/i18n-dom.js"><\/script>')</script>
+<script src="js/tema.js"></script>
+<script>if(window.HIDRO_FIREBASE)document.documentElement.classList.add("locked")</script>
+<script src="data/wayapu.js"></script>
+<script src="js/platform.js"></script>
+<link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/bersama.css"><link rel="stylesheet" href="css/asisten.css"><link rel="stylesheet" href="css/desktop.css" media="(min-width:1100px)"><link rel="stylesheet" href="css/rapi.css"></head><body>
+<div id="boot" role="status" aria-live="polite"><div class="bwrap"><div class="glogo"><svg viewBox="0 1.5 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 6.5a3.5 3.5 0 0 1 .5 7"/><path d="M8.6 16.6l-.6 1.4M12.3 16.2l-.6 1.8M16 16.6l-.6 1.4"/><path d="M4 21.8c1.3-1 2.7-1 4 0s2.7 1 4 0 2.7-1 4 0 2.7 1 4 0"/></svg></div><h1 data-i18n>Hidrologi Nusantara</h1><p class="gtag" data-i18n>Analisa Hujan dan Banjir</p>
+<div class="btrack"><div id="bbar"></div></div><p id="bstep" data-i18n>Menyiapkan aplikasi…</p><p id="bsum" class="bsum"></p><div id="bres"></div><p id="bver" class="bver"></p></div></div>
+<script>(function(){var v=document.querySelector('meta[name="versi-aplikasi"]').content;if(v)document.getElementById("bver").textContent=window.T?T("Versi {v}",{v:v}):"Versi "+v})()</script>
+<script>document.documentElement.classList.add("booting")</script>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gtitle"><div class="gcard"><div class="glang" id="glang"></div>
+<div class="glogo" aria-hidden="true"><svg viewBox="0 1.5 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 6.5a3.5 3.5 0 0 1 .5 7"/><path d="M8.6 16.6l-.6 1.4M12.3 16.2l-.6 1.8M16 16.6l-.6 1.4"/><path d="M4 21.8c1.3-1 2.7-1 4 0s2.7 1 4 0 2.7-1 4 0 2.7 1 4 0"/></svg></div>
+<h1 id="gtitle" data-i18n>Hidrologi Nusantara</h1><p class="gtag" data-i18n>Analisa Hujan dan Banjir</p><p class="gsub">GPM IMERG · HSS SCS-CN · Snyder · ITB · Nakayasu</p>
+<div id="gbody"><p class="gload" data-i18n>Memuat…</p></div>
+<div id="gver" class="gver" aria-live="polite"></div>
+</div><p class="gfoot" data-i18n>Proyek tersimpan aman di akun Anda dan bisa dibuka di perangkat lain.</p></div>
+<main>
+<div class="hd"><div class="logo" aria-hidden="true"><svg viewBox="0 1.5 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 6.5a3.5 3.5 0 0 1 .5 7"/><path d="M8.6 16.6l-.6 1.4M12.3 16.2l-.6 1.8M16 16.6l-.6 1.4"/><path d="M4 21.8c1.3-1 2.7-1 4 0s2.7 1 4 0 2.7-1 4 0 2.7 1 4 0"/></svg></div><h1>Analisa Data GPM IMERG: Hujan Rencana dan Hidrograf</h1></div>
+<div class="sub" id="sub"></div>
+<nav id="nv"></nav>
+<div id="flow"></div><section id="p0"><div id="imp"></div><div id="dat"></div></section><section id="p1" class="hid"></section><section id="p2" class="hid"></section><section id="p3" class="hid"></section><section id="p4" class="hid"></section><section id="p5" class="hid"></section><section id="p6" class="hid"></section><section id="p7" class="hid"></section><section id="p8" class="hid"></section><section id="p9" class="hid"></section><section id="p10" class="hid"></section><section id="p11" class="hid"></section>
+</main>
+<div id="tip"></div>
+<script src="js/uji-hujan-wilayah.js"></script>
+<script src="js/statistik-lanjutan.js"></script>
+<script src="js/tahan.js"></script>
+<script src="js/inti-dasar.js"></script>
+<script src="js/uji-data-arf.js"></script>
+<script src="js/frekuensi.js"></script>
+<script src="js/koreksi-bias.js"></script>
+<script src="js/peta-das.js"></script>
+<script src="js/plotting-peta.js"></script>
+<script src="js/cn-tanah.js"></script>
+<script src="js/laporan-analisa.js"></script>
+<script src="js/profil-sungai.js"></script>
+<script src="js/peta-gis.js"></script>
+<script src="js/readme.js"></script>
+<script src="js/hidrograf.js"></script>
+<script src="js/inti.js"></script>
+<script src="js/kartu-ringkas.js"></script>
+<script src="js/hujan-jam-jaman.js"></script>
+<script src="js/kalibrasi-waduk.js"></script>
+<script src="js/selang-kepercayaan.js"></script>
+<script src="js/sensitivitas-subdas.js"></script>
+<script src="js/idf-rasional.js"></script>
+<script src="js/ketersediaan-air.js"></script>
+<script src="js/uji-acuan.js"></script>
+<script src="js/pemilihan-hss.js"></script>
+<script src="js/durasi-hujan.js"></script>
+<script src="js/tanda-saran.js"></script>
+<script src="js/saran-distribusi.js"></script>
+<script src="js/bilah-tab5.js"></script>
+<script src="js/laporan-perhitungan.js"></script><script src="js/pratinjau.js"></script>
+<script src="js/hec-hms.js"></script><script src="js/hms-mesin.js"></script><script src="js/pembanding.js"></script><script src="js/keruntuhan.js"></script><script src="js/keruntuhan-kartu.js"></script><script src="js/kepekaan.js"></script><script src="js/kepekaan-kartu.js"></script>
+<script src="js/giuh.js"></script><script src="js/delineasi.js"></script><script src="js/cn-otomatis.js"></script><script src="js/gama.js"></script><script src="js/musim.js"></script><script src="js/sajian.js"></script><script src="js/kehilangan.js"></script><script src="js/pasangan.js"></script><script src="js/tata.js"></script><script src="js/subtab-das.js"></script>
+<script src="js/skenario.js"></script>
+<script src="js/muat-teks.js"></script>
+<script src="js/lancar.js"></script>
+<script src="js/ringkas.js"></script>
+<script src="js/tabel.js"></script>
+<script src="js/tabel-hp.js"></script>
+<script src="js/alat-grafik.js"></script>
+<script src="js/bendungan.js"></script>
+<script src="js/sni2415.js"></script>
+<script src="js/cek-hidrograf.js"></script>
+<script src="js/daftar-cek.js"></script>
+<script src="js/sederhana.js"></script>
+<script src="js/excel-analisa.js"></script>
+<script src="js/kosong.js"></script><script src="js/project.js"></script>
+<script src="js/form-proyek.js"></script>
+<script src="js/pilih.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/indikator.js"></script>
+<script src="js/globe.js"></script>
+<script src="js/cuaca.js"></script>
+<script src="js/asisten-config.js"></script>
+<script src="js/asisten-pengetahuan.js"></script>
+<script src="js/asisten.js"></script>
+<script src="js/pemandu.js"></script>
+<script src="js/ai-melayang.js"></script>
+<script src="js/fitur.js"></script>
+<script src="js/kenal.js"></script>
+<script src="js/updater.js"></script>
+<script src="js/a11y.js"></script>
+<script src="js/boot.js"></script>
+<script type="module" src="js/cloud.js"></script>
+<script type="module" src="js/bersama.js"></script>
+<script type="module" src="js/publik.js"></script>
+<script type="module" src="js/pesan.js"></script>
+<script type="module" src="js/ruang.js"></script>
+<script type="module" src="js/admin.js"></script><script>/* SheetJS (impor/ekspor Excel) dimuat setelah halaman siap agar pembukaan pertama lebih cepat */addEventListener("load",function(){if(window.XLSX)return;var s=document.createElement("script");s.src="lib/xlsx.full.min.js";document.head.appendChild(s)})</script></body></html>

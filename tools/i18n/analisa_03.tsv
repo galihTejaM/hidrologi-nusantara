@@ -1,0 +1,76 @@
+// Export & laporan (tab 10), Pemilihan HSS
+Laporan hasil analisa (Word dan PDF)	Analysis report (Word and PDF)	分析报告（Word 和 PDF）	解析報告書（Word と PDF）
+Menyusun hasil aplikasi menjadi naskah artikel dengan tata letak mengikuti contoh JTRESDA: kertas A4, margin # cm, satu kolom, abstrak di samping kolom kata kunci, persamaan bernomor beserta sumbernya, tabel dan gambar bernomor, serta daftar pustaka bernomor [#], [#], dan seterusnya. Isi mengikuti data dan pengaturan yang sedang aktif.	Turns the app results into an article manuscript laid out after the JTRESDA template: A4 paper, # cm margins, single column, abstract beside the keyword column, numbered equations with sources, numbered tables and figures, and a numbered reference list [#], [#], and so on. Content follows the active data and settings.	将应用结果整理为论文稿，版式参照 JTRESDA 样例：A4 纸、页边距 # cm、单栏、摘要位于关键词栏旁、公式编号并注明来源、表格与图编号，以及编号参考文献 [#]、[#] 等。内容依据当前数据与设置。	アプリの結果を JTRESDA の体裁に沿った論文原稿にまとめます：A4 用紙、余白 # cm、1 段組、キーワード欄の横に要旨、出典付きの番号付き数式、番号付きの表と図、番号付き参考文献 [#]、[#] など。内容は現在のデータと設定に従います。
+Kop halaman #	Page header #	页眉 #	ヘッダー #
+Kosong = memakai judul artikel	Empty = use article title	留空 = 使用论文标题	空欄 = 論文タイトルを使用
+Judul	Title	标题	タイトル
+Judul (bahasa Inggris)	Title (English)	标题（英文）	タイトル（英語）
+Penulis (pisahkan dengan koma)	Authors (separate with commas)	作者（用逗号分隔）	著者（カンマ区切り）
+Afiliasi	Affiliation	单位	所属
+Email korespondensi	Corresponding email	通讯邮箱	連絡先メール
+Kualitas PDF	PDF quality	PDF 质量	PDF 品質
+# DPI · layar (berkas kecil)	# DPI · screen (small file)	# DPI · 屏幕（文件小）	# DPI · 画面（小さいファイル）
+# DPI · cetak biasa	# DPI · normal print	# DPI · 普通打印	# DPI · 通常印刷
+# DPI · cetak tajam (disarankan untuk dicetak)	# DPI · sharp print (recommended for printing)	# DPI · 高清打印（建议打印使用）	# DPI · 高精細印刷（印刷に推奨）
+# DPI · cetak sangat tajam (berkas besar)	# DPI · very sharp print (large file)	# DPI · 超清打印（文件大）	# DPI · 超高精細印刷（大きいファイル）
+Makin tinggi DPI, makin tajam tulisan saat dicetak, tetapi berkas lebih besar dan pembuatannya lebih lama.	Higher DPI gives sharper printed text, but a larger file that takes longer to create.	DPI 越高，打印文字越清晰，但文件越大、生成越慢。	DPI が高いほど印刷文字は鮮明になりますが、ファイルが大きく作成に時間がかかります。
+Unduh Word (.docx)	Download Word (.docx)	下载 Word (.docx)	Word をダウンロード (.docx)
+Unduh PDF	Download PDF	下载 PDF	PDF をダウンロード
+Pendahuluan, pembahasan, dan kesimpulan berupa	The introduction, discussion and conclusions are an	引言、讨论和结论为	序論・考察・結論は
+draf otomatis	automatic draft	自动草稿	自動下書き
+dari angka hasil analisa. Bagian bertanda [ … ] perlu Anda lengkapi dengan kalimat sendiri. Tabel yang terpotong halaman diberi ulang kepala tabelnya, kepala kolom yang panjang dipecah ke baris bawah, setiap grafik memuat legenda, dan setiap rumus diberi nomor serta sumbernya. Word dapat diedit; PDF berupa halaman gambar.	built from the analysis figures. Parts marked [ … ] need your own sentences. Tables split across pages repeat their header, long column headers wrap, every chart has a legend, and every formula is numbered with its source. Word is editable; PDF pages are images.	，依据分析数值生成。标有 [ … ] 的部分需您自行补充。跨页表格会重复表头，长列标题自动换行，每个图都有图例，每个公式都有编号和来源。Word 可编辑；PDF 为图像页面。	で、解析値から作成されます。[ … ] の部分はご自身で文章を補ってください。ページをまたぐ表は見出しを繰り返し、長い列見出しは折り返し、各グラフに凡例、各数式に番号と出典が付きます。Word は編集可能、PDF は画像ページです。
+Laporan hasil perhitungan lengkap (PDF)	Full calculation report (PDF)	完整计算报告 (PDF)	計算報告書（全体、PDF）
+Menyusun semua isian dan hasil perhitungan dari tab # sampai # menjadi satu laporan PDF yang rapi: sampul dengan ringkasan hasil, kata pengantar, daftar isi, pendahuluan, lalu setiap bagian berisi penjelasan singkat, tabel isian, tabel hasil, dan grafik, kemudian kesimpulan, saran, dan lampiran. Nomor bagian sama dengan nomor kartu di aplikasi. Tabel yang terpotong halaman diberi ulang kepala tabelnya, dan setiap tabel diberi sumber. Tekan "Buat pratinjau" untuk melihat halamannya sebelum diunduh.	Compiles all inputs and results from tab # to # into one tidy PDF report: cover with summary, preface, table of contents, introduction, then each section with a short explanation, input tables, result tables and charts, followed by conclusions, recommendations and appendices. Section numbers match the card numbers in the app. Tables split across pages repeat their header, and every table cites its source. Press "Create preview" to see the pages before downloading.	将第 # 至 # 页的全部输入和计算结果汇编成一份整洁的 PDF 报告：含结果摘要的封面、前言、目录、引言，各部分包含简要说明、输入表、结果表和图，然后是结论、建议和附录。章节编号与应用中的卡片编号一致。跨页表格重复表头，每个表格注明来源。点击“生成预览”可在下载前查看页面。	タブ # から # までの入力と計算結果を 1 つの PDF 報告書にまとめます：結果要約付きの表紙、まえがき、目次、序論、各節の簡単な説明・入力表・結果表・グラフ、そして結論・提言・付録。節番号はアプリのカード番号と同じです。ページをまたぐ表は見出しを繰り返し、各表に出典を記します。ダウンロード前に「プレビューを作成」でページを確認できます。
+Judul laporan	Report title	报告标题	報告書タイトル
+Disusun oleh	Prepared by	编写人	作成者
+Kota (untuk tanda tangan kata pengantar)	City (for the preface signature)	城市（用于前言落款）	都市（まえがきの署名用）
+Gambaran umum DAS dan wilayah (bagian pendahuluan)	Catchment and regional overview (introduction section)	流域与区域概况（引言部分）	流域と地域の概要（序論）
+Tekan "Buat draf dengan Claude" untuk menulis gambaran umum dari koordinat DAS yang diimpor, atau tempel teks Anda sendiri (misalnya dari publikasi BPS). Pisahkan paragraf dengan satu baris kosong.	Press "Draft with Claude" to write an overview from the imported catchment coordinates, or paste your own text (e.g. from BPS publications). Separate paragraphs with a blank line.	点击“用 Claude 起草”根据导入的流域坐标撰写概况，或粘贴您自己的文字（例如 BPS 出版物）。段落之间空一行。	「Claude で下書き」を押すと読み込んだ流域座標から概要を作成します。自分の文章（BPS の刊行物など）を貼り付けても構いません。段落は空行で区切ります。
+Buat draf dengan Claude	Draft with Claude	用 Claude 起草	Claude で下書き
+Bagian yang disertakan	Sections included	包含的章节	含める節
+#. Koreksi bias data GPM	#. GPM data bias correction	#. GPM 数据偏差校正	#. GPM データのバイアス補正
+#. DAS dan hujan wilayah	#. Catchment and areal rainfall	#. 流域与面雨量	#. 流域と流域平均雨量
+#. Kalibrasi dan validasi	#. Calibration and validation	#. 率定与验证	#. キャリブレーションと検証
+#. Penelusuran banjir waduk	#. Reservoir flood routing	#. 水库洪水演算	#. 貯水池洪水追跡
+Lampiran: uji acuan	Appendix: reference tests	附录：基准检验	付録：参照テスト
+Buat pratinjau	Create preview	生成预览	プレビューを作成
+Export hasil perhitungan	Export results	导出计算结果	計算結果のエクスポート
+Sumber: GPM_mentah_dan_Ground_Station.xlsx (bawaan) (#–#). # seri, #-01-01 s/d #-12-31. Satuan diasumsikan mm/hari.	Source: GPM_mentah_dan_Ground_Station.xlsx (built-in) (#–#). # series, #-01-01 to #-12-31. Units assumed mm/day.	来源：GPM_mentah_dan_Ground_Station.xlsx（内置）(#–#)。# 个序列，#-01-01 至 #-12-31。单位假定为 mm/天。	出典：GPM_mentah_dan_Ground_Station.xlsx（組み込み）(#–#)。# 系列、#-01-01 ～ #-12-31。単位は mm/日 と仮定。
+Skenario hidrograf aktif (tab #): GEV-Max, kala ulang # tahun, P24 = # mm, A = # km², CN = #. Ubah parameter di tab # lalu kembali ke sini untuk mengekspor skenario lain.	Active hydrograph scenario (tab #): GEV-Max, return period # years, P24 = # mm, A = # km², CN = #. Change parameters in tab # and come back here to export another scenario.	当前过程线情景（第 # 页）：GEV-Max，重现期 # 年，P24 = # mm，A = # km²，CN = #。在第 # 页修改参数后回到此处可导出其他情景。	現在のハイドログラフ条件（タブ #）：GEV-Max、再現期間 # 年、P24 = # mm、A = # km²、CN = #。別条件を出力するにはタブ # でパラメータを変えてここに戻ります。
+Excel analisa (dengan rumus)	Analysis Excel (with formulas)	分析 Excel（含公式）	解析 Excel（数式付き）
+Excel nilai (semua tabel)	Values Excel (all tables)	数值 Excel（全部表格）	数値 Excel（全表）
+Excel analisa berisi rumus hidup dari hujan maksimum tahunan sampai hidrograf. Ubah sel kuning dan semua hasil ikut dihitung ulang, cocok untuk belajar dan memeriksa.	The analysis Excel contains live formulas from annual maximum rainfall to the hydrograph. Change the yellow cells and every result recalculates, good for learning and checking.	分析 Excel 包含从年最大降雨到过程线的实时公式。修改黄色单元格，所有结果自动重算，适合学习和核查。	解析 Excel には年最大雨量からハイドログラフまでの数式が入っています。黄色のセルを変えると全結果が再計算され、学習や検算に便利です。
+Atau unduh per tabel sebagai CSV (pemisah koma, titik desimal, UTF-8):	Or download each table as CSV (comma separator, decimal point, UTF-8):	或按表格下载 CSV（逗号分隔，小数点，UTF-8）：	または表ごとに CSV でダウンロード（カンマ区切り、小数点、UTF-8）：
+Excel nilai berisi angka hasil hitung (bukan rumus). Sheet DAS memakai format yang sama dengan impor, jadi file Excel hasil ekspor bisa dimasukkan kembali untuk mengisi parameter DAS.	The values Excel holds computed numbers (not formulas). The DAS sheet uses the same format as the import, so the exported Excel file can be imported again to fill catchment parameters.	数值 Excel 只含计算结果（无公式）。DAS 工作表格式与导入相同，因此导出的 Excel 可重新导入以填写流域参数。	数値 Excel は計算結果の数値のみ（数式なし）。DAS シートは読み込みと同じ形式なので、出力した Excel を再度読み込んで流域パラメータを入力できます。
+Pemilihan HSS	Unit hydrograph selection	单位线选择	単位図の選定
+Penilaian keempat HSS dengan dua jenis bukti. A: kecocokan dengan data debit/TMA teramati (menentukan). B: kewajaran fisik dan konsistensi bila data debit belum ada (indikatif). Hujan rencana, CN, dan aliran dasar sama dengan tab #.	Assessment of the four unit hydrographs with two kinds of evidence. A: fit to observed discharge/water level (decisive). B: physical plausibility and consistency when no discharge data exist (indicative). Design rainfall, CN and baseflow are the same as tab #.	用两类证据评估四种单位线。A：与实测流量/水位的吻合（决定性）。B：无流量资料时的物理合理性与一致性（参考性）。设计暴雨、CN 和基流与第 # 页相同。	4 つの単位図を 2 種類の根拠で評価します。A：観測流量・水位との適合（決定的）。B：流量データがない場合の物理的妥当性と一貫性（参考）。計画降雨、CN、基底流量はタブ # と同じです。
+Belum ada data debit tercatat, jadi HSS yang paling tepat belum bisa dipastikan.	No recorded discharge data yet, so the most suitable unit hydrograph cannot be confirmed.	尚无实测流量资料，因此无法确定最合适的单位线。	流量の観測記録がまだないため、最適な単位図は確定できません。
+A. Kecocokan dengan data teramati	A. Fit to observed data	A. 与实测资料的吻合	A. 観測データとの適合
+Bagian A belum dinilai. Tempel kejadian kalibrasi (dan validasi bila ada) pada kartu kalibrasi di atas, lalu tekan tombol di bawah.	Part A has not been assessed. Paste a calibration event (and validation if available) in the calibration card above, then press the button below.	A 部分尚未评估。在上方率定卡片中粘贴率定场次（如有也粘贴验证场次），然后点击下方按钮。	A はまだ評価されていません。上のキャリブレーションカードに事例（あれば検証事例も）を貼り付け、下のボタンを押してください。
+B. Kewajaran fisik dan konsistensi	B. Physical plausibility and consistency	B. 物理合理性与一致性	B. 物理的妥当性と一貫性
+Kecepatan aliran banjir teramati	Observed flood velocity	实测洪水流速	観測洪水流速
+Dari pengukuran atau pelampung saat banjir	From measurements or floats during floods	来自洪水期间的测量或浮标	洪水時の測定または浮子から
+Debit spesifik regional	Regional specific discharge	区域比流量	地域比流量
+(m³/s/km²)	(m³/s/km²)	(m³/s/km²)	(m³/s/km²)
+q100 DAS tetangga yang berdata	q100 of a gauged neighbouring catchment	邻近有资料流域的 q100	観測のある近隣流域の q100
+Debit banjir lapangan	Field flood discharge	现场洪水流量	現地洪水流量
+Hitung balik bekas muka air (Manning)	Back-calculated from flood marks (Manning)	由洪痕反算（Manning）	洪水痕跡から逆算（Manning）
+Kala ulang kejadian itu	Return period of that event	该场次重现期	その事象の再現期間
+Perkiraan dari catatan banjir	Estimated from flood records	根据洪水记录估计	洪水記録から推定
+Indikator	Indicator	指标	指標
+Waktu tunda / lag (jam)	Lag time (h)	滞时 (h)	遅れ時間 (h)
+SCS: #,6tc; Snyder: tp; ITB: TL; Nakayasu: tg	SCS: 0.6tc; Snyder: tp; ITB: TL; Nakayasu: tg	SCS：0.6tc；Snyder：tp；ITB：TL；Nakayasu：tg	SCS：0.6tc、Snyder：tp、ITB：TL、中安：tg
+Kecepatan aliran yang tersirat dari HSS, v = L/(lag/#) (m/s)	Flow velocity implied by the unit hydrograph, v = L/(lag/#) (m/s)	单位线隐含流速 v = L/(lag/#) (m/s)	単位図から推定される流速 v = L/(lag/#) (m/s)
+bandingkan dengan kecepatan aliran banjir yang diukur atau diamati di lapangan	compare with flood velocity measured or observed in the field	与现场测量或观测的洪水流速比较	現地で測定・観測した洪水流速と比較
+Qp T100 (m³/s)	Qp T100 (m³/s)	Qp T100 (m³/s)	Qp T100 (m³/s)
+Debit spesifik q100 (m³/s/km²)	Specific discharge q100 (m³/s/km²)	比流量 q100 (m³/s/km²)	比流量 q100 (m³/s/km²)
+bandingkan dengan DAS tetangga yang berdata	compare with a gauged neighbouring catchment	与邻近有资料流域比较	観測のある近隣流域と比較
+Selisih debit puncak dari nilai tengah keempat HSS (%)	Peak deviation from the median of the four unit hydrographs (%)	洪峰与四种单位线中位数的偏差 (%)	4 単位図の中央値からのピーク差 (%)
+nilai tengah # m³/s; selisih ≤ #% berarti tidak terlalu tinggi atau terlalu rendah	median # m³/s; deviation ≤ #% means neither too high nor too low	中位数 # m³/s；偏差 ≤ #% 表示不过高也不过低	中央値 # m³/s、差 ≤ #% なら高すぎも低すぎもしない
+Perubahan debit puncak bila angka masukan meleset (%)	Peak change when inputs are slightly off (%)	输入略有偏差时洪峰变化 (%)	入力値がずれた場合のピーク変化 (%)
+angka masukan khas tiap HSS diubah sedikit (waktu ± #%, Cp ± #%, α Nakayasu #–#); makin kecil berarti hasilnya makin stabil. CN tidak dihitung karena sama untuk semua HSS	each unit hydrograph's key input is changed slightly (time ± #%, Cp ± #%, Nakayasu α #–#); smaller means more stable results. CN is not included because it is the same for all unit hydrographs	每种单位线的关键输入略作变动（时间 ± #%，Cp ± #%，Nakayasu α #–#）；数值越小结果越稳定。CN 对所有单位线相同，故不计	各単位図の主要入力を少し変化（時間 ± #%、Cp ± #%、中安 α #–#）。小さいほど結果は安定。CN は全単位図で共通のため対象外
+Amerika Serikat (USDA-SCS); dipakai luas, bentuk baku; tc Kirpich.	United States (USDA-SCS); widely used, standard shape; Kirpich tc.	美国 (USDA-SCS)；应用广泛，标准形状；Kirpich tc。	米国 (USDA-SCS)、広く使われる標準形状、tc は Kirpich。
+Amerika Serikat (Snyder, #, Appalachian); Ct dan Cp perlu kalibrasi setempat; Ct dan Cp masih nilai bawaan.	United States (Snyder, #, Appalachians); Ct and Cp need local calibration; Ct and Cp are still default values.	美国（Snyder，#，阿巴拉契亚）；Ct 和 Cp 需本地率定；目前仍为默认值。	米国（Snyder, #、アパラチア）、Ct と Cp は現地キャリブレーションが必要、現在は既定値。
+Indonesia (Natakusumah dkk., #); dirancang untuk DAS tanpa data debit.	Indonesia (Natakusumah et al., #); designed for ungauged catchments.	印尼（Natakusumah 等，#）；为无流量资料流域设计。	インドネシア（Natakusumah ら, #）、流量データのない流域向け。
+Jepang (Nakayasu); dipakai luas di Indonesia, waktu hanya dari panjang sungai.	Japan (Nakayasu); widely used in Indonesia, time from river length only.	日本（中安）；在印尼应用广泛，时间仅由河长确定。	日本（中安）、インドネシアで広く使用、時間は河川長のみから算出。
+Nilai tebal hijau = paling baik atau memenuhi kriteria pada baris itu. Bagian B tidak memastikan HSS terbaik karena tiap indikator mengandung asumsi; pakai untuk menyaring kandidat, lalu pastikan dengan bagian A. Kriteria kinerja: Moriasi dkk. (#).	Bold green = best or meets the criterion in that row. Part B does not confirm the best unit hydrograph because each indicator carries assumptions; use it to shortlist candidates, then confirm with part A. Performance criteria: Moriasi et al. (#).	绿色粗体 = 该行最佳或满足标准。B 部分不能确定最佳单位线，因为每个指标都含假设；用于筛选候选，再以 A 部分确认。性能标准：Moriasi 等 (#)。	緑の太字 = その行で最良または基準を満たす。各指標には仮定が含まれるため B だけでは最良の単位図は確定できません。候補の絞り込みに使い、A で確認してください。性能基準：Moriasi ら (#)。

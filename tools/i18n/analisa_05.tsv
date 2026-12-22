@@ -1,0 +1,131 @@
+// Koreksi bias (tab 2)
+Data stasiun dan kecocokan awal	Gauge data and initial agreement	雨量站数据与初始吻合度	観測所データと初期の一致度
+Pilih stasiun pembanding, lalu periksa seberapa dekat hujan GPM areal (rata-rata # titik) dengan stasiun pada hari yang sama, sebelum dikoreksi.	Choose reference gauges, then check how close areal GPM rainfall (mean of # points) is to the gauges on the same day, before correction.	选择对比雨量站，然后检查校正前同日 GPM 面雨量（# 点平均）与雨量站的接近程度。	比較する観測所を選び、補正前の同日の GPM 流域平均雨量（# 点の平均）が観測所とどれだけ近いか確認します。
+Data stasiun	Gauge data	雨量站数据	観測所データ
+# dari # dipakai · data contoh	# of # used · sample data	使用 # / # · 示例数据	# / # 使用 · サンプルデータ
+Ubah	Change	修改	変更
+Periode	Period	时段	期間
+Hari data (dalam rentang #–#)	Data days (within #–#)	资料天数（#–# 内）	データ日数（#–# の範囲）
+Tahun diragukan (data identik)	Doubtful years (identical data)	可疑年份（数据相同）	疑わしい年（同一データ）
+Terdeteksi tahun dengan data harian identik pada stasiun yang sama, kemungkinan salah salin (copy-paste). Tahun itu tidak dipakai untuk menghitung koefisien selama opsi di bawah aktif. Periksa data aslinya.	Years with identical daily data were detected at the same gauge, probably a copy-paste error. Those years are not used for the coefficients while the option below is on. Check the original data.	同一雨量站检测到日数据完全相同的年份，可能是复制粘贴错误。在下方选项开启时，这些年份不用于计算系数。请核对原始数据。	同じ観測所で日データが同一の年が見つかりました（コピー＆ペーストの誤りの可能性）。下のオプションが有効な間、その年は係数計算に使いません。元データを確認してください。
+Lag GPM terhadap stasiun (hari)	GPM lag relative to gauges (days)	GPM 相对雨量站的滞后（天）	観測所に対する GPM のずれ（日）
+Pilih lag dengan r terbesar	Choose the lag with the largest r	选择 r 最大的滞后	r が最大のずれを選ぶ
+Abaikan tahun stasiun yang datanya identik dengan tahun lain	Ignore gauge years whose data are identical to another year	忽略与其他年份数据相同的雨量站年份	他の年と同一データの観測所年を除外
+hari berpasangan	paired days	配对天数	対応日数
+PBIAS GPM sebelum koreksi	GPM PBIAS before correction	校正前 GPM PBIAS	補正前の GPM PBIAS
+korelasi r (harian)	correlation r (daily)	相关系数 r（日）	相関係数 r（日）
+Hari	Days	天数	日数
+Σ stasiun (mm)	Σ gauge (mm)	Σ 雨量站 (mm)	Σ 観測所 (mm)
+Rasio Σst/ΣGPM	Ratio Σgauge/ΣGPM	比值 Σ站/ΣGPM	比 Σ観測/ΣGPM
+Gabungan terpilih	Selected combined	所选合并	選択した統合
+PBIAS = (Σ GPM − Σ stasiun) ÷ Σ stasiun (negatif berarti GPM lebih rendah dari stasiun). POD dan CSI memakai ambang hujan # mm/hari. Korelasi harian rendah wajar karena membandingkan data titik dengan rata-rata area.	PBIAS = (Σ GPM − Σ gauge) ÷ Σ gauge (negative means GPM is lower than the gauges). POD and CSI use a rain threshold of # mm/day. Low daily correlation is normal because point data are compared with an area average.	PBIAS = (Σ GPM − Σ 雨量站) ÷ Σ 雨量站（负值表示 GPM 低于雨量站）。POD 和 CSI 采用 # mm/天 降雨阈值。日相关较低属正常，因为是点数据与面平均比较。	PBIAS = (Σ GPM − Σ 観測所) ÷ Σ 観測所（負は GPM が観測所より小さい）。POD と CSI は降雨しきい値 # mm/日。点データと面平均の比較なので日相関が低いのは普通です。
+Usulan batas hujan ringan	Suggested light-rain threshold	建议小雨阈值	弱雨しきい値の提案
+Batas hujan ringan (usulan)	Light-rain threshold (suggested)	小雨阈值（建议）	弱雨しきい値（提案）
+Hari dengan hujan ≥ # mm: GPM areal #%, stasiun #%. GPM memiliki lebih banyak hari hujan (gerimis). Bila hujan GPM di bawah	Days with rain ≥ # mm: areal GPM #%, gauges #%. GPM has more rain days (drizzle). If GPM rainfall below	降雨 ≥ # mm 的天数：GPM 面雨量 #%，雨量站 #%。GPM 降雨日更多（毛毛雨）。若删除低于	降雨 ≥ # mm の日：GPM 流域平均 #%、観測所 #%。GPM は降雨日（霧雨）が多めです。GPM 雨量が
+dihapus, frekuensi hari hujan GPM menjadi sama dengan stasiun.	is removed, GPM rain-day frequency matches the gauges.	的 GPM 降雨，GPM 降雨日频率将与雨量站一致。	未満を除くと、GPM の降雨日頻度が観測所と同じになります。
+Pakai # mm sebagai batas pertama (faktor #), faktor lain dicari otomatis	Use # mm as the first bound (factor #), other factors found automatically	以 # mm 作为第一个界限（系数 #），其他系数自动求取	# mm を最初の境界（係数 #）とし、他の係数は自動で求める
+Metode dan koefisien koreksi	Correction method and coefficients	校正方法与系数	補正手法と係数
+Pilih metode, lalu bandingkan status validitasnya dengan metode lain pada tabel di bawah. Tombol "Pakai" langsung mengganti metode. MAE = rata-rata selisih peluang tak terlampaui (Weibull, i/(n + #)) antara stasiun dan GPM terkoreksi pada kedalaman hujan yang sama.	Choose a method, then compare its validity status with other methods in the table below. The "Use" button switches method directly. MAE = mean difference in non-exceedance probability (Weibull, i/(n + #)) between gauges and corrected GPM at the same rainfall depth.	选择方法，再在下表中与其他方法比较有效性状态。“使用”按钮直接切换方法。MAE = 相同雨深下雨量站与校正后 GPM 不超越概率（Weibull，i/(n + #)）差值的平均。	手法を選び、下表で他の手法と妥当性を比較します。「使う」ボタンで手法を直接切り替えます。MAE = 同じ雨量深での観測所と補正後 GPM の非超過確率（Weibull、i/(n + #)）の差の平均。
+Metode koefisien	Coefficient method	系数方法	係数の手法
+Rasio total (Σ stasiun ÷ Σ GPM)	Total ratio (Σ gauge ÷ Σ GPM)	总比值（Σ 雨量站 ÷ Σ GPM）	総量比（Σ 観測所 ÷ Σ GPM）
+Satu koefisien, trial and error MAE	Single coefficient, MAE trial and error	单一系数，MAE 试错法	単一係数、MAE 試行錯誤
+Per interval hujan	Per rainfall interval	按降雨区间	降雨区間別
+Quantile mapping empiris (untuk ekstrem)	Empirical quantile mapping (for extremes)	经验分位数映射（用于极值）	経験的分位写像（極値向け）
+Deret untuk trial and error MAE	Series for MAE trial and error	MAE 试错所用序列	MAE 試行錯誤に使う系列
+Semua hari (harian)	All days (daily)	所有天（日）	全日（日）
+Maksimum tahunan	Annual maximum	年最大值	年最大
+VALID BERSYARAT	CONDITIONALLY VALID	有条件有效	条件付き妥当
+status validitas metode ini (# dari # kriteria belum terpenuhi; rincian di #)	validity status of this method (# of # criteria not met; details in #)	此方法的有效性状态（# / # 项标准未满足；详见 #）	この手法の妥当性（# / # 基準未達、詳細は #）
+koefisien (trial and error MAE)	coefficient (MAE trial and error)	系数（MAE 试错法）	係数（MAE 試行錯誤）
+# → # mm	# → # mm	# → # mm	# → # mm
+hujan tahunan GPM rata-rata, asli → terkoreksi	mean annual GPM rainfall, original → corrected	GPM 年平均降雨，原始 → 校正	GPM 年平均雨量、元 → 補正後
+Perbandingan metode dan status validitas	Method comparison and validity status	方法比较与有效性状态	手法の比較と妥当性
+Metode dan prinsip	Method and principle	方法与原理	手法と原理
+Koefisien efektif	Effective coefficient	有效系数	実効係数
+MAE peluang	Probability MAE	概率 MAE	確率 MAE
+Status validitas	Validity status	有效性状态	妥当性
+Rasio total, tunggal	Total ratio, single	总比值，单一	総量比、単一
+koefisien = Σ stasiun ÷ Σ GPM (hari berpasangan)	coefficient = Σ gauge ÷ Σ GPM (paired days)	系数 = Σ 雨量站 ÷ Σ GPM（配对天）	係数 = Σ 観測所 ÷ Σ GPM（対応日）
+Belum terpenuhi: Jumlah stasiun berstatus TIDAK VALID	Not met: Number of gauges rated NOT VALID	未满足：状态为无效的雨量站数	未達：妥当でない観測所の数
+Rasio total, bulanan	Total ratio, monthly	总比值，按月	総量比、月別
+# koefisien rasio, satu per bulan	# ratio coefficients, one per month	# 个比值系数，每月一个	比係数 # 個、月ごとに 1 つ
+Trial and error MAE, semua hari	MAE trial and error, all days	MAE 试错法，所有天	MAE 試行錯誤、全日
+k #–# dengan MAE probabilitas terkecil (deret harian)	k #–# with the smallest probability MAE (daily series)	k #–# 中概率 MAE 最小者（日序列）	確率 MAE 最小の k #–#（日系列）
+Belum terpenuhi: |PBIAS| periode uji validasi silang (%); Jumlah stasiun berstatus TIDAK VALID	Not met: |PBIAS| in cross-validation test period (%); Number of gauges rated NOT VALID	未满足：交叉验证检验期 |PBIAS| (%)；状态为无效的雨量站数	未達：交差検証期間の |PBIAS| (%)、妥当でない観測所の数
+Dipakai	In use	使用中	使用中
+Trial and error MAE, maksimum tahunan	MAE trial and error, annual maximum	MAE 试错法，年最大值	MAE 試行錯誤、年最大
+k dengan MAE terkecil pada deret maksimum tahunan	k with the smallest MAE on the annual maximum series	年最大序列上 MAE 最小的 k	年最大系列で MAE 最小の k
+TIDAK VALID	NOT VALID	无效	妥当でない
+Belum terpenuhi: |PBIAS| setelah koreksi (%); |PBIAS| periode uji validasi silang (%); KGE setelah koreksi; Jumlah stasiun berstatus TIDAK VALID	Not met: |PBIAS| after correction (%); |PBIAS| in cross-validation test period (%); KGE after correction; Number of gauges rated NOT VALID	未满足：校正后 |PBIAS| (%)；交叉验证检验期 |PBIAS| (%)；校正后 KGE；状态为无效的雨量站数	未達：補正後の |PBIAS| (%)、交差検証期間の |PBIAS| (%)、補正後の KGE、妥当でない観測所の数
+faktor berbeda tiap rentang hujan harian	different factor for each daily rainfall range	每个日降雨区间系数不同	日雨量区間ごとに異なる係数
+Belum terpenuhi: |PBIAS| setelah koreksi (%); KGE setelah koreksi	Not met: |PBIAS| after correction (%); KGE after correction	未满足：校正后 |PBIAS| (%)；校正后 KGE	未達：補正後の |PBIAS| (%)、補正後の KGE
+Quantile mapping empiris	Empirical quantile mapping	经验分位数映射	経験的分位写像
+(terbaik)	(best)	（最佳）	（最良）
+memetakan kuantil GPM ke kuantil stasiun; tepat untuk ekstrem	maps GPM quantiles to gauge quantiles; suited to extremes	将 GPM 分位数映射到雨量站分位数；适合极值	GPM の分位を観測所の分位に写像、極値向き
+Status memakai kriteria yang sama dengan #: VALID bila semua kriteria terpenuhi, VALID BERSYARAT bila #–# kriteria tidak terpenuhi, TIDAK VALID bila lebih dari #. "Terbaik" = status paling baik, lalu kriteria gagal paling sedikit, lalu MAE probabilitas terkecil. Validasi silang (PBIAS periode uji) memakai koefisien tunggal dari paruh data pertama, kecuali metode per interval.	Status uses the same criteria as #: VALID when all criteria are met, CONDITIONALLY VALID when #–# criteria are not met, NOT VALID when more than #. "Best" = best status, then fewest failed criteria, then smallest probability MAE. Cross-validation (test-period PBIAS) uses a single coefficient from the first half of the data, except for the per-interval method.	状态采用与 # 相同的标准：全部满足为有效，# –# 项不满足为有条件有效，超过 # 项为无效。“最佳” = 状态最好，其次未满足项最少，再次概率 MAE 最小。交叉验证（检验期 PBIAS）使用前半段资料的单一系数，按区间法除外。	状態は # と同じ基準：すべて満たせば妥当、#–# 項目未達で条件付き妥当、# を超えると妥当でない。「最良」= 状態が最良、次に未達が最少、次に確率 MAE が最小。交差検証（検証期間の PBIAS）は前半データの単一係数を使います（区間別手法を除く）。
+Buat koreksi otomatis	Create automatic correction	自动生成校正	自動補正を作成
+Aplikasi menentukan batas interval, batas hujan ringan, dan faktor dari data Anda, lalu memilih metode dengan galat terkecil pada validasi silang.	The app determines interval bounds, the light-rain threshold and factors from your data, then picks the method with the smallest cross-validation error.	应用根据您的数据确定区间界限、小雨阈值和系数，然后选择交叉验证误差最小的方法。	アプリがデータから区間境界・弱雨しきい値・係数を決め、交差検証で誤差が最小の手法を選びます。
+Kurva trial and error MAE	MAE trial-and-error curve	MAE 试错曲线	MAE 試行錯誤曲線
+Trial and error MAE (semua hari, n = # hari)	MAE trial and error (all days, n = # days)	MAE 试错（所有天，n = # 天）	MAE 試行錯誤（全日、n = # 日）
+k dengan MAE minimum	k with minimum MAE	MAE 最小的 k	MAE 最小の k
+koefisien rasio total	total ratio coefficient	总比值系数	総量比係数
+MAE tanpa koreksi (k = #)	MAE without correction (k = #)	未校正 MAE（k = #）	補正なしの MAE（k = #）
+MAE pada k terbaik	MAE at best k	最佳 k 的 MAE	最良 k での MAE
+MAE (k terbaik #)	MAE (best k #)	MAE（最佳 k #）	MAE（最良 k #）
+Selisih probabilitas dihitung pada kedalaman hujan stasiun ≥ # mm (kejadian hujan); probabilitasnya sendiri dihitung dari seluruh sampel. MAE pada koefisien rasio (#): #. Penurunan MAE dari k = # ke k terbaik: #%. Kurva yang landai berarti k sekitar optimum hampir sama baiknya.	Probability differences are evaluated at gauge rainfall depths ≥ # mm (rain events); the probabilities themselves come from the whole sample. MAE at the ratio coefficient (#): #. MAE reduction from k = # to the best k: #%. A flat curve means values of k near the optimum are almost equally good.	概率差在雨量站雨深 ≥ # mm（降雨事件）处计算；概率本身由全部样本计算。比值系数 (#) 的 MAE：#。MAE 从 k = # 到最佳 k 下降：#%。曲线平缓表示最优值附近的 k 几乎同样好。	確率差は観測所雨量 ≥ # mm（降雨事象）で評価し、確率自体は全標本から求めます。比係数 (#) での MAE：#。k = # から最良 k への MAE 減少：#%。曲線が平らなら最適値付近の k はほぼ同等です。
+Koefisien dihitung dari periode tumpang tindih stasiun dan GPM, lalu dikalikan ke seluruh deret GPM pada rentang tahun yang dipilih, termasuk tahun sebelum stasiun beroperasi. Itu mengasumsikan bias GPM relatif stabil dari tahun ke tahun.	Coefficients are computed from the period where gauges and GPM overlap, then applied to the whole GPM series in the chosen years, including years before the gauges operated. This assumes GPM bias is fairly stable from year to year.	系数由雨量站与 GPM 重叠时段计算，再乘到所选年份范围的整个 GPM 序列，包括雨量站运行之前的年份。这假定 GPM 偏差逐年较稳定。	係数は観測所と GPM の重複期間から求め、選択した期間の GPM 系列全体（観測所開設前の年を含む）に掛けます。GPM のバイアスが年ごとにほぼ安定していると仮定しています。
+Validitas data GPM terkoreksi:	Validity of corrected GPM data:	校正后 GPM 数据有效性：	補正後 GPM データの妥当性：
+Kriteria	Criterion	标准	基準
+Ambang	Threshold	阈值	しきい値
+Panjang data berpasangan (hari)	Paired data length (days)	配对资料长度（天）	対応データ長（日）
+Lulus	Pass	通过	合格
+|PBIAS| setelah koreksi (%)	|PBIAS| after correction (%)	校正后 |PBIAS| (%)	補正後の |PBIAS| (%)
+|PBIAS| periode uji validasi silang (%)	|PBIAS| in cross-validation test period (%)	交叉验证检验期 |PBIAS| (%)	交差検証期間の |PBIAS| (%)
+Tidak lulus	Fail	未通过	不合格
+KGE setelah koreksi	KGE after correction	校正后 KGE	補正後の KGE
+Korelasi harian r (tidak berubah oleh koreksi pengali)	Daily correlation r (unchanged by multiplicative correction)	日相关 r（乘法校正不改变）	日相関 r（乗算補正では変わらない）
+Beda koefisien paruh data pertama dan kedua (%)	Coefficient difference between first and second half of data (%)	前后两半资料系数差 (%)	前半と後半データの係数差 (%)
+MAE probabilitas (hari) turun setelah koreksi	Probability MAE (daily) decreases after correction	校正后概率 MAE（日）下降	補正後に確率 MAE（日）が減少
+≤ # (tanpa koreksi)	≤ # (no correction)	≤ #（未校正）	≤ #（補正なし）
+Jumlah stasiun berstatus TIDAK VALID	Number of gauges rated NOT VALID	状态为无效的雨量站数	妥当でない観測所の数
+PBIAS setelah koreksi (%)	PBIAS after correction (%)	校正后 PBIAS (%)	補正後の PBIAS (%)
+Status	Status	状态	状態
+VALID	VALID	有效	妥当
+Status keseluruhan: VALID bila semua kriteria lulus, VALID BERSYARAT bila #–# kriteria tidak lulus (stasiun yang tidak valid dihitung sebagai satu kriteria), TIDAK VALID bila lebih dari #. Status stasiun: VALID bila |PBIAS| ≤ #% dan KGE ≥ #, VALID BERSYARAT bila hanya PBIAS lulus. Ambang memakai acuan umum (misalnya Moriasi dkk. # untuk PBIAS dan KGE), bukan standar baku. Sesuaikan dengan ketentuan penelitian Anda. Korelasi r tidak dapat diperbaiki oleh koefisien pengali, jadi r rendah berarti GPM kurang menangkap waktu kejadian hujan.	Overall status: VALID when all criteria pass, CONDITIONALLY VALID when #–# criteria fail (invalid gauges count as one criterion), NOT VALID when more than #. Gauge status: VALID when |PBIAS| ≤ #% and KGE ≥ #, CONDITIONALLY VALID when only PBIAS passes. Thresholds follow common references (e.g. Moriasi et al. # for PBIAS and KGE), not a formal standard. Adjust them to your study requirements. Correlation r cannot be improved by a multiplicative coefficient, so low r means GPM captures rainfall timing poorly.	总体状态：全部通过为有效，#–# 项未通过为有条件有效（无效雨量站计为一项），超过 # 项为无效。雨量站状态：|PBIAS| ≤ #% 且 KGE ≥ # 为有效，仅 PBIAS 通过为有条件有效。阈值参照常用文献（如 Moriasi 等 # 的 PBIAS 和 KGE），并非正式标准，请按您的研究要求调整。乘法系数无法改善相关系数 r，r 低表示 GPM 对降雨发生时间捕捉较差。	全体の状態：すべて合格で妥当、#–# 項目不合格で条件付き妥当（妥当でない観測所は 1 項目と数える）、# を超えると妥当でない。観測所の状態：|PBIAS| ≤ #% かつ KGE ≥ # で妥当、PBIAS のみ合格で条件付き妥当。しきい値は一般的な文献（例：PBIAS と KGE は Moriasi ら #）に基づくもので正式な基準ではありません。研究の要件に合わせて調整してください。相関 r は乗算係数では改善できないため、r が低ければ GPM は降雨の時刻をうまく捉えていません。
+Yang perlu diperhatikan:	Points to note:	注意事项：	注意点：
+Pada data uji terpisah, selisih total hujan masih lebih dari #%, artinya koefisien kurang stabil.	On the separate test data the total rainfall difference is still more than #%, so the coefficient is not very stable.	在独立检验资料上总降雨差仍超过 #%，说明系数不够稳定。	別の検証データでは総雨量の差がまだ #% を超えており、係数は安定していません。
+Validasi silang (kalibrasi # hari pertama, uji # hari berikutnya)	Cross-validation (calibrate on first # days, test on next # days)	交叉验证（前 # 天率定，后 # 天检验）	交差検証（最初の # 日で較正、続く # 日で検証）
+Tanpa koreksi	No correction	未校正	補正なし
+Koefisien tunggal	Single coefficient	单一系数	単一係数
+Koefisien bulanan	Monthly coefficients	逐月系数	月別係数
+Kurva peluang terlampaui hujan harian: sebelum dan sesudah koreksi	Daily rainfall exceedance curves: before and after correction	日降雨超越概率曲线：校正前后	日雨量の超過確率曲線：補正前後
+Perbandingan kurva peluang terlampaui: sebelum dan sesudah koreksi	Comparison of exceedance curves: before and after correction	超越概率曲线比较：校正前后	超過確率曲線の比較：補正前後
+MAE = rata-rata |peluang terlampaui GPM − peluang terlampaui stasiun| pada # batas hujan (# sampai # mm, langkah # mm; rentang menyesuaikan hujan terbesar pada data). Memakai seluruh data tiap deret pada rentang #–# (tidak dipasangkan per hari), sama dengan perhitungan di Excel. Makin kecil, makin mirip sebaran stasiun. Koreksi yang dipakai: trial and error MAE.	MAE = mean |GPM exceedance probability − gauge exceedance probability| over # rainfall thresholds (# to # mm, step # mm; the range adapts to the largest rainfall in the data). Uses all data of each series in #–# (not paired by day), the same as the Excel calculation. Smaller means closer to the gauge distribution. Correction in use: MAE trial and error.	MAE = # 个降雨阈值（# 至 # mm，步长 # mm；范围随资料最大降雨调整）上 |GPM 超越概率 − 雨量站超越概率| 的平均。使用 #–# 范围内各序列全部资料（不按日配对），与 Excel 计算相同。越小越接近雨量站分布。当前校正：MAE 试错法。	MAE = # 個の降雨しきい値（# ～ # mm、刻み # mm、範囲はデータの最大雨量に合わせる）での |GPM 超過確率 − 観測所超過確率| の平均。#–# の各系列の全データを使用（日ごとに対応させない）し、Excel の計算と同じです。小さいほど観測所の分布に近い。使用中の補正：MAE 試行錯誤。
+MAE areal sebelum	Areal MAE before	面平均 MAE（校正前）	流域平均 MAE（補正前）
+MAE areal sesudah	Areal MAE after	面平均 MAE（校正后）	流域平均 MAE（補正後）
+Rata-rata titik GPM sebelum	GPM point mean before	GPM 点平均（校正前）	GPM 点平均（補正前）
+Rata-rata titik GPM sesudah	GPM point mean after	GPM 点平均（校正后）	GPM 点平均（補正後）
+Titik GPM membaik	GPM points improved	改善的 GPM 点	改善した GPM 点
+Rincian per titik GPM (sebelum → sesudah)	Details per GPM point (before → after)	各 GPM 点详情（校正前 → 后）	GPM 点別の詳細（補正前 → 後）
+Hijau: MAE turun setelah koreksi. Koreksi per interval memakai hujan areal pada hari yang sama untuk semua titik, sedangkan Excel memakai nilai tiap titik sendiri, sehingga angkanya dapat sedikit berbeda.	Green: MAE decreases after correction. Per-interval correction uses the areal rainfall of the same day for all points, while Excel uses each point's own value, so the numbers can differ slightly.	绿色：校正后 MAE 下降。按区间校正对所有点使用同日面雨量，而 Excel 使用各点自身数值，因此数字可能略有差异。	緑：補正後に MAE が減少。区間別補正は全点に同日の流域平均雨量を使い、Excel は各点の値を使うため、数値がわずかに異なることがあります。
+Peluang terlampaui hujan maksimum tahunan (HHMT): stasiun dan GPM	Exceedance probability of annual maximum daily rainfall (AMDR): gauges and GPM	年最大日降雨 (AMDR) 超越概率：雨量站与 GPM	年最大日雨量 (AMDR) の超過確率：観測所と GPM
+Probabilitas terlampaui HHMT: stasiun dan GPM, sebelum dan sesudah koreksi	AMDR exceedance probability: gauges and GPM, before and after correction	AMDR 超越概率：雨量站与 GPM，校正前后	AMDR の超過確率：観測所と GPM、補正前後
+HHMT = hujan harian maksimum tahunan (tahun dengan data minimal # hari, #–#). Probabilitas terlampaui dihitung pada batas hujan tiap # mm. Garis putus tebal: stasiun. Garis tipis: titik GPM. Koreksi yang dipakai: trial and error MAE.	AMDR = annual maximum daily rainfall (years with at least # days of data, #–#). Exceedance probability is computed at rainfall thresholds every # mm. Thick dashed lines: gauges. Thin lines: GPM points. Correction in use: MAE trial and error.	AMDR = 年最大日降雨（资料至少 # 天的年份，#–#）。超越概率在每 # mm 的降雨阈值处计算。粗虚线：雨量站。细线：GPM 点。当前校正：MAE 试错法。	AMDR = 年最大日雨量（# 日以上データのある年、#–#）。超過確率は # mm 刻みの雨量しきい値で計算。太い破線：観測所。細線：GPM 点。使用中の補正：MAE 試行錯誤。
+Sebelum koreksi	Before correction	校正前	補正前
+Setelah koreksi	After correction	校正后	補正後
+MAE HHMT sebelum (rata-rata titik GPM)	AMDR MAE before (mean of GPM points)	AMDR MAE 校正前（GPM 点平均）	AMDR MAE 補正前（GPM 点平均）
+MAE HHMT sesudah	AMDR MAE after	AMDR MAE 校正后	AMDR MAE 補正後
+MAE HHMT = rata-rata |probabilitas terlampaui GPM − stasiun| pada semua batas hujan, dirata-rata untuk seluruh titik GPM (seperti sheet Koreksi HHMT di Excel). Hijau: turun setelah koreksi. Oranye: naik setelah koreksi. Stasiun dengan sedikit tahun data menghasilkan kurva bertangga kasar, jadi bandingkan polanya dengan hati-hati.	AMDR MAE = mean |GPM − gauge exceedance probability| over all rainfall thresholds, averaged over all GPM points (like the Koreksi HHMT sheet in Excel). Green: decreases after correction. Orange: increases after correction. Gauges with few years of data give coarse stepped curves, so compare patterns with care.	AMDR MAE = 所有降雨阈值上 |GPM − 雨量站超越概率| 的平均，再对所有 GPM 点取平均（同 Excel 中 Koreksi HHMT 工作表）。绿色：校正后下降。橙色：校正后上升。资料年数少的雨量站曲线呈粗阶梯状，比较时需谨慎。	AMDR MAE = 全しきい値での |GPM − 観測所の超過確率| の平均を全 GPM 点で平均（Excel の Koreksi HHMT シートと同じ）。緑：補正後に減少。オレンジ：補正後に増加。データ年数の少ない観測所は粗い階段状の曲線になるので慎重に比較してください。
+Keputusan: pakai GPM terkoreksi	Decision: use corrected GPM	决定：使用校正后 GPM	判断：補正後 GPM を使う
+Centang bila status validitas VALID atau VALID BERSYARAT dan catatan di atas dapat diterima. Hujan rencana (tab #) dan hidrograf (tab #) lalu memakai GPM terkoreksi.	Tick when the validity status is VALID or CONDITIONALLY VALID and the notes above are acceptable. Design rainfall (tab #) and hydrograph (tab #) will then use corrected GPM.	当有效性状态为有效或有条件有效且上述说明可接受时勾选。之后设计暴雨（第 # 页）和过程线（第 # 页）将使用校正后 GPM。	妥当性が「妥当」または「条件付き妥当」で、上の注意点が許容できる場合にチェックします。計画降雨（タブ #）とハイドログラフ（タブ #）が補正後 GPM を使います。
+status metode trial and error MAE	status of the MAE trial-and-error method	MAE 试错法状态	MAE 試行錯誤法の状態
+koefisien efektif	effective coefficient	有效系数	実効係数
+Ya, pakai GPM terkoreksi untuk tab # Hujan rencana dan tab # Hidrograf	Yes, use corrected GPM for tab # Design rainfall and tab # Hydrograph	是，在第 # 页设计暴雨和第 # 页过程线中使用校正后 GPM	はい、タブ # 計画降雨とタブ # ハイドログラフに補正後 GPM を使う
+hujan tahunan rata-rata, asli → terkoreksi	mean annual rainfall, original → corrected	年平均降雨，原始 → 校正	年平均雨量、元 → 補正後
+hujan rencana # tahun (Gumbel), asli → terkoreksi	# year design rainfall (Gumbel), original → corrected	# 年设计暴雨（Gumbel），原始 → 校正	# 年計画降雨（Gumbel）、元 → 補正後
+Rincian GPM sebelum dan sesudah koreksi per titik	GPM before and after correction per point	各点 GPM 校正前后详情	点別の GPM 補正前後の詳細
+GPM sebelum dan sesudah terkoreksi (trial and error MAE, #–#)	GPM before and after correction (MAE trial and error, #–#)	GPM 校正前后（MAE 试错法，#–#）	GPM 補正前後（MAE 試行錯誤、#–#）
+GPM terkoreksi	Corrected GPM	校正后 GPM	補正後 GPM
+Sebelum terkoreksi	Before correction	校正前	補正前
+Terkoreksi	Corrected	已校正	補正後
+Satuan mm. Tanda “-” berarti metode kappa specified tidak dapat dihitung dengan κ yang dipilih. Hujan rencana di tab # dan # hanya memakai data terkoreksi bila kotak “Terapkan koefisien” dicentang.	Units in mm. A “-” means the kappa-specified method cannot be computed with the chosen κ. Design rainfall in tabs # and # uses corrected data only when the “Apply coefficient” box is ticked.	单位 mm。“-”表示所选 κ 下无法计算指定 kappa 方法。仅当勾选“应用系数”时，第 # 和 # 页的设计暴雨才使用校正后资料。	単位 mm。「-」は選んだ κ では kappa 指定法を計算できないことを示します。タブ # と # の計画降雨は「係数を適用」にチェックした場合のみ補正後データを使います。

@@ -1,0 +1,25 @@
+// Sungai utama dan profil memanjang di kartu 3.1 (gabungan 3.2, Des 2026)
+Sungai utama dan profil memanjang	Main river and longitudinal profile	干流与纵剖面	本川と縦断図
+Tabel parameter sungai	River parameter table	河流参数表	河川パラメータ表
+Dipakai di hidrograf:	Used in the hydrograph:	用于过程线：	ハイドログラフで使用：
+Elevasi outlet # m	Outlet elevation # m	出口高程 # m	流出口標高 # m
+Elevasi outlet # m (perkiraan)	Outlet elevation # m (estimate)	出口高程 # m（估计）	流出口標高 # m（概算）
+dari DEM global, sama dengan batas DAS otomatis.	from the global DEM, the same as the automatic catchment boundary.	取自全球 DEM，与自动流域边界一致。	全球 DEM による値で、自動流域界と同じです。
+dari DEM pekerjaan, sama dengan batas DAS otomatis.	from the project DEM, the same as the automatic catchment boundary.	取自项目 DEM，与自动流域边界一致。	プロジェクトの DEM による値で、自動流域界と同じです。
+Outlet digeser # m ke alur sungai.	The outlet was moved # m onto the river channel.	出口已移动 # m 至河道。	流出口を河道へ # m 移動しました。
+dari DEM di ujung garis sungai.	from the DEM at the end of the river line.	取自河线末端处的 DEM。	河川線の端点での DEM 値です。
+dari nilai Z ruas sungai KMZ.	from the KMZ river-reach Z value.	取自 KMZ 河段 Z 值。	KMZ の河道 Z 値です。
+Elevasi belum ada.	No elevation yet.	尚无高程。	標高がまだありません。
+Buat batas DAS otomatis agar elevasi outlet terkoreksi.	Create the automatic catchment boundary to correct the outlet elevation.	请生成自动流域边界以校正出口高程。	自動流域界を作成すると流出口標高が補正されます。
+Outlet batas otomatis berjarak # km dari ujung sungai, jadi tidak dipakai. Samakan titik outletnya.	The automatic boundary outlet is # km from the river end, so it is not used. Use the same outlet point.	自动边界出口距河流末端 # km，因此未采用。请使用同一出口点。	自動流域界の流出口は河川端点から # km 離れているため使用しません。同じ流出点にしてください。
+Buka batas DAS otomatis	Open automatic boundary	打开自动流域边界	自動流域界を開く
+Dari DEM batas DAS otomatis; outlet di alur sungai terdekat	From the automatic boundary DEM; outlet on the nearest river channel	取自自动流域边界的 DEM；出口位于最近河道	自動流域界の DEM による値。流出口は最寄りの河道上
+Batas otomatis # km² dipakai sebagai batas DAS. Tekan Kirim A, L, Lc di bawah agar Parameter DAS ikut berubah.	Automatic boundary # km² is now the catchment boundary. Press Send A, L, Lc below to update the catchment parameters.	自动边界 # km² 已用作流域边界。请点击下方“发送 A、L、Lc”以更新流域参数。	自動境界 # km² を流域界として使用しました。下の「A, L, Lc を送る」を押すと流域パラメータも更新されます。
+DAS dibagi menjadi # sub-DAS (ambang alur # km²). Tekan Kirim A, L, Lc di bawah agar Parameter DAS ikut berubah.	The catchment was divided into # sub-basins (stream threshold # km²). Press Send A, L, Lc below so the catchment parameters follow.	流域已划分为 # 个子流域（河道阈值 # km²）。请点击下方“发送 A、L、Lc”，使流域参数同步更新。	流域を # 個の小流域に分割しました（河道しきい値 # km²）。下の「A, L, Lc を送る」を押すと流域パラメータも更新されます。
+Nilai ini dipakai semua HSS di tab #. Terisi dari tombol Kirim di kartu Batas DAS dan tombol Pakai CN di kartu Tutupan lahan, atau ketik sendiri.	These values are used by all unit hydrographs in tab #. They are filled by the Send button in the Catchment boundary card and the Use CN button in the Land cover card, or type them yourself.	这些数值供第 # 页的所有单位线使用。可由流域边界卡片的“发送”按钮和土地覆盖卡片的“采用 CN”按钮填入，也可自行输入。	これらの値はタブ # のすべての単位図で使われます。流域界カードの「送る」ボタンと土地被覆カードの「CN を使う」ボタンで入力されるほか、直接入力もできます。
+Garis biru: rata-rata halus. Garis tipis: data DEM asli.	Blue line: smoothed average. Thin line: original DEM data.	蓝线：平滑平均值。细线：原始 DEM 数据。	青線：平滑化した平均。細線：元の DEM データ。
+Dasar elevasi dan S	Basis for elevation and S	高程与 S 的依据	標高と S の根拠
+Garis halus	Smoothed line	平滑线	平滑線
+Data DEM asli	Original DEM data	原始 DEM 数据	元の DEM データ
+Masuk ke hidrograf setelah tombol Kirim ditekan	Enters the hydrograph after you press Send	点击“发送”后才用于过程线	「送る」を押すとハイドログラフに反映
+Keterangan sungai dan DEM	River and DEM notes	河流与 DEM 说明	河川と DEM の説明
