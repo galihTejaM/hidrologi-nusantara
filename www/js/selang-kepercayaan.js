@@ -30,4 +30,4 @@ function tcxShow(){const v=($('#iTc')||{}).value;document.querySelectorAll('.tcx
 try{if(document.getElementById('fqbox'))fqRe()}catch(_){}
 
 // ===== Tombol perkiraan aliran dasar Gama I (#qbgama): Qb = 0,4751·A^0,6444·D^0,943 (dulu app-07.js) =====
-document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#qbgama')){const A=+$('#iA').value,D=+$('#iQbD').value;if(A>0&&D>0){$('#iQb').value=+(0.4751*Math.pow(A,0.6444)*Math.pow(D,0.943)).toFixed(2);calc()}else{$('#iQbD').focus()}}});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#qbgama')){const A=+$('#iA').value,D=HidroGama.kerapatan();if(A>0&&D>0){$('#iQb').value=+(0.4751*Math.pow(A,0.6444)*Math.pow(D,0.943)).toFixed(2);calc()}else{const b=document.querySelector('[data-goto="11|gD"]');if(b)b.click()}}});

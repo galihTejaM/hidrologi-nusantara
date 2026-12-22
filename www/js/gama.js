@@ -40,7 +40,13 @@ function render(){const el=mount();if(!el)return;const o=$('gOut');if(!o)return;
  o.innerHTML=`<div class="k mt"><div><b>${fx(G.TR,2)} jam</b><span>TR waktu naik</span></div><div><b>${fx(G.QP,3)}</b><span>QP rumus (m³/s/mm)</span></div><div><b>${fx(G.TB,1)} jam</b><span>TB waktu dasar</span></div><div><b>${fx(G.K,2)} jam</b><span>K tampungan</span></div></div>
  <div class="sm">SIM = WF × RUA = ${fx(G.SIM,3)}. Volume hidrograf satuan dari rumus: ${fx(G.vol,3)} mm${v.norm?`; disesuaikan ke 1 mm sehingga QP menjadi ${fx(G.QPn,3)} m³/s/mm (sama seperti HSS lain di aplikasi)`:'; tidak disesuaikan'}.</div>
  ${rows?`<div class="sc mt"><table><tr><th>Kala ulang</th><th>Hujan (mm)</th><th>Qp Gama I (m³/s)</th><th>Jam puncak</th><th>Qp SCS</th><th>Qp Snyder</th><th>Qp ITB</th><th>Qp Nakayasu</th></tr>${rows}</table></div><div class="sm">Hujan efektif jam-jaman, durasi, pola hujan, CN, dan aliran dasar sama dengan HSS lain di tab ini.</div>`:''}`}
-let t=0;const nanti=()=>{clearTimeout(t);t=setTimeout(()=>{try{render()}catch(e){console.warn('gama',e)}},120)};
+// D untuk rumus aliran dasar Gama I (5.1, #iQbD) mengikuti #gD; nilai lama yang berbeda tetap dipakai sampai Samakan ditekan
+const DI=HidroIkut.ikut(()=>($('gD')||{}).value||''),kerapatan=()=>+DI.nilai()||0,dTeks=v=>+v>0?String(v).replace('.',','):'belum diisi';
+function kartuD(){const e=$('iQbD'),b=document.querySelector('[data-ikut="iQbD"]'),k=$('qbdk'),v=DI.nilai();if(!e||!b)return;if(e.value!==v)e.value=v;const x=dTeks(v);if(b.textContent!==x&&b.__v!==x){b.__v=x;b.textContent=x}
+ const h=HidroIkut.kabar(DI.beda()&&DI.nilai()!==''?[['Kerapatan jaringan D',dTeks(v),dTeks(($('gD')||{}).value)]]:[],'qbd');if(k&&k.__h!==h){k.__h=h;k.innerHTML=h}}
+document.addEventListener('change',e=>{if(e.target.id==='iQbD'){if(e.target.value==='')DI.sendiri=null;else DI.isi(e.target.value);kartuD()}});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-samakan="qbd"]')){DI.sendiri=null;kartuD();const q=$('iQbD');q.dispatchEvent(new Event('input',{bubbles:true}))}});
+let t=0;const nanti=()=>{clearTimeout(t);t=setTimeout(()=>{try{kartuD();render()}catch(e){console.warn('gama',e)}},120)};
 document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#gamabox,#p2'))nanti()});
 document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#gamabox,#p2'))nanti()});
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#gIsi'))return;const r=dariSungai(),m=$('gMsg');
@@ -48,6 +54,6 @@ document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#
  [['gSF',r.SF,3],['gSN',r.SN,3],['gJN',r.JN,0],['gD',r.D,3]].forEach(([id,v,d])=>{const e=$(id);if(e&&isFinite(v)){e.value=+v.toFixed(d);e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}});
  if(m)m.textContent=`Diisi dari ${r.nE} ruas sungai (orde Strahler). WF dan RUA diukur dari peta DAS.`;nanti()});
 const asli=window.calc;if(typeof asli==='function')window.calc=function(){const r=asli.apply(this,arguments);nanti();return r};
-window.HidroGama={hitung,render,dariSungai,par};
+window.HidroGama={kerapatan,hitung,render,dariSungai,par};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{mount();nanti()});else{mount();nanti()}
 })();

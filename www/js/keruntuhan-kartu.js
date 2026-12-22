@@ -16,6 +16,7 @@ function kerangka(){return `<h2>Keruntuhan bendungan</h2><div class="sub">Perkir
  <div class="g">${sel('krbmode','Mode bobol',[['limpas','Limpas di atas puncak (overtopping)'],['piping','Rembesan (piping)']])}
  ${inp('krbhw','Tinggi air di atas dasar bukaan hw (m)','mis. 20')}${inp('krbv','Volume tampungan saat runtuh Vw (juta m³)','mis. 5')}
  ${sel('krbmat','Bahan timbunan',[['tanah','Tanah homogen, mudah tererosi'],['inti','Berinti kedap air atau urugan batu']])}</div>
+ <div class="wdkt norc" id="krbwd"></div>
  <details class="mt" id="krbopsi"><summary>Isian pilihan: bukaan, luas genangan, debit awal</summary><div class="g mt">
  ${inp('krbhb','Tinggi bukaan hb (m)','sama dengan hw')}${inp('krbb','Lebar bukaan rata-rata B (m)','Froehlich')}${inp('krbt','Waktu bukaan tf (jam)','Froehlich')}
  ${inp('krbas','Luas muka air waduk (km²)','2·Vw/hw')}${inp('krbq0','Debit sungai awal (m³/s)','0')}
