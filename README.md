@@ -73,7 +73,7 @@ Teks tampilan bab analisa ditulis dalam bahasa Indonesia lalu diterjemahkan saat
 
 ## Uji
 
-**Pagar uji (wajib lolos sebelum digabung):** `npm test` menyalakan server `www/` sendiri lalu menjalankan 16 uji angka
+**Pagar uji (wajib lolos sebelum digabung):** `npm test` menyalakan server `www/` sendiri lalu menjalankan 17 uji angka
 dan rumus tanpa akun dan tanpa internet (±7 menit), juga otomatis di GitHub Actions (`.github/workflows/uji.yml`).
 Salah satunya `tools/uji/uji_angka_kunci.js`: 58 besaran hasil data contoh Way Apu × 4 kondisi harus sama persis dengan
 `tools/uji/acuan/angka-kunci.json`. Bila angka berubah karena perbaikan rumus yang disengaja, jalankan
