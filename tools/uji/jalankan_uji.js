@@ -27,6 +27,7 @@ const PAGAR=[
  'uji_pembanding',         // mesin cara HEC-HMS vs HEC-HMS asli
  'uji_keterangan_rujukan', // rujukan tab/kartu benar, penjelasan tidak berulang, tanda Pembanding, 4 bahasa
  'uji_alur_satu_kartu',    // v dan cara K, X hanya di kartu Parameter DAS; angka, simpan-pulihkan, dan kunci lama tetap
+ 'uji_ikut_isian',         // kedap air, Cp, tanah, Se kartu pembanding mengikuti kartu sumber; nilai pekerjaan lama tidak berubah diam-diam
  'uji_versi_capacitor',    // core, android, cli satu versi dan tidak di bawah versi yang menutup CVE-2026-103922
 ];
 const MIME={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.mjs':'application/javascript; charset=utf-8',
