@@ -12,6 +12,8 @@
 'Tab 3: v dan cara menghitung K dan X kini satu tempat dengan parameter DAS lain. Angka hasil tidak berubah.':['Tab 3: v and the way K and X are set now sit with the other catchment parameters. Results do not change.','第 3 步：v 以及 K、X 的确定方法现与其他流域参数放在一起。结果数值不变。','タブ 3：v と K・X の決め方を他の流域パラメータと同じ場所にまとめました。結果の数値は変わりません。'],
 'Kedap air, Cp, dan jenis tanah cukup diisi sekali':['Enter impervious area, Cp and soil type only once','不透水率、Cp 和土壤类型只需填写一次','不浸透率・Cp・土壌種別の入力は一度だけ'],
 'Kartu pembanding mengikuti kartu utamanya. Pekerjaan lama yang nilainya berbeda tidak diubah; ada tombol Samakan.':['Comparison cards follow their main card. Older projects with different values are not changed; use the Match button.','对比卡片跟随其主卡片。旧项目中不同的数值不会被更改，可使用“一致”按钮。','比較カードは元のカードに従います。値が異なる以前のプロジェクトは変更されず、「合わせる」ボタンで統一できます。'],
+'Nama penyusun dan kualitas PDF cukup diisi di 11.1':['Enter the author and PDF quality only in 11.1','编写人和 PDF 质量只需在 11.1 填写','作成者と PDF 品質の入力は 11.1 だけで完了'],
+'Laporan hasil perhitungan lengkap mengikuti isian itu.':['The full calculation report follows those entries.','完整计算报告沿用这些内容。','詳細計算報告書はその入力に従います。'],
 'Data waduk cukup diisi di 8.1':['Enter reservoir data only in 8.1','水库数据只需在 8.1 填写','貯水池データの入力は 8.1 だけで完了'],
 'Kartu Keruntuhan bendungan dan Banjir desain bisa mengambil tinggi air, tampungan, luas, dan tinggi bendungan dari sana.':['The Dam breach and Design flood cards can take water depth, storage, area and dam height from there.','溃坝卡片和设计洪水卡片可从中取用水深、库容、水面面积和坝高。','ダム決壊と設計洪水のカードは、水深、貯水量、水面積、堤高をそこから取り込めます。'],
 'HSS cukup dipilih sekali di kartu Hidrograf banjir':['Choose the unit hydrograph once, in the Flood hydrograph card','单位线只需在洪水过程线卡片中选择一次','単位図の選択は洪水ハイドログラフのカードで一度だけ'],

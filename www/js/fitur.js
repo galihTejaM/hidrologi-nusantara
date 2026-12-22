@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-22k',items:[
+ baru:[{id:'2026-12-22l',items:[
+  {i:'check',t:'Nama penyusun dan kualitas PDF cukup diisi di 11.1',p:'Laporan hasil perhitungan lengkap mengikuti isian itu.'}]},
+ {id:'2026-12-22k',items:[
   {i:'check',t:'Data waduk cukup diisi di 8.1',p:'Kartu Keruntuhan bendungan dan Banjir desain bisa mengambil tinggi air, tampungan, luas, dan tinggi bendungan dari sana.'}]},
  {id:'2026-12-22j',items:[
   {i:'wave',t:'HSS cukup dipilih sekali di kartu Hidrograf banjir',p:'Model sub-DAS, sensitivitas, kalibrasi, dan penelusuran waduk mengikuti pilihan itu.'}]},
