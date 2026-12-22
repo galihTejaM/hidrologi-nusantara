@@ -53,17 +53,16 @@ function ringkasan(cur){
 // statistik dan uji kecocokan distribusi, hujan efektif, pola hujan, dan waktu konsentrasi.
 const r1=v=>isFinite(v)?Math.round(v*10)/10:null,r3=v=>isFinite(v)?Math.round(v*1000)/1000:null;
 function detailHasil(){const L=typeof LAST!=='undefined'?LAST:null,RR=typeof R!=='undefined'?R:null;if(!L||!L.uhS||!RR)return null;
- const list=RR.T.map((t,i)=>({t,p:pq(L.met,i)*arfK(0,t),cn:L.CN})).filter(o=>isFinite(o.p)&&TT.includes(+o.t));
+ const list=RR.T.map((t,i)=>({t,p:pq(L.met,i)*arfK(0,t),cn:L.CN})).filter(o=>isFinite(o.p)&&TT.includes(+o.t)),KH=['S','N','I','K'];
  try{const PP=pmpArea()*arfK(1);if(isFinite(PP))list.push({t:'PMF',p:PP,cn:L.CNp||L.CN})}catch(_){}
- const conv=(pe,uh)=>{if(!uh)return [];const n=pe.length+uh.length,q=new Array(n).fill(0);pe.forEach((v,i)=>{for(let k=1;k<uh.length&&i+k<n;k++)q[i+k]+=v*uh[k]});return qbTot(q,L.QB)};
  const potong=q=>{const m=Math.max(...q,0);let e=q.length;while(e>1&&q[e-1]<m*0.005)e--;return q.slice(0,e+1).map(r1)};
  const pk=q=>{let m=-1,t=0;q.forEach((v,j)=>{if(v>m){m=v;t=j}});return [r1(m),t]};
  const vol=q=>r3(q.reduce((a,v)=>a+(v||0),0)*3600/1e6);
  const qT=[],hg={};
- list.forEach(o=>{const Z=hyCalc(o.p,L.Td,L.hy,o.cn,o.t),pe=Z.H.map(h=>h.Pe),S=conv(pe,L.uhS),N=conv(pe,L.uhN),I=conv(pe,L.uhI),K=conv(pe,L.uhK);
+ list.forEach(o=>{const D=sdBanjir(L,o.p,o.t,KH),{S,N,I,K}=D.q;// model yang sama dengan tab 5
   const [qs,ts]=pk(S),[qn,tn]=pk(N),[qi,ti]=pk(I),[qk,tk]=pk(K);
-  qT.push({T:o.t,P:r1(o.p),Pe:r1(Z.Pe),cn:r1(o.cn),S:qs,tS:ts,vS:vol(S),N:qn,tN:tn,vN:vol(N),I:qi,tI:ti,vI:vol(I),K:K.length?qk:null,tK:K.length?tk:null,vK:K.length?vol(K):null});
-  hg[String(o.t)]={S:potong(S),N:potong(N),I:potong(I),K:K.length?potong(K):[]}});
+  qT.push({T:o.t,P:r1(o.p),Pe:r1(D.Pe),cn:r1(o.cn),S:qs,tS:ts,vS:vol(S),N:qn,tN:tn,vN:vol(N),I:qi,tI:ti,vI:vol(I),K:qk,tK:tk,vK:vol(K)});
+  hg[String(o.t)]={S:potong(S),N:potong(N),I:potong(I),K:potong(K)}});
  const am=(RR.am||[]).filter(isFinite),n=am.length,m=n?HM.mean(am):NaN,sd=n>1?HM.sd(am):NaN;
  let ck=null;if(n>3&&sd>0){const s4=am.reduce((a,v)=>a+(v-m)**4,0);ck=n*n*s4/((n-1)*(n-2)*(n-3)*sd**4)}
  let uji=[];try{if(n>=5)uji=gof(am).out.map(x=>({nm:String(x.nm).slice(0,60),dm:r3(x.dm),dc:r3(x.dc),sk:!!x.sk,chi:r3(x.chi),cc:r3(x.cc),c2:x.ok2}))}catch(_){}
@@ -71,7 +70,7 @@ function detailHasil(){const L=typeof LAST!=='undefined'?LAST:null,RR=typeof R!=
  const amc=(document.getElementById('amc')||{}).value||'2';
  return {v:1,dt:1,itV:String(L.itV||'1'),dist:String((typeof ML!=='undefined'&&ML[L.met])||L.met||'').slice(0,60),qT,hg,
   stat:{n,mean:r1(m),sd:r1(sd),cv:r3(sd/m),cs:n>2?r3(HM.skew(am)):null,ck:r3(ck),...ujiData(RR)},uji,
-  efektif:{CN:r1(L.CN),CNe:r1(L.CNe),amc,ia:0.2,Pe:r1(L.Pe),durasi:(L.ord||[]).length||null,pola:String(pola).slice(0,60),Qb:r1(L.Qb||0),arf:(()=>{try{return r3(arfF(100))}catch(_){return null}})(),f113:(()=>{try{return ARF.f113?1:0}catch(_){return null}})()},
+  efektif:{CN:r1(L.CN),CNe:r1(L.CNe),amc,ia:0.2,Pe:r1(L.sd?L.PeSd:L.Pe),durasi:(L.ord||[]).length||null,pola:String(pola).slice(0,60),Qb:r1(L.Qb||0),arf:(()=>{try{return r3(arfF(100))}catch(_){return null}})(),f113:(()=>{try{return ARF.f113?1:0}catch(_){return null}})()},
   tc:{nilai:r3(L.tc),metode:String((typeof TCN!=='undefined'&&TCN[L.tcm])||L.tcm||'').slice(0,40),lagSCS:r3(L.tp),TpS:r3(L.TpS),TpN:r3(L.TpN),TpI:r3(L.TpI),TpK:r3(L.TpK)}}}
 
 // uji data hujan untuk halaman detail: tahun pencilan dan uji pedoman (Modul 1 BTB 2022 Bab 3, SNI 2415:2016)
@@ -308,4 +307,4 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 // ---------- untuk menu pekerjaan ----------
 function menu(cur){if(!cur||!me())return '';return `<button type="button" class="shi mi" data-pbm="1"><i class="mic">${SVG(IC.glob,20)}</i><span class="mtx"><b>${T('Publikasikan hasil')}</b><span>${T('Bagikan ringkasan ke Ruang publikasi')}</span></span></button>`}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-pbm]'))setTimeout(terbitSheet,220)});
-window.HidroPublik={buka,menu,ringkasan,terbitSheet};
+window.HidroPublik={buka,menu,ringkasan,detailHasil,terbitSheet};

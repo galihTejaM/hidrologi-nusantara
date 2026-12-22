@@ -49,9 +49,10 @@ const U='http://127.0.0.1:8790/index.html';
   ring:(f.querySelector('details.frw summary')||{}).textContent||'',buka:!!(f.querySelector('details.frw')||{}).open}});
  cek('satu Qp bertanda "Dipakai" (SCS, acuan SNI bila belum dikalibrasi), tiga pembanding',q.pakai.length===1&&/^SCS/.test(q.pakai[0])&&q.banding===3,q);
  cek('peringatan tc diringkas satu baris dan tertutup',/tc Kirpich hanya untuk DAS kecil/.test(q.ring)&&!q.buka,q);
- await pg.evaluate(()=>{KV.cn=78;KV.hss='N';flowShow(2)});await sleep(600);
- const q2=await pg.evaluate(()=>[...document.querySelectorAll('#flow .frt.frp')].map(e=>e.textContent));
- cek('setelah kalibrasi (langkah 7) yang dipakai = HSS terkalibrasi',q2.length===1&&/Snyder/.test(q2[0])&&/terkalibrasi/.test(q2[0]),q2);
+ const dipakai=()=>pg.evaluate(()=>{flowShow(2);return[...document.querySelectorAll('#flow .frt.frp')].map(e=>e.textContent)});
+ await pg.evaluate(()=>{const u=(i,v)=>{const e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))};u('hssp','N');u('kv1','1 0 5\n2 20 5\n3 30 40\n4 5 90\n5 0 60\n6 0 30')});await sleep(900);
+ await pg.evaluate(()=>{KV.cn=78;KV.kt=1.1;kvShow()});const q1=await dipakai();await pg.evaluate(()=>document.getElementById('kvuse').click());await sleep(900);const q2=await dipakai();
+ cek('hasil kalibrasi disebut terkalibrasi hanya sesudah dipakai (langkah 7)',q1.length===1&&/Snyder/.test(q1[0])&&!/terkalibrasi/.test(q1[0])&&q2.length===1&&/Snyder/.test(q2[0])&&/terkalibrasi/.test(q2[0]),[q1,q2]);
 
  cek('tanpa galat halaman',err.length===0,err);
  console.log(`\n${ok} lulus, ${gagal} gagal`);await br.close();process.exit(gagal?1:0)})();

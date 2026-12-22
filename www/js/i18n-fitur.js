@@ -12,6 +12,8 @@
 'Tab 3: v dan cara menghitung K dan X kini satu tempat dengan parameter DAS lain. Angka hasil tidak berubah.':['Tab 3: v and the way K and X are set now sit with the other catchment parameters. Results do not change.','第 3 步：v 以及 K、X 的确定方法现与其他流域参数放在一起。结果数值不变。','タブ 3：v と K・X の決め方を他の流域パラメータと同じ場所にまとめました。結果の数値は変わりません。'],
 'Kedap air, Cp, dan jenis tanah cukup diisi sekali':['Enter impervious area, Cp and soil type only once','不透水率、Cp 和土壤类型只需填写一次','不浸透率・Cp・土壌種別の入力は一度だけ'],
 'Kartu pembanding mengikuti kartu utamanya. Pekerjaan lama yang nilainya berbeda tidak diubah; ada tombol Samakan.':['Comparison cards follow their main card. Older projects with different values are not changed; use the Match button.','对比卡片跟随其主卡片。旧项目中不同的数值不会被更改，可使用“一致”按钮。','比較カードは元のカードに従います。値が異なる以前のプロジェクトは変更されず、「合わせる」ボタンで統一できます。'],
+'Debit banjir sama di semua kartu':['Same flood discharge on every card','所有卡片的洪水流量一致','洪水流量がすべてのカードで同じに'],
+'Penelusuran waduk, Ruang publikasi, kartu pembanding, dan kalibrasi memakai debit per sub-DAS seperti tab 5.':['Reservoir routing, the publication room, comparison cards and calibration use the per-sub-catchment discharge of tab 5.','水库调洪、发布空间、对比卡片和率定均采用第 5 页的分子流域流量。','貯水池追跡、公開ルーム、比較カード、校正はタブ 5 と同じ小流域ごとの流量を使います。'],
 'Nama penyusun dan kualitas PDF cukup diisi di 11.1':['Enter the author and PDF quality only in 11.1','编写人和 PDF 质量只需在 11.1 填写','作成者と PDF 品質の入力は 11.1 だけで完了'],
 'Laporan hasil perhitungan lengkap mengikuti isian itu.':['The full calculation report follows those entries.','完整计算报告沿用这些内容。','詳細計算報告書はその入力に従います。'],
 'Data waduk cukup diisi di 8.1':['Enter reservoir data only in 8.1','水库数据只需在 8.1 填写','貯水池データの入力は 8.1 だけで完了'],

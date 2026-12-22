@@ -34,11 +34,10 @@ function sjPar(){const v=id=>{const e=$(id);return e?e.value:''},n=id=>{const x=
  return{lama:v('sjlama')==='lama'?'lama':'baru',tipe:v('sjtipe')==='beton'?'beton':'urukan',h:n('sjh'),k:v('sjk')==='kecil'?1:0,pintu:v('sjpintu'),Hw:n('sjHw')||0,Hs:n('sjHs')||0,Hr:n('sjHr')||0,He:n('sjHe')||0,hu:isFinite(n('sjhu'))?n('sjhu'):0.5,hc:n('sjhc')||0}}
 function syarat(P){if(P.tipe==='beton')return TBB[P.lama];if(!isFinite(P.h))return null;return TB[P.lama][kelas(P.h)][P.k]}
 // hidrograf inflow untuk kode banjir, HSS penelusuran waduk (KV.rh), pola hujan, ARF, dan aliran dasar sama dengan tab 5
-function inflow(code,key){const L=LAST;if(!L||!L.uhS)return null;const uh=kvUH(key);let P,cn,T;
- if(/^Q\d+$/.test(code)){const t=+code.slice(1),i=R.T.findIndex(x=>Math.abs(x-t)<1e-9);if(i<0)return null;P=pq(L.met,i)*arfK(0,t);cn=L.CN;T=t}
- else{const fr=code==='PMF'?1:code==='P50'?0.5:0.75,PP=pmpArea()*arfK(1);if(!isFinite(PP))return null;P=fr*PP;cn=L.CNp||L.CN;T='PMF'}
- if(!isFinite(P))return null;if(L.sd&&/^[SNIK]$/.test(key)&&typeof sdQ==='function'){const D=sdQ(L,P,T,[key]);if(D){const qd=D.q[key].qd.concat(new Array(48).fill(0));return{q:qbTot(qd,L.QB),qd,P,sd:1}}}
- const Z=hyCalc(P,L.Td,L.hy,cn,T),pe=Z.H.map(h=>h.Pe),n=pe.length+uh.length+48,q=new Array(n).fill(0);pe.forEach((p,i)=>{for(let k=1;k<uh.length&&i+k<n;k++)q[i+k]+=p*uh[k]});return{q:qbTot(q,L.QB),qd:q,P}}
+function inflow(code,key){const L=LAST;if(!L||!L.uhS)return null;let P,T;
+ if(/^Q\d+$/.test(code)){const t=+code.slice(1),i=R.T.findIndex(x=>Math.abs(x-t)<1e-9);if(i<0)return null;P=pq(L.met,i)*arfK(0,t);T=t}
+ else{const fr=code==='PMF'?1:code==='P50'?0.5:0.75,PP=pmpArea()*arfK(1);if(!isFinite(PP))return null;P=fr*PP;T='PMF'}
+ if(!isFinite(P))return null;const D=sdBanjir(L,P,T,[key]),qd=D.qd[key].concat(new Array(48).fill(0));return{q:qbTot(qd,L.QB),qd,P,sd:D.sd}}
 function banjir(code,key){if(code==='QX'){const a=banjir('Q1000',key),b=banjir('P50',key);if(!a)return b;if(!b)return a;const r=a.qp>=b.qp?a:b;return Object.assign({},r,{pil:r===a?'Q1000':'0,5 PMF'})}
  const I=inflow(code,key);if(!I)return null;const o={code,q:I.q,P:I.P,qp:Math.max(...I.q)};if(typeof RV!=='undefined'&&RV.ok){const r=rvRoute(I.q);o.op=Math.max(...r.O);o.em=Math.max(...r.E)}return o}
 function sjKartu(){const L=typeof LAST!=='undefined'?LAST:null,P=sjPar(),ada=!!$('sjlama');try{rvSetup()}catch(_){}

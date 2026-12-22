@@ -28,10 +28,14 @@ function qMax(q){let m=-1,t=0;q.forEach((v,i)=>{if(v>m){m=v;t=i}});return[m,t]}
 // ===== Uji sensitivitas =====
 // HSS diagram tornado dan model sub-DAS mengikuti kartu Hidrograf banjir; lihat pilihan-hss.js
 const SN={get hss(){return HidroHss.ikut.sn.nilai()},set hss(v){HidroHss.isi('sn',v)}};
-function snCard(){const L=LAST;if(!L||!L.uhS)return '';const p0=uhPar({Td:L.Td,hy:L.hy}),P0=L.P24,cn0=L.CNe,g=(v,d=0)=>isFinite(v)?f(v,d):'-',K=['S','N','I','K'],it='ITB-'+L.itV;
- const run=(o,P,cn)=>{const p=uhPar(Object.assign({Td:L.Td,hy:L.hy},o)),U=uhBuild(p);return K.map(k=>qMax(dfFlood(p,P??P0,cn??cn0,U[k]))[0])};
+// Qp tiap HSS (urutan K) bila parameter HSS/hujan (o), hujan rencana P, atau CN (geser dCN) diubah; modelnya sama dengan tab 5.
+// Model sub-DAS: dCN menggeser CN AMC II tiap sub-DAS. DAS utuh: dCN menggeser CN yang dipakai (AMC III untuk PMF).
+function snRun(L,K){const cnG=(c,d)=>Math.min(Math.max(99,c),Math.max(1,c+d)),rows=L.sd?sbRows():null;return(o,P,dCN)=>{
+ if(L.sd){const R=sdRun(Object.assign({},L.sd.base,o),rows,P??L.P24,L.isPMF?'III':'II',undefined,K,dCN?c=>cnG(c,dCN):null);return K.map(k=>qMax(qbTot(R.q[k].qd,L.QB))[0])}
+ const p=uhPar(Object.assign({Td:L.Td,hy:L.hy},o)),U=uhBuild(p),cn=dCN?cnG(L.CNe,dCN):L.CNe;return K.map(k=>qMax(dfFlood(p,P??L.P24,cn,U[k]))[0])}}
+function snCard(){const L=LAST;if(!L||!L.uhS)return '';const p0=uhPar({Td:L.Td,hy:L.hy}),P0=L.P24,cn0=L.CNe,g=(v,d=0)=>isFinite(v)?f(v,d):'-',K=['S','N','I','K'],it='ITB-'+L.itV,run=snRun(L,K);
  const base=run({});const ci=(()=>{if(L.isPMF||typeof ciBoot!=='function')return null;try{const d=$('#iM').value,i=+$('#iT').value,S=ciBoot(d),k=arfK(0,R.T[i]);return[ciPct(S[i],.05)*k,ciPct(S[i],.95)*k]}catch(_){return null}})();
- const C=[['Curve Number (CN ± 5)',run({},null,Math.max(1,cn0-5)),run({},null,Math.min(99,cn0+5)),`CN ${g(cn0-5)}`,`CN ${g(Math.min(99,cn0+5))}`],
+ const C=[['Curve Number (CN ± 5)',run({},null,-5),run({},null,5),...(L.sd?['CN − 5','CN + 5']:[`CN ${g(cn0-5)}`,`CN ${g(Math.min(99,cn0+5))}`])],
   ['Waktu respons (tc, Ct, TL, tg) ± 20%',run({tMul:0.8}),run({tMul:1.2}),'× 0,8','× 1,2'],
   ['Koefisien puncak Cp Snyder dan ITB ± 20%',run({Cp:p0.Cp*0.8,iCp:p0.iCp*0.8}),run({Cp:p0.Cp*1.2,iCp:p0.iCp*1.2}),'× 0,8','× 1,2'],
   ['α Nakayasu (1,5 dan 3)',run({kA:1.5}),run({kA:3}),'α 1,5','α 3'],
@@ -200,9 +204,11 @@ function sdUH(p,tcx){const k=JSON.stringify(Object.assign({},p,{Td:0,hy:'',Qb0:0
 function sdAktif(){try{if(typeof PG==='undefined'||!PG.polys)return false;return PG.polys.filter(p=>p.on!==false&&p.area>0).length>=2}catch(_){return false}}
 // cn0: 'II' = AMC II (kala ulang), 'III' = AMC III (PMF; ikut pilihan #iPa sama dengan CN DAS); 'I' = AMC I dan 'III!' = AMC III paksa (Skenario otomatis)
 // ubahCN (opsional, kepekaan.js) = fungsi pengubah CN AMC II tiap sub-DAS untuk hujan efektif saja; HSS tetap dari CN asli
-function sdRun(base,rows,P,amc,T,keys,ubahCN){const on=rows.filter(r=>r.on&&r.A>0);if(on.length<2)return null;const Qb=base.Qb0||0,tcx=base.tcm==='kerby'||base.tcm==='vel'?tcPar():null;
- const S0=SB.S0>0?SB.S0:base.S;let At=0,PeA=0,n=0;const sub=on.map(r=>{const p=sbPar(base,r),U=sdUH(p,tcx),c2=ubahCN?ubahCN(r.CN):r.CN,cn=amc==='I'?cn1(c2):amc==='III!'?cn3(c2):amc==='III'?sbCnPmf(c2):c2,Z=hyCalc(P,base.Td,base.hy,cn,T),pe=Z.H.map(h=>h.Pe);At+=r.A;PeA+=Z.Pe*r.A;
-  const m=Math.max(...keys.map(k=>U[k].length));n=Math.max(n,pe.length+m+2);return{r,p,U,cn,pe,Pe:Z.Pe}});
+// o (opsional) untuk metode lain pada model yang sama: o.P = hujan jam-jaman teramati, o.pe(P jam-jaman, CN) = hujan efektif selain SCS-CN,
+//  o.uh(p, U) = {kunci: ordinat HSS} selain bawaan uhBuild (p = parameter sub-DAS, U = hasil uhBuild)
+function sdRun(base,rows,P,amc,T,keys,ubahCN,o){const on=rows.filter(r=>r.on&&r.A>0);if(on.length<2)return null;const Qb=base.Qb0||0,tcx=base.tcm==='kerby'||base.tcm==='vel'?tcPar():null;
+ const S0=SB.S0>0?SB.S0:base.S;let At=0,PeA=0,n=0;const sub=on.map(r=>{const p=sbPar(base,r),U0=sdUH(p,tcx),U=o&&o.uh?o.uh(p,U0):U0,c2=ubahCN?ubahCN(r.CN,r):r.CN,cn=amc==='I'?cn1(c2):amc==='III!'?cn3(c2):amc==='III'?sbCnPmf(c2):c2,Z=o&&o.P?null:hyCalc(P,base.Td,base.hy,cn,T),pe=o&&o.pe?o.pe(o.P||Z.H.map(h=>h.P),cn):Z.H.map(h=>h.Pe),Pe=o&&o.pe?pe.reduce((a,v)=>a+v,0):Z.Pe;At+=r.A;PeA+=Pe*r.A;
+  const m=Math.max(...keys.map(k=>U[k].length));n=Math.max(n,pe.length+m+2);return{r,p,U,cn,pe,Pe}});
  const out={};keys.forEach(k=>{const loc=sub.map(o=>{const u=o.U[k],q=new Array(n).fill(0);o.pe.forEach((v,i)=>{for(let j=1;j<u.length&&i+j<n;j++)q[i+j]+=v*u[j]});return q});
   const KX=sub.map((o,i)=>sbAlur(o.r,Math.max(...loc[i]),Qb,S0));
   const N=n+Math.ceil(6*Math.max(0,...KX.map(x=>x.Kt)))+6,tot=new Array(N).fill(0),det=[];
@@ -216,7 +222,15 @@ function sdDesain(L){SDBEDA=null;if(!L||!sdAktif())return null;const rows=sbRows
  const base=uhPar({Td:L.Td,hy:L.hy,Qb:0});base.Qb0=L.Qb||0;const R=sdRun(base,rows,L.P24,L.isPMF?'III':'II',undefined,['S','N','I','K']);if(!R)return null;
  const cns=R.sub.map(o=>o.cn);return Object.assign(R,{v:SB.v,m:SB.m,cnMin:Math.min(...cns),cnMax:Math.max(...cns),cnPeta:HidroCnSub.pakai()==='das'||rows.filter(r=>r.on&&r.A>0).every(r=>r.cnEd||r.cnSrc==='peta'),base})}
 // debit puncak semua kala ulang (qAll) dan inflow waduk memakai model yang sama
-function sdQ(L,P,T,keys){if(!L||!L.sd)return null;return sdRun(L.sd.base,sbRows(),P,T==='PMF'?'III':'II',T,keys||['S','N','I','K'])}
+function sdQ(L,P,T,keys,o){if(!L||!L.sd)return null;return sdRun(L.sd.base,sbRows(),P,T==='PMF'?'III':'II',T,keys||['S','N','I','K'],null,o)}
+// Hidrograf banjir hujan P (mm) kala ulang T dengan model yang sama dengan tab 5: sub-DAS bila dipakai, selain itu DAS utuh.
+// Dipakai penelusuran waduk, banjir desain bendungan, Ruang publikasi, dan kartu pembanding, supaya debitnya tidak pernah berbeda model.
+// Hasil: q = debit total (dengan aliran dasar), qd = limpasan langsung, keduanya per kunci HSS; Pe = hujan efektif rata-rata DAS (mm)
+function sdBanjir(L,P,T,keys,o){const D=sdQ(L,P,T,keys,o),q={},qd={};let Pe;
+ if(D){Pe=D.Pe;keys.forEach(k=>qd[k]=D.q[k].qd)}
+ else{const Z=hyCalc(P,L.Td,L.hy,T==='PMF'?L.CNp||L.CN:L.CN,T),pe=o&&o.pe?o.pe(Z.H.map(h=>h.P)):Z.H.map(h=>h.Pe),B={S:L.uhS,N:L.uhN,I:L.uhI,K:L.uhK,tc:L.tc},U=o&&o.uh?o.uh(uhPar(),B):B;Pe=pe.reduce((a,v)=>a+v,0);
+  keys.forEach(k=>{const u=U[k],n=pe.length+u.length,a=qd[k]=new Array(n).fill(0);pe.forEach((v,i)=>{for(let j=1;j<u.length&&i+j<n;j++)a[i+j]+=v*u[j]})})}
+ keys.forEach(k=>q[k]=qbTot(qd[k],L.QB));return{q,qd,Pe,sd:D?1:0}}
 (function(){if(typeof window.pgRender==='function'){const a=window.pgRender;window.pgRender=function(){const r=a.apply(this,arguments);sdUlang();return r}}sdUlang()})();
 (function(){const o=document.getElementById('out');if(!o)return;const h=document.createElement('input');h.type='hidden';h.id='sbcned';h.value='{}';(document.getElementById('p11')||o.parentNode).prepend(h);if(!document.getElementById('snbox')){const t=document.getElementById('p11');if(t)t.insertAdjacentHTML('afterbegin',`<div class="card" id="snbox"></div><div class="card" id="sbbox"></div>`);else o.insertAdjacentHTML('afterend',`<div class="card" id="snbox"></div><div class="card" id="sbbox"></div>`)}sbRe();
  new MutationObserver(()=>sbRe()).observe(o,{childList:true})})();

@@ -1,6 +1,7 @@
 // Uji isian yang mengikuti kartu lain: kedap air dan Cp pasangan 2 mengikuti 3.3 dan 5.1, tanah dan Se kartu pembanding hujan
 // efektif mengikuti pasangan 2. Pekerjaan lama yang nilainya berbeda tetap memakai nilai lamanya sampai tombol Samakan ditekan.
 // Metode distribusi dan kappa hanya diisi di kartu Pemilihan metode (4.5); selang kepercayaan dan kurva GPM vs stasiun mengikuti.
+// Angka pasangan 2 dihitung per sub-DAS sejak 22 Des 2026 (dulu DAS utuh 882,7); acuan terpisahnya di uji_debit_sama.
 // Siapkan: npx http-server www -p 8790 -s   lalu: node tools/uji/uji_ikut_isian.js
 const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{gagal++;console.log('  ✗',n,info===undefined?'':JSON.stringify(info).slice(0,900))}};
@@ -24,11 +25,11 @@ const dekat=(a,b,t=0.05)=>Math.abs(a-b)<=t,HP={viewport:{width:360,height:780},i
  const samakan=async(pg,k)=>{await pg.evaluate(k=>{document.querySelector(`[data-samakan="${k}"]`).click()},k);await sleep(600)};
 
  const baru=(async()=>{const pg=await buka();const a=await pg.evaluate(()=>st());
-  cek('bawaan Way Apu: pasangan 1 518,9, pasangan 2 882,7 m³/s, tanpa isian ganda',dekat(a.q1,518.94)&&dekat(a.q2,882.7)&&a.isian===0&&a.kabar==='',a);
+  cek('bawaan Way Apu: pasangan 1 518,9, pasangan 2 710,9 m³/s, tanpa isian ganda',dekat(a.q1,518.94)&&dekat(a.q2,710.8968)&&a.isian===0&&a.kabar==='',a);
   const b=await pg.evaluate(async()=>{await ubah('iImp','20');return st()});
-  cek('kedap air 20% di 3.3 dipakai kedua pasangan',b.imp===20&&b.pmimp==='20'&&dekat(b.q1,667.9)&&dekat(b.q2,1000.6236)&&b.kabar==='',b);
+  cek('kedap air 20% di 3.3 dipakai kedua pasangan',b.imp===20&&b.pmimp==='20'&&dekat(b.q1,667.9)&&dekat(b.q2,809.318)&&b.kabar==='',b);
   const c=await pg.evaluate(async()=>{await ubah('iImp','0');await ubah('iCp','0.7');return st()});
-  cek('Cp 0,7 di 5.1 dipakai pasangan 2',c.cp===.7&&c.pmcp==='0.7'&&dekat(c.q2,1028.8515)&&c.kabar==='',c);
+  cek('Cp 0,7 di 5.1 dipakai pasangan 2',c.cp===.7&&c.pmcp==='0.7'&&dekat(c.q2,754.3838)&&c.kabar==='',c);
   const d=await pg.evaluate(async()=>{await ubah('khm','ga');await ubah('pmsoil','liat');await ubah('pmse','0.5');return st()});
   cek('jenis tanah dan Se kartu pembanding hujan efektif mengikuti pasangan 2',d.kh.join()==='liat,0.5'&&d.kabar==='',d);
   await pg.evaluate(()=>HidroProyek.save());await pg.ulang();const e=await pg.evaluate(()=>st());
@@ -39,7 +40,7 @@ const dekat=(a,b,t=0.05)=>Math.abs(a-b)<=t,HP={viewport:{width:360,height:780},i
  const lama=(async()=>{const pg=await buka();await pg.evaluate(async()=>{await ubah('khm','ga')});
   await pg.lama({'#iImp':'20','#pmimp':'0','#iCp':'0.7','#pmcp':'0.6','#khm':'ga','#khsoil':'liat','#khse':'0.5'});
   const a=await pg.evaluate(()=>st());
-  cek('pekerjaan lama yang berbeda: angka pasangan 2 tetap 882,7 dan bedanya ditampilkan',dekat(a.q2,882.7)&&dekat(a.q1,667.9)&&a.pmimp==='0'&&a.pmcp==='0.6'&&a.kh.join()==='liat,0.5'&&a.kabar==='pmbox,khbox',a);
+  cek('pekerjaan lama yang berbeda: angka pasangan 2 tetap 710,9 dan bedanya ditampilkan',dekat(a.q2,710.8968)&&dekat(a.q1,667.9)&&a.pmimp==='0'&&a.pmcp==='0.6'&&a.kh.join()==='liat,0.5'&&a.kabar==='pmbox,khbox',a);
   await pg.evaluate(()=>HidroProyek.save());await pg.ulang();const b=await pg.evaluate(()=>st());
   cek('disimpan dan dibuka lagi: nilai lama tetap',b.q2===a.q2&&b.kabar===a.kabar&&b.kh.join()===a.kh.join(),b);
   await samakan(pg,'pm');await samakan(pg,'kh');const c=await pg.evaluate(()=>st());
