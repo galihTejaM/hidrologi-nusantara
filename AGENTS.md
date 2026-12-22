@@ -41,7 +41,7 @@ www/                 aplikasi web (satu sumber APK + website)
                      i18n.js (T(), ISTILAH), i18n-dom.js (penerjemah DOM bab analisa), i18n-*.js (kamus per modul),
                      fitur.js (slide Pembaruan fitur), kenal.js (pengenalan), ui.js, tema.js, indikator.js, ringkas.js,
                      tabel.js, alat-grafik.js, globe.js (Peta DAS 2D/3D MapLibre), delineasi.js (batas DAS otomatis D8), profil-sungai.js (elevasi outlet + garis profil halus),
-                     cn-otomatis.js, cn-kartu.js (kartu 3.2 Nilai CN: sumber lalu pemakaian), alur-kartu.js (v dan cara K, X penelusuran sub-DAS di kartu 3.3), giuh.js, gama.js, sni2415.js, bendungan.js, musim.js, hec-hms.js, hms-mesin.js
+                     cn-otomatis.js, cn-kartu.js (kartu 3.2 Nilai CN: sumber lalu pemakaian), ikut-isian.js (nilai yang mengikuti kartu lain, tombol Samakan), alur-kartu.js (v dan cara K, X penelusuran sub-DAS di kartu 3.3), giuh.js, gama.js, sni2415.js, bendungan.js, musim.js, hec-hms.js, hms-mesin.js
                      (mesin cara HEC-HMS, tanpa DOM), pembanding.js, skenario.js, statistik-lanjutan.js, cek-hidrograf.js,
                      excel-analisa.js (Excel berumus hidup), asisten*.js + ai-melayang.js + pemandu.js (Asisten AI),
                      cuaca.js, updater.js (cek version.json), firebase-config.js (kunci publik Firebase/App Check)
@@ -96,7 +96,7 @@ giliran edit 5 menit) + `data/isi`, `berkas/*`, `pesan/*`; `undangan/{KODE}`; `p
 npm ci                                   # dependensi Capacitor
 npx http-server www -p 8790 -s           # server lokal (atau: python3 -m http.server 8790 -d www)
 node tools/uji/uji_<nama>.js             # satu uji (Playwright, butuh server di 8790)
-npm test                                 # pagar uji: 22 uji angka/rumus (wajib lulus)
+npm test                                 # pagar uji: 23 uji angka/rumus (wajib lulus)
 npm run audit:1                          # audit 4 tingkat: audit:1 Cepat … audit:4 Penuh (lihat di bawah)
 npm run audit:pasang                     # sekali per mesin: alat audit tambahan (axe-core, emulator Firebase) di luar repositori
 node tools/uji/uji_rumus_lanjut.js       # rumus vs acuan independen (334 cek)
@@ -107,7 +107,7 @@ npx -y firebase-tools@latest emulators:start --only firestore,auth --project dem
 npm run bangun:cek                       # kelengkapan komputer untuk build dan uji lokal
 npm run bangun:apk                       # APK release lokal tanpa GitHub Actions → bangun-lokal/ (lihat di bawah)
 ```
-- **Pagar uji `npm test`** (`tools/uji/jalankan_uji.js`): menyalakan server `www/` sendiri lalu menjalankan 22 uji angka dan rumus tanpa akun
+- **Pagar uji `npm test`** (`tools/uji/jalankan_uji.js`): menyalakan server `www/` sendiri lalu menjalankan 23 uji angka dan rumus tanpa akun
   dan internet (±7 menit); juga otomatis di GitHub Actions (`.github/workflows/uji.yml`) pada setiap push dan PR. Wajib lulus sebelum digabung.
   Satu uji saja: `npm test -- uji_angka_kunci`. `tools/uji/uji_angka_kunci.js` mencocokkan 58 besaran × 4 kondisi data contoh Way Apu dengan
   `tools/uji/acuan/angka-kunci.json` (toleransi relatif 1e-9); acuan hanya diperbarui (`--perbarui`) bila rumus sengaja diubah dengan persetujuan pengguna.

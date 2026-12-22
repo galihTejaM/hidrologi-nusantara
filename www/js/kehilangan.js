@@ -11,7 +11,9 @@ const $=id=>document.getElementById(id),fx=(v,d=1)=>isFinite(v)?f(v,d):'-';
 const TANAH=[['pasir','Pasir',.417,4.95,11.78],['lpasir','Pasir berlempung',.401,6.13,2.99],['lbp','Lempung berpasir',.412,11.01,1.09],['lempung','Lempung',.434,8.89,.34],
  ['ldebu','Lempung berdebu',.486,16.68,.65],['llp','Lempung liat berpasir',.330,21.85,.15],['ll','Lempung liat',.309,20.88,.10],['lld','Lempung liat berdebu',.432,27.30,.10],
  ['lip','Liat berpasir',.321,23.90,.06],['lid','Liat berdebu',.423,29.22,.05],['liat','Liat',.385,31.63,.03]];
-const ST={m:'phi',phi:5,f0:50,fc:10,k:2,soil:'lempung',se:.3};
+// tanah dan Se Green-Ampt mengikuti kartu Dua pasangan metode (tab 5); lihat ikut-isian.js
+const sumber=()=>window.HidroPasangan?HidroPasangan.tanah():{soil:'lempung',se:.3},SOIL=HidroIkut.ikut(()=>sumber().soil),SE=HidroIkut.ikut(()=>sumber().se);
+const ST={m:'phi',phi:5,f0:50,fc:10,k:2,get soil(){return SOIL.nilai()},set soil(v){SOIL.isi(v)},get se(){return SE.nilai()},set se(v){SE.isi(v)}};
 function peMetode(P,o){const n=P.length;
  if(o.m==='phi')return P.map(p=>Math.max(0,p-o.phi));
  if(o.m==='horton'){const cap=j=>o.fc+(o.f0-o.fc)/o.k*(Math.exp(-o.k*(j-1))-Math.exp(-o.k*j));return P.map((p,i)=>Math.max(0,p-Math.min(p,cap(i+1))))}
@@ -24,7 +26,9 @@ function isian(){const fl=(id,lab,v,u,h)=>`<div class="fld"><label for="${id}">$
  if(ST.m==='phi')return fl('khphi','Indeks φ',ST.phi,'mm/jam','kehilangan tetap tiap jam');
  if(ST.m==='horton')return fl('khf0','f0 kapasitas awal',ST.f0,'mm/jam','')+fl('khfc','fc kapasitas akhir',ST.fc,'mm/jam','')+fl('khk','k peluruhan',ST.k,'1/jam','');
  const s=TANAH.find(t=>t[0]===ST.soil)||TANAH[3];
- return `<div class="fld"><label for="khsoil">Jenis tanah</label><select id="khsoil">${TANAH.map(t=>`<option value="${t[0]}"${t[0]===ST.soil?' selected':''}>${t[1]}</option>`).join('')}</select><small>K ${fx(s[4]*10,1)} mm/jam · ψ ${fx(s[3]*10,0)} mm · θe ${fx(s[2],3)}</small></div>`+fl('khse','Kejenuhan awal Se (0–1)',ST.se,'','0 = kering, 1 = jenuh')}
+ const nm=k=>(TANAH.find(t=>t[0]===k)||TANAH[3])[1],no=noJ(2,'Dua pasangan metode','5.6'),A=sumber();
+ return HidroIkut.fld('khsoil','Jenis tanah',nm(ST.soil),ST.soil,'2|pmbox',no,`K ${fx(s[4]*10,1)} mm/jam · ψ ${fx(s[3]*10,0)} mm · θe ${fx(s[2],3)}`)+HidroIkut.fld('khse','Kejenuhan awal Se',fx(ST.se,2),ST.se,'2|pmbox',no,'0 = kering, 1 = jenuh')
+  +HidroIkut.kabar([...(SOIL.beda()?[['Jenis tanah',nm(ST.soil),nm(A.soil)]]:[]),...(SE.beda()?[['Kejenuhan awal Se',fx(ST.se,2),fx(A.se,2)]]:[])],'kh')}
 function kartu(){const L=typeof LAST!=='undefined'?LAST:null;if(!L||!L.uhS||!L.ord)return '';
  const P=L.ord,peS=L.pe||[],peM=peMetode(P,ST),sP=P.reduce((a,b)=>a+b,0),sS=peS.reduce((a,b)=>a+b,0),sM=peM.reduce((a,b)=>a+b,0),Qb=L.Qb||0;
  const U=[['SCS',L.uhS,L.mS],['Snyder',L.uhN,L.mN],['ITB-'+L.itV,L.uhI,L.mI],['Nakayasu',L.uhK,L.mK]],nmM={phi:'Indeks φ',horton:'Horton',ga:'Green-Ampt'}[ST.m];
@@ -44,7 +48,9 @@ document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#kh
 document.addEventListener('change',e=>{const id=e.target.id;if(!/^kh/.test(id))return;const v=e.target.value;
  if(id==='khm')ST.m=['phi','horton','ga'].includes(v)?v:'phi';else if(id==='khsoil')ST.soil=v;else if(id==='khphi')ST.phi=Math.max(0,num(v,ST.phi));else if(id==='khf0')ST.f0=Math.max(0,num(v,ST.f0));
  else if(id==='khfc')ST.fc=Math.max(0,num(v,ST.fc));else if(id==='khk')ST.k=Math.max(1e-6,num(v,ST.k));else if(id==='khse')ST.se=Math.min(1,Math.max(0,num(v,ST.se)));re()});
-const asli=window.calc;if(typeof asli==='function')window.calc=function(){const r=asli.apply(this,arguments);nanti();return r};
-window.HidroKehilangan={peMetode,qp,phiSetara,TANAH,ST};
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-samakan="kh"]')){SOIL.sendiri=SE.sendiri=null;re()}});
+const selaras=()=>[['khsoil','soil'],['khse','se']].forEach(([i,k])=>{const e=$(i);if(e)e.value=ST[k]});
+const asli=window.calc;if(typeof asli==='function')window.calc=function(){const r=asli.apply(this,arguments);selaras();nanti();return r};
+window.HidroKehilangan={gambar:()=>{selaras();nanti()},peMetode,qp,phiSetara,TANAH,ST};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',nanti);else nanti();
 })();
