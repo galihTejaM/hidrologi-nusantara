@@ -25,6 +25,7 @@ const PAGAR=[
  'uji_keruntuhan',         // keruntuhan bendungan vs HEC TD-39, Wahl (2004), dan solusi analitik
  'uji_kepekaan',           // kepekaan CN dan lag: dasar = Qp tab 5, skenario = tab 5 dengan isian diubah, hitungan terpisah
  'uji_pembanding',         // mesin cara HEC-HMS vs HEC-HMS asli
+ 'uji_keterangan_rujukan', // rujukan tab/kartu benar, penjelasan tidak berulang, tanda Pembanding, 4 bahasa
  'uji_versi_capacitor',    // core, android, cli satu versi dan tidak di bawah versi yang menutup CVE-2026-103922
 ];
 const MIME={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.mjs':'application/javascript; charset=utf-8',

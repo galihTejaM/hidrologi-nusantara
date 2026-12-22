@@ -1,6 +1,6 @@
 // (berkas analisa_51_kepekaan: kartu Kepekaan hidrograf terhadap CN dan lag di tab 5, Des 2026)
 Kepekaan hidrograf terhadap CN dan lag	Hydrograph sensitivity to CN and lag	过程线对 CN 与滞时的敏感性	CN とラグに対するハイドログラフの感度
-Sembilan skenario: garis dasar, CN ±#%, lag ±#%, dan kombinasinya. Hasil tab # tidak berubah.	Nine scenarios: baseline, CN ±#%, lag ±#%, and their combinations. Tab # results do not change.	九种情景：基准、CN ±#%、滞时 ±#% 及其组合。第 # 步的结果不变。	9 つのシナリオ：基準、CN ±#%、ラグ ±#%、およびその組合せ。タブ # の結果は変わりません。
+Sembilan skenario: garis dasar, CN ±#%, lag ±#%, dan kombinasinya.	Nine scenarios: baseline, CN ±#%, lag ±#%, and their combinations.	九种情景：基准、CN ±#%、滞时 ±#% 及其组合。	9 つのシナリオ：基準、CN ±#%、ラグ ±#%、およびその組合せ。
 Hidrograf tab # belum dapat dihitung.	The tab # hydrograph cannot be computed yet.	第 # 步的过程线尚无法计算。	タブ # のハイドログラフはまだ計算できません。
 Belum ada limpasan langsung pada hujan rencana ini, jadi kepekaan tidak dapat dinilai.	This design rainfall produces no direct runoff, so sensitivity cannot be assessed.	该设计降雨未产生直接径流，无法评价敏感性。	この計画降雨では直接流出が生じないため、感度を評価できません。
 Qp garis dasar	Baseline Qp	基准 Qp	基準の Qp

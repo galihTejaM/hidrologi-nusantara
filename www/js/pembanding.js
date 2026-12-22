@@ -103,7 +103,7 @@ function bagB(T,Q){const Ts=(typeof R!=='undefined'&&R.T?R.T:[]).map(t=>`<option
  <small>Hujan/debit: kala ulang lalu nilai (jam puncak boleh di kolom ketiga). Hidrograf: waktu (jam, atau tanggal dan jam) lalu debit; tabel HEC-HMS bisa ditempel langsung.</small></div>
  <div class="mt"><label class="btn sg">Unggah CSV/XLSX<input type="file" id="pbfile" accept=".csv,.txt,.tsv,.xlsx,.xls" hidden></label> <button type="button" class="btn" id="pbadd">Tambahkan</button>${contohWa()?' <button type="button" class="btn sg" id="pbcontoh">Isi contoh Excel HEC-HMS Way Apu</button>':''} <span class="sm" id="pbst" role="status"></span></div></details>`}
 function kartu(){const L=typeof LAST!=='undefined'?LAST:null;if(!L||!L.uhS)return '';const T=tol(),Q=qA();
- return `<h2>Pembanding software lain</h2><div class="sub">Hasil aplikasi dibandingkan berdampingan dengan cara HEC-HMS atau hasil software lain. Angka aplikasi tidak berubah.</div>
+ return `<h2>Pembanding software lain</h2><span class="tgb">Pembanding</span><div class="sub">Hasil aplikasi dibandingkan berdampingan dengan cara HEC-HMS atau hasil software lain.</div>
  <h3 class="mt">A. Cara HEC-HMS (data awal sama)</h3>
  <div class="g"><div class="fld"><label for="pbtr">Transform (HSS)</label><select id="pbtr"><option value="S">SCS</option><option value="N">Snyder</option></select></div>
  <div class="fld"><label for="pbdt">Langkah waktu Δt</label><select id="pbdt"><option value="auto">Otomatis</option>${[60,30,15,10,5].map(m=>`<option value="${m}">${m} menit</option>`).join('')}</select></div></div>

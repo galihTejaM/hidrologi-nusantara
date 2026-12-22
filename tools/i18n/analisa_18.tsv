@@ -124,7 +124,7 @@ Uji titik perubahan perlu minimal # tahun data.	Change-point tests need at least
 ), Var(S) = [n(n − #)(2n + #) − Σ t(t − #)(2t + #)]/#, Z = (S ∓ #)/√Var(S). Jumlah kelas histogram k = # + # log n (Sturges). Pettitt: U	), Var(S) = [n(n − #)(2n + #) − Σ t(t − #)(2t + #)]/#, Z = (S ∓ #)/√Var(S). Number of histogram classes k = # + # log n (Sturges). Pettitt: U	), Var(S) = [n(n − #)(2n + #) − Σ t(t − #)(2t + #)]/#, Z = (S ∓ #)/√Var(S)。直方图分组数 k = # + # log n（Sturges）。Pettitt：U	), Var(S) = [n(n − #)(2n + #) − Σ t(t − #)(2t + #)]/#, Z = (S ∓ #)/√Var(S)。ヒストグラムの階級数 k = # + # log n（スタージェス）。Pettitt：U
 (Alexandersson, #); nilai kritis dari # simulasi deret normal acak.	(Alexandersson, #); critical value from # simulations of random normal series.	（Alexandersson, #）；临界值来自 # 次随机正态序列模拟。	（Alexandersson, #）。臨界値は正規乱数系列 # 回のシミュレーションから。
 Pembanding hujan efektif: indeks φ, Horton, Green-Ampt	Effective rainfall comparison: φ index, Horton, Green-Ampt	有效降雨对比：φ 指数、Horton、Green-Ampt	有効雨量の比較：φ インデックス、Horton、Green-Ampt
-Hujan jam-jaman dan HSS sama dengan hasil utama (SCS-CN). Kartu ini hanya pembanding; hasil utama tidak berubah.	Hourly rainfall and unit hydrographs are the same as the main result (SCS-CN). This card is for comparison only; the main result does not change.	逐时降雨和单位线与主结果（SCS-CN）相同。本卡片仅供对比，主结果不变。	時間雨量と単位図は主結果（SCS-CN）と同じです。このカードは比較用で、主結果は変わりません。
+Hujan jam-jaman dan HSS sama dengan hasil utama (SCS-CN).	Hourly rainfall and unit hydrographs are the same as the main result (SCS-CN).	逐时降雨和单位线与主结果（SCS-CN）相同。	時間雨量と単位図は主結果（SCS-CN）と同じです。
 Metode kehilangan	Loss method	损失方法	損失の方法
 Indeks φ (phi)	φ index (phi)	φ 指数 (phi)	φ インデックス (phi)
 Indeks φ	φ index	φ 指数	φ インデックス

@@ -12,7 +12,7 @@ let TK=[];// titik hilir: teks isian apa adanya, disimpan di #krbdata (JSON)
 const bersih=o=>{const r={};KOL.forEach(([k])=>r[k]=String((o&&o[k])??'').slice(0,40));return r};
 const inp=(id,lab,ph,sm)=>`<div class="fld"><label for="${id}">${lab}</label><input id="${id}" type="number" step="any" min="0" inputmode="decimal" placeholder="${ph}">${sm?`<small>${sm}</small>`:''}</div>`;
 const sel=(id,lab,O)=>`<div class="fld"><label for="${id}">${lab}</label><select id="${id}">${O.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></div>`;
-function kerangka(){return `<h2>Keruntuhan bendungan</h2><div class="sub">Perkiraan debit bobol bendungan urugan dan penelusurannya ke hilir, untuk penapisan awal. Hasil banjir rencana tidak berubah.</div>
+function kerangka(){return `<h2>Keruntuhan bendungan</h2><div class="sub">Perkiraan debit bobol bendungan urugan dan penelusurannya ke hilir, untuk penapisan awal.</div>
  <div class="g">${sel('krbmode','Mode bobol',[['limpas','Limpas di atas puncak (overtopping)'],['piping','Rembesan (piping)']])}
  ${inp('krbhw','Tinggi air di atas dasar bukaan hw (m)','mis. 20')}${inp('krbv','Volume tampungan saat runtuh Vw (juta m³)','mis. 5')}
  ${sel('krbmat','Bahan timbunan',[['tanah','Tanah homogen, mudah tererosi'],['inti','Berinti kedap air atau urugan batu']])}</div>
