@@ -218,6 +218,7 @@ tabel + interpretasi, akhiri dengan kesimpulan kualitas analisa yang mengikuti h
 - Snapshot semua input/select di `main`; kunci = `#id` atau `idBagian|data-…`. **Selalu beri id tetap** pada isian baru; jangan ganti/pindahkan id lama.
 - Status kompleks simpan di `<input type="hidden">` berisi JSON (pola `#pbdata`, `#skdata`); chip/checkbox pembantu tanpa id agar tidak tersimpan dobel.
 - Selama pulihkan, gambar ulang ditahan oleh `tahan.js`. **Jangan tahan `render()`/`calc()` saat boot** (kartu sub-DAS hilang).
+- Nilai yang bisa "diketik atau ikut otomatis" (mis. CN sub-DAS) wajib mencatat asalnya di isian tersimpan (`#sbcned`): peristiwa `change` saat pekerjaan dibuka tidak berarti diketik pengguna (`HidroProyek.memulihkan()`).
 - Uji simpan-pulihkan: `tools/uji/uji_pilihan_tersimpan.js`; lintas versi = sajikan `www` versi lama (`git archive`) lalu baru di origin sama via `page.route`.
 
 **Terjemahan**

@@ -123,7 +123,26 @@ function muskingum(I,K,X,dt){if(!(K>0))return I.slice();const n=Math.max(1,Math.
 // baris sub-DAS (dipakai tabel 6.x, hidrograf desain tab 5, HEC-HMS). Dibuat ulang bila batas/sungai/DEM/outlet berubah.
 // CN baris yang belum diubah pengguna selalu mengikuti CN sub-DAS terbaru dari analisis tutupan lahan.
 function sbRows(){const sig=PG.polys.map(p=>p.name+p.on).join('|')+'#'+(PG.rivers?PG.rivers.length:0)+(PG.dem?'d':'')+(PG.outlet||'');if(!SB.rows||SB.sig!==sig){SB.rows=sbDefault();SB.sig=sig}
- const c0=+(($('#iCN')||{}).value);SB.rows.forEach(r=>{if(r.cnEd)return;const v=sbCnOf(r.nm),w=v!=null?v:c0;if(isFinite(w)&&w>0)r.CN=+w.toFixed(1);r.cnSrc=v!=null?'peta':'DAS'});sbIkutDas();return SB.rows}
+ const c0=+(($('#iCN')||{}).value),pulih=HidroCnSub.pulih();SB.rows.forEach((r,i)=>{const v=sbCnOf(r.nm),w=v!=null?v:c0,ot=isFinite(w)&&w>0?+w.toFixed(1):NaN,m=HidroCnSub.muat[i];r.cnSrc=v!=null?'peta':'DAS';
+  if(pulih&&m&&!r.cnEd){r.cnEd=true;r.cnLama=m==='l'}if(r.cnEd&&r.cnLama&&r.CN===ot)r.cnEd=r.cnLama=false;if(!r.cnEd&&ot>0)r.CN=ot});HidroCnSub.catat();sbIkutDas();return SB.rows}
+// CN sub-DAS yang tidak lagi mengikuti CN peta / CN DAS. r.cnEd = nilai baris dipertahankan; r.cnLama = isian tersimpan yang tidak tercatat di #sbcned
+// (disimpan versi lama), jadi tidak diketahui apakah diketik pengguna: angkanya tidak diubah, pengguna yang memilih (Samakan / Pertahankan).
+// #sbcned (JSON {nomor baris: 't' diketik | 'l' lama}) ikut tersimpan bersama pekerjaan. Tanpa catatan ini, mengisi ulang tabel saat
+// pekerjaan dibuka tidak bisa dibedakan dari ketikan pengguna.
+const HidroCnSub={muat:{},
+ pulih(){const P=window.HidroProyek;return !!(P&&P.memulihkan&&P.memulihkan())},
+ catat(){const el=document.getElementById('sbcned');if(!el||!SB.rows||HidroCnSub.pulih())return;const o={};SB.rows.forEach((r,i)=>{if(r.cnEd)o[i]=r.cnLama?'l':'t'});el.value=JSON.stringify(o)},
+ baca(){let o={};try{o=JSON.parse(document.getElementById('sbcned').value)||{}}catch(_){}HidroCnSub.muat=o;if(SB.rows)SB.rows.forEach((r,i)=>{r.cnEd=!!o[i];r.cnLama=o[i]==='l'})},
+ // nilai CN satu baris berubah: diketik pengguna, atau diisi ulang saat pekerjaan dibuka / disinkronkan
+ isi(r,i,v){if(!HidroCnSub.pulih()){r.CN=v;r.cnEd=true;r.cnLama=false;HidroCnSub.catat();return}
+  r.CN=v;r.cnEd=true;r.cnLama=HidroCnSub.muat[i]!=='t'},// lama: lepas sendiri di sbRows begitu sama dengan CN terbaru
+ pilih(ikut){HidroCnSub.muat={};SB.rows.forEach(r=>{if(r.cnLama){r.cnEd=!ikut;r.cnLama=false}});sbRows()},
+ // pemberitahuan di tab 5 dan kartu Model sub-DAS
+ html(rows){const a=(rows||[]).filter(r=>r.cnLama&&r.cnEd);if(!a.length)return '';const x=Math.min(...a.map(r=>r.CN)),y=Math.max(...a.map(r=>r.CN));
+  return `<div class="w cnlama mt"><b>CN ${a.length} sub-DAS (${x===y?f(x,1):f(x,1)+'–'+f(y,1)}) tidak mengikuti CN terbaru.</b> <span>Nilai ini tersimpan dari versi lama, sehingga Qp tidak berubah saat CN diganti.</span><div class="mt"><button type="button" class="btn" data-cnlama="1">Samakan CN</button> <button type="button" class="btn sg" data-cnlama="0">Pertahankan</button></div></div>`},
+ // keterangan di bawah isian CN DAS: berapa sub-DAS yang tidak memakai CN ini
+ ket(){if(!sdAktif()||!SB.rows)return '';const on=SB.rows.filter(r=>r.on&&r.A>0),k=on.filter(r=>r.cnEd||r.cnSrc==='peta').length;if(!k)return '';
+  return k===on.length?'<span>CN ini hanya mengubah Qp DAS utuh. Qp desain memakai CN tiap sub-DAS.</span>':`<span>CN ini tidak dipakai ${k} dari ${on.length} sub-DAS yang punya CN sendiri.</span>`}};
 // L, Lc bertanda 'skala √A' dan S bertanda 'S DAS' diturunkan dari nilai DAS, jadi dihitung ulang saat L, Lc, atau S DAS berubah.
 // Nilai yang diketik pengguna (r.ed) tidak ditimpa, kecuali sama dengan nilai turunannya (mis. saat pekerjaan dipulihkan).
 function sbIkutDas(){const D=LAST;if(!D)return;SB.rows.forEach(r=>{const a={};if(r.sL==='skala'&&r.rA>0){a.L=+(D.L*r.rA).toFixed(2);a.Lc=+(D.Lc*r.rA).toFixed(2)}if(r.sS==='DAS')a.S=D.S;
@@ -151,14 +170,15 @@ function sbCard(){const L=LAST;if(!L||!L.uhS)return '';sbRows();
  <tr style="font-weight:700"><td style="text-align:left">Jumlah</td><td></td><td>${g(Aon,2)}</td><td colspan="7"></td><td></td><td>${g(mT)}</td><td>${tT}</td></tr></table></div>
  ${kec.length?`<div class="w mt">Sub-DAS sangat kecil (&lt; ${f(0.1,1)} km² atau &lt; ${f(0.1,1)}% luas total): <b>${kec.map(r=>`${esc(r.nm)} (${g(r.A,2)} km²)`).join(', ')}</b>. Biasanya ini sisa potongan poligon saat batas sub-DAS dibuat. Periksa batasnya, atau hilangkan centang Ikut bila memang bukan sub-DAS.</div>`:''}
 ${L.tcm==='man'?`<div class="sm mt">tc manual (${g(L.tc,2)} jam) berlaku untuk DAS utuh. Tiap sub-DAS memakai tc manual × tc Kirpich sub-DAS / tc Kirpich DAS.</div>`:''}
- ${sbAlurHtml(SB.rows)}${Math.abs(Aon-L.A)/L.A>0.02?`<div class="w mt">Jumlah luas sub-DAS (${g(Aon,2)} km²) berbeda dari luas DAS di parameter (${g(L.A,2)} km²).</div>`:''}
+ ${HidroCnSub.html(SB.rows)}${sbAlurHtml(SB.rows)}${Math.abs(Aon-L.A)/L.A>0.02?`<div class="w mt">Jumlah luas sub-DAS (${g(Aon,2)} km²) berbeda dari luas DAS di parameter (${g(L.A,2)} km²).</div>`:''}
  ${chart({t:'Sub-DAS',mode:'lin',xl:'Waktu (jam)',yl:'Debit Q (m³/s)',x:[...Array(n).keys()],xp:'Jam ke-',u:' m³/s',s:[{type:'line',c:'c1',n:`Gabungan sub-DAS + Muskingum · Qp ${g(mT)} m³/s, jam ${tT}`,y:tot.slice(0,n),smooth:1,pk:1},{type:'line',c:'c2',n:`DAS utuh (lumped) · Qp ${g(mL)} m³/s, jam ${tL}`,y:lump.concat(new Array(Math.max(0,n-lump.length)).fill(lump[lump.length-1]||Qb)).slice(0,n),smooth:1,dash:'5 4'}]})}
  <div class="sm mt">Hujan rencana ${g(P,1)} mm dipakai sama di semua sub-DAS (tanpa distribusi spasial). Aliran dasar ${g(Qb,1)} m³/s ditambahkan sekali pada hidrograf gabungan.${L.QB&&L.QB.m==='rec'?` <span>Aliran dasar Recession: k = ${f(L.QB.k,2)} per hari, ambang ${f(L.QB.r,2)} × Qp.</span>`:''}<details class="nrc"><summary>Rumus Muskingum</summary><div>Muskingum (McCarthy, 1938; Chow dkk., 1988): O₂ = C₀I₂ + C₁I₁ + C₂O₁, C₀ = (Δt − 2KX)/D, C₁ = (Δt + 2KX)/D, C₂ = (2K(1 − X) − Δt)/D, D = 2K(1 − X) + Δt, Δt = 1 jam. Bila 2KX &gt; Δt alur dibagi beberapa ruas agar stabil.${SB.m==='mc'?' <span>Muskingum-Cunge (Cunge, 1969; Ponce, 1989): kedalaman normal y dari rumus Manning pada debit acuan Qr = (Qb + Qp lokal)/2, cepat rambat c = dQ/dA, K = Δx/c, X = ½[1 − Qr/(T·S₀·c·Δx)], T lebar muka air; alur dibagi beberapa ruas Δx sampai X ≥ 0. K di tabel = jumlah semua ruas.</span>':''}</div></details></div></div>`}
 let SBT=0;function sbRe(){clearTimeout(SBT);SBT=setTimeout(()=>{['snbox','sbbox'].forEach(id=>{const el=document.getElementById(id);if(el&&el.isConnected){try{el.outerHTML=id==='snbox'?snCard():sbCard()}catch(err){console.error(err)}}})},0)}
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='snh'){SN.hss=t.value;sbRe()}else if(t.id==='sbh'){SB.hss=t.value;sbRe()}else if(t.id==='sbv'){SB.v=Math.max(0.1,+t.value||1.5);sbRe()}else if(t.id==='sbm'){SB.m=t.value==='mc'?'mc':'v';sbRe()}else if(['sbB','sbz','sbs0','sbn'].includes(t.id)){const v=+String(t.value).replace(',','.');if(isFinite(v)&&v>=0)SB[{sbB:'B',sbz:'z',sbs0:'S0',sbn:'n'}[t.id]]=v;sbRe()}
- else if(t.dataset&&t.dataset.sb!==undefined){const r=SB.rows&&SB.rows[+t.dataset.sb];if(!r)return;if(t.dataset.k==='on')r.on=t.checked;else{const v=+t.value;if(isFinite(v)){r[t.dataset.k]=v;(r.ed=r.ed||{})[t.dataset.k]=true;if(t.dataset.k==='CN')r.cnEd=true}}sbRe()}else return;
+ else if(t.dataset&&t.dataset.sb!==undefined){const r=SB.rows&&SB.rows[+t.dataset.sb];if(!r)return;if(t.dataset.k==='on')r.on=t.checked;else{const v=+t.value;if(isFinite(v)){if(t.dataset.k==='CN')HidroCnSub.isi(r,+t.dataset.sb,v);else{r[t.dataset.k]=v;(r.ed=r.ed||{})[t.dataset.k]=true}}}sbRe()}else if(t.id==='sbcned'){HidroCnSub.baca();sbRe()}else return;
  sdUlang()});
-document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#sbreset')){SB.rows=null;sbRe();sdUlang()}});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#sbreset')){SB.rows=null;HidroCnSub.muat={};sbRe();sdUlang()}
+ const b=e.target.closest&&e.target.closest('[data-cnlama]');if(b&&SB.rows){HidroCnSub.pilih(b.dataset.cnlama==='1');sbRe();sdUlang()}});
 // ===== Hidrograf desain dari model sub-DAS (wajib sub-DAS, keputusan pengguna 2026-12-21) =====
 // Tiap sub-DAS: hujan rencana dan pola hujan sama dengan DAS, CN sub-DAS sendiri (hujan efektif SCS-CN tidak linier terhadap CN,
 // jadi Pe dihitung per sub-DAS, bukan dari CN rata-rata), HSS dari A, L, Lc, S sub-DAS, lalu ditelusuri Muskingum ke titik tinjau
@@ -189,5 +209,5 @@ function sdDesain(L){SDBEDA=null;if(!L||!sdAktif())return null;const rows=sbRows
 // debit puncak semua kala ulang (qAll) dan inflow waduk memakai model yang sama
 function sdQ(L,P,T,keys){if(!L||!L.sd)return null;return sdRun(L.sd.base,sbRows(),P,T==='PMF'?'III':'II',T,keys||['S','N','I','K'])}
 (function(){if(typeof window.pgRender==='function'){const a=window.pgRender;window.pgRender=function(){const r=a.apply(this,arguments);sdUlang();return r}}sdUlang()})();
-(function(){const o=document.getElementById('out');if(!o)return;if(!document.getElementById('snbox')){const t=document.getElementById('p11');if(t)t.insertAdjacentHTML('afterbegin',`<div class="card" id="snbox"></div><div class="card" id="sbbox"></div>`);else o.insertAdjacentHTML('afterend',`<div class="card" id="snbox"></div><div class="card" id="sbbox"></div>`)}sbRe();
+(function(){const o=document.getElementById('out');if(!o)return;const h=document.createElement('input');h.type='hidden';h.id='sbcned';h.value='{}';(document.getElementById('p11')||o.parentNode).prepend(h);if(!document.getElementById('snbox')){const t=document.getElementById('p11');if(t)t.insertAdjacentHTML('afterbegin',`<div class="card" id="snbox"></div><div class="card" id="sbbox"></div>`);else o.insertAdjacentHTML('afterend',`<div class="card" id="snbox"></div><div class="card" id="sbbox"></div>`)}sbRe();
  new MutationObserver(()=>sbRe()).observe(o,{childList:true})})();

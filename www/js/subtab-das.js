@@ -53,7 +53,7 @@ document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classL
 function cnTabel(c){let el=c.querySelector(':scope>.sdcnt');const C=cnInfo();
  const h=!C.rows||!C.rows.length?`<div class="w">CN masih satu nilai untuk DAS utuh (${g(num('iCN'),1)}). Bagi DAS jadi sub-DAS (subtab Batas Sub-DAS) agar CN dihitung per sub-DAS.</div>`
   :`<div class="sm"><b>CN dipakai per sub-DAS</b> <span>(AMC II; hujan efektif dihitung di tiap sub-DAS).</span>${C.peta<C.rows.length?` <span class="sdwt">${C.rows.length-C.peta} sub-DAS belum punya CN dari peta tutupan lahan dan memakai CN DAS ${g(num('iCN'),1)} [data perlu dilengkapi].</span>`:''}</div>
-  <div class="sc mt"><table><tr><th style="text-align:left">Sub-DAS</th><th>Luas (km²)</th><th>CN</th><th>Sumber</th></tr>${C.rows.map(r=>`<tr><td style="text-align:left">${esc(r.nm)}</td><td>${g(r.A,2)}</td><td><b>${g(r.CN,1)}</b></td><td>${r.cnEd?'diubah':r.cnSrc==='peta'?'peta':'CN DAS'}</td></tr>`).join('')}</table></div>
+  <div class="sc mt"><table><tr><th style="text-align:left">Sub-DAS</th><th>Luas (km²)</th><th>CN</th><th>Sumber</th></tr>${C.rows.map(r=>`<tr><td style="text-align:left">${esc(r.nm)}</td><td>${g(r.A,2)}</td><td><b>${g(r.CN,1)}</b></td><td>${r.cnLama?'nilai lama':r.cnEd?'diubah':r.cnSrc==='peta'?'peta':'CN DAS'}</td></tr>`).join('')}</table></div>
   <div class="sm">CN tiap sub-DAS dapat diubah di <button type="button" class="btn sg" data-goto="11|sbbox"><span class="notr">${noJ(11,'Model sub-DAS','6.4')}</span> Model sub-DAS</button></div>`;
  if(!el){el=document.createElement('div');el.className='sdcnt';const h2=c.querySelector(':scope>h2');h2.insertAdjacentElement('afterend',el)}if(el.__h!==h){el.__h=h;el.innerHTML=h}}
 // ringkasan model sub-DAS di subtab Parameter DAS

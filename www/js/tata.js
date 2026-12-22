@@ -12,6 +12,7 @@ const card=document.createElement('div');card.className='card';card.id='dasbox';
 card.innerHTML='<h2>Parameter DAS untuk hidrograf</h2><div class="sub">Nilai ini dipakai semua HSS di tab 5. Terisi dari tombol Kirim di kartu Batas DAS dan tombol Pakai CN di kartu Tutupan lahan, atau ketik sendiri.</div>';
 const note=$i('dasnote');if(note)card.appendChild(note);
 card.appendChild(dg);
+const kf=card.querySelector('#iCN').closest('.fld'),kc=document.createElement('span');kc.id='cnket';kc.style.display='block';kc.setAttribute('role','status');(kf.querySelector('small')||kf).appendChild(kc);// CN DAS vs CN sub-DAS; di dalam <small> karena .fld hanya punya 3 baris grid
 const sl=$i('slbox');if(sl)card.appendChild(sl);
 const cn=$i('cnbox');if(cn){cn.classList.remove('card');cn.classList.add('slb');card.appendChild(cn)}
 const ri=$i('rivinfo');if(ri)ri.remove();// salinan tabel 3.2, tidak perlu lagi
@@ -21,7 +22,8 @@ const st=document.createElement('style');st.textContent='.das5{display:flex;flex
 const v=id=>{const e=$i(id);return e&&e.value!==''?+e.value:NaN},g=(x,d)=>isFinite(x)?f(x,d):'-';
 function ringkas(){const n=noJ(6,'Parameter DAS untuk hidrograf','3.3');
  const h=`<span>A <b>${g(v('iA'),2)} km²</b></span><span>L <b>${g(v('iL'),2)} km</b></span><span>S <b>${g(v('iS'),5)} m/m</b></span><span>Lc <b>${g(v('iLc'),2)} km</b></span><span>CN <b>${g(v('iCN'),1)}</b></span>${(()=>{const K=typeof lossK==='function'?lossK():null;if(!K)return '';return (K.lam!==0.2?`<span>λ <b>${g(K.lam,2)}</b></span>`:'')+(K.imp>0?`<span>kedap air <b>${g(K.imp,1)}%</b></span>`:'')+(isFinite(K.awc)?`<span>AWC <b>${g(K.awc,0)} mm</b></span>`:'')})()}<button type="button" class="btn sg" data-goto="6|dasbox">Ubah di ${n}</button>`;
- if(sm.__h!==h){sm.__h=h;sm.innerHTML=h}}
+ if(sm.__h!==h){sm.__h=h;sm.innerHTML=h}
+ const k=typeof HidroCnSub!=='undefined'?HidroCnSub.ket():'';if(kc.__h!==k){kc.__h=k;kc.innerHTML=k}}
 const sub=sec.querySelector(':scope > .sm');if(sub)sub.textContent='Dari tab 3 (DAS & hujan wilayah). Nilai di bawah dipakai semua HSS.';
 // pasang kartu di tab 3; p6 dibangun ulang lewat innerHTML oleh pgRender, jadi kartu dititipkan sementara lalu dikembalikan
 const titip=document.createElement('div');titip.hidden=true;document.body.appendChild(titip);
