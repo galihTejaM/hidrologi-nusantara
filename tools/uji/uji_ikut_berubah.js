@@ -23,7 +23,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
   // siap = pekerjaan terbuka dan pemulihan isian selesai (tidak ada penanda memuat selama 2,5 dtk); isian yang diubah sebelum itu tertimpa pemulihan
   const siap=()=>pg.waitForFunction(()=>{const k=document.documentElement.classList,sibuk=typeof LAST==='undefined'||!LAST||!LAST.sd||!window.HidroProyek||!HidroProyek.current()||k.contains('booting')||k.contains('restoring')||document.getElementById('skel');
    if(sibuk){window.tenang=0;return false}window.tenang=window.tenang||performance.now();return performance.now()-window.tenang>2500},null,{timeout:90000,polling:100});
-  await pg.evaluate(()=>HidroProyek.create({name:'Uji ikut berubah',meta:{data:'contoh'}}));await sleep(1500);await siap();
+  await Promise.all([pg.waitForNavigation({waitUntil:'commit'}),pg.evaluate(()=>{HidroProyek.create({name:'Uji ikut berubah',meta:{data:'contoh'}})})]);await sleep(1500);await siap();
   // S DAS diubah, lalu L sub-DAS pertama diketik lewat tabel
   const a=await pg.evaluate(async()=>{const e=document.querySelector('#sbbox [data-sb="0"][data-k="Lr"]');e.value='33';e.dispatchEvent(new Event('change',{bubbles:true}));ubah('iS','0.015');await tungguQ();await HidroProyek.save();return{q:qp(),S:SB.rows.map(r=>r.sS+r.S),Lr:SB.rows[0].Lr}}).catch(e=>({galat:e.message}));
   await pg.reload();await sleep(1500);await siap();

@@ -18,7 +18,7 @@ const Pe=(P,cn)=>{const S=25400/cn-254;return P>.2*S?(P-.2*S)**2/(P+.8*S):0};
   pg.siap=()=>pg.waitForFunction(()=>{const k=document.documentElement.classList,s=typeof LAST==='undefined'||!LAST||!LAST.sd||!window.HidroProyek||!HidroProyek.current()||k.contains('booting')||k.contains('restoring')||document.getElementById('skel');if(s){window.tenang=0;return false}window.tenang=window.tenang||performance.now();return performance.now()-window.tenang>2000},null,{timeout:120000,polling:100});
   pg.ulang=async()=>{await pg.reload();await sleep(1000);await pg.siap()};
   await pg.goto('http://127.0.0.1:8790/index.html');await pg.waitForFunction(()=>typeof LAST!=='undefined'&&LAST&&LAST.sd&&window.HidroProyek,null,{timeout:90000});await sleep(1500);
-  await pg.evaluate(()=>HidroProyek.create({name:'Uji CN',meta:{data:'contoh'}}));await sleep(1500);await pg.siap();return pg};
+  await Promise.all([pg.waitForNavigation({waitUntil:'commit'}),pg.evaluate(()=>{HidroProyek.create({name:'Uji CN',meta:{data:'contoh'}})})]);await sleep(1500);await pg.siap();return pg};
  // tiru simpanan versi lama: catatan #sbcned belum ada
  const jadiLama=(pg,ubahIsian)=>pg.evaluate(async u=>{await HidroProyek.save();const p=await HidroProyek.get(HidroProyek.current().id);delete p.fields['#sbcned'];Object.assign(p.fields,u);await HidroProyek.put(p)},ubahIsian||{});
 

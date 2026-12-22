@@ -35,8 +35,7 @@ diubah	edited	已修改	変更済み
 CN tiap sub-DAS dapat diubah di	The CN of each sub-basin can be edited in	各子流域的 CN 可在此修改：	各小流域の CN は次で変更できます：
 Model sub-DAS	Sub-basin model	子流域模型	小流域モデル
 Qp desain tab 5 memakai model sub-DAS:	The design Qp in tab 5 uses the sub-basin model:	第 5 步的设计 Qp 采用子流域模型：	タブ 5 の設計 Qp は小流域モデルを使用：
-# sub-DAS, CN #–#, penelusuran Muskingum, kecepatan banjir v # m/s.	# sub-basins, CN #–#, Muskingum routing, flood velocity v # m/s.	# 个子流域，CN #–#，Muskingum 演算，洪水流速 v # m/s。	# 小流域、CN #–#、Muskingum 追跡、洪水流速 v # m/s。
-# sub-DAS, CN #–#, penelusuran Muskingum-Cunge.	# sub-basins, CN #–#, Muskingum-Cunge routing.	# 个子流域，CN #–#，Muskingum-Cunge 演算。	# 小流域、CN #–#、Muskingum-Cunge 追跡。
+# sub-DAS, CN #–#.	# sub-basins, CN #–#.	# 个子流域，CN #–#。	# 小流域、CN #–#。
 Nilai DAS utuh di bawah dipakai untuk pembanding lumped; Ct, Cp, n, λ, dan pola hujan berlaku untuk semua sub-DAS.	The lumped catchment values below are used for the lumped comparison; Ct, Cp, n, λ and the rainfall pattern apply to all sub-basins.	下方整体流域数值用于整体（lumped）对比；Ct、Cp、n、λ 和雨型适用于所有子流域。	下の流域全体の値は一括（lumped）比較に使用；Ct、Cp、n、λ と降雨パターンは全小流域に適用。
 v belum dikalibrasi dengan debit terukur [data perlu dilengkapi].	v is not yet calibrated against measured discharge [data to be completed].	v 尚未用实测流量率定 [需补充数据]。	v は実測流量で未校正 [データ要補完]。
 Ubah per sub-DAS di	Edit per sub-basin in	按子流域修改：	小流域ごとに変更：
@@ -66,8 +65,7 @@ Model sub-DAS tidak dipakai:	Sub-basin model not used:	未使用子流域模型�
 luas DAS di Parameter DAS (# km²) berbeda lebih dari #% dari jumlah luas sub-DAS yang ikut dihitung (# km²).	the catchment area in Catchment parameters (# km²) differs by more than #% from the total area of the included sub-basins (# km²).	流域参数中的流域面积（#1 km²）与参与计算的子流域总面积（#3 km²）相差超过 #2%。	流域パラメータの流域面積（#1 km²）が計算に含める小流域の合計面積（#3 km²）と #2% 以上異なります。
 Hasil di bawah dihitung sebagai DAS utuh.	The results below are computed for the lumped catchment.	下方结果按整体流域计算。	以下の結果は流域全体として計算しています。
 Samakan luas DAS, atau atur sub-DAS yang ikut dihitung di	Make the catchment area match, or set the included sub-basins in	请统一流域面积，或在此设置参与计算的子流域：	流域面積を合わせるか、計算に含める小流域を次で設定：
-# sub-DAS, CN #, penelusuran Muskingum, kecepatan banjir v # m/s.	# sub-basins, CN #, Muskingum routing, flood velocity v # m/s.	# 个子流域，CN #，Muskingum 演算，洪水流速 v # m/s。	# 小流域、CN #、Muskingum 追跡、洪水流速 v # m/s。
-# sub-DAS, CN #, penelusuran Muskingum-Cunge.	# sub-basins, CN #, Muskingum-Cunge routing.	# 个子流域，CN #，Muskingum-Cunge 演算。	# 小流域、CN #、Muskingum-Cunge 追跡。
+# sub-DAS, CN #.	# sub-basins, CN #.	# 个子流域，CN #。	# 小流域、CN #。
 Hujan efektif dihitung per sub-DAS dengan CN masing-masing (CN #), hidrograf tiap sub-DAS ditelusuri Muskingum (v # m/s) ke titik tinjau lalu dijumlahkan.	Effective rainfall is computed per sub-basin with its own CN (CN #); each sub-basin hydrograph is routed by Muskingum (v # m/s) to the outlet and summed.	有效降雨按各子流域自身的 CN（CN #）计算，各子流域过程线经 Muskingum 演算（v # m/s）至控制断面后叠加。	有効雨量は各小流域の CN（CN #）で計算し、各小流域のハイドログラフを Muskingum（v # m/s）で地点まで追跡して合計します。
 Hujan efektif dihitung per sub-DAS dengan CN masing-masing (CN #), hidrograf tiap sub-DAS ditelusuri Muskingum-Cunge ke titik tinjau lalu dijumlahkan.	Effective rainfall is computed per sub-basin with its own CN (CN #); each sub-basin hydrograph is routed by Muskingum-Cunge to the outlet and summed.	有效降雨按各子流域自身的 CN（CN #）计算，各子流域过程线经 Muskingum-Cunge 演算至控制断面后叠加。	有効雨量は各小流域の CN（CN #）で計算し、各小流域のハイドログラフを Muskingum-Cunge で地点まで追跡して合計します。
 // Batas DAS dan Batas sub-DAS dipisah jadi dua lapisan peta/layout (Des 2026)

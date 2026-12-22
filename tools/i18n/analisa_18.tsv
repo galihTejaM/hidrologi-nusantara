@@ -181,7 +181,7 @@ Debit pintu dijumlahkan dengan debit pelimpah. Tinggi jagaan = elevasi puncak �
 tinggi jagaan (minimum # m)	freeboard (minimum # m)	超高（最小 # m）	余裕高（最小 # m）
 Tinggi jagaan (m)	Freeboard (m)	超高 (m)	余裕高 (m)
 Cara menentukan K dan X	How K and X are set	K 和 X 的确定方法	K と X の決め方
-Kecepatan rambat v (isi X sendiri)	Wave speed v (enter X yourself)	波速 v（自行填写 X）	伝播速度 v（X は手入力）
+Kecepatan rambat v	Wave speed v	波速 v	伝播速度 v
 Muskingum-Cunge dari penampang sungai	Muskingum-Cunge from the river cross-section	由河道断面计算 Muskingum-Cunge	河道断面から Muskingum-Cunge
 Lebar dasar B	Bottom width B	底宽 B	底幅 B
 Kemiringan tebing z	Side slope z	边坡 z	側面勾配 z

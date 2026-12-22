@@ -67,7 +67,7 @@ let kos=null,ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',
 
  console.log('4. Simpan dan buka lagi');
  pg=await buka({contoh:false});
- await pg.evaluate(()=>HidroProyek.create({name:'Uji profil',meta:{data:'contoh'}}));await sleep(1500);
+ await Promise.all([pg.waitForNavigation({waitUntil:'commit'}),pg.evaluate(()=>{HidroProyek.create({name:'Uji profil',meta:{data:'contoh'}})})]);await sleep(1500);
  const siap=async()=>{await pg.waitForFunction(()=>typeof LAST!=='undefined'&&LAST&&!document.documentElement.classList.contains('restoring'),null,{timeout:180000});await sleep(3000)};await siap();await tab(pg);
  const q4=await angka(pg);await tiru(pg);await mode(pg,'asli');const e1=await baca(pg);await pg.evaluate(()=>HidroProyek.save());await sleep(500);await pg.reload();await sleep(1500);await siap();await tab(pg);
  const e2=await baca(pg);cek('elevasi dan profil 3.1 pulih sama persis setelah dibuka lagi (tanpa DEM)',e2.zo===e1.zo&&e2.zm===e1.zm&&e2.zh===e1.zh&&e2.Seq===e1.Seq&&e2.np===e1.np&&e2.src==='del'&&await pg.evaluate(()=>!HidroDelin.res&&!PG.dem),[e1,e2]);
@@ -78,7 +78,7 @@ let kos=null,ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',
  cek('isian rusak diabaikan, kembali ke Z KMZ',await pg.evaluate(()=>RIV.zsrc==='kmz'&&RIV.zo===96));
 
  console.log('5. Pekerjaan kosong dan laptop');
- await pg.evaluate(()=>HidroProyek.create({name:'Kosong',meta:{awal:'kosong'}}));await sleep(1500);await sleep(3000);await tab(pg);
+ await Promise.all([pg.waitForNavigation({waitUntil:'commit'}),pg.evaluate(()=>{HidroProyek.create({name:'Kosong',meta:{awal:'kosong'}})})]);await sleep(1500);await sleep(3000);await tab(pg);
  cek('pekerjaan kosong: bagian sungai memberi petunjuk impor, tanpa galat',await pg.evaluate(()=>{const e=document.getElementById('rivcard');return{t:e&&e.textContent.slice(0,200),sdb:!!document.getElementById('sdb'),k:HidroKosong.blok&&HidroKosong.blok()}}).then(x=>{kos=x;return /Impor berkas garis sungai/.test(x.t||'')}),kos);
  await pg.context().close();
  for(const [bhs,re] of [['en',/Outlet elevation 20 m.*global DEM.*moved 111 m/],['zh',/出口高程 20 m.*全球 DEM/],['ja',/流出口標高 20 m.*全球 DEM/]]){pg=await buka({w:1440,bhs});await tab(pg);await tiru(pg);const x=await baca(pg);cek(`laptop ${bhs}: kalimat asal elevasi diterjemahkan`,re.test(x.t),x.t);

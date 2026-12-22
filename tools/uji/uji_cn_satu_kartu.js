@@ -23,7 +23,7 @@ const HP={viewport:{width:360,height:780},isMobile:true,hasTouch:true};
   pg.siap=()=>pg.waitForFunction(k=>{const c=document.documentElement.classList,s=typeof LAST==='undefined'||(!k&&(!LAST||!LAST.sd))||!window.HidroProyek||!HidroProyek.current()||c.contains('booting')||c.contains('restoring')||document.getElementById('skel');if(s){window.tenang=0;return false}window.tenang=window.tenang||performance.now();return performance.now()-window.tenang>2000},meta.awal==='kosong',{timeout:120000,polling:100});
   pg.ulang=async()=>{await pg.reload();await sleep(1000);await pg.siap()};
   await pg.goto('http://127.0.0.1:8790/index.html');await pg.waitForFunction(()=>typeof LAST!=='undefined'&&LAST&&LAST.sd&&window.HidroProyek,null,{timeout:90000});await sleep(1500);
-  await pg.evaluate(m=>HidroProyek.create({name:'Uji CN',meta:m}),meta);await sleep(1500);await pg.siap();await pg.evaluate(async()=>{document.querySelector('#nv button[data-i="6"]').click();await jeda()});return pg};
+  await Promise.all([pg.waitForNavigation({waitUntil:'commit'}),pg.evaluate(m=>{HidroProyek.create({name:'Uji CN',meta:m})},meta)]);await sleep(1500);await pg.siap();await pg.evaluate(async()=>{document.querySelector('#nv button[data-i="6"]').click();await jeda()});return pg};
 
  const manual=(async()=>{const pg=await buka();const a=await pg.evaluate(()=>st());
   cek('bawaan Way Apu: Isi manual + CN-DAS, Qp 518,9 dan DAS utuh 636,7 m³/s',a.on==='cnsrc|man,cnuse|das'&&dekat(a.q,518.94)&&dekat(a.u,636.74)&&/CN dipakai: 75,0/.test(a.h)&&/518,9/.test(a.h),a);
