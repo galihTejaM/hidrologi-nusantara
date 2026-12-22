@@ -1,0 +1,31 @@
+// Kartu Nilai CN (3.2): sumber dan pemakaian CN di satu tempat (cn-kartu.js, Des 2026)
+Nilai CN	CN value	CN 值	CN 値
+Sumber CN	CN source	CN 来源	CN の取得元
+Isi manual	Manual entry	手动输入	手入力
+Data impor	Imported data	导入数据	インポートデータ
+Pemakaian CN	CN usage	CN 用法	CN の使い方
+CN-DAS	Catchment CN	全流域 CN	流域 CN
+CN-sub-DAS	Sub-basin CN	子流域 CN	小流域 CN
+Satu CN dipakai untuk # sub-DAS.	One CN is used for # sub-basins.	# 个子流域使用同一个 CN。	# 小流域に 1 つの CN を使います。
+Beda CN antar sub-DAS belum terwakili [data perlu dilengkapi].	CN differences between sub-basins are not represented yet [data to be completed].	子流域之间的 CN 差异尚未体现 [需补充数据]。	小流域間の CN の違いはまだ反映されていません [データ要補完]。
+DAS belum dibagi sub-DAS, jadi satu CN dipakai untuk seluruh DAS.	The catchment is not divided into sub-basins, so one CN is used for the whole catchment.	流域尚未划分子流域，因此全流域使用一个 CN。	流域が小流域に分割されていないため、全体で 1 つの CN を使います。
+# sub-DAS belum punya CN sendiri dan memakai CN DAS # [data perlu dilengkapi].	# sub-basins have no CN of their own and use the catchment CN # [data to be completed].	# 个子流域没有自己的 CN，使用全流域 CN # [需补充数据]。	# 小流域は独自の CN がなく、流域 CN # を使います [データ要補完]。
+diketik	typed	手动输入	手入力
+Hapus CN yang diketik (#)	Clear typed CN (#)	清除手动输入的 CN（#）	手入力の CN を消去（#）
+CN dipakai:	CN used:	使用的 CN：	使用する CN：
+(tiap sub-DAS)	(each sub-basin)	（各子流域）	（小流域ごと）
+(rata-rata peta)	(map average)	（地图平均）	（地図の平均）
+(CN DAS)	(catchment CN)	（全流域 CN）	（流域 CN）
+Qp desain HSS SCS,	Design Qp, SCS unit hydrograph,	设计 Qp（SCS 单位线），	計画 Qp（SCS 単位図）、
+tahun:	years:	年：	年：
+CN belum diisi [data perlu dilengkapi].	CN has not been entered [data to be completed].	尚未填写 CN [需补充数据]。	CN が未入力です [データ要補完]。
+CN dari data impor belum dapat dihitung, sementara memakai CN yang diisi manual.	CN cannot be computed from imported data yet; the manually entered CN is used for now.	尚无法根据导入数据计算 CN，暂用手动输入的 CN。	インポートデータから CN をまだ計算できないため、当面は手入力の CN を使います。
+Batas DAS belum ada. Impor KML/KMZ di 1.1 agar CN dapat dihitung dari peta.	There is no catchment boundary yet. Import KML/KMZ in 1.1 so that CN can be computed from the map.	尚无流域边界。请在 1.1 导入 KML/KMZ，以便根据地图计算 CN。	流域界がまだありません。1.1 で KML/KMZ を取り込むと、地図から CN を計算できます。
+Berkas tutupan lahan dan jenis tanah	Land cover and soil type files	土地覆盖与土壤类型文件	土地被覆・土壌ファイル
+CN tiap sub-DAS dari peta	CN of each sub-basin from the map	由地图得到的各子流域 CN	地図による各小流域の CN
+Pakai CN rata-rata DAS (#)	Use catchment average CN (#)	使用全流域平均 CN（#）	流域平均 CN（#）を使う
+CN DAS = # dipakai.	Catchment CN = # is used.	已使用全流域 CN = #。	流域 CN = # を使います。
+Terpakai: CN DAS = #; lapisan tutupan lahan dan kelompok tanah terpasang.	Applied: catchment CN = #; land cover and soil group layers installed.	已应用：全流域 CN = #；土地覆盖与土壤组图层已安装。	適用済み：流域 CN = #。土地被覆と土壌グループのレイヤーを設定しました。
+Ubah CN di	Change CN in	修改 CN：	CN の変更：
+Ubah di kartu Nilai CN	Change in the CN value card	在“CN 值”卡片中修改	「CN 値」カードで変更
+Nilai ini dipakai semua HSS di tab #. Terisi dari tombol Kirim di kartu Batas DAS, atau ketik sendiri. CN diisi di kartu Nilai CN.	These values are used by all unit hydrographs in tab #. They are filled by the Send button in the Catchment boundary card, or type them yourself. CN is entered in the CN value card.	这些数值供第 # 页的所有单位线使用。由“流域边界”卡片的发送按钮填入，或自行输入。CN 在“CN 值”卡片中填写。	これらの値はタブ # の全単位図で使われます。「流域界」カードの送信ボタンで入力されるか、直接入力します。CN は「CN 値」カードで入力します。

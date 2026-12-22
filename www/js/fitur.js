@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-22e',items:[
+ baru:[{id:'2026-12-22f',items:[
+  {i:'map',t:'Nilai CN kini di satu kartu',p:'Kartu 3.2: pilih isi manual atau data impor, lalu pakai satu CN untuk seluruh DAS atau CN tiap sub-DAS.'}]},
+ {id:'2026-12-22e',items:[
   {i:'map',t:'Elevasi outlet kini satu angka di 3.1',p:'Profil memanjang sungai dan tombol Kirim pindah ke kartu 3.1 dan mengikuti DEM batas DAS otomatis.'},
   {i:'chart',t:'Garis profil sungai lebih halus',p:'Garis utama adalah rata-rata yang tidak turun ke arah hulu; elevasi dan S bisa memakai garis halus atau data DEM asli.'}]},
  {id:'2026-12-22d',items:[
