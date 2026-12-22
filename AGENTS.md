@@ -58,6 +58,8 @@ server/asisten-worker/  Cloudflare Worker perantara Asisten AI (kunci API hanya 
 tools/               uji dan pembangun:
   uji/               uji_*.js (105 uji Playwright/Node, lihat §3, §6), jalankan_uji.js (npm test), acuan/angka-kunci.json,
                      folder.js (folder kerja uji: UJI_TMP, bawaan /tmp), banding_hasil.js, lewati_pengenalan.js (prapemuat uji puppeteer lama)
+  audit/             audit 4 tingkat (§3): audit.js (perintah satu pintu + laporan), daftar.js (isi tiap tingkat), cek_*.js (pemeriksaan
+                     yang belum ada di uji/), bantu.js dan pencatat.js (alat bersama)
   ukur/              ukur kinerja (CPU diperlambat), ukur_buka_pekerjaan.js, ukur_penyimpanan.js
   bangun/            buat_manifest.js (checksum aset, dipakai CI), cap_versi.js (nomor versi ke meta versi-aplikasi di index.html, dipakai CI), buat_desa.md (asal www/data/desa.txt)
   i18n/              analisa_NN*.tsv (±49 berkas) + bangun_kamus.js → www/data/i18n-analisa.js
@@ -95,6 +97,8 @@ npm ci                                   # dependensi Capacitor
 npx http-server www -p 8790 -s           # server lokal (atau: python3 -m http.server 8790 -d www)
 node tools/uji/uji_<nama>.js             # satu uji (Playwright, butuh server di 8790)
 npm test                                 # pagar uji: 16 uji angka/rumus (wajib lulus)
+npm run audit:1                          # audit 4 tingkat: audit:1 Cepat … audit:4 Penuh (lihat di bawah)
+npm run audit:pasang                     # sekali per mesin: alat audit tambahan (axe-core, emulator Firebase) di luar repositori
 node tools/uji/uji_rumus_lanjut.js       # rumus vs acuan independen (334 cek)
 node tools/uji/uji_subtab_subdas.js      # memeriksa angka kunci Qp Way Apu (518,9 / 636,7)
 node tools/i18n/bangun_kamus.js          # bangun ulang www/data/i18n-analisa.js setelah ubah TSV
@@ -116,8 +120,29 @@ npm run bangun:apk                       # APK release lokal tanpa GitHub Action
 - Uji emulator mengganti `js/firebase-config.js` lewat `route` dengan `projectId:"demo-hidro", emulator:true` (contoh: `tools/uji/uji_alur_inti.js`).
   Dependensi uji tambahan bila perlu: `npm i axe-core @firebase/rules-unit-testing firebase` di folder terpisah lalu `NODE_PATH`.
 - `uji_xss_lanjut.js` menghapus semua akun/dokumen emulator: jangan jalankan paralel dengan uji lain.
-- Beberapa uji lama sudah gagal sebelum perubahan terbaru (mis. `uji_giuh`, `uji_saran_tab4`, 1 butir `uji_sajian`); `uji_tampilan_bersih` kadang gagal acak "4.5" (ulangi).
-  Laporkan sebagai "sudah gagal sebelumnya", jangan diubah agar lulus.
+- `uji_giuh`, `uji_sajian`, `uji_batas_ekor`, `uji_diagram_alur`, `uji_server`, dan `uji_ruang` diselaraskan 22 Des 2026 (letak kartu, waktu tunggu, aturan arsip) dan kini lulus.
+  `uji_tampilan_bersih` kadang gagal acak "4.5" (ulangi). Uji yang sudah gagal sebelum perubahan dilaporkan apa adanya, toleransi dan angka acuan tidak diubah agar lulus.
+
+### Audit 4 tingkat (disetujui pengguna 22 Des 2026)
+
+Tiap tingkat memuat seluruh isi tingkat di bawahnya. Isi persisnya di `tools/audit/daftar.js`.
+
+| Perintah | Tingkat | Kapan wajib | Isi yang ditambahkan |
+|---|---|---|---|
+| `npm run audit:1` | 1 Cepat | setiap PR | angka kunci Way Apu, uji rumus inti, sintaks, galat konsol dan Validasi rumus di 4 bahasa, rahasia, kata terlarang, kamus sesuai TSV |
+| `npm run audit:2` | 2 Standar | sebelum PR digabung | sisa pagar `npm test`, simpan-pulihkan dan lintas versi, HP 360 px dan laptop terang/gelap, kontras 4,5:1, teks yang belum diterjemahkan, hasil ikut berubah antar kartu |
+| `npm run audit:3` | 3 Mendalam | setiap rilis | 60 DAS acak lawan hitungan terpisah, paket P1–P8, HEC-HMS asli, ekspor Excel dihitung ulang LibreOffice, laporan, kinerja CPU 4x dan 6x, akun dan cloud di emulator |
+| `npm run audit:4` | 4 Penuh | bulanan, atau sebelum desain penting | aturan Firestore, XSS, login, npm audit, App Check, nama fungsi ganda, kode mati, pekerjaan 17 sub-DAS, aksesibilitas, daftar periksa manual |
+
+- **Keparahan temuan:** Kritis (angka hasil salah, rahasia bocor, celah keamanan, data pengguna hilang), Tinggi (fitur utama gagal), Sedang (tampilan,
+  terjemahan, kinerja), Rendah (kerapian, pembulatan, uji tidak stabil). Temuan Kritis dan Tinggi diselesaikan atau diputuskan pengguna sebelum PR digabung.
+- **Laporan:** `UJI_TMP/audit/laporan-audit-<tingkat>.md` dan `.json` (bawaan `/tmp/audit/`). Kode keluar 0 bersih, 1 ada temuan, 2 tanpa temuan tetapi ada yang tidak dijalankan.
+  Sampaikan ke pengguna jumlah lulus, temuan per keparahan, dan yang tidak dijalankan beserta alasannya.
+- Uji yang gagal diulang sekali sendirian; bila lulus ditulis "tidak stabil". Mengulang yang gagal saja: `npm run audit:3 -- cek_excel uji_p1`.
+- Uji server Asisten AI butuh `npm ci` di `server/asisten-worker`; HEC-HMS asli butuh `HMS=<folder HEC-HMS 4.14>`. Lama ukur (4 inti CPU): tingkat 1 ±1 menit, tingkat 4 ±45 menit.
+- Port 8790 harus kosong: audit menolak memakai server lain, karena yang teruji bisa jadi kode dari folder lain. `UJI_PARALEL=1` bila mesin lambat.
+- Audit hanya melaporkan. Temuan diperbaiki lewat PR sendiri; jangan mengubah toleransi, keparahan, atau `daftar.js` agar hasilnya bersih.
+- Uji baru didaftarkan di `daftar.js` pada tingkat yang sesuai. Skrip puppeteer lama (`uji_menu.js`, `uji_kunci.js`, dan sejenisnya) sengaja tidak didaftarkan: memakai alur login yang sudah diganti.
 
 ## 4. ATURAN PEKERJAAN UPDATE APLIKASI (wajib, berlaku untuk semua pekerjaan baru)
 
@@ -153,6 +178,7 @@ npm run bangun:apk                       # APK release lokal tanpa GitHub Action
 1. Tambahkan atau perbarui uji otomatis untuk setiap perubahan; uji lama harus tetap lulus.
 2. Uji tampilan memeriksa HP 360 px dan laptop dengan data contoh Way Apu dan pekerjaan kosong.
 3. Laporkan jumlah uji yang lulus, dan sebutkan uji yang tidak bisa dijalankan beserta alasannya.
+4. Jalankan audit sesuai tingkatnya (§3): tingkat 1 setiap PR, 2 sebelum digabung, 3 setiap rilis, 4 bulanan atau sebelum desain penting.
 
 ### F. Laporan hasil ke pengguna
 1. Satu paragraf: apa yang berubah, angka ukur, apa yang belum selesai atau perlu data tambahan.

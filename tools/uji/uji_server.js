@@ -22,7 +22,7 @@ async function tunggu(f,maks){const t0=Date.now();while(Date.now()-t0<maks){if(a
  cek('daftar akun sampai beranda (ms)',tDaftar<5000,tDaftar);
  const uid=await pg.evaluate(()=>HidroCloud.user().uid);
  console.log('2. Simpan otomatis ke cloud');
- await Promise.all([pg.waitForNavigation(),pg.evaluate(()=>HidroProyek.create({name:'DAS Uji Server'}))]);await pg.waitForFunction(()=>!document.getElementById('boot'),null,{timeout:30000});await sleep(1500);
+ await Promise.all([pg.waitForNavigation(),pg.evaluate(()=>HidroProyek.create({name:'DAS Uji Server'}))]);await pg.waitForFunction(()=>!document.getElementById('boot')&&!/\b(booting|restoring)\b/.test(document.documentElement.className)&&!!LAST,null,{timeout:60000});await sleep(1500);
  const pid=await pg.evaluate(()=>HidroProyek.current().id);
  await pg.evaluate(()=>document.querySelectorAll('#nv button')[4].click());await sleep(600);
  t0=Date.now();await isi(pg,'iCN','81');const tSim=await tunggu(async()=>(await cnCloud(uid,pid))==='81',15000);

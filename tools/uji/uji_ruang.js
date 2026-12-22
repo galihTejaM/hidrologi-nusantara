@@ -222,8 +222,9 @@ const tahan=async(pg,sel,ms)=>{const b=await pg.$(sel);await b.evaluate(e=>e.scr
  cek('23 pangkat dari Prajurit Dua sampai Veteran (1,5 juta pesan)',lb===23);
 
  console.log('6d. Arsip 30 hari (admin)');
- const tua=async(id,hari)=>fetch(`${FS}/arsip/${id}`,{method:'PATCH',headers:OWN,body:JSON.stringify({fields:{uid:sv(B.uid),nama:sv('Budi'),teks:sv('arsip '+hari+' hari'),at:{timestampValue:new Date(Date.now()-hari*864e5).toISOString()}}})});
- await tua('kedaluwarsa',31);await tua('masihada',29);
+ // sejak aturan arsip diperketat (PR 81), pengirim hanya membersihkan arsip pesannya sendiri
+ const tua=async(id,hari,u=B)=>fetch(`${FS}/arsip/${id}`,{method:'PATCH',headers:OWN,body:JSON.stringify({fields:{uid:sv(u.uid),nama:sv('Budi'),teks:sv('arsip '+hari+' hari'),at:{timestampValue:new Date(Date.now()-hari*864e5).toISOString()}}})});
+ await tua('kedaluwarsa',31,M);await tua('masihada',29);
  await M.evaluate(()=>HidroRuang.buka());await M.waitForSelector('#rgf');await sleep(700);
  cek('admin: tombol Arsip di kepala Ruang chat; pengguna biasa tidak',!!(await M.$('[data-rga]'))&&!(await A.$('[data-rga]')));
  await M.fill('#rgt','Pesan pemicu pembersihan arsip');await M.press('#rgt','Enter');await sleep(2500);

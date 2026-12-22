@@ -44,7 +44,7 @@ Globe 3D (MapLibre, 5 peta dasar), Kunci otomatis dan sidik jari, App Check, 4 b
 - `android/` : proyek Capacitor; `capacitor.config.json`
 - `firestore.rules`, `firebase.json` : aturan Firestore dan Hosting
 - `server/asisten-worker` : server perantara Asisten AI (belum aktif, menu "Segera hadir")
-- `tools/` : `uji/` (uji_*.js, `npm test`, angka acuan), `ukur/` (kinerja), `bangun/` (manifest aset), `i18n/` (terjemahan), `excel/`, `hec-hms/`, `cn-data/`, `zom/`.
+- `tools/` : `uji/` (uji_*.js, `npm test`, angka acuan), `audit/` (audit 4 tingkat, lihat AGENTS.md bagian 3), `ukur/` (kinerja), `bangun/` (manifest aset), `i18n/` (terjemahan), `excel/`, `hec-hms/`, `cn-data/`, `zom/`.
   Folder kerja uji (tangkapan layar, unduhan) diatur lewat `UJI_TMP` (bawaan `/tmp`).
 
 ## Build dan rilis (`.github/workflows/apk.yml`)
