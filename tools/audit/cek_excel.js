@@ -2,7 +2,7 @@
 // dihitung ulang oleh LibreOffice, lalu lembar Ringkasan (Excel, aplikasi, selisih) diperiksa dan sel galat dicari. Tiga pilihan metode.
 const fs=require('fs'),os=require('os'),path=require('path'),{execFileSync,spawnSync}=require('child_process');
 const {chromium,pencatat,buka,isi,tab}=require('./bantu'),{cek,info,selesai}=pencatat(),ExcelJS=require('../../www/lib/exceljs.min.js');
-const VARIAN=[['bawaan',{}],['Log Pearson III, SCS lengkung, Snyder Alexejev, Td 12',{iM:'lp3',iSS:'curv',iSN:'alx',iTd:12}],['Gumbel T 100, Bransby-Williams, CN 85',{iM:'gumbel',iT:7,iTc:'bw',iCN:85}]];
+const VARIAN=[['bawaan',{}],['Log Pearson III, SCS lengkung, Snyder Alexejev dari Ct 1,8, Td 12',{iM:'lp3',iSS:'curv',iSN:'alx',iTd:12,iTpN:'ct',iCt:1.8}],['Gumbel T 100, Bransby-Williams, CN 85',{iM:'gumbel',iT:7,iTc:'bw',iCN:85}]];
 const TOL=1e-5,BESAR=1e-3; // relatif; beda di atas BESAR mengubah keputusan (Kritis), di bawahnya hanya pembulatan (Rendah)
 (async()=>{if(spawnSync('soffice',['--version']).status!==0){cek('LibreOffice (soffice) terpasang untuk menghitung ulang rumus',false);process.exit(selesai())}
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'xl-')),br=await chromium.launch(),{pg,galat}=await buka(br);await tab(pg,4);

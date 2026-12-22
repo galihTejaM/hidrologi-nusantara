@@ -152,6 +152,7 @@ function rcSaran(IR,CX){const L=LAST,inc=RC.inc,K1=typeof kvGetEv==='function'?k
  if(D&&!D.fixed&&D.cur!==D.rec)out.push(`Durasi hujan yang dipakai (${D.cur} jam) berbeda dengan durasi yang disarankan (${D.rec} jam). Sesuaikan durasi atau jelaskan alasannya.`);
  if(!PG.dem)out.push('Gunakan model elevasi digital (DEM) yang lebih teliti untuk memperbaiki panjang dan kemiringan sungai serta batas DAS.');
  out.push('Periksa peta tutupan lahan dan jenis tanah dengan pengamatan lapangan, karena nilai Curve Number sangat memengaruhi debit puncak.');
+ if(L&&L.tpN==='tc'&&L.Cp===0.6)out.push('Koefisien puncak Cp HSS Snyder masih memakai nilai umum 0,6. Nilai ini sebaiknya dikalibrasi dengan data debit setempat.');
  if(L&&isFinite(L.Ct)&&L.Ct===1.5&&L.Cp===0.6)out.push('Koefisien Ct dan Cp HSS Snyder masih memakai nilai umum. Nilai ini sebaiknya dikalibrasi dengan data debit setempat.');
  out.push('Perbarui perhitungan secara berkala dengan data GPM IMERG terbaru, dan pertimbangkan pengaruh perubahan tata guna lahan serta perubahan iklim untuk perencanaan jangka panjang.');
  IR.push({t:'h2c',n:rcBabK()+'.2',x:'Saran',id:CX.sid()});IR.push({t:'p',x:'Untuk memperbaiki hasil perhitungan di masa mendatang, berikut beberapa saran dan kendala yang perlu dibenahi:'});out.forEach(x=>IR.push({t:'li',x}))}

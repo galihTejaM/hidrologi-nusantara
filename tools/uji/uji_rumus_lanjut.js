@@ -115,7 +115,7 @@ const gumbelSample=(n,u,a,seed)=>{const r=rng(seed);return[...Array(n)].map(()=>
   const S=25400/CN-254,Ia=0.2*S,Pe=RT>Ia?(RT-Ia)**2/(RT-Ia+S):0;cek(G,`P=${P} CN=${CN}: Pe total`,Z.Pe,Pe,1e-9,1);benar(G,`P=${P} CN=${CN}: Pe per jam ≥ 0 dan ≤ hujan`,Z.H.every(h=>h.Pe>=-1e-12&&h.Pe<=h.P+1e-12))}
  // 12. Isian ekstrem dan isian salah di tab Hidrograf: tidak boleh galat JS, angka NaN, atau hasil tanpa pesan
  G='12 Isian ekstrem';const set=async o=>{await pg.evaluate(o=>{for(const[k,v]of Object.entries(o)){const e=document.getElementById(k);if(!e)continue;if(e.type==='checkbox')e.checked=v;else e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}},o);await sleep(900)};
- const BASE={iCN:75,iT:1,iTd:6,iA:451.26,iL:43.63,iLc:19.06,iS:0.00971,iCt:1.5,iCp:0.6,iQb:0,iM:'gev'};
+ const BASE={iCN:75,iT:1,iTd:6,iA:451.26,iL:43.63,iLc:19.06,iS:0.00971,iTpN:'ct',iCt:1.5,iCp:0.6,iQb:0,iM:'gev'};
  for(const v of[{iCN:0},{iCN:101},{iCN:-5},{iCN:''},{iCN:'abc'},{iA:0},{iA:-10},{iS:0},{iL:0},{iCt:0},{iCp:0},{iTd:0},{iTd:''}]){await set(Object.assign({},BASE,v));const r=await pg.evaluate(()=>({last:!!LAST,er:!!document.querySelector('#out .er'),nan:/NaN|Infinity|undefined/.test(document.getElementById('out').innerText)}));
   benar(G,'isian salah '+JSON.stringify(v)+' → pesan galat, tanpa hasil',r.er&&!r.last&&!r.nan)}
  for(const v of[{iCN:100},{iCN:1},{iCN:30},{iTd:24},{iTd:1},{iTd:48},{iA:0.05,iL:0.3,iLc:0.15,iS:0.05},{iA:50000,iL:600,iLc:280,iS:0.0004},{iS:0.9},{iCt:3,iCp:0.9},{iT:10},{iT:'pmf'}]){await set(Object.assign({},BASE,v));

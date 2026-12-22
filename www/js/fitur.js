@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-22m',items:[
+ baru:[{id:'2026-12-22n',items:[
+  {i:'wave',t:'Waktu tunda HSS Snyder sama dengan SCS',p:'Pekerjaan baru memakai 0,6·tc; pekerjaan tersimpan tetap memakai Ct miliknya. Pilihannya ada di 5.1.'}]},
+ {id:'2026-12-22m',items:[
   {i:'check',t:'Debit banjir sama di semua kartu',p:'Penelusuran waduk, Ruang publikasi, kartu pembanding, dan kalibrasi memakai debit per sub-DAS seperti tab 5.'}]},
  {id:'2026-12-22l',items:[
   {i:'check',t:'Nama penyusun dan kualitas PDF cukup diisi di 11.1',p:'Laporan hasil perhitungan lengkap mengikuti isian itu.'}]},

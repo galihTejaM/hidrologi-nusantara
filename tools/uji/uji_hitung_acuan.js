@@ -36,8 +36,8 @@ const conv=(pe,uh,N,Qb)=>{const q=new Array(N).fill(Qb);pe.forEach((p,i)=>uh.for
  cek('Statistik','Yn (dihitung tepat)',R.Yn,f2.Yn,5e-4);cek('Statistik','Sn (dihitung tepat)',R.Sn,f2.Sn,5e-4);
  Ts.forEach((T,i)=>{if(T<1.5)return;const f=frek(am,T);for(const k of['gumbel','gumbelS','logn'])cek('Frekuensi '+k,'T'+T,R[k][i],f[k],2e-3);cek('Frekuensi lp3 (acuan Wilson–Hilferty)','T'+T,R.lp3[i],f.lp3,1e-2)});
  // 2. hujan rencana → hidrograf, banyak variasi
- const VAR=[{},{iCN:60},{iCN:90},{iT:3},{iT:7},{iTd:3},{iTd:12},{iTd:24},{iSS:'curv'},{iSN:'alx'},{iSN:'gam'},{iQb:15},{iTc:'bw'},{iTc:'nrcs'},{iCt:2,iCp:0.8},{iKa:3},{iM:'gumbel'},{iM:'logn'},{iM:'lp3'},{iM:'gevL'},{iM:'gumbelS'},{iHy:'m24'},{iA:120,iL:18,iLc:8,iS:0.02},{iA:2500,iL:110,iLc:52,iS:0.003,iCN:82,iT:8}];
- const BASE={iCN:75,iT:1,iTd:6,iSS:'tri',iSN:'tri',iQb:0,iTc:'kir',iCt:1.5,iCp:0.6,iKa:2,iM:'gev',iHy:'td',iA:451.26,iL:43.63,iLc:19.06,iS:0.00971,iSH:false,iNH:false};
+ const VAR=[{},{iCN:60},{iCN:90},{iT:3},{iT:7},{iTd:3},{iTd:12},{iTd:24},{iSS:'curv'},{iSN:'alx'},{iSN:'gam'},{iQb:15},{iTc:'bw'},{iTc:'nrcs'},{iCt:2,iCp:0.8},{iTpN:'tc'},{iTpN:'tc',iTc:'bw',iCp:0.8},{iKa:3},{iM:'gumbel'},{iM:'logn'},{iM:'lp3'},{iM:'gevL'},{iM:'gumbelS'},{iHy:'m24'},{iA:120,iL:18,iLc:8,iS:0.02},{iA:2500,iL:110,iLc:52,iS:0.003,iCN:82,iT:8}];
+ const BASE={iCN:75,iT:1,iTd:6,iSS:'tri',iSN:'tri',iQb:0,iTc:'kir',iTpN:'ct',iCt:1.5,iCp:0.6,iKa:2,iM:'gev',iHy:'td',iA:451.26,iL:43.63,iLc:19.06,iS:0.00971,iSH:false,iNH:false};
  for(const v of VAR){await set(Object.assign({},BASE,v));const L=await pg.evaluate(()=>JSON.parse(JSON.stringify(LAST)));const G='Variasi '+(JSON.stringify(v).replace(/[{}"]/g,'')||'dasar');
   const A=L.A,Ln=L.L,S=L.S,CN=L.CN,ti=+(v.iT||1),T=Ts[ti];console.log('  '+G.padEnd(48),'T='+T,'A='+A,'CN='+CN,'Td='+L.Td,'tc('+L.tcm+')='+L.tc.toFixed(2),'P24='+L.P24.toFixed(1),'Pe='+L.Pe.toFixed(1),'Qp SCS/Sny/ITB/Nak='+[L.mS,L.mN,L.mI,L.mK].map(x=>x.toFixed(1)).join('/'));
   if(['gumbel','logn','gumbelS','gevL','lp3'].includes(v.iM)){const f=frek(am,T);cek(G,'P24 = hujan rencana '+v.iM,L.P24,f[v.iM],v.iM==='lp3'?1e-2:v.iM==='gevL'?5e-3:2e-3)}
@@ -50,8 +50,8 @@ const conv=(pe,uh,N,Qb)=>{const q=new Array(N).fill(Qb);pe.forEach((p,i)=>uh.for
    else cek(G,'jumlah hujan jam-jaman = R24·(Td/24)^(1/3) (Mononobe IDF 24 jam)',P,L.P24*(L.Td/24)**(1/3),1e-6)}
   // HSS SCS segitiga
   const tp=0.6*L.tc,Tp=0.5+tp;if(L.shS==='tri'){cek(G,'SCS Tp',L.TpS,Tp,1e-6);cek(G,'SCS Qp (0,208·A/Tp)',L.QpS,0.208*A/Tp,1e-6);cek(G,'SCS Tb = 2,67Tp',L.TbS,2.67*Tp,2e-3)}
-  // Snyder (konvensi aplikasi: tp = F·Ct·(L·Lc)^0,3; Qp = 0,278·Cp·A/tpR)
-  const tps=1*L.Ct*(L.L*L.Lc)**0.3,tpR=tps+0.25*(1-tps/5.5);cek(G,'Snyder tp',L.tp,tps,1e-6);cek(G,'Snyder tpR',L.tpR,tpR,1e-6);cek(G,'Snyder Qp',L.QpN,0.278*L.Cp*A/tpR,1e-6);
+  // Snyder (konvensi aplikasi: tp = F·Ct·(L·Lc)^0,3 atau 0,6·tc; Qp = 0,278·Cp·A/tpR)
+  const tps=v.iTpN==='tc'?0.6*tcRef:(v.iCt||1.5)*(L.L*L.Lc)**0.3,tpR=tps+0.25*(1-tps/5.5);cek(G,'Snyder tp',L.tp,tps,1e-6);cek(G,'Snyder tpR',L.tpR,tpR,1e-6);cek(G,'Snyder Qp',L.QpN,0.278*L.Cp*A/tpR,1e-6);
   // Nakayasu
   const Tg=Ln>15?0.4+0.058*Ln:0.21*Ln**0.7,TpK=Tg+0.8*1,T03=L.kA*Tg;cek(G,'Nakayasu Tg',L.tgK,Tg,1e-6);cek(G,'Nakayasu Tp',L.TpK,TpK,1e-6);cek(G,'Nakayasu Qp',L.QpK,A*1/(3.6*(0.3*TpK+T03)),1e-6);
   // volume HSS = 1 mm, konvolusi, volume hidrograf = Pe·A

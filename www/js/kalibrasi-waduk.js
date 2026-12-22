@@ -21,7 +21,7 @@ function kvPe(P,CN){const Z=scsS(CN);let c=0,prev=0;return P.map(p=>{c+=p;const 
 //  CN: digeser sama besar di semua sub-DAS (ΔCN = CN − CN DAS); pada pilihan CN-DAS atau sub-DAS yang mengikuti CN DAS dipakai CN itu sendiri
 const kvPunya=r=>HidroCnSub.pakai()!=='das'&&(r.cnEd||r.cnSrc==='peta');
 function kvSetara(CN,kt){const L=LAST,h=KV.hss,b3=v=>+v.toFixed(3),b1=v=>+v.toFixed(1);if(CN===L.CN&&kt===1)return{base:{},cn:null,id:null};
- const X={S:['iTcm','tcman',L.tc],N:['iCt','Ct',L.Ct],I:['iIct','iCt',L.iCt]}[h],v=X?b3(X[2]*kt):NaN,base=X?{[X[1]]:v}:{tMul:kt};if(h==='S')base.tcm='man';
+ const X={S:['iTcm','tcman',L.tc],N:['iCt','Ct',L.Ct],I:['iIct','iCt',L.iCt]}[h],v=X?b3(X[2]*kt):NaN,base=X?{[X[1]]:v}:{tMul:kt};if(h==='S')base.tcm='man';if(h==='N')base.tpN='ct';
  return{base,id:X?X[0]:null,v,cn:(c,r)=>b1(kvPunya(r)?Math.min(Math.max(99,c),Math.max(1,c+CN-L.CN)):CN)}}
 function kvSub(ev,CN,kt,bf){const L=LAST;if(!L||!L.sd)return null;const S=kvSetara(CN,kt),m={},R=sdRun(Object.assign({},L.sd.base,{Qb0:bf},S.base),sbRows(),0,'II',undefined,[KV.hss],S.cn,{P:ev.P,pe:(P,cn)=>m[cn]||(m[cn]=kvPe(P,cn))});
  return R?{pe:ev.P.map((_,i)=>R.sub.reduce((a,o)=>a+o.pe[i]*o.r.A,0)/R.A),q:ev.P.map((_,i)=>bf+(R.q[KV.hss].qd[i]||0))}:null}
@@ -33,7 +33,7 @@ function kvCepat(ev,bf){const L=LAST;if(!L||!L.sd||SB.m==='mc')return null;const
   G.forEach(g=>{const pe=kvPe(ev.P,cn(g.r.CN,g.r));pe.forEach((p,i)=>{if(p>0)for(let k=1;i+k<n;k++)q[i+k]+=p*g.h[k]})});return q}}
 // catatan parameter terkalibrasi yang dipakai tab 5 (#kvcal, ikut tersimpan); berlaku selama CN dan parameter waktunya belum diubah lagi
 function kvPakai(){let c=null;try{c=JSON.parse(document.getElementById('kvcal').value||'null')}catch(_){}if(!c||!LAST)return null;const n=id=>+(($('#'+id)||{}).value),sama=(a,b)=>Math.abs(a-b)<=1e-6*Math.max(1,Math.abs(b));
- return sama(n('iCN'),c.iCN)&&(!c.id||sama(n(c.id),c.v))&&(c.id!=='iTcm'||$('#iTc').value==='man')&&HidroCnKartu.nilai()===c.sub?c:null}
+ return sama(n('iCN'),c.iCN)&&(!c.id||sama(n(c.id),c.v))&&(c.id!=='iTcm'||$('#iTc').value==='man')&&(c.id!=='iCt'||$('#iTpN').value==='ct')&&HidroCnKartu.nilai()===c.sub?c:null}
 function kvSim(ev,CN,kt,bf){const D=kvSub(ev,CN,kt,bf);if(D)return D;const uh=kvScale(kvUH(KV.hss),kt),pe=kvPe(ev.P,CN),n=ev.n,q=new Array(n).fill(bf);pe.forEach((p,i)=>{if(p<=0)return;for(let k=1;k<uh.length&&i+k<n;k++)q[i+k]+=p*uh[k]});return{q,pe}}
 function kvBf(ev){if(KV.bf==='man')return KV.bfv;if(!ev.Q)return 0;const f0=ev.Q.find(isFinite);return isFinite(f0)?f0:0}
 function kvMet(o,s){const I=o.map((v,i)=>i).filter(i=>isFinite(o[i])&&isFinite(s[i]));if(I.length<3)return null;const O=I.map(i=>o[i]),S=I.map(i=>s[i]),m=HM.mean(O),so=O.reduce((a,b)=>a+b,0),ss=S.reduce((a,b)=>a+b,0);
@@ -125,8 +125,8 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
  if(t.id==='kvrun'){const ev=kvGetEv('kv1');if(!ev||ev.err||!LAST)return kvShow();rvSetup();t.disabled=true;t.textContent='Menghitung…';setTimeout(()=>{const b=kvAuto(ev);KV.cn=b.cn;KV.kt=b.kt;t.disabled=false;t.textContent='Kalibrasi otomatis';kvShow()},20)}
  else if(t.id==='kvreset'){KV.cn=null;KV.kt=1;kvShow()}
  else if(t.id==='kvuse'&&KV.cn!=null&&LAST){const L=LAST,set=(id,v)=>{const el=$('#'+id);if(el)el.value=+v.toFixed(3)},hss=KV.hss,cn=KV.cn,kt=KV.kt;
-  if(L.sd){const S=kvSetara(cn,kt);sbRows().forEach((r,i)=>{if(S.cn&&kvPunya(r))HidroCnSub.isi(r,i,S.cn(r.CN,r))});set('iCN',cn);if(S.id){set(S.id,S.v);if(S.id==='iTcm'){$('#iTc').value='man';$('#iTcm').disabled=false}}sbRe()}
-  else{set('iCN',cn);if(KV.hss==='N')set('iCt',L.Ct*KV.kt);if(KV.hss==='I')set('iIct',(KV.kt*L.TpI-0.5)/(L.TLI/L.iCt));if(KV.hss==='S'){const tc=(KV.kt*L.TpS-0.5)/0.6;if(tc>0){$('#iTc').value='man';$('#iTcm').disabled=false;set('iTcm',tc)}}}
+  if(L.sd){const S=kvSetara(cn,kt);sbRows().forEach((r,i)=>{if(S.cn&&kvPunya(r))HidroCnSub.isi(r,i,S.cn(r.CN,r))});set('iCN',cn);if(S.id){set(S.id,S.v);if(S.id==='iTcm'){$('#iTc').value='man';$('#iTcm').disabled=false}if(S.id==='iCt'){$('#iTpN').value='ct';dasX()}}sbRe()}
+  else{set('iCN',cn);if(KV.hss==='N'){set('iCt',L.Ct*KV.kt);$('#iTpN').value='ct';dasX()}if(KV.hss==='I')set('iIct',(KV.kt*L.TpI-0.5)/(L.TLI/L.iCt));if(KV.hss==='S'){const tc=(KV.kt*L.TpS-0.5)/0.6;if(tc>0){$('#iTc').value='man';$('#iTcm').disabled=false;set('iTcm',tc)}}}
   KV.cn=null;KV.kt=1;calc();const id={S:'iTcm',N:'iCt',I:'iIct'}[hss]||null,c=$('#kvcal');if(c&&LAST){c.value=JSON.stringify({hss,cn:+cn.toFixed(3),kt:+kt.toFixed(3),iCN:+$('#iCN').value,id,v:id?+$('#'+id).value:null,sub:HidroCnKartu.nilai()});c.dispatchEvent(new Event('change',{bubbles:true}))}}});
 kvMount();
 function rpLgOf(s){let n=s;while(n&&n.parentElement){const x=n.nextElementSibling;if(x&&x.classList.contains('lg'))return x;n=n.parentElement;if(n.classList.contains('card'))break}return s.parentElement}

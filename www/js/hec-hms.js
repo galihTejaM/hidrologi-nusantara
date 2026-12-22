@@ -13,7 +13,7 @@ function hmsData(){const L=LAST;if(!L||!L.uhS)return null;
  const sub=[];
  try{if(typeof SB!=='undefined'&&SB.rows&&SB.rows.length){const base=uhPar({Td:L.Td,hy:L.hy,Qb:0});
   SB.rows.forEach(r=>{if(!r.on)return;const p=typeof sbPar==='function'?sbPar(base,r):Object.assign({},base,{A:r.A,L:r.L,Lc:r.Lc,S:r.S,CN:r.CN}),TCA=tcAll(r.A,r.L,r.S,r.CN,p.Y),tc=(p.tcm==='man'&&p.tcman>0?p.tcman:TCA[p.tcm==='man'?'kir':p.tcm]),
-   cn0=L.isPMF?sbCnPmf(r.CN):r.CN,Si=Math.min(25400/cn0-254,KL.awc),cn=25400/(Si+254),tp=p.F*p.Ct*Math.pow(r.L*r.Lc,p.N),// Muskingum-Cunge: debit acuan dari Qp lokal HSS SCS
+   cn0=L.isPMF?sbCnPmf(r.CN):r.CN,Si=Math.min(25400/cn0-254,KL.awc),cn=25400/(Si+254),tp=snyTp(p,tc),// Muskingum-Cunge: debit acuan dari Qp lokal HSS SCS
    KX=sbAlur(r,SB.m==='mc'&&r.Lr>0?qMax(dfFlood(p,L.P24,cn0,uhBuild(p).S))[0]:0,L.Qb||0,SB.S0>0?SB.S0:L.S),K=KX.Kt,n=K>0?KX.ns*Math.max(1,Math.ceil(2*KX.K*KX.X-1e-9)):0;
    sub.push({nm:r.nm,A:r.A,cn,Ia:KL.lam*Si,lag:0.6*tc*60,tp,Cp:p.Cp,Lr:r.Lr,K,X:KX.X,n})})}}catch(_){}
  return{L,lagMin,Ia,S,K:KL,CNh,tstr,nEnd,sub,warnDt:1>0.29*lagMin/60}}

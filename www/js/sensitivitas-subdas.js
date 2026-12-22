@@ -2,7 +2,7 @@ document.addEventListener('input',e=>{if(!['iHy','iTd','iRd'].includes(e.target.
 // ===== Pembangun hidrograf satuan mandiri (dipakai uji sensitivitas dan model sub-DAS) =====
 const UHN={S:'SCS',N:'Snyder',I:'ITB',K:'Nakayasu'};
 function uhPar(o){const v=id=>{const e=$('#'+id);return e&&e.value!==''?+e.value:NaN},d=(x,b)=>isFinite(x)?x:b;
- const p={A:v('iA'),L:v('iL'),S:v('iS'),Lc:v('iLc'),CN:v('iCN'),Ct:v('iCt'),Cp:v('iCp'),F:d(v('iF'),1)||1,N:d(v('iN'),0.3)||0.3,X:d(v('iX'),2.5)||2.5,shS:$('#iSH')&&$('#iSH').checked?'hms':$('#iSS').value,shN:$('#iNH')&&$('#iNH').checked?'hms':$('#iSN').value,
+ const p={A:v('iA'),L:v('iL'),S:v('iS'),Lc:v('iLc'),CN:v('iCN'),Ct:v('iCt'),tpN:($('#iTpN')||{}).value||'ct',Cp:v('iCp'),F:d(v('iF'),1)||1,N:d(v('iN'),0.3)||0.3,X:d(v('iX'),2.5)||2.5,shS:$('#iSH')&&$('#iSH').checked?'hms':$('#iSS').value,shN:$('#iNH')&&$('#iNH').checked?'hms':$('#iSN').value,
   itV:($('#iIv')||{}).value||'1',iCt:d(v('iIct'),1)||1,iCp:d(v('iIcp'),1)||1,iA:v('iIa'),iB:d(v('iIb'),1)||1,kA:d(v('iKa'),2)||2,ktr:d(v('iKtr'),1)||1,
   tcm:($('#iTc')||{}).value||'kir',tcman:v('iTcm'),Y:d(v('iTcY'),0),Qb:Math.max(0,d(v('iQb'),0)),tMul:1,Td:Math.max(1,Math.min(24,Math.round(v('iTd')||6))),hy:($('#iHy')||{}).value||'td'};
  if(!isFinite(p.iA))p.iA=p.itV=='1'?1.5:2.5;return Object.assign(p,o||{})}
@@ -12,7 +12,7 @@ function uhBuild(p){const {A,L,S,Lc,CN}=p,TCA=tcAll(A,L,S,CN,p.Y),tc=(p.tcm==='m
  const SCT=[[0,0],[.1,.015],[.2,.075],[.3,.16],[.4,.28],[.5,.43],[.6,.6],[.7,.77],[.8,.89],[.9,.97],[1,1],[1.1,.98],[1.2,.92],[1.3,.84],[1.4,.75],[1.5,.66],[1.6,.56],[1.8,.42],[2,.32],[2.2,.24],[2.4,.18],[2.6,.13],[2.8,.098],[3,.075],[3.5,.036],[4,.018],[4.5,.009],[5,.004]];
  const scs=z=>{const T=p.shS=='hms'?SCTH:SCT;if(z<=0||z>=5)return 0;for(let i=1;i<T.length;i++)if(z<=T[i][0]){const a=T[i-1],b=T[i];return a[1]+(b[1]-a[1])*(z-a[0])/(b[0]-a[0])}return 0};
  const TpS=0.5+0.6*tc,QpS=0.208*A/TpS,TbS=2.67*TpS;let uS;if(p.shS=='curv'||p.shS=='hms'){const g=norm(k=>QpS*scs(k/TpS),Math.ceil(5*TpS)+1);uS=arr(g,Math.ceil(5*TpS)+2)}else{const g=norm(k=>tri(k,QpS,TpS,TbS),Math.ceil(TbS)+1);uS=arr(g,Math.ceil(TbS)+2)}
- const tp=p.F*p.Ct*p.tMul*Math.pow(L*Lc,p.N),tr=tp/5.5,tpR=tp+0.25*(1-tr),QpN=0.278*p.Cp*A/tpR,TpN=tpR+0.5,TbN=2000*A/(3600*QpN);let uN;
+ const tp=snyTp(p,tc),tr=tp/5.5,tpR=tp+0.25*(1-tr),QpN=0.278*p.Cp*A/tpR,TpN=tpR+0.5,TbN=2000*A/(3600*QpN);let uN;
  if(p.shN=='hms'){uN=snyHms(A,tp,p.Cp).u.slice()}
  else if(p.shN=='alx'){const lam=3.6*QpN*TpN/A,aa=1.32*lam*lam+0.15*lam+0.045,fx=t=>{const x=t/TpN;return x<=0?0:QpN*Math.pow(10,-aa*(1-x)*(1-x)/x)};let m=TpN;for(let k=Math.ceil(TpN);k<400;k++){m=k;if(fx(k)<0.005*QpN)break}uN=arr(norm(fx,m+1),Math.ceil(m)+2)}
  else if(p.shN=='gam'){const fx=t=>t<=0?0:QpN*Math.pow((t/TpN)*Math.exp(1-t/TpN),p.X);let m=TpN;for(let k=Math.ceil(TpN);k<400;k++){m=k;if(fx(k)<0.005*QpN)break}uN=arr(norm(fx,m+1),Math.ceil(m)+2)}

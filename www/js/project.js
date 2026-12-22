@@ -98,6 +98,8 @@ async function restore(p){restoring=true;if(window.HidroTahan)HidroTahan.pasang(
   for(const id of (p.order||[])){const el=document.getElementById(id),rec=await fGet(p.id+'|'+id);if(!el||!rec)continue;const dt=new DataTransfer();rec.files.forEach(f=>dt.items.add(new File([f.blob],f.name,{type:f.type,lastModified:f.last})));el.files=dt.files;el.dispatchEvent(new Event('change',{bubbles:true}));await idle(600)}
   tabs.forEach(b=>b.click());goal();await idle(200);gambar();await idle(200);
   const want=pindahan(p.fields||{});
+  // Pekerjaan yang disimpan sebelum ada pilihan waktu tunda Snyder tetap dihitung dengan Ct miliknya
+  if('#iCt' in want&&!('#iTpN' in want))want['#iTpN']='ct';
   // Semua tab sudah dibuka sekali di atas (isi tab yang dibangun saat dibuka sudah ada). Putaran berikutnya tidak
   // membuka ulang semua tab: tiap pembukaan menggambar ulang tab itu (koreksi bias, peta) tanpa mengubah angka.
   for(let pass=0;pass<6;pass++){let n=0;if(pass)goal();await idle(200);
