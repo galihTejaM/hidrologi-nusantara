@@ -54,7 +54,7 @@ const TAB={
 function tabAktif(){const b=document.querySelector('#nv button.on');return b?b.dataset.i:'0'}
 let t=0;
 function render(){const e=document.getElementById('sub');if(!e||typeof R==='undefined'||!R)return;let g=e.querySelector('.sbxg');
- let h='';try{const fn=TAB[tabAktif()];h=fn?fn():''}catch(_){h=''}
+ let h='';try{const fn=window.HidroKosong&&HidroKosong.blok()?null:TAB[tabAktif()];h=fn?fn():''}catch(_){h=''}
  if(!g){g=document.createElement('span');g.className='sbxg';g.setAttribute('aria-live','polite');g.tabIndex=0;g.setAttribute('role','group');g.setAttribute('aria-label',T('Indikator langkah ini'));e.appendChild(g)}
  if(g.innerHTML!==h)g.innerHTML=h;}
 const nanti=(ms=250)=>{clearTimeout(t);t=setTimeout(render,ms)};

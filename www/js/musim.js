@@ -82,7 +82,7 @@ function musimDari(M,p){const ix={};M.forEach(r=>ix[r.y*12+r.mo]=r);const ys=[..
  for(const y of ys){const k0=y*12+p.s,rs=[];for(let j=0;j<p.L;j++){const r=ix[k0+j];if(!r)break;rs.push(r)}if(rs.length===p.L)out.push({y,P:rs.reduce((s,r)=>s+r.P,0),Q:rs.map(r=>r.Q)})}
  return out}
 function hitung(){if(typeof daQ!=='function')return{er:'Modul debit andalan belum siap.'};const sel=pilihan();if(!sel.length)return null;
- let M;try{M=daQ()}catch(e){return{er:'Debit bulanan belum bisa dihitung: '+e.message}}if(!M||!M.length)return{er:'Data hujan harian DAS belum ada atau belum cukup untuk neraca air bulanan.'};
+ let M;try{M=daQ()}catch(e){return{er:'Debit bulanan belum bisa dihitung: '+e.message}}if(daKurang().length)return{er:'Luas atau lintang DAS belum diisi. [data perlu dilengkapi]'};if(!M||!M.length)return{er:'Data hujan harian DAS belum ada atau belum cukup untuk neraca air bulanan.'};
  const p=periode(sel),W=sel.reduce((s,x)=>s+Math.max(0,+x.o.w||0),0),w=x=>W>0?Math.max(0,+x.o.w||0)/W:1/sel.length;
  let lo=0,hi=0;sel.forEach(x=>{const S=SIFAT[sifatOf(x.z)]||SIFAT.N;lo+=w(x)*S.lo;hi+=w(x)*S.hi});if(!isFinite(hi))hi=Infinity;
  const ms=musimDari(M,p);if(ms.length<3)return{er:`Data GPM hanya mencakup ${ms.length} musim lengkap (${BLN[p.s]}, ${p.L} bulan). Perlu minimal 3 tahun.`,p};
