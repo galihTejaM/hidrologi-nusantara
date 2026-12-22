@@ -1,0 +1,4 @@
+HSS yang dipakai	Unit hydrograph in use	采用的单位线	使用する単位図
+Dipakai juga di model sub-DAS, sensitivitas, kalibrasi, dan penelusuran waduk.	Also used in the sub-basin model, sensitivity, calibration and reservoir routing.	也用于子流域模型、敏感性分析、率定和水库调洪。	小流域モデル、感度分析、キャリブレーション、貯水池追跡にも使用します。
+dipilih di Hidrograf banjir	chosen in Flood hydrograph	在洪水过程线中选择	洪水ハイドログラフで選択
+Pilih HSS ini di kartu Hidrograf banjir (tab #), lalu kalibrasi dan tekan "Pakai parameter terkalibrasi".	Choose this unit hydrograph in the Flood hydrograph card (tab #), then calibrate and press "Use calibrated parameters".	在洪水过程线卡片（第 # 页）中选择此单位线，然后率定并点击“使用率定参数”。	洪水ハイドログラフのカード（タブ #）でこの単位図を選び、キャリブレーション後に「キャリブレーション値を使う」を押してください。
