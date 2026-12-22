@@ -56,6 +56,7 @@ Globe 3D (MapLibre, 5 peta dasar), Kunci otomatis dan sidik jari, App Check, 4 b
   Push ke cabang lain hanya membuat website pratinjau 14 hari (alamat di Summary GitHub Actions).
 - APK resmi diterbitkan ke repo publik `analisa-hidrologi-rilis` (secret `RILIS_TOKEN`), hanya dari cabang utama.
 - Kunci tanda tangan APK hanya di secret `KUNCI_APK` (base64). Nomor build = nomor run + 370, melanjutkan repo lama.
+- Tanpa GitHub Actions: `npm run bangun:apk` membangun APK di komputer sendiri, tidak menerbitkan apa pun. Panduan: `docs/BUILD-LOKAL.md`.
 - Secret `FIREBASE_SERVICE_ACCOUNT` dipakai untuk Hosting. Bila deploy aturan gagal karena izin, tempel `firestore.rules` manual di Firebase Console.
 
 ## Firebase (paket Spark gratis)

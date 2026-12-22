@@ -11,6 +11,9 @@
     "audit:4": "node tools/audit/audit.js 4",
     "audit:pasang": "node tools/audit/audit.js pasang",
     "sync": "cap sync android",
+    "bangun:cek": "node tools/bangun/apk_lokal.js --cek",
+    "bangun:apk": "node tools/bangun/apk_lokal.js",
+    "uji:pasang": "npm install --no-save --no-audit --no-fund playwright@1.63.0 && npx playwright install chromium",
     "test:proyek": "node tools/uji/uji_proyek.js"
   },
   "dependencies": {

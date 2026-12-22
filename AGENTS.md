@@ -104,13 +104,19 @@ node tools/uji/uji_subtab_subdas.js      # memeriksa angka kunci Qp Way Apu (518
 node tools/i18n/bangun_kamus.js          # bangun ulang www/data/i18n-analisa.js setelah ubah TSV
 node tools/ukur/ukur_kinerja_hp.js       # ukur kinerja dengan CPU diperlambat
 npx -y firebase-tools@latest emulators:start --only firestore,auth --project demo-hidro   # untuk uji akun/cloud (butuh Java)
-npx cap sync android && (cd android && ./gradlew assembleRelease)                       # build APK lokal (biasanya cukup lewat CI)
+npm run bangun:cek                       # kelengkapan komputer untuk build dan uji lokal
+npm run bangun:apk                       # APK release lokal tanpa GitHub Actions → bangun-lokal/ (lihat di bawah)
 ```
 - **Pagar uji `npm test`** (`tools/uji/jalankan_uji.js`): menyalakan server `www/` sendiri lalu menjalankan 17 uji angka dan rumus tanpa akun
   dan internet (±7 menit); juga otomatis di GitHub Actions (`.github/workflows/uji.yml`) pada setiap push dan PR. Wajib lulus sebelum digabung.
   Satu uji saja: `npm test -- uji_angka_kunci`. `tools/uji/uji_angka_kunci.js` mencocokkan 58 besaran × 4 kondisi data contoh Way Apu dengan
   `tools/uji/acuan/angka-kunci.json` (toleransi relatif 1e-9); acuan hanya diperbarui (`--perbarui`) bila rumus sengaja diubah dengan persetujuan pengguna.
   Folder kerja uji (tangkapan layar, unduhan) = `UJI_TMP`, bawaan `/tmp`. Uji tampilan dan uji emulator tidak termasuk pagar: jalankan sendiri yang terkait perubahan.
+- **Build lokal** (`tools/bangun/apk_lokal.js`, panduan pengguna `docs/BUILD-LOKAL.md`): langkahnya sama dengan `apk.yml` sampai APK jadi, dikerjakan pada
+  salinan di `bangun-lokal/kerja` (tidak masuk git). Nomor build = versi resmi terakhir, versi berakhiran `-lokal`. Butuh JDK 21, SDK Platform 36, Build-Tools 35.0.0.
+  Kunci resmi lewat `KUNCI_APK_BERKAS`; tanpa itu APK hanya percobaan. Tidak boleh ditambah perintah terbit atau token. Bila `apk.yml`, `uji.yml`, atau versi SDK
+  berubah, ubah skrip ini juga; `node tools/uji/uji_bangun_lokal.js` memeriksanya. Di lingkungan awan: izinkan `dl.google.com` dan `cdn.sheetjs.com`,
+  dan isi `NODE_USE_ENV_PROXY=1` bila internet lewat proxy.
 - Uji emulator mengganti `js/firebase-config.js` lewat `route` dengan `projectId:"demo-hidro", emulator:true` (contoh: `tools/uji/uji_alur_inti.js`).
   Dependensi uji tambahan bila perlu: `npm i axe-core @firebase/rules-unit-testing firebase` di folder terpisah lalu `NODE_PATH`.
 - `uji_xss_lanjut.js` menghapus semua akun/dokumen emulator: jangan jalankan paralel dengan uji lain.

@@ -24,6 +24,12 @@ jobs:
           distribution: temurin
           java-version: 21
 
+      - name: Periksa kunci layanan website sebelum menerbitkan apa pun
+        # Isi rahasia tidak pernah ditampilkan, hanya bentuknya. Tanpa langkah ini APK bisa terbit padahal website gagal diperbarui.
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: node tools/bangun/periksa_kunci_layanan.js
+
       - name: Pasang dependensi
         run: npm ci
 

@@ -1,0 +1,19 @@
+// Build APK lokal (tools/bangun/apk_lokal.js) harus tetap sejalan dengan .github/workflows/apk.yml dan tidak bisa menerbitkan apa pun.
+// Jalankan: node tools/uji/uji_bangun_lokal.js   (tanpa browser, server, atau internet)
+const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
+const AKAR=path.join(__dirname,'..','..'),baca=f=>fs.readFileSync(path.join(AKAR,f),'utf8'),L=require('../bangun/apk_lokal');
+const yml=baca('.github/workflows/apk.yml'),uji=baca('.github/workflows/uji.yml'),skrip=baca('tools/bangun/apk_lokal.js'),paket=JSON.parse(baca('package.json'));
+let ok=0,gagal=0;const cek=(n,b)=>{b?ok++:gagal++;console.log((b?'✓ ':'✗ ')+n)};
+cek('nomor versi 1, 99, 100, 276, 354',[[1,'0.1.1'],[99,'0.1.99'],[100,'0.2.0'],[276,'0.3.76'],[354,'0.4.54']].every(([n,v])=>L.versi(n)===v));
+cek('rumus nomor versi di apk.yml belum berubah',yml.includes('VER="0.$(( BUILD_NO / 100 + 1 )).$(( BUILD_NO % 100 ))"'));
+cek('SheetJS sama dengan apk.yml',yml.includes(L.XLSX.url)&&/^[0-9a-f]{64}$/.test(L.XLSX.sha256));
+cek('Node dan JDK sama dengan apk.yml',yml.includes('node-version: '+L.NODE)&&yml.includes('java-version: '+L.JDK));
+cek('SDK sama dengan variables.gradle',baca('android/variables.gradle').includes('compileSdkVersion = '+L.SDK_API));
+const urut=['npm','cap_versi.js','buat_manifest.js','sync','--periksa','assembleRelease'],ada=t=>{let i=0;return urut.every(x=>(i=t.indexOf(x,i)+1)>0)};
+cek('urutan langkah build sama dengan apk.yml',ada(yml)&&ada(skrip.slice(skrip.indexOf('function salin'))));
+cek('sidik jari kunci resmi sama dengan apk.yml',yml.includes(L.SHA1_KUNCI));
+cek('nomor build dibaca gradle dari BUILD_NO',baca('android/app/build.gradle').includes('System.getenv("BUILD_NO")')&&skrip.includes('BUILD_NO:String(n)'));
+cek('kunci tanda tangan tidak ada di repositori',!/\.(keystore|jks|p12)$/im.test(execFileSync('git',['ls-files'],{cwd:AKAR,encoding:'utf8',maxBuffer:1e8})));
+cek('skrip lokal tidak memuat perintah terbit atau token',!/gh release|firebase-tools|git push|RILIS_TOKEN|GH_TOKEN|SERVICE_ACCOUNT|analisa-hidrologi-rilis/i.test(skrip));
+cek('versi Playwright sama dengan uji.yml',uji.includes(/playwright@[\d.]+/.exec(paket.scripts['uji:pasang'])[0]));
+console.log(`${ok} lulus, ${gagal} gagal`);process.exit(gagal?1:0);
