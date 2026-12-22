@@ -96,7 +96,7 @@ giliran edit 5 menit) + `data/isi`, `berkas/*`, `pesan/*`; `undangan/{KODE}`; `p
 npm ci                                   # dependensi Capacitor
 npx http-server www -p 8790 -s           # server lokal (atau: python3 -m http.server 8790 -d www)
 node tools/uji/uji_<nama>.js             # satu uji (Playwright, butuh server di 8790)
-npm test                                 # pagar uji: 24 uji angka/rumus (wajib lulus)
+npm test                                 # pagar uji: 25 uji angka/rumus (wajib lulus)
 npm run audit:1                          # audit 4 tingkat: audit:1 Cepat … audit:4 Penuh (lihat di bawah)
 npm run audit:pasang                     # sekali per mesin: alat audit tambahan (axe-core, emulator Firebase) di luar repositori
 node tools/uji/uji_rumus_lanjut.js       # rumus vs acuan independen (334 cek)
@@ -107,7 +107,7 @@ npx -y firebase-tools@latest emulators:start --only firestore,auth --project dem
 npm run bangun:cek                       # kelengkapan komputer untuk build dan uji lokal
 npm run bangun:apk                       # APK release lokal tanpa GitHub Actions → bangun-lokal/ (lihat di bawah)
 ```
-- **Pagar uji `npm test`** (`tools/uji/jalankan_uji.js`): menyalakan server `www/` sendiri lalu menjalankan 24 uji angka dan rumus tanpa akun
+- **Pagar uji `npm test`** (`tools/uji/jalankan_uji.js`): menyalakan server `www/` sendiri lalu menjalankan 25 uji angka dan rumus tanpa akun
   dan internet (±7 menit); juga otomatis di GitHub Actions (`.github/workflows/uji.yml`) pada setiap push dan PR. Wajib lulus sebelum digabung.
   Satu uji saja: `npm test -- uji_angka_kunci`. `tools/uji/uji_angka_kunci.js` mencocokkan 58 besaran × 4 kondisi data contoh Way Apu dengan
   `tools/uji/acuan/angka-kunci.json` (toleransi relatif 1e-9); acuan hanya diperbarui (`--perbarui`) bila rumus sengaja diubah dengan persetujuan pengguna.
@@ -220,6 +220,7 @@ tabel + interpretasi, akhiri dengan kesimpulan kualitas analisa yang mengikuti h
 - Selama pulihkan, gambar ulang ditahan oleh `tahan.js`. **Jangan tahan `render()`/`calc()` saat boot** (kartu sub-DAS hilang).
 - Nilai yang bisa "diketik atau ikut otomatis" (mis. CN sub-DAS) wajib mencatat asalnya di isian tersimpan (`#sbcned`): peristiwa `change` saat pekerjaan dibuka tidak berarti diketik pengguna (`HidroProyek.memulihkan()`).
 - Kartu yang membutuhkan debit banjir memakai `sdBanjir(L,P,T,kunci)`, jangan konvolusi sendiri dengan `LAST.uhS`: itu HSS DAS utuh, sedangkan tab 5 memakai model sub-DAS. Metode lain (hujan efektif atau HSS berbeda) lewat `o.pe` dan `o.uh`. Dijaga `uji_debit_sama`.
+- Waktu tunda HSS Snyder dihitung satu fungsi, `snyTp(p,tc)` (hidrograf.js): `#iTpN` `tc` = 0,6·tc (bawaan), `ct` = F·Ct·(L·Lc)^n. Pekerjaan tersimpan tanpa kunci `#iTpN` dipulihkan sebagai `ct`. Kode yang mengisi `#iCt` harus memindahkan pilihan ke `ct` (`setP` sudah). Dijaga `uji_waktu_tunda_snyder`.
 - Parameter hasil kalibrasi yang dipakai tab 5 dicatat di isian tersembunyi `#kvcal`; `KV.pakai` bernilai null begitu CN atau parameter waktunya diubah. Label "terkalibrasi" hanya dari sini, bukan dari `KV.cn` (hasil yang belum dipakai).
 - CN hanya diisi di kartu 3.2 Nilai CN. Pilihan tersimpan di `#cnsrc` (`man`/`imp`) dan `#cnuse` (`das`/`sub`); kosong = belum dipilih, hitungan seperti semula. CN per sub-DAS tetap tersimpan lewat isian tersembunyi di kartu Model sub-DAS (`p11|k=CN&sb=n`); isian di kartu 3.2 sengaja tanpa id.
 - Simpan dikunci (`restoring`) sejak pekerjaan terbaca sampai pulih; jangan menaruh `await` sebelum kuncinya dipasang. Isian dari perangkat lain (`terapkan`) menunggu `pulih`. Uji: `uji_ketuk_saat_memuat.js`.
@@ -253,7 +254,7 @@ tabel + interpretasi, akhiri dengan kesimpulan kualitas analisa yang mengikuti h
 | Qp SCS T2, model sub-DAS (dipakai tab 5) | **518,9 m³/s** (jam ke-8) | angka kunci, `uji_subtab_subdas.js` toleransi 0,5 |
 | Qp SCS T2, DAS utuh (pembanding) | **636,7 m³/s** (jam ke-7) | angka kunci |
 | Hujan T2 / CN | 96,4 mm / 75 | |
-| Qp Snyder T2 sub-DAS / DAS utuh | 369,0 / 248,0 m³/s | |
+| Qp Snyder T2 sub-DAS / DAS utuh | 516,2 / 571,2 m³/s | Waktu tunda 0,6·tc (bawaan sejak 22 Des 2026); dengan Ct 1,5: 369,0 / 248,0 |
 | Qp SCS T10/T100/T1000 sub-DAS | 1031,2 / 1567,0 / 1975,8 m³/s | DAS utuh 1289,2 / 1976,8 / 2503,0 |
 | CN II otomatis (WorldCover + HYSOGs) | 80,18 (acuan independen 80,19) | `uji_cn_otomatis.js` |
 | Statistik lanjutan | 18/18 layak; terbaik P3 L-moment, R100 201,3 mm | acuan lmoments3 + SciPy |

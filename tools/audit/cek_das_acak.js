@@ -23,7 +23,7 @@ function acuan(o,P24){const{A,L,Lc,S,CN,Td,Ct,Cp,a}=o;
  return{Pe:Pe.reduce((x,y)=>x+y,0),SCS:Qp(scs),Snyder:Qp(sny),ITB:Qp(itb),Nakayasu:Qp(nak)}}
 (async()=>{const br=await chromium.launch(),{pg,galat}=await buka(br);await tab(pg,4);
  // pilihan rumus dibuat tetap; luas acak berbeda dari jumlah sub-DAS contoh, jadi aplikasi menghitung DAS utuh
- await isi(pg,{iSS:'tri',iSN:'tri',iQb:0,iTc:'kir',iHy:'td',iM:'gev',iSH:false,iNH:false});
+ await isi(pg,{iSS:'tri',iSN:'tri',iTpN:'ct',iQb:0,iTc:'kir',iHy:'td',iM:'gev',iSH:false,iNH:false});
  const maks={SCS:0,Snyder:0,ITB:0,Nakayasu:0},buruk=[];let peMaks=0,utuh=0,nol=0;
  for(let i=0;i<N;i++){const A=bulat(Math.exp(antara(Math.log(10),Math.log(5000))),1),L=bulat(antara(1.2,2.2)*A**0.55,2),o={A,L,Lc:bulat(L*antara(0.35,0.6),2),S:bulat(Math.exp(antara(Math.log(0.002),Math.log(0.06))),5),CN:bulat(antara(60,95),1),Td:Math.round(antara(3,24)),Ct:bulat(antara(1,2.5),2),Cp:bulat(antara(0.4,0.8),2),a:bulat(antara(1.5,3),1)},T=Math.floor(antara(0,8));
   await isi(pg,{iA:o.A,iL:o.L,iLc:o.Lc,iS:o.S,iCN:o.CN,iTd:o.Td,iCt:o.Ct,iCp:o.Cp,iKa:o.a,iT:T},150);

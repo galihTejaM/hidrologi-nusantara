@@ -10,7 +10,7 @@ const APLR=[
  ['button[data-hhfix]',()=>typeof BC!=='undefined'&&BC.meth==='mae'&&BC.ser==='amax'&&!BC.fix],
  ['[data-cn="0"]',()=>typeof CNV!=='undefined'&&CNV&&aplEq(aplVal('iCN'),Math.round(CNV.cn*10)/10)],
  ['[data-cn="1"]',()=>typeof CNV!=='undefined'&&CNV&&aplEq(aplVal('iCN'),Math.round(CNV.cn*10)/10)&&(!(CNV.a>0)||aplEq(aplVal('iA'),Math.round(CNV.a*100)/100))],
- ['[data-ct]',b=>{const [a,c,d]=b.dataset.ct.split(',');return [[a,'iCt'],[c,'iCp'],[d,'iF']].every(([v,id])=>v===undefined||v===''||aplEq(aplVal(id),v))}],
+ ['[data-ct]',b=>{const [a,c,d]=b.dataset.ct.split(',');return !(a&&aplVal('iTpN')!=='ct')&&[[a,'iCt'],[c,'iCp'],[d,'iF']].every(([v,id])=>v===undefined||v===''||aplEq(aplVal(id),v))}],
  ['#cnsend',()=>{const R=typeof CNC!=='undefined'?CNC:null;if(!R||!R.both)return false;const v=R.slope?R.tot.cns:R.tot.cn;return aplEq(aplVal('iCN'),+v.toFixed(1))}],
  ['button[data-sl]',b=>aplEq(aplVal('iS'),(+b.dataset.sl).toPrecision(4),1e-9)],
  ['#tpuse',()=>typeof HR!=='undefined'&&HR.curve&&aplVal('iHy')==='emp'&&+aplVal('iTd')===Math.max(1,Math.min(24,HR.Dmed))],

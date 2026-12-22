@@ -757,7 +757,7 @@ details.dadv>.dg{margin-top:8px}
 ::highlight(hsingkat){text-decoration:underline dotted;text-decoration-color:var(--c1);text-underline-offset:3px}
 .gsing{position:fixed;z-index:80;max-width:min(300px,calc(100vw - 16px));background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:9px 12px;font-size:13.5px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .gsing b{display:block;color:var(--c1);margin-bottom:2px}
-.tcx[hidden],.qbx[hidden],#cnimp[hidden]{display:none!important}
+.fld[hidden],.tcx[hidden],.qbx[hidden],#cnimp[hidden]{display:none!important}
 /* layar lebar: tombol sebelumnya/Buka semua/Ringkas bawaan di kartu langkah dulu putih di atas latar terang (tidak terbaca) */
 .flow .fnav .btn:not(.fnx){background:var(--sf);border:1px solid var(--bd);color:var(--tx)}
 /* indikator per tab di baris kepala (indikator.js): layar lebar menyambung sebaris; HP satu baris geser agar tidak memakan layar */

@@ -16,6 +16,7 @@ const KONDISI=[
  {nama:'Gumbel, T 100 tahun',isian:{iM:'gumbel',iT:'7'}},
  {nama:'Log Pearson III, CN 85',isian:{iM:'lp3',iCN:'85'}},
  {nama:'tc Kerby, Td 12 jam',isian:{iTc:'bw',iTd:'12'}},
+ {nama:'waktu tunda Snyder dari Ct 1,5',isian:{iTpN:'ct'}},
 ];
 
 async function potret(pg){return pg.evaluate(()=>{

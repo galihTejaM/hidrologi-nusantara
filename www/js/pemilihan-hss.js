@@ -50,7 +50,7 @@ function phCard(){const L=LAST;if(!L||!L.uhS)return `<div class="card" id="phbox
  ${row('Perubahan debit puncak bila angka masukan meleset (%)',PHK.map((k,i)=>cell(g(sens[i],0),best(sens,v=>v)[i])),'angka masukan khas tiap HSS diubah sedikit (waktu ± 20%, Cp ± 20%, α Nakayasu 1,5–3); makin kecil berarti hasilnya makin stabil. CN tidak dihitung karena sama untuk semua HSS')}
  ${fld?row(`Rasio Qp T${f(R.T[Math.max(0,R.T.findIndex(t=>t>=Tf))],0)} ÷ debit lapangan ${g(qf,0)} m³/s`,PHK.map((k,i)=>cell(g(fld[i],2),best(fld,v=>Math.abs(Math.log(v)))[i])),'mendekati 1 makin cocok'):''}
  </table></div>
- <ul class="sm" style="margin:8px 0 0;padding-left:18px">${PHK.map(k=>`<li><b>${phName(k)}:</b> ${PHO[k]}${k==='N'&&L.Ct===1.5&&L.Cp===0.6?'; Ct dan Cp masih nilai bawaan':''}${k==='S'?'; tc '+TCN[L.tcm||'kir']:''}.</li>`).join('')}</ul>`;
+ <ul class="sm" style="margin:8px 0 0;padding-left:18px">${PHK.map(k=>`<li><b>${phName(k)}:</b> ${PHO[k]}${k==='N'&&L.Ct===1.5&&L.Cp===0.6?'; Ct dan Cp masih nilai bawaan':''}${k==='N'&&L.tpN==='tc'?'; waktu tunda sama dengan SCS':''}${k==='S'?'; tc '+TCN[L.tcm||'kir']:''}.</li>`).join('')}</ul>`;
  return `<div class="card" id="phbox"><h2>Pemilihan HSS</h2><div class="sub">Penilaian keempat HSS dengan dua jenis bukti. A: kecocokan dengan data debit/TMA teramati (menentukan). B: kewajaran fisik dan konsistensi bila data debit belum ada (indikatif). Hujan rencana, CN, dan aliran dasar sama dengan tab 5.</div>
  ${dec}
  <h3 style="font-size:15px;margin:14px 0 6px">A. Kecocokan dengan data teramati</h3>${tA}

@@ -2,7 +2,7 @@
 // Pasangan 1 = SCS-CN + HSS SCS (hasil utama aplikasi). Pasangan 2 = Green-Ampt + HSS Snyder.
 // Green-Ampt: f = K·(1 + ψ·Δθ/F), Δθ = (1 − Se)·θe, dihitung tiap 1 menit (Chow dkk., 1988, §4.3–4.4),
 //  bagian kedap air tanpa kehilangan (sama seperti HEC-HMS). Parameter tanah Rawls dkk. (1983) = tabel 3.4 Modul 2.
-// Snyder: lag tp = 0,6·tc (Modul 2 §4.3–4.4, sama dengan lag SCS), Cp bawaan 0,6, atau tp = F·Ct·(L·Lc)^n dari isian 5.1.
+// Snyder: lag tp = 0,6·tc (Modul 2 §4.3–4.4, sama dengan lag SCS), Cp bawaan 0,6, atau tp HSS Snyder dari isian 5.1 (snyTp).
 //  HSS dibentuk setara HEC-HMS (snyHms, Clark), jadi angka dapat diketik langsung ke HEC-HMS.
 // Hujan jam-jaman tiap kala ulang sama persis dengan pasangan 1 (hyCalc), sehingga selisih hanya dari metode.
 (function(){
@@ -22,7 +22,7 @@ function tanah(){const K=window.HidroKehilangan;if(!K)return null;const h=hsgDom
 function gaPe(P,se){const K=window.HidroKehilangan,imp=Math.min(100,Math.max(0,ST.imp))/100,pe=K.peMetode(P,{m:'ga',soil:ST.soil,se});return P.map((p,i)=>imp*p+(1-imp)*pe[i])}
 const puncak=q=>{let m=0,t=0;q.forEach((v,j)=>{if(v>m){m=v;t=j}});return{q,m,t}};
 // lag dan Cp Snyder: p = parameter DAS atau sub-DAS (uhPar/sbPar), tc = waktu konsentrasinya
-const lagSny=(p,tc)=>ST.lag==='tc'?0.6*tc:p.F*p.Ct*Math.pow(p.L*p.Lc,p.N),cpSny=L=>ST.lag==='tc'?ST.cp:L.Cp;
+const lagSny=(p,tc)=>ST.lag==='tc'?0.6*tc:snyTp(p,tc),cpSny=L=>ST.lag==='tc'?ST.cp:L.Cp;
 function hitung(L){const s=tanah();if(!s||typeof snyHms!=='function'||typeof hyCalc!=='function')return null;
  const tp=ST.lag==='tc'?0.6*L.tc:L.tp,cp=cpSny(L),U=snyHms(L.A,tp,cp),tpR=tp+0.25*(1-tp/5.5),QpU=0.278*cp*L.A/tpR;
  const PP=pmpArea()*arfK(1),list=R.T.map((t,i)=>({t,p:pq(L.met,i)*arfK(0,t),cn:L.CN})).filter(o=>isFinite(o.p));if(isFinite(PP))list.push({t:'PMF',p:PP,cn:L.CNp||L.CN});
@@ -47,7 +47,7 @@ function kartu(){const L=typeof LAST!=='undefined'?LAST:null;if(!L||!L.uhS||!win
  <div class="k"><div${cur.Q1>=cur.Q2?' class="kmx"':''}><b>${fx(cur.Q1)} m³/s</b><span>Qp pasangan 1, jam ke-${cur.t1}</span></div><div${cur.Q2>cur.Q1?' class="kmx"':''}><b>${fx(cur.Q2)} m³/s</b><span>Qp pasangan 2, jam ke-${cur.t2} (${sd(d)})</span></div><div><b>${fx(cur.Pe1)} / ${fx(cur.Pe2)} mm</b><span>hujan efektif 1 / 2 (${Tn(cur)})</span></div></div>
  <div class="dg"><div class="fld"><label for="pmsoil">Jenis tanah (Green-Ampt)</label><select id="pmsoil"><option value="auto"${ST.auto?' selected':''}>Otomatis${h?' dari HSG '+h:''}</option>${K.TANAH.map(t=>`<option value="${t[0]}"${!ST.auto&&t[0]===ST.soil?' selected':''}>${t[1]}</option>`).join('')}</select><small><b>${esc((K.TANAH.find(t=>t[0]===ST.soil)||s)[1])}</b><br>K ${fx(s[4]*10,2)} mm/jam · ψ ${fx(s[3]*10,0)} mm · θe ${fx(s[2],3)}</small></div>
  ${fl('pmse','Kejenuhan awal Se',ST.se,'0–1','0 = kering, 1 = jenuh')}${H.amc3?fl('pmsep','Se untuk PMF',ST.sep,'0–1','PMF memakai CN AMC III (basah)'):''}${HidroIkut.fld('pmimp','Kedap air',fx(ST.imp,1)+' %',ST.imp,'6|dasbox',[6,'Parameter DAS untuk hidrograf','3.3'])}
- <div class="fld"><label for="pmlag">Lag Snyder tp</label><select id="pmlag"><option value="tc"${ST.lag==='tc'?' selected':''}>0,6·tc (Modul 2)</option><option value="ct"${ST.lag==='ct'?' selected':''}>Ct·(L·Lc)^n (isian 5.1)</option></select><small>tp ${fx(H.tp,2)} jam${ST.lag==='tc'?` = 0,6 × ${fx(L.tc,2)}`:''}</small></div>
+ <div class="fld"><label for="pmlag">Lag Snyder tp</label><select id="pmlag"><option value="tc"${ST.lag==='tc'?' selected':''}>0,6·tc (Modul 2)</option><option value="ct"${ST.lag==='ct'?' selected':''}>Ikut HSS Snyder di 5.1</option></select><small>tp ${fx(H.tp,2)} jam${ST.lag==='tc'?` = 0,6 × ${fx(L.tc,2)}`:''}</small></div>
  ${ST.lag==='tc'?HidroIkut.fld('pmcp','Cp Snyder',fx(ST.cp,2),ST.cp,'2|iCp',[2,'Parameter','5.1'],'Modul 2: 0,4–0,9, bawaan 0,6'):''}</div>
  ${HidroIkut.kabar([...(IMP.beda()?[['Kedap air',fx(ST.imp,1)+' %',fx(lossK().imp,1)+' %']]:[]),...(ST.lag==='tc'&&CP.beda()?[['Cp Snyder',fx(ST.cp,2),fx(num($('iCp').value,NaN),2)]]:[])],'pm')}
  ${chart({t:'Hidrograf dua pasangan metode',mode:'lin',xl:'Waktu (jam)',yl:'Debit Q (m³/s)',x:[...Array(Math.max(cur.q1.length,cur.q2.length)).keys()],xp:'Jam ke-',u:' m³/s',s:[{type:'line',c:'c1',n:`1 SCS-CN + SCS · Qp ${fx(cur.Q1)} m³/s`,y:cur.q1,smooth:1,area:1,pk:1},{type:'line',c:'c2',n:`2 Green-Ampt + Snyder · Qp ${fx(cur.Q2)} m³/s`,y:cur.q2,smooth:1,pk:1}],cap:`${Tn(cur)}, hujan ${fx(cur.P)} mm selama ${cur.P0.length} jam.`})}

@@ -20,7 +20,7 @@ function data(){/* global R,LAST,KAP,HM,gevMaxP,arfK,tpPat,pq,$ */
  const hy0=v('iHy'),Td0=Math.max(1,Math.min(24,Math.round(n('iTd')))),ZA=(/^psa/.test(hy0)||(typeof rdOn==='function'&&rdOn()&&Td0<24&&RDHY.test(hy0)))&&LAST&&LAST.ord&&LAST.P24>0?LAST.ord.map(p=>p/LAST.P24):null,hy=ZA?'emp':['td','m24','tani','scs2','unif','emp'].includes(hy0)?hy0:'emp',Td=ZA?Math.min(24,ZA.length):['scs1','scs1a','scs3'].includes(hy0)?24:Td0,emp=ZA?ZA.slice(0,24):hy==='emp'?tpPat(hy0,Td).f:null,empPot=ZA&&ZA.length>24?ZA.length:0;
  return{nama:pj&&pj.name?pj.name:(window.T?window.T('DAS Way Apu (contoh)'):'DAS Way Apu (contoh)'),sumber:R.src||'',years:R.years.slice(),am:R.am.slice(),T:R.T.slice(),KAP,gevK:gk,
   met:v('iM'),Tidx:isPMF?-1:+iT,isPMF,arf:arfK(isPMF?1:0,isPMF?undefined:R.T[+iT]),P24:LAST.P24,AMC:isPMF&&v('iPa')!=='2'?'III':'II',
-  A:n('iA'),L:n('iL'),S:n('iS'),Lc:n('iLc'),CN:n('iCN'),LK:typeof lossK==='function'?lossK():{lam:.2,imp:0,awc:Infinity},Ct:n('iCt'),Cp:n('iCp'),N:n('iN')||0.3,F:n('iF')||1,X:n('iX')||2.5,Td,Qb:Math.max(0,n('iQb')||0),QB:typeof qbPar==='function'?qbPar():{m:'k',k:0.5,r:0.1},
+  A:n('iA'),L:n('iL'),S:n('iS'),Lc:n('iLc'),CN:n('iCN'),LK:typeof lossK==='function'?lossK():{lam:.2,imp:0,awc:Infinity},Ct:n('iCt'),tpN:v('iTpN')==='tc'?'tc':'ct',Cp:n('iCp'),N:n('iN')||0.3,F:n('iF')||1,X:n('iX')||2.5,Td,Qb:Math.max(0,n('iQb')||0),QB:typeof qbPar==='function'?qbPar():{m:'k',k:0.5,r:0.1},
   hy,emp,empPot,zaNm:ZA?(/^psa/.test(hy0)?((tpPat(hy0,Td0)||{}).nm||'PSA-007'):'dengan reduksi durasi WMO'):'',shS:(document.getElementById('iSH')||{}).checked?'hms':v('iSS'),shN:(document.getElementById('iNH')||{}).checked?'hms':v('iSN'),clk:(()=>{try{const c=snyHms(n('iA'),LAST.tp,n('iCp'));return{Tc:c.Tc,R:c.R,n:c.n,ok:c.ok}}catch(_){return null}})(),tcm:v('iTc')||'kir',TQ:typeof tcPar==='function'?tcPar():null,tcman:n('iTcm')||0,TcY:n('iTcY')||0,
   itV:v('iIv')||'1',iCt:n('iIct')||1,iCp:n('iIcp')||1,iA:n('iIa')||(v('iIv')==='2'?2.5:1.5),iB:n('iIb')||1,kA:n('iKa')||2,ktr:n('iKtr')||1,
   app,L_:LAST,versi:(window.HIDRO_VERSI||''),
@@ -133,7 +133,7 @@ function build(ExcelJS,D){
  P('tc_jam','tc yang dipakai',`=CHOOSE(MATCH(Rumus_tc,Daftar_tc,0),tc_Kirpich,tc_BW,tc_NRCS,IF(tc_manual>0,tc_manual,tc_Kirpich),tc_Kerby,tc_Vel)`,'jam',{nf:'0.00',ok:1});
  P('Bentuk_SCS','Bentuk HSS SCS',D.shS==='hms'?'Kurvilinier HEC-HMS':D.shS==='curv'?'Kurvilinier':'Segitiga','',{nf:'@',list:'"Segitiga,Kurvilinier,Kurvilinier HEC-HMS"'});
  S_('HSS Snyder');
- P('Ct_Snyder','Koefisien Ct',D.Ct,'-',{nf:'0.00'});P('Cp_Snyder','Koefisien Cp',D.Cp,'-',{nf:'0.00'});P('n_Snyder','Pangkat n',D.N,'-',{nf:'0.00'});P('F_Snyder','Faktor F',D.F,'-',{nf:'0.00'});
+ P('Waktu_tunda_Snyder','Waktu tunda tp Snyder: 0,6·tc (sama dengan SCS) atau dari koefisien Ct',D.tpN==='tc'?'0.6 tc':'Ct','',{nf:'@',list:'"0.6 tc,Ct"'});P('Ct_Snyder','Koefisien Ct (dipakai bila waktu tunda = Ct)',D.Ct,'-',{nf:'0.00'});P('Cp_Snyder','Koefisien Cp',D.Cp,'-',{nf:'0.00'});P('n_Snyder','Pangkat n',D.N,'-',{nf:'0.00'});P('F_Snyder','Faktor F',D.F,'-',{nf:'0.00'});
  P('Bentuk_Snyder','Bentuk HSS Snyder',{tri:'Segitiga',alx:'Alexeyev',gam:'Gamma',hms:'HEC-HMS (Clark)'}[D.shN]||'Segitiga','',{nf:'@',list:'"Segitiga,Alexeyev,Gamma,HEC-HMS (Clark)"'});P('X_gamma','Faktor X (bentuk Gamma)',D.X,'-',{nf:'0.00'});
  S_('HSS ITB (Natakusumah dkk., 2011)');
  P('ITB_versi','Versi ITB (1 atau 2)',+D.itV,'-',{nf:'0',list:'"1,2"'});P('ITB_Ct','Koefisien Ct',D.iCt,'-',{nf:'0.00'});P('ITB_Cp','Koefisien Cp',D.iCp,'-',{nf:'0.00'});P('ITB_alfa','α',D.iA,'-',{nf:'0.00'});P('ITB_beta','β (ITB-2)',D.iB,'-',{nf:'0.00'});
@@ -340,7 +340,7 @@ function build(ExcelJS,D){
  const k0=4,kr0=k0+1,kr1=kr0+NK,K=`$E$${kr0}:$E$${kr1}`,RC=c=>`$${c}$${kr0}:$${c}$${kr1}`;
  SS('HSS SCS');SP('Tp_SCS','Tp = D/2 + 0,6·tc (jam)','=0.5+0.6*tc_jam');SP('Qp_SCS','Qp = 0,208·A/Tp (m³/s/mm)','=0.208*A_DAS/Tp_SCS');SP('Tb_SCS','Tb = 2,67·Tp (segitiga) atau 5·Tp (kurvilinier)','=IF(Bentuk_SCS="Segitiga",2.67*Tp_SCS,5*Tp_SCS)');
  SP('tmax_SCS','Batas jam untuk normalisasi','=CEILING(Tb_SCS,1)+1','0');SP('kN_SCS','Faktor normalisasi = 1000A/(3600·Σq)',`=1000*A_DAS/(3600*SUMIFS(${RC('F')},${K},">=1",${K},"<="&tmax_SCS))`,'0.0000');
- SS('HSS Snyder');SP('tplag_Sny','tp = F·Ct·(L·Lc)^n (jam)','=F_Snyder*Ct_Snyder*(L_sungai*Lc_km)^n_Snyder');SP('tr_Sny','tr = tp/5,5 (jam)','=tplag_Sny/5.5');SP('tpR_Sny','tpR = tp + 0,25(1 − tr) (D = 1 jam)','=tplag_Sny+0.25*(1-tr_Sny)');
+ SS('HSS Snyder');SP('tplag_Sny','tp = 0,6·tc atau F·Ct·(L·Lc)^n (jam)','=IF(Waktu_tunda_Snyder="Ct",F_Snyder*Ct_Snyder*(L_sungai*Lc_km)^n_Snyder,0.6*tc_jam)');SP('tr_Sny','tr = tp/5,5 (jam)','=tplag_Sny/5.5');SP('tpR_Sny','tpR = tp + 0,25(1 − tr) (D = 1 jam)','=tplag_Sny+0.25*(1-tr_Sny)');
  SP('Qp_Sny','Qp = 0,278·Cp·A/tpR (m³/s/mm)','=0.278*Cp_Snyder*A_DAS/tpR_Sny');SP('Tp_Sny','Tp = tpR + 0,5 (jam)','=tpR_Sny+0.5');SP('Tb_Sny_seg','Tb segitiga = 2000·A/(3600·Qp) (jam)','=2000*A_DAS/(3600*Qp_Sny)');
  SP('Tc_Clark','Clark Tc (jam), dicari aplikasi agar puncak dan waktunya sesuai tp, Cp',D.clk&&isFinite(D.clk.Tc)?D.clk.Tc:'','0.0000',1);SP('R_Clark','Clark R (jam), minimum 0,5',D.clk&&isFinite(D.clk.R)?D.clk.R:'','0.0000',1);
  SP('CA_Clark','Koefisien penelusuran CA = Δt/(R + 0,5Δt)','=1/(R_Clark+0.5)','0.0000');SP('n_Clark','Panjang HSS Clark = Tc + 12R + 10 (jam)','=CEILING(Tc_Clark+12*R_Clark,1)+10','0');
