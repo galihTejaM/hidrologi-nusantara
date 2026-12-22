@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-22o',items:[
+ baru:[{id:'2026-12-23a',items:[
+  {i:'check',t:'Pekerjaan kosong benar-benar kosong',p:'Tanpa sisa data Way Apu: judul memakai nama pekerjaan, lintang dan elevasi diambil dari DAS Anda.'}]},
+ {id:'2026-12-22o',items:[
   {i:'check',t:'Semua kartu ikut dihitung ulang',p:'Debit andalan, bobot hujan wilayah, peta, dan uji kecocokan langsung mengikuti luas DAS, rentang tahun, dan koreksi bias.'}]},
  {id:'2026-12-22n',items:[
   {i:'wave',t:'Waktu tunda HSS Snyder sama dengan SCS',p:'Pekerjaan baru memakai 0,6·tc; pekerjaan tersimpan tetap memakai Ct miliknya. Pilihannya ada di 5.1.'}]},

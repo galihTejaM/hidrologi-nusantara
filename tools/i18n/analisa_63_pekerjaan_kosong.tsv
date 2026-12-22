@@ -1,0 +1,8 @@
+ET0 bulanan untuk neraca air. Penman-Monteith FAO-56 (Allen dkk., #) adalah metode baku; Hargreaves dipakai bila hanya ada data suhu.	Monthly ET0 for the water balance. Penman-Monteith FAO-56 (Allen et al., #) is the standard method; Hargreaves is used when only temperature data are available.	用于水量平衡的月 ET0。Penman-Monteith FAO-56（Allen 等，#）为标准方法；仅有气温资料时使用 Hargreaves。	水収支に用いる月別 ET0。Penman-Monteith FAO-56（Allen ほか、#）が標準手法で、気温データしかない場合は Hargreaves を使います。
+[data perlu dilengkapi]	[data to be completed]	[数据待补充]	[データの補完が必要]
+Isi lintang DAS, atau impor batas DAS di #.	Enter the catchment latitude, or import the catchment boundary in #.	请输入流域纬度，或在 # 中导入流域边界。	流域の緯度を入力するか、# で流域界を取り込んでください。
+Isi luas DAS di tab #.	Enter the catchment area in tab #.	请在标签页 # 输入流域面积。	タブ # で流域面積を入力してください。
+Isi lintang DAS di #.	Enter the catchment latitude in #.	请在 # 输入流域纬度。	# で流域の緯度を入力してください。
+kosong = # m (asumsi)	blank = # m (assumed)	留空 = # m（假设）	空欄 = # m（仮定）
+Belum ada data hujan	No rainfall data yet	尚无降雨数据	降雨データなし
+Luas atau lintang DAS belum diisi. [data perlu dilengkapi]	Catchment area or latitude is not filled in. [data to be completed]	尚未填写流域面积或纬度。[数据待补充]	流域面積または緯度が未入力です。[データの補完が必要]

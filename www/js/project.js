@@ -84,7 +84,7 @@ function selisih(want){const t={};for(const [k,el] of fields())if(k in want&&!sa
 // Tiap isian dicoba paling banyak 3 kali agar tidak berebut dengan aturan aplikasi yang memang menolak nilai itu.
 let susulMo=null;
 function susul(){if(susulMo)return;let h=0;const t0=Date.now();
- const jalan=()=>{h=0;if(restoring)return;const m=new Map(fields());
+ const jalan=()=>{h=0;if(restoring||!susulMo)return;const m=new Map(fields());
   for(const k of Object.keys(tunda)){const el=m.get(k);if(!el)continue;if(sama(el,tunda[k])){delete tunda[k];continue}if((coba[k]=(coba[k]||0)+1)>3)continue;restoring=true;try{setVal(el,tunda[k])}finally{restoring=false}if(sama(el,tunda[k]))delete tunda[k]}
   if(!Object.keys(tunda).length||Date.now()-t0>60000){susulMo.disconnect();susulMo=null}};
  susulMo=new MutationObserver(()=>{if(!h)h=setTimeout(jalan,400)});susulMo.observe(document.querySelector('main')||document.body,{childList:true,subtree:true});setTimeout(jalan,400)}
@@ -97,7 +97,7 @@ async function restore(p){restoring=true;if(window.HidroTahan)HidroTahan.pasang(
  try{
   for(const id of (p.order||[])){const el=document.getElementById(id),rec=await fGet(p.id+'|'+id);if(!el||!rec)continue;const dt=new DataTransfer();rec.files.forEach(f=>dt.items.add(new File([f.blob],f.name,{type:f.type,lastModified:f.last})));el.files=dt.files;el.dispatchEvent(new Event('change',{bubbles:true}));await idle(600)}
   tabs.forEach(b=>b.click());goal();await idle(200);gambar();await idle(200);
-  const want=pindahan(p.fields||{});
+  const want=pindahan(window.HidroKosong?HidroKosong.bersih(p.fields||{}):p.fields||{});
   // Pekerjaan yang disimpan sebelum ada pilihan waktu tunda Snyder tetap dihitung dengan Ct miliknya
   if('#iCt' in want&&!('#iTpN' in want))want['#iTpN']='ct';
   // Semua tab sudah dibuka sekali di atas (isi tab yang dibangun saat dibuka sudah ada). Putaran berikutnya tidak

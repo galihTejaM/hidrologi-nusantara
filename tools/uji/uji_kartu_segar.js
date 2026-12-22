@@ -59,7 +59,7 @@ const andal=(Q,p)=>{const s=[...Q].sort((a,b)=>b-a),m=p*(s.length+1),i=Math.floo
 
  const kosong=(async()=>{const pg=await buka(false,360);await pg.waitForFunction(()=>window.HidroProyek&&typeof HidroProyek.create==='function',null,{timeout:60000});
   await Promise.all([pg.waitForNavigation({waitUntil:'commit'}),pg.evaluate(()=>{HidroProyek.create({name:'Uji kosong',meta:{awal:'kosong'}})})]);await pg.waitForTimeout(800);await pg.siap(false);
-  const o=await pg.evaluate(async()=>{await ubah({iA:'120',iL:'18',iLc:'8',iS:'0.02',iCN:'80'});const k=rpCardEl(10,'Debit bulanan');return{A:LAST&&LAST.A,s:k?k.querySelector('.sub').textContent:document.getElementById('p10').textContent.trim().slice(0,80)}});
-  cek('pekerjaan kosong: luas yang diisi langsung dipakai tab 9',o.A===120&&(/A = 120,00/.test(o.s)||/belum cukup/.test(o.s)),o);await pg.context().close()})();
+  const o=await pg.evaluate(async()=>{await ubah({iA:'120',iL:'18',iLc:'8',iS:'0.02',iCN:'80',dalat:'-2.5'});const k=rpCardEl(10,'Debit bulanan');return{A:LAST&&LAST.A,s:k?k.querySelector('.sub').textContent:document.getElementById('p10').textContent.trim().slice(0,80)}});
+  cek('pekerjaan kosong: luas dan lintang yang diisi langsung dipakai tab 9',o.A===120&&(/A = 120,00/.test(o.s)||/belum cukup/.test(o.s)),o);await pg.context().close()})();
  await Promise.all([tab9,koreksi,distribusi,batas,kosong].map(x=>x.catch(e=>cek('uji berjalan sampai selesai',false,e.message))));
  cek('tanpa galat halaman',!err.length,err);console.log(`${ok} lulus, ${gagal} gagal`);await br.close();process.exit(gagal?1:0)})();

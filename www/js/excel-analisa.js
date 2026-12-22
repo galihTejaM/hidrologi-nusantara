@@ -27,7 +27,7 @@ function data(){/* global R,LAST,KAP,HM,gevMaxP,arfK,tpPat,pq,$ */
   harian:(()=>{try{const G=getA(),[y0,y1]=YR,t=[],v=[],k=[];[...G.keys()].sort((x,y)=>x-y).forEach(d=>{const y=new Date(d).getUTCFullYear();if(y<y0||y>y1)return;t.push(d);v.push(G.get(d));k.push(okCF()?coefAt(d):1)});return{t,v,k}}catch(_){return null}})(),
   bias:(()=>{try{if(!CF||CF.err)return{cara:1};const sel=GSALL.filter(s=>!BC.off[s.name]),p=pairs(sel);const cara=!okCF()?1:BC.meth=='bin'&&CF.bins?4:BC.meth=='qm'&&CF.qm?5:monthlyOn()?3:2;
    return{cara,meth:BC.meth,glob:CF.glob,month:CF.month,bins:CF.bins?{edges:CF.bins.edges.slice(),ks:CF.bins.ks.slice()}:null,p:{t:p.t,o:p.o,g:p.g},sel:sel.map(x=>x.name)}}catch(_){return null}})(),
-  da:(()=>{try{const M=daMock(),N=typeof daNreca==='function'?daNreca():[],MQ=DA.mod==='nreca'?N:M,ET=daET(),byM=DAM.map((_,mo)=>MQ.filter(r=>r.mo===mo).map(r=>r.Q));
+  da:(()=>{try{if(daKurang().length)return null;const M=daMock(),N=typeof daNreca==='function'?daNreca():[],MQ=DA.mod==='nreca'?N:M,ET=daET(),byM=DAM.map((_,mo)=>MQ.filter(r=>r.mo===mo).map(r=>r.Q));
    return{et:DA.et,T:DA.T.slice(),RH:DA.RH.slice(),u:DA.u.slice(),nN:DA.nN.slice(),dT:DA.dT.slice(),ETm:DA.ETm.slice(),lat:daLat(),z:daZ(),m:DA.m,i:DA.i,SMC:DA.SMC,k:DA.k,V0:DA.V0,PF:DA.PF,q:DA.q,
     mod:DA.mod||'mock',W0:DA.W0,G0:DA.G0,psub:DA.psub,gwf:DA.gwf,kc:DA.kc,rows:M.map((r,i)=>({y:r.y,mo:r.mo,Q:r.Q,P:r.P,n:r.n,Qn:N[i]?N[i].Q:null})),ET:ET.map(e=>e.et),Qd:byM.map(a=>daPct(a,DA.q/100)),Q90:byM.map(a=>daPct(a,0.9))}}catch(_){return null}})(),
   cek:(()=>{const o={},strip=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ').trim()};
