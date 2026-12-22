@@ -15,6 +15,8 @@ const PAGAR=[
  'uji_sub_das',            // parameter HSS per sub-DAS, Muskingum
  'uji_profil_sungai',      // elevasi outlet dan profil sungai mengikuti batas otomatis 3.1; Qp tetap sampai Kirim ditekan
  'uji_ikut_berubah',       // Qp ikut setiap isian yang berubah, sama di tab 5, kartu sub-DAS, HEC-HMS; peringatan jarak alur
+ 'uji_cn_terkunci',        // CN sub-DAS tetap ikut CN DAS/peta sesudah pekerjaan dibuka lagi; ketikan pengguna dan angka pekerjaan lama dipertahankan
+ 'uji_cn_satu_kartu',      // kartu Nilai CN: sumber manual/impor, CN-DAS/CN-sub-DAS, angka dan kunci simpan lama tetap
  'uji_skenario',           // skenario otomatis
  'uji_buka_pekerjaan',     // isian sub-DAS pulih sama saat pekerjaan dibuka, tidak ada kartu yang menggambar ulang terus-menerus
  'uji_ketuk_saat_memuat',  // menu diketuk saat pekerjaan masih dimuat (CPU 4x dan 6x): isian tersimpan tidak tertimpa nilai bawaan

@@ -1,0 +1,8 @@
+CN # sub-DAS (#) tidak mengikuti CN terbaru.	The CN of # sub-basins (#) does not follow the latest CN.	# 个子流域的 CN（#）未随最新 CN 更新。	# 小流域の CN（#）は最新の CN に連動していません。
+CN # sub-DAS (#–#) tidak mengikuti CN terbaru.	The CN of # sub-basins (#–#) does not follow the latest CN.	# 个子流域的 CN（#–#）未随最新 CN 更新。	# 小流域の CN（#–#）は最新の CN に連動していません。
+Nilai ini tersimpan dari versi lama, sehingga Qp tidak berubah saat CN diganti.	These values were saved by an older version, so Qp does not change when CN is changed.	这些数值由旧版本保存，因此更改 CN 时 Qp 不变。	これらの値は旧バージョンで保存されたため、CN を変えても Qp が変わりません。
+Samakan CN	Match CN	统一 CN	CN を合わせる
+Pertahankan	Keep	保留	そのまま保持
+nilai lama	old value	旧值	旧値
+CN ini hanya mengubah Qp DAS utuh. Qp desain memakai CN tiap sub-DAS.	This CN only changes the whole-basin Qp. The design Qp uses the CN of each sub-basin.	此 CN 仅改变全流域 Qp。设计 Qp 采用各子流域的 CN。	この CN は全流域の Qp だけを変えます。計画 Qp は各小流域の CN を使います。
+CN ini tidak dipakai # dari # sub-DAS yang punya CN sendiri.	# of # sub-basins have their own CN and do not use this one.	# 个子流域（共 # 个）有各自的 CN，不使用此 CN。	# / # 小流域は独自の CN を持ち、この CN を使いません。

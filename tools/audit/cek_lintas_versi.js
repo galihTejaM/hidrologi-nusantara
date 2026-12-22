@@ -21,7 +21,9 @@ const UBAH={iCN:'82',iTd:'12',iTc:'bw',iM:'lp3',iT:'5',iCt:'1.8',iCp:'0.7',iKa:'
  await pg.evaluate(()=>HidroProyek.create({name:'Audit lintas versi',meta:{data:'contoh'}}));await sleep(1500);await siap(pg);
  const potret=()=>pg.evaluate(async()=>({f:(await HidroProyek.get(HidroProyek.current().id)).fields,q:[LAST.mS,LAST.mN,LAST.mI,LAST.mK,LAST.P24,LAST.Pe]}));
  const n=await jumlahTab(pg);for(let i=0;i<n;i++){await pg.evaluate(i=>document.querySelectorAll('#nv button')[i].click(),i);await sleep(250)}
- await isi(pg,UBAH,2500);await pg.evaluate(()=>HidroProyek.save());await sleep(1000);const A=await potret();
+ await isi(pg,UBAH,2500);
+ // CN satu sub-DAS diketik di versi lama: harus tetap dipakai walau tempat mengisinya pindah ke kartu Nilai CN
+ await pg.evaluate(()=>{const e=document.querySelector('#sbbox [data-sb="2"][data-k="CN"]');e.value='88';e.dispatchEvent(new Event('change',{bubbles:true}))});await sleep(1500);await pg.evaluate(()=>HidroProyek.save());await sleep(1000);const A=await potret();
  pakaiLama=false;await pg.reload();await sleep(1500);await siap(pg);for(let i=0;i<n;i++){await pg.evaluate(i=>document.querySelectorAll('#nv button')[i].click(),i);await sleep(250)}
  await sleep(1500);const layar=await pg.evaluate(ids=>Object.fromEntries(ids.map(i=>[i,(document.getElementById(i)||{}).value])),Object.keys(UBAH));
  await pg.evaluate(()=>HidroProyek.save());await sleep(1000);const B=await potret();
