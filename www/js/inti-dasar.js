@@ -1,7 +1,8 @@
 // Pecahan dari inti.js (perapian tahap E, isi tidak diubah): nomor subbab (noJ), pola hujan/hyetograf (tpPat, hyCalc), pembungkus grafik.
 // Dimuat berurutan sebelum inti.js; semua nama tetap global seperti sebelumnya.
 // Nomor subbab terkini menurut judul kartu (dipakai teks rujukan seperti "Ubah di 4.9" agar tidak usang saat urutan berubah)
-function noJ(p,judul,cad){try{const sec=document.getElementById('p'+p);if(sec)for(const h of sec.querySelectorAll('h2')){const s=h.querySelector('.stn');if(!s)continue;const t=(h.dataset.k||h.textContent.slice(s.textContent.length)).trim();if(t.startsWith(judul))return s.textContent}}catch(_){}return cad}
+// Kartu GIUH (3.4) disisipkan sesaat sesudah tab 3 digambar; sebelum itu nomor di layar belum nomor akhir, jadi dipakai nomor cadangan.
+function noJ(p,judul,cad){if(+p===6&&!document.getElementById('giuhbox'))return cad;try{const sec=document.getElementById('p'+p);if(sec)for(const h of sec.querySelectorAll('h2')){const s=h.querySelector('.stn');if(!s)continue;const t=(h.dataset.k||h.textContent.slice(s.textContent.length)).trim();if(t.startsWith(judul))return s.textContent}}catch(_){}return cad}
 // Pola hujan (tpPat) dan hyetograf (hyCalc) satu-satunya, dipakai semua kartu (dulu ada salinan lama di sini dan versi baru di hujan-jam-jaman.js).
 // ===== Distribusi temporal hujan: pola baku dan pola empiris dari data jam-jaman =====
 const TANI=[26,24,17,13,7,5.5,4,3.5],SCS2=[0,.011,.022,.034,.048,.063,.080,.098,.120,.147,.181,.235,.663,.772,.820,.854,.880,.902,.921,.937,.952,.965,.977,.989,1];

@@ -33,8 +33,8 @@ function qPakai(){const x=L();if(!x)return null;const k=HidroHss.utama(),c=typeo
 const qChip=()=>{const q=qPakai(),x=L();return q&&isFinite(q.v)?chip('q',`Qp ${q.n} ${fm(q.v,q.v<100?1:0)} m³/s`,T('Debit puncak HSS yang dipakai')+', '+(x&&x.isPMF?'PMF':T('T = {n} tahun',{n:fm(x.Tk,0)}))):''};
 const kVal=(sec,re)=>{const d=[...document.querySelectorAll(`#${sec} .k > div`)].find(e=>re.test((e.querySelector('span')||{}).textContent||''));return d?(d.querySelector('b')||{}).textContent||'':''};
 function amax(){try{let m=-Infinity,y=0;R.am.forEach((v,i)=>{if(v>m){m=v;y=R.years[i]}});return {m,y}}catch(_){return {m:NaN,y:0}}}
-function andalan(){try{if(typeof daMock!=='function'||typeof DA==='undefined')return null;const Q=daMock().map(r=>r.Q).filter(isFinite).sort((a,b)=>b-a);if(!Q.length)return null;
- const q=+DA.q||80,i=Math.min(Q.length-1,Math.max(0,Math.ceil(q/100*Q.length)-1));return {q,v:Q[i],rata:Q.reduce((a,b)=>a+b,0)/Q.length}}catch(_){return null}}
+function andalan(){try{if(typeof daMock!=='function'||typeof DA==='undefined')return null;const Q=daQ().map(r=>r.Q).filter(isFinite);if(!Q.length)return null;
+ const q=+DA.q||80;return {q,v:daPct(Q,q/100),rata:Q.reduce((a,b)=>a+b,0)/Q.length}}catch(_){return null}}
 // isi tiap tab (kunci = data-i tombol menu)
 const TAB={
  0:()=>{const n=R&&R.pts?Object.keys(R.pts).length:0,a=amax();return chip('pin',T('{n} titik GPM',{n}))+(R&&R.nd?chip('sum',T('{n} hari data',{n:fm(R.nd,0)})):'')+(isFinite(a.m)?chip('max',`Xmax ${fm(a.m)} mm (${a.y})`,T(T('Hujan harian maksimum tahunan terbesar'))):'')},
@@ -46,7 +46,7 @@ const TAB={
  11:()=>{const x=L();if(!x)return '';const v=[x.mS,x.mN,x.mI,x.mK].filter(isFinite),p=pmp();return (v.length?chip('q',`Qp 4 HSS ${fm(Math.min(...v),0)}–${fm(Math.max(...v),0)} m³/s`,T('Rentang debit puncak SCS, Snyder, ITB, Nakayasu')):'')+(isFinite(p)?chip('max',`PMP ${fm(p)} mm`):'')+chip('cn',`CN ${fm(x.CN,1)}`)},
  8:()=>{const q=qPakai();return qChip()+chip('check',q&&q.kal?T('HSS terkalibrasi'):T('Belum dikalibrasi'),T('Kalibrasi HSS dengan debit/TMA teramati (langkah 7)'))},
  9:()=>{const x=L();return x?chip('q',T('Debit masuk {n} m³/s',{n:fm(qPakai().v,0)}),T('Debit puncak masuk waduk (HSS dipakai)'))+chip('T',x.isPMF?'PMF':T('T {n} th',{n:fm(x.Tk,0)})):''},
- 10:()=>{const a=andalan();return a?chip('q',`Q${a.q} ${fm(a.v,2)} m³/s`,T('Debit andalan F.J. Mock (bulanan)'))+chip('sum',T('Rata-rata {n} m³/s',{n:fm(a.rata,2)}),T('Debit bulanan rata-rata F.J. Mock')):''},
+ 10:()=>{const a=andalan();return a?chip('q',`Q${a.q} ${fm(a.v,2)} m³/s`,T('Debit andalan bulanan'))+chip('sum',T('Rata-rata {n} m³/s',{n:fm(a.rata,2)}),T('Debit bulanan rata-rata')):''},
  7:()=>{const x=L();return x?chip('area',`A ${fm(x.A,1)} km²`):''},
  3:()=>{const r=rt();return qChip()+(isFinite(r.v)?chip('rain',`R${fm(r.T,0)} ${fm(r.v)} mm`):'')},
  5:()=>{const u=kVal('p5',/uji lolos|pass|通过|合格/i);return u?chip('check',T('{n} uji acuan lolos',{n:esc(u)})):chip('doc',T('Panduan dan rujukan'))}

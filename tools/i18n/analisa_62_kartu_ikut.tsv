@@ -1,0 +1,5 @@
+// Keterangan 3.3 bila luas DAS beda dari jumlah sub-DAS, dan batas durasi hujan 24 jam (5.2)
+Qp desain dihitung sebagai DAS utuh:	Design Qp is computed for the whole catchment:	设计洪峰流量按整个流域计算：	設計ピーク流量は流域全体で計算しています：
+luas DAS # km², jumlah sub-DAS # km² (beda lebih dari #%).	catchment area # km², sum of sub-basins # km² (more than #% apart).	流域面积 # km²，子流域合计 # km²（相差超过 #%）。	流域面積 # km²、小流域の合計 # km²（#% を超える差）。
+Isian # jam dihitung sebagai # jam.	An entry of # hours is computed as # hours.	输入的 # 小时按 # 小时计算。	入力の # 時間は # 時間として計算します。
+Untuk hujan lebih lama, pilih pola PSA-007 # atau # jam.	For longer rainfall, choose the PSA-007 # or # hour pattern.	降雨历时更长时，请选择 PSA-007 的 # 或 # 小时雨型。	より長い降雨には PSA-007 の # または # 時間パターンを選んでください。

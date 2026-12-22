@@ -138,4 +138,8 @@ function plPage2(C){const G=gridIx(C),W2=wTab(C);if(!G||!G.rows.length)return ''
  return `<svg id="plsvg2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}mm" height="${H}mm" font-family="Arial, Helvetica, sans-serif" style="width:100%;height:auto;display:block;background:#fff;border:1px solid var(--bd);border-radius:4px;margin-top:10px" role="img" aria-label="Halaman 2: lampiran data sekunder">${g}</svg>`}
 // peta tab 3 selalu memakai distribusi Pemilihan metode tab 4 (#iM), satu sumber (Des 2026)
 function pgDist(){const e=document.getElementById('iM');return e&&ML[e.value]?e.value:'gev'}
-function pgIkut(){const d=pgDist();if(PG._d===d)return;PG._d=d;if(PG.iv==='design'&&document.getElementById('p6'))try{pgRender()}catch(_){}}
+// PGR = hasil hujan (R) saat tab 3 dan Plotting peta terakhir digambar; hujan berganti (rentang tahun, koreksi bias) = digambar ulang
+let PGR=null,PGT=0;
+const pgKunci=()=>{const m=pgDist();return /^gevK/.test(m)?m+KAP:m};// kappa hanya berpengaruh pada GEV kappa
+function pgIkut(){const d=pgKunci(),hujan=PGR!==R;if(PG._d===d&&!hujan)return;PG._d=d;if((hujan||PG.iv==='design')&&document.getElementById('p6'))try{pgRender()}catch(_){}}
+function pgIkutHujan(){clearTimeout(PGT);PGT=setTimeout(()=>{if(PGR!==R)pgIkut()},120)}

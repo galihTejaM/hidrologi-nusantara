@@ -19,7 +19,7 @@ const methLbl=()=>BC.meth=='qm'?'quantile mapping empiris':BC.meth=='bin'?'tabel
 function computeR(fc){const [y0,y1]=YR,cor=fc===undefined?okCF():(fc&&!!CF&&!CF.err);
  const S=GPMALL.map(s=>({name:s.name,pts:s.pts.filter(p=>{const y=yrOf(p[0]);return y>=y0&&y<=y1}).map(p=>cor?[p[0],p[1]*coefAt(p[0])]:p)}));
  const res=analyze(S,SRC+' ('+y0+'–'+y1+')'+(AW?', hujan areal berbobot '+AWm:'')+(cor?', dikoreksi dengan koefisien '+(BC.meth=='bin'?'per interval hujan':monthlyOn()?'bulanan':'tunggal '+f(CF.glob,3)):''));if(!res.err)fillQ(res);return res}
-function refreshAll(){const res=computeR();if(!res.err)R=res;render();calc();renderExp();renderBC();return res}
+function refreshAll(){const res=computeR();if(!res.err)R=res;render();calc();renderExp();renderBC();pgIkutHujan();return res}
 function setYR(a,b){const old=YR;if(a>b){render();$('#yrmsg').innerHTML='<div class="er">Tahun awal tidak boleh lebih besar dari tahun akhir.</div>';return}
  YR=[a,b];bcCompute();const res=computeR();if(res.err){YR=old;bcCompute();render();$('#yrmsg').innerHTML='<div class="er">'+esc(res.err)+' Rentang dikembalikan ke '+old[0]+'–'+old[1]+'.</div>';return}refreshAll()}
 function getA(){if(GAk!==GPMALL||GAw!==AW){GAw=AW;const m=new Map();GPMALL.forEach(s=>{const w=wOf(s.name);if(w>0)s.pts.forEach(([t,v])=>{if(isNaN(v))return;const e=m.get(t);if(e){e[0]+=v*w;e[1]+=w}else m.set(t,[v*w,w])})});GA=new Map();m.forEach((e,t)=>GA.set(t,e[0]/e[1]));GAk=GPMALL}return GA}

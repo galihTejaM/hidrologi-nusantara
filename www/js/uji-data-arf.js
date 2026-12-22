@@ -93,7 +93,11 @@ function arfRe(){const el=document.getElementById('arfbox');if(el)el.outerHTML=a
 
 // pmf = 1 untuk PMP; T = kala ulang (tahun) untuk metode yang berubah per kala ulang
 function arfK(pmf,T){return pmf?(ARF.pmp?arfF('pmp'):1):arfF(T)*(ARF.f113?1.13:1)}
-document.addEventListener('change',e=>{if(e.target.id==='iA'||e.target.id==='iM'){const el=document.getElementById('arfbox');if(el)el.outerHTML=arfCard()}});
+function arfIkut(){const el=document.getElementById('arfbox');if(el)el.outerHTML=arfCard()}
+document.addEventListener('change',e=>{if(e.target.id==='iA')arfIkut()});
+// Uji kecocokan (tanda "terpilih", baris kappa) dan MLE (baris kappa) digambar ulang bila distribusi atau kappa berubah; lipatan yang terbuka tetap terbuka
+function ujiIkut(){[['Uji kecocokan distribusi',()=>gofHtml(gof(R.am))],['MLE untuk GEV',mleHtml]].forEach(([nm,isi])=>{const el=rpCardEl(1,nm);if(!el)return;const m=document.createElement('div');m.innerHTML=isi();const c=m.firstElementChild,b=[...el.querySelectorAll('details')].map(d=>d.open);
+ c.querySelectorAll('details').forEach((d,i)=>d.open=!!b[i]);el.replaceWith(c)})}
 function render(){
 const YA=yearsOf(GPMALL),yOpts=cur=>{let s='';for(let y=YA[0];y<=YA[1];y++)s+=`<option value="${y}"${y==cur?' selected':''}>${y}</option>`;return s};
 const G=gof(R.am),pk=Object.keys(R.pts);(window.subInfo=()=>{const e=$('#sub');if(!e||!R)return;let n=0;try{n=PG.polys.filter(p=>p.on).length}catch(_){}const c=(ic,t)=>`<span class="sbc"><i>${ic}</i>${t}</span>`;e.title=R.src;e.innerHTML=c('<svg class="sbi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5 11 4l8 3.5-1.5 9L10 20l-6-5.5Z"/></svg>',n?n+' sub-DAS':'Belum ada sub-DAS')+c('<svg class="sbi" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>',YR[0]+'–'+YR[1])+c('<svg class="sbi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5s-6 6.6-6 10.8a6 6 0 0 0 12 0C18 10.1 12 3.5 12 3.5Z"/></svg>','mm/hari')})();
@@ -251,8 +255,8 @@ function r12Sum(){const Q=gevQs(R.am,KAP),A=[...Q,R.gumbel,R.gumbelS,R.lp3,R.log
  return h+` <span>Tanda di luar rentang bukan berarti metode salah. Metode tetap dipilih dari uji kecocokan di ${u}; tanda ini catatan untuk memeriksa panjang data, pencilan, dan koreksi bias (tab 2) yang dapat meratakan atau membesarkan nilai ekstrem.</span>`}
 function r100r2Row(Q){const C=[...Q,R.gumbel,R.gumbelS,R.lp3,R.logn,R.p3,R.ln3].map(r100r2);if(!C.some(isFinite))return '';return `<tr class="r1r2" title="Modul 1 BTB 2022: patokan kasar rasio R100/R2 ${f(R12LO,1)}–${f(R12HI,1)}"><td><b>R100/R2</b><br><small>patokan ${f(R12LO,1)}–${f(R12HI,1)}</small></td>${C.map(v=>!isFinite(v)?'<td>N/A</td>':`<td style="font-weight:700;color:var(--${r12In(v)?'c3':'c2'})">${f(v,2)} ${r12In(v)?'✓':v<R12LO?'<small>rendah</small>':'<small>tinggi</small>'}</td>`).join('')}</tr>`}
 function setKap(v,src){if(isNaN(v))return;KAP=v;if(src!='iK'&&$('#iK'))$('#iK').value=v;if(src!='kap'&&$('#kap'))$('#kap').value=v;if($('#kapv'))$('#kapv').textContent=f(v,2);$('#ksb').innerHTML=ksBody();$('#kapw').innerHTML=kapWarn();$('#rtb').innerHTML=rtBody();if($('#r12n'))$('#r12n').innerHTML=r12Sum();$('#kapn').textContent='Kolom “kappa specified” memakai κ = '+f(v,2)+' (ubah di kartu Pemilihan metode hujan rencana).';calc();clearTimeout(setKap.t);setKap.t=setTimeout(kapKartu,300)}
-// kartu lain yang menampilkan hujan rencana GEV kappa: ARF, kurva frekuensi, tabel titik GPM, selang kepercayaan
-function kapKartu(){const el=document.getElementById('arfbox');if(el)el.outerHTML=arfCard();fqRe();p11Hujan();if(/^gevK/.test(CI.dist))ciRe()}
+// kartu lain yang menampilkan hujan rencana GEV kappa: ARF, uji kecocokan, MLE, hujan wilayah tab 3, kurva frekuensi, tabel titik GPM, selang kepercayaan
+function kapKartu(){arfIkut();ujiIkut();pgIkut();fqRe();p11Hujan();if(/^gevK/.test(CI.dist))ciRe()}
 function tables(){const G=gof(R.am),L=LAST,pk=Object.keys(R.pts);
  const T={'Ringkasan_Titik':[['Titik','Rata-rata (mm/hari)','Maks harian (mm)','Hari hujan >=1 mm (%)','Hujan tahunan (mm)'],...pk.map(k=>[k,R.pts[k].mean,R.pts[k].max,R.pts[k].wet,R.pts[k].annual])],
  'Hujan_Maks_Tahunan':[['Tahun','Hujan harian maks areal (mm)'],...R.years.map((y,i)=>[y,R.am[i]])],

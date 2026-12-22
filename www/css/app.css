@@ -601,6 +601,7 @@ html.kontras a,html.kontras .lk{text-decoration:underline}
 /* ===== aksesibilitas (uji axe-core 2026-12-08) ===== */
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .fld small{font-size:12px}
+.fld small.ingat{color:var(--tx);border-left:3px solid var(--c2);padding-left:7px}
 .fld.dx{opacity:1!important}.fld.dx>label,.fld.dx>input,.fld.dx>select{opacity:.5}
 #pjst,.tbt span{opacity:1;color:#fff}
 .wxc{background:rgba(10,30,90,.28)}
