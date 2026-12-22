@@ -13,10 +13,11 @@ const rel=(a,b)=>Math.abs(a/b-1);
   await c.route('**/js/firebase-config.js',r=>r.fulfill({contentType:'application/javascript',body:''}));
   await c.addInitScript(([lb,tm,ct])=>{if(ct)sessionStorage.setItem('hidro-contoh','1');localStorage.setItem('hidro-bahasa',lb);localStorage.setItem('hidro-kenal','1');localStorage.setItem('hidro-kenal-baru','9999');localStorage.setItem('hidro-tema',tm==='dark'?'gelap':'terang')},[lb,tema,!!contoh]);
   const pg=await c.newPage();pg.err=[];pg.on('pageerror',e=>pg.err.push(e.message));pg.on('console',m=>{if(m.type()==='error'&&!/net::|Failed to load/.test(m.text()))pg.err.push(m.text())});return pg};
- const siap=async pg=>{await pg.waitForFunction(()=>typeof R!=='undefined'&&R.am&&typeof LAST!=='undefined'&&LAST&&document.getElementById('kpbox')&&!document.documentElement.classList.contains('restoring'),null,{timeout:90000});await sleep(2000)};
+ // siap = halaman tidak sedang dibuka atau dipulihkan selama 2 detik berturut-turut
+ const siap=async pg=>{await pg.waitForFunction(()=>{const k=document.documentElement.classList,s=typeof R==='undefined'||!R.am||typeof LAST==='undefined'||!LAST||!document.getElementById('kpbox')||k.contains('booting')||k.contains('restoring')||document.getElementById('skel');if(s){window.tenang=0;return false}window.tenang=window.tenang||performance.now();return performance.now()-window.tenang>2000},null,{timeout:90000});await sleep(2000)};
  const ke5=async pg=>{await pg.evaluate(()=>document.querySelector('#nv button[data-i="2"]').click());await sleep(900)},buka=async pg=>{await pg.evaluate(()=>{const h=document.querySelector('#kpbox.min>h2');if(h)h.click()});await sleep(600)};
  const pg=await buat('id',360,'light');await pg.goto('http://127.0.0.1:8790/index.html');await siap(pg);
- await pg.evaluate(()=>HidroProyek.create({name:'Uji kepekaan',meta:{data:'contoh'}}));await sleep(1500);await siap(pg);await ke5(pg);
+ await Promise.all([pg.waitForNavigation({waitUntil:'commit'}),pg.evaluate(()=>{HidroProyek.create({name:'Uji kepekaan',meta:{data:'contoh'}})})]);await sleep(1500);await siap(pg);await ke5(pg);
  // tunggu sampai pemulihan pekerjaan benar-benar selesai: LAST sub-DAS terisi dan tidak diganti lagi selama 1,5 detik (mesin CI bisa lambat)
  await pg.waitForFunction(()=>{const W=window.__kp||(window.__kp={});if(W.L!==LAST){W.L=LAST;W.t=performance.now();return false}return LAST&&LAST.sd&&sbRows().length>=2&&performance.now()-W.t>1500},null,{timeout:60000,polling:100});
  const kunci=()=>pg.evaluate(()=>JSON.stringify([LAST.mS,LAST.mN,LAST.mI,LAST.mK,LAST.lump&&LAST.lump.mS,qAll(LAST)])),K0=await kunci();
@@ -80,6 +81,6 @@ const rel=(a,b)=>Math.abs(a/b-1);
   await (await q.$('#kpbox')).screenshot({path:`${TMP}/uji-kepekaan-${lb}-${w}-${tm}.png`});await q.context().close()}));
 
  console.log('7. Pekerjaan kosong');
- {const q=await buat('id',360,'light');await q.goto('http://127.0.0.1:8790/index.html');await siap(q);await q.evaluate(()=>HidroProyek.create({name:'Uji kosong',meta:{awal:'kosong'}}));await sleep(1500);await q.waitForFunction(()=>window.HidroKosong&&HidroKosong.aktif()&&document.getElementById('kpbox')&&!document.documentElement.classList.contains('restoring'),null,{timeout:60000});await sleep(1500);await ke5(q);await buka(q);
+ {const q=await buat('id',360,'light');await q.goto('http://127.0.0.1:8790/index.html');await siap(q);await Promise.all([q.waitForNavigation({waitUntil:'commit'}),q.evaluate(()=>{HidroProyek.create({name:'Uji kosong',meta:{awal:'kosong'}})})]);await sleep(1500);await q.waitForFunction(()=>window.HidroKosong&&HidroKosong.aktif()&&document.getElementById('kpbox')&&!document.documentElement.classList.contains('restoring'),null,{timeout:60000});await sleep(1500);await ke5(q);await buka(q);
   const r=await q.evaluate(()=>({t:document.getElementById('kpres').textContent,tb:document.querySelectorAll('#kpres table').length,v:document.getElementById('kpbox').offsetHeight}));cek('pekerjaan kosong: tidak ada angka palsu, tanpa galat',!r.tb&&!q.err.length,{r,e:q.err});await q.screenshot({path:TMP+'/uji-kepekaan-kosong.png'});await q.context().close()}
  console.log(`\n${ok} lulus, ${gagal} gagal`);await br.close();process.exit(gagal?1:0)})().catch(e=>{console.error(e);process.exit(1)});

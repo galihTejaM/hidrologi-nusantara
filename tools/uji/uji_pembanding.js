@@ -8,10 +8,11 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  await c.route('**/js/firebase-config.js',r=>r.fulfill({contentType:'application/javascript',body:''}));
  await c.addInitScript(()=>{localStorage.setItem('hidro-bahasa','id');localStorage.setItem('hidro-kenal','1');localStorage.setItem('hidro-kenal-baru','9999')});
  const pg=await c.newPage();const err=[];pg.on('pageerror',e=>err.push(e.message));
- const siap=async()=>{await pg.waitForFunction(()=>typeof LAST!=='undefined'&&LAST&&!document.documentElement.classList.contains('restoring'),null,{timeout:180000});await sleep(3500)};
+ // siap = halaman tidak sedang dibuka atau dipulihkan selama 2 detik berturut-turut
+ const siap=async()=>{await pg.waitForFunction(()=>{const k=document.documentElement.classList,s=typeof LAST==='undefined'||!LAST||k.contains('booting')||k.contains('restoring')||document.getElementById('skel');if(s){window.tenang=0;return false}window.tenang=window.tenang||performance.now();return performance.now()-window.tenang>2000},null,{timeout:180000});await sleep(3500)};
  const ke5=async()=>{await pg.evaluate(()=>document.querySelector('#nv button[data-i="2"]').click());await sleep(1500);await pg.evaluate(()=>{const b=document.getElementById('pbbox'),cc=b&&b.closest('.cc');if(cc&&cc.classList.contains('min'))b.querySelector('h2').click();else if(b&&b.classList.contains('min'))b.querySelector('h2').click()});await sleep(400)};
  await pg.goto('http://127.0.0.1:8790/index.html');await sleep(3000);
- await pg.evaluate(()=>HidroProyek.create({name:'DAS Way Apu uji pembanding',meta:{data:'contoh'}}));await sleep(1500);await siap();await ke5();
+ await Promise.all([pg.waitForNavigation({waitUntil:'commit'}),pg.evaluate(()=>{HidroProyek.create({name:'DAS Way Apu uji pembanding',meta:{data:'contoh'}})})]);await sleep(1500);await siap();await ke5();
 
  console.log('1. Letak kartu');
  const L0=await pg.evaluate(()=>{const b=document.getElementById('pbbox');return{ada:!!b,prev:b&&b.previousElementSibling&&b.previousElementSibling.id,

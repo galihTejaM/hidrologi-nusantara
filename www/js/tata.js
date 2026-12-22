@@ -35,8 +35,8 @@ if(typeof window.pgRender==='function'){const asli=window.pgRender;window.pgRend
 pasang();
 // hitung ulang saat isian diubah (dulu ditangani pendengar #p2)
 let tc=0;const run=()=>{clearTimeout(tc);tc=0;calc();ringkas()};
-[card,man].forEach(w=>{w.addEventListener('input',e=>{if(e.target.closest('#cnbox'))return;clearTimeout(tc);tc=setTimeout(run,180);if(['eH','eM','eD','iL'].includes(e.target.id))slCalc()});
-w.addEventListener('change',e=>{if(e.target.closest('#cnbox'))return;if(tc)run()})});
+[card,man].forEach(w=>{w.addEventListener('input',e=>{if(e.target.closest('#cnbox,#alurbox'))return;clearTimeout(tc);tc=setTimeout(run,180);if(['eH','eM','eD','iL'].includes(e.target.id))slCalc()});
+w.addEventListener('change',e=>{if(e.target.closest('#cnbox,#alurbox'))return;if(tc)run()})});
 card.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button[data-sl]');if(b){$i('iS').value=(+b.dataset.sl).toPrecision(4);calc();slCalc();ringkas()}});
 const flush=window.calcFlush;window.calcFlush=()=>{if(tc)run();if(typeof flush==='function')flush()};
 const asliCalc=window.calc;if(typeof asliCalc==='function')window.calc=function(){const r=asliCalc.apply(this,arguments);try{ringkas()}catch(_){}return r};
