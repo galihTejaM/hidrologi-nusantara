@@ -17,8 +17,9 @@ const TINGKAT={
  {n:'cek_bahasa',p:'audit/cek_bahasa.js',k:'Galat dan bahasa',parah:'Tinggi'},
 ]},
 2:{nama:'Standar',kapan:'sebelum PR digabung',isi:[
- ...uji('Angka dan rumus','Kritis',PAGAR.filter(n=>!INTI.includes(n)&&n!=='uji_buka_pekerjaan')),
+ ...uji('Angka dan rumus','Kritis',PAGAR.filter(n=>!INTI.includes(n)&&!['uji_buka_pekerjaan','uji_ketuk_saat_memuat'].includes(n))),
  ...uji('Simpan dan pulihkan','Tinggi',['uji_buka_pekerjaan','uji_pilihan_tersimpan','uji_data_awal']),
+ ...uji('Simpan dan pulihkan','Kritis',['uji_ketuk_saat_memuat']),
  {n:'cek_lintas_versi',p:'audit/cek_lintas_versi.js',k:'Simpan dan pulihkan',parah:'Kritis'},
  {n:'cek_layar',p:'audit/cek_layar.js',k:'Tampilan',parah:'Sedang',perlu:'axe'},
  {n:'cek_bahasa --kamus',p:'audit/cek_bahasa.js',a:['--kamus'],k:'Galat dan bahasa',parah:'Sedang',ganti:'cek_bahasa'},
