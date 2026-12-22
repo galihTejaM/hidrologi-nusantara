@@ -12,6 +12,8 @@
 'Tab 3: v dan cara menghitung K dan X kini satu tempat dengan parameter DAS lain. Angka hasil tidak berubah.':['Tab 3: v and the way K and X are set now sit with the other catchment parameters. Results do not change.','第 3 步：v 以及 K、X 的确定方法现与其他流域参数放在一起。结果数值不变。','タブ 3：v と K・X の決め方を他の流域パラメータと同じ場所にまとめました。結果の数値は変わりません。'],
 'Kedap air, Cp, dan jenis tanah cukup diisi sekali':['Enter impervious area, Cp and soil type only once','不透水率、Cp 和土壤类型只需填写一次','不浸透率・Cp・土壌種別の入力は一度だけ'],
 'Kartu pembanding mengikuti kartu utamanya. Pekerjaan lama yang nilainya berbeda tidak diubah; ada tombol Samakan.':['Comparison cards follow their main card. Older projects with different values are not changed; use the Match button.','对比卡片跟随其主卡片。旧项目中不同的数值不会被更改，可使用“一致”按钮。','比較カードは元のカードに従います。値が異なる以前のプロジェクトは変更されず、「合わせる」ボタンで統一できます。'],
+'Distribusi dan kappa cukup dipilih di 4.5':['Choose the distribution and kappa only in 4.5','分布与 kappa 只需在 4.5 选择','分布と kappa の選択は 4.5 だけで完了'],
+'Selang kepercayaan dan kurva GPM dengan stasiun mengikuti pilihan itu.':['Confidence intervals and the GPM and station curves follow that choice.','置信区间以及 GPM 与雨量站曲线随该选择更新。','信頼区間と GPM・観測所の曲線はその選択に従います。'],
 'Nilai CN kini di satu kartu':['CN values now in one card','CN 值集中在一张卡片','CN 値を 1 枚のカードに集約'],
 'Kartu 3.2: pilih isi manual atau data impor, lalu pakai satu CN untuk seluruh DAS atau CN tiap sub-DAS.':['Card 3.2: choose manual entry or imported data, then use one CN for the whole catchment or a CN for each sub-basin.','卡片 3.2：选择手动输入或导入数据，然后全流域使用一个 CN 或各子流域分别使用 CN。','カード 3.2：手入力かインポートデータを選び、流域全体で 1 つの CN、または小流域ごとの CN を使います。'],
 'Kepekaan hidrograf: 9 skenario':['Hydrograph sensitivity: 9 scenarios','过程线敏感性：9 种情景','ハイドログラフの感度：9 シナリオ'],
