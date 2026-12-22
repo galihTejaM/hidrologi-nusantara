@@ -12,7 +12,7 @@ const card=document.createElement('div');card.className='card';card.id='dasbox';
 card.innerHTML='<h2>Parameter DAS untuk hidrograf</h2><div class="sub">Nilai ini dipakai semua HSS di tab 5. Terisi dari tombol Kirim di kartu Batas DAS dan tombol Pakai CN di kartu Tutupan lahan, atau ketik sendiri.</div>';
 const note=$i('dasnote');if(note)card.appendChild(note);
 card.appendChild(dg);
-const kc=document.createElement('div');kc.id='cnket';kc.className='sm';kc.setAttribute('role','status');((card.querySelector('#iCN')||card).closest('.fld')||card).appendChild(kc);// CN DAS vs CN sub-DAS
+const kf=card.querySelector('#iCN').closest('.fld'),kc=document.createElement('span');kc.id='cnket';kc.style.display='block';kc.setAttribute('role','status');(kf.querySelector('small')||kf).appendChild(kc);// CN DAS vs CN sub-DAS; di dalam <small> karena .fld hanya punya 3 baris grid
 const sl=$i('slbox');if(sl)card.appendChild(sl);
 const cn=$i('cnbox');if(cn){cn.classList.remove('card');cn.classList.add('slb');card.appendChild(cn)}
 const ri=$i('rivinfo');if(ri)ri.remove();// salinan tabel 3.2, tidak perlu lagi
