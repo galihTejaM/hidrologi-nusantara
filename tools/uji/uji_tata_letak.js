@@ -21,15 +21,15 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
 
  console.log('2. Tab 3: Parameter DAS diisi di tab 3');
  const J3=await judul(6);
- cek('urutan tab 3: Batas DAS (berisi sungai utama) → Tutupan lahan/CN → Parameter DAS untuk hidrograf → GIUH → hujan wilayah',urut(J3,['Batas DAS','Tutupan lahan','Parameter DAS untuk hidrograf','Tanpa data debit: GIUH','Sel GPM dan metode']),J3);
- const d=await pg.evaluate(()=>({ins:['iA','iL','iS','iLc','iCN','eH','slbox','cnbox'].every(id=>{const e=document.getElementById(id);return e&&e.closest('#p6')&&e.closest('#dasbox')}),p2:!!document.querySelector('#p2 #iA,#p2 #rivinfo,#p2 #slbox,#p2 #cnbox'),ring:(document.getElementById('das5')||{}).textContent||''}));
- cek('isian A, L, S, Lc, CN, kalkulator kemiringan, tabel CN ada di kartu 3.3 (tab 3)',d.ins,d);
+ cek('urutan tab 3: Batas DAS (berisi sungai utama) → Nilai CN → Parameter DAS untuk hidrograf → GIUH → hujan wilayah',urut(J3,['Batas DAS','Nilai CN','Parameter DAS untuk hidrograf','Tanpa data debit: GIUH','Sel GPM dan metode']),J3);
+ const d=await pg.evaluate(()=>({ins:['iA','iL','iS','iLc','eH','slbox'].every(id=>{const e=document.getElementById(id);return e&&e.closest('#p6 #dasbox')})&&['iCN','cnbox'].every(id=>{const e=document.getElementById(id);return e&&e.closest('#p6 #sdcn')}),p2:!!document.querySelector('#p2 #iA,#p2 #rivinfo,#p2 #slbox,#p2 #cnbox'),ring:(document.getElementById('das5')||{}).textContent||''}));
+ cek('isian A, L, S, Lc, kalkulator kemiringan di kartu 3.3; CN dan tabel CN di kartu 3.2 Nilai CN',d.ins,d);
  cek('tab 5 tidak lagi memuat isian ganda (A, Informasi dari peta, kemiringan, tabel CN)',!d.p2,d);
  cek('5.1 bagian 1 berisi ringkasan nilai dan tombol ke 3.3',/451,26 km²/.test(d.ring)&&/Ubah di 3\.3/.test(d.ring),d.ring);
  await buka(6);const q0=await pg.evaluate(()=>LAST.mS);await pg.fill('#iCN','80');await sleep(900);
  const q1=await pg.evaluate(()=>({mS:LAST.mS,CN:LAST.CN,r:document.getElementById('das5').textContent}));
  cek('mengubah CN di tab 3 menghitung ulang hidrograf dan ringkasan 5.1',q1.CN===80&&q1.mS>q0&&/CN 80,0/.test(q1.r),{q0,q1});
- const rv=await pg.evaluate(()=>{pgRender();return{ada:!!document.querySelector('#p6 #dasbox #iCN'),cn:document.getElementById('iCN').value}});
+ const rv=await pg.evaluate(()=>{pgRender();return{ada:!!document.querySelector('#p6 #sdcn #iCN'),cn:document.getElementById('iCN').value}});
  cek('kartu tetap ada dan nilainya utuh setelah tab 3 digambar ulang (pgRender)',rv.ada&&rv.cn==='80',rv);
  await pg.fill('#iCN','75');await sleep(900);
  const tb=await pg.evaluate(()=>{const b=document.getElementById('rivsend');return b?b.textContent:''});cek('tombol Kirim di 3.1 menunjuk ke 3.3',/Parameter DAS \(3\.3\)/.test(tb),tb);

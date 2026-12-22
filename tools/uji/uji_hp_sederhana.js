@@ -25,7 +25,7 @@ const U='http://127.0.0.1:8790/index.html';
 
  console.log('2. U2 subbab inti');
  pg=await ctx(true);await pg.waitForFunction(()=>typeof LAST!=='undefined'&&LAST,null,{timeout:60000});await sleep(2500);
- const INTI={4:['2.1','2.2','2.4'],6:['3.1','3.3','3.5'],1:['4.1','4.5','4.6'],2:['5.1','5.5']};
+ const INTI={4:['2.1','2.2','2.4'],6:['3.1','3.2','3.3','3.5'],1:['4.1','4.5','4.6'],2:['5.1','5.5']};
  for(const p of [4,6,1,2]){await tab(pg,p);const s=await pg.evaluate(p=>[...document.querySelectorAll(`#p${p} .cc`)].filter(b=>b.querySelector('.stn')).map(b=>[b.querySelector('.stn').textContent,!b.classList.contains('min')]),p);
   const buka=s.filter(x=>x[1]).map(x=>x[0]);cek(`p${p}: yang terbuka hanya ${INTI[p].join(', ')}`,JSON.stringify(buka)===JSON.stringify(INTI[p]),buka)}
  await tab(pg,2);const bw=await pg.evaluate(()=>[...document.querySelectorAll('#p2 .cc.min')].filter(b=>b.querySelector('.cchw')).map(b=>b.querySelector('h2').dataset.k));
