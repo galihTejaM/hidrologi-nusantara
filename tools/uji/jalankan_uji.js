@@ -17,6 +17,7 @@ const PAGAR=[
  'uji_ikut_berubah',       // Qp ikut setiap isian yang berubah, sama di tab 5, kartu sub-DAS, HEC-HMS; peringatan jarak alur
  'uji_skenario',           // skenario otomatis
  'uji_buka_pekerjaan',     // isian sub-DAS pulih sama saat pekerjaan dibuka, tidak ada kartu yang menggambar ulang terus-menerus
+ 'uji_ketuk_saat_memuat',  // menu diketuk saat pekerjaan masih dimuat (CPU 4x dan 6x): isian tersimpan tidak tertimpa nilai bawaan
  'uji_debit_andalan',      // Mock, NRECA, Q80/Q90
  'uji_musim',              // perkiraan debit musim BMKG
  'uji_keruntuhan',         // keruntuhan bendungan vs HEC TD-39, Wahl (2004), dan solusi analitik

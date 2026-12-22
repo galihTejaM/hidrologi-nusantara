@@ -11,6 +11,8 @@ let db=null,cur=null,restoring=false,tSave=0;
 // otomatis oleh aplikasi). Nilai ini tidak boleh tertimpa nilai bawaan saat simpan berikutnya, sampai pengguna
 // sendiri mengubah isian tersebut. Kunci → nilai tersimpan.
 let tunda={};const coba={};
+// Selesai saat pekerjaan yang dibuka sudah pulih seluruhnya; perubahan dari perangkat lain menunggu ini.
+let pulih=Promise.resolve();
 
 // ---------- IndexedDB ----------
 function openDb(){return new Promise((ok,no)=>{const r=indexedDB.open(DBN,VER);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('p'))d.createObjectStore('p',{keyPath:'id'});if(!d.objectStoreNames.contains('f'))d.createObjectStore('f',{keyPath:'k'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
@@ -114,7 +116,7 @@ async function restore(p){restoring=true;if(window.HidroTahan)HidroTahan.pasang(
  status(T('Proyek dimuat'))}
 // Isian yang lebih baru dari perangkat lain (lewat cloud.js) diterapkan langsung ke halaman yang sedang terbuka,
 // tanpa memuat ulang. Isian teks yang sedang diketik (fokus) tidak diubah. Isian yang belum tampil disimpan di `tunda`.
-async function terapkan(f){if(!cur||!f)return 0;cur.fields=Object.assign({},cur.fields||{},f);const ak=document.activeElement,lewat=new Set();let total=0;
+async function terapkan(f){await pulih;if(!cur||!f)return 0;cur.fields=Object.assign({},cur.fields||{},f);const ak=document.activeElement,lewat=new Set();let total=0;
  restoring=true;try{const want=pindahan(f);
   for(let pass=0;pass<4;pass++){let n=0,m=new Map(fields());
    for(const k of Object.keys(want)){let el=m.get(k);if(!el||!el.isConnected){m=new Map(fields());el=m.get(k);if(!el)continue}
@@ -233,6 +235,9 @@ async function hapusDlg(id){const p=await pGet(id);if(!p)return;const sh=documen
 function pesan(){const m=sessionStorage.getItem('hidro-pesan');if(!m)return;sessionStorage.removeItem('hidro-pesan');let t=document.getElementById('hptoast');if(!t){t=document.createElement('div');t.id='hptoast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),4500)}
 setTimeout(pesan,600);
 window.HidroProyek={segera,terapkan,kabar,status,hapusDlg,importP,save,snapshot,list:pAll,get:pGet,put:pPut,del:pDel,fileGet:fGet,filePut:fPut,current:()=>cur,open:go,refreshList:()=>{const d=document.getElementById('pjdlg');if(d&&d.open)listDlg();document.dispatchEvent(new Event('hidro-proyek-daftar'))},newP,create,updateMeta,saveAs,exportP,listDlg,bar:()=>bar(),ready:null};
-(async()=>{try{db=await openDb();const id=localStorage.getItem(CURK);cur=id?await pGet(id):null;if(id&&!cur)localStorage.removeItem(CURK);if(!cur&&!sessionStorage.getItem('hidro-contoh'))document.documentElement.classList.add('home');bar();document.dispatchEvent(new Event('hidro-proyek-daftar'));if(cur){document.documentElement.classList.add('restoring');await idle(300);await restore(cur)}else if(window.HidroTahan)HidroTahan.lepas()}
+(async()=>{try{db=await openDb();const id=localStorage.getItem(CURK);cur=id?await pGet(id):null;if(id&&!cur)localStorage.removeItem(CURK);if(!cur&&!sessionStorage.getItem('hidro-contoh'))document.documentElement.classList.add('home');bar();document.dispatchEvent(new Event('hidro-proyek-daftar'));if(cur){document.documentElement.classList.add('restoring');
+  // Kunci simpan sejak pekerjaan terbaca: layar masih berisi nilai bawaan, jadi menu yang diketuk sebelum pemulihan
+  // selesai tidak boleh memicu simpan yang menimpa isian tersimpan (uji_ketuk_saat_memuat.js).
+  restoring=true;pulih=idle(300).then(()=>restore(cur));await pulih}else if(window.HidroTahan)HidroTahan.lepas()}
  catch(e){console.error(e);if(window.HidroTahan)HidroTahan.lepas();bar();status(T('Penyimpanan proyek tidak tersedia: {e}',{e:e.message}))}})();
 })();
