@@ -39,7 +39,7 @@ function butir(){const B=[],add=(s,t,v,p,ref)=>B.push({s,t,v,p,ref}),tr=fn=>{try
  tr(()=>{if(!PG.rivers||!PG.rivers.length)return;const N=RIV||rivNet(),a=+($('iA')||{}).value;if(!N||!isFinite(N.A)||!(a>0))return;const ok=Math.abs(a-N.A)/N.A<0.005;
   add(ok?'ok':'periksa','Luas DAS di hidrograf',ok?S(`A = ${g(a,2)} km², sama dengan analisis DAS`):S(`A tab 5 = ${g(a,2)} km², analisis DAS = ${g(N.A,2)} km²`),6,J(6,'Parameter DAS untuk hidrograf','3.3'))});
  tr(()=>{const C=typeof CNC!=='undefined'?CNC:null,cn=+($('iCN')||{}).value;if(!C||!C.both)return;const v=C.slope?C.tot.cns:C.tot.cn,ok=Math.abs(cn-v)<0.06;
-  add(ok?'ok':'periksa','CN di hidrograf',ok?S(`CN = ${g(cn,1)}, sama dengan tutupan lahan dan jenis tanah`):S(`CN tab 5 = ${g(cn,1)}, hasil tutupan lahan = ${g(v,1)}`),6,J(6,'Tutupan lahan, jenis tanah','3.2'))});
+  add(ok?'ok':'periksa','CN di hidrograf',ok?S(`CN = ${g(cn,1)}, sama dengan tutupan lahan dan jenis tanah`):S(`CN tab 5 = ${g(cn,1)}, hasil tutupan lahan = ${g(v,1)}`),6,J(6,'Nilai CN','3.2'))});
  // 9. tc dan cek kewajaran hidrograf
  tr(()=>{const L=LAST,tm=$('iTc');if(!L||!tm)return;if(tm.value==='kir'&&L.A>0.45)add('periksa','Waktu konsentrasi',S(`tc Kirpich dipakai untuk DAS ${g(L.A,1)} km²; rumus ini untuk DAS kecil (0,4–45 ha)`),2,J(2,'Parameter DAS','5.1'))});
  tr(()=>{const L=LAST;if(!L||!window.HidroCek||!L.uhS||!(L.tc>0)||!(L.L>0))return;const C=HidroCek.cek(L),msg=[];

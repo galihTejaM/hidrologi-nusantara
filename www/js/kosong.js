@@ -24,7 +24,7 @@ function kartu(){let k=document.getElementById('kgk');const p10=document.getElem
  <h2>${T('Belum ada data hujan GPM')}</h2><p class="sm">${T('Pekerjaan ini dimulai kosong. Impor berkas hujan GPM di langkah 1 Data, lalu langkah lainnya akan terbuka.')}</p>
  <div class="kgb"><button type="button" class="gbtn" data-flow="0">${T('Ke 1. Data: impor GPM')}</button><button type="button" class="btn" data-kg="contoh">${T('Pakai data contoh Way Apu')}</button></div></div>`}
 function dasNote(){const p2=document.getElementById('p2');if(!p2||document.getElementById('kdn'))return;const d=document.createElement('div');d.id='kdn';d.className='kdn';d.setAttribute('role','note');
- d.innerHTML=`<b>${T('Parameter DAS belum lengkap')}</b><span>${T('Isi Luas DAS, Panjang sungai, Kemiringan, Lc, dan CN di kartu Parameter DAS untuk hidrograf (tab 3), atau impor batas DAS (KML/KMZ) di langkah 1 lalu hitung di langkah 3.')}</span>`;p2.prepend(d)}
+ d.innerHTML=`<b>${T('Parameter DAS belum lengkap')}</b><span>${T('Isi Luas DAS, Panjang sungai, Kemiringan, dan Lc di kartu Parameter DAS untuk hidrograf serta CN di kartu Nilai CN (tab 3), atau impor batas DAS (KML/KMZ) di langkah 1 lalu hitung di langkah 3.')}</span>`;p2.prepend(d)}
 // Dipanggil project.js sebelum berkas pekerjaan dipulihkan
 function mulai(){if(on)return;on=true;H.classList.add('kosong');
  try{GSALL=[];BC.use=false;BC.off={};if(typeof bcCompute==='function')bcCompute()}catch(e){console.warn('kosong st',e)}

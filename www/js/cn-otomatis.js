@@ -1,9 +1,9 @@
-// ===== CN otomatis dari data global (kartu "Tutupan lahan, jenis tanah, dan CN", tab 3) =====
+// ===== CN otomatis dari data global (kartu "Nilai CN", tab 3) =====
 // Tutupan lahan: ESA WorldCover 10 m 2021 v200 (CC BY 4.0), dikumpulkan ke 1/1200° (±93 m, modus 10×10 piksel).
 // Kelompok hidrologi tanah: HYSOGs250m (Ross dkk. 2018, ORNL DAAC, domain publik), grid asli 1/480° (±250 m).
 // Ubin 1°×1° (zlib, uint8) dibuat oleh tools/cn-data/bangun_cn_data.py dan disimpan di Firebase Hosting /cn-data/.
 // Hasil hanya pratinjau: angka lain tidak berubah sampai pengguna menekan "Pakai". "Pakai" memasang kedua lapisan
-// sebagai berkas di #lcf/#soilf (ikut tersimpan di pekerjaan) dan mengirim CN ke Parameter DAS (#iCN).
+// sebagai berkas di #lcf/#soilf (ikut tersimpan di pekerjaan) dan mengisi CN DAS (#iCN).
 (function(){
 'use strict';
 const WEB='https://aplikasi-hidrologi.web.app/cn-data/';
@@ -139,7 +139,7 @@ async function pakai(){const C=pgCompute(),R=hitung(C);if(!R||!R.both)return;con
  if(PG.lc&&PG.lc.src==='wc')PG.lc.map=Object.assign({},pv.lc.map);if(pv.soil&&PG.soil&&PG.soil.src==='hysogs')PG.soil.map=Object.assign({},pv.soil.map);
  PG.hide.cn=false;
  if(iCN){iCN.value=+v.toFixed(1);iCN.dispatchEvent(new Event('change',{bubbles:true}));if(typeof calc==='function')calc()}
- S.st='idle';S.pv=null;S.msg=okL&&okS?T('Terpakai: CN = {v} dikirim ke Parameter DAS (tab 5); lapisan tutupan lahan dan kelompok tanah terpasang.',{v:f(v,1)}):T('Sebagian lapisan gagal terpasang; periksa kartu di bawah.');CNVR++;pgRender()}
+ S.st='idle';S.pv=null;S.msg=okL&&okS?T('Terpakai: CN DAS = {v}; lapisan tutupan lahan dan kelompok tanah terpasang.',{v:f(v,1)}):T('Sebagian lapisan gagal terpasang; periksa kartu di bawah.');CNVR++;pgRender()}
 async function kembalikan(){const B=S.bak;if(!B)return;
  // lapisan lama tanpa berkas (mis. tidak ada pekerjaan aktif): pasang objeknya langsung
  for(const [k,id,F,O] of [['lc','lcf',B.lc,B.lcObj],['soil','soilf',B.soil,B.soilObj]]){const lama=PG[k];

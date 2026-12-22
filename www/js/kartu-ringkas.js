@@ -3,7 +3,7 @@ const CCMIN=['Rata-rata hujan bulanan','Hujan tahunan per titik','Ground station
 let CCS={};try{CCS=JSON.parse(localStorage.getItem('gpm-cc')||'{}')||{}}catch(_){CCS={}}
 const ccKey=h=>[...h.childNodes].filter(n=>!(n.classList&&(n.classList.contains('stn')||n.classList.contains('ccb')||n.classList.contains('cch')))).map(n=>n.textContent).join('').trim();
 // Tab 2–5: hanya subbab inti yang terbuka bawaan (penilaian HP 360 px, Des 2026); subbab lain diringkas, tetap bisa dibuka
-const CCINTI={4:['Data stasiun dan kecocokan awal','Metode dan koefisien koreksi','Keputusan'],6:['Batas DAS','Parameter DAS untuk hidrograf','Sel GPM dan metode'],1:['Data hujan harian maksimum tahunan','Pemilihan metode','Hujan harian maksimum rencana'],2:['Parameter DAS','Hidrograf banjir']};
+const CCINTI={4:['Data stasiun dan kecocokan awal','Metode dan koefisien koreksi','Keputusan'],6:['Batas DAS','Nilai CN','Parameter DAS untuk hidrograf','Sel GPM dan metode'],1:['Data hujan harian maksimum tahunan','Pemilihan metode','Hujan harian maksimum rencana'],2:['Parameter DAS','Hidrograf banjir']};
 const ccDef=(k,p)=>CCMIN.some(m=>k.startsWith(m))||(p in CCINTI&&!CCINTI[p].some(m=>k.startsWith(m)));
 // subbab yang diringkas tetapi berisi peringatan diberi tanda agar tidak terlewat
 const ccWarn=box=>[...box.querySelectorAll('.w,.er')].some(e=>!e.closest('.cc>h2')&&e.textContent.trim()&&!e.closest('details:not([open])'));
@@ -34,7 +34,7 @@ const FLOW=[{p:0,n:1,t:'Data',in:'berkas Excel/CSV hujan harian GPM (atau data b
  {p:3,n:11,t:'Export & laporan',in:'hasil langkah 1–10',out:'berkas Excel/CSV dan laporan Word/PDF'},
  {p:5,n:12,t:'Readme',in:'',out:''}];
 const FORD={1:['Data hujan harian maksimum tahunan','Uji pencilan','Uji konsistensi','Uji kecocokan distribusi','Pemilihan metode hujan rencana','Hujan harian maksimum rencana','Kurva frekuensi','Kepekaan hujan rencana','Asal angka PMP','Faktor reduksi luas','Selang kepercayaan','Kurva IDF','Uji Kolmogorov','MLE untuk GEV','Statistik lanjutan','Hujan rencana per titik','Kurva hujan rencana: GPM'],
- 6:['Batas DAS, sungai','Tutupan lahan, jenis tanah','Parameter DAS untuk hidrograf','Tanpa data debit: GIUH','Sel GPM dan metode','Persentase luas sub-DAS','Tabel bobot titik GPM','Bobot dan hujan wilayah','Uji metode hujan wilayah'],
+ 6:['Batas DAS, sungai','Nilai CN','Parameter DAS untuk hidrograf','Tanpa data debit: GIUH','Sel GPM dan metode','Persentase luas sub-DAS','Tabel bobot titik GPM','Bobot dan hujan wilayah','Uji metode hujan wilayah'],
  11:['Uji sensitivitas','Skenario otomatis','HSS Gama I','Pembanding hujan efektif','Model sub-DAS','Metode Rasional','Metode pembanding SNI 2415','Hujan rencana per titik','Kurva hujan rencana']};
 function flowChip(t,c){return `<span class="fchip${c?' '+c:''}">${t}</span>`}
 function flowHtml(p){const k=FLOW.findIndex(s=>s.p==p),S=FLOW[k];if(!S||S.p==5)return '';const nx=FLOW[k+1],pv=FLOW[k-1],ch=[];

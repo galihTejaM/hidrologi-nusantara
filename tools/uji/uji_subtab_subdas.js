@@ -23,9 +23,9 @@ const U='http://127.0.0.1:8790/index.html';
    min:K.map(c=>c.classList.contains('min')),lebar:[...p.querySelectorAll('.card')].filter(c=>c.checkVisibility()&&c.getBoundingClientRect().right>innerWidth+0.5).length}},id);
  cek('tidak ada baris subtab/kelompok',!s0.bar,s0);
  cek('4 kartu terpisah di tab 3, urut, judul bernomor 3.1–3.4 tampil',s0.ada.every(Boolean)&&s0.urut&&s0.h2.join(' ')==='3.1 3.2 3.3 3.4',s0);
- cek('kartu inti terbuka (3.1, 3.3), CN dan GIUH ringkas (dapat dibuka)',s0.min.join()==='false,true,false,true',s0.min);
+ cek('kartu inti terbuka (3.1, 3.2 Nilai CN, 3.3), GIUH ringkas (dapat dibuka)',s0.min.join()==='false,false,false,true',s0.min);
  cek('tidak ada kartu keluar layar HP',s0.lebar===0,s0);
- for(const i of [1,3]){await pg.click(`#${id[i]}>h2`);await sleep(300);cek(`ketuk judul ${3}.${i+1} membuka kartu #${id[i]}`,await pg.evaluate(i=>{const c=document.getElementById(i);return !c.classList.contains('min')&&[...c.children].filter(e=>e.tagName!=='H2'&&e.checkVisibility()).length>0},id[i]))}
+ for(const i of [3]){await pg.click(`#${id[i]}>h2`);await sleep(300);cek(`ketuk judul ${3}.${i+1} membuka kartu #${id[i]}`,await pg.evaluate(i=>{const c=document.getElementById(i);return !c.classList.contains('min')&&[...c.children].filter(e=>e.tagName!=='H2'&&e.checkVisibility()).length>0},id[i]))}
  const lp=await pg.evaluate(()=>{const d=[...document.querySelectorAll('#p6 details.sdket')];return{n:d.length,isi:d.map(x=>x.textContent.length),das:/dipakai semua HSS/.test(document.querySelector('#dasbox details.sdket').textContent)}});
  cek('keterangan panjang dilipat (3.1, sungai di 3.1, CN, Parameter DAS), isi tetap ada',lp.n===4&&lp.isi.every(x=>x>60)&&lp.das,lp);
  const rk=await pg.evaluate(()=>{const d1=document.querySelector('#sdb>details.sdlt'),d2=document.querySelector('#rivcard>details.sdlt'),r=document.querySelector('#rivcard>.sdrs');
@@ -58,8 +58,8 @@ const U='http://127.0.0.1:8790/index.html';
  cek('hujan efektif desain = rata-rata tertimbang Pe tiap sub-DAS (bukan Pe dari CN rata-rata)',Math.abs(c1.PeSd-c1.pe)<1e-9&&Math.abs(c1.pe-c1.peAvg)>0.5,c1);
  cek('rentang CN sub-DAS 65–88 tercatat',c1.min===65&&c1.max===88,c1);
  await tab(pg,6);await sleep(500);
- const c2=await pg.evaluate(()=>{const t=document.querySelector('#sdcn .sdcnt');return{t:t&&t.textContent}});
- cek('kartu 3.2 CN: tabel CN per sub-DAS (sumber "diubah", 65 dan 88)',c2.t&&/CN dipakai per sub-DAS/.test(c2.t)&&/diubah/.test(c2.t)&&/65,0/.test(c2.t)&&/88,0/.test(c2.t),c2);
+ const c2=await pg.evaluate(()=>{const t=document.querySelector('#sdcn .sdcnt');return{t:t&&t.textContent,v:t&&[...new Set([...t.querySelectorAll('.cnin')].map(e=>e.value))].sort().join()}});
+ cek('kartu 3.2 CN: tabel CN per sub-DAS (sumber "diketik", 65 dan 88)',c2.t&&/CN dipakai per sub-DAS/.test(c2.t)&&/diketik/.test(c2.t)&&c2.v==='65,88',c2);
  await pg.evaluate(()=>{SB.rows=null;calc()});await sleep(400);
  let c3=await pg.evaluate(()=>{const R=sbRows();return{cn:[...new Set(R.map(r=>r.CN))],src:[...new Set(R.map(r=>r.cnSrc))]}});await sleep(400);
  c3.warn=await pg.evaluate(()=>/data perlu dilengkapi/.test(document.querySelector('#sdcn .sdcnt').textContent));

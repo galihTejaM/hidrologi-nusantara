@@ -93,7 +93,7 @@ document.addEventListener('change',async e=>{const el=e.target,d=el.dataset||{};
  if(el.id==='cnref'){PG.cnRef=el.value==='id'?'id':'tr55';const L=PG.lc;if(L){Object.keys(L.map).forEach(c=>{if(L.map[c]===null||(L.guess&&L.guess[c]))delete L.map[c]});cnRemap('lc')}CNVR++;pgRender();return}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cndel],#cnsend,#impsend');if(!b)return;
  if(b.dataset.cndel){PG[b.dataset.cndel]=null;CNVR++;CNC=null;pgRender();return}
- const R=CNC;if(!R||!R.both)return;if(b.id==='impsend'){const ac=R.cmb.reduce((a,o)=>a+o.area,0),ki=ac>0?R.cmb.reduce((a,o)=>a+(o.imp||0)*o.area,0)/ac:0,el=$('#iImp');if(el){el.value=+ki.toFixed(1);el.dispatchEvent(new Event('change',{bubbles:true}));calc()}return}const v=R.slope?R.tot.cns:R.tot.cn;if(!isFinite(v))return;const el=$('#iCN');if(el){el.value=+v.toFixed(1);calc();const m=$('#cnmsg');if(m)m.textContent='Terkirim: CN = '+f(v,1)+'. Buka tab 5 untuk melihat hidrograf.'}});
+ const R=CNC;if(!R||!R.both)return;if(b.id==='impsend'){const ac=R.cmb.reduce((a,o)=>a+o.area,0),ki=ac>0?R.cmb.reduce((a,o)=>a+(o.imp||0)*o.area,0)/ac:0,el=$('#iImp');if(el){el.value=+ki.toFixed(1);el.dispatchEvent(new Event('change',{bubbles:true}));calc()}return}const v=R.slope?R.tot.cns:R.tot.cn;if(!isFinite(v))return;const el=$('#iCN');if(el){el.value=+v.toFixed(1);calc();const m=$('#cnmsg');if(m)m.textContent='CN DAS = '+f(v,1)+' dipakai.'}});
 
 // ===== Laporan hasil analisa (Word .docx dan PDF) =====
 const DPIO=[['150','150 DPI · layar (berkas kecil)'],['200','200 DPI · cetak biasa'],['300','300 DPI · cetak tajam (disarankan untuk dicetak)'],['400','400 DPI · cetak sangat tajam (berkas besar)']];

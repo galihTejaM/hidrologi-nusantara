@@ -213,7 +213,7 @@ function pgHtml(){PG._d=pgDist();PLH='';if(PG.method==='thiessen'&&gridRegular()
  <section class="dsec"><h3><span class="dn">C</span>Tampilan sel GPM</h3><div class="dg">
  <div class="fld"><label for="pga">Isi warna sel: ${Math.round(PG.alpha*100)}%</label><input id="pga" type="range" min="0" max="1" step="0.05" value="${PG.alpha}"><small>0 = transparan</small></div>
  <div class="fld"><label for="pgc">Ukuran sel (derajat)</label><input id="pgc" type="number" step="0.05" min="0.01" max="1" value="${PG.cell}"><small>Untuk titik yang ditempatkan lewat klik/KML</small></div></div></section></details></div>`;
- if(!PG.polys.length){return h+'<div class="card"><div class="nt">Belum ada poligon sub-DAS. Impor berkas KML/KMZ di 1.1 Impor data.</div></div>'}
+ if(!PG.polys.length){return h+'<div class="card"><div class="nt">Belum ada poligon sub-DAS. Impor berkas KML/KMZ di 1.1 Impor data.</div></div>'+cnHtml(null)}
  if(!C||!C.P.length)return h+'<div class="card"><div class="nt">Isi koordinat minimal satu titik GPM (Batas sel grid GPM) agar bobot dapat dihitung.</div></div>'+cnHtml(C);
  const S=pgSeries(C),M=pgMap(C),on=C.per.filter(e=>e.poly.on),noC=pn.filter(n=>!C.P.some(q=>q.name==n));
  PLH=`<div class="card"><h2>Plotting peta</h2>${lyrPanel(C)}${plotHtml(C,M)}
