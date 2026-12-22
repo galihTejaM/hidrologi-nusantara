@@ -6,6 +6,9 @@
   "scripts": {
     "test": "node tools/uji/jalankan_uji.js",
     "sync": "cap sync android",
+    "bangun:cek": "node tools/bangun/apk_lokal.js --cek",
+    "bangun:apk": "node tools/bangun/apk_lokal.js",
+    "uji:pasang": "npm install --no-save --no-audit --no-fund playwright@1.63.0 && npx playwright install chromium",
     "test:proyek": "node tools/uji/uji_proyek.js"
   },
   "dependencies": {

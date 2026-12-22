@@ -1,5 +1,6 @@
 node_modules/
 android/app/build/
+bangun-lokal/
 *.apk
 .DS_Store
 firebase-debug.log
