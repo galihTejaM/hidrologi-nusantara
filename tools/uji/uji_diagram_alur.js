@@ -14,7 +14,7 @@ const BOLEH=/^(Tab \d+|1\.1|→ HSG A–D|IDF|ET0 Penman-Monteith|quantile mappi
  const teks=pg=>pg.evaluate(()=>[...document.querySelectorAll('.flw svg text,.fln svg text')].map(t=>t.textContent));
  console.log('Tampilan');
  for(const w of [360,390,1000]){const pg=await buka('id',w);
-  const r=await pg.evaluate(()=>{const v=[...document.querySelectorAll('.flw svg,.fln svg')].filter(s=>s.getBoundingClientRect().width>0),s=v[0],sc=s&&s.closest('.sc');
+  const r=await pg.evaluate(()=>{const v=[...document.querySelectorAll('.flw svg,.fln svg')].filter(s=>s.getBoundingClientRect().width>0&&!s.closest('button')),s=v[0],sc=s&&s.closest('.sc');
    return{n:v.length,k:s&&s.parentNode.className||s.closest('.flw,.fln').className,geser:document.scrollingElement.scrollWidth>innerWidth||(!!sc&&sc.scrollWidth>sc.clientWidth+1),lebar:s&&s.getBoundingClientRect().width}});
   cek(`lebar ${w}px: satu diagram tampil (${w<760?'HP':'lebar'})`,r.n===1&&(w<760?/fln/.test(r.k):!/fln/.test(r.k)),JSON.stringify(r));
   cek(`lebar ${w}px: tidak perlu digeser ke samping`,!r.geser,JSON.stringify(r));cek(`lebar ${w}px: tanpa galat`,!pg.err.length,pg.err);await pg.c.close()}

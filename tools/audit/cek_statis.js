@@ -1,0 +1,35 @@
+// Pemeriksaan tanpa peramban: sintaks, berkas yang dirujuk index.html, rahasia, kata terlarang, sisa console.log/TODO,
+// dan kamus terjemahan (dibangun ulang di folder sementara lalu dibandingkan dengan www/data/i18n-analisa.js).
+const fs=require('fs'),os=require('os'),path=require('path'),vm=require('vm'),{execFileSync,spawnSync}=require('child_process');
+const {pencatat}=require('./pencatat'),{cek,info,selesai}=pencatat(),AKAR=path.join(__dirname,'..','..');
+const baca=f=>fs.readFileSync(path.join(AKAR,f),'utf8'),berkas=execFileSync('git',['ls-files'],{cwd:AKAR,encoding:'utf8',maxBuffer:1e8}).split('\n').filter(Boolean);
+const js=berkas.filter(f=>/^www\/js\/.*\.js$/.test(f));
+// 1. sintaks
+const rusak=[];const coba=(nama,s)=>{try{new vm.Script(s,{filename:nama})}catch(e){rusak.push(nama+': '+e.message)}};
+const modul=js.filter(f=>/^\s*(import|export)\s/m.test(baca(f)));js.filter(f=>!modul.includes(f)).forEach(f=>coba(f,baca(f)));
+modul.forEach(f=>{const r=spawnSync(process.execPath,['--input-type=module','--check'],{input:baca(f),encoding:'utf8'});if(r.status)rusak.push(f+': '+(r.stderr.match(/\w*Error: .*/)||[''])[0])});
+const html=baca('www/index.html');
+[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].forEach((m,i)=>coba('index.html skrip '+(i+1),m[1].replace(/<\\\/script>/g,'')));
+berkas.filter(f=>/^(tools|server)\/.*\.m?js$/.test(f)).forEach(f=>{const r=spawnSync(process.execPath,['--check',path.join(AKAR,f)],{encoding:'utf8'});if(r.status)rusak.push(f+': '+(r.stderr.match(/\w*Error: .*/)||[''])[0])});
+cek(`sintaks ${js.length} berkas www/js, skrip index.html, tools, dan server`,!rusak.length,rusak,'Kritis');
+const dirujuk=[...html.matchAll(/(?:src|href)="((?:js|css|data|lib|img)\/[^"?]+)"/g)].map(m=>m[1]),hilang=dirujuk.filter(f=>!fs.existsSync(path.join(AKAR,'www',f)));
+cek(`${dirujuk.length} berkas yang dirujuk index.html ada`,!hilang.length,hilang,'Kritis');
+// 2. rahasia. Kunci web Firebase di firebase-config.js bersifat publik (AGENTS.md §5), jadi hanya itu yang dikecualikan.
+const RAHASIA=[/AIza[0-9A-Za-z_-]{35}/g,/\bgh[pousr]_[A-Za-z0-9]{30,}/g,/\bgithub_pat_\w{30,}/g,/-----BEGIN [A-Z ]*PRIVATE KEY-----/g,/\bsk-[A-Za-z0-9_-]{20,}/g,/\bAKIA[0-9A-Z]{16}\b/g,/\beyJ[\w-]{20,}\.[\w-]{20,}\.[\w-]{10,}/g];
+const teks=berkas.filter(f=>/\.(js|mjs|json|html|css|yml|yaml|md|toml|properties|gradle|xml|rules|py|sh|txt|tsv|java|kt|env|plist)$|(^|\/)\.[a-z]+rc$|(^|\/)\.env/.test(f)&&fs.existsSync(path.join(AKAR,f))),bocor=[];
+teks.forEach(f=>{const s=baca(f);RAHASIA.forEach((r,i)=>(s.match(r)||[]).forEach(x=>{if(i===0&&f==='www/js/firebase-config.js')return;bocor.push(`${f}: ${x.slice(0,8)}… (${x.length} karakter)`)}))});
+cek(`tidak ada rahasia di ${teks.length} berkas teks`,!bocor.length,bocor,'Kritis');
+// 3. nama software pembanding pihak lain (aturan C5); AGENTS.md mengutip aturannya, uji_skenario.js memeriksa kata itu tidak tampil
+const LARANG=new RegExp('so'+'baie','i'),kena=teks.filter(f=>!['AGENTS.md','tools/uji/uji_skenario.js'].includes(f)&&LARANG.test(baca(f)));
+cek('tidak ada nama software pembanding di tampilan atau kode',!kena.length,kena,'Sedang');
+// 4. sisa pengembangan (aturan D2)
+const sisa=[];js.forEach(f=>baca(f).split('\n').forEach((l,i)=>{const m=l.match(/console\.log\(|\bTODO\b|\bFIXME\b/);if(m)sisa.push(`${f}:${i+1} ${m[0]}`)}));
+cek('tidak ada sisa console.log, TODO, atau FIXME di www/js',!sisa.length,sisa,'Rendah');
+// 5. kamus terjemahan
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'kamus-'));fs.cpSync(path.join(AKAR,'tools/i18n'),path.join(dir,'tools/i18n'),{recursive:true});fs.mkdirSync(path.join(dir,'www/data'),{recursive:true});
+const r=spawnSync(process.execPath,[path.join(dir,'tools/i18n/bangun_kamus.js')],{encoding:'utf8'}),baru=fs.existsSync(path.join(dir,'www/data/i18n-analisa.js'))?fs.readFileSync(path.join(dir,'www/data/i18n-analisa.js'),'utf8'):'';
+cek('berkas TSV terjemahan sah (4 kolom, jumlah angka sama)',r.status===0&&!r.stderr.trim(),r.stderr.trim().split('\n'),'Sedang');
+cek('kamus i18n-analisa.js sama dengan hasil bangun dari TSV',baru===baca('www/data/i18n-analisa.js'),'jalankan: node tools/i18n/bangun_kamus.js','Sedang');
+const K={window:{}};vm.runInNewContext(baru,K);const kosong=Object.entries(K.window.HIDRO_I18N_ANALISA||{}).filter(([,v])=>v.length!==3||v.some(x=>!x)).map(([k])=>k);
+cek('setiap kunci kamus analisa punya English, Mandarin, Jepang',!kosong.length,kosong,'Sedang');info(r.stdout.trim());fs.rmSync(dir,{recursive:true,force:true});
+process.exit(selesai());

@@ -5,6 +5,11 @@
   "description": "Aplikasi analisa hidrologi: GPM IMERG, HSS SCS-CN, Snyder, ITB, Nakayasu",
   "scripts": {
     "test": "node tools/uji/jalankan_uji.js",
+    "audit:1": "node tools/audit/audit.js 1",
+    "audit:2": "node tools/audit/audit.js 2",
+    "audit:3": "node tools/audit/audit.js 3",
+    "audit:4": "node tools/audit/audit.js 4",
+    "audit:pasang": "node tools/audit/audit.js pasang",
     "sync": "cap sync android",
     "test:proyek": "node tools/uji/uji_proyek.js"
   },

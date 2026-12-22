@@ -51,7 +51,8 @@ const verif=async(pg,email)=>{await pg.waitForSelector('[data-g="vcek"]',{timeou
  cek('luas yang mengalir ke sungai (DEM) sejalan dengan batas DAS (±15%)',Math.abs(Dm.cat.Ad/Dm.A-1)<0.15,Dm.cat);
  cek('luas per orde dari DEM naik dari hulu ke hilir',Dm.per.every((p,i)=>!i||p.A>Dm.per[i-1].A),Dm.per.map(p=>p.A));
  cek('RA dari DEM masuk akal (2–7)',Dm.RA>=2&&Dm.RA<=7,{RA:Dm.RA,per:Dm.per,poly:P.per});
- await pg.click('#bnav button:has-text("DAS")');await sleep(800);
+ await pg.click('#bnav button:has-text("DAS")');// kartu dipasang ulang 60 ms sesudah tab DAS digambar ulang (menyusul impor DEM): tunggu gambar ulang selesai
+ await sleep(2500);await pg.waitForSelector('#giuhbox table',{state:'attached',timeout:20000});
  const kt=await pg.$eval('#giuhbox',e=>e.textContent);
  cek('kartu GIUH ada di tab DAS, tepat setelah Parameter DAS untuk hidrograf (sesuai diagram alur)',await pg.evaluate(()=>{const g=document.getElementById('giuhbox');return !!g&&g.closest('#p6')&&g.previousElementSibling&&g.previousElementSibling.id==='dasbox'}),await pg.evaluate(()=>[...document.getElementById('p6').children].map(e=>e.id||e.className+':'+(e.querySelector('h2')||{}).textContent)));
  cek('kartu menyebut sumber DEM, jumlah ruas, dan Sub-DAS (ikut data impor)',/Luas tiap sungai dari DEM/.test(kt)&&/16 ruas sungai/.test(kt)&&/17 Sub-DAS/.test(kt),kt.slice(0,400));
