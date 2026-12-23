@@ -22,6 +22,7 @@ const dekat=(a,b,tol)=>Math.abs(a-b)<=tol*Math.max(1,Math.abs(b));
  cek('volume hidrograf satuan disesuaikan tepat 1 mm',dekat(v,1,1e-9),v);
  await pg.evaluate(()=>document.querySelector('#nv button[data-i="11"]').click());await sleep(800);
  cek('kartu Gama I tampil di tab 6 Analisis lanjutan',await pg.evaluate(()=>!!document.getElementById('gamabox')&&document.getElementById('gamabox').offsetParent!==null));
+ await pg.evaluate(()=>{const h=document.getElementById('gamabox').closest('.cc').querySelector('h2');if(h.parentNode.classList.contains('min'))h.click()});await sleep(500); // HP: teringkas bawaan
  await pg.click('#gIsi');await sleep(800);
  const isi=await pg.evaluate(()=>({SF:+gSF.value,SN:+gSN.value,JN:+gJN.value,D:+gD.value,m:gMsg.textContent}));
  cek('SF, SN, JN, D terisi dari jaringan sungai bawaan',isi.SF>0&&isi.SF<1&&isi.SN>0&&isi.SN<1&&isi.JN>=1&&isi.D>0,isi);

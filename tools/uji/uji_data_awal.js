@@ -49,8 +49,8 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  await tab(2);cek('peringatan "Parameter DAS belum lengkap" tampil',s2.kd&&await vis('#kdn'));cek('catatan nilai awal Way Apu disembunyikan',!(await vis('#dasnote')));
  await pg.screenshot({path:(require('./folder').TMP+'/uji_data_awal_das.png')});
  await tab(6);// isian DAS di 3.3 terbuka sendiri selama belum ada sub-DAS; CN diisi di 3.2
- cek('3.2 menyebut CN belum diisi',/CN belum diisi/.test(await pg.$eval('#sdcn>h2',e=>e.textContent)));await pg.click('#sdcn>h2');
- for(const [k,v] of [['iA','120'],['iL','20'],['iS','0.01'],['iLc','9'],['iCN','70']])await pg.fill('#'+k,v);await sleep(1500);
+ cek('3.2 menyebut CN belum diisi',/CN belum diisi/.test(await pg.$eval('#sdcn>h2',e=>e.textContent)));
+ for(const [k,v] of [['iA','120'],['iL','20'],['iS','0.01'],['iLc','9']])await pg.fill('#'+k,v);await pg.click('#sdcn>h2');await pg.fill('#iCN','70');await sleep(1500);
  cek('peringatan hilang setelah parameter DAS diisi',!(await pg.evaluate(()=>document.documentElement.classList.contains('kd')))&&!(await vis('#kdn')));
  for(const i of [0,4,6,1,2,8,9,10,7,3,5])await tab(i);
  cek('semua tab dibuka tanpa galat',err.length===0,err);

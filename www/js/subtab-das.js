@@ -16,7 +16,7 @@ function wajib(c){let el=c.querySelector(':scope>.sdwj');const S=subDas();
  if(!h){if(el)el.remove();c.__wj=0;return}
  if(!el){el=document.createElement('div');el.className='er sdwj';c.querySelector(':scope>h2').insertAdjacentElement('afterend',el)}if(el.__h!==h){el.__h=h;el.innerHTML=h}
  if(!c.__wj&&c.classList.contains('min')){c.__wj=1;buka(c)}}
-function buka(c){if(!c||!c.classList.contains('min'))return;const h=c.querySelector(':scope>h2');if(h&&h.dataset.k&&typeof ccSet==='function')ccSet(h.dataset.k,false);c.classList.remove('min')}
+function buka(c,satu){if(!c||!c.classList.contains('min'))return;const h=c.querySelector(':scope>h2');if(h&&h.dataset.k&&typeof ccSet==='function')ccSet(ccSimpan(h.dataset.k,6),false);c.classList.remove('min');if(satu)ccSatu(c)}
 // tabel panjang dilipat (Des 2026, "lebih ringkas per subbab"): daftar sub-DAS dan tabel parameter sungai di 3.1;
 // bagian sungai utama (#rivcard, digabung ke 3.1 Des 2026) menampilkan satu baris angka utama dan profil memanjang. Buka/tutup diingat selama sesi.
 const LBK={};
@@ -61,8 +61,8 @@ function pasang(){try{nomor()}catch(_){}{const d=$('dasbox');if(d)try{modelInfo(
  try{lipatDel(K[0]);urutSungai(K[0])}catch(_){}try{ringkas(K)}catch(e){console.warn(e)}
  try{petaBtn(K[0])}catch(e){console.warn(e)}try{wajib(K[0])}catch(e){console.warn(e)}}
 window.HidroSdTab={pasang};
-document.addEventListener('click',e=>{const bg=e.target.closest&&e.target.closest('[data-sdbagi]');if(bg){DLB=true;const K=kartu();if(K){buka(K[0]);pasang()}setTimeout(()=>{const d=$('delbox');if(d)d.scrollIntoView({block:'start',behavior:'smooth'})},80);return}
- if(e.target.closest&&e.target.closest('[data-sdpeta]')){const m=$('lfmap');if(m){buka(m.closest('.card'));
+document.addEventListener('click',e=>{const bg=e.target.closest&&e.target.closest('[data-sdbagi]');if(bg){DLB=true;const K=kartu();if(K){buka(K[0],true);pasang()}setTimeout(()=>{const d=$('delbox');if(d)d.scrollIntoView({block:'start',behavior:'smooth'})},80);return}
+ if(e.target.closest&&e.target.closest('[data-sdpeta]')){const m=$('lfmap');if(m){buka(m.closest('.card'),true);
   setTimeout(()=>{m.scrollIntoView({block:'center',behavior:'smooth'});try{if(typeof LF!=='undefined'&&LF.map)LF.map.invalidateSize()}catch(_){}},60)}}},true);
 // tabel CN/ringkasan sub-DAS ikut berubah saat isian/hitungan berubah
 let T=0;const nanti=()=>{clearTimeout(T);T=setTimeout(()=>{try{pasang()}catch(_){}},120)};

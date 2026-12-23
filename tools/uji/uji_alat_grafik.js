@@ -11,7 +11,7 @@ const TABS=[0,4,6,1,2,11,8,9,10,7,3,5];
   await c.addInitScript(l=>{localStorage.setItem('hidro-bahasa',l);localStorage.setItem('hidro-kenal','1');localStorage.setItem('hidro-kenal-baru','9999');sessionStorage.setItem('hidro-contoh','1')},lang);
   const pg=await c.newPage();pg.on('pageerror',e=>err.push(e.message));await pg.goto(U);
   await pg.waitForFunction(()=>typeof R!=='undefined'&&R.am&&R.am.length&&typeof LAST!=='undefined'&&LAST,null,{timeout:60000});await sleep(1500);return {c,pg}};
- const bukaTab=async(pg,t)=>{await pg.evaluate(p=>tab(p),t);await sleep(700);await pg.evaluate(p=>{document.querySelectorAll(`#p${p} .cc.min>h2`).forEach(h=>h.click());document.querySelectorAll(`#p${p} details`).forEach(d=>d.open=true)},t);await sleep(500)};
+ const bukaTab=async(pg,t)=>{await pg.evaluate(p=>tab(p),t);await sleep(700);await pg.evaluate(p=>{(document.querySelector('[data-flow="open"]')||{click(){}}).click();document.querySelectorAll(`#p${p} details`).forEach(d=>d.open=true)},t);await sleep(500)};
  const klik=async(pg,sel)=>{await pg.evaluate(s=>{const b=document.querySelector(s);b.scrollIntoView({block:'center'})},sel);await pg.click(sel);await sleep(400)};
 
  console.log('1. Laptop: setiap grafik dan tabel punya baris alat');

@@ -4,7 +4,11 @@ let CCS={};try{CCS=JSON.parse(localStorage.getItem('gpm-cc')||'{}')||{}}catch(_)
 const ccKey=h=>[...h.childNodes].filter(n=>!(n.classList&&(n.classList.contains('stn')||n.classList.contains('ccb')||n.classList.contains('cch')))).map(n=>n.textContent).join('').trim();
 // Tab 2–5: hanya subbab inti yang terbuka bawaan (penilaian HP 360 px, Des 2026); subbab lain diringkas, tetap bisa dibuka
 const CCINTI={0:['Impor data','Rentang tahun'],4:['Data stasiun','Metode koreksi','Keputusan'],6:['Parameter DAS'],1:['Data hujan harian maksimum tahunan','Pemilihan metode','Hujan harian maksimum rencana'],2:['Parameter DAS','Hidrograf banjir']};
-const ccDef=(k,p)=>CCMIN.some(m=>k.startsWith(m))||(p in CCINTI&&!CCINTI[p].some(m=>k.startsWith(m)));
+// Di HP hanya satu kartu per tab yang terbuka (permintaan pengguna, Des 2026): bawaannya kartu CCHP atau kartu pertama tab itu
+const CCHP={6:'Parameter DAS',1:'Hujan harian maksimum rencana',2:'Hidrograf banjir'};
+const ccHp=()=>matchMedia('(max-width:760px),(max-height:500px) and (pointer:coarse)').matches;
+const ccUtama=p=>{if(CCHP[p])return CCHP[p];const h=document.querySelector(`#p${p} .cc>h2[data-k]`);return h?h.dataset.k:''};
+const ccDef=(k,p)=>ccHp()?!k.startsWith(ccUtama(p)):CCMIN.some(m=>k.startsWith(m))||(p in CCINTI&&!CCINTI[p].some(m=>k.startsWith(m)));
 // subbab yang diringkas tetapi berisi peringatan diberi tanda agar tidak terlewat
 const ccWarn=box=>[...box.querySelectorAll('.w,.er')].some(e=>!e.closest('.cc>h2')&&e.textContent.trim()&&!e.closest('details:not([open])'));
 // Tampilan bersih: subbab yang diringkas menampilkan nilai utamanya di bawah judul (kotak angka .k, bila tidak ada: pilihan
@@ -22,7 +26,11 @@ function ccApply(p){const sec=document.getElementById('p'+p);if(!sec)return;sec.
  let b=h.querySelector(':scope>.ccb');if(!b){h.insertAdjacentHTML('beforeend','<span class="cch">diringkas · klik untuk membuka</span><button type="button" class="ccb" aria-label="Buka atau ringkas bagian ini"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>');b=h.querySelector(':scope>.ccb')}
  b.setAttribute('aria-expanded',min?'false':'true');const ch=h.querySelector(':scope>.cch'),wr=!!min&&!(box.dataset.nilaiW&&box.dataset.nilai)&&ccWarn(box),sm=min&&!wr?ccNilai(box):'',tx=tg?'menunggu data hujan':wr?'ada peringatan · ketuk untuk membuka':sm||'diringkas · klik untuk membuka';if(ch){ch.classList.toggle('cchw',wr||(!!sm&&!!box.dataset.nilaiW));ch.classList.toggle('ccv',!!sm);if(ch.dataset.t!==tx){ch.dataset.t=tx;ch.textContent=tx}}})}
 function ccSet(k,v){CCS[k]=v;try{localStorage.setItem('gpm-cc',JSON.stringify(CCS))}catch(_){}}
-document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('.cc>h2');if(!h||e.target.closest('a,input,select,label,button:not(.ccb)'))return;const box=h.parentElement,min=!box.classList.contains('min');if(box.classList.contains('tunggu'))return;ccSet(ccSimpan(h.dataset.k,+h.closest('section').id.slice(1)),min);box.classList.toggle('min',min);const b=h.querySelector('.ccb');if(b)b.setAttribute('aria-expanded',min?'false':'true')});
+// HP: kartu yang dibuka pengguna menutup kartu lain di tab yang sama; judul yang diketuk tetap di tempatnya di layar. Isian tidak berubah.
+function ccSatu(box){if(!ccHp())return;const sec=box.closest('section[id^="p"]'),h=box.querySelector(':scope>h2');if(!sec||!h)return;const p=+sec.id.slice(1),y=h.getBoundingClientRect().top;let n=0;
+ sec.querySelectorAll('.cc:not(.min)').forEach(c=>{const k=c!==box&&!c.contains(box)&&!box.contains(c)&&(c.querySelector(':scope>h2')||{dataset:{}}).dataset.k;if(k){ccSet(ccSimpan(k,p),true);n++}});
+ if(n){ccApply(p);window.scrollBy({top:h.getBoundingClientRect().top-y,behavior:'instant'})}}
+document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('.cc>h2');if(!h||e.target.closest('a,input,select,label,button:not(.ccb)'))return;const box=h.parentElement,min=!box.classList.contains('min');if(box.classList.contains('tunggu'))return;ccSet(ccSimpan(h.dataset.k,+h.closest('section').id.slice(1)),min);box.classList.toggle('min',min);const b=h.querySelector('.ccb');if(b)b.setAttribute('aria-expanded',min?'false':'true');if(!min)ccSatu(box)});
 
 // ===== Kepala tiap tab: nomor, judul, satu kalimat (k), satu baris ringkasan (#sub), dan urutan kartu =====
 const FLOW=[{p:0,n:1,t:'Data',k:'Masukkan berkas hujan harian dan batas DAS, lalu pilih rentang tahun.'},

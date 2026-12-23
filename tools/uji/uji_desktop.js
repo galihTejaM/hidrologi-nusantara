@@ -21,7 +21,7 @@ const TABS=[0,6,1,2,11,7,3,4,5,8,9,10];
   cek(`isi memakai layar lebar (lebar isi ${Math.round(nav.isiLebar)} px > 920 px versi lama)`,nav.isiLebar>(W>1500?1300:1000),nav);
   let geser=[],tabel=0,svgBesar=[],kolom=0,fnav=null;
   for(const t of TABS){await pg.evaluate(p=>document.querySelector(`#nv button[data-i="${p}"]`).click(),t);await sleep(1200);
-   await pg.evaluate(p=>{document.querySelectorAll(`#p${p} .cc.min>h2`).forEach(h=>h.click());document.querySelectorAll(`#p${p} details`).forEach(d=>d.open=true)},t);await sleep(800);
+   await pg.evaluate(p=>{(document.querySelector('[data-flow="open"]')||{click(){}}).click();document.querySelectorAll(`#p${p} details`).forEach(d=>d.open=true)},t);await sleep(800);
    const r=await pg.evaluate(()=>{const T=[...document.querySelectorAll('main section:not(.hid) table')].filter(t=>t.offsetParent);
     const g=T.map(t=>{let p=t.parentElement;while(p&&p.scrollWidth<=p.clientWidth+1&&p!==document.body)p=p.parentElement;return p&&p!==document.body?{id:(t.closest('[id]')||{}).id,w:t.scrollWidth,cw:p.clientWidth}:null}).filter(Boolean);
     const sv=[...document.querySelectorAll('main section:not(.hid) svg[viewBox]')].filter(s=>!s.closest('.leaflet-container')&&s.getBoundingClientRect().height>innerHeight*0.6).map(s=>[(s.closest('[id]')||{}).id,s.getAttribute('viewBox'),getComputedStyle(s).maxHeight,s.getAttribute('style')]);

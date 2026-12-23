@@ -22,7 +22,7 @@ const RVT='Elevasi Tampungan\n'+Array.from({length:8},(_,i)=>`${100+i*2}\t${(i*i
   await pg.evaluate(([a,b,d])=>{tab(8);for(const [id,v] of [['kv1',a],['qft',b],['rvtab',d]]){const t=document.getElementById(id);if(t){t.value=v;t.dispatchEvent(new Event('change',{bubbles:true}))}}},[KV1,QFT,RVT]);await sleep(1500);
   return {c,pg}};
  const bukaTab=async(pg,t)=>{await pg.evaluate(p=>{const b=document.querySelector(`#nv button[data-i="${p}"],#bnav button[data-i="${p}"]`);if(b&&b.offsetParent)b.click();else tab(p)},t);await sleep(900);
-  await pg.evaluate(p=>{document.querySelectorAll(`#p${p} .cc.min>h2`).forEach(h=>h.click());document.querySelectorAll(`#p${p} details`).forEach(d=>d.open=true)},t);await sleep(500)};
+  await pg.evaluate(p=>{(document.querySelector('[data-flow="open"]')||{click(){}}).click();document.querySelectorAll(`#p${p} details`).forEach(d=>d.open=true)},t);await sleep(500)};
  // uji satu grafik: kembalikan daftar kesalahan
  const ujiGrafik=async(pg,k,sentuh)=>{
   const info=await pg.evaluate(k=>{const sv=[...document.querySelectorAll('main section:not(.hid) svg.ch')].filter(s=>CHD[s.dataset.id]&&s.getBoundingClientRect().width>50)[k];if(!sv)return null;

@@ -1,5 +1,7 @@
 // Terjemahan: Setelan > Fitur yang tersedia (HidroFitur.modul di fitur.js). Kunci = teks Indonesia asli.
 (function(){if(!window.HidroI18n||!HidroI18n.add)return;HidroI18n.add({
+'Satu kartu terbuka di HP':['One open card on phones','手机上只展开一张卡片','スマホではカードを 1 枚だけ表示'],
+'Membuka kartu lain langsung menutup kartu sebelumnya. Isian tetap tersimpan.':['Opening another card closes the previous one. Your entries are kept.','打开另一张卡片时，上一张会自动收起。填写的内容会保留。','別のカードを開くと前のカードは自動で閉じます。入力内容は保持されます。'],
 'Parameter DAS terisi sendiri':['Catchment parameters fill in automatically','流域参数自动填写','流域パラメータを自動入力'],
 'Impor batas DAS dan sungai (KML/KMZ); luas, panjang, dan kemiringan sungai langsung terisi dan tetap bisa Anda ubah.':['Import the catchment boundary and rivers (KML/KMZ); area, river length and slope are filled in at once and you can still change them.','导入流域边界和河流（KML/KMZ）；面积、河长和坡度立即填入，您仍可修改。','流域界と河川（KML/KMZ）を取り込むと、面積・河川長・勾配がすぐに入り、後から変更もできます。'],
 'Tab 1 sampai 3 lebih ringkas':['Tabs 1 to 3 are simpler','第 1 至 3 页更简洁','タブ 1〜3 をより簡潔に'],
