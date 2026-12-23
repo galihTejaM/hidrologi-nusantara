@@ -41,7 +41,8 @@ const hujanTampil=()=>tema()==='hujan'||['gpm','pts','thi','iso'].some(k=>!PG.hi
 const takarir=biasa=>tema()==='hujan'?biasa:TEMA[tema()].j+' DAS';
 
 // ---------- isian ----------
-const opsi=()=>`<div class="fld"><label for="pltema">Tema peta</label><select id="pltema">${Object.entries(TEMA).map(([k,q])=>`<option value="${k}"${tema()===k?' selected':''}>${q.t}${ada(k)?'':' [data perlu dilengkapi]'}</option>`).join('')}</select></div>`;
+// empat tombol di atas peta; select #pltema disembunyikan dan tetap menjadi isian yang disimpan bersama pekerjaan
+const opsi=()=>`<div class="plth" role="group" aria-label="Tema peta">${Object.entries(TEMA).map(([k,q])=>`<button type="button" class="btn sg" data-pltema="${k}" aria-pressed="${tema()===k}"><span>${q.t}</span>${ada(k)?'':'<small>belum ada data</small>'}</button>`).join('')}</div><select id="pltema" hidden aria-label="Tema peta">${Object.entries(TEMA).map(([k,q])=>`<option value="${k}"${tema()===k?' selected':''}>${q.t}</option>`).join('')}</select>`;
 const kurang=()=>ada(tema())?'':`<div class="nt" id="pltmk"><span>Data untuk tema ini belum ada.</span> <span>Impor di</span> <span class="notr">${noJ(0,'Impor data','1.1')}</span></div>`;
 const geser=(k,t)=>`<div class="lyrop"${PG.hide[k]?' hidden':''}><input type="range" id="plo-${k}" data-plop="${k}" min="0" max="100" step="1" value="${persen(k)}" aria-label="Opacity ${t}"><output for="plo-${k}" class="notr">${persen(k)}%</output></div>`;
 function atur(el){const k=el.dataset.plop,v=Math.min(100,Math.max(0,+el.value||0))/100;if(k==='dem')PG.demAlpha=v;else OP[k]=v;if(el.nextElementSibling)el.nextElementSibling.textContent=persen(k)+'%';
@@ -49,6 +50,8 @@ function atur(el){const k=el.dataset.plop,v=Math.min(100,Math.max(0,+el.value||0
 // legenda dan peta tab 3 disusun ulang sekali saat penggeser dilepas
 function selesai(k){const s=document.getElementById('plstat');if(s&&PG.plC&&PG.plG){s.innerHTML=hurufAman(plStatic(PG.plC,PG.plG));plDyn()}
  if(k==='dem'){const d=document.getElementById('dema');if(d){d.value=PG.demAlpha;const l=document.querySelector('label[for="dema"]');if(l)l.textContent=`Opacity DEM di peta: ${persen('dem')}%`}lfInit()}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pltema]'),s=b&&document.getElementById('pltema');if(!s||s.value===b.dataset.pltema)return;
+ s.value=b.dataset.pltema;s.dispatchEvent(new Event('change',{bubbles:true}));const n=document.querySelector(`[data-pltema="${s.value}"]`);if(n)n.focus({preventScroll:true})});
 document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.plop)atur(e.target)});
 document.addEventListener('change',e=>{const el=e.target;if(el.id==='pltema'){pilih(el.value);pgRender()}else if(el.dataset&&el.dataset.plop){atur(el);selesai(el.dataset.plop)}});
 return{tema,siap,nama:()=>TEMA[tema()].t,awalan:()=>TEMA[tema()].j,berkas:()=>TEMA[tema()].b,op:nilai,atr,bungkus,subjudul,legenda,data,sumber,hujanTampil,takarir,opsi,kurang,geser}})();
