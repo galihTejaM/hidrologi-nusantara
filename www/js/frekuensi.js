@@ -46,17 +46,21 @@ function hList(x,kap){const pos=x.every(v=>v>0),lx=pos?x.map(Math.log):null,m=HM
  ['GEV-Max (L-Moments)',E(()=>cMax(gevMaxL(L)))],['GEV-Min (L-Moments)',E(()=>cMin(gevMinL(L)))],['EV1-Max (Gumbel, L-Moments)',E(()=>e1(L.l2/Math.LN2,L.l1*Math.LN2/L.l2-0.5772))],['EV2-Max (L-Moments)',pos?E(()=>cEv2(ev2L(L))):null],['EV1-Min (Gumbel, L-Moments)',E(()=>e1n(L.l2/Math.LN2,L.l1*Math.LN2/L.l2+0.5772))],['EV3-Min (Weibull, L-Moments)',pos?E(()=>cWb(wbL(L))):null],['Pareto (L-Moments)',E(()=>cPar(parL(L)))],
  ['GEV-Max (kappa specified)',kok?E(()=>cMax(gevMaxK(m,s,kap))):null],['GEV-Min (kappa specified)',kok?E(()=>cMin(gevMinK(m,s,kap))):null],['GEV-Max (kappa specified, L-Moments)',kok?E(()=>cMax(gevMaxLK(L,kap))):null],['GEV-Min (kappa specified, L-Moments)',kok?E(()=>cMin(gevMinLK(L,kap))):null]]}
 function ksRows(x,kap){const xs=[...x].sort((a,b)=>a-b),n=xs.length;return hList(x,kap).map(([nm,F])=>{let D=NaN;if(F){D=0;xs.forEach((v,i)=>{const c=F(v);if(c===0)return;D=Math.max(D,Math.abs(c-(i+1)/(n+1)));if(!isFinite(c))D=NaN})}return{nm,D,p:isNaN(D)?NaN:KolmogSigLev(n,D)}})}
-function invN(p){let a=-10,b=10;for(let i=0;i<80;i++){const m=(a+b)/2;if(Phi(m)<p)a=m;else b=m}return(a+b)/2}
-function invG(a,p){let hi=1;while(gP(a,hi)<p&&hi<1e12)hi*=2;let lo=0;for(let i=0;i<100;i++){const m=(lo+hi)/2;if(gP(a,m)<p)lo=m;else hi=m}return(lo+hi)/2}
+// Bagi dua sampai selang tidak bisa menyempit lagi (titik tengah = salah satu ujung): hasilnya sama persis dengan mengulang sampai habis.
+// Peluang yang dipakai hanya beberapa kala ulang, jadi z-nya disimpan.
+const NZ=new Map();
+function invN(p){let z=NZ.get(p);if(z!==undefined)return z;let a=-10,b=10;for(let i=0;i<80;i++){const m=(a+b)/2;if(m===a||m===b)break;if(Phi(m)<p)a=m;else b=m}z=(a+b)/2;if(NZ.size>2000)NZ.clear();NZ.set(p,z);return z}
+function invG(a,p){let hi=1;while(gP(a,hi)<p&&hi<1e12)hi*=2;let lo=0;for(let i=0;i<100;i++){const m=(lo+hi)/2;if(m===lo||m===hi)break;if(gP(a,m)<p)lo=m;else hi=m}return(lo+hi)/2}
 function invGEV(P,F){return Math.abs(P.k)>=0.001?P.l*P.p+(P.l/P.k)*(Math.pow(-Math.log(F),-P.k)-1):P.l*P.p-P.l*Math.log(-Math.log(F))}
-function fillQ(o){const x=o.am,m=HM.mean(x),s=HM.sd(x),lx=x.map(Math.log),F=o.T.map(T=>1-1/T),r1=v=>Math.round(v*10)/10;o.mean=m;o.sd=s;o.skew=HM.skew(lx);
- const l=0.78*s,p=m/l-0.5772;o.gumbel=F.map(f=>r1(l*p-l*Math.log(-Math.log(f))));
- const sy=Math.sqrt(Math.log(1+(s/m)**2)),my=Math.log(m)-sy*sy/2;o.lognM=F.map(f=>r1(Math.exp(my+sy*invN(f))));{const l10=x.map(v=>Math.log10(Math.max(v,0.01))),a=HM.mean(l10),b=HM.sd(l10);o.lg10={m:a,s:b};o.logn=F.map(f=>r1(Math.pow(10,a+b*invN(f))))}
- const lm=HM.mean(lx),ls=HM.sd(lx),gs=o.skew;if(Math.abs(gs)<1e-4)o.lp3=F.map(f=>r1(Math.exp(lm+ls*invN(f))));else if(Math.abs(gs)<0.05)o.lp3=F.map(f=>{const z=invN(f),K=(2/gs)*(Math.pow(1+gs*z/6-gs*gs/36,3)-1);return r1(Math.exp(lm+ls*K))});else{const k=4/(gs*gs),la=Math.sqrt(k)/ls;o.lp3=gs>0?F.map(f=>r1(Math.exp(lm-k/la+invG(k,f)/la))):F.map(f=>r1(Math.exp(lm+k/la-invG(k,1-f)/la)))}
- const yy=x.map((_,i)=>-Math.log(-Math.log((i+1)/(x.length+1)))),Yn=HM.mean(yy),Sn=Math.sqrt(yy.reduce((a,v)=>a+(v-Yn)**2,0)/yy.length);o.Yn=Yn;o.Sn=Sn;o.gumbelS=F.map(f=>r1(m+(-Math.log(-Math.log(f))-Yn)/Sn*s));
+// ky (opsional): hanya distribusi itu yang dihitung (selang kepercayaan, ARF, dan bobot titik hanya memakai satu)
+function fillQ(o,ky){const mau=k=>!ky||ky===k,x=o.am,m=HM.mean(x),s=HM.sd(x),lx=x.map(Math.log),F=o.T.map(T=>1-1/T),r1=v=>Math.round(v*10)/10;o.mean=m;o.sd=s;o.skew=HM.skew(lx);
+ if(mau('gumbel')){const l=0.78*s,p=m/l-0.5772;o.gumbel=F.map(f=>r1(l*p-l*Math.log(-Math.log(f))))}
+ if(mau('lognM')){const sy=Math.sqrt(Math.log(1+(s/m)**2)),my=Math.log(m)-sy*sy/2;o.lognM=F.map(f=>r1(Math.exp(my+sy*invN(f))))}if(mau('logn')){const l10=x.map(v=>Math.log10(Math.max(v,0.01))),a=HM.mean(l10),b=HM.sd(l10);o.lg10={m:a,s:b};o.logn=F.map(f=>r1(Math.pow(10,a+b*invN(f))))}
+ if(mau('lp3')){const lm=HM.mean(lx),ls=HM.sd(lx),gs=o.skew;if(Math.abs(gs)<1e-4)o.lp3=F.map(f=>r1(Math.exp(lm+ls*invN(f))));else if(Math.abs(gs)<0.05)o.lp3=F.map(f=>{const z=invN(f),K=(2/gs)*(Math.pow(1+gs*z/6-gs*gs/36,3)-1);return r1(Math.exp(lm+ls*K))});else{const k=4/(gs*gs),la=Math.sqrt(k)/ls;o.lp3=gs>0?F.map(f=>r1(Math.exp(lm-k/la+invG(k,f)/la))):F.map(f=>r1(Math.exp(lm+k/la-invG(k,1-f)/la)))}}
+ if(mau('gumbelS')){const yy=x.map((_,i)=>-Math.log(-Math.log((i+1)/(x.length+1)))),Yn=HM.mean(yy),Sn=Math.sqrt(yy.reduce((a,v)=>a+(v-Yn)**2,0)/yy.length);o.Yn=Yn;o.Sn=Sn;o.gumbelS=F.map(f=>r1(m+(-Math.log(-Math.log(f))-Yn)/Sn*s))}
  // Modul 1 BTB 2022 subbab 5.2.3 dan 5.2.5: Pearson III dan Log Normal 3 parameter (metode momen pada data asli)
- {const g=HM.skew(x);o.p3=F.map(f=>r1(m+s*p3K(g,f)));
-  const L3=ln3Par(m,s,g);o.ln3P=L3;o.ln3=L3?F.map(f=>r1(L3.a+Math.exp(L3.my+L3.sy*invN(f)))):F.map(()=>NaN)}
+ if(mau('p3')){const g=HM.skew(x);o.p3=F.map(f=>r1(m+s*p3K(g,f)))}
+ if(mau('ln3')){const g=HM.skew(x),L3=ln3Par(m,s,g);o.ln3P=L3;o.ln3=L3?F.map(f=>r1(L3.a+Math.exp(L3.my+L3.sy*invN(f)))):F.map(()=>NaN)}
  return o}
 // faktor frekuensi Pearson III K(Cs, F): gamma tiga parameter metode momen (sama dengan LP3 tanpa log)
 function p3K(g,f){if(Math.abs(g)<1e-4)return invN(f);if(Math.abs(g)<0.05){const z=invN(f);return(2/g)*(Math.pow(1+g*z/6-g*g/36,3)-1)}const k=4/(g*g),r=Math.sqrt(k);return g>0?(invG(k,f)-k)/r:(k-invG(k,1-f))/r}
@@ -112,12 +116,12 @@ function parseTable(name,rows){const W=Math.max(0,...rows.map(r=>r?r.length:0));
 const zu=q=>{const t=Math.sqrt(-2*Math.log(q));return t-(2.515517+0.802853*t+0.010328*t*t)/(1+1.432788*t+0.189269*t*t+0.001308*t*t*t)};
 const zq1=q=>q<=0.5?zu(q):-zu(1-q);
 function analyze(S,src){const by=new Map(),pts={};let fill=0,neg=0;
- S.forEach(s=>{let sum=0,mx=0,wet=0,n=0;const seen=new Set();
-  s.pts.forEach(([t,v])=>{if(isNaN(v)||v<-9000){fill++;return}if(v<0){neg++;return}if(seen.has(t))return;seen.add(t);n++;sum+=v;mx=Math.max(mx,v);if(v>=1)wet++;const w=wOf(s.name);if(w>0){const e=by.get(t)||[0,0];e[0]+=v*w;e[1]+=w;by.set(t,e)}});
+ S.forEach(s=>{let sum=0,mx=0,wet=0,n=0;const w=wOf(s.name),seen=s.pts.every((p,i)=>!i||p[0]>s.pts[i-1][0])?null:new Set();// tanggal urut = tidak mungkin ganda
+  s.pts.forEach(([t,v])=>{if(isNaN(v)||v<-9000){fill++;return}if(v<0){neg++;return}if(seen){if(seen.has(t))return;seen.add(t)}n++;sum+=v;mx=Math.max(mx,v);if(v>=1)wet++;if(w>0){let e=by.get(t);if(!e)by.set(t,e=[0,0]);e[0]+=v*w;e[1]+=w}});
   if(n)pts[s.name]={mean:sum/n,max:mx,wet:wet/n*100,annual:sum/(n/365.25)}});
  const days=[...by.keys()].sort((a,b)=>a-b);if(days.length<365)return{err:'Data valid hanya '+days.length+' hari (minimal 365). Format yang dibaca: kolom A tanggal, kolom B curah hujan harian (mm/hari).'};
  const am={},cnt={},mon=Array(12).fill(0);
- days.forEach(t=>{const e=by.get(t),a=e[0]/e[1],d=new Date(t),y=d.getUTCFullYear();am[y]=Math.max(am[y]||0,a);cnt[y]=(cnt[y]||0)+1;mon[d.getUTCMonth()]+=a});
+ days.forEach(t=>{const e=by.get(t),a=e[0]/e[1],y=yrOf(t);am[y]=Math.max(am[y]||0,a);cnt[y]=(cnt[y]||0)+1;mon[moOf(t)]+=a});
  const years=Object.keys(am).map(Number).sort((a,b)=>a-b),x=years.map(y=>am[y]),n=x.length;
  if(n<3)return{err:'Hanya '+n+' tahun data; analisa frekuensi butuh minimal 3 tahun.'};
  const mu=x.reduce((a,b)=>a+b)/n,sd=Math.sqrt(x.reduce((a,b)=>a+(b-mu)**2,0)/(n-1)),al=sd*Math.sqrt(6)/Math.PI,u=mu-0.5772*al;

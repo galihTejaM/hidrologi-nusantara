@@ -117,9 +117,9 @@ function kartu(){const L=typeof LAST!=='undefined'?LAST:null;if(!L||!L.uhS)retur
  <input type="hidden" id="pbdata" value="${esc(JSON.stringify(PB))}">`}
 // ---------- gambar ulang, simpan, peristiwa ----------
 const KEEP=['pbtr','pbdt','pbt1','pbt2','pbnse','pbpb','pbnm','pbj','pbk','pbT','pbo','pbtx'];
-let TM=0;function re(now){clearTimeout(TM);const go=()=>{const el=$('pbbox');if(!el||!el.isConnected)return;const keep={};KEEP.forEach(id=>{const e=$(id);if(e)keep[id]=e.value});const op={};el.querySelectorAll('details[id]').forEach(d=>op[d.id]=d.open);
+let TM=0;function re(now){clearTimeout(TM);const go=()=>{const el=$('pbbox');if(!el||!el.isConnected)return;const keep={};KEEP.forEach(id=>{const e=$(id);if(e)keep[id]=e.value});const op={};el.querySelectorAll('details[id]').forEach(d=>op[d.id]=d.open);const af=document.activeElement,fo=af&&el.contains(af)?af.id:'';
  try{el.innerHTML=kartu()}catch(err){console.error(err);return}KEEP.forEach(id=>{const e=$(id);if(e&&keep[id]!==undefined&&(e.tagName!=='SELECT'||[...e.options].some(o=>o.value===keep[id])))e.value=keep[id]});
- Object.keys(op).forEach(k=>{const d=$(k);if(d)d.open=op[k]});jenis()};if(now)go();else TM=setTimeout(go,250)}
+ Object.keys(op).forEach(k=>{const d=$(k);if(d)d.open=op[k]});jenis();const n=fo&&$(fo);if(n)n.focus({preventScroll:true})};if(now)go();else TM=setTimeout(go,250)}
 function jenis(){const j=($('pbj')||{}).value;document.querySelectorAll('#pbbox .pbh').forEach(x=>x.style.display=j==='H'?'':'none');const k=$('pbk');if(k)k.closest('.fld').style.display=j==='R'?'none':''}
 function simpan(){const h=$('pbdata');if(h){h.value=JSON.stringify(PB);h.dispatchEvent(new Event('input',{bubbles:true}))}}
 const say=t=>{const s=$('pbst');if(s)s.textContent=t};
@@ -143,7 +143,8 @@ document.addEventListener('change',async e=>{const t=e.target;if(!t||!t.closest|
  if(t.id==='pbj'){jenis();return}
  if(t.id==='pbfile'){const fl=t.files&&t.files[0];if(!fl)return;try{let tx;if(/\.xlsx?$/i.test(fl.name)){if(typeof XLSX==='undefined'){say('Pustaka Excel belum dimuat, coba lagi sebentar.');return}const wb=XLSX.read(await fl.arrayBuffer(),{type:'array'});tx=XLSX.utils.sheet_to_csv(wb.Sheets[wb.SheetNames[0]],{FS:'\t',blankrows:false})}else tx=await fl.text();
   $('pbtx').value=tx.slice(0,MAXTX);if(!$('pbnm').value)$('pbnm').value=fl.name.replace(/\.[^.]+$/,'').slice(0,60);say('Berkas terbaca. Tekan Tambahkan.')}catch(err){say('Berkas gagal dibaca.')}t.value='';return}
- if(['pbtr','pbdt','pbt1','pbt2','pbnse','pbpb'].includes(t.id))re(1)});
+ // ditunda sebentar: bila langsung digambar ulang, isian berikutnya yang baru diketuk hilang sebelum sempat diketik
+ if(['pbtr','pbdt','pbt1','pbt2','pbnse','pbpb'].includes(t.id))re()});
 (function mount(){const o=$('out');if(!o)return;const put=()=>{if($('pbbox'))return;const h=$('hmsbox');if(h)h.insertAdjacentHTML('afterend','<div class="card" id="pbbox"></div>');else (o.parentNode||o).insertAdjacentHTML('beforeend','<div class="card" id="pbbox"></div>')};put();re(1);
  new MutationObserver(()=>{put();re()}).observe(o,{childList:true})})();
 // ringkasan untuk Excel analisa (lembar Pemeriksaan): baris per kala ulang (aplikasi vs pembanding) dan ukuran hidrograf

@@ -24,7 +24,7 @@ function uhBuild(p){const {A,L,S,Lc,CN}=p,TCA=tcAll(A,L,S,CN,p.Y),tc=(p.tcm==='m
  let TbK=Math.ceil(TpK);for(let k=Math.ceil(TpK);k<600;k++){TbK=k;if(nk(k)<0.005*QpK)break}const uK=arr(norm(nk,TbK+1),TbK+2);
  return{S:uS,N:uN,I:uI,K:uK,tc,TpS,TpN,TpI,TpK,QpK}}
 function dfFlood(p,P24,cn,uh){const Z=hyCalc(P24,p.Td,p.hy,cn),pe=Z.H.map(h=>h.Pe),n=pe.length+uh.length+1,q=new Array(n).fill(0);pe.forEach((v,i)=>{for(let k=1;k<uh.length&&i+k<n;k++)q[i+k]+=v*uh[k]});return p.Qb>0?qbTot(q,Object.assign({},qbPar(),{Q0:p.Qb})):q}
-function qMax(q){let m=-1,t=0;q.forEach((v,i)=>{if(v>m){m=v;t=i}});return[m,t]}
+function qMax(q){let m=-1,t=0;for(let i=0;i<q.length;i++)if(q[i]>m){m=q[i];t=i}return[m,t]}
 // ===== Uji sensitivitas =====
 // HSS diagram tornado dan model sub-DAS mengikuti kartu Hidrograf banjir; lihat pilihan-hss.js
 const SN={get hss(){return HidroHss.ikut.sn.nilai()},set hss(v){HidroHss.isi('sn',v)}};
@@ -124,7 +124,7 @@ function sbGeo(polys){if(!polys.length)return null;if(PG.dem){try{const G=sbGeoD
    const pt=rs.filter(r=>isFinite(RV[r].z)&&RV[r].z!==null&&RV[r].z>0&&rmid.has(r)).map(r=>[rmid.get(r),+RV[r].z]);if(pt.length>=2){pt.sort((a,b)=>b[0]-a[0]);const a=pt[0],b=pt[pt.length-1],dd=(a[0]-b[0])*1000;if(dd>100&&a[1]>b[1]){S=(a[1]-b[1])/dd;sS='KMZ'}}}
   return{L,Lc:sbLc(pts,cum,p,kx,ky),S:S>0?S:NaN,sL:'sungai',sS}})}
 function muskingum(I,K,X,dt){if(!(K>0))return I.slice();const n=Math.max(1,Math.ceil(2*K*X/dt-1e-9));let q=I.slice();const Ks=K/n;let Xs=X;if(dt>2*Ks*(1-Xs))Xs=Math.max(0,1-dt/(2*Ks));const D=2*Ks*(1-Xs)+dt,c0=(dt-2*Ks*Xs)/D,c1=(dt+2*Ks*Xs)/D,c2=(2*Ks*(1-Xs)-dt)/D;
- for(let s=0;s<n;s++){const o=[q[0]];for(let t=1;t<q.length;t++)o.push(Math.max(0,c0*q[t]+c1*q[t-1]+c2*o[t-1]));q=o}return q}
+ for(let s=0,N=q.length;s<n;s++){let a=q[0],b=a;for(let t=1;t<N;t++){const c=q[t],v=c0*c+c1*a+c2*b;b=v<=0?0:v;a=c;q[t]=b}}return q}
 // baris sub-DAS (dipakai tabel 6.x, hidrograf desain tab 5, HEC-HMS). Dibuat ulang bila batas/sungai/DEM/outlet berubah.
 // CN baris yang belum diubah pengguna selalu mengikuti CN sub-DAS terbaru dari analisis tutupan lahan.
 function sbRows(){const sig=PG.polys.map(p=>p.name+p.on).join('|')+'#'+(PG.rivers?PG.rivers.length:0)+(PG.dem?'d':'')+(PG.outlet||'');if(!SB.rows||SB.sig!==sig){SB.rows=sbDefault();SB.sig=sig}
@@ -201,6 +201,10 @@ const SDU=new Map();
 // tcx = isian tambahan rumus tc (Kerby dan NRCS kecepatan, dibaca tcAll dari tcPar); wajib ikut kunci agar HSS dihitung ulang saat isian berubah
 function sdUH(p,tcx){const k=JSON.stringify(Object.assign({},p,{Td:0,hy:'',Qb0:0,tcx}));// HSS tidak bergantung pada durasi/pola hujan
  let u=SDU.get(k);if(!u){if(SDU.size>400)SDU.clear();u=uhBuild(p);SDU.set(k,u)}return u}
+// Simpan hasil per hitungan tab 5: L = LAST yang baru setiap calc(), kunci tambahan = isian model sub-DAS dan masukan lain.
+// Kartu-kartu yang memakai debit semua kala ulang atau durasi kritis yang sama tidak menghitungnya berulang.
+const SIMPAN=new WeakMap(),sdKunci=()=>JSON.stringify([SB.rows,SB.v,SB.m,SB.B,SB.z,SB.S0,SB.n]);
+function simpanL(L,nm,kunci,fn){let M=SIMPAN.get(L);if(!M)SIMPAN.set(L,M={});const k=kunci+sdKunci();if(!M[nm]||M[nm].k!==k)M[nm]={k,v:fn()};return M[nm].v}
 function sdAktif(){try{if(typeof PG==='undefined'||!PG.polys)return false;return PG.polys.filter(p=>p.on!==false&&p.area>0).length>=2}catch(_){return false}}
 // cn0: 'II' = AMC II (kala ulang), 'III' = AMC III (PMF; ikut pilihan #iPa sama dengan CN DAS); 'I' = AMC I dan 'III!' = AMC III paksa (Skenario otomatis)
 // ubahCN (opsional, kepekaan.js) = fungsi pengubah CN AMC II tiap sub-DAS untuk hujan efektif saja; HSS tetap dari CN asli
@@ -209,11 +213,11 @@ function sdAktif(){try{if(typeof PG==='undefined'||!PG.polys)return false;return
 function sdRun(base,rows,P,amc,T,keys,ubahCN,o){const on=rows.filter(r=>r.on&&r.A>0);if(on.length<2)return null;const Qb=base.Qb0||0,tcx=base.tcm==='kerby'||base.tcm==='vel'?tcPar():null;
  const S0=SB.S0>0?SB.S0:base.S;let At=0,PeA=0,n=0;const sub=on.map(r=>{const p=sbPar(base,r),U0=sdUH(p,tcx),U=o&&o.uh?o.uh(p,U0):U0,c2=ubahCN?ubahCN(r.CN,r):r.CN,cn=amc==='I'?cn1(c2):amc==='III!'?cn3(c2):amc==='III'?sbCnPmf(c2):c2,Z=o&&o.P?null:hyCalc(P,base.Td,base.hy,cn,T),pe=o&&o.pe?o.pe(o.P||Z.H.map(h=>h.P),cn):Z.H.map(h=>h.Pe),Pe=o&&o.pe?pe.reduce((a,v)=>a+v,0):Z.Pe;At+=r.A;PeA+=Pe*r.A;
   const m=Math.max(...keys.map(k=>U[k].length));n=Math.max(n,pe.length+m+2);return{r,p,U,cn,pe,Pe}});
- const out={};keys.forEach(k=>{const loc=sub.map(o=>{const u=o.U[k],q=new Array(n).fill(0);o.pe.forEach((v,i)=>{for(let j=1;j<u.length&&i+j<n;j++)q[i+j]+=v*u[j]});return q});
+ const out={};keys.forEach(k=>{const loc=sub.map(o=>{const u=Float64Array.from(o.U[k]),pe=o.pe,q=new Float64Array(n);for(let i=0;i<pe.length;i++){const v=pe[i],J=Math.min(u.length,n-i);for(let j=1;j<J;j++)q[i+j]+=v*u[j]}return q});
   const KX=sub.map((o,i)=>sbAlur(o.r,Math.max(...loc[i]),Qb,S0));
-  const N=n+Math.ceil(6*Math.max(0,...KX.map(x=>x.Kt)))+6,tot=new Array(N).fill(0),det=[];
-  sub.forEach((o,i)=>{let q=loc[i].concat(new Array(N-n).fill(0));const x=KX[i];for(let j=0;j<x.ns;j++)q=muskingum(q,x.K,x.X,1);q.forEach((v,t)=>tot[t]+=v);det.push({nm:o.r.nm,A:o.r.A,CN:o.cn,Pe:o.Pe,K:x.Kt,X:x.X,qp:qMax(loc[i])[0],qpr:qMax(q)[0],tpr:qMax(q)[1]})});
-  let last=N-1;while(last>n&&tot[last]<1e-6)last--;out[k]={qd:tot.slice(0,last+2),det}});
+  const N=n+Math.ceil(6*Math.max(0,...KX.map(x=>x.Kt)))+6,tot=new Float64Array(N),det=[];
+  sub.forEach((o,i)=>{let q=new Float64Array(N);q.set(loc[i]);const x=KX[i];for(let j=0;j<x.ns;j++)q=muskingum(q,x.K,x.X,1);for(let t=0;t<N;t++)tot[t]+=q[t];det.push({nm:o.r.nm,A:o.r.A,CN:o.cn,Pe:o.Pe,K:x.Kt,X:x.X,qp:qMax(loc[i])[0],qpr:qMax(q)[0],tpr:qMax(q)[1]})});
+  let last=N-1;while(last>n&&tot[last]<1e-6)last--;out[k]={qd:Array.from(tot.subarray(0,last+2)),det}});
  return{q:out,Pe:At>0?PeA/At:NaN,A:At,n:sub.length,sub}}
 // dipanggil calc() sesudah hitungan DAS utuh: hidrograf keempat HSS dari model sub-DAS
 let SDBEDA=null;// luas Parameter DAS ≠ jumlah luas sub-DAS: titik tinjau lain, model sub-DAS tidak dipakai
@@ -231,6 +235,6 @@ function sdBanjir(L,P,T,keys,o){const D=sdQ(L,P,T,keys,o),q={},qd={};let Pe;
  else{const Z=hyCalc(P,L.Td,L.hy,T==='PMF'?L.CNp||L.CN:L.CN,T),pe=o&&o.pe?o.pe(Z.H.map(h=>h.P)):Z.H.map(h=>h.Pe),B={S:L.uhS,N:L.uhN,I:L.uhI,K:L.uhK,tc:L.tc},U=o&&o.uh?o.uh(uhPar(),B):B;Pe=pe.reduce((a,v)=>a+v,0);
   keys.forEach(k=>{const u=U[k],n=pe.length+u.length,a=qd[k]=new Array(n).fill(0);pe.forEach((v,i)=>{for(let j=1;j<u.length&&i+j<n;j++)a[i+j]+=v*u[j]})})}
  keys.forEach(k=>q[k]=qbTot(qd[k],L.QB));return{q,qd,Pe,sd:D?1:0}}
-(function(){if(typeof window.pgRender==='function'){const a=window.pgRender;window.pgRender=function(){const r=a.apply(this,arguments);sdUlang();return r}}sdUlang()})();
+(function(){if(typeof window.pgRender==='function'){const a=window.pgRender;window.pgRender=function(){const r=a.apply(this,arguments);if(!PG.hanyaHujan)sdUlang();return r}}sdUlang()})();
 (function(){const o=document.getElementById('out');if(!o)return;const h=document.createElement('input');h.type='hidden';h.id='sbcned';h.value='{}';(document.getElementById('p11')||o.parentNode).prepend(h);if(!document.getElementById('snbox')){const t=document.getElementById('p11');if(t)t.insertAdjacentHTML('afterbegin',`<div class="card" id="snbox"></div><div class="card" id="sbbox"></div>`);else o.insertAdjacentHTML('afterend',`<div class="card" id="snbox"></div><div class="card" id="sbbox"></div>`)}sbRe();
  new MutationObserver(()=>sbRe()).observe(o,{childList:true})})();

@@ -76,10 +76,12 @@ const G={
  Pe:['Hujan efektif: hujan yang menjadi limpasan langsung (mm).','Effective (excess) rainfall (mm).']};
 const KUNCI=Object.keys(G),RE=new RegExp('(^|[^A-Za-z0-9_])('+KUNCI.join('|')+')(?![A-Za-z0-9_])','g');
 const bisaHL=!!(window.CSS&&CSS.highlights&&window.Highlight);
-function tandai(){if(!bisaHL)return;const sec=document.querySelector('main section[id^="p"]:not(.hid)');const rs=[];if(sec){const sudah=new Set();
-  const w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||p.closest('script,style,svg,option,select,button,input,textarea,.stn,table,label,summary'))return NodeFilter.FILTER_REJECT;return n.textContent.length>1?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}});
+function tandai(){if(!bisaHL)return;const sec=document.querySelector('main section[id^="p"]:not(.hid)');const rs=[];if(sec){const sudah=new Set(),kartu=new Map([...sec.querySelectorAll('.card,.flow')].map((c,i)=>[c,i]));
+  const w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode:n=>{
+   if(n.nodeType===1)return n.matches('script,style,svg,option,select,button,input,textarea,.stn,table,label,summary')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_SKIP;// lewati seluruh isinya
+   return n.textContent.length>1?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}});
   let n;while(n=w.nextNode()){if(!n.parentElement.offsetParent)continue;const t=n.textContent;let m;RE.lastIndex=0;
-   while(m=RE.exec(t)){const k=m[2],c=n.parentElement.closest('.card,.flow,section'),kk=k+'|'+(c?(c.id||[...sec.querySelectorAll('.card,.flow')].indexOf(c)):'');if(sudah.has(kk))continue;sudah.add(kk);
+   while(m=RE.exec(t)){const k=m[2],c=n.parentElement.closest('.card,.flow,section'),kk=k+'|'+(c?(c.id||(kartu.has(c)?kartu.get(c):-1)):'');if(sudah.has(kk))continue;sudah.add(kk);
     const r=new Range(),a=m.index+m[1].length;r.setStart(n,a);r.setEnd(n,a+k.length);rs.push(r)}}}
  CSS.highlights.set('hsingkat',new Highlight(...rs))}
 let tt=0;const jadwal=()=>{clearTimeout(tt);tt=setTimeout(tandai,250)};

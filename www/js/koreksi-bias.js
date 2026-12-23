@@ -9,14 +9,22 @@ const BC={qmEkor:'p100',use:false,mode:'global',lag:0,nmin:30,skipdup:true,off:{
 const FX=()=>BC.fix?BC.fk:null,BK=()=>BC.crit+(BC.z0?'z':'')+(BC.mono?'m':'');
 const monthlyOn=()=>BC.mode==='global'?false:BC.mode==='monthly'&&BC.meth==='rasio';
 const ymM=t=>{const z=Math.floor(t/864e5)+719468,era=Math.floor(z/146097),doe=z-era*146097,yoe=Math.floor((doe-Math.floor(doe/1460)+Math.floor(doe/36524)-Math.floor(doe/146096))/365),doy=doe-(365*yoe+Math.floor(yoe/4)-Math.floor(yoe/100)),mp=Math.floor((5*doy+2)/153);return mp<10?mp+2:mp-10},// bulan UTC 0–11 tanpa new Date (days-from-civil, Hinnant)
- moOf=ymM,yrOf=t=>{const z=Math.floor(t/864e5)+719468,era=Math.floor(z/146097),doe=z-era*146097,yoe=Math.floor((doe-Math.floor(doe/1460)+Math.floor(doe/36524)-Math.floor(doe/146096))/365),doy=doe-(365*yoe+Math.floor(yoe/4)-Math.floor(yoe/100)),mp=Math.floor((5*doy+2)/153);return yoe+era*400+(mp>=10?1:0)};
+ moOf=ymM,thOf=t=>{const z=Math.floor(t/864e5)+719468,era=Math.floor(z/146097),doe=z-era*146097,yoe=Math.floor((doe-Math.floor(doe/1460)+Math.floor(doe/36524)-Math.floor(doe/146096))/365),doy=doe-(365*yoe+Math.floor(yoe/4)-Math.floor(yoe/100)),mp=Math.floor((5*doy+2)/153);return yoe+era*400+(mp>=10?1:0)};
+// Tahun UTC. Deret harian dibaca berurutan, jadi batas tahun terakhir disimpan: hari di tahun yang sama tidak dihitung ulang.
+let TH=NaN,TH0=1,TH1=0;
+const yrOf=t=>{if(t>=TH0&&t<TH1)return TH;const y=thOf(t);if(y>=100){TH=y;TH0=Date.UTC(y,0,1);TH1=Date.UTC(y+1,0,1)}return y};
 function yearsOf(S){let a=1e9,b=-1e9;S.forEach(s=>{if(s.pts.length){a=Math.min(a,yrOf(s.pts[0][0]));b=Math.max(b,yrOf(s.pts[s.pts.length-1][0]))}});return[a,b]}
 const okCF=()=>BC.use&&CF&&!CF.err;
 const binIdx=(v,e)=>{let i=0;while(i<e.length&&v>=e[i])i++;return i};
 const kBin=v=>CF.bins.ks[binIdx(v,CF.bins.edges)];
 const coefAt=t=>{if(BC.meth=='bin'&&CF&&CF.bins){const a=getA().get(t);if(a!==undefined)return kBin(a)}if(BC.meth=='qm'&&CF&&CF.qm){const a=getA().get(t);if(a!==undefined)return qmK(a)}return monthlyOn()?CF.month[moOf(t)]:CF.glob};
 const methLbl=()=>BC.meth=='qm'?'quantile mapping empiris':BC.meth=='bin'?'tabel koefisien per interval hujan ('+(BC.fix?'manual':BC.crit=='ex'?'MAE peluang terlampaui':'MAE')+')':BC.meth=='mae'?'trial and error MAE':monthlyOn()?'rasio bulanan':'rasio tunggal';
-function computeR(fc){const [y0,y1]=YR,cor=fc===undefined?okCF():(fc&&!!CF&&!CF.err);
+// Hasil terakhir disimpan: beberapa kartu meminta deret yang sama (terkoreksi dan tidak). Kunci = data, bobot, koreksi bias, dan rentang tahun;
+// GPMALL, CF, dan AW selalu diganti objek baru bila isinya berubah. Pemanggil menerima salinan, karena R baru menandai hujan berganti.
+let CRS=[];
+function computeR(fc){const cor=fc===undefined?okCF():(fc&&!!CF&&!CF.err),k=JSON.stringify([YR,cor,SRC,AWm,BC.mode,BC.meth,BC.fix]),a=[GPMALL,cor?CF:null,AW];
+ let s=CRS.find(s=>s.k===k&&s.a.every((v,i)=>v===a[i]));if(!s){s={k,a,v:computeR0(cor)};CRS=[s,...CRS].slice(0,3)}return{...s.v}}
+function computeR0(cor){const [y0,y1]=YR;
  const S=GPMALL.map(s=>({name:s.name,pts:s.pts.filter(p=>{const y=yrOf(p[0]);return y>=y0&&y<=y1}).map(p=>cor?[p[0],p[1]*coefAt(p[0])]:p)}));
  const res=analyze(S,SRC+' ('+y0+'–'+y1+')'+(AW?', hujan areal berbobot '+AWm:'')+(cor?', dikoreksi dengan koefisien '+(BC.meth=='bin'?'per interval hujan':monthlyOn()?'bulanan':'tunggal '+f(CF.glob,3)):''));if(!res.err)fillQ(res);return res}
 function refreshAll(){const res=computeR();if(!res.err)R=res;render();calc();renderExp();renderBC();pgIkutHujan();return res}
