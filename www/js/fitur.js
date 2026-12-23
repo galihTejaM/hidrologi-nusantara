@@ -43,6 +43,8 @@ window.HidroFitur={
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
  baru:[{id:'2026-12-23q',items:[
   {i:'wave',t:'Banjir kejadian nyata',p:'Hidrograf dari hujan yang benar-benar terjadi, diambil otomatis dari GPM IMERG, di tab 6.'}]},
+  {id:'2026-12-23p',items:[
+  {i:'doc',t:'Narasi laporan dengan AI',p:'Satu tombol di tab 11 menyusun draf abstrak, pendahuluan, pembahasan, dan kesimpulan; angkanya tetap dari hasil hitungan.'}]},
   {id:'2026-12-23o',items:[
   {i:'map',t:'Peta tutupan lahan lebih rinci',p:'Peta di tab 10 digambar dari data 10 m dengan bayangan relief dan warna yang lebih lembut.'}]},
   {id:'2026-12-23n',items:[

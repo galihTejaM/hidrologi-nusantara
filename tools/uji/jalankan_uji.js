@@ -46,6 +46,7 @@ const PAGAR=[
  'uji_kop_status',         // kop, judul, dan menu tetap di bawah lajur jam HP saat digulir (beranda dan pekerjaan; HP, tablet, laptop); Qp tetap
  'uji_peta_cetak',         // tab 10: bayangan relief vs acuan, legenda dan nama tidak bertumpuk, peta dasar, unduhan, simpan-pulihkan
  'uji_nama_subdas',        // nama sub-DAS dari KML (name, atribut QGIS, tabel ArcGIS) tetap dipakai saat dibagi otomatis; peringatan sebelum diganti; 4 bahasa
+ 'uji_narasi',             // narasi AI laporan: angka/rujukan karangan ditolak, data pribadi tidak dikirim, tabel dan Qp tetap, simpan-pulihkan, HP 360 px, 4 bahasa
  'uji_versi_capacitor',    // core, android, cli satu versi dan tidak di bawah versi yang menutup CVE-2026-103922
 ];
 const MIME={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.mjs':'application/javascript; charset=utf-8',

@@ -25,8 +25,6 @@ Judul laporan	Report title	报告标题	報告書タイトル
 Disusun oleh	Prepared by	编写人	作成者
 Kota (untuk tanda tangan kata pengantar)	City (for the preface signature)	城市（用于前言落款）	都市（まえがきの署名用）
 Gambaran umum DAS dan wilayah (bagian pendahuluan)	Catchment and regional overview (introduction section)	流域与区域概况（引言部分）	流域と地域の概要（序論）
-Tekan "Buat draf dengan Claude" untuk menulis gambaran umum dari koordinat DAS yang diimpor, atau tempel teks Anda sendiri (misalnya dari publikasi BPS). Pisahkan paragraf dengan satu baris kosong.	Press "Draft with Claude" to write an overview from the imported catchment coordinates, or paste your own text (e.g. from BPS publications). Separate paragraphs with a blank line.	点击“用 Claude 起草”根据导入的流域坐标撰写概况，或粘贴您自己的文字（例如 BPS 出版物）。段落之间空一行。	「Claude で下書き」を押すと読み込んだ流域座標から概要を作成します。自分の文章（BPS の刊行物など）を貼り付けても構いません。段落は空行で区切ります。
-Buat draf dengan Claude	Draft with Claude	用 Claude 起草	Claude で下書き
 Bagian yang disertakan	Sections included	包含的章节	含める節
 #. Koreksi bias data GPM	#. GPM data bias correction	#. GPM 数据偏差校正	#. GPM データのバイアス補正
 #. DAS dan hujan wilayah	#. Catchment and areal rainfall	#. 流域与面雨量	#. 流域と流域平均雨量

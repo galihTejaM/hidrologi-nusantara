@@ -90,7 +90,8 @@ const csv=()=>{const a=Date.UTC(2012,6,20),L=['waktu,hujan'];for(let i=0;i<30*24
  // jawaban mengalir: persen mengikuti titik yang sudah terbaca
  const G=await pg.evaluate(async()=>{const asli=window.fetch,te=new TextEncoder(),j=t=>new Promise(r=>setTimeout(r,t)),lihat=()=>{const e=document.getElementById('bkst'),q=s=>e.querySelector(s);return q('.bkmj')?[q('.bkth').textContent,q('.bkpc').textContent,q('.bkbar').classList.contains('jalan'),q('.bkbar').getAttribute('aria-valuenow'),!!q('.bkptr')]:null},o=[];
   window.fetch=async(u,q)=>{if(!String(u).includes('hujan.uji'))return asli(u,q);const d=JSON.parse(q.body),n=(Date.parse(d.selesai)-Date.parse(d.mulai))/18e5;return new Response(new ReadableStream({async start(c){const w=x=>c.enqueue(te.encode(x));await j(1200);o.push(lihat());w('{"selesai":2,"jum');await j(50);w('lah":8}\n');await j(300);o.push(lihat());w('{"selesai":8,"jumlah":8}\n');await j(300);o.push(lihat());w('{"galat":"x"}\n');c.close()}}),{status:200})};
-  document.getElementById('bkadd').click();await j(2600);window.fetch=asli;o.push(lihat(),document.getElementById('bkst').textContent);return o});
+  const I=['bkm','bks'].map(i=>document.getElementById(i)),lm=I.map(e=>e.value);I[0].value='2020-03-01';I[1].value='2020-03-03';
+  document.getElementById('bkadd').click();await j(2600);window.fetch=asli;o.push(lihat(),document.getElementById('bkst').textContent);I.forEach((e,i)=>e.value=lm[i]);I[1].dispatchEvent(new Event('change',{bubbles:true}));await j(300);return o});
  cek('ikon berputar dan waktu tunggu sebelum titik pertama terbaca',G[0]&&G[0][4]&&G[0][2]&&/^0:0[12]$/.test(G[0][1]),G);
  cek('persen dari titik yang terbaca: 2 dari 8 = 25%, 8 dari 8 = 100%',G[1]&&G[1][1]==='25%'&&/2 dari 8/.test(G[1][0])&&!G[1][2]&&G[1][3]==='25'&&G[2]&&G[2][1]==='100%',G);
  cek('aliran berakhir galat: pesan jelas, ikon berhenti',G[3]===null&&/belum bisa diambil/.test(G[4]),G);
