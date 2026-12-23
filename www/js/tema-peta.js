@@ -1,0 +1,54 @@
+// Tema dan opacity lapisan peta tab 10 (HidroTemaPeta). Tema menentukan lapisan yang menyala, urutan legenda, judul, subjudul,
+// kotak data, sumber, dan nama berkas; penggeser 0–100% mengatur opacity tiap lapisan. Hanya tampilan, tidak menyentuh hitungan.
+// Dimuat sebelum inti.js: PG, CNC, dan fungsi peta baru dibaca saat dipanggil.
+window.HidroTemaPeta=(()=>{
+const TEMA={
+ hujan:{t:'Hujan dan DAS',j:'Peta',nyala:['dem','das','sub','riv','gpm','pts','thi','iso']},
+ dem:{t:'Elevasi DEM',j:'Peta Elevasi',b:'Elevasi',nyala:['dem','das','sub','riv']},
+ soil:{t:'Jenis tanah',j:'Peta Jenis Tanah',b:'Jenis-tanah',nyala:['soil','das','sub','riv']},
+ lc:{t:'Tutupan lahan',j:'Peta Tutupan Lahan',b:'Tutupan-lahan',nyala:['lc','das','sub','riv']}};
+const LAPIS=['dem','das','sub','lc','soil','cn','riv','gpm','pts','thi','pct','iso'];
+// opacity awal = tampilan sebelum ada penggeser; lapisan lain 100%. DEM memakai PG.demAlpha, sama dengan penggeser di tab 3.
+// Pada tema tanah dan lahan opacity awalnya 90% supaya warna di peta sama dengan legenda walau peta dasarnya citra satelit
+const AWAL={lc:.78,soil:.7,cn:.8,iso:.75},OP={};
+const tema=()=>TEMA[PG.pl.tema]?PG.pl.tema:'hujan';
+const op=k=>k==='dem'?PG.demAlpha:k in OP?OP[k]:k===tema()&&k in AWAL?.9:k in AWAL?AWAL[k]:1,persen=k=>Math.round(op(k)*100);
+// garis = 1: garis isohyet tampil penuh pada opacity awal dan ikut memudar di bawahnya
+const nilai=(k,garis)=>+(garis?Math.min(1,op(k)/AWAL[k]):op(k)).toFixed(3);
+const atr=(k,garis)=>`data-op="${k}"${garis?' data-garis="1"':''} opacity="${nilai(k,garis)}"`;
+const bungkus=(k,g,garis)=>g?`<g ${atr(k,garis)}>${g}</g>`:'';
+const ada=k=>k==='hujan'||!!(k==='dem'?PG.dem&&PG.dem.url:PG[k]);
+
+// ---------- tema ----------
+// judul dianggap otomatis bila masih "awalan tema + nama DAS"; judul yang diketik pengguna tidak diubah
+function judulOtomatis(){const P=PG.pl;return Object.values(TEMA).some(q=>P.title===q.j+' '+P.das||P.title===plTr(q.j)+' '+P.das)}
+function pilih(v){if(!TEMA[v])return;const oto=judulOtomatis();PG.pl.tema=v;LAPIS.forEach(k=>{PG.hide[k]=!TEMA[v].nyala.includes(k)});if(oto)PG.pl.title=plTr(TEMA[v].j)+' '+PG.pl.das}
+// luas tiap kelas di dalam DAS (km²) dari hitungan CN yang sama; siap() menjamin hitungannya mutakhir sebelum peta digambar
+function siap(C){if(PG[tema()]&&/^(soil|lc)$/.test(tema()))cnCompute(C)}
+function kelas(kind){const L=PG[kind];if(!L)return[];const R=CNC,W=cnWarna(kind),A=R?(kind==='lc'?R.aL:R.aS):[],s=c=>(A.find(q=>q.c===c)||{}).a||0,no=R?(kind==='lc'?R.noL:R.noS):0;
+ const a=cnClasses(kind).map(c=>({c:W.get(c),n:c+(kind==='soil'&&L.map[c]&&!c.includes('HSG')?` (${L.map[c]})`:''),a:s(c)})).filter(q=>!A.length||q.a>0).sort((p,q)=>q.a-p.a),tot=A.length?a.reduce((p,q)=>p+q.a,0)+no:0;
+ if(tot&&no/tot>=.005)a.push({c:'#ffffff',n:'Tanpa data',a:no});a.forEach(q=>{q.p=tot?q.a/tot*100:NaN});return a}
+function subjudul(){const t=tema();if(t==='hujan')return null;if(!ada(t))return plTr(TEMA[t].t)+' '+plTr('[data perlu dilengkapi]');
+ if(t==='dem')return plTr(`Elevasi ${f(PG.dem.zmn,0)} sampai ${f(PG.dem.zmx,0)} m`);return plTr(`${kelas(t).filter(q=>q.n!=='Tanpa data').length} kelas di dalam DAS`)}
+// legenda: kelompok tema paling atas; kelas tanah dan lahan disertai luasnya
+function legenda(it){const t=tema();if(t==='hujan')return it;const i=it.findIndex(q=>q.y===t&&q.k==='g');if(i>0)it.unshift(...it.splice(i,1));
+ if((t==='soil'||t==='lc')&&ada(t)&&!PG.hide[t]){const a=kelas(t),maks=14,s=a.slice(maks-1);if(a.length>maks)a.splice(maks-1,a.length,{c:'#ffffff',n:'Kelas lain',a:s.reduce((p,q)=>p+q.a,0),p:s.reduce((p,q)=>p+q.p,0)});it.unshift({k:'u',y:t,t:t==='soil'?'Jenis tanah (kelompok hidrologi)':'Tutupan lahan',L:a})}return it}
+function data(){if(tema()!=='dem'||!ada('dem'))return null;const s=PG.dem.st,m=v=>f(v,0)+' m';return[['Elevasi terendah',m(s?s.mn:PG.dem.zmn)],['Elevasi tertinggi',m(s?s.mx:PG.dem.zmx)]].concat(s?[['Elevasi rata-rata',m(s.mean)]]:[])}
+// sumber lapisan tanah dan lahan yang sedang tampil; lapisan otomatis wajib menyebut lisensinya
+const sumber=()=>['soil','lc'].filter(k=>PG[k]&&!PG.hide[k]).map(k=>{const L=PG[k],m=L.meta;return plTr(TEMA[k].t)+': '+(m&&m.sumber?m.sumber+(m.lisensi?' ('+plTr(m.lisensi)+')':''):L.file)+(m&&m.atribusi?' · '+m.atribusi:'')});
+const hujanTampil=()=>tema()==='hujan'||['gpm','pts','thi','iso'].some(k=>!PG.hide[k]);
+// keterangan gambar peta di laporan
+const takarir=biasa=>tema()==='hujan'?biasa:TEMA[tema()].j+' DAS';
+
+// ---------- isian ----------
+const opsi=()=>`<div class="fld"><label for="pltema">Tema peta</label><select id="pltema">${Object.entries(TEMA).map(([k,q])=>`<option value="${k}"${tema()===k?' selected':''}>${q.t}${ada(k)?'':' [data perlu dilengkapi]'}</option>`).join('')}</select></div>`;
+const kurang=()=>ada(tema())?'':`<div class="nt" id="pltmk"><span>Data untuk tema ini belum ada.</span> <span>Impor di</span> <span class="notr">${noJ(0,'Impor data','1.1')}</span></div>`;
+const geser=(k,t)=>`<div class="lyrop"${PG.hide[k]?' hidden':''}><input type="range" id="plo-${k}" data-plop="${k}" min="0" max="100" step="1" value="${persen(k)}" aria-label="Opacity ${t}"><output for="plo-${k}" class="notr">${persen(k)}%</output></div>`;
+function atur(el){const k=el.dataset.plop,v=Math.min(100,Math.max(0,+el.value||0))/100;if(k==='dem')PG.demAlpha=v;else OP[k]=v;if(el.nextElementSibling)el.nextElementSibling.textContent=persen(k)+'%';
+ document.querySelectorAll(`#plsvg [data-op="${k}"]`).forEach(e=>e.setAttribute('opacity',nilai(k,e.dataset.garis)))}
+// legenda dan peta tab 3 disusun ulang sekali saat penggeser dilepas
+function selesai(k){const s=document.getElementById('plstat');if(s&&PG.plC&&PG.plG){s.innerHTML=hurufAman(plStatic(PG.plC,PG.plG));plDyn()}
+ if(k==='dem'){const d=document.getElementById('dema');if(d){d.value=PG.demAlpha;const l=document.querySelector('label[for="dema"]');if(l)l.textContent=`Opacity DEM di peta: ${persen('dem')}%`}lfInit()}}
+document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.plop)atur(e.target)});
+document.addEventListener('change',e=>{const el=e.target;if(el.id==='pltema'){pilih(el.value);pgRender()}else if(el.dataset&&el.dataset.plop){atur(el);selesai(el.dataset.plop)}});
+return{tema,siap,nama:()=>TEMA[tema()].t,awalan:()=>TEMA[tema()].j,berkas:()=>TEMA[tema()].b,op:nilai,atr,bungkus,subjudul,legenda,data,sumber,hujanTampil,takarir,opsi,kurang,geser}})();

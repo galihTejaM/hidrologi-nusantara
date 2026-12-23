@@ -80,6 +80,7 @@ h2 .stn{display:inline-block;font-size:.72em;font-weight:700;color:var(--c1);bor
 #plsc.lebar #plsvg{width:max(100%,860px)!important}
 #plbst,#pllewat{margin-top:6px}
 #plset .lyrbar{margin-top:12px}
+#plset .lyrls{align-items:start}#plset .lyr{flex-wrap:wrap}#plset .lyr .ck{flex:1 1 0}.lyrop{flex:1 0 100%;display:flex;align-items:center;gap:10px;min-height:32px}.lyrop[hidden]{display:none}.lyrop input{flex:1;min-width:0;margin:0;padding:0;height:28px;accent-color:var(--c1)}.lyrop output{min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
 .lfleg>summary{cursor:pointer;min-height:28px;display:flex;align-items:center}
 .lfno>span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid #fff;color:#fff;font:700 11px/1 system-ui;box-shadow:0 1px 3px rgba(0,0,0,.4)}
 @media (max-width:600px){#lfmap .lfleg{margin-bottom:44px}}

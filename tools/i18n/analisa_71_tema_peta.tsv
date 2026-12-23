@@ -1,0 +1,46 @@
+Tema peta	Map theme	地图主题	地図テーマ
+Hujan dan DAS	Rainfall and catchment	降雨与流域	降雨と流域
+Elevasi DEM	DEM elevation	DEM 高程	DEM 標高
+Elevasi DEM [data perlu dilengkapi]	DEM elevation [data to be completed]	DEM 高程 [数据待补充]	DEM 標高 [データ要補完]
+Jenis tanah [data perlu dilengkapi]	Soil type [data to be completed]	土壤类型 [数据待补充]	土壌種別 [データ要補完]
+Tutupan lahan [data perlu dilengkapi]	Land cover [data to be completed]	土地覆盖 [数据待补充]	土地被覆 [データ要補完]
+Peta Elevasi	Elevation Map	高程图	標高図
+Peta Jenis Tanah	Soil Type Map	土壤类型图	土壌図
+Peta Tutupan Lahan	Land Cover Map	土地覆盖图	土地被覆図
+# kelas di dalam DAS	# classes within the catchment	流域内共 # 类	流域内 # 区分
+Jenis tanah (kelompok hidrologi)	Soil type (hydrologic group)	土壤类型（水文组）	土壌種別（水文区分）
+Kelas lain	Other classes	其他类别	その他の区分
+kelas lain…	other classes…	其他类别…	その他…
+Tanpa data	No data	无数据	データなし
+Data elevasi	Elevation data	高程数据	標高データ
+Elevasi terendah	Lowest elevation	最低高程	最低標高
+Elevasi tertinggi	Highest elevation	最高高程	最高標高
+Elevasi rata-rata	Mean elevation	平均高程	平均標高
+Data untuk tema ini belum ada.	The data for this theme is not available yet.	尚无此主题的数据。	このテーマのデータはまだありません。
+Impor di	Import it in	请在此处导入：	取り込み先：
+centang untuk tampil, geser untuk opacity ·	tick to show, slide for opacity ·	勾选以显示，拖动调整不透明度 ·	チェックで表示、スライドで不透明度 ·
+Pilih tema, peta dasar, dan lapisan yang tampil di peta.	Choose the theme, basemap and layers shown on the map.	选择地图上显示的主题、底图和图层。	地図に表示するテーマ・背景地図・レイヤを選びます。
+Opacity DEM di peta: #%	DEM opacity on the map: #%	地图上 DEM 的不透明度：#%	地図上の DEM の不透明度：#%
+Karya pemerintah AS (domain publik); sitasi diminta	US government work (public domain); citation requested	美国政府作品（公有领域）；请注明引用	米国政府著作物（パブリックドメイン）、引用表示を推奨
+Peta Elevasi DAS	Catchment elevation map	流域高程图	流域標高図
+Peta Jenis Tanah DAS	Catchment soil type map	流域土壤类型图	流域土壌図
+Peta Tutupan Lahan DAS	Catchment land cover map	流域土地覆盖图	流域土地被覆図
+Opacity DEM (elevasi)	DEM (elevation) opacity	DEM（高程）不透明度	DEM（標高）の不透明度
+Opacity Batas DAS	Catchment boundary opacity	流域边界不透明度	流域境界の不透明度
+Opacity Batas sub-DAS	Sub-catchment boundary opacity	子流域边界不透明度	サブ流域境界の不透明度
+Opacity Tutupan lahan	Land cover opacity	土地覆盖不透明度	土地被覆の不透明度
+Opacity Jenis tanah	Soil type opacity	土壤类型不透明度	土壌種別の不透明度
+Opacity CN (AMC II)	CN (AMC II) opacity	CN（AMC II）不透明度	CN（AMC II）の不透明度
+Opacity Sungai	Rivers opacity	河流不透明度	河川の不透明度
+Opacity Sel GPM	GPM cells opacity	GPM 网格不透明度	GPM セルの不透明度
+Opacity Titik GPM	GPM points opacity	GPM 点不透明度	GPM 点の不透明度
+Opacity Poligon Thiessen	Thiessen polygons opacity	泰森多边形不透明度	ティーセン多角形の不透明度
+Opacity % luas sub-DAS per sel GPM	% sub-catchment area per GPM cell opacity	各 GPM 网格子流域面积 %不透明度	GPM セルごとのサブ流域面積 %の不透明度
+Opacity Isohyet	Isohyets opacity	等雨量线不透明度	等雨量線の不透明度
+Zoom ke DEM (elevasi)	Zoom to DEM (elevation)	缩放至DEM（高程）	DEM（標高）にズーム
+Zoom ke Tutupan lahan	Zoom to land cover	缩放至土地覆盖	土地被覆にズーム
+Zoom ke Jenis tanah	Zoom to soil type	缩放至土壤类型	土壌種別にズーム
+Zoom ke CN (AMC II)	Zoom to CN (AMC II)	缩放至CN（AMC II）	CN（AMC II）にズーム
+Zoom ke Poligon Thiessen	Zoom to Thiessen polygons	缩放至泰森多边形	ティーセン多角形にズーム
+Zoom ke Isohyet	Zoom to isohyets	缩放至等雨量线	等雨量線にズーム
+Pilih tema (hujan dan DAS, elevasi, jenis tanah, atau tutupan lahan), peta dasar, dan lapisan beserta opacity-nya, geser dan perbesar peta, lalu unduh lembar A4 atau A3 sebagai PDF, PNG, atau SVG.	Choose the theme (rainfall and catchment, elevation, soil type or land cover), the basemap, and the layers with their opacity, pan and zoom the map, then download the A4 or A3 sheet as PDF, PNG or SVG.	选择主题（降雨与流域、高程、土壤类型或土地覆盖）、底图以及图层和不透明度，平移并缩放地图，然后将 A4 或 A3 图幅下载为 PDF、PNG 或 SVG。	テーマ（降雨と流域・標高・土壌種別・土地被覆）、背景地図、レイヤとその不透明度を選び、地図を移動・拡大して、A4 または A3 の図面を PDF・PNG・SVG でダウンロードします。
