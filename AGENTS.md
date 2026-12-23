@@ -43,7 +43,7 @@ www/                 aplikasi web (satu sumber APK + website)
                      tabel.js, alat-grafik.js, globe.js (Peta DAS 2D/3D MapLibre), delineasi.js (batas DAS otomatis D8), profil-sungai.js (elevasi outlet + garis profil halus),
                      cn-otomatis.js, cn-kartu.js (kartu 3.2 Nilai CN: sumber lalu pemakaian), ikut-isian.js (nilai yang mengikuti kartu lain, tombol Samakan), pilihan-hss.js (HSS yang dipakai, satu pilihan di 5.5), data-waduk.js (turunan data waduk 8.1 untuk 5.11 dan 8.2), alur-kartu.js (v dan cara K, X penelusuran sub-DAS di kartu 3.3), giuh.js, gama.js, sni2415.js, bendungan.js, musim.js, hec-hms.js, hms-mesin.js
                      (mesin cara HEC-HMS, tanpa DOM), pembanding.js, skenario.js, statistik-lanjutan.js, cek-hidrograf.js,
-                     excel-analisa.js (Excel berumus hidup) + excel-grafik.js (grafik asli Excel) + excel-hitung.js (penghitung rumus untuk uji sebelum diunduh), asisten*.js + ai-melayang.js + pemandu.js (Asisten AI),
+                     excel-analisa.js (Excel berumus hidup) + excel-subdas.js (lembar banjir semua kala ulang: sub-DAS + Muskingum) + excel-grafik.js (grafik asli Excel) + excel-hitung.js (penghitung rumus untuk uji sebelum diunduh), asisten*.js + ai-melayang.js + pemandu.js (Asisten AI),
                      cuaca.js, updater.js (cek version.json), firebase-config.js (kunci publik Firebase/App Check)
   data/              wayapu.js (data contoh, ±800 KB), i18n-analisa.js (DIBANGUN dari TSV, jangan diedit tangan),
                      zom-pmh.json, desa.txt, wilayah-nama.txt
@@ -269,6 +269,8 @@ tabel + interpretasi, akhiri dengan kesimpulan kualitas analisa yang mengikuti h
   sel (b1, L2, Lm1, tau3; Excel menolaknya, LibreOffice tidak) dan tidak peka huruf besar; hindari fungsi Excel baru (pakai NORMSINV, GAMMAINV); tulis `EXP(0-(x)^p)`.
   Sebelum diunduh, `ujiExcel` menghitung semua rumus (`excel-hitung.js`) dan membandingkan pasangan yang didaftarkan lewat `uji(kelompok, nama, ws, sel, nilai aplikasi)`; beda > 0,1% atau sel galat menahan berkas.
   Tabel hasil baru wajib didaftarkan ke `uji`, dan fungsi Excel yang belum dikenal ditambah di `excel-hitung.js` beserta acuannya di `uji_excel_hitung`.
+  Banjir semua kala ulang (`excel-subdas.js`): yang ditelusuri Muskingum adalah HSS tiap sub-DAS, lalu debit = SUMPRODUCT hujan efektif (jam terbalik) × HSS di titik tinjau; identik dengan `sdRun` karena Muskingum linier.
+  Muskingum-Cunge: K, X ikut debit, jadi hanya kala ulang terpilih yang berumus; ordinat Snyder HEC-HMS (Clark) angka dari aplikasi.
   Lembar pertama `Datum` memuat isian utama; daftar lembar, warna tab, dan daftar isi dari satu tabel `KEL`. Warna sel satu arti: kuning `in` isian, putih `b` rumus, hijau `ok` hasil, abu-abu `ap` angka dari aplikasi.
   Grafik ditambah lewat `graf(...)`; judul, legenda, dan judul sumbu wajib acuan sel. `HidroGrafikExcel.tulis` menyisipkan XML grafik ke zip keluaran ExcelJS. Dijaga `uji_excel_grafik`.
 
