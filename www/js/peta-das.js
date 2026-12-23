@@ -1,15 +1,26 @@
 // Pecahan dari inti.js (perapian tahap E langkah 2, isi tidak diubah): peta DAS, poligon Thiessen, isohyet, tabel bobot titik GPM, grid teratur (fungsi).
 // Hanya deklarasi fungsi; dimuat sebelum inti.js sehingga sama dengan hoisting di inti.js. Status (let/const) dan
 // perintah saat-buka tetap di inti.js dengan urutan asli.
+// Atribut Placemark dari ekspor GIS: ExtendedData (QGIS) atau tabel di description (ArcGIS)
+function atributKml(pm){const a={},isi=(k,v)=>{k=String(k||'').trim();v=String(v||'').trim();if(k&&v&&!(k in a))a[k]=v};
+ [...pm.getElementsByTagName('SimpleData')].forEach(d=>isi(d.getAttribute('name'),d.textContent));
+ [...pm.getElementsByTagName('Data')].forEach(d=>{const v=d.getElementsByTagName('value')[0];isi(d.getAttribute('name'),v&&v.textContent)});
+ const ds=pm.getElementsByTagName('description')[0],h=ds?ds.textContent:'';if(/<td/i.test(h))[...new DOMParser().parseFromString(h,'text/html').querySelectorAll('tr')].forEach(r=>{const c=r.children;if(c.length===2)isi(c[0].textContent,c[1].textContent)});
+ return a}
+// Semua poligon tanpa nama atau bernama sama: nama sub-DAS diambil dari kolom nama pada atributnya, agar tidak menyatu menjadi satu poligon
+function namaAtribut(P){if(P.length>1&&(P.every(p=>!p._n)||new Set(P.map(p=>p.name)).size===1)){
+  const K=[...new Set(P.flatMap(p=>Object.keys(p._a)))],urut=[/^(sub[ _-]?das|sub[ _-]?basin|sub[ _-]?catchment)$/i,/^(nama|name)([ _-]?(sub[ _-]?)?(das|basin))?$/i,/^(label|kode|code|hydro[ _-]?id)$/i];
+  const ok=k=>P.every(p=>p._a[k])&&new Set(P.map(p=>p._a[k])).size>1;let k;for(const r of urut)if(k=K.find(x=>r.test(x)&&ok(x)))break;if(k)P.forEach(p=>p.name=p._a[k])}
+ P.forEach(p=>{delete p._a;delete p._n})}
 function parseKml(txt){const doc=new DOMParser().parseFromString(txt,'text/xml');if(doc.getElementsByTagName('parsererror').length)throw new Error('Berkas KML tidak dapat dibaca (format XML tidak valid).');
  const co=s=>s.trim().split(/\s+/).map(q=>q.split(',').map(Number)).filter(a=>a.length>=2&&isFinite(a[0])&&isFinite(a[1])).map(a=>[a[0],a[1]]);
  const polys=[],pts=[],lines=[];[...doc.getElementsByTagName('Placemark')].forEach((pm,i)=>{const nn=pm.getElementsByTagName('name')[0],name=((nn&&nn.textContent)||'').trim()||'Sub-DAS '+(i+1);
   const rings=[...pm.getElementsByTagName('Polygon')].map(pg=>{const ob=pg.getElementsByTagName('outerBoundaryIs')[0],c=ob&&ob.getElementsByTagName('coordinates')[0];return c?co(c.textContent):[]}).filter(r=>r.length>=3);
   const ls=[...pm.getElementsByTagName('LineString')].map(l=>{const c=l.getElementsByTagName('coordinates')[0];if(!c)return null;const zz=c.textContent.trim().split(/\s+/).map(q=>+q.split(',')[2]).filter(v=>isFinite(v)).sort((a,b)=>a-b);return{p:co(c.textContent),z:zz.length?zz[zz.length>>1]:null}}).filter(r=>r&&r.p.length>=2);
-  if(rings.length)polys.push({name,rings,on:true});
+  if(rings.length)polys.push({name,rings,on:true,_a:atributKml(pm),_n:!!(nn&&nn.textContent.trim())});
   else if(ls.length)ls.forEach(q=>lines.push({name,pts:q.p,z:q.z}));
   else{const p=pm.getElementsByTagName('Point')[0],c=p&&p.getElementsByTagName('coordinates')[0];if(c){const a=co(c.textContent)[0];if(a)pts.push({name,lon:a[0],lat:a[1]})}}});
- return{polys:mergePolys(polys),pts,lines}}
+ namaAtribut(polys);return{polys:mergePolys(polys),pts,lines}}
 function pctx(){const L=[];PG.polys.forEach(p=>p.rings.forEach(r=>r.forEach(v=>L.push(v))));Object.values(PG.coords).forEach(c=>{if(isFinite(c.lon)&&isFinite(c.lat))L.push([c.lon,c.lat])});
  if(!L.length)return null;const lon0=L.reduce((a,v)=>a+v[0],0)/L.length,lat0=L.reduce((a,v)=>a+v[1],0)/L.length,kx=111.32*Math.cos(lat0*Math.PI/180),ky=110.57;return{pr:v=>[(v[0]-lon0)*kx,(v[1]-lat0)*ky],inv:q=>[q[0]/kx+lon0,q[1]/ky+lat0],kx,ky}}
 function pip(x,y,r){let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const a=r[i],b=r[j];if((a[1]>y)!=(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}

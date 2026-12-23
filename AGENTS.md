@@ -96,7 +96,7 @@ giliran edit 5 menit) + `data/isi`, `berkas/*`, `pesan/*`; `undangan/{KODE}`; `p
 npm ci                                   # dependensi Capacitor
 npx http-server www -p 8790 -s           # server lokal (atau: python3 -m http.server 8790 -d www)
 node tools/uji/uji_<nama>.js             # satu uji (Playwright, butuh server di 8790)
-npm test                                 # pagar uji: 33 uji angka/rumus (wajib lulus)
+npm test                                 # pagar uji: 34 uji angka/rumus (wajib lulus)
 npm run audit:1                          # audit 4 tingkat: audit:1 Cepat … audit:4 Penuh (lihat di bawah)
 npm run audit:pasang                     # sekali per mesin: alat audit tambahan (axe-core, emulator Firebase) di luar repositori
 node tools/uji/uji_rumus_lanjut.js       # rumus vs acuan independen (334 cek)
@@ -107,7 +107,7 @@ npx -y firebase-tools@latest emulators:start --only firestore,auth --project dem
 npm run bangun:cek                       # kelengkapan komputer untuk build dan uji lokal
 npm run bangun:apk                       # APK release lokal tanpa GitHub Actions → bangun-lokal/ (lihat di bawah)
 ```
-- **Pagar uji `npm test`** (`tools/uji/jalankan_uji.js`): menyalakan server `www/` sendiri lalu menjalankan 33 uji angka dan rumus tanpa akun
+- **Pagar uji `npm test`** (`tools/uji/jalankan_uji.js`): menyalakan server `www/` sendiri lalu menjalankan 34 uji angka dan rumus tanpa akun
   dan internet (±7 menit); juga otomatis di GitHub Actions (`.github/workflows/uji.yml`) pada setiap push dan PR. Wajib lulus sebelum digabung.
   Satu uji saja: `npm test -- uji_angka_kunci`. `tools/uji/uji_angka_kunci.js` mencocokkan 58 besaran × 4 kondisi data contoh Way Apu dengan
   `tools/uji/acuan/angka-kunci.json` (toleransi relatif 1e-9); acuan hanya diperbarui (`--perbarui`) bila rumus sengaja diubah dengan persetujuan pengguna.
@@ -211,7 +211,8 @@ tabel + interpretasi, akhiri dengan kesimpulan kualitas analisa yang mengikuti h
 - Tab 4–5 berisi 7 dan 5 kartu (dijaga `uji_susunan_tab_4_5`). Rincian lama ada di lipatan kartunya (`lip(id,judul,isi)`, digambar ulang lewat `isiUlang` agar tidak menutup); `#out` = 5.3 `#hgbox` + 5.4 `#qabox`, `#hyout` di 5.1, `#tcout` di 5.2 (ditulis `tab5Isi`). HSS dipilih di bilah atas tab 5. Kartu pembanding ada di tab 6, keruntuhan di tab 8, isian HEC-HMS di tab 11 tetapi tetap dilaporkan di bagian hidrograf.
 - Tab 10 berisi 3 kartu (`plotHtml`, dijaga `uji_peta_cetak`). Lembar cetak disusun dalam mm A4 (`plGeom`); semua teksnya wajib lewat `hurufAman`, karena WebView Android memaksa font-size di bawah 8 menjadi 8 sehingga baris legenda bertumpuk. Teks lembar diterjemahkan (`plTr`) sebelum lebarnya diukur. Peta dasar gratis dan bayangan relief (Horn 1981) ada di `peta-dasar.js`, dipakai juga peta tab 3; citra Esri tidak dipakai untuk cetak.
 - Di HP hanya satu kartu terbuka per tab (`ccSatu`, `CCHP` di kartu-ringkas.js): kartu yang dibuka pengguna menutup kartu lain; laptop dan tombol "Buka semua" tidak dibatasi (dijaga `uji_satu_kartu`).
-- Parameter DAS terisi sendiri dari KML/DEM (`das-otomatis.js`, catatan di `#dasauto`): hanya isian kosong, masih bawaan, atau masih sama dengan isian otomatis terakhir. Ketikan pengguna dan pekerjaan tersimpan tidak ditimpa.
+- Parameter DAS terisi sendiri dari KML/DEM (`das-otomatis.js`, catatan di `#dasauto`): hanya isian kosong, masih bawaan, atau masih sama dengan isian otomatis terakhir. Ketikan pengguna dan pekerjaan tersimpan tidak ditimpa. `foto()`/`kembali()` dipakai "Kembalikan batas sebelumnya".
+- Nama sub-DAS mengikuti data impor: `namaAtribut` (peta-das.js) mengambil kolom nama dari atribut KML bila `<name>` kosong atau semuanya sama; `namai` (delineasi.js) memberi hasil "Pakai dan bagi jadi sub-DAS" nama sub-DAS impor yang paling banyak ditumpanginya. SD-n hanya bila tidak ada sub-DAS impor. Uji: `uji_nama_subdas`.
 
 **Urutan dan penomoran**
 - Urutan subbab per tab ada di `FORD` (kartu-ringkas.js). Nomor subbab dirujuk lewat `noJ(tab, judul, cadangan)`, jangan menulis nomor mati.

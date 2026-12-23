@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-23g',items:[
+ baru:[{id:'2026-12-23i',items:[
+  {i:'map',t:'Nama sub-DAS mengikuti data impor',p:'Nama dari berkas KML/KMZ (misalnya W1010) tetap dipakai saat DAS dibagi otomatis dari DEM.'}]},
+  {id:'2026-12-23g',items:[
   {i:'map',t:'Peta cetak lebih rapi',p:'Legenda dua kolom, titik GPM bernomor, dan nama yang tidak saling menimpa di tab 10.'},
   {i:'eye',t:'Peta dasar gratis',p:'Pilih satelit dengan relief, relief, peta jalan, atau polos; bagian di luar DAS bisa abu-abu atau putih.'}]},
   {id:'2026-12-23f',items:[

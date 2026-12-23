@@ -2,6 +2,8 @@
 (function(){if(!window.HidroI18n||!HidroI18n.add)return;HidroI18n.add({
 'Peta cetak lebih rapi':['Tidier print map','打印地图更整洁','印刷用地図が見やすく'],
 'Legenda dua kolom, titik GPM bernomor, dan nama yang tidak saling menimpa di tab 10.':['Two-column legend, numbered GPM points and names that no longer overlap in tab 10.','第 10 页采用双列图例、带编号的 GPM 点，名称不再重叠。','タブ 10 は 2 列の凡例、番号付きの GPM 点、重ならない名称になりました。'],
+'Nama sub-DAS mengikuti data impor':['Sub-basin names follow the imported data','子流域名称沿用导入数据','サブ流域名はインポートしたデータに従います'],
+'Nama dari berkas KML/KMZ (misalnya W1010) tetap dipakai saat DAS dibagi otomatis dari DEM.':['Names from the KML/KMZ file (for example W1010) are kept when the basin is divided automatically from the DEM.','从 DEM 自动划分流域时，仍沿用 KML/KMZ 文件中的名称（例如 W1010）。','DEM から流域を自動分割しても、KML/KMZ ファイルの名称（例：W1010）を引き続き使います。'],
 'Peta dasar gratis':['Free basemaps','免费底图','無料の背景地図'],
 'Pilih satelit dengan relief, relief, peta jalan, atau polos; bagian di luar DAS bisa abu-abu atau putih.':['Choose satellite with relief, relief, street map or plain; the area outside the catchment can be grey or white.','可选卫星加地形阴影、地形阴影、道路地图或空白；流域外可设为灰色或白色。','衛星＋陰影起伏、陰影起伏、道路地図、無地から選べ、流域外は灰色か白にできます。'],
 'Peta dasar satelit, relief, atau jalan':['Satellite, relief or street basemap','卫星、地形阴影或道路底图','衛星・陰影起伏・道路の背景地図'],

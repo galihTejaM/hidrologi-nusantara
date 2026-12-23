@@ -19,11 +19,13 @@ function ukur(){const o={};let N=null;try{N=PG.rivers.length?RIV||rivNet():null}
  if(!N){if(A>0)isi('iA',A,2);return o}
  isi('iA',N.A,2);isi('iL',N.L,2);isi('iLc',N.Lc,2);isi('eH',N.zh,1);isi('eM',N.zm,1);isi('eD',N.zo,1);
  const S=isFinite(N.Ste)?N.Ste:N.Sa;if(isFinite(S)&&S>0)o.iS=S.toPrecision(4);return o}
-function terap(kml){const M=ukur(),c=baca(),ubah=[];
+// "Kembalikan batas sebelumnya": isian otomatis kembali ke nilai sebelum batas diganti; yang diketik pengguna sesudahnya tetap
+let KB=null;const foto=()=>({v:Object.fromEntries(ID.map(k=>[k,($(k)||{}).value])),c:cat.value}),kembali=f=>{KB=f;setTimeout(()=>{if(KB===f)KB=null},5000)};
+function terap(kml){const F=KB;KB=null;const M=F?F.v:ukur(),c=baca(),ubah=[];
  ID.forEach(k=>{const e=$(k);if(!e)return;const v=e.value,bebas=v===''||sama(v,c[k])||(kml&&sama(v,e.defaultValue));if(!bebas)return;
   // sungai atau elevasi belum ada: nilai contoh atau nilai peta lama dikosongkan, bukan dibiarkan milik DAS lain
-  const b=M[k]===undefined?'':M[k];if(b)c[k]=b;else delete c[k];if(v!==b){e.value=b;ubah.push(k)}});
- cat.value=JSON.stringify(c);if(!ubah.length)return;
+  const b=M[k]===undefined?'':M[k];if(b&&!F)c[k]=b;else delete c[k];if(v!==b){e.value=b;ubah.push(k)}});
+ cat.value=F?F.c:JSON.stringify(c);if(!ubah.length)return;
  try{calc();slCalc()}catch(e){console.error(e)}
  ubah.forEach(k=>$(k).dispatchEvent(new Event('change',{bubbles:true})))}
 // peristiwa dicatat dulu, lalu dijalankan sesudah peta selesai digambar ulang dengan data barunya
@@ -33,5 +35,5 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset||{};if(pulih
 const asli=window.pgRender;
 if(typeof asli==='function')window.pgRender=function(){const r=asli.apply(this,arguments);
  if(T&&!pulih()&&(!T.tunggu||tanda().some((v,i)=>v!==T.dulu[i]))){const k=T.k;T=null;setTimeout(()=>{if(!pulih())terap(k==='kml')},0)}return r};
-window.HidroDasOto={ukur,terap,sungaiCocok};
+window.HidroDasOto={ukur,terap,foto,kembali,sungaiCocok};
 })();
