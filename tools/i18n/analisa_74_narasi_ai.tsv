@@ -3,7 +3,6 @@ Susun narasi dengan AI	Write narrative with AI	用 AI 撰写文字	AI で文章�
 Yang dikirim ke AI hanya ringkasan angka hasil, tanpa nama Pekerjaan, nama DAS, dan data harian.	Only a summary of the result figures is sent to the AI, without the project name, catchment name or daily data.	仅向 AI 发送结果数字摘要，不含项目名称、流域名称和逐日数据。	AI に送るのは結果の数値の要約だけで、プロジェクト名・流域名・日データは含みません。
 AI sedang membaca ringkasan hasil…	The AI is reading the result summary…	AI 正在阅读结果摘要…	AI が結果の要約を読んでいます…
 AI sedang menulis bab # dari #…	The AI is writing section # of #…	AI 正在撰写第 # 部分（共 # 部分）…	AI が # / # 章を書いています…
-Draf narasi AI	AI narrative draft	AI 文字草稿	AI 文章の下書き
 Pakai narasi AI di naskah artikel dan laporan	Use the AI narrative in the article and report	在文章稿和报告中使用 AI 文字	AI の文章を論文原稿と報告書に使う
 Baca dan ubah seperlunya; AI bisa keliru menafsirkan hasil.	Read and edit as needed; the AI may misinterpret the results.	请阅读并按需修改；AI 可能误解结果。	内容を確認し必要に応じて直してください。AI は結果を誤って解釈することがあります。
 Pendahuluan	Introduction	引言	序論
@@ -41,3 +40,7 @@ Kemajuan penulisan AI	AI writing progress	AI 写作进度	AI の執筆の進み�
 Sambungan internet terputus saat AI bekerja. Coba lagi, dan biarkan aplikasi tetap terbuka.	The internet connection dropped while the AI was working. Try again and keep the app open.	AI 工作时网络连接中断。请重试，并保持应用打开。	AI の処理中にインターネット接続が切れました。アプリを開いたまま、もう一度お試しください。
 Model pertama tidak menjawab, mencoba model lain…	The first model did not answer, trying another…	第一个模型没有响应，正在尝试其他模型…	最初のモデルが応答しないため、別のモデルを試しています…
 Biarkan aplikasi tetap terbuka sampai selesai.	Keep the app open until it finishes.	完成前请保持应用打开。	完了するまでアプリを開いたままにしてください。
+Baca atau ubah narasi	Read or edit the narrative	阅读或修改文字	文章を読む・直す
+Narasi AI sudah masuk ke naskah artikel dan laporan.	The AI narrative is now in the article and report.	AI 文字已写入文章和报告。	AI の文章を論文原稿と報告書に入れました。
+Narasi AI tidak dipakai di laporan.	The AI narrative is not used in the reports.	报告未使用 AI 文字。	AI の文章は報告書に使われていません。
+Lihat pratinjau	View preview	查看预览	プレビューを見る

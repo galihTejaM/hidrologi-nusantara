@@ -109,7 +109,7 @@ async function jalan(){if(sibuk)return;if(kosong()){kabar('Impor data hujan dulu
   if(sidik(fakta())!==sig)throw new Error('Hasil analisa berubah saat AI menulis. Susun sekali lagi.');
   LAMA=D;D={v:1,bab:H.bab,tolak:H.tolak.slice(0,20).map(x=>({bab:x.bab,kal:x.kal.slice(0,400),sebab:x.sebab.slice(0,4)})),model:J.model,penyedia:J.penyedia,sig,pakai:1};simpan();kabar('')}
  catch(e){kabar(e.message,1,e.rinci)}
- finally{clearInterval(jam);sibuk=false;maju=null;gambar();const d=$i('nrdraf');if(d&&D&&!galat)d.open=true}}
+ finally{clearInterval(jam);sibuk=false;maju=null;gambar()}}
 
 // ---------- simpan ----------
 function simpan(){const h=$i('nrdata');if(h){h.value=D?JSON.stringify(D):'';h.dispatchEvent(new Event('input',{bubbles:true}))}RC.dirty=true}
@@ -131,9 +131,10 @@ function kabar(t,g,r){kabarTeks=t;galat=!!g;rinci=r||'';const s=$i('nrst');if(s)
 const TOMBOL=(k,t,p)=>`<button type="button" class="btn${p?' pri':''}" data-nr="${k}"${sibuk?' disabled':''}>${t}</button>`;
 function isiBox(){const nB=D?Object.keys(D.bab).length:0;
  return `<div class="nrh">${D?'':TOMBOL('susun','Susun narasi dengan AI')}</div><div id="nrpr"${sibuk?' class="nrjl"':''}>${sibuk?'<i class="nrsp" aria-hidden="true"></i>':''}<div class="sm mt${galat?' nrg':''}" id="nrst" aria-live="polite">${esc(kabarTeks)}</div>${sibuk?'<b class="nrpc notr"></b><div class="nrbar nrtg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Kemajuan penulisan AI"><i></i></div><div class="sm nrbk">Biarkan aplikasi tetap terbuka sampai selesai.</div>':''}</div>${rinci?`<div class="sm notr">${esc(rinci)}</div>`:''}
- ${D?`<div id="nrbasi"></div><label class="ck mt"><input type="checkbox" class="nrpakai"${D.pakai===0?'':' checked'}> <span>Pakai narasi AI di naskah artikel dan laporan</span></label>
- ${lip('nrdraf','Draf narasi AI',`<p class="sm">Baca dan ubah seperlunya; AI bisa keliru menafsirkan hasil.</p>${URUT.filter(k=>D.bab[k]!=null).map(k=>`<div class="fld nrf"><label>${JUDUL[k]}</label><textarea class="nrt notr" aria-label="${JUDUL[k]}" name="nr-${k}" rows="7">${esc(D.bab[k])}</textarea><div class="w nrw" hidden></div></div>`).join('')}
+ ${D?`<div id="nrbasi"></div>
+ ${lip('nrdraf','Baca atau ubah narasi',`${URUT.filter(k=>D.bab[k]!=null).map(k=>`<div class="fld nrf"><label>${JUDUL[k]}</label><textarea class="nrt notr" aria-label="${JUDUL[k]}" name="nr-${k}" rows="7">${esc(D.bab[k])}</textarea><div class="w nrw" hidden></div></div>`).join('')}
  ${D.tolak.length?`<details class="nrc nrtol"><summary>Kalimat yang ditolak: ${D.tolak.length}</summary><div><ul>${D.tolak.map(x=>`<li><span class="notr">${esc(x.kal)}</span><br><small>${sebab(x.sebab)}</small></li>`).join('')}</ul></div></details>`:''}
+ <label class="ck mt"><input type="checkbox" class="nrpakai"${D.pakai===0?'':' checked'}> <span>Pakai narasi AI di naskah artikel dan laporan</span></label>
  <div class="nrh mt">${TOMBOL('susun','Tulis ulang dengan model lain')}${LAMA?TOMBOL('lama','Kembalikan draf sebelumnya'):''}${TOMBOL('hapus','Hapus draf')}</div><div class="sm mt"><span>Ditulis oleh</span> <span class="notr">${esc(D.model)}</span></div>`)}`
  :'<div class="sm">Yang dikirim ke AI hanya ringkasan angka hasil, tanpa nama Pekerjaan, nama DAS, dan data harian.</div>'}`}
 // tab 11 digambar ulang tiap hasil berubah (renderExp), jadi kotak ini bagian dari rpCard() dan isinya diambil dari D
@@ -141,18 +142,20 @@ function kartu(){setTimeout(segar,0);return `<div id="nrbox"><input type="hidden
 function gambar(){const b=$i('nrisi');if(!b)return;isiUlang(b,isiBox());putar();segar()}
 // status terhadap hasil terbaru: dijalankan saat tab 11 dibuka
 function segar(){const X=D&&!kosong()?coba(fakta):null,basi=!!(D&&(!X||sidik(X)!==D.sig)),b=$i('nrbasi');
- if(b)b.innerHTML=basi?`<div class="w mt"><span>Hasil analisa berubah sejak draf ini disusun, jadi draf tidak dipakai di laporan.</span><div class="nrh mt">${TOMBOL('susun','Susun ulang')}${X?TOMBOL('tetap','Tetap pakai draf ini'):''}</div></div>`:'';
+ if(b)b.innerHTML=basi?`<div class="w mt"><span>Hasil analisa berubah sejak draf ini disusun, jadi draf tidak dipakai di laporan.</span><div class="nrh mt">${TOMBOL('susun','Susun ulang')}${X?TOMBOL('tetap','Tetap pakai draf ini'):''}</div></div>`
+  :D.pakai===0?'<p class="sm">Narasi AI tidak dipakai di laporan.</p>':`<p class="nrok">Narasi AI sudah masuk ke naskah artikel dan laporan.</p><p class="sm">Baca dan ubah seperlunya; AI bisa keliru menafsirkan hasil.</p><div class="nrh">${TOMBOL('lihat','Lihat pratinjau',1)}</div>`;
  if(X)URUT.forEach(k=>{if(D.bab[k]!=null)tandai(k,X)});
  const l=$i('nrlap');if(l)l.textContent=D&&D.pakai!==0&&!basi?'Narasi AI dari Naskah artikel ikut dipakai di laporan ini.':''}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-nr]');if(!t||sibuk)return;const k=t.dataset.nr;
  if(k==='susun')jalan();else if(k==='lama'){const x=D;D=LAMA;LAMA=x;simpan();gambar()}else if(k==='hapus'){LAMA=D;D=null;simpan();kabar('');gambar()}
+ else if(k==='lihat'){const b=document.querySelector('#rpcard [data-rp="prev"]');if(b)b.click()}
  else if(k==='tetap'){D.sig=sidik(fakta());simpan();segar()}});
 let jd=0;
 document.addEventListener('input',e=>{const t=e.target;if(!t.classList||!t.classList.contains('nrt')||!D)return;const k=t.name.slice(3);D.bab[k]=t.value;simpan();clearTimeout(jd);jd=setTimeout(()=>{const X=coba(fakta);if(X&&D)tandai(k,X)},500)});
 document.addEventListener('change',e=>{const t=e.target;if(t.classList&&t.classList.contains('nrpakai')&&D){D.pakai=t.checked?1:0;simpan();segar()}
  else if(t.id==='nrdata'){D=baca(t.value);LAMA=null;gambar()}});
 (function(){const st=document.createElement('style');st.textContent=`#nrbox{margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)}.nrh{display:flex;gap:8px;flex-wrap:wrap}.nrh .btn{min-height:44px}
-#nrst:empty,#nrlap:empty{display:none}.nrg{color:var(--err)}.nrf{margin-top:10px}.nrf textarea{width:100%;box-sizing:border-box;font:inherit;line-height:1.5;padding:9px 12px;resize:vertical}.nrw{margin-top:6px}.nrtol li{margin-bottom:8px}#nrbox .ck{min-height:44px;display:flex;align-items:center;gap:8px}
+#nrst:empty,#nrlap:empty{display:none}.nrg{color:var(--err)}.nrok{margin:12px 0 8px;font-weight:600}.nrf{margin-top:10px}.nrf textarea{width:100%;box-sizing:border-box;font:inherit;line-height:1.5;padding:9px 12px;resize:vertical}.nrw{margin-top:6px}.nrtol li{margin-bottom:8px}#nrbox .ck{min-height:44px;display:flex;align-items:center;gap:8px}
 .nrjl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:12px 0}.nrjl #nrst{flex:1;min-width:0;margin:0;color:var(--tx)}.nrbk{flex:0 0 100%}.nrpc{font-variant-numeric:tabular-nums}
 .nrsp{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--bd);border-top-color:var(--c1);animation:hsp 1s linear infinite}
 .nrbar{flex:0 0 100%;height:8px;border-radius:4px;background:var(--bd);overflow:hidden}.nrbar i{display:block;height:100%;width:0;border-radius:4px;background:var(--c1);transition:width .4s}.nrtg i{width:30%;animation:nrjln 1.6s ease-in-out infinite alternate}
