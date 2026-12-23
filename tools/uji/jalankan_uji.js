@@ -42,6 +42,7 @@ const PAGAR=[
  'uji_daftar_cek',         // Daftar cek analisa: lokasi tiap butir benar, Lihat membuka bagiannya, nilai vs hitungan terpisah, 4 bahasa
  'uji_tema_peta',          // tema dan opacity lapisan peta tab 10: legenda, judul, luas kelas, unduhan, simpan-pulihkan, HP 360 px, 4 bahasa
  'uji_satu_kartu',         // HP: satu kartu terbuka per tab, isian dan Qp tetap, judul yang diketuk tidak bergeser; laptop tetap bisa banyak kartu
+ 'uji_kop_status',         // kop, judul, dan menu tetap di bawah lajur jam HP saat digulir (beranda dan pekerjaan; HP, tablet, laptop); Qp tetap
  'uji_peta_cetak',         // tab 10: bayangan relief vs acuan, legenda dan nama tidak bertumpuk, peta dasar, unduhan, simpan-pulihkan
  'uji_nama_subdas',        // nama sub-DAS dari KML (name, atribut QGIS, tabel ArcGIS) tetap dipakai saat dibagi otomatis; peringatan sebelum diganti; 4 bahasa
  'uji_versi_capacitor',    // core, android, cli satu versi dan tidak di bawah versi yang menutup CVE-2026-103922
