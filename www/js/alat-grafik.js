@@ -60,7 +60,7 @@ function isiGrafik(tb,sv){const sk=skala(sv),h=[];
  h.push(tombol('png','dl',T('Unduh PNG'),'PNG'));
  const k=h.join('');if(tb._k!==k){tb.innerHTML=k;tb._k=k}}
 
-function pasangGrafik(sv){if(sv.closest('button,label,a,.chtb,table,#tip')||sv.closest('.lg,.fqlg'))return;const vb=sv.viewBox&&sv.viewBox.baseVal;if(!vb||vb.width<200)return;
+function pasangGrafik(sv){if(sv.closest('button,label,a,.chtb,table,#tip,#p7')||sv.closest('.lg,.fqlg'))return;const vb=sv.viewBox&&sv.viewBox.baseVal;if(!vb||vb.width<200)return;
  let tb=sv.previousElementSibling;if(!(tb&&tb.classList.contains('chtb'))){tb=document.createElement('div');tb.className='chtb notr';tb.setAttribute('role','toolbar');tb.setAttribute('aria-label',T('Alat grafik'));sv.before(tb)}
  isiGrafik(tb,sv)}
 

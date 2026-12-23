@@ -32,7 +32,7 @@ window.HidroFitur={
   {n:'7',tab:8,t:'Kalibrasi & validasi',items:['Kalibrasi HSS dengan debit atau TMA teramati (NSE, RSR, PBIAS)','Analisis frekuensi debit teramati','Pemilihan HSS dan cek kewajaran dengan kurva Creager']},
   {n:'8',tab:9,t:'Penelusuran waduk',items:['Penelusuran banjir waduk, banjir desain SNI 3432, dan tinggi jagaan']},
   {n:'9',tab:10,t:'Debit andalan',items:['ET0 Penman-Monteith FAO-56, Hargreaves, atau isian sendiri','Debit bulanan F.J. Mock atau NRECA','Debit andalan Q50, Q70, Q80, Q90 per bulan','Perkiraan debit musim dari prediksi musim BMKG']},
-  {n:'10',tab:7,t:'Plotting peta',items:['Peta DAS siap cetak (A4/A3, judul, skala)']},
+  {n:'10',tab:7,t:'Plotting peta',items:['Peta DAS siap cetak (A4/A3, judul, skala)','Peta dasar satelit, relief, atau jalan']},
   {n:'11',tab:3,t:'Export & laporan',items:['Laporan Word dan PDF','Laporan perhitungan lengkap (PDF)','Excel hasil dan Excel analisa dengan rumus aktif']},
   {n:'12',tab:5,t:'Readme',items:['Penjelasan rumus, padanan HEC-HMS, dan referensi','Uji acuan perhitungan (benchmark)']},
   {n:'',tab:-1,t:'Aplikasi',items:['Akun, ingat saya, sidik jari, kunci otomatis saat ditinggal','Simpan otomatis di HP dan cloud, bisa dipakai luring','Pekerjaan bersama 2–4 orang, diskusi, dan Ruang publikasi','Ekspor dan impor pekerjaan (.hidro)','Tema cerah/gelap, kontras tinggi, ukuran huruf, 4 bahasa','Prakiraan cuaca BMKG di beranda dan pembaruan aplikasi']}],
@@ -41,7 +41,10 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-23f',items:[
+ baru:[{id:'2026-12-23g',items:[
+  {i:'map',t:'Peta cetak lebih rapi',p:'Legenda dua kolom, titik GPM bernomor, dan nama yang tidak saling menimpa di tab 10.'},
+  {i:'eye',t:'Peta dasar gratis',p:'Pilih satelit dengan relief, relief, peta jalan, atau polos; bagian di luar DAS bisa abu-abu atau putih.'}]},
+  {id:'2026-12-23f',items:[
   {i:'rain',t:'Tab 4 dan 5 lebih ringkas',p:'Hujan rencana kini 7 kartu dan hidrograf 5 kartu; hasil hitungan tidak berubah.'},
   {i:'chart',t:'Kartu pembanding dikumpulkan',p:'Kartu pembanding ada di tab 6, keruntuhan bendungan di tab 8, dan isian HEC-HMS di tab 11.'}]},
   {id:'2026-12-23e',items:[

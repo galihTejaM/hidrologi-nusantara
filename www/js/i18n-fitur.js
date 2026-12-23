@@ -1,5 +1,10 @@
 // Terjemahan: Setelan > Fitur yang tersedia (HidroFitur.modul di fitur.js). Kunci = teks Indonesia asli.
 (function(){if(!window.HidroI18n||!HidroI18n.add)return;HidroI18n.add({
+'Peta cetak lebih rapi':['Tidier print map','打印地图更整洁','印刷用地図が見やすく'],
+'Legenda dua kolom, titik GPM bernomor, dan nama yang tidak saling menimpa di tab 10.':['Two-column legend, numbered GPM points and names that no longer overlap in tab 10.','第 10 页采用双列图例、带编号的 GPM 点，名称不再重叠。','タブ 10 は 2 列の凡例、番号付きの GPM 点、重ならない名称になりました。'],
+'Peta dasar gratis':['Free basemaps','免费底图','無料の背景地図'],
+'Pilih satelit dengan relief, relief, peta jalan, atau polos; bagian di luar DAS bisa abu-abu atau putih.':['Choose satellite with relief, relief, street map or plain; the area outside the catchment can be grey or white.','可选卫星加地形阴影、地形阴影、道路地图或空白；流域外可设为灰色或白色。','衛星＋陰影起伏、陰影起伏、道路地図、無地から選べ、流域外は灰色か白にできます。'],
+'Peta dasar satelit, relief, atau jalan':['Satellite, relief or street basemap','卫星、地形阴影或道路底图','衛星・陰影起伏・道路の背景地図'],
 'Tab 4 dan 5 lebih ringkas':['Tabs 4 and 5 are more compact','第 4、5 页更简洁','タブ 4 と 5 がより簡潔に'],
 'Hujan rencana kini 7 kartu dan hidrograf 5 kartu; hasil hitungan tidak berubah.':['Design rainfall now has 7 cards and the hydrograph 5 cards; the results are unchanged.','设计暴雨现为 7 张卡片，过程线为 5 张卡片；计算结果不变。','計画雨量は 7 枚、ハイドログラフは 5 枚のカードになりました。計算結果は変わりません。'],
 'Kartu pembanding dikumpulkan':['Comparison cards in one place','对比卡片集中显示','比較カードを集約'],

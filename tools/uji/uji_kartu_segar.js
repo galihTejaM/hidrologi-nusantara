@@ -15,7 +15,7 @@ const andal=(Q,p)=>{const s=[...Q].sort((a,b)=>b-a),m=p*(s.length+1),i=Math.floo
     while(performance.now()-t0<15000&&(performance.now()-akhir<700||performance.now()-t0<min))await jeda(100);m.disconnect()};
    // isi kartu: teks tanpa tombol dan keterangan ringkas, ditambah nilai isian
    window.isi=(p,nm)=>{const b=rpCardEl(p,nm);if(!b)return null;const c=b.cloneNode(true);c.querySelectorAll('.leaflet-container,.cch,.stn,button').forEach(e=>e.remove());return c.textContent.replace(/\s+/g,' ')+'|'+[...b.querySelectorAll('input,select')].map(e=>e.type==='checkbox'?e.checked:e.value).join(',')};
-   window.KARTU=[[6,'Bobot titik GPM'],[6,'Hujan wilayah'],[7,'Plotting'],[10,'Evapotranspirasi'],[10,'Debit bulanan'],[1,'Pilihan distribusi'],[1,'Faktor reduksi luas'],[11,'MLE untuk GEV']];
+   window.KARTU=[[6,'Bobot titik GPM'],[6,'Hujan wilayah'],[7,'Pratinjau dan unduh'],[10,'Evapotranspirasi'],[10,'Debit bulanan'],[1,'Pilihan distribusi'],[1,'Faktor reduksi luas'],[11,'MLE untuk GEV']];
    window.segar=async()=>{const a=KARTU.map(k=>isi(...k));refreshAll();pgRender();daRender();arfIkut();ujiIkut();await diam(900);const b=KARTU.map(k=>isi(...k));return KARTU.map((k,i)=>{if(a[i]===b[i]&&a[i])return'';const x=a[i]||'',y=b[i]||'';let j=0;while(j<x.length&&x[j]===y[j])j++;return k[1]+': '+x.slice(Math.max(0,j-40),j+40)+' → '+y.slice(Math.max(0,j-10),j+40)}).filter(Boolean)};
    window.tab9=()=>{const t=[...rpCardEl(10,'Debit bulanan').querySelectorAll('tr')].find(r=>/Debit andalan Q/.test(r.textContent));return{q80:t.lastElementChild.textContent,Q:daQ().map(r=>r.Q),sub:rpCardEl(10,'Debit bulanan').querySelector('.sub').textContent,A:LAST&&LAST.A}}},contoh);
   const pg=await c.newPage();pg.on('pageerror',e=>err.push(e.message));

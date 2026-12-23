@@ -50,14 +50,14 @@ YR=yearsOf(GPMALL);bcCompute();R=computeR();render();renderExp();if($('#p4').cla
 // ===== Peta DAS, poligon Thiessen, Isohyet =====
 const nrmK=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
 const parea=r=>{let a=0;for(let i=0;i<r.length;i++){const p=r[i],q=r[(i+1)%r.length];a+=p[0]*q[1]-q[0]*p[1]}return Math.abs(a)/2};
-let MAPX=0;
+
 PG.iv=PG.iv||'design';
 const ICO={plus:'<path d="M8 3v10M3 8h10"/>',minus:'<path d="M3 8h10"/>',full:'<path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/>',zoom:'<circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14M5 7h4M7 5v4"/>'};
 const ico=(k,t)=>`<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">${ICO[k]}</svg>`;
 // Batas luar DAS = tepi sub-DAS yang tidak dipakai bersama (tepi bersama saling meniadakan); dipakai lapisan "Batas DAS"
 const SBW='#be123c';let DLC=null;
 // ===== Plotting peta (layout cetak A4/A3) =====
-PG.pl=PG.pl||{paper:'A4',ori:'L',title:'Peta DAS Way Apu',sub:'',lv:null,dpi:200,das:'DAS Way Apu'};
+PG.pl=PG.pl||{paper:'A4',ori:'L',title:'Peta DAS Way Apu',sub:'',lv:null,dpi:200,das:'DAS Way Apu',base:'satelit'};PG.luar='abu';// peta dasar dan warna di luar batas DAS (peta-dasar.js)
 const fnSafe=t=>String(t).replace(/[()\[\],;:\/\\'"&#%+]+/g,' ').replace(/\s*-\s*/g,'-').trim().replace(/\s+/g,'-').replace(/-{2,}/g,'-');
 ;
 const PAL={tx:'#111827',mu:'#6b7280',sf:'#ffffff',bd:'#d1d5db',glb:'#e5e7eb',c1:'#2563eb',c2:'#ea580c',c3:'#16a34a',bg:'#ffffff',gl:'#f3f4f6',gin:'#ffffff'};
@@ -197,12 +197,12 @@ PGON('change',async e=>{const el=e.target,d=el.dataset;
  else if(el.id=='rivout'){PG.outlet=el.value;RIV=null;pgRender();return}
  else if(el.id=='lfbase'){}else if(el.id=='lfpick'){return}else if(d.pp!==undefined){PG.polys[+d.pp].on=el.checked;RIV=null;if(PG.dem){demMask();PG.dem.url=demImg()}}
  else if(d.cx){const v=parseFloat(String(el.value).replace(',','.')),c=PG.coords[d.cx]=PG.coords[d.cx]||{};c[d.k]=isFinite(v)?v:NaN;if(['w','s','e','n'].every(k=>isFinite(c[k]))&&c.e!=c.w&&c.n!=c.s)Object.assign(c,mkC(c.w,c.s,c.e,c.n));else{c.lon=NaN;c.lat=NaN}}
- else if(d.ly){PG.hide[d.ly]=!el.checked;pgRender();return}else if(el.id=='plpap'||el.id=='plori'){PG.pl[el.id=='plpap'?'paper':'ori']=el.value;PG.pl.lv=null;pgRender();return}else if(el.id=='pltit'){PG.pl.title=el.value;pgRender();return}else if(el.id=='plnm'){PG.pl.das=el.value;pgRender();return}else if(el.id=='plsub'){PG.pl.sub=el.value;pgRender();return}else if(el.id=='pldpi'){PG.pl.dpi=+el.value;return}else if(el.id=='pgm')PG.method=el.value;else if(el.id=='pga')PG.alpha=Math.min(1,Math.max(0,+el.value));else if(el.id=='pgc')PG.cell=Math.min(1,Math.max(.01,+el.value||.1));else if(el.id=='pgp')PG.pw=Math.min(4,Math.max(1,+el.value||2));else if(el.id=='pgd')PG.date=el.value;else if(el.id=='pgiv')PG.iv=el.value;else if(el.id=='pgt')PG.T=+el.value;
+ else if(el.id=='plbase'){plSetDasar('base',el.value);return}else if(el.id=='plluar'||el.id=='lfluar'){plSetDasar('luar',el.value);lfInit();return}else if(d.ly){PG.hide[d.ly]=!el.checked;pgRender();return}else if(el.id=='plpap'||el.id=='plori'){PG.pl[el.id=='plpap'?'paper':'ori']=el.value;PG.pl.lv=null;pgRender();return}else if(el.id=='pltit'){PG.pl.title=el.value;pgRender();return}else if(el.id=='plnm'){PG.pl.das=el.value;pgRender();return}else if(el.id=='plsub'){PG.pl.sub=el.value;pgRender();return}else if(el.id=='pldpi'){PG.pl.dpi=+el.value;return}else if(el.id=='pgm')PG.method=el.value;else if(el.id=='pga')PG.alpha=Math.min(1,Math.max(0,+el.value));else if(el.id=='pgc')PG.cell=Math.min(1,Math.max(.01,+el.value||.1));else if(el.id=='pgp')PG.pw=Math.min(4,Math.max(1,+el.value||2));else if(el.id=='pgd')PG.date=el.value;else if(el.id=='pgiv')PG.iv=el.value;else if(el.id=='pgt')PG.T=+el.value;
  else if(el.id=='pgapply'){PG.apply=el.checked;pgApply();return}else return;
  if(el.id=='lfbase'){LF.base=el.value;pgRender();return}
 if(PG.apply)pgApply();else pgRender(el.id=='kml')});
 if(!PG.date){try{const A=getA();let bt=0,bv=-1;A.forEach((v,t)=>{const y=yrOf(t);if(y>=YR[0]&&y<=YR[1]&&v>bv){bv=v;bt=t}});if(bt)PG.date=new Date(bt).toISOString().slice(0,10)}catch(_){}}
-PGON('click',async e=>{const px=e.target.closest&&e.target.closest('button[data-plx]');if(px){const k=px.dataset.plx,st=document.getElementById('plst'),nm=plFileName();try{if(k==='reset'){PG.pl.lv=null;pgRender();return}if(st)st.textContent='Menyiapkan berkas…';const two=!!document.getElementById('plsvg2'),pg=['plsvg','plsvg2'].filter(i=>document.getElementById(i));if(k==='svg'){for(const [j,i] of pg.entries())await plSave(nm+(two?'_hal'+(j+1):'')+'.svg',new Blob([plSvgText(i)],{type:'image/svg+xml'}))}else if(k==='png'){for(const [j,i] of pg.entries()){const r=await plRaster(PG.pl.dpi,'image/png',i);await plSave(nm+(two?'_hal'+(j+1):'')+'.png',r.blob)}}else await plSave(nm+'.pdf',await plPdf(PG.pl.dpi))}catch(err){if(st)st.textContent='Gagal: '+err.message}return}
+PGON('click',async e=>{const px=e.target.closest&&e.target.closest('button[data-plx]');if(px){const k=px.dataset.plx,st=document.getElementById('plst'),nm=plFileName();try{if(k==='reset'){PG.pl.lv=null;pgRender();return}if(st)st.textContent='Menyiapkan berkas…';const two=!!document.getElementById('plsvg2'),pg=['plsvg','plsvg2'].filter(i=>document.getElementById(i));if(k==='svg'){await plSiap();for(const [j,i] of pg.entries())await plSave(nm+(two?'_hal'+(j+1):'')+'.svg',new Blob([plSvgText(i)],{type:'image/svg+xml'}))}else if(k==='png'){for(const [j,i] of pg.entries()){const r=await plRaster(PG.pl.dpi,'image/png',i);await plSave(nm+(two?'_hal'+(j+1):'')+'.png',r.blob)}}else await plSave(nm+'.pdf',await plPdf(PG.pl.dpi))}catch(err){if(st)st.textContent='Gagal: '+err.message}return}
  const zb=e.target.closest&&e.target.closest('button[data-zl],button[data-zt]');if(zb){const C=pgCompute();if(zb.dataset.zl){lyrZoom(lyrBB(zb.dataset.zl,C))}else{const t=zb.dataset.zt;if(t==='full'){PG.zoomBB=null;PG.pl.lv=null;pgRender();if(LF.map){const b=lyrBB('all',C);if(b)try{LF.map.fitBounds([[b[1],b[0]],[b[3],b[2]]],{padding:[20,20]})}catch(_){}}}else{plZoom(t==='in'?.7:1.43);if(LF.map)try{t==='in'?LF.map.zoomIn():LF.map.zoomOut()}catch(_){}}}return}
  if(e.target.id=='demdel'){PG.dem=null;PG.demMsg='';RIV=null;pgRender();return}
  if(e.target.id=='rivsend')rivSend(false)});
