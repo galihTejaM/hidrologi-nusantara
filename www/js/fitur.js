@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-23m',items:[
+ baru:[{id:'2026-12-23n',items:[
+  {i:'doc',t:'Narasi laporan dengan AI',p:'Satu tombol di tab 11 menyusun draf pendahuluan, pembahasan, dan kesimpulan; angkanya tetap dari hasil hitungan.'}]},
+  {id:'2026-12-23m',items:[
   {i:'doc',t:'Teks lebih mudah dibaca',p:'Warna tulisan peringatan dan tombol lebih jelas di tema cerah dan gelap.'},
   {i:'doc',t:'Terjemahan lebih lengkap',p:'Contoh isian, nama sumbu grafik, dan Readme sudah tersedia dalam English, Mandarin, dan Jepang.'}]},
   {id:'2026-12-23l',items:[

@@ -57,7 +57,7 @@ async function keTab3(pg){await pg.evaluate(()=>{tab(3);const c=document.getElem
   cek('tanpa galat halaman',!err.length,err);await c.close()}
  console.log('3. Laporan lengkap: tombol Layar penuh');
  {const {c,pg,err}=await buka(br,360,780,'id');await keTab3(pg);
-  await pg.evaluate(()=>{const c=document.getElementById('rccard');c.classList.remove('cc');c.querySelector('[data-rc="prev"]').click()});
+  await pg.evaluate(()=>{const c=document.getElementById('rccard');if(c.classList.contains('cc'))c.querySelector('.ccb').click();c.querySelector('[data-rc="prev"]').click()});
   await pg.waitForSelector('#rccard [data-rc="full"]',{timeout:240000});await pg.click('#rccard [data-rc="full"]');await pg.waitForSelector('#hpv .pvpage img');await sleep(800);
   const n=await pg.evaluate(()=>[document.querySelectorAll('#hpv .pvpage').length,RC.urls.length,[...document.querySelectorAll('#hpv [data-pvd]')].map(b=>b.textContent.trim())]);
   cek('semua halaman laporan tampil, tombol Unduh PDF',n[0]===n[1]&&n[0]>20&&n[2].join()==='Unduh PDF',n);

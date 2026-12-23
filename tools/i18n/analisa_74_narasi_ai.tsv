@@ -1,0 +1,39 @@
+// Narasi AI laporan (narasi.js)
+Susun narasi dengan AI	Write narrative with AI	用 AI 撰写文字	AI で文章を作成
+Yang dikirim ke AI hanya ringkasan angka hasil, tanpa nama Pekerjaan, nama DAS, dan data harian.	Only a summary of the result figures is sent to the AI, without the project name, catchment name or daily data.	仅向 AI 发送结果数字摘要，不含项目名称、流域名称和逐日数据。	AI に送るのは結果の数値の要約だけで、プロジェクト名・流域名・日データは含みません。
+AI sedang membaca ringkasan hasil…	The AI is reading the result summary…	AI 正在阅读结果摘要…	AI が結果の要約を読んでいます…
+AI sedang menulis bab # dari #…	The AI is writing section # of #…	AI 正在撰写第 # 部分（共 # 部分）…	AI が # / # 章を書いています…
+Draf narasi AI	AI narrative draft	AI 文字草稿	AI 文章の下書き
+Pakai narasi AI di naskah artikel dan laporan	Use the AI narrative in the article and report	在文章稿和报告中使用 AI 文字	AI の文章を論文原稿と報告書に使う
+Baca dan ubah seperlunya; AI bisa keliru menafsirkan hasil.	Read and edit as needed; the AI may misinterpret the results.	请阅读并按需修改；AI 可能误解结果。	内容を確認し必要に応じて直してください。AI は結果を誤って解釈することがあります。
+Pendahuluan	Introduction	引言	序論
+Kesimpulan	Conclusions	结论	結論
+Koreksi bias data GPM	GPM bias correction	GPM 偏差校正	GPM バイアス補正
+DAS dan hujan wilayah	Catchment and areal rainfall	流域与面雨量	流域と面積雨量
+Kalimat yang ditolak: #	Rejected sentences: #	被拒绝的句子：#	却下された文：#
+Tulis ulang dengan model lain	Rewrite with another model	用其他模型重写	別のモデルで書き直す
+Kembalikan draf sebelumnya	Restore previous draft	恢复上一份草稿	前の下書きに戻す
+Hapus draf	Delete draft	删除草稿	下書きを削除
+Ditulis oleh	Written by	撰写模型	作成モデル
+Periksa lagi:	Check again:	请再次核对：	再確認：
+angka di luar hasil	figure not in the results	结果中没有的数字	結果にない数値
+rujukan di luar daftar pustaka	source not in the reference list	参考文献中没有的来源	文献一覧にない出典
+nama tempat tidak dikenal	unknown place name	未知地名	不明な地名
+penanda tidak dikenal	unknown marker	未知标记	不明な記号
+kalimat terpotong	cut-off sentence	句子不完整	途中で切れた文
+Hasil analisa berubah sejak draf ini disusun, jadi draf tidak dipakai di laporan.	The results have changed since this draft was written, so it is not used in the reports.	自撰写此草稿以来结果已变化，因此报告中不使用该草稿。	この下書きの作成後に結果が変わったため、報告書には使われません。
+Susun ulang	Write again	重新撰写	作り直す
+Tetap pakai draf ini	Keep using this draft	仍使用此草稿	この下書きを使い続ける
+Narasi AI dari Naskah artikel ikut dipakai di laporan ini.	The AI narrative from the article draft is also used in this report.	本报告也使用文章稿中的 AI 文字。	論文原稿の AI 文章はこの報告書にも使われます。
+AI belum tersedia. Laporan tetap memakai kalimat yang ada.	AI is not available yet. The reports keep the existing text.	AI 尚不可用。报告继续使用现有文字。	AI はまだ利用できません。報告書は既存の文章を使います。
+Masuk ke akun dulu untuk memakai AI.	Sign in first to use the AI.	请先登录再使用 AI。	AI を使うには先にログインしてください。
+Kuota harian Anda sudah habis. Coba lagi besok.	Your daily quota is used up. Try again tomorrow.	今日配额已用完，请明天再试。	本日の利用上限に達しました。明日もう一度お試しください。
+AI sedang tidak bisa dihubungi. Laporan tetap memakai kalimat yang ada.	The AI cannot be reached right now. The reports keep the existing text.	暂时无法连接 AI。报告继续使用现有文字。	現在 AI に接続できません。報告書は既存の文章を使います。
+AI berhenti sebelum selesai. Coba lagi.	The AI stopped before finishing. Try again.	AI 未完成即停止，请重试。	AI が途中で停止しました。もう一度お試しください。
+AI terlalu lama menjawab. Coba lagi sebentar.	The AI took too long to answer. Try again shortly.	AI 响应超时，请稍后再试。	AI の応答に時間がかかりすぎました。少し後でお試しください。
+Asisten sedang tidak bisa dihubungi.	The assistant cannot be reached right now.	暂时无法连接助手。	現在アシスタントに接続できません。
+Jatah AI gratis hari ini sudah habis. Coba lagi setelah pukul 07.00 WIB.	Today's free AI allowance is used up. Try again after 07:00 WIB.	今日的免费 AI 额度已用完，请在印尼西部时间 07:00 后重试。	本日の無料 AI 枠を使い切りました。WIB 07:00 以降にお試しください。
+Jawaban kosong	Empty answer	回答为空	回答が空です
+Tulisan AI tidak lolos pemeriksaan. Coba lagi, atau pakai kalimat yang ada.	The AI text did not pass the check. Try again, or keep the existing text.	AI 文字未通过检查。请重试，或使用现有文字。	AI の文章は確認を通りませんでした。もう一度試すか、既存の文章を使ってください。
+Hasil analisa berubah saat AI menulis. Susun sekali lagi.	The results changed while the AI was writing. Write it once more.	AI 撰写期间结果发生变化，请重新撰写。	AI の作成中に結果が変わりました。もう一度作成してください。
+Impor data hujan dulu di tab 1.	Import rainfall data in tab 1 first.	请先在第 1 页导入降雨数据。	先にタブ 1 で雨量データを読み込んでください。
