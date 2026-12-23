@@ -28,6 +28,7 @@ const U='http://127.0.0.1:8790/index.html';
  for(const i of [0,1,3]){await pg.click(`#${id[i]}>h2`);await sleep(300);cek(`ketuk judul ${s0.h2[i]} membuka kartu #${id[i]}`,await pg.evaluate(i=>{const c=document.getElementById(i);return !c.classList.contains('min')&&[...c.children].filter(e=>e.tagName!=='H2'&&e.checkVisibility()).length>0},id[i]))}
  const lp=await pg.evaluate(()=>{const d=['sdb','sdcn','dasbox','giuhbox'].map(i=>document.querySelector('#'+i+' details.rin'));return{n:d.filter(Boolean).length,isi:d.map(x=>x?x.textContent.length:0),das:/Muskingum/.test(d[2].textContent)}});
  cek('penjelasan panjang dilipat di Rincian (3.1, 3.2, 3.3, 3.6)',lp.n===4&&lp.isi.every(x=>x>60)&&lp.das,lp);
+ await pg.click('#sdb>h2');await sleep(400);
  const rk=await pg.evaluate(()=>{const d1=document.querySelector('#sdb>details.sdlt'),d2=document.querySelector('#rivcard>details.sdlt'),r=document.querySelector('#rivcard>.sdrs');
   return{d1:d1&&!d1.open&&d1.querySelectorAll('input[type=checkbox]').length,s1:d1&&d1.querySelector('summary').textContent,d2:d2&&!d2.open&&/Luas DAS A/.test(d2.textContent)&&!d2.querySelector('svg[role=img]')&&!!document.querySelector('#sdb #rivcard svg[role=img]')?.checkVisibility(),r:r&&r.textContent,h:Math.round(document.getElementById('sdb').getBoundingClientRect().height)}});
  cek('3.1: daftar 17 sub-DAS dilipat (centang tetap ada)',rk.d1===17&&/\(17\)/.test(rk.s1),rk);

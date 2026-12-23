@@ -75,7 +75,7 @@ const ID=['iA','iL','iLc','iS','eH','eM','eD'];
    const rgb=s=>s.match(/[\d.]+/g).map(Number),lum=c=>{const a=c.slice(0,3).map(v=>{v/=255;return v<=0.03928?v/12.92:((v+0.055)/1.055)**2.4});return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2]},
     bg=e=>{for(;e;e=e.parentElement){const c=getComputedStyle(e).backgroundColor;const q=rgb(c);if(q.length===3||q[3]>=.99)return q}return document.documentElement.classList.contains('gelap')?[0,0,0]:[255,255,255]};
    r.lebar=[];r.k=[];r.kecil=[];for(const t of ['cerah','gelap']){HidroTema.set(t);await jeda(500);for(const p of [0,4,6]){await ke(p);
-     document.querySelectorAll(`#p${p} .card.min>h2`).forEach(h=>h.click());document.querySelectorAll(`#p${p} details.rin,#p${p} details.lip,#p${p} details.hubo`).forEach(d=>{d.open=true});await jeda(900);
+     (document.querySelector('[data-flow="open"]')||{click(){}}).click();document.querySelectorAll(`#p${p} details.rin,#p${p} details.lip,#p${p} details.hubo`).forEach(d=>{d.open=true});await jeda(900);
      r.lebar.push(document.documentElement.scrollWidth-innerWidth);
      document.querySelectorAll(`#p${p} .kk,#p${p} .rin li,#p${p} .rin>summary,#p${p} .lip>summary,#p${p} .hubo>summary,#p${p} section>h3,#p${p} .hubf,#p${p} .fwr,#p${p} .sbk`).forEach(e=>{if(!e.getClientRects().length)return;const a=lum(rgb(getComputedStyle(e).color)),b=lum(bg(e)),v=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);if(v<4.5)r.k.push([t,p,e.className||e.tagName,+v.toFixed(2),e.textContent.slice(0,30)])});
      if(semua)document.querySelectorAll(`#p${p} .lip>summary,#p${p} .rin>summary,#p${p} .hubo>summary,#sbbox input[type=number]`).forEach(e=>{const b=e.getBoundingClientRect();if(b.height&&b.height<40)r.kecil.push([p,e.textContent.slice(0,20)||e.id,Math.round(b.height)])})}}

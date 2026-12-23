@@ -1,6 +1,6 @@
 // Uji penyederhanaan tab 1–5 di HP 360 px (Des 2026, U1–U4):
 // U1 Pekerjaan "Mulai kosong": tab 1 tidak menampilkan data contoh, tab 6 menampilkan kartu "Belum ada data hujan GPM";
-// U2 hanya subbab inti terbuka bawaan, subbab berperingatan bertanda, tautan "Lihat grafik" membuka subbab yang diringkas;
+// U2 hanya satu subbab inti terbuka bawaan di HP, subbab berperingatan bertanda, tautan "Lihat grafik" membuka subbab yang diringkas;
 // U3 tabel kecil yang tidak muat jadi daftar "nama: nilai", tabel lebar berkolom pertama tetap;
 // U4 tab 5: kepala halaman menyebut satu debit yang dipakai, peringatan tc ringkas (bisa dibuka).
 // Siapkan: npx http-server www -p 8790 -s   lalu: node tools/uji/uji_hp_sederhana.js
@@ -25,7 +25,7 @@ const U='http://127.0.0.1:8790/index.html';
 
  console.log('2. U2 subbab inti');
  pg=await ctx(true);await pg.waitForFunction(()=>typeof LAST!=='undefined'&&LAST,null,{timeout:60000});await sleep(2500);
- const INTI={4:['2.1','2.2','2.3'],6:['3.3'],1:['4.1','4.5','4.6'],2:['5.1','5.5']};
+ const INTI={4:['2.1'],6:['3.3'],1:['4.6'],2:['5.5']};
  for(const p of [4,6,1,2]){await tab(pg,p);const s=await pg.evaluate(p=>[...document.querySelectorAll(`#p${p} .cc`)].filter(b=>b.querySelector('.stn')).map(b=>[b.querySelector('.stn').textContent,!b.classList.contains('min')]),p);
   const buka=s.filter(x=>x[1]).map(x=>x[0]);cek(`p${p}: yang terbuka hanya ${INTI[p].join(', ')}`,JSON.stringify(buka)===JSON.stringify(INTI[p]),buka)}
  await tab(pg,2);const bw=await pg.evaluate(()=>[...document.querySelectorAll('#p2 .cc.min')].filter(b=>b.querySelector('.cchw')).map(b=>b.querySelector('h2').dataset.k));

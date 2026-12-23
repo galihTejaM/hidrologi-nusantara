@@ -96,7 +96,7 @@ giliran edit 5 menit) + `data/isi`, `berkas/*`, `pesan/*`; `undangan/{KODE}`; `p
 npm ci                                   # dependensi Capacitor
 npx http-server www -p 8790 -s           # server lokal (atau: python3 -m http.server 8790 -d www)
 node tools/uji/uji_<nama>.js             # satu uji (Playwright, butuh server di 8790)
-npm test                                 # pagar uji: 30 uji angka/rumus (wajib lulus)
+npm test                                 # pagar uji: 31 uji angka/rumus (wajib lulus)
 npm run audit:1                          # audit 4 tingkat: audit:1 Cepat … audit:4 Penuh (lihat di bawah)
 npm run audit:pasang                     # sekali per mesin: alat audit tambahan (axe-core, emulator Firebase) di luar repositori
 node tools/uji/uji_rumus_lanjut.js       # rumus vs acuan independen (334 cek)
@@ -107,7 +107,7 @@ npx -y firebase-tools@latest emulators:start --only firestore,auth --project dem
 npm run bangun:cek                       # kelengkapan komputer untuk build dan uji lokal
 npm run bangun:apk                       # APK release lokal tanpa GitHub Actions → bangun-lokal/ (lihat di bawah)
 ```
-- **Pagar uji `npm test`** (`tools/uji/jalankan_uji.js`): menyalakan server `www/` sendiri lalu menjalankan 30 uji angka dan rumus tanpa akun
+- **Pagar uji `npm test`** (`tools/uji/jalankan_uji.js`): menyalakan server `www/` sendiri lalu menjalankan 31 uji angka dan rumus tanpa akun
   dan internet (±7 menit); juga otomatis di GitHub Actions (`.github/workflows/uji.yml`) pada setiap push dan PR. Wajib lulus sebelum digabung.
   Satu uji saja: `npm test -- uji_angka_kunci`. `tools/uji/uji_angka_kunci.js` mencocokkan 58 besaran × 4 kondisi data contoh Way Apu dengan
   `tools/uji/acuan/angka-kunci.json` (toleransi relatif 1e-9); acuan hanya diperbarui (`--perbarui`) bila rumus sengaja diubah dengan persetujuan pengguna.
@@ -208,6 +208,7 @@ tabel + interpretasi, akhiri dengan kesimpulan kualitas analisa yang mengikuti h
 - Grafik lewat `chart()` (inti-dasar.js; opsi `nolog`, `nopick`, `rank`, `ylog`, `xlo/xhi`); tombol Salin/PNG/skala dipasang otomatis oleh `alat-grafik.js`.
 - Desktop ≥1100 px: `desktop.css`; jangan menambah kotak KPI besar di dalam kartu (pengguna menolak), pakai satu baris ringkasan di kepala tab (`indikator.js`, ≤3 butir). Nilai dari kartu lain cukup menyebut nomor kartunya, tanpa tombol lompat antar tab.
 - Tab 1–3 berisi 3, 3, dan 6 kartu. Tiap kartu: satu kalimat `.sub.kk`, lalu isian, lipatan `details.lip`, dan paling banyak tiga butir Rincian lewat `rinci(...)` (dijaga `uji_susunan_awal`). Tab 3: 3.1 batas dan sungai (tombol Kirim, `#rvdasar`), 3.2 CN, 3.3 Parameter DAS (tabel per sub-DAS, penelusuran, DAS utuh sebagai pembanding), 3.4 hujan wilayah, 3.5 bobot, 3.6 Ct/Cp; **jangan usulkan subtab lagi** (sudah dicoba dan dibatalkan pengguna).
+- Di HP hanya satu kartu terbuka per tab (`ccSatu`, `CCHP` di kartu-ringkas.js): kartu yang dibuka pengguna menutup kartu lain; laptop dan tombol "Buka semua" tidak dibatasi (dijaga `uji_satu_kartu`).
 - Parameter DAS terisi sendiri dari KML/DEM (`das-otomatis.js`, catatan di `#dasauto`): hanya isian kosong, masih bawaan, atau masih sama dengan isian otomatis terakhir. Ketikan pengguna dan pekerjaan tersimpan tidak ditimpa.
 
 **Urutan dan penomoran**

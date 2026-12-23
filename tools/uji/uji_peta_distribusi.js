@@ -9,9 +9,9 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  await c.addInitScript(()=>{localStorage.setItem('hidro-bahasa','id');localStorage.setItem('hidro-kenal','1');localStorage.setItem('hidro-kenal-baru','9999');sessionStorage.setItem('hidro-contoh','1')});
  const pg=await c.newPage();const err=[];pg.on('pageerror',e=>err.push(e.message));await pg.goto('http://127.0.0.1:8790/index.html');
  await pg.waitForFunction(()=>typeof R!=='undefined'&&R.am&&R.am.length&&typeof LAST!=='undefined'&&LAST,null,{timeout:60000});await sleep(2500);
- const buka=async p=>{await pg.evaluate(p=>document.querySelector(`#nv button[data-i="${p}"]`).click(),p);await sleep(1500);await pg.evaluate(p=>document.querySelectorAll(`#p${p} .cc.min>h2`).forEach(h=>h.click()),p);await sleep(300)};
+ const buka=async p=>{await pg.evaluate(p=>document.querySelector(`#nv button[data-i="${p}"]`).click(),p);await sleep(1500);await pg.evaluate(p=>(document.querySelector('[data-flow="open"]')||{click(){}}).click(),p);await sleep(300)};
  await buka(6);
- const lihat=()=>pg.evaluate(()=>{const b=document.querySelector('#p6 .pgdv b'),bt=document.querySelector('#p6 .pgdv button'),th=[...document.querySelectorAll('#p6 th')].find(t=>/Hujan rencana T =/.test(t.textContent));const sub=[...document.querySelectorAll('#p6 .sub')].find(s=>/Hujan rencana memakai/.test(s.textContent));
+ const lihat=()=>pg.evaluate(()=>{const b=document.querySelector('#p6 .pgdv b'),bt=document.querySelector('#p6 .pgdv button'),th=[...document.querySelectorAll('#p6 th')].find(t=>/Hujan rencana T =/.test(t.textContent));const sub=[...document.querySelectorAll('#p6 .sm')].find(s=>/Hujan rencana memakai/.test(s.textContent));
   return{sel:!!document.getElementById('pgdist'),teks:b?b.textContent:'',iM:ML[document.getElementById('iM').value],btn:bt?bt.textContent:'',lebar:b?b.scrollWidth<=b.clientWidth+1&&b.getBoundingClientRect().right<=document.querySelector('#p6 .pgdv').getBoundingClientRect().right+1:false,sub:sub?sub.textContent:'',th:!!th}});
  let a=await lihat();
  cek('dropdown #pgdist sudah tidak ada',!a.sel,a);

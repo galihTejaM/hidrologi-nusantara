@@ -10,7 +10,7 @@ const med=a=>{const s=[...a].sort((p,q)=>p-q),n=s.length;return n%2?s[(n-1)/2]:(
  await c.addInitScript(()=>{localStorage.setItem('hidro-bahasa','id');localStorage.setItem('hidro-kenal','1');localStorage.setItem('hidro-kenal-baru','9999');sessionStorage.setItem('hidro-contoh','1')});
  const pg=await c.newPage();
  // subbab non-inti diringkas bawaan (Des 2026): buka subbab di tab aktif agar isian bisa dipilih
- const bukaSemua=async()=>{const n=await pg.evaluate(()=>{const h=[...document.querySelectorAll('section[id^="p"]:not(.hid) .cc.min>h2')];h.forEach(x=>x.click());return h.length});if(n)await sleep(400)};const err=[];pg.on('pageerror',e=>err.push(e.message));await pg.goto('http://127.0.0.1:8790/index.html');
+ const bukaSemua=async()=>{const n=await pg.evaluate(()=>{const h=[...document.querySelectorAll('section[id^="p"]:not(.hid) .cc.min>h2')];if(h.length)(document.querySelector('[data-flow="open"]')||{click(){}}).click();return h.length});if(n)await sleep(400)};const err=[];pg.on('pageerror',e=>err.push(e.message));await pg.goto('http://127.0.0.1:8790/index.html');
  await pg.waitForFunction(()=>typeof R!=='undefined'&&R.am&&R.am.length&&window.HidroSajian,null,{timeout:60000});await sleep(2500);
  await pg.evaluate(()=>document.querySelector('#nv button[data-i="1"]').click());await sleep(1200);
 

@@ -14,7 +14,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  await c.addInitScript(()=>{localStorage.setItem('hidro-bahasa','id');localStorage.setItem('hidro-kenal','1');localStorage.setItem('hidro-kenal-baru','9999');sessionStorage.setItem('hidro-contoh','1')});
  const pg=await c.newPage();const err=[];pg.on('pageerror',e=>err.push(e.message));await pg.goto('http://127.0.0.1:8790/index.html');
  await pg.waitForFunction(()=>typeof R!=='undefined'&&R.am&&R.am.length&&typeof LAST!=='undefined'&&LAST,null,{timeout:60000});await sleep(2500);
- const buka=async p=>{await pg.evaluate(p=>document.querySelector(`#nv button[data-i="${p}"]`).click(),p);await sleep(1500);await pg.evaluate(p=>document.querySelectorAll(`#p${p} .cc.min>h2`).forEach(h=>h.click()),p);await sleep(300)}; // subbab non-inti diringkas bawaan: buka semua agar isian bisa diuji
+ const buka=async p=>{await pg.evaluate(p=>document.querySelector(`#nv button[data-i="${p}"]`).click(),p);await sleep(1500);await pg.evaluate(p=>{const b=document.querySelector('[data-flow="open"]');if(b)b.click();else document.querySelectorAll(`#p${p} .cc.min>h2`).forEach(h=>h.click())},p);await sleep(300)}; // subbab non-inti diringkas bawaan: buka semua agar isian bisa diuji
  const judul=p=>pg.evaluate(p=>[...document.querySelectorAll(`#p${p} h2`)].filter(h=>h.querySelector('.stn')).map(h=>{const s=h.querySelector('.stn').textContent;return s+' '+(h.dataset.k||h.textContent.slice(s.length)).trim()}),p);
  const urut=(J,daftar)=>{const i=daftar.map(d=>J.findIndex(t=>t.slice(t.indexOf(' ')+1).startsWith(d)));return i.every(x=>x>=0)&&i.every((x,k)=>!k||x>i[k-1])};
  for(const p of [4,6,1,2,11])await buka(p);
