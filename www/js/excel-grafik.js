@@ -12,11 +12,11 @@ const INK='14213D',MUTED='5B6B82',GARIS='E1E8F2',SUMBU='B8C4D6';
 const isi=c=>`<a:solidFill><a:srgbClr val="${c}"/></a:solidFill>`;
 const huruf=(sz,c,b)=>`<a:defRPr sz="${sz}" b="${b?1:0}">${isi(c)}</a:defRPr>`;
 // teks sel ikut disimpan sebagai cadangan (strCache) untuk aplikasi yang tidak membaca ulang sel saat berkas dibuka
-let BACA=()=>'';
+let BACA=()=>'',ISI=()=>[];
 const teksSel=ref=>{const t=BACA(ref);return `<c:strRef><c:f>${amp(ref)}</c:f>${t?`<c:strCache><c:ptCount val="1"/><c:pt idx="0"><c:v>${amp(t)}</c:v></c:pt></c:strCache>`:''}</c:strRef>`};
 const judul=(ref,sz,c,b,putar)=>ref?`<c:title><c:tx>${teksSel(ref)}</c:tx><c:overlay val="0"/><c:txPr><a:bodyPr${putar?' rot="-5400000" vert="horz"':''}/><a:p><a:pPr>${huruf(sz,c,b)}</a:pPr><a:endParaRPr lang="id-ID"/></a:p></c:txPr></c:title>`:'';
 const teks=(sz,c)=>`<c:txPr><a:bodyPr/><a:p><a:pPr>${huruf(sz,c)}</a:pPr><a:endParaRPr lang="id-ID"/></a:p></c:txPr>`;
-const angka=ref=>`<c:numRef><c:f>${amp(ref)}</c:f></c:numRef>`;
+const angka=ref=>{const v=ISI(ref);return `<c:numRef><c:f>${amp(ref)}</c:f>${v.some(x=>typeof x==='number')?`<c:numCache><c:formatCode>General</c:formatCode><c:ptCount val="${v.length}"/>${v.map((x,i)=>typeof x==='number'?`<c:pt idx="${i}"><c:v>${x}</c:v></c:pt>`:'').join('')}</c:numCache>`:''}</c:numRef>`};
 function seri(s,i,batang){
  const gaya=batang?`<c:spPr>${isi(s.warna)}</c:spPr><c:invertIfNegative val="0"/>`
   :s.titik?`<c:spPr><a:ln w="19050"><a:noFill/></a:ln></c:spPr><c:marker><c:symbol val="circle"/><c:size val="${s.besar||7}"/><c:spPr>${isi(s.warna)}<a:ln w="9525">${isi('FFFFFF')}</a:ln></c:spPr></c:marker>`
@@ -57,9 +57,14 @@ function gantiZip(buf,ganti){const u=new Uint8Array(buf),d=new DataView(u.buffer
 
 // ---------- tulis buku kerja beserta grafiknya ----------
 // grafik: [{lembar, kolom (0 = A), baris, lebar, tinggi (px), ...isi xmlGrafik}]
-async function tulis(wb,grafik){const L=wb.worksheets.filter(w=>grafik.some(g=>g.lembar===w.name));
+// ExcelJS menulis semua lembar sekaligus dan membuat layar diam beberapa detik di HP; di sini lembar ditulis satu per satu dengan jeda.
+function perLembar(wb,maju){const x=wb.xlsx,asli=x.addWorksheets;x.addWorksheets=async function(zip,model){const L=model.worksheets,B=L.map(w=>w.rows.reduce((a,r)=>a+r.cells.length,1)),tot=B.reduce((a,b)=>a+b,0);let n=0;
+  for(const[i,w]of L.entries()){maju('tulis',n/tot);await new Promise(r=>setTimeout(r,20));await asli.call(x,zip,Object.assign({},model,{worksheets:[w]}));n+=B[i]}
+  const z=zip.zip,buat=z.generateAsync;maju('padat',0);z.generateAsync=o=>buat.call(z,o,m=>maju('padat',m.percent/100))}}
+async function tulis(wb,grafik,maju){if(maju)perLembar(wb,maju);const L=wb.worksheets.filter(w=>grafik.some(g=>g.lembar===w.name));
  if(!L.length)return new Uint8Array(await wb.xlsx.writeBuffer());
  BACA=ref=>{const m=/^'(.+)'!(.+)$/.exec(ref),w=m&&wb.getWorksheet(m[1]),v=w&&w.getCell(m[2].replace(/\$/g,'')).value;return v==null?'':String(v.formula?v.result||'':v)};
+ ISI=ref=>{const m=/^'(.+)'!\$?([A-Z]+)\$?(\d+):\$?[A-Z]+\$?(\d+)$/.exec(ref),w=m&&wb.getWorksheet(m[1]),h=[];if(w)for(let r=+m[3];r<=+m[4];r++){const c=w.getCell(m[2]+r);h.push(c.formula?c.result:c.value)}return h};
  const id=wb.addImage({base64:TITIK,extension:'png'});L.forEach(w=>w.addImage(id,{tl:{col:0,row:0},ext:{width:1,height:1}}));
  const buf=await wb.xlsx.writeBuffer(),ganti={};let no=0;const tipe=[];
  L.forEach((w,i)=>{const G=grafik.filter(g=>g.lembar===w.name),rel=[];
