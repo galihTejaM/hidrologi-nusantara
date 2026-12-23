@@ -50,12 +50,14 @@ function fakta(){const F=[],bab=['pendahuluan'],pus=new Set(['huff19','sni2415',
  const e1=acara(),kal=!!(e1&&!e1.err&&e1.Q&&L&&L.uhS);
  if(kal)coba(()=>{const m=kvEval(e1,KV.cn??L.CN,KV.kt).mq;if(!m)return;bab.push('kalibrasi');R_('nash','moriasi');A('nse','NSE kejadian kalibrasi (satu berarti sempurna)',m.nse,3);A('pbias','PBIAS kejadian kalibrasi',m.pb,1,'%');K('HSS yang dikalibrasi',KVN[KV.hss]);K('Parameter',KV.cn!=null?'hasil kalibrasi':'masih parameter awal')});
  if(!bab.includes('kalibrasi'))K('Kalibrasi','belum ada debit atau muka air banjir tercatat, sehingga hidrograf belum dikalibrasi');
- if(typeof DA!=='undefined'&&DA.rep)coba(()=>{const M=daMock();if(!M.length)return;bab.push('andalan');R_(DA.mod==='nreca'?'sni6738':'mock','sni6738');
+ if(typeof DA!=='undefined'&&DA.rep)coba(()=>{const M=daQ();if(!M.length)return;bab.push('andalan');R_(DA.mod==='nreca'?'sni6738':'mock','sni6738');
   K('Model neraca air',DA.mod==='nreca'?'NRECA':'F.J. Mock');K('Data iklim','perlu dicocokkan dengan stasiun klimatologi terdekat');A('keandalan','tingkat keandalan debit andalan (terlampaui dari waktu)',DA.q,0,'%');
   const q=BLN.map((_,i)=>daPct(M.filter(r=>r.mo===i).map(r=>r.Q),DA.q/100)),j=q.indexOf(Math.min(...q));A('andalan_terkecil',`debit andalan bulan terkecil, yaitu bulan ${BLN[j]}`,q[j],2,'m³/s')});
  bab.push('kesimpulan','abstrak','abstract');
  // butir daftar cek hanya konteks untuk AI; tidak ikut sidik karena bergantung pada kala ulang yang sedang ditampilkan
  const cek=coba(()=>window.HidroDaftarCek?HidroDaftarCek.butir().filter(b=>b.s==='periksa'||b.s==='salah').map(b=>b.t):[])||[];
+ // hasil uji lanjutan ditulis lengkap agar tidak terlewat di pembahasan; tersedia bila sudah dihitung (jalan() menghitungnya dulu)
+ coba(()=>{const U=window.HidroSL&&HidroSL.get(),mp=U&&!U.err&&HidroSL.IMAP[met],r=mp&&U.rows.find(x=>x.d===mp[0]&&x.e===mp[1]);if(r&&!r.ok)cek.unshift('distribusi terpilih TIDAK lolos uji lanjutan Anderson-Darling atau PPCC (kecocokan ekor sebaran), sehingga pilihan distribusi perlu ditinjau; wajib disebut di bab hujan, kesimpulan, dan abstrak')});
  return{F,bab:URUT.filter(k=>bab.includes(k)),pus:[...pus].filter(k=>RPREF[k]),cek}}
 const lab=k=>k==='I'&&LAST?'ITB-'+LAST.itV:Object.fromEntries(HSS)[k],nama=k=>Object.fromEntries(HSS)[k].toLowerCase();
 const das=()=>(PG.pl&&PG.pl.das)||'';
@@ -111,7 +113,7 @@ async function jalan(lengkapi){if(sibuk)return;if(kosong()){kabar('Impor data hu
  sibuk=true;maju={p:null,t0:Date.now()};kabar('AI sedang membaca ringkasan hasil…');gambar();const jam=setInterval(putar,1000),s0=$i('nrpr');
  // tombol "Tulis ulang" ada di bawah draf: bawa kemajuan ke layar
  if(s0){const r=s0.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-130)s0.scrollIntoView({block:'center'})}
- try{const X=fakta(),sig=sidik(X),dasar=lengkapi&&D&&D.sig===sig?D:null,bab={...(dasar&&dasar.bab)},tolak=[...(dasar?dasar.tolak:[])],model=dasar?[dasar.model]:[];let penyedia=dasar?dasar.penyedia:'';
+ try{await new Promise(r=>setTimeout(r,30));if(window.HidroSL)coba(()=>HidroSL.siap());const X=fakta(),sig=sidik(X),dasar=lengkapi&&D&&D.sig===sig?D:null,bab={...(dasar&&dasar.bab)},tolak=[...(dasar?dasar.tolak:[])],model=dasar?[dasar.model]:[];let penyedia=dasar?dasar.penyedia:'';
   const sisa=()=>X.bab.filter(k=>!String(bab[k]||'').trim());
   const tulis=async(minta_,sesudah)=>{const Y={...X,bab:minta_},n=X.bab.length-minta_.length;
    const J=await minta(Y,sesudah,t=>{const m=P.kemajuan(t,Y.bab);maju.p=m.ke?Math.min(99,Math.round((100*n+m.persen*minta_.length)/X.bab.length)):n?Math.round(100*n/X.bab.length):null;kabar(m.ke?`AI sedang menulis bab ${n+m.ke} dari ${X.bab.length}…`:'AI sedang membaca ringkasan hasil…');putar()},()=>{if(!n)maju.p=null;kabar('Model pertama tidak menjawab, mencoba model lain…');putar()});

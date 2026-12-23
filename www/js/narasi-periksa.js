@@ -68,10 +68,12 @@ function bagi(teks,kunci){const o={};let k=null;String(teks||'').replace(/\r/g,'
   if(m){const j=m[1].toLowerCase().replace(/[*:_]/g,'').trim();k=kunci.find(x=>j===x||j.split(/\W+/).includes(x))||null;if(k&&o[k]==null)o[k]='';return}
   if(k)o[k]+=b+'\n'});
  return o}
+// "kalimat. [[chow]]" → "kalimat [[chow]]." supaya rujukan tidak menempel pada kalimat berikutnya
+const rujukDalam=p=>p.replace(/([.!?])\s*(\[\[[^\]]+\]\](?:\s*\[\[[^\]]+\]\])*)(?=\s|$)/g,' $2$1');
 // hasil: {bab:{kunci:'paragraf\n\nparagraf'}, tolak:[{bab,kal,sebab}]}
 function susun(teks,kunci,o){const B=bagi(teks,kunci),bab={},tolak=[];
  kunci.forEach(k=>{if(B[k]==null)return;const ab=/^abstra/.test(k);if(ab){o={...o,en:k==='abstract'};B[k]=B[k].replace(/\s*\[\[[^\]]*\]\]/g,'')} // abstrak tanpa rujukan
-  const par=bersih(B[k]).split(/\n\s*\n|\n/).map(rapi).filter(Boolean).map(p=>pecah(p).map(kal=>isi(kal,o)).filter(kal=>{
+  const par=bersih(B[k]).split(/\n\s*\n|\n/).map(rapi).filter(Boolean).map(p=>pecah(rujukDalam(p)).map(kal=>isi(kal,o)).filter(kal=>{
    let A=periksa(kal,o);if(!A.length&&!/[.!?\]]["”)]?$/.test(kal))A=[['terpotong',kal.slice(-20)]];
    if(A.length){tolak.push({bab:k,kal,sebab:A});return false}return true}).join(' ')).filter(Boolean);
   if(par.length)bab[k]=par.join(ab?' ':'\n\n')});
