@@ -309,8 +309,12 @@ function renderExp(){setTimeout(()=>{try{rpMount()}catch(_){}try{if(typeof rcMou
 async function dl(name,data){const st=$('#xst'),say=(h,ok)=>{st.innerHTML='<div class="'+(ok?'ok':'er')+'">'+h+'</div>'};
  try{const d=typeof claude!=='undefined'?await claude.use('downloads'):null;if(!d){say('Unduhan tidak tersedia di tampilan ini. Buka halaman di browser atau komputer.');return}
   await d.save({filename:name,data});say('Tersimpan: '+name,1)}catch(e){say(e&&e.code=='declined'?'Penyimpanan dibatalkan.':e&&e.code=='rate_limited'?'Tunggu sebentar lalu coba lagi.':'Gagal menyimpan'+(e&&e.message?': '+e.message:'.'))}}
+// hasil uji Excel sebelum diunduh (ujiExcel di excel-analisa.js); bila tidak lolos, berkas ditahan dan sel bermasalah ditunjukkan
+function xlUji(u){const st=$('#xst');if(u.lolos){st.insertAdjacentHTML('afterbegin',`<div class="ok" id="xluji">Excel lolos uji: ${f(u.n,0)} rumus dihitung, 0 galat, selisih terbesar terhadap aplikasi ${f(u.maks*100,4)}%.</div>`);return}
+ const L=[...u.galat.map(g=>[g.lembar,g.sel,g.galat]),...u.kel.flatMap(k=>k.buruk.map(x=>[x.lembar,x.sel,`${x.nama}: Excel ${typeof x.e==='number'?f(x.e,3):'-'}, aplikasi ${f(x.v,3)}`]))];
+ st.innerHTML=`<div class="er" id="xluji"><b>Excel tidak lolos uji, jadi tidak diunduh.</b> <span>Sel yang bermasalah: ${L.length}.</span><ul>${L.slice(0,5).map(x=>`<li class="notr">${esc(x[0])}!${x[1]}: ${esc(x[2])}</li>`).join('')}</ul></div>`}
 $('#p3').onclick=e=>{const b=e.target.closest('button');if(!b||!b.dataset.x)return;const k=b.dataset.x,T=tables();
- if(k=='xlsf'){if(!window.HidroExcel)return;b.disabled=true;$('#xst').innerHTML='<div class="sm">Menyusun Excel…</div>';HidroExcel.ekspor((n,blob)=>dl(n,blob)).catch(e=>{$('#xst').innerHTML='<div class="er">Gagal menyusun Excel: '+esc(e.message||String(e))+'</div>'}).finally(()=>{b.disabled=false});return}
+ if(k=='xlsf'){if(!window.HidroExcel)return;b.disabled=true;$('#xst').innerHTML='<div class="sm">Menyusun Excel…</div>';HidroExcel.ekspor((n,blob)=>dl(n,blob),x=>{$('#xst').innerHTML='<div class="sm">Menguji rumus Excel: '+Math.round(x*100)+'%</div>'}).then(h=>xlUji(h.uji)).catch(e=>{$('#xst').innerHTML='<div class="er">Gagal menyusun Excel: '+esc(e.message||String(e))+'</div>'}).finally(()=>{b.disabled=false});return}
  if(k=='xlsx'){if(typeof XLSX==='undefined'){$('#xst').innerHTML='<div class="er">Pustaka Excel gagal dimuat. Periksa koneksi lalu muat ulang halaman.</div>';return}
   const wb=XLSX.utils.book_new();Object.entries(T).forEach(([n,a0])=>{const a=typeof a0=='function'?a0():a0,ws=XLSX.utils.aoa_to_sheet(a);ws['!cols']=a[0].map(()=>({wch:24}));XLSX.utils.book_append_sheet(wb,ws,n.slice(0,31))});
   dl('hasil_gpm_hidrograf.xlsx',new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})]))}
