@@ -357,7 +357,7 @@ async function rcHgGrid(IR,fn){const keep=$('#iT').value,opts=[...$('#iT').optio
  if(!it.length)return;IR.push({t:'p',x:`Hidrograf banjir untuk setiap kala ulang, dari ${f(R.T[0],2)} tahun sampai PMF, disajikan pada gambar berikut. Setiap grafik memuat hidrograf dari keempat HSS, dan kala ulangnya ditulis di pojok kanan atas grafik.`});
  for(let i=0;i<it.length;i+=2)IR.push({t:'img2',items:it.slice(i,i+2)});
  const L=LAST,q=L&&qAll(L),p=q&&q.find(x=>x.T==='PMF'),a=q&&q[0];
- if(a&&p)IR.push({t:'p',x:`Bentuk hidrograf pada semua kala ulang mirip: debit naik setelah hujan efektif mulai, mencapai puncak, lalu turun perlahan. Yang berubah adalah tingginya. Debit puncak SCS, misalnya, naik dari ${f(a.S,0)} m³/s pada kala ulang ${f(a.T,2)} tahun menjadi ${f(p.S,0)} m³/s pada PMF. Urutan HSS juga tetap sama di semua kala ulang: HSS dengan waktu puncak lebih cepat selalu memberi debit puncak lebih tinggi.`})}
+ if(a&&p)IR.push({t:'p',x:`Bentuk hidrograf pada semua kala ulang mirip: debit naik setelah hujan efektif mulai, mencapai puncak, lalu turun perlahan. Yang berubah adalah tingginya. Debit puncak SCS, misalnya, naik dari ${f(a.S,0)} m³/s pada kala ulang ${f(a.T,2)} tahun menjadi ${f(p.S,0)} m³/s pada PMF. ${rpBedaHss(L,q.find(x=>x.T===100)||a)}`})}
 
 // ===== Laporan perhitungan: dasar hukum, landasan teori, metodologi =====
 RPREF.sni6738='Badan Standardisasi Nasional. (2015). *SNI 6738:2015 Perhitungan debit andalan sungai dengan kurva durasi debit*. Jakarta: BSN.';
