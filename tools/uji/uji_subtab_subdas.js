@@ -91,7 +91,7 @@ const U='http://127.0.0.1:8790/index.html';
  if(!net)console.log('  - dilewati: ubin DEM tidak dapat diunduh');
  else{await pg.context().close();pg=await buka();await tab(pg,6);
   const b=await pg.evaluate(async()=>{HidroDelin.amb=0.05;await HidroDelineasi.bagi();await new Promise(r=>setTimeout(r,4000));const P=PG.polys;return{n:P.length,A:P.reduce((a,p)=>a+p.area,0),nm:P.map(p=>p.name),sd:LAST.sd&&LAST.sd.n,msg:HidroDelin.msg,kecil:P.filter(p=>p.area<0.05*452*0.25).length}});
-  cek('DAS dibagi jadi ≥ 5 sub-DAS bernama SD-n, luas total ≈ 452 km²',b.n>=5&&Math.abs(b.A-452.47)<2&&b.nm.every(n=>/^SD-\d+$/.test(n)),b);
+  cek('DAS dibagi jadi ≥ 5 sub-DAS, luas total ≈ 452 km², nama W… dari data impor tetap dipakai dan tidak kembar',b.n>=5&&Math.abs(b.A-452.47)<2&&b.nm.every(n=>/^W\d+(-\d+)?$/.test(n))&&new Set(b.nm).size===b.n,b);
   cek('tidak ada sub-DAS < 25% ambang alur',b.kecil===0,b);
   cek('model sub-DAS langsung dipakai untuk Qp desain',b.sd===b.n,b);
   const bk=await pg.evaluate(async()=>{document.querySelector('[data-dl="balik"]').click();await new Promise(r=>setTimeout(r,2500));return PG.polys.length});

@@ -108,21 +108,30 @@ function pecah(R,fr){const G=R.G,{nx,ny}=G,{acc,dir,ord,no}=R.Q,IN=R.IN,z=G.z,th
  const subs=out.map((o,l)=>{const w=o.c1-o.c0+1,h=o.r1-o.r0+1,M=new Uint8Array(w*h);for(let r=o.r0;r<=o.r1;r++)for(let c=o.c0;c<=o.c1;c++)if(lab[r*nx+c]===l)M[(r-o.r0)*w+c-o.c0]=1;
   const ring=batas(M,w,h,G.w+o.c0*dx,G.n-o.r0*dy,dx,dy);let riv=null;
   if(o.top>=0){const pts=[];let i=o.top,zz=[];for(let g=0;g<1e6&&i>=0;g++){pts.push(xy(i));zz.push(z[i]);if(lab[i]!==l)break;i=dir[i];if(i<0||!IN[i])break}if(pts.length>1)riv={pts,z:zz[zz.length>>1]}}
-  return{ring,riv,n:o.n}}).filter(s=>s.ring.length>=3);
+  return{ring,riv,n:o.n,l}}).filter(s=>s.ring.length>=3);
  // urut dari terbesar, nama SD-1, SD-2, …
- subs.sort((a,b)=>b.n-a.n);return{subs,thr,A1:R.A/R.n}}
+ subs.sort((a,b)=>b.n-a.n);subs.forEach((s,i)=>s.nama='SD-'+(i+1));return{subs,thr,A1:R.A/R.n,lab}}
+// Sub-DAS yang sudah ada dari impor pengguna (bukan hasil pembagian otomatis sebelumnya)
+const impor=()=>{const P=(PG.polys||[]).filter(p=>p.rings&&p.rings.length&&!/^SD-\d+$/.test(p.name));return P.length>1?P:[]};
+// Nama sub-DAS hasil pembagian mengikuti sub-DAS impor yang paling banyak ditumpanginya (contoh sel maks. ±300 per sub-DAS).
+// Nama yang sama untuk beberapa bagian: bagian terluas memakai nama aslinya, sisanya diberi akhiran -2, -3, …
+function namai(P,G){const lama=impor();if(!lama.length)return 0;const {nx,ny}=G,dx=(G.e-G.w)/nx,dy=(G.n-G.s)/ny,ke=new Map(P.subs.map((s,i)=>[s.l,i])),jarak=P.subs.map(s=>Math.max(1,Math.floor(s.n/300))),k=P.subs.map(()=>0),kena=P.subs.map(()=>lama.map(()=>0));
+ for(let i=0;i<nx*ny;i++){const s=ke.get(P.lab[i]);if(s===undefined||k[s]++%jarak[s])continue;const r=(i/nx)|0,x=G.w+(i-r*nx+.5)*dx,y=G.n-(r+.5)*dy,j=lama.findIndex(p=>p.rings.some(q=>pip(x,y,q)));if(j>=0)kena[s][j]++}
+ const pasang=P.subs.map((s,i)=>{const m=Math.max(...kena[i]);return{s,j:m>0?kena[i].indexOf(m):-1,n:m*jarak[i]}}).filter(q=>q.j>=0).sort((a,b)=>b.n-a.n),pakai=new Set(lama.map(p=>p.name)),sudah=new Set();
+ pasang.forEach(q=>{const a=lama[q.j].name;let nm=a;if(sudah.has(a)){let u=2;while(pakai.has(nm=a+'-'+u))u++;pakai.add(nm)}sudah.add(a);q.s.nama=nm});return pasang.length}
 function kmlBagi(P,rivers){const X=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),co=r=>r.map(v=>v[0]+','+v[1]+(v.length>2&&isFinite(v[2])?','+v[2]:'')).join(' ');
  return `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${X((PG.pl&&PG.pl.das)||'Sub-DAS otomatis')}</name>\n`+
-  P.subs.map((s,i)=>`<Placemark><name>SD-${i+1}</name><Polygon><outerBoundaryIs><LinearRing><coordinates>${co(s.ring.concat([s.ring[0]]))}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`).join('\n')+'\n'+
+  P.subs.map(s=>`<Placemark><name>${X(s.nama)}</name><Polygon><outerBoundaryIs><LinearRing><coordinates>${co(s.ring.concat([s.ring[0]]))}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`).join('\n')+'\n'+
   rivers.map(r=>`<Placemark><name>${X(r.name)}</name><LineString><coordinates>${co(r.pts.map(v=>isFinite(r.z)?[v[0],v[1],r.z]:v))}</coordinates></LineString></Placemark>`).join('\n')+'\n</Document></kml>\n'}
 async function bagi(){if(DL.busy)return;if(!DL.res){if(!isFinite(DL.lat)||!isFinite(DL.lon))awal();await buat();if(!DL.res)return}
  const R=DL.res;if(!R.Q||!R.jar){say('Buat ulang batas DAS dulu, lalu bagi.');return}let P;try{P=pecah(R,+DL.amb||0.05)}catch(e){say('Gagal membagi: '+(e&&e.message||e));return}
  if(P.subs.length<2){say('DAS terlalu kecil untuk dibagi dengan ukuran ini. Pilih ukuran sub-DAS lebih kecil.');return}
- const rivers=(PG.rivers||[]).length?PG.rivers:P.subs.filter(s=>s.riv).map((s,i)=>({name:'Sungai SD-'+(P.subs.indexOf(s)+1),pts:s.riv.pts,z:s.riv.z}));
- DL.backup={polys:JSON.parse(JSON.stringify(PG.polys||[])),rivers:JSON.parse(JSON.stringify(PG.rivers||[]))};const nm=((PG.pl&&PG.pl.das)||'DAS').replace(/[\\/:*?"<>|]+/g,' ').trim()||'DAS';
+ const nNama=namai(P,R.G);
+ const rivers=(PG.rivers||[]).length?PG.rivers:P.subs.filter(s=>s.riv).map(s=>({name:'Sungai '+s.nama,pts:s.riv.pts,z:s.riv.z}));
+ DL.backup={polys:JSON.parse(JSON.stringify(PG.polys||[])),rivers:JSON.parse(JSON.stringify(PG.rivers||[])),das:window.HidroDasOto?HidroDasOto.foto():null};const nm=((PG.pl&&PG.pl.das)||'DAS').replace(/[\\/:*?"<>|]+/g,' ').trim()||'DAS';
  if(!kirim('kml',new File([kmlBagi(P,rivers)],'sub-das-otomatis_'+nm+'.kml',{type:'application/vnd.google-earth.kml+xml'}))){say('Isian impor batas DAS tidak ditemukan.');return}
  await new Promise(r=>setTimeout(r,400));if(DL.demSave&&R.G.sumber==='web'){await new Promise(r=>setTimeout(r,300));kirim('dem',new File([asc(R)],'dem-global_'+nm+'.asc',{type:'text/plain'}))}
- DL.msg=`DAS dibagi menjadi ${P.subs.length} sub-DAS (ambang alur ${g(P.thr*P.A1,1)} km²).`+((PG.rivers||[]).length?' Tekan Kirim A, L, Lc di bawah agar Parameter DAS ikut berubah.':'');setTimeout(pasang,500)}
+ DL.msg=`DAS dibagi menjadi ${P.subs.length} sub-DAS (ambang alur ${g(P.thr*P.A1,1)} km²).`+(nNama?' Namanya mengikuti sub-DAS impor.':'')+((PG.rivers||[]).length?' Tekan Kirim A, L, Lc di bawah agar Parameter DAS ikut berubah.':'');setTimeout(pasang,500)}
 // kecocokan dengan batas DAS yang sudah ada (sel di dalam poligon aktif, digambar di kanvas)
 function banding(IN,G,n){const P=(PG.polys||[]).filter(p=>p.on&&p.rings&&p.rings.length);if(!P.length)return null;
  const cv=document.createElement('canvas');cv.width=G.nx;cv.height=G.ny;const c=cv.getContext('2d');c.fillStyle='#000';c.beginPath();
@@ -170,8 +179,8 @@ function html(){const R=DL.res,adaDem=!!PG.dem,src=DL.src||(adaDem?'dem':'web'),
  if(R){h+=`<div class="k mt"><div><b>${g(R.A,2)} km²</b><span>luas DAS (D8)</span></div><div><b>${g(R.L,2)} km</b><span>panjang aliran terpanjang</span></div><div><b>${g(R.zo,0)}–${g(R.zmx,0)} m</b><span>elevasi outlet – tertinggi</span></div><div><b style="color:${bad?WS.salah[1]:ns?WS.periksa[1]:WS.ok[1]}">${bad?'TERPOTONG':ns?'PERIKSA':'BAIK'}</b><span>kualitas batas</span></div></div>
  ${pratinjau(R)}
  <div class="sc mt"><table><tr><th>Status</th><th style="text-align:left">Pemeriksaan</th><th style="text-align:left">Hasil</th></tr>${Q.map(b=>`<tr><td><b style="color:${WS[b.s][1]}">${WS[b.s][0]}</b></td><td style="text-align:left">${b.t}</td><td style="text-align:left;white-space:normal;min-width:200px">${b.v}</td></tr>`).join('')}</table></div>
- <div class="mt" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button type="button" class="btn pri" data-dl="bagi"${bad?' disabled':''}>Pakai dan bagi jadi sub-DAS</button><button type="button" class="btn" data-dl="pakai"${bad?' disabled':''}>Pakai tanpa dibagi</button><button type="button" class="btn" data-dl="kml">Unduh KML</button>${R.G.sumber==='web'?`<label class="ck" style="margin:0"><input type="checkbox" id="dlDem"${DL.demSave?' checked':''}> <span>Simpan juga DEM ini sebagai DEM pekerjaan</span></label>`:''}</div>
- ${(PG.polys||[]).length>1&&!DL.backup?`<div class="sm"><span>${PG.polys.length} poligon sub-DAS saat ini akan diganti satu poligon batas DAS.</span> <span>Batas lama dapat dikembalikan sesudahnya.</span></div>`:''}
+ ${(PG.polys||[]).length>1&&!DL.backup?`<div class="w mt"><span>${impor().length?`Batas dan luas ${impor().length} sub-DAS impor akan diganti.`:`Batas ${PG.polys.length} sub-DAS saat ini akan diganti.`}</span> <span>Tidak perlu ditekan bila sub-DAS yang ada sudah benar.</span></div>`:''}
+ <div class="mt" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button type="button" class="btn${impor().length&&!DL.backup?'':' pri'}" data-dl="bagi"${bad?' disabled':''}>Pakai dan bagi jadi sub-DAS</button><button type="button" class="btn" data-dl="pakai"${bad?' disabled':''}>Pakai tanpa dibagi</button><button type="button" class="btn" data-dl="kml">Unduh KML</button>${R.G.sumber==='web'?`<label class="ck" style="margin:0"><input type="checkbox" id="dlDem"${DL.demSave?' checked':''}> <span>Simpan juga DEM ini sebagai DEM pekerjaan</span></label>`:''}</div>
  ${DL.backup?'<div class="mt"><button type="button" class="btn sg" data-dl="balik">Kembalikan batas sebelumnya</button></div>':''}
  <div class="sm mt"><span>Outlet terpakai</span> <span class="notr">${R.outlet[1].toFixed(5)}, ${R.outlet[0].toFixed(5)}</span>. <span>Kemiringan rata-rata aliran terpanjang ${g(R.S,4)} m/m.</span> <span>Untuk menyunting batas, unduh KML, ubah di Google Earth atau QGIS, lalu impor lagi di 1.1 Impor data.</span></div>
  <details class="nrc"><summary>Rincian</summary><div><span>DEM:</span> ${R.G.sumber==='web'?`<span>Terrain Tiles (AWS Open Data, Terrarium), zoom ${R.G.zoom} (±${g(R.G.mpp,0)} m), dari SRTM 30 m untuk Indonesia; ketelitian tegak SRTM ±16 m (Rodríguez dkk., 2006), di hutan lebat elevasi mengikuti tajuk.</span>`:`<span>DEM pekerjaan</span> <span class="notr">${E(R.G.nama||'')}</span>.`} <span>Arah aliran D8 priority-flood (Barnes dkk., 2014), sama dengan GIUH.</span> <span>Outlet digeser ke alur utama terdekat (sel dengan aliran ≥ 50% aliran terbesar) dalam ±5 sel (maks. 500 m).</span> <span>Luas = jumlah luas sel; garis batas disederhanakan Douglas–Peucker 0,35 sel.</span> <span>IoU = luas irisan ÷ luas gabungan batas otomatis dan batas saat ini (1 = sama persis).</span></div></details>`}
@@ -210,13 +219,13 @@ function kirim(id,file){const el=$(id);if(!el)return false;const dt=new DataTran
 function asc(R){const G=R.G,[c0,r0,c1,r1]=R.box,m=Math.max(3,Math.round((c1-c0+r1-r0)*.05)),x0=Math.max(0,c0-m),y0=Math.max(0,r0-m),x1=Math.min(G.nx-1,c1+m),y1=Math.min(G.ny-1,r1+m),st=Math.max(1,Math.ceil(Math.max(x1-x0+1,y1-y0+1)/600)),d=(G.e-G.w)/G.nx,nc=Math.floor((x1-x0+1)/st),nr=Math.floor((y1-y0+1)/st);
  const L=[`ncols ${nc}`,`nrows ${nr}`,`xllcorner ${(G.w+x0*d).toFixed(8)}`,`yllcorner ${(G.n-(y0+nr*st)*d).toFixed(8)}`,`cellsize ${(d*st).toFixed(10)}`,'NODATA_value -9999'];
  for(let r=0;r<nr;r++){const a=[];for(let c=0;c<nc;c++){const v=G.z[(y0+r*st)*G.nx+x0+c*st];a.push(isFinite(v)?v.toFixed(1):'-9999')}L.push(a.join(' '))}return L.join('\n')+'\n'}
-async function pakai(){const R=DL.res;if(!R||!R.ring.length)return;DL.backup={polys:JSON.parse(JSON.stringify(PG.polys||[])),rivers:JSON.parse(JSON.stringify(PG.rivers||[]))};
+async function pakai(){const R=DL.res;if(!R||!R.ring.length)return;DL.backup={polys:JSON.parse(JSON.stringify(PG.polys||[])),rivers:JSON.parse(JSON.stringify(PG.rivers||[])),das:window.HidroDasOto?HidroDasOto.foto():null};
  const nm=((PG.pl&&PG.pl.das)||'DAS').replace(/[\\/:*?"<>|]+/g,' ').trim()||'DAS';
  if(!kirim('kml',new File([kml(R.ring,PG.rivers)],'batas-otomatis_'+nm+'.kml',{type:'application/vnd.google-earth.kml+xml'}))){say('Isian impor batas DAS tidak ditemukan.');return}
  await new Promise(r=>setTimeout(r,400));
  if(DL.demSave&&R.G.sumber==='web'){await new Promise(r=>setTimeout(r,300));kirim('dem',new File([asc(R)],'dem-global_'+nm+'.asc',{type:'text/plain'}))}
  DL.msg=`Batas otomatis ${g(R.A,2)} km² dipakai sebagai batas DAS.`+((PG.rivers||[]).length?' Tekan Kirim A, L, Lc di bawah agar Parameter DAS ikut berubah.':' Isi luas A di Parameter DAS bila ingin memakai luas ini.');setTimeout(pasang,500)}
-function balik(){const B=DL.backup;if(!B)return;kirim('kml',new File([kmlLama(B)],'batas-sebelumnya.kml',{type:'application/vnd.google-earth.kml+xml'}));DL.backup=null;DL.msg='Batas DAS sebelumnya dikembalikan.';setTimeout(pasang,500)}
+function balik(){const B=DL.backup;if(!B)return;if(B.das&&window.HidroDasOto)HidroDasOto.kembali(B.das);kirim('kml',new File([kmlLama(B)],'batas-sebelumnya.kml',{type:'application/vnd.google-earth.kml+xml'}));DL.backup=null;DL.msg='Batas DAS sebelumnya dikembalikan.';setTimeout(pasang,500)}
 async function unduh(){const R=DL.res;if(!R)return;const nm=((PG.pl&&PG.pl.das)||'DAS').replace(/[\\/:*?"<>|]+/g,' ').trim()||'DAS',b=new Blob([kml(R.ring,[])],{type:'application/vnd.google-earth.kml+xml'}),fn='batas-otomatis_'+nm+'.kml';
  try{if(window.HidroSimpan){await HidroSimpan.save({filename:fn,data:b});return}}catch(_){}
  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
@@ -237,6 +246,6 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  else if(k==='peta'){DL.pick=!DL.pick;pasang();if(DL.pick){const m=$('lfmap'),n=$('lfnote');if(n)n.textContent='Ketuk lokasi outlet di peta ini.';if(m)m.scrollIntoView({block:'center',behavior:'smooth'})}}});
 let TJ=0;const nanti=()=>{clearTimeout(TJ);TJ=setTimeout(()=>{try{if(!$('delbox'))pasang()}catch(er){console.warn('delineasi',er)}},80)};
 const p6=$('p6');if(p6)new MutationObserver(()=>{if(!$('delbox'))nanti()}).observe(p6,{childList:true,subtree:false});
-window.HidroDelineasi={deliniasi,batas,pecah,bagi,kmlBagi,mutu,gridWeb,gridDem,buat,pakai,balik,kml,asc,pasang,state:DL};
+window.HidroDelineasi={deliniasi,batas,pecah,namai,bagi,kmlBagi,mutu,gridWeb,gridDem,buat,pakai,balik,kml,asc,pasang,state:DL};
 nanti();
 })();

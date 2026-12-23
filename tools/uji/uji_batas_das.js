@@ -7,6 +7,10 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));const U='http://127.0.0.1:8790/
 let ok=0,gagal=0,lewat=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{gagal++;console.log('  ✗',n,info===undefined?'':JSON.stringify(info).slice(0,600))}};
 fs.mkdirSync(UB,{recursive:true});
 const ubin=u=>{const f=path.join(UB,u.split('terrarium/')[1].replace(/\//g,'_'));if(!fs.existsSync(f)){try{execFileSync('curl',['-sf','--max-time','30','-o',f,u])}catch(_){return null}}return fs.readFileSync(f)};
+// buka tab 3, kartu 3.1, dan lipatan batas otomatis (kartu tampil ringkas saat aplikasi dibuka)
+const kartu31=async pg=>{await pg.evaluate(()=>document.querySelector('#nv button[data-i="6"]').click());await sleep(1200);
+ await pg.evaluate(()=>{const c=document.getElementById('delbox').closest('.card');if(c.classList.contains('min'))c.querySelector('h2').click()});await sleep(500);
+ await pg.evaluate(()=>{const d=document.querySelector('.sddel');if(d)d.open=true});await sleep(300)};
 (async()=>{const br=await chromium.launch();
  const buka=async lang=>{const c=await br.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
   await c.route('**/js/firebase-config.js',r=>r.fulfill({contentType:'application/javascript',body:''}));
@@ -51,7 +55,7 @@ const ubin=u=>{const f=path.join(UB,u.split('terrarium/')[1].replace(/\//g,'_'))
  const online=(()=>{try{return !!ubin('https://s3.amazonaws.com/elevation-tiles-prod/terrarium/10/872/520.png')}catch(_){return false}})();
  if(!online){console.log('  (tidak ada internet: bagian 2–4 dilewati)');lewat+=3}
  else{
-  await pg.evaluate(()=>{const d=document.querySelector('.sddel');if(d)d.open=true});await sleep(300);
+  await kartu31(pg); // kartu 3.1 ringkas saat dibuka
   await pg.selectOption('#dlJar','10');await pg.click('[data-dl="buat"]');await pg.waitForFunction(()=>!HidroDelin.busy,null,{timeout:180000});
   const W=await pg.evaluate(()=>{const R=HidroDelin.res;return R?{A:R.A,iou:R.cmp&&R.cmp.iou,Al:R.cmp&&R.cmp.Al,tepi:R.tepi,jar:HidroDelin.jar,z:R.G.zoom,sel:R.sel,uA:R.uA,L:R.L,msg:HidroDelin.msg,mutu:HidroDelineasi.mutu(R).map(b=>b.s)}:{err:HidroDelin.msg}});
   cek('jangkauan 10 km diperbesar otomatis sampai DAS tidak terpotong',W.tepi===0&&W.jar>10&&/diperbesar otomatis/.test(W.msg),W);
@@ -67,7 +71,7 @@ const ubin=u=>{const f=path.join(UB,u.split('terrarium/')[1].replace(/\//g,'_'))
   const P=await pg.evaluate(()=>({np:PG.polys.length,nr:PG.rivers.length,area:PG.polys[0]&&PG.polys[0].area,RA:HidroDelin.res.A,N:rivNet().A,box:!!document.getElementById('delbox'),balik:!!document.querySelector('[data-dl="balik"]'),f:PG.msg}));
   cek('batas otomatis menggantikan sub-DAS lewat isian KML (tersimpan di pekerjaan); sungai tetap',P.np===1&&P.nr===16&&/batas-otomatis/.test(P.f||''),P);
   cek('luas poligon terpakai = luas D8 (selisih < 0,5%)',Math.abs(P.area/P.RA-1)<0.005,P);
-  const s2=await angka(pg);cek('A dan debit DAS utuh di tab 5 tidak berubah sampai pengguna menekan Kirim A, L, Lc',s2.A===s0.A&&s2.S===s0.S&&s2.N===s0.N,[s0,s2]);
+  const s2=await angka(pg);cek('isian Parameter DAS yang belum diketik pengguna ikut hasil ukur batas baru',Math.abs(s2.A-P.N)<.01&&s2.S!==s0.S,[s0,s2,P.N]);
   cek('tombol Kembalikan tersedia',P.balik&&P.box,P);
   await pg.click('[data-dl="balik"]');await sleep(2500);
   const B=await pg.evaluate(()=>({np:PG.polys.length,nr:PG.rivers.length,A:rivNet().A}));
@@ -76,7 +80,7 @@ const ubin=u=>{const f=path.join(UB,u.split('terrarium/')[1].replace(/\//g,'_'))
  }
 
  console.log('4. Laporan Word (jurnal + laporan lengkap)');
- await pg.evaluate(()=>document.querySelector('#nv button[data-i="4"]').click());await sleep(1500);await pg.click('#genbtn');await sleep(4000);
+ await pg.evaluate(()=>document.querySelector('#nv button[data-i="4"]').click());await sleep(1500);await pg.evaluate(()=>document.getElementById('genbtn').click());await sleep(4000);
  if(online){await pg.evaluate(()=>document.querySelector('#nv button[data-i="6"]').click());await sleep(1200);await pg.click('[data-dl="buat"]');await pg.waitForFunction(()=>!HidroDelin.busy,null,{timeout:180000})}
  const s4=await angka(pg);
  const J=await pg.evaluate(async()=>{const I=await rpBuild0(),L=await rcIR(),cap=X=>X.filter(b=>b.t==='tbl').map(b=>b.cap),txt=X=>X.filter(b=>b.t==='p').map(b=>b.x).join('\n');
@@ -128,7 +132,7 @@ print(json.dumps(o))`;
  console.log('6. Terjemahan EN/ZH/JA kartu batas DAS otomatis');
  for(const lang of ['en','zh','ja']){const p2=await buka(lang);
   await p2.evaluate(()=>{const d=document.querySelector('.sddel');if(d)d.open=true});await sleep(300);
-  if(online){await p2.click('[data-dl="buat"]');await p2.waitForFunction(()=>!HidroDelin.busy,null,{timeout:180000});await sleep(600)}
+  if(online){await kartu31(p2);await p2.click('[data-dl="buat"]');await p2.waitForFunction(()=>!HidroDelin.busy,null,{timeout:180000});await sleep(600)}
   const sisa=await p2.evaluate(()=>{const ID=/\b(dan|yang|dari|untuk|dengan|sel|luas|batas|Batas|Pakai|aliran|sungai|Buat|Pilih|Unduh|Simpan|Jangkauan|Lintang|Bujur|Sumber|pekerjaan|kualitas|terpanjang|Rincian)\b/,o=[];
    const w=document.createTreeWalker(document.getElementById('delbox'),NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode()){if(x.parentElement.closest('.notr'))continue;const t=x.nodeValue.trim();if(t&&ID.test(t))o.push(t)}return o});
   cek(lang.toUpperCase()+': tidak ada teks Indonesia tersisa di kartu',!sisa.length,sisa);

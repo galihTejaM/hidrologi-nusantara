@@ -38,6 +38,7 @@ const PAGAR=[
  'uji_susunan_tab_4_5',    // tab 4–5: 7/5 kartu, satu kalimat per kartu, kartu pembanding pindah, laporan lengkap, simpan-pulihkan, kosong, HP 360 px, 4 bahasa, kontras
  'uji_satu_kartu',         // HP: satu kartu terbuka per tab, isian dan Qp tetap, judul yang diketuk tidak bergeser; laptop tetap bisa banyak kartu
  'uji_peta_cetak',         // tab 10: bayangan relief vs acuan, legenda dan nama tidak bertumpuk, peta dasar, unduhan, simpan-pulihkan
+ 'uji_nama_subdas',        // nama sub-DAS dari KML (name, atribut QGIS, tabel ArcGIS) tetap dipakai saat dibagi otomatis; peringatan sebelum diganti; 4 bahasa
  'uji_versi_capacitor',    // core, android, cli satu versi dan tidak di bawah versi yang menutup CVE-2026-103922
 ];
 const MIME={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.mjs':'application/javascript; charset=utf-8',
