@@ -342,7 +342,7 @@ async function narasi(env, data, uid, ctx) {
   const fakta = potong(typeof data.fakta === "string" ? data.fakta : "", BATAS_FAKTA).trim();
   if (!bab.length || !fakta) return json({ galat: "Permintaan tidak valid" }, 400);
   if (!(await pakaiKuota(env, uid))) return json({ galat: "Kuota harian habis" }, 429);
-  const dasar = urutan(env, env.PENYEDIA_NARASI || "gemini,hostlinku,workers-ai");
+  const dasar = urutan(env, env.PENYEDIA_NARASI || "hostlinku,gemini,workers-ai");
   // "Tulis ulang dengan model lain": mulai dari penyedia sesudah penyedia draf terakhir
   const n = dasar.indexOf(data.sesudah) + 1;
   // model dipilih sendiri oleh pengguna: hanya model itu, tanpa pindah ke cadangan
