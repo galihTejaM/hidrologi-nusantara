@@ -116,9 +116,17 @@ function batasAwal(ms) {
   const c = new AbortController(), t = setTimeout(() => c.abort(new Error("batas tunggu")), ms);
   return { signal: c.signal, mulai: () => clearTimeout(t) };
 }
+// Narasi (maks terisi) panjang dan modelnya bisa berpikir dulu: yang dibatasi adalah lama DIAM, bukan waktu sampai kata pertama.
+const diam = (env) => +env.DIAM_NARASI || 40000; // milidetik
+const berbatas = (janji, ms) => { let t; return Promise.race([janji, new Promise((_, g) => { t = setTimeout(() => g(new Error("batas tunggu")), ms); })]).finally(() => clearTimeout(t)); };
+async function* berdetak(gen, ms) {
+  try { for (;;) { const { value, done } = await berbatas(gen.next(), ms); if (done) return; yield value; } }
+  finally { Promise.resolve(gen.return && gen.return()).catch(() => {}); }
+}
 // alirkan potongan dari pembaca SSE; galat sebelum potongan pertama = penyedia gagal (boleh pindah ke cadangan)
-async function alirkan(gen, ambil, alir, bts) {
+async function alirkan(gen, ambil, alir, bts, maksDiam) {
   let teks = "";
+  if (maksDiam) { bts.mulai(); gen = berdetak(gen, maksDiam); }
   for await (const d of gen) {
     const j = urai(d), t = j ? ambil(j) : "";
     if (!t) continue;
@@ -133,7 +141,7 @@ async function alirkan(gen, ambil, alir, bts) {
 async function tanyaGemini(env, system, pesan, alir, maks) {
   if (!env.GEMINI_API_KEY) throw new Error("kunci kosong");
   const model = env.MODEL_GEMINI || "gemini-3.8-flash";
-  const bts = batasAwal(30000); // Gemini macet > 30 detik: pindah ke cadangan
+  const bts = batasAwal(maks ? diam(env) : 30000); // Gemini macet > 30 detik: pindah ke cadangan
   const minta = (gen) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:${alir ? "streamGenerateContent?alt=sse" : "generateContent"}`, {
     method: "POST",
     signal: bts.signal,
@@ -145,7 +153,7 @@ async function tanyaGemini(env, system, pesan, alir, maks) {
     }),
   });
   // Gemini 3 berpikir dulu; tingkat "low" agar jatah token tidak habis untuk berpikir sebelum menjawab
-  let r = await minta({ maxOutputTokens: maks ? maks * 2 : 1280, thinkingConfig: { thinkingLevel: "low" } }); // termasuk token berpikir
+  let r = await minta({ maxOutputTokens: maks ? maks * 2 : 1280, thinkingConfig: { thinkingLevel: "low", ...(maks && alir ? { includeThoughts: true } : {}) } }); // termasuk token berpikir
   if (r.status === 400) r = await minta({ maxOutputTokens: maks || 1024 }); // model yang tidak mengenal thinkingLevel
   if (!r.ok) {
     const isi = await r.text().catch(() => "");
@@ -154,7 +162,7 @@ async function tanyaGemini(env, system, pesan, alir, maks) {
   }
   const bagian = (d) => ((d.candidates?.[0]?.content?.parts) || []).filter((p) => !p.thought).map((p) => p.text || "").join("");
   if (alir) {
-    const teks = await alirkan(bacaSSE(r.body), bagian, alir, bts);
+    const teks = await alirkan(bacaSSE(r.body), bagian, alir, bts, maks && diam(env)); // ringkasan pikiran hanya tanda bahwa model bekerja, tidak ikut dikirim
     if (!teks) throw new Error("Gemini kosong");
     return { teks, model: namaModel(model) };
   }
@@ -173,14 +181,16 @@ const namaModel = (id) => String(id).replace(/^@cf\/[^/]+\//, "").replace(/-it$/
 // ---------- uji coba gratis: Cloudflare Workers AI ----------
 async function tanyaWorkersAI(env, system, pesan, alir, maks) {
   const id = env.MODEL_GRATIS || "@cf/google/gemma-4-26b-a4b-it";
-  const res = await env.AI.run(id, {
+  const jalan = env.AI.run(id, {
     messages: [{ role: "system", content: system.map((b) => b.text).join("\n\n") }, ...pesan],
     max_tokens: maks || 800,
+    ...(maks ? { chat_template_kwargs: { enable_thinking: false } } : {}), // narasi: jatah token untuk tulisan, bukan berpikir
     ...(alir ? { stream: true } : {}),
   });
+  const res = maks ? await berbatas(jalan, diam(env)) : await jalan;
   if (alir && res && typeof res.getReader === "function") {
     // model lama: {response:"..."}; model baru: {choices:[{delta:{content}}]}
-    const teks = await alirkan(bacaSSE(res), (j) => (typeof j.response === "string" ? j.response : j.choices?.[0]?.delta?.content) || "", alir, { mulai() {} });
+    const teks = await alirkan(bacaSSE(res), (j) => (typeof j.response === "string" ? j.response : j.choices?.[0]?.delta?.content) || "", alir, { mulai() {} }, maks && diam(env));
     return { teks, model: namaModel(id) };
   }
   // model lama mengembalikan {response}, model baru {choices:[{message:{content}}]}
@@ -208,8 +218,8 @@ async function tanyaHostlinku(env, system, pesan, alir, maks) {
   if (!env.HOSTLINKU_API_KEY) throw Object.assign(new Error("HostLinku kunci kosong"), { lewati: true });
   const dasar = String(env.HOSTLINKU_BASE_URL || "https://api.hostlinku.com/v1").replace(/\/+$/, "");
   const model = env.MODEL_HOSTLINKU || "deepseek-v4-1-flash-hyper";
-  const bts = batasAwal(25000); // macet > 25 detik: pindah ke cadangan
-  const r = await fetch(`${dasar}/chat/completions`, {
+  const bts = batasAwal(maks ? diam(env) : 25000); // macet > 25 detik: pindah ke cadangan
+  const minta = (lain) => fetch(`${dasar}/chat/completions`, {
     method: "POST",
     signal: bts.signal,
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.HOSTLINKU_API_KEY}` },
@@ -218,15 +228,19 @@ async function tanyaHostlinku(env, system, pesan, alir, maks) {
       messages: [{ role: "system", content: system.map((b) => b.text).join("\n\n") }, ...pesan],
       max_tokens: maks || 1024,
       ...(alir ? { stream: true } : {}),
+      ...lain,
     }),
   });
+  // DeepSeek V4 berpikir dengan tingkat "high" secara bawaan (api-docs.deepseek.com/guides/thinking_mode); narasi tidak memerlukannya
+  let r = await minta(maks ? { thinking: { type: "disabled" } } : {});
+  if (maks && (r.status === 400 || r.status === 422)) r = await minta({}); // layanan yang tidak mengenal "thinking"
   if (!r.ok) {
     const isi = await r.text().catch(() => "");
     console.log("HostLinku galat", r.status, isi.slice(0, 300));
     throw new Error(`HostLinku ${r.status}`); // 401 = kunci salah, 402/429 = saldo/kuota habis
   }
   if (alir && /event-stream/.test(r.headers.get("Content-Type") || "")) {
-    const teks = await alirkan(bacaSSE(r.body), (j) => j.choices?.[0]?.delta?.content || "", alir, bts);
+    const teks = await alirkan(bacaSSE(r.body), (j) => j.choices?.[0]?.delta?.content || "", alir, bts, maks && diam(env));
     if (!teks) throw new Error("HostLinku kosong");
     return { teks, model: `${namaModel(model)} · HostLinku` };
   }
@@ -256,15 +270,18 @@ async function tanya(env, system, pesan, alir, o = {}) {
   const kirim = alir ? (t) => { terkirim = true; alir(t); } : null;
   for (let i = 0; i < daftar.length; i++) {
     const terakhir = i === daftar.length - 1;
+    if (o.proses) o.proses(daftar[i]);
     try {
       const j = await PANGGIL[daftar[i]](env, system, pesan, kirim, o.maks);
       if (!j.teks && !terakhir) throw new Error(`${daftar[i]} kosong`);
       j.penyedia = daftar[i];
       return alasan.length ? { ...j, model: `${j.model} · cadangan (${alasan.join(", ")})` } : j;
     } catch (e) {
+      const sebab = (e && e.message) || "galat";
+      if (o.sebab) o.sebab.push(`${daftar[i]}: ${sebab}`);
       if (terakhir || (terkirim && !o.ulang)) throw e;
       if (terkirim) { terkirim = false; await o.ulang(); }
-      if (!(e && e.lewati)) alasan.push((e && e.message) || "galat");
+      if (!(e && e.lewati)) alasan.push(sebab === "batas tunggu" ? `${daftar[i]} ${sebab}` : sebab);
       console.log(`${daftar[i]} gagal, pindah ke ${daftar[i + 1]}:`, e && e.message);
     }
   }
@@ -325,10 +342,12 @@ async function narasi(env, data, uid, ctx) {
   const pesan = [{ role: "user", content: `<fakta>\n${fakta}\n</fakta>\n<pustaka>\n${potong(typeof data.pustaka === "string" ? data.pustaka : "", BATAS_PUSTAKA)}\n</pustaka>\nTulis bab berikut:\n` +
     bab.map((k) => `### ${k}\n(${BAB_NARASI[k]})`).join("\n") }];
   return aliran(ctx, async (kirim) => {
+    const sebab = [], detak = setInterval(() => kirim({ detak: 1 }), 5000); // aplikasi tahu sambungan masih hidup
     try {
-      const j = await tanya(env, system, pesan, (t) => kirim({ t }), { daftar, maks: MAKS_NARASI, ulang: () => kirim({ ulang: true }) });
+      const j = await tanya(env, system, pesan, (t) => kirim({ t }), { daftar, maks: MAKS_NARASI, sebab, proses: (p) => kirim({ proses: p }), ulang: () => kirim({ ulang: true }) });
       await kirim(j.teks ? { selesai: true, model: j.model, penyedia: j.penyedia } : { galat: "Jawaban kosong" });
-    } catch (e) { await kirim({ galat: pesanGalat(env, e, daftar).galat }); }
+    } catch (e) { await kirim({ galat: pesanGalat(env, e, daftar).galat, rinci: sebab.map((x) => x.slice(0, 90)) }); }
+    finally { clearInterval(detak); }
   });
 }
 

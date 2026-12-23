@@ -267,6 +267,24 @@ nn = await nrs(envN(), ok, { ...NB, sesudah: "workers-ai" });
 cek("sesudah penyedia terakhir kembali ke pertama", nn.akhir.penyedia === "gemini");
 geminiMode = "429"; hlMode = "402"; aiMode = "habis"; nn = await nrs(envN(), ok, NB);
 cek("semua habis -> pesan galat", !!nn.akhir.galat, JSON.stringify(nn.ev)); geminiMode = "ok"; hlMode = "ok"; aiMode = "ok";
+cek("semua gagal -> sebab tiap model ikut dikirim", nn.akhir.rinci?.length === 3 && /gemini: Gemini 429/.test(nn.akhir.rinci[0]) && /hostlinku: HostLinku 402/.test(nn.akhir.rinci[1]) && /3036/.test(nn.akhir.rinci[2]), JSON.stringify(nn.akhir));
+kv.clear(); nn = await nrs(envN(), ok, NB);
+cek("Gemini mengirim ringkasan pikiran sebagai tanda bekerja, tetapi tidak ikut ke naskah", geminiBody.generationConfig.thinkingConfig.includeThoughts === true && !/mikir/.test(nn.gabung) && nn.ev[0].proses === "gemini");
+await nrs(envN(), ok, { ...NB, sesudah: "gemini" }); cek("DeepSeek menulis narasi tanpa mode berpikir", hlBody.thinking?.type === "disabled");
+{ // penyedia yang macet, berpikir lama, atau menolak parameter
+  const asli = globalThis.fetch, jeda = (t) => new Promise((r) => setTimeout(r, t)), enc = new TextEncoder();
+  const lambat = (n, potongan) => new Response(new ReadableStream({ async start(c) { for (let i = 0; i < n; i++) { await jeda(60); c.enqueue(enc.encode(`data: ${JSON.stringify(potongan(i))}\n\n`)); } if (n) c.close(); } }));
+  const e = envN({ DIAM_NARASI: "150", KUOTA_HARIAN: "99" });
+  globalThis.fetch = async (u, o) => String(u).includes("generativelanguage") ? lambat(0) : asli(u, o);
+  nn = await nrs(e, ok, NB); cek("Gemini diam terlalu lama -> pindah model dan aplikasi diberi tahu", nn.akhir.penyedia === "hostlinku" && nn.ev.filter((x) => x.proses).map((x) => x.proses).join() === "gemini,hostlinku" && /gemini batas tunggu/.test(nn.akhir.model), JSON.stringify(nn.ev));
+  globalThis.fetch = async (u, o) => String(u).includes("generativelanguage") ? lambat(6, (i) => ({ candidates: [{ content: { parts: [i < 5 ? { text: "pikir", thought: true } : { text: "Hasil." }] } }] })) : asli(u, o);
+  nn = await nrs(e, ok, NB); cek("Gemini berpikir lebih lama dari batas diam tetapi terus bekerja -> tetap ditunggu", nn.akhir.penyedia === "gemini" && nn.gabung === "Hasil.", JSON.stringify(nn.ev));
+  let n400 = 0; globalThis.fetch = async (u, o) => { if (String(u).includes("hostlinku") && JSON.parse(o.body).thinking) { n400++; return new Response("{}", { status: 400 }); } return asli(u, o); };
+  nn = await nrs(e, ok, { ...NB, sesudah: "gemini" }); cek("HostLinku menolak parameter berpikir -> diulang tanpa parameter itu", n400 === 1 && nn.akhir.penyedia === "hostlinku" && !hlBody.thinking);
+  globalThis.fetch = asli; let ob = null; const run = e.AI.run; e.AI.run = async (m, o) => { ob = o; return run(m, o); };
+  nn = await nrs(e, ok, { ...NB, sesudah: "hostlinku" }); cek("Gemma menulis narasi tanpa mode berpikir", nn.akhir.penyedia === "workers-ai" && ob.chat_template_kwargs?.enable_thinking === false);
+  e.AI.run = () => new Promise(() => {}); nn = await nrs(e, ok, { ...NB, sesudah: "hostlinku" }); cek("Gemma macet -> pindah ke Gemini", nn.akhir.penyedia === "gemini", JSON.stringify(nn.ev));
+}
 kv.clear(); await nrs(envN({ KUOTA_HARIAN: "1" }), ok, NB);
 cek("narasi memakai kuota harian akun", (await nrs(envN({ KUOTA_HARIAN: "1" }), ok, NB)).status === 429);
 
