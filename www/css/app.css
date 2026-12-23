@@ -467,6 +467,12 @@ html.fz1 #bnav button>span{font-size:12.5px}html.fz2 #bnav button>span{font-size
 html{background:linear-gradient(#1f56e0,#1f56e0) no-repeat 0 0/100% 50vh,var(--bg)}
 @media (prefers-color-scheme:dark){html{background:linear-gradient(#1a3a9c,#1a3a9c) no-repeat 0 0/100% 50vh,var(--bg)}}
 html.locked{background:#1d4ed8}
+/* Lajur jam/baterai di APK: tetap biru dan tidak ikut bergulir; kop menempel di bawahnya, bukan di tepi layar.
+   Warnanya sama dengan latar html di atas. Di website tingginya 0 (env() = 0). */
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#1f56e0;z-index:45;pointer-events:none}
+@media (prefers-color-scheme:dark){body::before{background:#1a3a9c}}
+#pjbar.tb{top:env(safe-area-inset-top,0px)}
+@media (min-width:761px){.hhead{top:env(safe-area-inset-top,0px)}}
 .hhead{padding-top:12px!important}
 .hhead.wxon{padding-top:40px!important}
 .hhead .wxw{top:8px}
