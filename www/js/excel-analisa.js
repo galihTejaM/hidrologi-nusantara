@@ -3,6 +3,7 @@
 //         -> HSS SCS / Snyder / ITB / Nakayasu -> konvolusi -> hidrograf banjir.
 // Dipakai di browser (window.HidroExcel) dan di Node untuk uji (module.exports).
 (function(root){'use strict';
+const SD=root.HidroExcelSubdas||(typeof require==='function'?require('./excel-subdas.js'):null);// lembar banjir semua kala ulang
 const MET=[['gumbel','Gumbel'],['gumbelS','Gumbel SNI (Yn, Sn)'],['logn','Log Normal'],['lp3','Log Pearson III'],['gev','GEV (momen)'],['gevL','GEV (L-momen)'],['gevK','GEV kappa (momen)'],['gevKL','GEV kappa (L-momen)'],['p3','Pearson III'],['ln3','Log Normal 3 parameter']];
 const POLA=[['td','Mononobe + ABM (durasi Td)'],['m24','Mononobe kurva 24 jam + ABM'],['tani','Tanimoto (8 jam)'],['scs2','SCS Tipe II (24 jam)'],['unif','Seragam'],['emp','Empiris / pola lain (dari aplikasi)']];
 const TCL=[['kir','Kirpich'],['bw','Bransby-Williams'],['nrcs','NRCS lag'],['man','Isi manual'],['kerby','Kerby–Kirpich'],['vel','NRCS kecepatan']];
@@ -23,7 +24,7 @@ function data(){/* global R,LAST,KAP,HM,gevMaxP,arfK,tpPat,pq,$ */
   A:n('iA'),L:n('iL'),S:n('iS'),Lc:n('iLc'),CN:n('iCN'),LK:typeof lossK==='function'?lossK():{lam:.2,imp:0,awc:Infinity},Ct:n('iCt'),tpN:v('iTpN')==='tc'?'tc':'ct',Cp:n('iCp'),N:n('iN')||0.3,F:n('iF')||1,X:n('iX')||2.5,Td,Qb:Math.max(0,n('iQb')||0),QB:typeof qbPar==='function'?qbPar():{m:'k',k:0.5,r:0.1},
   hy,emp,empPot,zaNm:ZA?(/^psa/.test(hy0)?((tpPat(hy0,Td0)||{}).nm||'PSA-007'):'dengan reduksi durasi WMO'):'',shS:(document.getElementById('iSH')||{}).checked?'hms':v('iSS'),shN:(document.getElementById('iNH')||{}).checked?'hms':v('iSN'),clk:(()=>{try{const c=snyHms(n('iA'),LAST.tp,n('iCp'));return{Tc:c.Tc,R:c.R,n:c.n,ok:c.ok}}catch(_){return null}})(),tcm:v('iTc')||'kir',TQ:typeof tcPar==='function'?tcPar():null,tcman:n('iTcm')||0,TcY:n('iTcY')||0,
   itV:v('iIv')||'1',iCt:n('iIct')||1,iCp:n('iIcp')||1,iA:n('iIa')||(v('iIv')==='2'?2.5:1.5),iB:n('iIb')||1,kA:n('iKa')||2,ktr:n('iKtr')||1,
-  app,L_:LAST,versi:(window.HIDRO_VERSI||''),
+  app,L_:LAST,sd:SD?SD.data(LAST):null,hssUtama:window.HidroHss?HidroHss.utama():'S',versi:(window.HIDRO_VERSI||''),
   harian:(()=>{try{const G=getA(),[y0,y1]=YR,t=[],v=[],k=[];[...G.keys()].sort((x,y)=>x-y).forEach(d=>{const y=new Date(d).getUTCFullYear();if(y<y0||y>y1)return;t.push(d);v.push(G.get(d));k.push(okCF()?coefAt(d):1)});return{t,v,k}}catch(_){return null}})(),
   bias:(()=>{try{if(!CF||CF.err)return{cara:1};const sel=GSALL.filter(s=>!BC.off[s.name]),p=pairs(sel);const cara=!okCF()?1:BC.meth=='bin'&&CF.bins?4:BC.meth=='qm'&&CF.qm?5:monthlyOn()?3:2;
    return{cara,meth:BC.meth,glob:CF.glob,month:CF.month,bins:CF.bins?{edges:CF.bins.edges.slice(),ks:CF.bins.ks.slice()}:null,p:{t:p.t,o:p.o,g:p.g},sel:sel.map(x=>x.name)}}catch(_){return null}})(),
@@ -109,6 +110,7 @@ function build(ExcelJS,D){
  S_('Hujan rencana');
  const Tdef=D.Tidx>=0?D.T[D.Tidx]:D.T[Math.min(7,D.T.length-1)];
  P('T_ulang','Kala ulang',Tdef,'tahun',{nf:'General',list:'"'+D.T.join(',')+'"',cat:'Pilih dari daftar kala ulang di lembar Frekuensi'});
+ P('T_desain','Kala ulang banjir desain (dipakai lembar Ringkasan)',D.isPMF?'PMF':'=T_ulang','tahun',{nf:'General'});
  P('Metode_hujan','Distribusi frekuensi',lbl(MET,D.met),'',{nf:'@',list:'Daftar_metode'});
  P('Kappa','κ untuk GEV kappa specified (0,001–0,5)',D.KAP,'-',{nf:'0.000'});
  P('Faktor_ARF','Faktor reduksi luas (ARF) × faktor 1,13 bila dipakai',D.isPMF?1:D.arf,'-',{nf:'0.000',cat:(typeof ARFT!=='undefined'&&ARFT.has(ARF.m)&&!D.isPMF)?'Dari aplikasi untuk kala ulang terpilih; ARF berubah per kala ulang, jadi ambil ulang dari aplikasi bila T_ulang diganti':'Dari aplikasi. 1 = tanpa reduksi'});
@@ -208,7 +210,8 @@ function build(ExcelJS,D){
  sec(wf,q++,'Gumbel (metode momen)',12);FP('Gum_alfa','α = 0,78·S','=0.78*X_sd');FP('Gum_p','p = rerata/α − 0,5772','=X_rerata/Gum_alfa-0.5772');
  sec(wf,q++,'Log Pearson III (ln R, distribusi gamma)',12);FP('LP3_k','k = 4/Cs²','=IFERROR(4/LnX_cs^2,0)');FP('LP3_la','λ = √k / S','=IFERROR(SQRT(LP3_k)/LnX_sd,0)');
  sec(wf,q++,'Pearson III (R, distribusi gamma; Modul 1 BTB 2022 subbab 5.2.5)',12);FP('P3_k','k = 4/Cs²','=IFERROR(4/X_cs^2,0)');FP('P3_la','λ = √k / S','=IFERROR(SQRT(P3_k)/X_sd,0)');FP('P3_xi','ξ = x̄ − 2S/Cs','=IFERROR(X_rerata-2*X_sd/X_cs,0)');
- sec(wf,q++,'Log Normal 3 parameter (momen; Modul 1 BTB 2022 subbab 5.2.3)',12);FP('LN3_q','q = √(Cs²/4 + 1)','=SQRT(X_cs^2/4+1)');FP('LN3_phi','φ dari Cs = 3φ + φ³ (Cardano)','=(X_cs/2+LN3_q)^(1/3)+SIGN(X_cs/2-LN3_q)*ABS(X_cs/2-LN3_q)^(1/3)');FP('LN3_sy','σy = √ln(1 + φ²)','=SQRT(LN(1+LN3_phi^2))');FP('LN3_a','a = x̄ − S/φ (batas bawah)','=X_rerata-X_sd/LN3_phi','0.00');FP('LN3_my','μy = ln(S/φ) − σy²/2','=LN(X_sd/LN3_phi)-LN3_sy^2/2');
+ // syarat sama dengan ln3Par di frekuensi.js: kemencengan data harus positif
+ const LN3x='"tidak berlaku (Cs ≤ 0)"';sec(wf,q++,'Log Normal 3 parameter (momen; Modul 1 BTB 2022 subbab 5.2.3)',12);FP('LN3_q','q = √(Cs²/4 + 1)','=SQRT(X_cs^2/4+1)');FP('LN3_phi','φ dari Cs = 3φ + φ³ (Cardano)','=(X_cs/2+LN3_q)^(1/3)+SIGN(X_cs/2-LN3_q)*ABS(X_cs/2-LN3_q)^(1/3)');FP('LN3_sy','σy = √ln(1 + φ²)','=SQRT(LN(1+LN3_phi^2))');FP('LN3_a','a = x̄ − S/φ (batas bawah)',`=IF(X_cs>0,X_rerata-X_sd/LN3_phi,${LN3x})`,'0.00');FP('LN3_my','μy = ln(S/φ) − σy²/2',`=IF(X_cs>0,LN(X_sd/LN3_phi)-LN3_sy^2/2,${LN3x})`);
  sec(wf,q++,'GEV (metode momen)',12);FP('GEVm_k','k (hasil iterasi agar kemencengan teoretis = Cs)',isFinite(D.gevK)?D.gevK:0,'0.000000',{cat:'Isian dari aplikasi. Perbarui dengan Goal Seek bila data berubah.'});
  FP('GEVm_cek','kemencengan teoretis dari k',`=SIGN(GEVm_k)*(${G('1-3*GEVm_k')}-3*${G('1-2*GEVm_k')}*${G('1-GEVm_k')}+2*${G('1-GEVm_k')}^3)/(${G('1-2*GEVm_k')}-${G('1-GEVm_k')}^2)^1.5`);
  FP('GEVm_selisih','selisih (harus mendekati 0)','=GEVm_cek-X_cs');
@@ -348,7 +351,7 @@ function build(ExcelJS,D){
   set(wh,'H'+z,j===1?`=F${z}`:`=H${pv}+F${z}`,{b:1,nf:'0.000'});
   set(wh,'I'+z,`=Kedap_pct/100*H${z}+(1-Kedap_pct/100)*IF(H${z}>Ia_awal,(H${z}-Ia_awal)^2/(H${z}-Ia_awal+S_retensi),0)`,{b:1,nf:'0.000'});
   set(wh,'J'+z,j===1?`=I${z}`:`=I${z}-I${pv}`,{ok:1,nf:'0.000'});set(wh,'K'+z,`=F${z}-J${z}`,{b:1,nf:'0.000'})}
- NM(wh,'D17:D40','Blok_dR');NM(wh,'F17:F40','Hujan_jam');NM(wh,'J17:J40','Pe_jam');
+ NM(wh,'D17:D40','Blok_dR');NM(wh,'F17:F40','Hujan_jam');NM(wh,'J17:J40','Pe_jam');NM(wh,'H17:H40','Kumulatif_jam');
  set(wh,'A42','Peringkat 1 = blok terbesar. ABM: blok 1 di jam ke-(c+1), lalu blok genap ke kanan dan ganjil ke kiri. Hujan efektif SCS-CN: Pe = k·P + (1 − k)·(P − Ia)²/(P − Ia + S) untuk P kumulatif > Ia; k = kedap air.',{mu:1});
  set(wh,'B5','Hujan (mm)',{mu:1});graf(wh,0,4,900,235,'Hujan rencana dan hujan efektif tiap jam',{jenis:'batang',sbX:'A16',sbY:'B5',nfY:'0',seri:[['F16','A17:A40','F17:F40',W4[0]],['J16','A17:A40','J17:J40',W4[1]]]});
  wh.views=[{state:'frozen',ySplit:3}];
@@ -370,7 +373,7 @@ function build(ExcelJS,D){
  SP('Tb_Sny','Tb dipakai (jam)',`=IF(Bentuk_Snyder="Segitiga",Tb_Sny_seg,IF(Bentuk_Snyder="HEC-HMS (Clark)",n_Clark,IF(COUNT(${RC('I')})=0,399,MIN(${RC('I')}))))`);SP('tmax_Sny','Batas jam untuk normalisasi','=IF(Bentuk_Snyder="Segitiga",CEILING(Tb_Sny,1)+1,IF(Bentuk_Snyder="HEC-HMS (Clark)",n_Clark,Tb_Sny+1))','0');
  SP('kN_Sny','Faktor normalisasi',`=1000*A_DAS/(3600*SUMIFS(${RC('H')},${K},">=1",${K},"<="&tmax_Sny))`,'0.0000');
  SS('HSS ITB');SP('TL_ITB','TL = Ct·0,81225·L^0,6 (jam)','=ITB_Ct*0.81225*L_sungai^0.6');SP('Tp_ITB','Tp = TL + 0,5 (jam)','=TL_ITB+0.5');SP('AH_ITB','Luas HSS tak berdimensi (lembar ITB luas)',"='ITB luas'!$E$4",'0.00000');
- SP('Qp_ITB','Qp = A/(3,6·Tp·A_HSS) (m³/s/mm)','=A_DAS/(3.6*Tp_ITB*AH_ITB)');SP('Tb_ITB','Tb = tb·Tp (jam)',"='ITB luas'!$E$5*Tp_ITB");SP('tmax_ITB','Batas jam untuk normalisasi','=CEILING(Tb_ITB,1)+1','0');
+ SP('Qp_ITB','Qp = A/(3,6·Tp·A_HSS) (m³/s/mm)','=A_DAS/(3.6*Tp_ITB*AH_ITB)');SP('Tb_ITB','Tb = tb·Tp (jam)',"='ITB luas'!$E$6*Tp_ITB");SP('tmax_ITB','Batas jam untuk normalisasi','=CEILING(Tb_ITB,1)+1','0');
  SP('kN_ITB','Faktor normalisasi',`=1000*A_DAS/(3600*SUMIFS(${RC('K')},${K},">=1",${K},"<="&tmax_ITB))`,'0.0000');
  SS('HSS Nakayasu');SP('tg_Nak','tg = 0,21L^0,7 (L < 15 km) atau 0,4 + 0,058L','=IF(L_sungai<15,0.21*L_sungai^0.7,0.4+0.058*L_sungai)');SP('Tp_Nak','Tp = tg + 0,8·tr (jam)','=tg_Nak+0.8*Nak_tr');SP('T03_Nak','T0,3 = α·tg (jam)','=Nak_alfa*tg_Nak');
  SP('Qp_Nak','Qp = A/(3,6(0,3Tp + T0,3)) (m³/s/mm)','=A_DAS/(3.6*(0.3*Tp_Nak+T03_Nak))');SP('Tb_Nak','Tb: jam pertama setelah puncak dengan q < 0,5% Qp',`=IF(COUNT(${RC('N')})=0,599,MIN(${RC('N')}))`,'0');
@@ -410,6 +413,8 @@ function build(ExcelJS,D){
  const ie=i0+ni-1;
  set(wi,'D4','A_HSS = Δt·(Σq − q_akhir/2)',{b:1});set(wi,'E4',`=${dt}*(SUM(B${i0}:B${ie})-B${ie}/2)`,{ok:1,nf:'0.00000'});
  set(wi,'D5','tb (t/Tp saat q < 0,001)',{b:1});set(wi,'E5',`=IF(COUNT(C${i0}:C${ie})=0,30,MIN(C${i0}:C${ie}))`,{ok:1,nf:'0.00'});
+ // aplikasi mencari tb dengan langkah 0,001; di antara dua baris tabel q dianggap turun eksponensial
+ set(wi,'D6','tb teliti (langkah 0,001)',{b:1});{const q0=`INDEX(B${i0}:B${ie},ROUND(E5*100,0)-1)`,q1=`INDEX(B${i0}:B${ie},ROUND(E5*100,0))`;set(wi,'E6',`=IF(E5>=30,30,CEILING(E5-0.01+0.01*LN(${q0}/0.001)/LN(${q0}/${q1}),0.001))`,{ok:1,nf:'0.000'})}
  wi.views=[{state:'frozen',ySplit:3}];
 
  // ===== 6. Konvolusi =====
@@ -433,6 +438,9 @@ function build(ExcelJS,D){
  KV.forEach(([nm],j)=>{const c=col(7+j);set(wq,c+'6',`=MAX(Q_${nm})`,{ok:1,bold:1,nf:'0.00'});set(wq,c+'7',`=MATCH(${c}6,Q_${nm},0)-1`,{b:1,nf:'0'});NM(wq,c+'6','Qpuncak_'+nm);NM(wq,c+'7','Tpuncak_'+nm)});
 
  set(wq,'A4','Debit (m³/s)',{mu:1});graf(wq,6,10,680,360,'Hidrograf banjir rencana',{jenis:'garis',minX:0,sbX:'A5',sbY:'A4',nfY:'#,##0',seri:KV.map((k,j)=>[col(1+j)+'5',`A6:A${5+NT}`,`${col(1+j)}6:${col(1+j)}${5+NT}`,W4[j]])});
+
+ // ===== 7a. Semua kala ulang dari model sub-DAS =====
+ const BK=SD?SD.isi({wb,set,head,title,sec,col,NM,graf,uji,ft,W4},D):null;
 
  // ===== 7b. Debit andalan (F.J. Mock) =====
  const DA_=D.da;
@@ -517,9 +525,9 @@ function build(ExcelJS,D){
  title(wr,'Ringkasan hasil',`${D.nama} · ${lbl(MET,D.met)} · ${D.isPMF?'PMF':'T = '+Tdef+' tahun'}`);
  const L0=D.L_,D2=L0.lump?L0.sd:null,L=D2?Object.assign({},L0,L0.lump):L0,z0=D2?12:4;// rumus Excel = DAS utuh; bila model sub-DAS dipakai, pembandingnya hidrograf DAS utuh aplikasi
  // debit desain tab 5 ditulis paling atas agar tidak tertukar dengan debit DAS utuh dari rumus Excel
- if(D2){head(wr,4,1,['Debit puncak desain (tab 5)','Qp','Satuan','Jam puncak'],30);
-  [['SCS',L0.mS,L0.tS],['Snyder',L0.mN,L0.tN],['ITB',L0.mI,L0.tI],['Nakayasu',L0.mK,L0.tK]].forEach((x,i)=>{const z=5+i;set(wr,'A'+z,'HSS '+x[0],{b:1,bold:1});set(wr,'B'+z,x[1],{ap:1,bold:1,nf:'0.00'});set(wr,'C'+z,'m³/s',{b:1});set(wr,'D'+z,x[2],{ap:1})});
-  set(wr,'A9',`Model ${D2.n} sub-DAS (CN ${D2.cnMin===D2.cnMax?koma(D2.cnMin):koma(D2.cnMin)+'–'+koma(D2.cnMax)}, penelusuran Muskingum), nilai saat diekspor. Tabel di bawah dihitung dengan rumus untuk DAS utuh, hanya sebagai pembanding.`,{mu:1,wrap:1});wr.getRow(9).height=32;wr.mergeCells('A9:E9')}
+ if(D2){head(wr,4,1,['Debit puncak desain (tab 5)','Qp (rumus)','Satuan','Jam puncak','Aplikasi'],30);
+  [['SCS',L0.mS,L0.tS],['Snyder',L0.mN,L0.tN],['ITB',L0.mI,L0.tI],['Nakayasu',L0.mK,L0.tK]].forEach((x,i)=>{const z=5+i;set(wr,'A'+z,'HSS '+x[0],{b:1,bold:1});set(wr,'B'+z,BK?BK.Qp(i):x[1],BK?{ok:1,bold:1,nf:'0.00'}:{ap:1,bold:1,nf:'0.00'});set(wr,'C'+z,'m³/s',{b:1});set(wr,'D'+z,BK?BK.jam(i):x[2],BK?{b:1}:{ap:1});set(wr,'E'+z,x[1],{ap:1,nf:'0.00'});if(BK)uji('Debit puncak','Debit desain HSS '+x[0],wr,'B'+z,x[1])});
+  set(wr,'A9',`Model ${D2.n} sub-DAS (CN ${D2.cnMin===D2.cnMax?koma(D2.cnMin):koma(D2.cnMin)+'–'+koma(D2.cnMax)}, penelusuran Muskingum), dihitung dengan rumus di lembar Banjir kala ulang. Tabel di bawah dihitung dengan rumus untuk DAS utuh, hanya sebagai pembanding.`,{mu:1,wrap:1});wr.getRow(9).height=32;wr.mergeCells('A9:E9')}
  head(wr,z0,1,[D2?'Pembanding: DAS utuh':'Besaran','Excel (rumus)','Aplikasi','Satuan','Selisih'],30);
  // volume dijumlahkan sepanjang jam yang dihitung aplikasi
  const nV=L.qS?L.qS.length:0,vol=c=>`=SUM(Hidrograf!${c}6:${c}${5+nV})*3600/1000000`,vApp=q=>q?q.reduce((a,b)=>a+b,0)*3600/1e6:NaN;
@@ -638,6 +646,7 @@ function build(ExcelJS,D){
   ['Hujan','5B8DB8',[['Hujan harian','Hujan wilayah GPM harian, faktor koreksi, dan hujan terkoreksi.'],['Koreksi bias','Pasangan hujan stasiun dan GPM, rasio, koefisien bulanan, faktor per interval.'],['Data hujan','Hujan harian maksimum tahunan, statistik, dan L-moment.'],['Uji data','Pencilan Grubbs-Beck, RAPS, Mann-Kendall, Spearman, uji F, uji t, korelasi serial.']]],
   ['Hujan rencana','2A8C82',[['Frekuensi','Hujan rencana tiap kala ulang untuk 10 distribusi, dengan kurva frekuensi.'],['Uji kecocokan','Smirnov-Kolmogorov dan Chi-kuadrat untuk tiap distribusi.'],['Hujan jam-jaman','Hujan rencana per jam (Mononobe + ABM atau pola) dan hujan efektif SCS-CN.']]],
   ['Banjir','7C6BB0',[['HSS','Hidrograf satuan sintetis 1 jam: SCS, Snyder, ITB, Nakayasu.'],['Konv SCS','Konvolusi: hujan efektif jam ke-i × ordinat HSS SCS, dijumlah per jam.'],['Konv Snyder','Konvolusi HSS Snyder.'],['Konv ITB','Konvolusi HSS ITB.'],['Konv Nakayasu','Konvolusi HSS Nakayasu.'],['Hidrograf','Debit banjir rencana per jam untuk keempat HSS, dengan grafik.']]],
+  ['Semua kala ulang','B0713A',[['Banjir kala ulang','Debit puncak dan hidrograf semua kala ulang sampai PMF untuk keempat HSS, dengan grafik.'],['Rincian sub-DAS','Sumbangan debit tiap sub-DAS untuk HSS dan kala ulang yang dipilih.'],['Sub-DAS','Parameter tiap sub-DAS: luas, panjang, kemiringan, CN, tc, dan jarak alur.'],['Pe kala ulang','Hujan efektif tiap jam untuk semua kala ulang.'],['Sub SCS','HSS SCS tiap sub-DAS dan penelusuran Muskingum ke titik tinjau.'],['Sub Snyder','HSS Snyder tiap sub-DAS dan penelusuran Muskingum.'],['Sub ITB','HSS ITB tiap sub-DAS dan penelusuran Muskingum.'],['Sub Nakayasu','HSS Nakayasu tiap sub-DAS dan penelusuran Muskingum.'],['Q sebelum ambang','Debit sebelum batas surut aliran dasar.']]],
   ['Ketersediaan air','4A7F96',[['Debit andalan','ET0, neraca air F.J. Mock, dan debit andalan per bulan.'],['NRECA','Neraca air NRECA, pembanding F.J. Mock.']]],
   ['Hasil','3B8255',[['Pemeriksaan','Pemilihan koreksi dan hujan wilayah, selang kepercayaan, statistik lanjutan, pembanding, daftar cek.'],['Ringkasan','Hasil utama, hujan rencana final, pembanding dengan aplikasi, dan kesimpulan.']]],
   ['Lampiran','8A94A6',[['ITB luas','Integrasi numerik luas HSS ITB.'],['Tabel','Tabel bantu: kurva tak berdimensi SCS, pola hujan, dan nilai kritis.']]]];

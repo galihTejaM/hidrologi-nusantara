@@ -14,6 +14,8 @@
 'Otomatis, Gemini, DeepSeek, atau Gemma dipilih langsung di kartu Naskah artikel, tab 11.':['Automatic, Gemini, DeepSeek, or Gemma is chosen directly in the article draft card, tab 11.','可在第 11 页的文章稿卡片中直接选择自动、Gemini、DeepSeek 或 Gemma。','タブ 11 の論文原稿カードで、自動・Gemini・DeepSeek・Gemma を直接選べます。'],
 'Kemajuan pembuatan Excel':['Excel creation progress','Excel 生成进度','Excel 作成の進み具合'],
 'Ikon proses, tahap, dan persentase tampil selama Excel dibuat.':['A process icon, stage, and percentage show while the Excel file is built.','生成 Excel 时显示进度图标、阶段和百分比。','Excel の作成中に、処理アイコン、段階、割合を表示します。'],
+'Excel memuat semua kala ulang':['Excel now covers all return periods','Excel 包含所有重现期','Excel に全再現期間を収録'],
+'Hidrograf tiap sub-DAS, penelusuran Muskingum, dan debit semua kala ulang sampai PMF kini berupa rumus.':['Sub-basin hydrographs, Muskingum routing, and discharges for all return periods up to the PMF are now formulas.','各子流域过程线、马斯京根演算以及直至 PMF 的所有重现期流量现均为公式。','各小流域のハイドログラフ、マスキンガム追跡、PMF までの全再現期間の流量が数式になりました。'],
 'Ekspor cukup Excel berumus':['Export is now Excel with formulas only','仅导出含公式的 Excel','出力は数式付き Excel のみに'],
 'Tombol CSV dan Excel tanpa rumus dihapus; isi tabel tetap bisa disalin lewat tombol Data.':['The CSV and formula-free Excel buttons are removed; table contents can still be copied with the Data button.','已移除 CSV 和无公式 Excel 按钮；表格内容仍可用“数据”按钮复制。','CSV と数式なし Excel のボタンを削除しました。表の内容は「データ」ボタンでコピーできます。'],
 'Excel diuji sebelum diunduh':['Excel tested before download','Excel 下载前先检验','ダウンロード前に Excel を検査'],
