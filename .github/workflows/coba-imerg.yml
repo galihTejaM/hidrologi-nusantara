@@ -12,14 +12,34 @@ jobs:
       TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
     steps:
       - run: |
-          [ -n "$TOKEN" ] || { echo "TOKEN KOSONG"; exit 0; }
           echo "MULAI UJI"
-          G=https://api.giovanni.earthdata.nasa.gov/timeseries
-          ambil(){ echo "=== $1 $2 $3"; curl -sS -m 90 -g -G "$G" -H "Authorization: Bearer $TOKEN" --data-urlencode "data=$1" --data-urlencode "location=$2" --data-urlencode "time=$3" -D h.txt -o b.txt -w '%{http_code} %{time_total}s %{size_download}B\n' || true; grep -i '^content-type' h.txt; head -c 900 b.txt; echo; echo ...; tail -n 2 b.txt | head -c 300; echo; wc -l < b.txt; }
-          L="[-3.45,126.65]"
-          ambil GPM_3IMERGHH_07_precipitation "$L" "2012-07-26T15:00:00/2012-07-29T14:59:59"
-          ambil GPM_3IMERGHHL_07_precipitation "$L" "2026-06-01T00:00:00/2026-06-03T23:59:59"
-          ambil GPM_3IMERGHHL_07_precipitation "$L" "2026-12-18T00:00:00/2026-12-22T23:59:59"
-          ambil GPM_3IMERGHH_07_precipitation "$L" "2025-09-28T00:00:00/2025-10-04T23:59:59"
-          ambil GPM_3IMERGHH_08_precipitation "$L" "2012-07-27T00:00:00/2012-07-27T23:59:59"
-          ambil GPM_3IMERGDF_07_precipitation "$L" "2012-07-25T00:00:00/2012-07-30T00:00:00"
+          python3 - <<'P'
+          import os,re,json,base64,time,urllib.request,urllib.parse,urllib.error
+          raw=os.environ['TOKEN'];t=raw.strip();print('spasi/baris tepi',raw!=t,'awalan Bearer',t.lower().startswith('bearer'),'bagian',t.count('.')+1,'huruf aneh',bool(re.search(r'[^A-Za-z0-9._-]',t)))
+          t=re.sub(r'(?i)^bearer\s+','',t)
+          try:
+              d=json.loads(base64.urlsafe_b64decode(t.split('.')[1]+'=='));print('kunci isi',sorted(d),'jenis',d.get('type'),'iss',d.get('iss'),'dibuat',time.strftime('%F %T',time.gmtime(d['iat'])),'kedaluwarsa',time.strftime('%F',time.gmtime(d['exp'])))
+          except Exception as e: print('bukan JWT',type(e).__name__)
+          def ambil(nama,url,h={},n=700):
+              t0=time.time()
+              try:
+                  r=urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'curl/8.5',**h}),timeout=80);k,b=r.status,r.read();u=r.geturl()
+              except urllib.error.HTTPError as e: k,b,u=e.code,e.read(),e.geturl()
+              except Exception as e: print('##',nama,type(e).__name__,str(e)[:200]);return b''
+              x=b[:n].decode('utf8','replace').replace(t,'***');print('##',nama,k,round(time.time()-t0,2),'dtk',len(b),'B',u.split('?')[0][:120]);print(x);return b
+          B={'Authorization':'Bearer '+t};G='https://api.giovanni.earthdata.nasa.gov/'
+          def ts(data,tm): return G+'timeseries?'+urllib.parse.urlencode({'data':data,'location':'[-3.45,126.65]','time':tm})
+          M=ts('M2T1NXSLV_5_12_4_T2M','2020-01-01T00:00:00/2020-01-02T00:00:00');I=ts('GPM_3IMERGHH_07_precipitation','2012-07-27T00:00:00/2012-07-28T00:00:00')
+          ambil('MERRA2 Bearer',M,B);ambil('MERRA2 authorizationtoken',M,{'authorizationtoken':t});ambil('IMERG authorizationtoken',I,{'authorizationtoken':t});ambil('IMERG tanpa token',I)
+          s=ambil('signin Bearer',G+'signin',B,60).decode('utf8','replace').strip().strip('"')
+          if 20<len(s)<4000 and '<' not in s and '{' not in s: ambil('IMERG token signin',I,{'authorizationtoken':s});ambil('MERRA2 token signin',M,{'authorizationtoken':s})
+          c=json.loads(ambil('CMR',"https://cmr.earthdata.nasa.gov/search/granules.json?short_name=GPM_3IMERGHH&version=07&temporal=2012-07-27T00:00:00Z,2012-07-27T00:20:00Z&page_size=1",{},0) or '{}')
+          for g in c.get('feed',{}).get('entry',[]):
+              print(g['title'],g.get('collection_concept_id'))
+              for l in g['links']:
+                  if 'href' in l: print('  ',l.get('rel','')[-12:],l['href'][:220])
+              for l in [x['href'] for x in g['links'] if 'opendap' in x.get('href','')][:1]:
+                  ambil('OPeNDAP dmr',l+'.dmr',B,300)
+                  ce=urllib.parse.quote('/Grid/precipitation[0:1:0][3065:1:3068][863:1:867]',safe='/:')
+                  ambil('OPeNDAP csv',l+'.dap.csv?dap4.ce='+ce,B)
+          P
