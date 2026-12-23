@@ -77,7 +77,8 @@ capacitor.config.json        appId, webDir www, plugin SocialLogin (Google)
 ### Firestore (ringkas)
 `users/{uid}` (profil; `wa` privat) + `users/{uid}/projects/*` (Pekerjaan, dipecah chunk), `tim/{id}` (kerja bersama 2–4 orang,
 giliran edit 5 menit) + `data/isi`, `berkas/*`, `pesan/*`; `undangan/{KODE}`; `publik/{uid}_{id}` + `detail/isi`, `reaksi`, `komentar`;
-`ruang/` (chat umum); `dm/{uidA}_{uidB}`; `profilPublik/{uid}`; `admin/{uid}` (dibuat manual di Console); `blokir/{uid}`.
+`ruang/` (chat umum); `dm/{uidA}_{uidB}`; `profilPublik/{uid}`; `admin/{uid}` (dibuat manual di Console); `blokir/{uid}`; `izin/{uid}` {hari, oleh, at}
+(masa pakai + Pekerjaan baru dari Panel admin; tanpa izin aktif, dokumen `projects` baru ditolak, yang lama tetap bisa diubah).
 
 ### Build dan rilis (`.github/workflows/apk.yml`)
 1. Jalan pada **push ke cabang mana pun**: `npm ci` → pasang SheetJS 0.20.3 dari cdn.sheetjs.com (npm 0.18.5 kena CVE) →
@@ -244,6 +245,9 @@ tabel + interpretasi, akhiri dengan kesimpulan kualitas analisa yang mengikuti h
 - CN hanya diisi di kartu 3.2 Nilai CN. Pilihan tersimpan di `#cnsrc` (`man`/`imp`) dan `#cnuse` (`das`/`sub`); kosong = belum dipilih, hitungan seperti semula. CN per sub-DAS tetap tersimpan lewat isian tersembunyi di kartu Model sub-DAS (`p11|k=CN&sb=n`); isian di kartu 3.2 sengaja tanpa id.
 - Simpan dikunci (`restoring`) sejak pekerjaan terbaca sampai pulih; jangan menaruh `await` sebelum kuncinya dipasang. Isian dari perangkat lain (`terapkan`) menunggu `pulih`. Uji: `uji_ketuk_saat_memuat.js`.
 - Uji simpan-pulihkan: `tools/uji/uji_pilihan_tersimpan.js`; lintas versi = sajikan `www` versi lama (`git archive`) lalu baru di origin sama via `page.route`.
+
+- Izin + Pekerjaan baru (`izin-pekerjaan.js`, `HidroIzin`; dijaga `uji_izin_pekerjaan` dan `uji_aturan_keamanan`): jalan baru untuk membuat pekerjaan wajib memeriksa `HidroIzin.terkunci()` dan ditolak juga di `firestore.rules`.
+  Koleksi baru di bawah `users/{uid}/` harus ditulis satu per satu di rules (tidak ada lagi izin menyeluruh). Uji emulator memberi izin lewat `tools/uji/beri_izin.js`.
 
 **Terjemahan**
 - Teks UI pendek: `T('teks Indonesia')` dengan kamus di `i18n*.js`. Kata "proyek" diganti otomatis menjadi "Pekerjaan" (`ISTILAH` di i18n.js) hanya di tampilan Indonesia.

@@ -45,7 +45,7 @@ const TABS=[0,6,1,2,11,7,3,4,5,8,9,10];
   await c.addInitScript(()=>{localStorage.setItem('hidro-bahasa','id');localStorage.setItem('hidro-kenal','1');localStorage.setItem('hidro-kenal-baru','9999')});
   const pg=await c.newPage();pg.on('pageerror',e=>err.push(e.message));await pg.goto(U);await pg.waitForSelector('#gform',{timeout:20000});
   await pg.click('[data-g="up"]');await pg.fill('#gnm','Uji Desktop');await pg.fill('#gwa','081234567890');await pg.fill('#gem',em);await pg.fill('#gpw','rahasia123');await pg.fill('#gpw2','rahasia123');await pg.click('#gsub');
-  await pg.waitForSelector('[data-g="vcek"]',{timeout:20000});const r=await (await fetch('http://127.0.0.1:9099/emulator/v1/projects/demo-hidro/oobCodes')).json();const o=r.oobCodes.filter(x=>x.email===em&&x.requestType==='VERIFY_EMAIL').pop();await fetch(o.oobLink.replace('localhost','127.0.0.1'));await pg.click('[data-g="vcek"]');
+  await pg.waitForSelector('[data-g="vcek"]',{timeout:20000});const r=await (await fetch('http://127.0.0.1:9099/emulator/v1/projects/demo-hidro/oobCodes')).json();const o=r.oobCodes.filter(x=>x.email===em&&x.requestType==='VERIFY_EMAIL').pop();await fetch(o.oobLink.replace('localhost','127.0.0.1'));await pg.click('[data-g="vcek"]');await require('./beri_izin').beriIzin(em);
   await pg.waitForFunction(()=>!document.documentElement.classList.contains('locked'),null,{timeout:20000});return {c,pg}};
  {const {c,pg}=await masuk(1366,768,'desk'+Date.now()+'@uji.id');
   await pergi(pg,11000);await sleep(200);cek('website lebar: pindah ke Excel/tab lain 11 dtk tidak mengunci',!(await terkunci(pg)));

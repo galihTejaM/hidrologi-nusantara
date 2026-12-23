@@ -181,10 +181,12 @@ async function importTar(file){const ent={};let head=null,o=0;
 
 // ---------- tindakan ----------
 function go(id){sessionStorage.removeItem('hidro-contoh');if(id)localStorage.setItem(CURK,id);else localStorage.removeItem(CURK);location.reload()}
-async function create(meta){const own=window.HidroCloud&&window.HidroCloud.user()?window.HidroCloud.user().uid:undefined;const p=Object.assign({id:uid(),owner:own,created:now(),updated:now(),fields:{},files:{},order:[],tab:0},meta);await pPut(p);go(p.id)}
+// izin + Pekerjaan baru dari admin (izin-pekerjaan.js): true = terkunci, popup sudah ditampilkan
+const izinHabis=()=>!!(window.HidroIzin&&HidroIzin.terkunci()&&(HidroIzin.popup(),true));
+async function create(meta){if(izinHabis())return false;const own=window.HidroCloud&&window.HidroCloud.user()?window.HidroCloud.user().uid:undefined;const p=Object.assign({id:uid(),owner:own,created:now(),updated:now(),fields:{},files:{},order:[],tab:0},meta);await pPut(p);go(p.id)}
 async function updateMeta(id,meta){const p=await pGet(id);if(!p)return;Object.assign(p,meta,{updated:now()});await pPut(p);if(cur&&cur.id===id){Object.assign(cur,meta,{updated:p.updated});bar()}emit(id)}
-async function newP(){if(window.HidroUI&&window.HidroUI.newForm)return window.HidroUI.newForm();const name=prompt2(T('Nama proyek baru (misalnya nama DAS atau kegiatan):'),'');if(!name)return;const own=window.HidroCloud&&window.HidroCloud.user()?window.HidroCloud.user().uid:undefined;const p={id:uid(),owner:own,name:name.trim(),desc:'',created:now(),updated:now(),fields:{},files:{},order:[],tab:0};await pPut(p);go(p.id)}
-async function saveAs(){const name=prompt2(T('Simpan isian saat ini sebagai proyek:'),cur?cur.name+' ('+T('salinan')+')':'');if(!name)return;const id=uid(),p={id,owner:window.HidroCloud&&window.HidroCloud.user()?window.HidroCloud.user().uid:undefined,name:name.trim(),desc:'',created:now(),updated:now(),fields:snapshot(),files:{},order:[],tab:0};
+async function newP(){if(izinHabis())return;if(window.HidroUI&&window.HidroUI.newForm)return window.HidroUI.newForm();const name=prompt2(T('Nama proyek baru (misalnya nama DAS atau kegiatan):'),'');if(!name)return;const own=window.HidroCloud&&window.HidroCloud.user()?window.HidroCloud.user().uid:undefined;const p={id:uid(),owner:own,name:name.trim(),desc:'',created:now(),updated:now(),fields:{},files:{},order:[],tab:0};await pPut(p);go(p.id)}
+async function saveAs(){if(izinHabis())return;const name=prompt2(T('Simpan isian saat ini sebagai proyek:'),cur?cur.name+' ('+T('salinan')+')':'');if(!name)return;const id=uid(),p={id,owner:window.HidroCloud&&window.HidroCloud.user()?window.HidroCloud.user().uid:undefined,name:name.trim(),desc:'',created:now(),updated:now(),fields:snapshot(),files:{},order:[],tab:0};
  if(cur){for(const k of (cur.order||[])){const r=await fGet(cur.id+'|'+k);if(r)await fPut({k:id+'|'+k,files:r.files})}p.order=(cur.order||[]).slice();p.files=Object.assign({},cur.files)}
  await pPut(p);cur=p;localStorage.setItem(CURK,id);bar();status(T('Tersimpan sebagai proyek baru'));emit(id)}
 function prompt2(msg,def){const v=window.prompt(msg,def);return v&&v.trim()?v.trim():null}
@@ -209,7 +211,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.c
   if(a.pj==='del'&&cur)return hapusDlg(cur.id);
   if(a.pjd)return hapusDlg(a.pjd);
  }catch(err){alert(T('Gagal: {e}',{e:err.message}))}});
-document.addEventListener('change',async e=>{if(e.target.id!=='pjimp'||!e.target.files[0])return;try{const id=await importP(e.target.files[0]);go(id)}catch(err){alert(T('Gagal impor: {e}',{e:err.message}))}});
+document.addEventListener('change',async e=>{if(e.target.id!=='pjimp'||!e.target.files[0])return;if(izinHabis()){e.target.value='';return}try{const id=await importP(e.target.files[0]);go(id)}catch(err){alert(T('Gagal impor: {e}',{e:err.message}))}});
 
 // ---------- mulai ----------
 // ---------- hapus proyek (permanen, dengan verifikasi ketik HAPUS) ----------

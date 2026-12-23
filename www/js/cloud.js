@@ -45,9 +45,16 @@ function cekVer(v){if(!v||!SAYA.b||!(+v.b>SAYA.b)||+v.b<=verDiberi)return;verDib
 // Pekerjaan bersama (p.tim) disimpan di tim/{id}/data/isi dan tim/{id}/berkas; diatur bersama.js.
 async function push(id){const p=await P.get(id);if(!p||!user||(p.owner&&p.owner!==user.uid))return;
  if(p.tim){if(window.HidroBersama)await HidroBersama.push(p);return}
- return pushKe(p,pref()+'/'+id,pref()+'/'+id+'/chunks',p.diskusi?{diskusi:p.diskusi}:null)}
-async function pushKe(p,docPath,chPath,extra){const id=p.id;
- const ref=doc(db,docPath),old=await getDoc(ref),oldF=old.exists()?(old.data().fileSig||{}):{};
+ try{await pushKe(p,pref()+'/'+id,pref()+'/'+id+'/chunks',p.diskusi?{diskusi:p.diskusi}:null);tahan.delete(id)}
+ catch(e){if(!(e&&e.code==='permission-denied'&&e.baru))throw e;tahan.add(id);return false}}
+// Pekerjaan baru yang ditolak server karena izin + Pekerjaan baru tidak aktif: tetap di perangkat ini dan tidak menghambat
+// sinkron pekerjaan lain; dikirim ulang begitu admin memberi masa pakai.
+const tahan=new Set(),TAHAN=()=>T('{n} pekerjaan baru hanya tersimpan di HP ini. Minta izin admin agar masuk ke cloud.',{n:tahan.size});
+document.addEventListener('hidro-izin',()=>{if(tahan.size&&window.HidroIzin&&!HidroIzin.terkunci())[...tahan].forEach(queuePush)});
+async function pushKe(p,docPath,chPath,extra){const old=await getDoc(doc(db,docPath));
+ try{return await tulisKe(p,docPath,chPath,extra,old)}catch(e){if(e&&!old.exists())e.baru=true;throw e}}
+async function tulisKe(p,docPath,chPath,extra,old){const id=p.id;
+ const ref=doc(db,docPath),oldF=old.exists()?(old.data().fileSig||{}):{};
  const sig={},batch=[];let besar=0;
  for(const k of (p.order||[])){const r=await P.fileGet(id+'|'+k);if(!r)continue;
   const s=r.files.map(f=>f.name+':'+(f.blob.size||0)+':'+(f.last||0)).join('|');sig[k]=s;if(oldF[k]===s)continue;
@@ -70,7 +77,7 @@ async function pushKe(p,docPath,chPath,extra){const id=p.id;
 function kabarLain(){const m=T('Isian diperbarui dari perangkat lain');if(P.kabar)P.kabar(m);say(m)}
 function queuePush(id){if(!user||menghapus)return;pend.add(id);clearTimeout(tPush);if(navigator.onLine===false){setTimeout(()=>say(T('Tersimpan di HP · dikirim ke cloud saat ada internet')),50);return}tPush=setTimeout(flush,2500)}
 async function flush(){if(!user||busy||menghapus||!pend.size)return;busy=true;const ids=[...pend];pend.clear();
- try{for(const id of ids)await push(id);say(T('Tersinkron ke cloud {t}',{t:new Date().toLocaleTimeString(L(),{hour:'2-digit',minute:'2-digit'})}))}
+ try{for(const id of ids)await push(id);say(tahan.size?TAHAN():T('Tersinkron ke cloud {t}',{t:new Date().toLocaleTimeString(L(),{hour:'2-digit',minute:'2-digit'})}))}
  catch(e){ids.forEach(i=>pend.add(i));say(T('Sinkron cloud gagal (akan dicoba lagi): {e}',{e:e.code||e.message}))}
  finally{busy=false;render()}}
 
@@ -117,15 +124,15 @@ async function syncAll(){if(!user)return;busy=true;say(T('Menyinkronkan proyek d
   let tim={turun:0};if(window.HidroBersama)try{tim=await HidroBersama.sync()}catch(e){console.warn('sinkron tim',e)}
   const local={};for(const p of await P.list()){if(p.tim)continue;if(gone.has(p.id)&&(!p.owner||p.owner===user.uid)){await P.del(p.id);continue}local[p.id]=p}let up=0,down=tim.turun||0;
   for(const id of Object.keys(remote)){const r=remote[id],l=local[id];if(window.HidroBersama&&HidroBersama.adalahTim(id))continue;if(!l||String(r.updated)>String(l.updated)){await pull(id,r);down++}}
-  for(const id of Object.keys(local)){const r=remote[id],l=local[id];if(l.owner&&l.owner!==user.uid)continue;if(!l.owner){l.owner=user.uid;await P.put(l)}if(!r||String(l.updated)>String(r.updated)){await push(id);up++}}
-  say(down||up?[down?T('{n} pekerjaan diperbarui dari cloud',{n:down}):'',up?T('{n} pekerjaan dikirim ke cloud',{n:up}):''].filter(Boolean).join(' · '):T('Semua pekerjaan sudah tersinkron'));P.refreshList();
+  for(const id of Object.keys(local)){const r=remote[id],l=local[id];if(l.owner&&l.owner!==user.uid)continue;if(!l.owner){l.owner=user.uid;await P.put(l)}if(!r||String(l.updated)>String(r.updated)){if(await push(id)!==false)up++}}
+  say(tahan.size?TAHAN():down||up?[down?T('{n} pekerjaan diperbarui dari cloud',{n:down}):'',up?T('{n} pekerjaan dikirim ke cloud',{n:up}):''].filter(Boolean).join(' · '):T('Semua pekerjaan sudah tersinkron'));P.refreshList();
   const cur=P.current();if(cur&&remote[cur.id]&&String(remote[cur.id].updated)>String(cur.updated)&&down)P.open(cur.id)}
  catch(e){say(T('Sinkron cloud gagal: {e}',{e:e.code||e.message}))}
  finally{busy=false;render();pantau()}}
 // Hapus permanen: dokumen proyek + potongan berkas dihapus, lalu dicatat di users/{uid}/dihapus/{id}
 // supaya perangkat lain yang masih menyimpan salinan ikut menghapusnya dan tidak mengunggahnya lagi.
 const PEND='hidro-dihapus-tunda',hpPend=()=>{try{return JSON.parse(localStorage.getItem(PEND)||'[]')}catch(_){return[]}},hpSet=a=>localStorage.setItem(PEND,JSON.stringify([...new Set(a)]));
-async function removeRemote(id){if(!user)return true;if(window.HidroBersama&&HidroBersama.adalahTim(id))return HidroBersama.hapus(id);const u=user.uid;pend.delete(id);hpSet(hpPend().concat(u+'/'+id));
+async function removeRemote(id){if(!user)return true;if(window.HidroBersama&&HidroBersama.adalahTim(id))return HidroBersama.hapus(id);const u=user.uid;pend.delete(id);tahan.delete(id);hpSet(hpPend().concat(u+'/'+id));
  try{const cs=await getDocs(collection(db,pref(),id,'chunks'));const ids=[];cs.forEach(d=>ids.push(d.ref));for(let i=0;i<ids.length;i+=400){const b=writeBatch(db);ids.slice(i,i+400).forEach(r=>b.delete(r));await b.commit()}await deleteDoc(doc(db,pref(),id));
   await setDoc(doc(db,`users/${u}/dihapus`,id),{t:serverTimestamp()});hpSet(hpPend().filter(x=>x!==u+'/'+id));return true}
  catch(e){say(T('Hapus di cloud gagal: {e}',{e:e.code||e.message}));return false}}
@@ -415,6 +422,7 @@ async function bersihLokal(uid){for(const p of await P.list())if(p.owner===uid)a
 function bersihJejak(uid){Object.keys(localStorage).filter(k=>k.startsWith('hidro-')&&k.includes(uid)).forEach(k=>localStorage.removeItem(k))}
 async function keluar(m){m=m||(()=>{});if(!user)return null;m(T('Menyimpan perubahan terakhir ke cloud…'));await flush();
  if(pend.size)return T('Masih ada perubahan yang belum terunggah. Periksa internet lalu coba lagi.');
+ if(tahan.size)return T('{n} pekerjaan belum masuk cloud dan akan hilang bila Anda keluar. Minta izin admin, atau ekspor lalu hapus pekerjaan itu.',{n:tahan.size});
  await bersihLokal(user.uid);await gLepas();await signOut(auth);location.reload();return null}
 async function hapusSemua(refs){for(let i=0;i<refs.length;i+=400){const b=writeBatch(db);refs.slice(i,i+400).forEach(r=>b.delete(r));await b.commit()}}
 const refsDari=async q=>{const s=await getDocs(q),r=[];s.forEach(d=>r.push(d.ref));return r};
