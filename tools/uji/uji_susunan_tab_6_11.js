@@ -1,11 +1,11 @@
-// Uji susunan tab 6, 7, 8, 9, dan 11: 11/3/3/3/4 kartu, satu kalimat per kartu, Rincian paling banyak tiga butir, lipatan tidak menutup saat hitung ulang,
+// Uji susunan tab 6, 7, 8, 9, dan 11: 12/3/3/3/4 kartu, satu kalimat per kartu, Rincian paling banyak tiga butir, lipatan tidak menutup saat hitung ulang,
 // hasil tiap kartu tetap, laporan mengikuti nama dan nomor kartu, simpan-pulihkan, pekerjaan kosong, HP 360 px, laptop, kontras, dan 4 bahasa.
 // Siapkan: npx http-server www -p 8790 -s   lalu: node tools/uji/uji_susunan_tab_6_11.js
 const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{gagal++;console.log('  ✗',n,info===undefined?'':JSON.stringify(info).slice(0,900))}};
 const dekat=(a,b,t=0.05)=>Math.abs(a-b)<=t,HP={viewport:{width:360,height:780},isMobile:true,hasTouch:true};
 // data-i bagian → [nomor tab, judul kartu]
-const SUSUN={11:[6,['Kepekaan parameter','Skenario otomatis','Dua pasangan metode','HSS Gama I','Metode hujan efektif','Metode Rasional dan rumus lama','Hasil program lain','Pengaruh tahun tertentu','Selang kepercayaan','Uji statistik lanjutan','Hujan rencana per titik']],
+const SUSUN={11:[6,['Kepekaan parameter','Skenario otomatis','Banjir kejadian nyata','Dua pasangan metode','HSS Gama I','Metode hujan efektif','Metode Rasional dan rumus lama','Hasil program lain','Pengaruh tahun tertentu','Selang kepercayaan','Uji statistik lanjutan','Hujan rencana per titik']],
  8:[7,['Kalibrasi','Frekuensi debit tercatat','Saran HSS']],9:[8,['Penelusuran banjir waduk','Banjir desain dan tinggi jagaan','Keruntuhan bendungan']],
  10:[9,['Evapotranspirasi','Debit andalan','Perkiraan musim']],3:[11,['Naskah artikel','Laporan perhitungan','Excel dan CSV','Isian HEC-HMS']]},TAB=[11,8,9,10,3];
 // kartu lama yang kini menjadi lipatan: [id, bagian, kartu induk]

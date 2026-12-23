@@ -46,7 +46,7 @@ const FLOW=[{p:0,n:1,t:'Data',k:'Masukkan berkas hujan harian dan batas DAS, lal
  {p:5,n:12,t:'Readme',k:'Panduan, rujukan, dan uji acuan aplikasi.'}];
 const FORD={1:['Hujan maksimum tahunan','Pemeriksaan data','Pilihan distribusi','Hujan rencana','Hujan maksimum boleh jadi','Faktor reduksi luas','Kurva IDF'],
  6:['Batas DAS dan sungai','Nilai CN','Parameter DAS','Hujan wilayah','Bobot titik GPM','Ct dan Cp tanpa data debit'],
- 11:['Kepekaan parameter','Skenario otomatis','Dua pasangan metode','HSS Gama I','Metode hujan efektif','Metode Rasional','Hasil program lain','Pengaruh tahun tertentu','Selang kepercayaan','Uji statistik lanjutan','Hujan rencana per titik']};
+ 11:['Kepekaan parameter','Skenario otomatis','Banjir kejadian nyata','Dua pasangan metode','HSS Gama I','Metode hujan efektif','Metode Rasional','Hasil program lain','Pengaruh tahun tertentu','Selang kepercayaan','Uji statistik lanjutan','Hujan rencana per titik']};
 // parameter DAS dan CN tab 5 dibanding hasil tab 3: {das:true|false|null, cn:{v,ok}|null}
 function flowBeda(){const o={das:null,cn:null};
  try{const N=PG.rivers.length?(RIV||rivNet()):null,a=+($('#iA')||{}).value;if(N&&isFinite(N.A)&&a>0)o.das=Math.abs(a-N.A)/N.A<0.005}catch(_){}

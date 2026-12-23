@@ -1,4 +1,4 @@
-// Uji kartu 6.10 Statistik lanjutan (AD, PPCC, L-moment, ML, MGBT), Des 2026.
+// Uji kartu 6.11 Statistik lanjutan (AD, PPCC, L-moment, ML, MGBT), Des 2026.
 // Angka acuan dihitung terpisah dengan Python: lmoments3 1.0.8 (L-moment Hosking), scipy 1.18 (ML: gumbel_r, genextreme,
 // pearson3, lognorm), A² dan PPCC dari rumus langsung, kuantil ω MGBT dari 400.000 sampel normal numpy. Data: contoh Way Apu.
 // Siapkan: python3 -m http.server 8790 -d www   lalu: node tools/uji/uji_statistik_lanjutan.js
@@ -23,7 +23,7 @@ const dekat=(a,b,t)=>Math.abs(a-b)<=t;
  await buka(11);await kartu();
  const L=await pg.evaluate(()=>({h:[...document.querySelectorAll('#p11 h2')].map(h=>[(h.querySelector('.stn')||{}).textContent,(h.dataset.k||'').slice(0,30)]),grp:(document.getElementById('stlbox').closest('.grp')||{}).id}));
  const i10=L.h.find(x=>x[1]==='Uji statistik lanjutan');
- cek('kartu 6.10 Uji statistik lanjutan memuat uji lanjutan, Kolmogorov-Smirnov, dan MLE',i10&&i10[0]==='6.10'&&await pg.evaluate(()=>['stlbox','ksbox','mlebox'].every(i=>document.getElementById(i).closest('#ujlbox'))),L.h);
+ cek('kartu 6.11 Uji statistik lanjutan memuat uji lanjutan, Kolmogorov-Smirnov, dan MLE',i10&&i10[0]==='6.11'&&await pg.evaluate(()=>['stlbox','ksbox','mlebox'].every(i=>document.getElementById(i).closest('#ujlbox'))),L.h);
  const M=await pg.evaluate(()=>{const U=HidroSL.get(),j=R.T.indexOf(100),q=(d,e)=>U.rows.find(r=>r.d===d&&r.e===e).q[j];
   return{gum:[q('gum','mom'),R.gumbel[j]],gev:[q('gev','mom'),pq('gev',j)],p3:[q('p3','mom'),R.p3[j]],lp3:[q('lp3','mom'),R.lp3[j]],ln:[q('ln','mom'),R.logn[j]],ln3:[q('ln3','mom'),R.ln3[j]]}});
  cek('baris Momen = kolom tabel hujan rencana 4.4 (selisih < 0,06 mm, pembulatan tabel)',Object.values(M).every(([a,b])=>dekat(a,b,0.06)),M);
@@ -85,7 +85,7 @@ const dekat=(a,b,t)=>Math.abs(a-b)<=t;
  cek('jurnal: tabel 18 kombinasi × 8 kolom',J.t&&J.t[0]===18&&J.t[1]===8,J.t);
  cek('jurnal: paragraf AD/PPCC dan MGBT',/diuji dengan Anderson-Darling/.test(J.p)&&/MGBT .*tidak menemukan pencilan bawah/.test(J.p),J.p.slice(-600));
  cek('jurnal: rujukan Stephens, Filliben, Vogel, Stute, Cohn, England (Bulletin 17C)',['Stephens','Filliben','Vogel','Stute','Cohn','Bulletin 17C'].every(k=>J.refs.includes(k)));
- cek('laporan lengkap: tabel kartu 6.10 ikut (kombinasi dan MGBT)',J.capL.length>=2,J.capL);
+ cek('laporan lengkap: tabel kartu 6.11 ikut (kombinasi dan MGBT)',J.capL.length>=2,J.capL);
  cek('menyusun laporan tidak mengubah angka hasil',a0===await angka());
 
  console.log('8. Excel: lembar Pemeriksaan bagian F');
@@ -117,7 +117,7 @@ print(json.dumps({'d':d,'ly':ly,'m':ws.cell(m,2).value,'w1':ws.cell(w,5).value})
   const s=await T.pg.evaluate(()=>{const b=document.getElementById('stlbox');if(b.classList.contains('min'))b.querySelector('.ccb').click();b.querySelectorAll('details').forEach(d=>d.open=true);
    const ID=/\b(dan|yang|tidak|dengan|pencilan|metode|sebaran|taksiran|layak|bawah|lolos|kombinasi|dipakai|sampel|rumus|Rincian|Distribusi|Penaksiran|Tahun|Hasil|dipilih|Bukan|Momen)\b/i,o=[];
    const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement.closest('.notr'))continue;const t=n.nodeValue.trim();if(ID.test(t))o.push(t)}return{o,num:document.querySelector('#ujlbox h2 .stn').textContent}});
-  cek(lang.toUpperCase()+': kartu 6.10 tanpa sisa teks Indonesia',s.o.length===0&&s.num==='6.10',s);await T.c.close();if(T.err.length)err.push(...T.err)}
+  cek(lang.toUpperCase()+': kartu 6.11 tanpa sisa teks Indonesia',s.o.length===0&&s.num==='6.11',s);await T.c.close();if(T.err.length)err.push(...T.err)}
 
  cek('tidak ada galat halaman',err.length===0,err);
  console.log(`\nHasil: ${ok} lolos, ${gagal} gagal${lewat?', '+lewat+' dilewati':''}`);await br.close();process.exit(gagal?1:0)})();
