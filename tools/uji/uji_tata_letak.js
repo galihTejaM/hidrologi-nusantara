@@ -43,15 +43,15 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  const mk=await pg.evaluate(()=>{const U=udTests(R.am,R.years),r=U.rows.find(r=>/Mann-Kendall/.test(r.u)),T=HidroSajian.senMK(R.years,R.am);return{a:Math.abs(T.Z),b:r.v}});
  cek('Z Mann-Kendall di 4.1 diambil dari uji konsistensi (satu rumus)',Math.abs(mk.a-mk.b)<1e-12,mk);
 
- console.log('4. Tab 5: enam kartu; tab 6 Analisis lanjutan');
+ console.log('4. Tab 5: lima kartu; tab 6 Analisis lanjutan');
  await buka(2);const J5=await judul(2);
- cek('tab 5: enam kartu, hujan jam-jaman → parameter → hasil → semua kala ulang → cek kewajaran → banjir kejadian nyata',J5.length===6&&urut(J5,['Hujan jam-jaman','Parameter hidrograf','Hasil hidrograf','Debit semua kala ulang dan PMF','Cek kewajaran','Banjir kejadian nyata']),J5);
+ cek('tab 5: lima kartu, hujan jam-jaman → parameter → hasil → semua kala ulang → cek kewajaran',J5.length===5&&urut(J5,['Hujan jam-jaman','Parameter hidrograf','Hasil hidrograf','Debit semua kala ulang dan PMF','Cek kewajaran']),J5);
  const lip=await pg.evaluate(()=>['jjbox tdbox','jjbox tpbox','jjbox hyout','parbox tcout','parbox ctbox','cwbox ckbox','cwbox crbox','p11 pmbox','p11 kpbox','p11 pbbox','p11 cibox','p11 ksbox','p9 krbox','p3 hmsbox'].filter(x=>{const [a,b]=x.split(' ');return !document.querySelector(`#${a} #${b}`)}));cek('rincian ada di lipatan kartunya; kartu pembanding di tab 6, keruntuhan di tab 8, HEC-HMS di tab 11',!lip.length,lip);
  const nav=await pg.evaluate(()=>[...document.querySelectorAll('#nv button')].map(b=>b.textContent.trim()));
  cek('menu: 6. Analisis lanjutan sesudah 5. Hidrograf, langkah sesudahnya bergeser (7 Kalibrasi … 12 Readme)',nav[4]==='5. Hidrograf banjir'&&nav[5]==='6. Analisis lanjutan'&&nav[6]==='7. Kalibrasi & validasi'&&nav[11]==='12. Readme',nav);
  const lj=await pg.evaluate(()=>(document.querySelector('#fakhir .fnx')||{}).textContent||'');cek('tombol lanjut di tab 5 menuju 6. Analisis lanjutan',/6\. Analisis lanjutan/.test(lj),lj);
  await buka(11);const J6=await judul(11);
- cek('tab 6: sebelas kartu, hidrograf dulu lalu hujan rencana',J6.length===11&&urut(J6,['Kepekaan parameter','Skenario otomatis','Dua pasangan metode','HSS Gama I','Metode hujan efektif','Metode Rasional dan rumus lama','Hasil program lain','Pengaruh tahun tertentu','Selang kepercayaan','Uji statistik lanjutan','Hujan rencana per titik'])&&J6[0].startsWith('6.1'),J6);
+ cek('tab 6: dua belas kartu, hidrograf dulu lalu hujan rencana',J6.length===12&&urut(J6,['Kepekaan parameter','Skenario otomatis','Banjir kejadian nyata','Dua pasangan metode','HSS Gama I','Metode hujan efektif','Metode Rasional dan rumus lama','Hasil program lain','Pengaruh tahun tertentu','Selang kepercayaan','Uji statistik lanjutan','Hujan rencana per titik'])&&J6[0].startsWith('6.1'),J6);
  const sisa=await pg.evaluate(()=>['snbox','gamabox','khbox','rsbox','ptbox','cdfbox'].filter(id=>{const e=document.getElementById(id);return !e||!e.closest('#p11')}));cek('6 kartu ada di tab 6 dan tidak tersisa di tab 4/5; tabel sub-DAS ada di Parameter DAS (tab 3)',!sisa.length&&await pg.evaluate(()=>!!document.querySelector('#p6 #dasbox #sbbox')),sisa);
  const cd=await pg.evaluate(async()=>{const s=document.getElementById('mrM'),v=s.value,o=[...s.options].map(x=>x.value).find(x=>x!==v);s.value=o;s.dispatchEvent(new Event('change',{bubbles:true}));await new Promise(r=>setTimeout(r,500));const m=CDF.meth,h=document.getElementById('cdfm').value;s.value=v;s.dispatchEvent(new Event('change',{bubbles:true}));await new Promise(r=>setTimeout(r,500));return{o,m,h,in:!!document.querySelector('#p11 #cdfbox')}});
  cek('kartu GPM vs stasiun di tab 6 mengikuti metode di tab 4',cd.m===cd.o&&cd.h===cd.o&&cd.in,cd);

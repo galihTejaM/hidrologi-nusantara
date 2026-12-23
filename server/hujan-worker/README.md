@@ -1,6 +1,6 @@
 # Server hujan GPM IMERG 30 menit
 
-Perantara antara aplikasi dan layanan deret waktu NASA Giovanni, dipakai kartu Banjir kejadian nyata (tab 5).
+Perantara antara aplikasi dan layanan deret waktu NASA Giovanni, dipakai kartu Banjir kejadian nyata (tab 6).
 
 Pemasangan lewat `.github/workflows/hujan-worker.yml`. Rahasia GitHub yang diperlukan:
 

@@ -1,7 +1,7 @@
 // Terjemahan: layar pengenalan aplikasi dan daftar fitur (fitur.js). Kunci = teks Indonesia asli.
 (function(){if(!window.HidroI18n||!HidroI18n.add)return;HidroI18n.add({
 'Banjir kejadian nyata':['Observed flood events','实际洪水事件','実際の洪水イベント'],
-'Hidrograf dari hujan yang benar-benar terjadi, paling banyak empat kejadian, di akhir tab 5.':['Hydrographs from rainfall that actually occurred, up to four events, at the end of tab 5.','根据实际发生的降雨计算过程线，最多四个事件，位于第 5 步末尾。','実際に降った雨からハイドログラフを計算。最大 4 イベント、タブ 5 の最後にあります。'],
+'Hidrograf dari hujan yang benar-benar terjadi, diambil otomatis dari GPM IMERG, di tab 6.':['Hydrographs from rainfall that actually occurred, fetched automatically from GPM IMERG, in tab 6.','根据实际发生的降雨计算过程线，降雨自动取自 GPM IMERG，位于第 6 步。','実際に降った雨からハイドログラフを計算。雨量は GPM IMERG から自動取得、タブ 6 にあります。'],
 'Hapus kejadian ini?':['Delete this event?','删除此事件？','このイベントを削除しますか？'],
 'Ngobrol bebas dengan semua pengguna. Tekan tahan 2 detik pada pesan untuk melihat profil atau pesan pribadi.':['Chat freely with all users. Press and hold a message for 2 seconds to view the profile or send a private message.','与所有用户自由聊天。长按消息 2 秒可查看资料或发送私信。','すべてのユーザーと自由にチャット。メッセージを 2 秒長押しでプロフィール表示や個人メッセージ。'],
 'Ct dan Cp tanpa data terukur (GIUH)':['Ct and Cp without gauged data (GIUH)','无实测资料的 Ct 和 Cp（GIUH）','観測データなしの Ct と Cp（GIUH）'],

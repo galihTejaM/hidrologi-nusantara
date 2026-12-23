@@ -46,8 +46,8 @@ function gaRef(i,D,K,psi,dth){const pd=psi*dth;if(i<=K)return i*D;const tp=K*pd/
 
  console.log('4. Kartu di tab 6');
  const ui=await pg.evaluate(()=>{const ids=[...document.querySelectorAll('#p2 .card[id]')].map(e=>e.id);return{ids,h:document.querySelector('#pmbox h2').textContent,before:document.getElementById('pmbox').previousElementSibling.id}});
- cek('kartu ada di tab 6 sesudah Skenario otomatis, tidak lagi di tab 5',ui.before==='skbox'&&!ui.ids.includes('pmbox'),ui);
- cek('judul bernomor 6.3',/^6\.3Dua pasangan metode/.test(ui.h),ui.h);
+ cek('kartu ada di tab 6 sesudah Banjir kejadian nyata, tidak lagi di tab 5',ui.before==='bkbox'&&!ui.ids.includes('pmbox'),ui);
+ cek('judul bernomor 6.4',/^6\.4Dua pasangan metode/.test(ui.h),ui.h);
  const q0=await pg.evaluate(()=>HidroPasangan.hitung().rows[1].Q2);
  await pg.evaluate(()=>{const e=document.getElementById('pmse');e.value='0.9';e.dispatchEvent(new Event('change',{bubbles:true}))});await sleep(500);
  const q1=await pg.evaluate(()=>({q:HidroPasangan.hitung().rows[1].Q2,v:document.getElementById('pmse').value,mS:LAST.mS}));

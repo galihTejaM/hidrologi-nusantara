@@ -1,4 +1,4 @@
-// ===== Kartu Banjir kejadian nyata (tab 5) =====
+// ===== Kartu Banjir kejadian nyata (tab 6, sesudah Skenario otomatis; urutan di FORD, kartu-ringkas.js) =====
 // Tampilan untuk mesin banjir-kejadian.js. Hanya membaca hasil tab 5 (LAST); isian dan hasil banjir rencana tidak diubah.
 // Kejadian (paling banyak 4) beserta hujannya disimpan di #bkdata (JSON) sehingga tetap terbuka tanpa internet.
 // Dihitung saat kartu dibuka. Kelas norc: tidak masuk laporan Word/PDF.
@@ -49,10 +49,11 @@ function hitungSemua(L,k){const bias=$('bkbias').checked&&biasSiap(),tanah=$('bk
 const JP=['','satu','dua','tiga','empat'];
 function kalimat(H){const b=H.length>1&&K.berlawanan(H);if(b)return `<b><span>Hujan kejadian ${HURUF[b.i]} lebih sedikit ${g(b.dP,0)}% daripada kejadian ${HURUF[b.j]}, tetapi puncaknya lebih tinggi ${g(b.dQ,0)}%.</span></b> <span>Debit puncak ditentukan oleh lebatnya hujan, tidak hanya jumlahnya.</span>`;
  const i=H.reduce((a,x,j)=>x.qp>H[a].qp?j:a,0),x=H[i],n=x.pk.length;return `<b><span>Debit puncak ${H.length>1?'terbesar terjadi pada':'kejadian'} ${H.length>1?'kejadian ':''}${HURUF[i]}: ${g(x.qp)} m³/s.</span></b> <span>${n>1?`Hidrografnya berpuncak ${JP[n]||'banyak'} karena hujannya turun dalam beberapa kelompok.`:'Hidrografnya berpuncak satu.'}</span>`}
-function grafik(x){const e=x.e,n0=x.P.length,am=Math.min(...x.q)+.01*(x.qp-Math.min(...x.q));let n=x.q.length-1;while(n>n0&&x.q[n]<=am)n--;n=Math.min(n+2,x.q.length);const t=[...Array(n).keys()],P=t.map(i=>x.P[i]||0),ls=n>144?48:n>60?24:n>30?12:6;
+const NH={S:'SCS',N:'Snyder',I:'ITB',K:'Nakayasu'};
+function grafik(x,k){const e=x.e,n0=x.P.length,am=Math.min(...x.q)+.01*(x.qp-Math.min(...x.q));let n=x.q.length-1;while(n>n0&&x.q[n]<=am)n--;n=Math.min(n+2,x.q.length);const t=[...Array(n).keys()],P=t.map(i=>x.P[i]||0),ls=n>144?48:n>60?24:n>30?12:6;
  const lab=i=>{const d=new Date(K.tgl(e.m)+i*36e5),h=d.getUTCHours();return h?String(h).padStart(2,'0')+'.00':d.getUTCDate()+'/'+(d.getUTCMonth()+1)},tip=i=>jamKe(e,i);
  return `<h3 class="bkh">Hujan per jam</h3>`+chart({t:'Hujan per jam kejadian nyata',k:'bkhujan',mode:'lin',xl:'Tanggal dan jam',yl:'Hujan (mm/jam)',x:t,xst:ls,xtl:lab,xf:tip,xp:'',u:' mm',nolog:1,s:[{type:'line',c:'c1',n:'Hujan rata-rata DAS',y:P,area:1}]})
- +`<h3 class="bkh">Debit banjir</h3>`+chart({t:'Hidrograf kejadian nyata',k:'bkdebit',mode:'lin',xl:'Tanggal dan jam',yl:'Debit Q (m³/s)',x:t,xst:ls,xtl:lab,xf:tip,xp:'',u:' m³/s',s:[{type:'line',c:'c2',n:'Debit banjir',y:x.q.slice(0,n),smooth:1,area:1,pk:1}]})}
+ +`<h3 class="bkh"><span>Debit banjir</span> <span class="notr">· HSS ${NH[k]||k}</span></h3>`+chart({t:'Hidrograf kejadian nyata',k:'bkdebit',mode:'lin',xl:'Tanggal dan jam',yl:'Debit Q (m³/s)',x:t,xst:ls,xtl:lab,xf:tip,xp:'',u:' m³/s',s:[{type:'line',c:'c2',n:'Debit banjir',y:x.q.slice(0,n),smooth:1,area:1,pk:1}]})}
 const batang=H=>`<div class="bk2"><div><h3 class="bkh">Jumlah hujan (mm)</h3>${chart({t:'Jumlah hujan tiap kejadian',k:'bktp',x:H.map((_,i)=>HURUF[i]),yl:'Hujan (mm)',xp:'',u:' mm',nolog:1,s:[{type:'bar',c:'c1',n:'Jumlah hujan',y:H.map(x=>x.hujan),lab:1,d:0}]})}</div>
  <div><h3 class="bkh">Debit puncak (m³/s)</h3>${chart({t:'Debit puncak tiap kejadian',k:'bktq',x:H.map((_,i)=>HURUF[i]),yl:'Debit Q (m³/s)',xp:'',u:' m³/s',nolog:1,s:[{type:'bar',c:'c2',n:'Debit puncak',y:H.map(x=>x.qp),lab:1,d:0}]})}</div></div>`;
 const SRC_={final:'GPM IMERG Final',late:'GPM IMERG Late',berkas:'Berkas'};
@@ -63,7 +64,7 @@ function hasil(L,k){if(!D.e.length)return '<div class="nt mt">Belum ada kejadian
  ${H.length>1?`<div class="bkpil" role="group" aria-label="Pilih kejadian">${H.map((y,i)=>`<button type="button" class="btn" data-bkpil="${i}" aria-pressed="${i===p}"><span>Kejadian ${HURUF[i]}</span></button>`).join('')}</div>`:''}
  <h3 class="bkh"><span>Kejadian ${HURUF[p]}</span> <span class="notr">· ${rentang(x.e)}</span></h3>
  <div class="k"><div class="kmx"><b>${g(x.qp)} m³/s</b><span>debit puncak</span></div><div><b class="notr">${jamKe(x.e,x.tp)}</b><span>waktu puncak</span></div><div><b>${g(x.hujan,0)} mm</b><span>jumlah hujan</span></div><div><b>${g(x.lebat)} mm/jam</b><span>hujan terlebat</span></div></div>
- ${grafik(x)}${H.length>1?batang(H):''}
+ ${grafik(x,k)}${H.length>1?batang(H):''}
  <div class="sc mt" data-tc="1"><table class="bktb"><tr><th style="text-align:left">Kejadian</th><th>Tanggal</th><th>Hujan (mm)</th><th>Hujan terlebat (mm/jam)</th><th>Hujan efektif (mm)</th><th>Debit puncak (m³/s)</th><th>Volume (juta m³)</th><th>Sumber hujan</th><th></th></tr>
  ${H.map((y,i)=>`<tr><td style="text-align:left">${HURUF[i]}</td><td class="notr">${rentang(y.e)}</td><td>${g(y.hujan)}</td><td>${g(y.lebat)}</td><td>${g(y.Pe)}</td><td><b>${g(y.qp)}</b></td><td>${g(y.vol,2)}</td><td>${SRC_[y.e.src]||'-'}</td><td><button type="button" class="btn" data-bkdel="${i}" aria-label="Hapus kejadian ${HURUF[i]}">Hapus</button></td></tr>`).join('')}</table></div>
  ${hil.length?`<div class="w mt">${hil.join(' ')}</div>`:''}${late?'<div class="nt mt">GPM IMERG Late adalah versi cepat yang belum disesuaikan dengan stasiun hujan; angkanya dapat berubah pada versi Final.</div>':''}
@@ -72,7 +73,7 @@ function hasil(L,k){if(!D.e.length)return '<div class="nt mt">Belum ada kejadian
  ${rinci('<b>Cara:</b> hujan per jam dikurangi resapan (SCS-CN), lalu diubah menjadi debit dengan HSS, model sub-DAS, dan aliran dasar yang sama dengan hidrograf banjir rencana.','<b>Batas:</b> hujan 30 menit dijumlahkan per jam; metode SCS-CN tidak memulihkan daya resap tanah selama jeda kering, jadi pisahkan hujan yang berjarak beberapa hari.','<b>Rujukan:</b> NRCS NEH-630 bab 10 dan 16; Huffman dkk. (2023), IMERG V07. Hujan IMERG per jam di Indonesia berkorelasi rendah dengan pos hujan (0,03–0,28; Ramadhan dkk., 2022), jadi jam puncaknya adalah perkiraan.')}`}
 const tampak=()=>{const b=$('bkbox'),p=b&&b.closest('section');return !!(p&&!p.classList.contains('hid')&&!b.closest('.min'))};
 const kunci=L=>JSON.stringify([HidroHss.utama(),$('bkah').value,$('bkbias').checked,D.pil,BC.meth,AWm]);
-function segarkan(){const b=$('bkbox'),e=$('bkres');if(!b||!e)return;const nl=D.e.length?D.e.length+' kejadian':'belum ada kejadian';if(b.dataset.nilai!==nl){b.dataset.nilai=nl;if(b.classList.contains('min')&&typeof ccApply==='function')ccApply(2)}
+function segarkan(){const b=$('bkbox'),e=$('bkres');if(!b||!e)return;const nl=D.e.length?D.e.length+' kejadian':'belum ada kejadian';if(b.dataset.nilai!==nl){b.dataset.nilai=nl;if(b.classList.contains('min')&&typeof ccApply==='function')ccApply(11)}
  if(!tampak()){if(digambar){digambar=null;e.innerHTML=''}return}
  isian();const L=L5(),s=kunci(L);if(digambar&&digambar.L===L&&digambar.s===s&&digambar.e===D.e.length&&digambar.CF===CF)return;digambar={L,s,e:D.e.length,CF};
  try{e.innerHTML=hasil(L,HidroHss.utama())}catch(err){console.error(err);e.innerHTML='<div class="er mt">Hitungan gagal. Periksa isian.</div>'}}
@@ -81,7 +82,7 @@ let tm=0;const nanti=()=>{if(!tm)tm=setTimeout(()=>{tm=0;segarkan()},120)};
 function baca(){let o=null;try{o=JSON.parse($('bkdata').value||'null')}catch(_){}
  const e=(o&&Array.isArray(o.e)?o.e:[]).filter(x=>x&&!K.periksa(x.m,x.s)&&NZ[x.z]&&x.p&&typeof x.p==='object'&&Object.values(x.p).length&&Object.values(x.p).every(Array.isArray)).slice(0,K.MAKS);
  D={v:1,pil:o&&o.pil>=0&&o.pil<e.length?o.pil|0:0,e};digambar=null;nanti()}
-(function pasang(){const p2=$('p2'),o=$('out');if(!p2||!o||$('bkbox'))return;const c=document.createElement('div');c.className='card norc';c.id='bkbox';c.innerHTML=kerangka();($('cwbox')||p2.lastElementChild).after(c);
+(function pasang(){const p=$('p11'),o=$('out');if(!p||!o||$('bkbox'))return;const c=document.createElement('div');c.className='card norc';c.id='bkbox';c.innerHTML=kerangka();p.appendChild(c);if(typeof flowFix==='function')flowFix(11);
  c.addEventListener('input',e=>e.stopPropagation());// isian kartu ini tidak perlu menghitung ulang banjir rencana
  c.addEventListener('change',e=>{const id=e.target.id;if(id==='bkdata'){if(e.isTrusted||e.target.value!==JSON.stringify(D))baca()}else{if(id==='bkm'&&$('bkm').value&&(!$('bks').value||$('bks').value<$('bkm').value))$('bks').value=$('bkm').value;if(/^bk(src|m|s)$/.test(id))kabar('');nanti()}});
  c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;

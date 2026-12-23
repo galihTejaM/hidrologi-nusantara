@@ -1,4 +1,4 @@
-// Uji susunan tab 4 dan 5: 7 dan 6 kartu, satu kalimat per kartu, Rincian paling banyak tiga butir, kartu pembanding pindah ke tab 6, 8, dan 11,
+// Uji susunan tab 4 dan 5: 7 dan 5 kartu, satu kalimat per kartu, Rincian paling banyak tiga butir, kartu pembanding pindah ke tab 6, 8, dan 11,
 // angka tetap, lipatan tidak menutup saat hitung ulang, laporan tetap lengkap, kunci simpan kartu yang pindah tetap,
 // pekerjaan kosong, HP 360 px, laptop, kontras tema cerah dan gelap, dan 4 bahasa.
 // Siapkan: npx http-server www -p 8790 -s   lalu: node tools/uji/uji_susunan_tab_4_5.js
@@ -6,7 +6,7 @@ const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout
 let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{gagal++;console.log('  ✗',n,info===undefined?'':JSON.stringify(info).slice(0,900))}};
 const dekat=(a,b,t=0.05)=>Math.abs(a-b)<=t,HP={viewport:{width:360,height:780},isMobile:true,hasTouch:true};
 const SUSUN={1:['Hujan maksimum tahunan','Pemeriksaan data','Pilihan distribusi','Hujan rencana','Hujan maksimum boleh jadi (PMP)','Faktor reduksi luas (ARF)','Kurva IDF'],
- 2:['Hujan jam-jaman','Parameter hidrograf','Hasil hidrograf','Debit semua kala ulang dan PMF','Cek kewajaran','Banjir kejadian nyata']};
+ 2:['Hujan jam-jaman','Parameter hidrograf','Hasil hidrograf','Debit semua kala ulang dan PMF','Cek kewajaran']};
 // kartu lama → tempat barunya: [id, bagian, kartu induk atau kosong]
 const PINDAH=[['tpbox','p2','jjbox'],['tdbox','p2','jjbox'],['hyout','p2','jjbox'],['tcout','p2','parbox'],['ctbox','p2','parbox'],['ckbox','p2','cwbox'],['crbox','p2','cwbox'],['fqbox','p1','hrbox'],['rtb','p1','hrbox'],['iPa','p2','parbox'],
  ['pmbox','p11'],['kpbox','p11'],['pbbox','p11'],['sjthn','p11'],['cibox','p11'],['ksbox','p11'],['mlebox','p11'],['stlbox','p11'],['krbox','p9'],['hmsbox','p3']];

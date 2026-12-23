@@ -42,7 +42,7 @@ window.HidroFitur={
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
  baru:[{id:'2026-12-23p',items:[
-  {i:'wave',t:'Banjir kejadian nyata',p:'Hidrograf dari hujan yang benar-benar terjadi, paling banyak empat kejadian, di akhir tab 5.'}]},
+  {i:'wave',t:'Banjir kejadian nyata',p:'Hidrograf dari hujan yang benar-benar terjadi, diambil otomatis dari GPM IMERG, di tab 6.'}]},
   {id:'2026-12-23o',items:[
   {i:'map',t:'Peta tutupan lahan lebih rinci',p:'Peta di tab 10 digambar dari data 10 m dengan bayangan relief dan warna yang lebih lembut.'}]},
   {id:'2026-12-23n',items:[
