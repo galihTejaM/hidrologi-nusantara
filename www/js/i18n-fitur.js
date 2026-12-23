@@ -12,6 +12,8 @@
 'Tab 3: v dan cara menghitung K dan X kini satu tempat dengan parameter DAS lain. Angka hasil tidak berubah.':['Tab 3: v and the way K and X are set now sit with the other catchment parameters. Results do not change.','第 3 步：v 以及 K、X 的确定方法现与其他流域参数放在一起。结果数值不变。','タブ 3：v と K・X の決め方を他の流域パラメータと同じ場所にまとめました。結果の数値は変わりません。'],
 'Kedap air, Cp, dan jenis tanah cukup diisi sekali':['Enter impervious area, Cp and soil type only once','不透水率、Cp 和土壤类型只需填写一次','不浸透率・Cp・土壌種別の入力は一度だけ'],
 'Kartu pembanding mengikuti kartu utamanya. Pekerjaan lama yang nilainya berbeda tidak diubah; ada tombol Samakan.':['Comparison cards follow their main card. Older projects with different values are not changed; use the Match button.','对比卡片跟随其主卡片。旧项目中不同的数值不会被更改，可使用“一致”按钮。','比較カードは元のカードに従います。値が異なる以前のプロジェクトは変更されず、「合わせる」ボタンで統一できます。'],
+'Lebih cepat dan ringan di HP':['Faster and lighter on phones','手机上更快、更省电','スマホでより速く軽快に'],
+'Membuka pekerjaan dan mengubah isian lebih cepat, dan HP tidak lagi terus bekerja saat aplikasi dibiarkan terbuka.':['Opening a project and changing inputs are faster, and the phone no longer keeps working while the app is left open.','打开项目和修改输入更快，应用保持打开时手机不再持续运算。','プロジェクトを開く操作や入力の変更が速くなり、アプリを開いたままでも端末が動き続けません。'],
 'Pekerjaan kosong benar-benar kosong':['Blank projects are now truly blank','空白项目现在真正为空白','空のプロジェクトは完全に空になりました'],
 'Tanpa sisa data Way Apu: judul memakai nama pekerjaan, lintang dan elevasi diambil dari DAS Anda.':['No Way Apu data left over: titles use the project name, and latitude and elevation come from your own catchment.','不再残留 Way Apu 数据：标题采用项目名称，纬度和高程取自您的流域。','Way Apu のデータは残りません。題名はプロジェクト名、緯度と標高はお使いの流域から取得します。'],
 'Semua kartu ikut dihitung ulang':['Every card is now recalculated','所有卡片同步重新计算','すべてのカードを再計算'],

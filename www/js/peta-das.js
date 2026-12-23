@@ -26,9 +26,9 @@ function pgCompute(){const ctx=pctx();if(!ctx||!PG.polys.length)return null;
  const on=per.filter(e=>e.poly.on),A=on.reduce((a,e)=>a+e.poly.area,0),tot=P.map((q,i)=>A>0?on.reduce((a,e)=>a+e.w[i]*e.poly.area,0)/A:0);
  return{P,per,tot,A,ctx}}
 function pgSeries(C){const cor=okCF(),[y0,y1]=YR,maps=C.P.map(q=>{const s=GPMALL.find(x=>x.name==q.name),m=new Map();s.pts.forEach(([t,v])=>{const y=yrOf(t);if(isNaN(v)||v<0||y<y0||y>y1)return;m.set(t,cor?v*coefAt(t):v)});return m});
- const days=new Set();maps.forEach(m=>m.forEach((v,t)=>days.add(t)));const ds=[...days].sort((a,b)=>a-b),res=C.per.map(()=>({by:{},cnt:{},daily:new Map()}));
+ const days=new Set();maps.forEach(m=>m.forEach((v,t)=>days.add(t)));const ds=[...days].sort((a,b)=>a-b),res=C.per.map(()=>({by:{},cnt:{}})),nm=maps.length,vt=new Array(nm);
  const t0=PG.date?Date.parse(PG.date+'T00:00:00Z'):NaN;
- ds.forEach(t=>{const y=yrOf(t);C.per.forEach((e,k)=>{let n=0,d=0;maps.forEach((m,i)=>{const v=m.get(t);if(v!==undefined&&e.w[i]>0){n+=e.w[i]*v;d+=e.w[i]}});if(d>0){const a=n/d,r=res[k];r.cnt[y]=(r.cnt[y]||0)+1;if(!(y in r.by)||a>r.by[y])r.by[y]=a;if(t===t0)r.at=a}})});
+ ds.forEach(t=>{const y=yrOf(t);for(let i=0;i<nm;i++)vt[i]=maps[i].get(t);C.per.forEach((e,k)=>{const w=e.w;let n=0,d=0;for(let i=0;i<nm;i++){const v=vt[i];if(v!==undefined&&w[i]>0){n+=w[i]*v;d+=w[i]}}if(d>0){const a=n/d,r=res[k];r.cnt[y]=(r.cnt[y]||0)+1;if(!(y in r.by)||a>r.by[y])r.by[y]=a;if(t===t0)r.at=a}})});
  return res.map(r=>{const x=Object.keys(r.by).filter(y=>r.cnt[y]>=300).sort().map(y=>r.by[y]);let q=null;try{q=qFor(x,pgDist())}catch(e){}const i=R.T.indexOf(PG.T);return{x,mean:x.length?HM.mean(x):NaN,qT:q&&i>=0?q[i]:NaN,at:r.at}})}
 function pgValuesAt(C){const t0=Date.parse(PG.date+'T00:00:00Z'),cor=okCF();return C.P.map(q=>{const s=GPMALL.find(x=>x.name==q.name),e=s.pts.find(p=>p[0]===t0);return e&&!isNaN(e[1])&&e[1]>=0?(cor?e[1]*coefAt(t0):e[1]):NaN})}
 function pgContours(C,vals,bb,pw){const nx=70,ny=70,F=[],pts=C.P.map((q,i)=>({x:q.x,y:q.y,v:vals[i]})).filter(p=>isFinite(p.v));if(!pts.length)return null;
@@ -87,7 +87,10 @@ function lyrPanel(C){if(PG.hide.cn===undefined)PG.hide.cn=true;const L=[['dem','
  return `<div class="lyrbar"><div class="lyrtl"><b>Lapisan</b><span class="sm">centang untuk tampil · ${ico('zoom')} zoom ke lapisan</span></div><div class="lyrls">${L.map(([k,t,,sym])=>`<div class="lyr"><label class="ck"><input type="checkbox" data-ly="${k}" ${PG.hide[k]?'':'checked'}> ${sym} ${t}</label><button type="button" class="btn ib" data-zl="${k}" title="Zoom ke ${t}" aria-label="Zoom ke ${t}">${ico('zoom')}</button></div>`).join('')}</div>
  <div class="lyrtb"><button type="button" class="btn ib" data-zt="in" title="Perbesar" aria-label="Perbesar">${ico('plus')}</button><button type="button" class="btn ib" data-zt="out" title="Perkecil" aria-label="Perkecil">${ico('minus')}</button><button type="button" class="btn ib" data-zt="full" title="Tampilan penuh" aria-label="Tampilan penuh">${ico('full')}</button>${PG.zoomBB?'<span class="sm">Tampilan diperbesar ke lapisan</span>':''}</div></div>`}
 function lyrZoom(bb){if(!bb)return;PG.zoomBB=bb;PG.pl.lv=null;pgRender();if(LF.map)try{LF.map.fitBounds([[bb[1],bb[0]],[bb[3],bb[2]]],{padding:[20,20]})}catch(_){}}
-function wTab(C){if(!C||!C.P.length||!(C.A>0))return null;const T=PG.T,dist=pgDist(),i=R.T.indexOf(T),cor=okCF(),[y0,y1]=YR;
+// Tabel bobot dipakai kartu 3.8 dan lampiran peta dalam satu kali gambar (C yang sama): dihitung sekali
+const WTS=new WeakMap();
+function wTab(C){if(!C||!C.P.length||!(C.A>0))return null;const k=JSON.stringify([PG.T,pgKunci(),PG.iv,AWm]),s=WTS.get(C);if(s&&s.k===k&&s.R===R)return s.v;const v=wTabHit(C);WTS.set(C,{k,R,v});return v}
+function wTabHit(C){const T=PG.T,dist=pgDist(),i=R.T.indexOf(T),cor=okCF(),[y0,y1]=YR;
  const ser=s=>{const by={},cn={},m=new Map();s.pts.forEach(([t,v])=>{const y=yrOf(t);if(isNaN(v)||v<0||y<y0||y>y1)return;const w=cor?v*coefAt(t):v;m.set(t,w);cn[y]=(cn[y]||0)+1;if(!(y in by)||w>by[y])by[y]=w});return{m,x:Object.keys(by).filter(y=>cn[y]>=300).map(y=>by[y])}};
  const S=C.P.map(q=>ser(GPMALL.find(x=>x.name==q.name))),qd=x=>{try{const q=qFor(x,dist);return q&&i>=0?q[i]:NaN}catch(e){return NaN}};
  const rows=C.P.map((q,k)=>{const c=PG.coords[q.name],x=S[k].x;return{name:q.name,lon:c.lon,lat:c.lat,w:C.tot[k],a:C.tot[k]*C.A,pm:x.length>=3?HM.mean(x):NaN,pd:x.length>=5?qd(x):NaN}});
@@ -141,5 +144,7 @@ function pgDist(){const e=document.getElementById('iM');return e&&ML[e.value]?e.
 // PGR = hasil hujan (R) saat tab 3 dan Plotting peta terakhir digambar; hujan berganti (rentang tahun, koreksi bias) = digambar ulang
 let PGR=null,PGT=0;
 const pgKunci=()=>{const m=pgDist();return /^gevK/.test(m)?m+KAP:m};// kappa hanya berpengaruh pada GEV kappa
-function pgIkut(){const d=pgKunci(),hujan=PGR!==R;if(PG._d===d&&!hujan)return;PG._d=d;if((hujan||PG.iv==='design')&&document.getElementById('p6'))try{pgRender()}catch(_){}}
+function pgIkut(){const d=pgKunci(),hujan=PGR!==R;if(PG._d===d&&!hujan)return;PG._d=d;
+ // hanya warna hujan di peta yang berganti; data sub-DAS tetap, jadi hidrograf tab 5 tidak dihitung ulang (sensitivitas-subdas.js)
+ if((hujan||PG.iv==='design')&&document.getElementById('p6'))try{PG.hanyaHujan=true;pgRender()}catch(_){}finally{PG.hanyaHujan=false}}
 function pgIkutHujan(){clearTimeout(PGT);PGT=setTimeout(()=>{if(PGR!==R)pgIkut()},120)}

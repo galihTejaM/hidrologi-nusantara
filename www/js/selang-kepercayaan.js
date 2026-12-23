@@ -2,14 +2,16 @@
 // distribusi mengikuti kartu Pemilihan metode hujan rencana; lihat ikut-isian.js
 const CIMI=HidroIkut.ikut(metodeHujan),CI={B:1000,lv:90,get dist(){return CIMI.nilai()},set dist(v){CIMI.isi(v)},cache:{}};
 function ciRng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function ciQs(d,x){const j=GM.indexOf(d);if(j>=0)return gevQs(x,KAP)[j];return fillQ({am:x,T:R.T})[d]}
+function ciQs(d,x){const j=GM.indexOf(d);if(j>=0)return gevQs(x,KAP)[j];return fillQ({am:x,T:R.T},d)[d]}
 function ciBoot(d){const x=R.am,key=[d,CI.B,KAP,x.join(',')].join('|');if(CI.cache[key])return CI.cache[key];const n=x.length,rnd=ciRng(20261206),S=R.T.map(()=>[]);
  for(let b=0;b<CI.B;b++){const xb=[];for(let i=0;i<n;i++)xb.push(x[Math.floor(rnd()*n)]);if(new Set(xb).size<3)continue;let q;try{q=ciQs(d,xb)}catch(_){continue}if(!q)continue;q.forEach((v,i)=>{if(isFinite(v)&&v>0)S[i].push(v)})}
  S.forEach(a=>a.sort((p,q)=>p-q));return CI.cache[key]=S}
 function ciPct(a,p){if(!a.length)return NaN;const h=(a.length-1)*p,i=Math.floor(h);return a[i]+(a[Math.min(i+1,a.length-1)]-a[i])*(h-i)}
 function ciQp(P,cn,T){const L=LAST;if(!L||!L.uhS||!isFinite(P))return[NaN,NaN,NaN,NaN];if(L.sd&&typeof sdQ==='function'){const D=sdQ(L,P,T);if(D)return['S','N','I','K'].map(k=>Math.max(...qbTot(D.q[k].qd,L.QB)))}const Z=hyCalc(P,L.Td,L.hy,cn,T),pe=Z.H.map(h=>h.Pe),pk=uh=>{const n=pe.length+uh.length,q=new Array(n).fill(0);for(let j=0;j<n;j++){for(let i=0;i<pe.length;i++){const k=j-i;if(k>=1&&k<uh.length)q[j]+=pe[i]*uh[k]}}return Math.max(...qbTot(q,L.QB))};return[pk(L.uhS),pk(L.uhN),pk(L.uhI),L.uhK?pk(L.uhK):NaN]}
 function ciCard(){if(!R||!R.am||R.am.length<8)return '';const d=CI.dist,S=ciBoot(d),a=(1-CI.lv/100)/2,n=R.am.length,g=(v,dd=1)=>isFinite(v)?f(v,dd):'-',k=arfK(0),L=LAST,it=L?'ITB-'+L.itV:'ITB';
- const rows=R.T.map((t,i)=>{const est=pq(d,i),lo=ciPct(S[i],a),hi=ciPct(S[i],1-a),q=[lo,est,hi].map(p=>ciQp(p*arfK(0,t),L?L.CN:75,t));return{t,est,lo,hi,se:S[i].length>2?HM.sd(S[i]):NaN,q,ok:S[i].length}});
+ const rows=R.T.map((t,i)=>{const est=pq(d,i),lo=ciPct(S[i],a),hi=ciPct(S[i],1-a);return{t,est,lo,hi,se:S[i].length>2?HM.sd(S[i]):NaN,p:[lo,est,hi].map(p=>p*arfK(0,t)),ok:S[i].length}});
+ // debit tiap batas disimpan per hitungan tab 5 (simpanL), jadi kartu yang digambar ulang tanpa perubahan masukan tidak menelusuri ulang sub-DAS
+ const Q=()=>rows.map(r=>r.p.map(p=>ciQp(p,L?L.CN:75,r.t))),qs=L&&typeof simpanL==='function'?simpanL(L,'ci',JSON.stringify([rows.map(r=>[r.t,r.p]),L.CN]),Q):Q();rows.forEach((r,i)=>{r.q=qs[i]});
  const qc=(j,r)=>L?`${g(r.q[0][j],0)} – <b>${g(r.q[1][j],0)}</b> – ${g(r.q[2][j],0)}`:'-';
  return `<div class="card" id="cibox"><h2>Selang kepercayaan hujan dan debit rencana</h2><div class="sub">Bootstrap non-parametrik (Efron & Tibshirani, 1993): deret ${n} hujan maksimum tahunan diambil ulang acak dengan pengembalian sebanyak B kali, parameter distribusi ditaksir ulang pada tiap sampel, lalu batas bawah dan atas diambil dari persentil ${g(a*100,1)}% dan ${g((1-a)*100,1)}%. Debit puncak memakai hyetograf, CN, ARF, dan HSS yang sama dengan tab 5.</div>
  ${HidroIkut.kabar(CIMI.beda()?[['Distribusi',esc(ML[d]),esc(ML[metodeHujan()])]]:[],'ci')}<div class="g">${HidroIkut.fld('cim','Distribusi',esc(ML[d]),d,'1|mrbox',MRJ)}
@@ -19,7 +21,10 @@ function ciCard(){if(!R||!R.am||R.am.length<8)return '';const d=CI.dist,S=ciBoot
  <div class="sc mt"><table><tr><th>Kala ulang</th><th>Batas bawah (mm)</th><th>Taksiran (mm)</th><th>Batas atas (mm)</th><th>Galat baku (mm)</th><th>Lebar selang (% taksiran)</th><th>Qp SCS (m³/s)</th><th>Qp Snyder (m³/s)</th><th>Qp ${it} (m³/s)</th><th>Qp Nakayasu (m³/s)</th></tr>
  ${rows.map(r=>`<tr${r.t>2*n?' style="color:var(--mu)"':''}><td>${f(r.t,r.t%1?2:0)} tahun${r.t>2*n?' *':''}</td><td>${g(r.lo)}</td><td><b>${g(r.est)}</b></td><td>${g(r.hi)}</td><td>${g(r.se)}</td><td>${g((r.hi-r.lo)/r.est*100,0)}</td><td>${qc(0,r)}</td><td>${qc(1,r)}</td><td>${qc(2,r)}</td><td>${qc(3,r)}</td></tr>`).join('')}</table></div>
  <div class="sm mt">Kolom Qp: batas bawah – taksiran – batas atas, dengan CN ${L?g(L.CN,1):'-'} (AMC II)${typeof ARFT!=='undefined'&&ARFT.has(ARF.m)?' dan faktor hujan (ARF) per kala ulang seperti pada kartu ARF':k!==1?` dan faktor hujan ${f(k,3)}`:''}. * Kala ulang lebih dari 2n = ${2*n} tahun: ekstrapolasi jauh, taksirannya sangat tidak pasti. Hujan rencana di tab 5 tetap memakai taksiran; batas atas dapat dipakai untuk kajian risiko atau sebagai pembanding dalam laporan.</div></div>`}
-function ciRe(){const el=document.getElementById('cibox');if(el){try{el.outerHTML=ciCard()}catch(_){}}}
+// render() (tab 4) berjalan sebelum calc() memperbarui debit: kartu diberi kerangka dulu, isinya dihitung sekali dengan debit yang baru
+function ciAwal(){if(!R||!R.am||R.am.length<8)return '';Promise.resolve().then(ciRe);return '<div class="card" id="cibox"><h2>Selang kepercayaan hujan dan debit rencana</h2></div>'}
+let CIH='';// isi kartu terakhir (tanpa nomor urut grafik): bila sama, kartu tidak dibangun ulang
+function ciRe(){const el=document.getElementById('cibox');if(el){try{const h=ciCard(),k=h.split((h.match(/data-id="(c\d+)"/)||[,'\0'])[1]).join('');if(k===CIH&&el.__ci)return;el.outerHTML=h;CIH=k;const b=document.getElementById('cibox');if(b)b.__ci=true}catch(_){}}}
 document.addEventListener('change',e=>{const id=e.target.id;if(id==='cim'){if(ML[e.target.value])CI.dist=e.target.value;ciRe()}else if(id==='cil'){CI.lv=+e.target.value;ciRe()}else if(id==='cib'){CI.B=+e.target.value;ciRe()}
  else if(id==='iTc'){const m=$('#iTcm');if(m)m.disabled=e.target.value!=='man';tcxShow()}
  else if(id==='iQbM')qbxShow()});

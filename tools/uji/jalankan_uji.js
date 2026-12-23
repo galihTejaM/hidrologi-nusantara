@@ -32,6 +32,7 @@ const PAGAR=[
  'uji_waktu_tunda_snyder', // waktu tunda Snyder 0,6·tc untuk pekerjaan baru; pekerjaan lama tetap memakai Ct miliknya
  'uji_kartu_segar',        // semua kartu (tab 3, 4, 9, 10) ikut berubah bila luas, rentang tahun, koreksi bias, distribusi, atau kappa diganti; batas durasi 24 jam
  'uji_pekerjaan_kosong',   // pekerjaan kosong tanpa sisa data Way Apu di tab, kepala, dan laporan; lintang/elevasi dari DAS pengguna; simpanan lama dibersihkan
+ 'uji_simpanan_hitung',    // hitungan yang disimpan supaya cepat = hitungan segar sesudah tiap isian berubah; menu bawah tidak membebani saat diam
  'uji_versi_capacitor',    // core, android, cli satu versi dan tidak di bawah versi yang menutup CVE-2026-103922
 ];
 const MIME={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.mjs':'application/javascript; charset=utf-8',

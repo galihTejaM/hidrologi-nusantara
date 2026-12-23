@@ -5,7 +5,8 @@
 // dari tc, durasi dengan debit puncak terbesar (selubung 4 HSS) menjadi durasi kritis = durasi disarankan.
 const TDFIX=['tani','scs1','scs1a','scs2','scs3','psa48','psa72'];
 function qPuncak(pe,u,Qb){const n=pe.length+u.length,q=new Array(n).fill(0);pe.forEach((v,i)=>{for(let j=1;j<u.length&&i+j<n;j++)q[i+j]+=v*u[j]});return Math.max(...qbTot(q,Object.assign({},((typeof LAST!=="undefined"&&LAST)||{}).QB||qbPar(),{Q0:Qb||0})))}
-function durKritis(L,hy){if(!L||!L.uhS||typeof hyCalc!=='function')return null;const U=[['S','SCS',L.uhS],['N','Snyder',L.uhN],['I','ITB-'+L.itV,L.uhI],['K','Nakayasu',L.uhK]],out=[];
+function durKritis(L,hy){if(!L||!L.uhS||typeof hyCalc!=='function')return null;const H=simpanL(L,'d',hy,()=>durHitung(L,hy));return{...H,out:H.out.map(r=>({...r}))}}// tdData menambah keterangan pada barisnya
+function durHitung(L,hy){const U=[['S','SCS',L.uhS],['N','Snyder',L.uhN],['I','ITB-'+L.itV,L.uhI],['K','Nakayasu',L.uhK]],out=[];
  for(let D=1;D<=24;D++){const Z=hyCalc(L.P24,D,hy,L.CNe,L.isPMF?'PMF':L.Tk),pe=Z.H.map(h=>h.Pe),r={D,P:Z.H.reduce((a,h)=>a+h.P,0),Pe:Z.Pe,mx:Math.max(...Z.H.map(h=>h.P))};
   // wajib sub-DAS: debit puncak tiap durasi dari model sub-DAS yang sama dengan hidrograf utama
   const SD=L.sd&&typeof sdRun==='function'?sdRun(Object.assign({},L.sd.base,{Td:D,hy}),sbRows(),L.P24,L.isPMF?'III':'II',L.isPMF?'PMF':L.Tk,U.map(x=>x[0])):null;
