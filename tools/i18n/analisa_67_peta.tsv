@@ -1,0 +1,100 @@
+Satelit + relief	Satellite + relief	卫星 + 地形阴影	衛星 + 陰影起伏
+Relief	Relief	地形阴影	陰影起伏
+Peta jalan	Street map	道路地图	道路地図
+Polos (tanpa peta dasar)	Plain (no basemap)	空白（无底图）	無地（背景地図なし）
+Abu-abu	Grey	灰色	グレー
+Putih	White	白色	白
+Tetap berwarna	Keep colours	保持彩色	カラーのまま
+Di luar batas DAS	Outside the catchment	流域边界外	流域境界の外側
+Pratinjau dan unduh	Preview and download	预览与下载	プレビューとダウンロード
+Peta siap cetak lengkap dengan legenda, skala, dan koordinat.	A print-ready map with legend, scale and coordinates.	可直接打印的地图，含图例、比例尺和坐标。	凡例・縮尺・座標付きの印刷用地図です。
+Lapisan dan peta dasar	Layers and basemap	图层与底图	レイヤと背景地図
+Pilih peta dasar dan lapisan yang tampil di peta.	Choose the basemap and the layers shown on the map.	选择地图上显示的底图和图层。	地図に表示する背景地図とレイヤを選びます。
+Kertas dan judul	Paper and title	纸张与标题	用紙とタイトル
+Atur ukuran kertas, judul, dan ketajaman unduhan.	Set the paper size, title and download sharpness.	设置纸张大小、标题和下载清晰度。	用紙サイズ、タイトル、ダウンロードの解像度を設定します。
+Perbesar pratinjau	Enlarge preview	放大预览	プレビューを拡大
+Kecilkan pratinjau	Shrink preview	缩小预览	プレビューを縮小
+Halaman 2: persentase luas dan bobot titik GPM	Page 2: area percentages and GPM point weights	第 2 页：面积百分比与 GPM 点权重	2 ページ：面積割合と GPM 点の重み
+Geser peta:	Move the map:	移动地图：	地図の移動：
+seret peta di dalam bingkai; skala dan koordinat tepi ikut menyesuaikan.	drag the map inside the frame; the scale and edge coordinates follow.	在图框内拖动地图；比例尺和边缘坐标随之更新。	枠内で地図をドラッグすると、縮尺と縁の座標も合わせて変わります。
+Halaman 2	Page 2	第 2 页	2 ページ
+ikut diunduh bersama halaman 1.	is downloaded together with page 1.	与第 1 页一起下载。	は 1 ページと一緒にダウンロードされます。
+Satelit + relief:	Satellite + relief:	卫星 + 地形阴影：	衛星 + 陰影起伏：
+citra Sentinel-2 tahun 2024 dengan ketelitian sekitar 10 m, diberi bayangan relief.	2024 Sentinel-2 imagery at about 10 m resolution, with relief shading.	2024 年 Sentinel-2 影像，分辨率约 10 m，叠加地形阴影。	2024 年の Sentinel-2 画像（解像度約 10 m）に陰影起伏を重ねています。
+Lisensi:	Licence:	许可：	ライセンス：
+gratis untuk pemakaian nonkomersial; sumbernya selalu tercantum di bawah peta.	free for non-commercial use; the source is always stated below the map.	非商业用途免费；来源始终标注在地图下方。	非営利目的は無料で、出典は常に地図の下に記載されます。
+peta dasar hanya bisa dimuat saat ada sambungan internet.	the basemap can only be loaded with an internet connection.	底图仅在联网时可加载。	背景地図はインターネット接続時のみ読み込めます。
+Memuat peta dasar…	Loading the basemap…	正在加载底图…	背景地図を読み込み中…
+Peta dasar tidak dapat dimuat. Periksa sambungan internet; peta tetap bisa diunduh tanpa peta dasar.	The basemap could not be loaded. Check the internet connection; the map can still be downloaded without it.	无法加载底图。请检查网络连接；仍可下载不含底图的地图。	背景地図を読み込めません。接続を確認してください。背景地図なしでもダウンロードできます。
+# nama sub-DAS tidak muat; perbesar peta untuk melihatnya.	# sub-catchment names do not fit; zoom in to see them.	有 # 个子流域名称放不下；放大地图即可查看。	# 件のサブ流域名が入りません。拡大すると表示されます。
+A4 lanskap	A4 landscape	A4 横向	A4 横
+A4 potret	A4 portrait	A4 纵向	A4 縦
+A3 lanskap	A3 landscape	A3 横向	A3 横
+A3 potret	A3 portrait	A3 纵向	A3 縦
+Peta	Map	地图	地図
+Hulu	Headwater	源头	源流
+Titik berat	Centroid	形心	重心
+Hujan rencana # tahun	#-year design rainfall	# 年一遇设计暴雨	#年確率の計画雨量
+Hujan harian	Daily rainfall	日降雨	日雨量
+Skala # : # (A4)	Scale # : # (A4)	比例尺 # : #（A4）	縮尺 # : #（A4）
+Skala # : # (A3)	Scale # : # (A3)	比例尺 # : #（A3）	縮尺 # : #（A3）
+Legenda	Legend	图例	凡例
+Batas sub-DAS (#)	Sub-catchments (#)	子流域边界（#）	サブ流域境界（#）
+Sungai utama	Main river	主河道	本川
+Anak sungai	Tributary	支流	支川
+Hulu sungai utama	Main river source	主河道源头	本川の源流
+½ panjang sungai	½ river length	½ 河长	河川長の ½
+Titik berat DAS	Catchment centroid	流域形心	流域重心
+Sel GPM IMERG	GPM IMERG cell	GPM IMERG 网格	GPM IMERG セル
+Garis isohyet (mm)	Isohyet line (mm)	等雨量线（mm）	等雨量線（mm）
+% luas sub-DAS di sel	% of sub-catchment in cell	网格内子流域面积 %	セル内のサブ流域面積 %
+Elevasi # sampai # m	Elevation # to # m	高程 # 至 # m	標高 #～# m
+Elevasi DEM # sampai # m	DEM elevation # to # m	DEM 高程 # 至 # m	DEM 標高 #～# m
+Hujan # sampai # mm	Rainfall # to # mm	降雨 # 至 # mm	雨量 #～# mm
+CN AMC II # sampai #	CN AMC II # to #	CN AMC II # 至 #	CN AMC II #～#
+CN AMC II # sampai #, terkoreksi lereng	CN AMC II # to #, slope-corrected	CN AMC II # 至 #，坡度修正	CN AMC II #～#、勾配補正済み
+hujan rencana (mm)	design rainfall (mm)	设计暴雨（mm）	計画雨量（mm）
+hujan harian (mm)	daily rainfall (mm)	日降雨（mm）	日雨量（mm）
+rata-rata maksimum (mm)	mean maximum (mm)	最大值均值（mm）	最大値の平均（mm）
+# titik lain ada di halaman #	# more points are on page #	另有 # 个点见第 # 页	残り # 地点は # ページに記載
+Data DAS	Catchment data	流域数据	流域データ
+Luas DAS (A)	Catchment area (A)	流域面积（A）	流域面積（A）
+Panjang sungai utama (L)	Main river length (L)	主河道长度（L）	本川の長さ（L）
+Jarak ke titik berat (Lc)	Distance to centroid (Lc)	至形心距离（Lc）	重心までの距離（Lc）
+Kemiringan ekivalen (S)	Equivalent slope (S)	等效坡度（S）	等価勾配（S）
+Elevasi dari DEM	Elevation from DEM	高程来自 DEM	標高は DEM による
+Elevasi dari Z KMZ, perkiraan	Elevation from KMZ Z, approximate	高程来自 KMZ 的 Z 值，近似	標高は KMZ の Z 値による概算
+Profil sungai utama	Main river profile	主河道纵剖面	本川の縦断図
+elevasi (m)	elevation (m)	高程（m）	標高（m）
+Jarak dari outlet (km)	Distance from outlet (km)	距出口距离（km）	流出口からの距離（km）
+Koordinat WGS # (lintang/bujur)	WGS # coordinates (latitude/longitude)	WGS # 坐标（纬度/经度）	座標系 WGS #（緯度／経度）
+Hujan GPM IMERG harian #–#	Daily GPM IMERG rainfall #–#	GPM IMERG 日降雨 #–#	GPM IMERG 日雨量 #–#
+Hujan GPM IMERG harian #–# (terkoreksi)	Daily GPM IMERG rainfall #–# (corrected)	GPM IMERG 日降雨 #–#（已校正）	GPM IMERG 日雨量 #–#（補正済み）
+poligon Thiessen	Thiessen polygons	泰森多边形	ティーセン多角形
+Batas DAS dan sungai: KMZ DTA Hulu Bendungan dan Sungai Way Apu	Catchment and rivers: KMZ of the Way Apu dam catchment and river	流域边界与河流：Way Apu 大坝上游流域与河流 KMZ	流域境界と河川：Way Apu ダム上流域と河川の KMZ
+Batas DAS dan sungai: KML/KMZ unggahan	Catchment and rivers: uploaded KML/KMZ	流域边界与河流：上传的 KML/KMZ	流域境界と河川：アップロードした KML/KMZ
+Peta dasar: Sentinel-2 cloudless (https://cloudless.eox.at) oleh EOX IT Services GmbH, berisi data Copernicus Sentinel 2024 yang diubah	Basemap: Sentinel-2 cloudless (https://cloudless.eox.at) by EOX IT Services GmbH, contains modified Copernicus Sentinel data 2024	底图：Sentinel-2 cloudless (https://cloudless.eox.at)，EOX IT Services GmbH 制作，含经修改的 2024 年 Copernicus Sentinel 数据	背景地図：Sentinel-2 cloudless (https://cloudless.eox.at)、EOX IT Services GmbH 作成、2024 年の Copernicus Sentinel データ（加工済み）を含む
+Peta dasar: Peta jalan © kontributor OpenStreetMap, digambar oleh EOX	Basemap: street map © OpenStreetMap contributors, rendering by EOX	底图：道路地图 © OpenStreetMap 贡献者，EOX 绘制	背景地図：道路地図 © OpenStreetMap contributors、描画 EOX
+Peta dasar: relief Terrain Tiles (Mapzen, NASA SRTM, dan lainnya)	Basemap: relief from Terrain Tiles (Mapzen, NASA SRTM and others)	底图：地形阴影 Terrain Tiles（Mapzen、NASA SRTM 等）	背景地図：陰影起伏 Terrain Tiles（Mapzen、NASA SRTM ほか）
+relief Terrain Tiles (Mapzen, NASA SRTM, dan lainnya)	relief from Terrain Tiles (Mapzen, NASA SRTM and others)	地形阴影 Terrain Tiles（Mapzen、NASA SRTM 等）	陰影起伏 Terrain Tiles（Mapzen、NASA SRTM ほか）
+jalan dan sungai © kontributor OpenStreetMap	roads and rivers © OpenStreetMap contributors	道路与河流 © OpenStreetMap 贡献者	道路と河川 © OpenStreetMap contributors
+, © kontributor OpenStreetMap	, © OpenStreetMap contributors	，© OpenStreetMap 贡献者	、© OpenStreetMap contributors
+Halaman # dari #	Page # of #	第 # 页，共 # 页	# / # ページ
+Lampiran data sekunder	Secondary data appendix	二手数据附录	二次データ付録
+Tabel L1. Persentase luas sub-DAS terhadap sel GPM (%)	Table L1. Sub-catchment area share per GPM cell (%)	表 L1. 子流域占 GPM 网格的面积百分比（%）	表 L1. GPM セルごとのサブ流域面積割合（%）
+Tabel L1. Persentase luas sub-DAS terhadap sel GPM (% dan luas irisan km²)	Table L1. Sub-catchment area share per GPM cell (% and overlap area km²)	表 L1. 子流域占 GPM 网格的面积百分比（% 与相交面积 km²）	表 L1. GPM セルごとのサブ流域面積割合（% と重なり面積 km²）
+Tabel L2. Bobot titik GPM untuk seluruh DAS	Table L2. GPM point weights for the whole catchment	表 L2. 全流域 GPM 点权重	表 L2. 流域全体の GPM 点の重み
+Luas Aᵢ (km²)	Area Aᵢ (km²)	面积 Aᵢ（km²）	面積 Aᵢ（km²）
+Rata-rata maks. (mm)	Mean max. (mm)	最大值均值（mm）	最大値の平均（mm）
+Jumlah — cara (a)	Total — method (a)	合计 — 方法 (a)	合計 — 方法 (a)
+Cara (b) seri harian wilayah	Method (b) areal daily series	方法 (b) 流域日序列	方法 (b) 流域平均の日系列
+Dipakai analisis & hidrograf: rata-rata aritmetik # titik GPM	Used in the analysis & hydrograph: arithmetic mean of # GPM points	用于分析与过程线：# 个 GPM 点的算术平均	解析とハイドログラフに使用：GPM # 地点の算術平均
+Dipakai analisis & hidrograf: hujan areal berbobot	Used in the analysis & hydrograph: weighted areal rainfall	用于分析与过程线：加权面雨量	解析とハイドログラフに使用：加重した流域平均雨量
+Bobot sudah dipakai di semua analisis.	The weights are used in every analysis.	权重已用于所有分析。	重みはすべての解析で使用されています。
+Bobot belum dipakai analisis (hidrograf masih memakai rata-rata aritmetik).	The weights are not used yet (the hydrograph still uses the arithmetic mean).	权重尚未使用（过程线仍采用算术平均）。	重みは未使用です（ハイドログラフは算術平均を使用）。
+Cara (b) lebih tepat: hujan maksimum di tiap titik tidak terjadi pada hari yang sama.	Method (b) is more accurate: the maxima at each point do not occur on the same day.	方法 (b) 更准确：各点的最大降雨并非同日发生。	方法 (b) の方が正確です：各地点の最大雨量は同じ日に起きません。
+Rujukan: Thiessen (1911); NPTEL Hydrology Modul 3; NWS Basic Hydrology Unit 3.	References: Thiessen (1911); NPTEL Hydrology Module 3; NWS Basic Hydrology Unit 3.	参考：Thiessen (1911)；NPTEL Hydrology 模块 3；NWS Basic Hydrology Unit 3。	参考：Thiessen (1911)、NPTEL Hydrology Module 3、NWS Basic Hydrology Unit 3。
+Isohyet: garis tiap # mm, nilai #–# mm (interpolasi IDW pangkat # dari # titik GPM).	Isohyets: a line every # mm, values #–# mm (IDW interpolation, power #, from # GPM points).	等雨量线：每 # mm 一条，数值 #–# mm（IDW 插值，幂次 #，共 # 个 GPM 点）。	等雨量線：# mm ごと、値 #～# mm（IDW 補間、べき指数 #、GPM # 地点）。
+Peta belum dapat dibuat. Lengkapi tab # (DAS & hujan wilayah): unggah batas DAS (KML/KMZ) dan isi koordinat sel GPM.	The map cannot be made yet. Complete tab # (Catchment & areal rainfall): upload the catchment boundary (KML/KMZ) and fill in the GPM cell coordinates.	尚无法生成地图。请完成第 # 页（流域与面雨量）：上传流域边界（KML/KMZ）并填写 GPM 网格坐标。	まだ地図を作成できません。タブ #（流域と流域平均雨量）で流域境界（KML/KMZ）をアップロードし、GPM セルの座標を入力してください。
+Dibuat	Created	制作日期	作成日
+Luas DAS # km²	Catchment area # km²	流域面积 # km²	流域面積 # km²

@@ -18,7 +18,7 @@ const TABS=[0,4,6,1,2,11,8,9,10,7,3,5];
  let {c,pg}=await buka({viewport:{width:1280,height:900}});
  let tot={g:0,t:0,gk:[],tk:[]};
  for(const t of TABS){await bukaTab(pg,t);const r=await pg.evaluate(p=>{const sec=document.getElementById('p'+p);if(!sec)return null;
-  const G=[...sec.querySelectorAll('svg.ch,svg[role="img"]')].filter(s=>s.viewBox&&s.viewBox.baseVal&&s.viewBox.baseVal.width>=200&&!s.closest('button,label,.lg,.fqlg')&&s.getBoundingClientRect().width>0);
+  const G=[...sec.querySelectorAll('svg.ch,svg[role="img"]')].filter(s=>s.viewBox&&s.viewBox.baseVal&&s.viewBox.baseVal.width>=200&&!s.closest('button,label,.lg,.fqlg,#p7')/* lembar peta tab 10 punya tombol unduh sendiri */&&s.getBoundingClientRect().width>0);
   const Tb=[...sec.querySelectorAll('.sc')].filter(s=>s.querySelector('table')&&s.querySelector('table').rows.length>=2&&s.getBoundingClientRect().width>0);
   const tbOf=e=>{const p=e.previousElementSibling;return p&&p.classList.contains('chtb')};
   return {g:G.length,t:Tb.length,gk:G.filter(s=>!tbOf(s)).map(s=>(s.getAttribute('aria-label')||'').slice(0,40)),tk:Tb.filter(s=>!tbOf(s)).length}},t);
