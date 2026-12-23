@@ -15,8 +15,6 @@ Waktu Nakayasu dihitung dari panjang sungai, sehingga hasil kalibrasi waktunya d
 Parameter terkalibrasi sudah dipakai di parameter tab # (CN #, tc diisi manual).	Calibrated parameters are in use in tab # (CN #, tc entered manually).	率定参数已用于第 # 页（CN #，tc 手动输入）。	校正後パラメータをタブ # で使用中（CN #、tc は手入力）。
 Parameter terkalibrasi sudah dipakai di parameter tab # (CN #, Ct terkalibrasi).	Calibrated parameters are in use in tab # (CN #, calibrated Ct).	率定参数已用于第 # 页（CN #，率定后的 Ct）。	校正後パラメータをタブ # で使用中（CN #、校正後の Ct）。
 Parameter terkalibrasi sudah dipakai di parameter tab # (CN #).	Calibrated parameters are in use in tab # (CN #).	率定参数已用于第 # 页（CN #）。	校正後パラメータをタブ # で使用中（CN #）。
-Langkah #: hasil kalibrasi belum dipakai	Step #: calibration result not in use yet	步骤 #：率定结果尚未使用	ステップ #：校正結果は未使用
-Langkah #: parameter belum dikalibrasi	Step #: parameters not calibrated	步骤 #：参数尚未率定	ステップ #：パラメータ未校正
 Debit masuk semua kala ulang sama dengan debit di tab #	Inflow for every return period equals the discharge in tab #	各重现期入库流量与第 # 页的流量相同	各再現期間の流入量はタブ # の流量と同じ
 muka air awal # m.	initial water level # m.	初始水位 # m。	初期水位 # m。
 = Qp lebih besar.	= larger Qp.	= 较大的 Qp。	= 大きい方の Qp。

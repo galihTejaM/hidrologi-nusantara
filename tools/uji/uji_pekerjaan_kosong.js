@@ -21,11 +21,11 @@ const DAS={iA:'310',iL:'36',iS:'0.012',iLc:'17',iCN:'72'};
    // sisa data contoh: nama lokasi, luas 451,26, L 43,63, Lc 19,06, elevasi 520/312/96, S, lintang -3,5x, rentang 1998–2024, R2 96,4, PMP 739,2, Qp 518,9
    window.SISA=/way.?apu|\b(?:pulau )?buru\b|maluku|451[,.]26|43[,.]63|19[,.]06\b|0[,.]00971|520,0 − 96,0|[-−]3[,.]5\d*°|1998–2024|96[,.]4\b|739[,.]2|518[,.]9|\bNaN\b|undefined|Infinity/i;
    // teks yang tampil di sebuah bagian; nama tombol "Pakai data contoh Way Apu", Readme, dan daftar pilihan bukan data hitungan
-   window.sisa=async ps=>{const o=[];for(const p of ps){await ke(p);const s=document.getElementById('p'+p);for(const r of [s,document.querySelector('header'),document.getElementById('sub')]){if(!r)continue;const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);
+   window.sisa=async ps=>{const o=[];for(const p of ps){await ke(p);const s=document.getElementById('p'+p);for(const r of [s,document.querySelector('header'),document.getElementById('flow')]){if(!r)continue;const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);
      while(w.nextNode()){const n=w.currentNode,e=n.parentElement;if(e.closest('script,style,option,.leaflet-container,#benchbox,[data-kg]')||!e.checkVisibility())continue;const t=n.textContent.replace(/\s+/g,' '),m=t.match(SISA);if(m)o.push(p+': '+t.slice(Math.max(0,m.index-40),m.index+40))}
      r.querySelectorAll('input,textarea').forEach(e=>{if(e.checkVisibility()&&SISA.test(e.value))o.push(p+': '+(e.id||'isian')+'='+e.value.slice(0,60))})}}return[...new Set(o)]};
-   // kapsul angka di kepala digambar ulang sesaat sesudah isi berubah
-  window.kapsul=async()=>{for(let i=0;i<40&&!document.querySelector('.sbxg');i++)await jeda(50);await jeda(300);return(document.querySelector('.sbxg')||{}).textContent};
+   // ringkasan di kepala halaman digambar ulang sesaat sesudah isi berubah
+   window.kapsul=async()=>{await jeda(1000);return document.getElementById('sub').textContent};
    // Lampiran D (uji acuan rumus) memang memakai data uji tetap, jadi tidak diperiksa
    window.lapor=async()=>{const o=[];for(const [n,f] of [['11.1',rpBuild0],['11.2',rcIR]])for(const b of (I=>{const i=I.findIndex(b=>b.n==='Lampiran D');return i<0?I:I.slice(0,i)})(await f())){const s=JSON.stringify(b,(k,v)=>typeof v==='string'&&v.length>3000?undefined:v),m=s.match(SISA)||s.match(/Tabel null/);if(m&&b.t!=='ref')o.push(n+': '+s.slice(Math.max(0,m.index-50),m.index+50))}return o}},[contoh,bhs]);
   const pg=await c.newPage();pg.on('pageerror',e=>err.push(e.message));pg.on('dialog',d=>d.accept());
@@ -37,8 +37,8 @@ const DAS={iA:'310',iL:'36',iS:'0.012',iLc:'17',iCN:'72'};
  const SEMUA=[0,4,6,1,2,11,8,9,10,7,3];
 
  const baru=(async()=>{const pg=await buka(false);await pg.kosong('DAS Uji Utara');
-  const a=await pg.evaluate(async()=>({s:await sisa([0,4,6,1,2,10]),kap:await kapsul(),sub:document.getElementById('sub').textContent,k:Object.keys(PG.coords).length,v:nilai('iA','iL','iLc','iS','iCN','eH','eM','eD','dalat','daz'),j:nilai('rpt','rpte','rct'),pl:[PG.pl.title,PG.pl.das],cat:!!document.getElementById('dasnote'),lereng:document.getElementById('slout').textContent}));
-  cek('baru dibuat: tidak ada sisa data Way Apu di tab dan kepala halaman',!a.s.length&&a.kap===''&&/Belum ada data hujan/.test(a.sub),[a.s,a.kap,a.sub]);
+  const a=await pg.evaluate(async()=>({s:await sisa([0,4,6,1,2,10]),kap:await kapsul(),k:Object.keys(PG.coords).length,v:nilai('iA','iL','iLc','iS','iCN','eH','eM','eD','dalat','daz'),j:nilai('rpt','rpte','rct'),pl:[PG.pl.title,PG.pl.das],cat:!!document.getElementById('dasnote'),lereng:document.getElementById('slout').textContent}));
+  cek('baru dibuat: tidak ada sisa data Way Apu di tab dan kepala halaman',!a.s.length&&a.kap==='Belum ada data hujan',[a.s,a.kap]);
   cek('koordinat sel, parameter DAS, elevasi sungai, lintang, dan elevasi tab 9 kosong',a.k===0&&a.v.every(x=>x==='')&&!a.cat&&!/43/.test(a.lereng),[a.k,a.v,a.cat,a.lereng]);
   cek('judul laporan dan peta memakai nama pekerjaan',a.j.every(x=>x.includes('DAS Uji Utara'))&&a.pl[0]==='Peta DAS Uji Utara'&&a.pl[1]==='DAS Uji Utara',[a.j,a.pl]);
   await pg.berkas('#fl','gpm.csv',csv);

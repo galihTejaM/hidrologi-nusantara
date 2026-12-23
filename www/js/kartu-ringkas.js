@@ -20,48 +20,57 @@ function ccApply(p){const sec=document.getElementById('p'+p);if(!sec)return;sec.
 function ccSet(k,v){CCS[k]=v;try{localStorage.setItem('gpm-cc',JSON.stringify(CCS))}catch(_){}}
 document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('.cc>h2');if(!h||e.target.closest('a,input,select,label,button:not(.ccb)'))return;const box=h.parentElement,min=!box.classList.contains('min');ccSet(h.dataset.k,min);box.classList.toggle('min',min);const b=h.querySelector('.ccb');if(b)b.setAttribute('aria-expanded',min?'false':'true')});
 
-// ===== Alur data: urutan langkah, masukan/keluaran, status, dan urutan kartu =====
-const FLOW=[{p:0,n:1,t:'Data',in:'berkas Excel/CSV hujan harian GPM (atau data bawaan)',out:'deret hujan harian tiap titik GPM, rentang tahun, kualitas data'},
- {p:4,n:2,t:'Koreksi bias',in:'GPM dari langkah 1 dan data stasiun hujan',out:'koefisien koreksi dan GPM terkoreksi (bila dicentang)'},
- {p:6,n:3,t:'DAS & hujan wilayah',in:'KML/KMZ batas DAS dan sungai, DEM (opsional), sel GPM',out:'bobot hujan wilayah tiap sel GPM; A, L, Lc, S, dan CN untuk hidrograf'},
- {p:1,n:4,t:'Hujan rencana',in:'hujan harian maksimum tahunan wilayah (hasil langkah 1–3)',out:'distribusi yang lolos uji dan hujan rencana R_T, PMP'},
- {p:2,n:5,t:'Hidrograf banjir rencana',in:'R_T dari langkah 4, parameter DAS dari langkah 3, dan pola hujan jam-jaman',out:'hyetograf, hujan efektif, hidrograf banjir, dan debit puncak SCS, Snyder, ITB, serta PMF'},
- {p:11,n:6,t:'Analisis lanjutan',in:'hujan rencana dari langkah 4, hidrograf dan HSS dari langkah 5',out:'kepekaan Qp, pembanding HSS Gama I dan metode kehilangan, sub-DAS + Muskingum, Rasional, hujan rencana per titik GPM'},
- {p:8,n:7,t:'Kalibrasi & validasi',in:'hidrograf satuan dari langkah 5 dan kejadian banjir teramati (hujan, debit, dan/atau TMA)',out:'CN dan faktor waktu terkalibrasi, kinerja NSE/PBIAS, keputusan memenuhi fungsi objektif'},
- {p:9,n:8,t:'Penelusuran waduk',in:'hidrograf inflow dari langkah 5/7, lengkung kapasitas, dan data pelimpah',out:'outflow, TMA maksimum, dan reduksi puncak tiap kala ulang dan PMF'},
- {p:10,n:9,t:'Debit andalan',in:'hujan wilayah harian GPM (langkah 1–3), data iklim bulanan, luas DAS',out:'ET0, debit bulanan F.J. Mock, debit andalan Q80/Q90, kurva durasi debit'},
- {p:7,n:10,t:'Plotting peta',in:'batas DAS, sungai, DEM, dan sel GPM dari langkah 3; nilai hujan dari langkah 4',out:'peta cetak A4/A3 (PDF, PNG, SVG) dan lampiran data sekunder'},
- {p:3,n:11,t:'Export & laporan',in:'hasil langkah 1–10',out:'berkas Excel/CSV dan laporan Word/PDF'},
- {p:5,n:12,t:'Readme',in:'',out:''}];
+// ===== Kepala tiap tab: nomor, judul, satu kalimat (k), satu baris ringkasan (#sub), dan urutan kartu =====
+const FLOW=[{p:0,n:1,t:'Data',k:'Masukkan berkas hujan harian dan batas DAS, lalu pilih rentang tahun.'},
+ {p:4,n:2,t:'Koreksi bias',k:'Memeriksa dan mengoreksi hujan satelit GPM dengan data stasiun hujan.'},
+ {p:6,n:3,t:'DAS & hujan wilayah',k:'Menghitung luas, sungai, CN, dan hujan rata-rata DAS.'},
+ {p:1,n:4,t:'Hujan rencana',k:'Menghitung hujan rencana tiap kala ulang dari hujan harian maksimum tahunan.'},
+ {p:2,n:5,t:'Hidrograf banjir rencana',k:'Mengubah hujan rencana menjadi debit banjir.'},
+ {p:11,n:6,t:'Analisis lanjutan',k:'Membandingkan hasil dengan metode lain dan menguji kepekaannya.'},
+ {p:8,n:7,t:'Kalibrasi & validasi',k:'Mencocokkan hidrograf dengan banjir yang pernah diukur.'},
+ {p:9,n:8,t:'Penelusuran waduk',k:'Menghitung muka air dan debit keluar waduk saat banjir.'},
+ {p:10,n:9,t:'Debit andalan',k:'Memperkirakan debit sungai bulanan yang bisa diandalkan.'},
+ {p:7,n:10,t:'Plotting peta',k:'Menyusun peta DAS siap cetak.'},
+ {p:3,n:11,t:'Export & laporan',k:'Mengunduh hasil dan menyusun laporan.'},
+ {p:5,n:12,t:'Readme',k:'Panduan, rujukan, dan uji acuan aplikasi.'}];
 const FORD={1:['Data hujan harian maksimum tahunan','Uji pencilan','Uji konsistensi','Uji kecocokan distribusi','Pemilihan metode hujan rencana','Hujan harian maksimum rencana','Kurva frekuensi','Kepekaan hujan rencana','Asal angka PMP','Faktor reduksi luas','Selang kepercayaan','Kurva IDF','Uji Kolmogorov','MLE untuk GEV','Statistik lanjutan','Hujan rencana per titik','Kurva hujan rencana: GPM'],
  6:['Batas DAS, sungai','Nilai CN','Parameter DAS untuk hidrograf','Tanpa data debit: GIUH','Sel GPM dan metode','Persentase luas sub-DAS','Tabel bobot titik GPM','Bobot dan hujan wilayah','Uji metode hujan wilayah'],
  11:['Uji sensitivitas','Skenario otomatis','HSS Gama I','Pembanding hujan efektif','Model sub-DAS','Metode Rasional','Metode pembanding SNI 2415','Hujan rencana per titik','Kurva hujan rencana']};
-function flowChip(t,c){return `<span class="fchip${c?' '+c:''}">${t}</span>`}
-function flowHtml(p){const k=FLOW.findIndex(s=>s.p==p),S=FLOW[k];if(!S||S.p==5)return '';const nx=FLOW[k+1],pv=FLOW[k-1],ch=[];
- const yr=`${GPMALL.length} titik GPM · ${YR[0]}–${YR[1]}`,cor=okCF(),hasD=PG.polys.length>0,aw=!!AW;
- if(S.n>=2)ch.push(flowChip('Langkah 1: '+yr,'fok'));
- if(S.n>=3)ch.push(flowChip('Langkah 2: '+(cor?'GPM terkoreksi':'GPM tanpa koreksi'),cor?'fok':'fmu'));
- if(S.n>=4)ch.push(flowChip('Langkah 3: hujan wilayah '+(aw?'berbobot ('+(PG.method==='grid'?'sel grid':esc(PGM[PG.method]))+')':'rata-rata aritmetik'),aw?'fok':'fwa'));
- if(S.n>=5){const m=$('#iM'),t=$('#iT');if(m&&t)ch.push(flowChip('Langkah 4: '+esc(ML[m.value]||m.value)+', T = '+esc(t.options[t.selectedIndex]?t.options[t.selectedIndex].text:'')+' th','fok'));
-  let dok=null;try{const N=PG.rivers.length?(RIV||rivNet()):null,a=+($('#iA')||{}).value;if(N&&isFinite(N.A)&&a>0)dok=Math.abs(a-N.A)/N.A<0.005}catch(_){}
-  if(dok!==null)ch.push(flowChip('Parameter DAS '+(dok?'sama dengan langkah 3':'berbeda dari langkah 3'),dok?'fok':'fwa'));try{const R=typeof CNC!=='undefined'?CNC:null,cn=+($('#iCN')||{}).value;if(R&&R.both){const v=R.slope?R.tot.cns:R.tot.cn,ok=Math.abs(cn-v)<0.06;ch.push(flowChip('CN '+(ok?'sama dengan langkah 3 ('+f(v,1)+')':'berbeda dari langkah 3 ('+f(v,1)+')'),ok?'fok':'fwa'))}}catch(_){}}
- if(S.n>=6&&LAST&&LAST.mS!=null)ch.push(flowChip('Langkah 5: Qp '+f(LAST.mS,0)+' / '+f(LAST.mN,0)+' / '+f(LAST.mI,0)+' m³/s (SCS/Snyder/ITB), '+(LAST.isPMF?'PMF':'T = '+f(LAST.Tk,LAST.Tk%1?2:0)+' th'),'fok'));
- if(S.n>=8&&typeof KV!=='undefined'){const c=KV.pakai;ch.push(flowChip('Langkah 7: '+(c?KVN[c.hss]+' terkalibrasi, CN '+f(c.cn,1)+', kT '+f(c.kt,2):KV.cn!=null?'hasil kalibrasi belum dipakai':'parameter belum dikalibrasi'),c?'fok':'fmu'))}
- let res='';if(S.p==2&&LAST&&isFinite(LAST.mS)){
-  // HSS yang dipakai: pilihan di kartu Hidrograf banjir; ditandai terkalibrasi bila parameter hasil langkah 7 sedang dipakai (bawaan HSS SCS: ordinat NEH-630 = SNI 2415:2016 tabel 13; HSS lain "perlu pengujian lebih lanjut" menurut SNI)
-  const kal=typeof KV!=='undefined'&&KV.pakai,pk=HidroHss.utama(),alas=kal&&kal.hss===pk?'terkalibrasi (langkah 7)':pk==='S'?'acuan SNI 2415:2016':'dipilih di Hidrograf banjir';
-  const q=(v,t,n,c,k)=>isFinite(v)?`<div class="frt ${c}${k===pk?' frp':' frc'}"><span>${n}${k===pk?`<em class="frbd">Dipakai</em>`:''}</span><b>${f(v,v<100?1:0)}</b><small>m³/s · jam ke-${f(t,0)}${k===pk?`<br>${alas}`:''}</small></div>`:'';
-  res=`<div class="fres"><div class="frh">Debit puncak banjir · ${LAST.isPMF?'PMF':'T = '+f(LAST.Tk,LAST.Tk%1?2:0)+' th'} · hujan ${f(LAST.P24,1)} mm · CN ${f(LAST.CN,1)}</div><div class="frg">${q(LAST.mS,LAST.tS,'SCS','c1','S')}${q(LAST.mN,LAST.tN,'Snyder','c2','N')}${q(LAST.mI,LAST.tI,'ITB','c3','I')}${q(LAST.mK,LAST.tK,'Nakayasu','c4','K')}</div><div class="frn">HSS lain sebagai pembanding.</div>${(()=>{const tm=$('#iTc');if(!tm||tm.value!=='kir'||!(LAST.A>0.45)||!LAST.TCA)return '';const C=LAST.TCA;return `<details class="frw"><summary>${IKW}tc Kirpich hanya untuk DAS kecil; DAS ini ${f(LAST.A,1)} km².</summary><div>tc Kirpich berlaku untuk DAS kecil (data asalnya 0,4–45 ha; Kirpich, 1940), sedangkan DAS ini ${f(LAST.A,1)} km². Pembanding tc: Kirpich ${f(C.kir,1)} jam, Bransby-Williams ${f(C.bw,1)} jam, NRCS lag ${f(C.nrcs,1)} jam. Qp SCS sangat peka terhadap tc; pilih rumus di 5.1 (HSS SCS).</div></details>`})()}<button type="button" class="frb" data-flowgo="Hidrograf banjir">Lihat grafik hidrograf ↓</button></div>`}
- let act='';if(S.n>=4&&S.n<=5&&!aw&&hasD)act=`<button type="button" class="btn fbtn" data-flow="apply">Pakai bobot langkah 3</button>`;
- return `<div class="flow"><div class="fhd"><span class="fno">${S.n}</span><div><b>${S.t}</b>${document.documentElement.classList.contains('rapi')?`<details class="fio"${FIO?' open':''}><summary>Masukan dan keluaran</summary><div class="sm"><b>Masukan:</b> ${S.in}. <b>Keluaran:</b> ${S.out}.</div></details>`:`<div class="sm"><b>Masukan:</b> ${S.in}. <b>Keluaran:</b> ${S.out}.</div>`}</div></div>
- ${res}
- ${ch.length?`<div class="fch">${ch.join('')}${act}</div>`:''}
- ${!aw&&hasD&&S.n>=4&&S.n<=5?'<div class="sm">'+IKW+'Hujan wilayah masih rata-rata aritmetik (bobot langkah 3 belum dipakai).</div>':''}
- <div class="fnav">${pv?`<button type="button" class="btn" data-flow="${pv.p}">← ${pv.n}. ${pv.t}</button>`:'<span></span>'}<span class="fcc"><button type="button" class="btn" data-flow="open">Buka semua</button><button type="button" class="btn" data-flow="min">Ringkas bawaan</button></span>${nx?`<button type="button" class="btn fnx" data-flow="${nx.p}">Lanjut ke ${nx.n}. ${nx.t} →</button>`:''}</div></div>`}
-let FCUR=0,FIO=false;
-// buka/tutup "Masukan dan keluaran" diingat selama sesi (kotak alur digambar ulang setiap hitung ulang)
-document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('fio'))FIO=d.open},true);
-function flowShow(p){FCUR=p;const el=document.getElementById('flow');if(el)try{el.innerHTML=flowHtml(p)}catch(_){el.innerHTML=''}}
+// parameter DAS dan CN tab 5 dibanding hasil tab 3: {das:true|false|null, cn:{v,ok}|null}
+function flowBeda(){const o={das:null,cn:null};
+ try{const N=PG.rivers.length?(RIV||rivNet()):null,a=+($('#iA')||{}).value;if(N&&isFinite(N.A)&&a>0)o.das=Math.abs(a-N.A)/N.A<0.005}catch(_){}
+ try{const R=typeof CNC!=='undefined'?CNC:null,cn=+($('#iCN')||{}).value;if(R&&R.both){const v=R.slope?R.tot.cns:R.tot.cn;o.cn={v,ok:Math.abs(cn-v)<0.06}}}catch(_){}return o}
+// keadaan langkah sebelumnya sebagai teks, dibaca Asisten AI (pemandu.js)
+function flowStatus(p){const S=FLOW.find(s=>s.p==p),o=[];if(!S)return o;
+ if(S.n>=2)o.push(`Langkah 1: ${GPMALL.length} titik GPM · ${YR[0]}–${YR[1]}`);
+ if(S.n>=3)o.push('Langkah 2: '+(okCF()?'GPM terkoreksi':'GPM tanpa koreksi'));
+ if(S.n>=4)o.push('Langkah 3: hujan wilayah '+(AW?'berbobot ('+(PG.method==='grid'?'sel grid':PGM[PG.method])+')':'rata-rata aritmetik'));
+ if(S.n>=5){const m=$('#iM'),t=$('#iT'),B=flowBeda(),beda=ok=>ok?'sama dengan langkah 3':'berbeda dari langkah 3';
+  if(m&&t)o.push('Langkah 4: '+(ML[m.value]||m.value)+', T = '+(t.options[t.selectedIndex]?t.options[t.selectedIndex].text:'')+' th');
+  if(B.das!==null)o.push('Parameter DAS '+beda(B.das));if(B.cn)o.push('CN '+beda(B.cn.ok)+' ('+f(B.cn.v,1)+')')}
+ if(S.n>=6&&LAST&&LAST.mS!=null)o.push('Langkah 5: Qp '+f(LAST.mS,0)+' / '+f(LAST.mN,0)+' / '+f(LAST.mI,0)+' m³/s (SCS/Snyder/ITB), '+(LAST.isPMF?'PMF':'T = '+f(LAST.Tk,LAST.Tk%1?2:0)+' th'));
+ if(S.n>=8&&typeof KV!=='undefined'){const c=KV.pakai;o.push('Langkah 7: '+(c?KVN[c.hss]+' terkalibrasi, CN '+f(c.cn,1)+', kT '+f(c.kt,2):KV.cn!=null?'hasil kalibrasi belum dipakai':'parameter belum dikalibrasi'))}
+ return o}
+// hal yang perlu diperhatikan: satu baris jingga per butir
+function flowIngat(S){const o=[],baris=(t,b='')=>o.push(`<div class="fwr"><span>${IKW}${t}</span>${b}</div>`);
+ if(S.n>=4&&S.n<=5&&!AW&&PG.polys.length)baris('Bobot hujan wilayah dari tab 3 belum dipakai.','<button type="button" class="btn fbtn" data-flow="apply">Pakai bobot</button>');
+ if(S.p==2){const B=flowBeda(),C=LAST&&LAST.TCA;
+  if(B.das===false)baris('Parameter DAS berbeda dari hasil ukur di tab 3.');
+  if(B.cn&&!B.cn.ok)baris(`CN berbeda dari CN otomatis di tab 3 (${f(B.cn.v,1)}).`);
+  // Kirpich (1940): data asal 0,4–45 ha
+  if(C&&LAST.A>0.45&&($('#iTc')||{}).value==='kir')o.push(`<details class="fwr"><summary>${IKW}tc Kirpich hanya untuk DAS kecil; DAS ini ${f(LAST.A,1)} km².</summary><div>Pembanding tc: Kirpich ${f(C.kir,1)} jam, Bransby-Williams ${f(C.bw,1)} jam, NRCS lag ${f(C.nrcs,1)} jam. Rumus tc dipilih di 5.1 (HSS SCS).</div></details>`)}
+ if([7,8].includes(S.n)&&typeof KV!=='undefined'&&KV.cn!=null&&!KV.pakai)baris('Hasil kalibrasi di tab 7 belum dipakai.');
+ return o.join('')}
+function flowHtml(p){const S=FLOW.find(s=>s.p==p);if(!S)return '';
+ return `<div class="flow"><div class="fhd"><span class="fno">${S.n}</span><div><b>${S.t}</b><p class="fkt">${S.k}</p></div></div>
+ ${S.p==5?'':'<div id="sub" class="notr" role="status"></div>'}${flowIngat(S)}
+ <div class="fcc">${S.p==2&&LAST&&isFinite(LAST.mS)?'<button type="button" class="frb" data-flowgo="Hidrograf banjir">Lihat grafik hidrograf ↓</button>':''}<span><button type="button" class="btn" data-flow="open">Buka semua</button><button type="button" class="btn" data-flow="min">Ringkas bawaan</button></span></div></div>`}
+// tombol pindah tab di akhir halaman, sesudah hasil dilihat
+function flowAkhir(p){const k=FLOW.findIndex(s=>s.p==p),pv=FLOW[k-1],nx=FLOW[k+1],nm=S=>`<span class="notr">${S.n}.</span> <span>${S.t}</span>`;if(p==5)return '';
+ return (pv?`<button type="button" class="btn" data-flow="${pv.p}">← ${nm(pv)}</button>`:'')+(nx&&nx.p!=5?`<button type="button" class="btn fnx" data-flow="${nx.p}"><span>Lanjut ke</span> ${nm(nx)} →</button>`:'')}
+let FCUR=0;
+function flowShow(p){FCUR=p;[['flow',flowHtml],['fakhir',flowAkhir]].forEach(([id,fn])=>{const el=document.getElementById(id);if(!el)return;let h='';try{h=fn(p)}catch(_){}
+  if(el._h!==h){const buka=!!el.querySelector('details.fwr[open]');el._h=h;el.innerHTML=h;const d=el.querySelector('details.fwr');if(d&&buka)d.open=true;if(id==='flow'&&window.subInfo)subInfo()}})}
 function flowOrder(p){const sec=document.getElementById('p'+p),O=FORD[p];if(!sec||!O)return;sec.querySelectorAll(':scope>.grp.fx,:scope>#sdtab').forEach(x=>x.remove());const kids=[...sec.children],key=c=>{const h=c.querySelector('h2');const t=h?(h.dataset.k||h.textContent.replace(/^\d+\.\d+\s*/,'')):'';const i=O.findIndex(o=>t.startsWith(o));return i<0?99:i};
  const want=kids.map((c,i)=>({c,i,k:key(c)})).sort((a,b)=>a.k-b.k||a.i-b.i).map(o=>o.c);if(want.every((c,i)=>c===kids[i]))return;want.forEach(c=>sec.appendChild(c))}
 const FGRP={6:[['Batas DAS, sungai','A. Karakteristik DAS'],['Sel GPM dan metode','B. Hujan wilayah']],1:[['Data hujan harian maksimum tahunan','A. Pengujian data'],['Uji kecocokan distribusi','B. Pemilihan metode hujan rencana'],['Hujan harian maksimum rencana','C. Hujan rencana'],['Uji Kolmogorov','D. Pembanding (Hydrognomon dan MLE)']],2:[['Parameter DAS','A. Masukan dan parameter'],['Hyetograf hujan rencana','B. Hasil perhitungan'],['Isian HEC-HMS','C. HEC-HMS dan pembanding software lain'],['Keruntuhan bendungan','D. Keruntuhan bendungan']],11:[['Uji sensitivitas','A. Hidrograf: kepekaan dan pembanding'],['Hujan rencana per titik','B. Hujan rencana: pembanding']]};

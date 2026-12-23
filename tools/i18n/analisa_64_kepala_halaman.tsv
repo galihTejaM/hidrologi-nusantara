@@ -1,0 +1,34 @@
+Masukkan berkas hujan harian dan batas DAS, lalu pilih rentang tahun.	Load the daily rainfall and catchment boundary files, then choose the year range.	导入日降雨和流域边界文件，然后选择年份范围。	日雨量と流域界のファイルを読み込み、対象年を選びます。
+Memeriksa dan mengoreksi hujan satelit GPM dengan data stasiun hujan.	Checks and corrects GPM satellite rainfall with rain gauge data.	用雨量站资料检验并校正 GPM 卫星降雨。	雨量観測所のデータで GPM 衛星雨量を検証・補正します。
+Menghitung luas, sungai, CN, dan hujan rata-rata DAS.	Calculates the area, river, CN, and mean rainfall of the catchment.	计算流域面积、河道、CN 和流域平均降雨。	流域の面積、河川、CN、平均雨量を計算します。
+Menghitung hujan rencana tiap kala ulang dari hujan harian maksimum tahunan.	Calculates design rainfall for each return period from annual maximum daily rainfall.	由年最大日降雨计算各重现期的设计降雨。	年最大日雨量から再現期間ごとの計画雨量を計算します。
+Mengubah hujan rencana menjadi debit banjir.	Turns design rainfall into flood discharge.	将设计降雨转换为洪水流量。	計画雨量を洪水流量に変換します。
+Membandingkan hasil dengan metode lain dan menguji kepekaannya.	Compares the results with other methods and tests their sensitivity.	将结果与其他方法比较并检验其敏感性。	結果を他の手法と比較し、感度を調べます。
+Mencocokkan hidrograf dengan banjir yang pernah diukur.	Fits the hydrograph to measured floods.	使过程线与实测洪水相吻合。	ハイドログラフを実測の洪水に合わせます。
+Menghitung muka air dan debit keluar waduk saat banjir.	Calculates the reservoir level and outflow during a flood.	计算洪水时的水库水位和出库流量。	洪水時の貯水位と放流量を計算します。
+Memperkirakan debit sungai bulanan yang bisa diandalkan.	Estimates the monthly river flow that can be relied on.	估算可依靠的月河流流量。	安定して利用できる月別河川流量を推定します。
+Menyusun peta DAS siap cetak.	Prepares a print-ready catchment map.	制作可打印的流域地图。	印刷用の流域図を作成します。
+Mengunduh hasil dan menyusun laporan.	Downloads the results and prepares the report.	下载结果并编制报告。	結果をダウンロードし、報告書を作成します。
+Panduan, rujukan, dan uji acuan aplikasi.	Guide, references, and benchmark tests of the app.	应用指南、参考文献和基准测试。	アプリの手引き、参考文献、ベンチマーク試験。
+Bobot hujan wilayah dari tab # belum dipakai.	The areal rainfall weights from tab # are not used yet.	尚未使用标签页 # 的面雨量权重。	タブ # の流域雨量の重みはまだ使われていません。
+Pakai bobot	Use weights	使用权重	重みを使う
+Parameter DAS berbeda dari hasil ukur di tab #.	The catchment parameters differ from the values measured in tab #.	流域参数与标签页 # 的量测结果不同。	流域パラメータがタブ # の計測値と異なります。
+CN berbeda dari CN otomatis di tab # (#).	The CN differs from the automatic CN in tab # (#).	CN 与标签页 # 的自动 CN（#）不同。	CN がタブ # の自動 CN（#）と異なります。
+Pembanding tc: Kirpich # jam, Bransby-Williams # jam, NRCS lag # jam. Rumus tc dipilih di # (HSS SCS).	tc comparison: Kirpich # h, Bransby-Williams # h, NRCS lag # h. The tc formula is chosen in # (SCS UH).	tc 比较：Kirpich # 小时，Bransby-Williams # 小时，NRCS lag # 小时。tc 公式在 #（SCS 单位线）中选择。	tc の比較：Kirpich # 時間、Bransby-Williams # 時間、NRCS lag # 時間。tc の式は #（SCS 単位図）で選びます。
+Hasil kalibrasi di tab # belum dipakai.	The calibration result in tab # is not used yet.	标签页 # 的率定结果尚未使用。	タブ # の校正結果はまだ使われていません。
+Diisi di	Entered in	填写位置：	入力先：
+Diisi di #	Entered in #	填写位置：#	入力先：#
+Diisi di kartu Nilai CN	Entered in the CN value card	在“CN 值”卡片中填写	「CN 値」カードで入力
+Diimpor di	Imported in	导入位置：	読み込み先：
+Kecepatan diisi di	Velocity is entered in	流速填写位置：	流速の入力先：
+CN di	CN in	CN 位置：	CN の入力先：
+Nilai tiap sub-DAS diisi di	The values of each sub-catchment are entered in	各子流域的数值填写位置：	小流域ごとの値の入力先：
+Isi dulu luas DAS dan kerapatan jaringan D di	First enter the catchment area and drainage density D in	请先填写流域面积和河网密度 D，位置：	先に流域面積と水系密度 D を入力してください：
+Lanjut ke	Next:	下一步：	次へ：
+Koreksi bias	Bias correction	偏差校正	バイアス補正
+DAS & hujan wilayah	Catchment & areal rainfall	流域与面雨量	流域と流域平均雨量
+Kalibrasi & validasi	Calibration & validation	率定与验证	キャリブレーションと検証
+Export & laporan	Export & report	导出与报告	エクスポートと報告書
+Buka semua	Expand all	全部展开	すべて開く
+Ringkas bawaan	Default collapse	恢复默认折叠	既定の折りたたみ
+Lihat grafik hidrograf ↓	View hydrograph chart ↓	查看过程线图 ↓	ハイドログラフを見る ↓

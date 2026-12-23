@@ -3,7 +3,7 @@
 // - Ketuk: membuka Asisten AI. Di langkah 1–5 ikut membawa ringkasan langkah itu.
 // - Geser: tombol dipindah, lalu menempel ke tepi kiri/kanan terdekat. Posisi disimpan (hidro-aifab-pos) sebagai
 //   sisi + persen tinggi, jadi tetap di dalam layar saat HP diputar atau jendela diubah ukurannya.
-// - Menghindar dari kop atas, menu bawah, tombol Lanjut (#nextbar), tombol + beranda, dan menu kiri layar lebar.
+// - Menghindar dari kop atas, menu bawah, tombol Lanjut di akhir tab (#fakhir), tombol + beranda, dan menu kiri layar lebar.
 //   Disembunyikan saat mengetik (papan ketik terbuka), di layar masuk/kunci, dan bila dimatikan di Setelan (hidro-aifab=0).
 (function(){
 'use strict';
@@ -26,7 +26,7 @@ function ruang(){const W=innerWidth,H=innerHeight;let ki=JARAK,at=JARAK,ka=W-JAR
  const bn=tampak(document.getElementById('bnav'));if(bn&&bn.bottom>=H*.85)bw=Math.min(bw,bn.top-JARAK);
  return [ki,at,ka,bw]}
 // tombol lain yang melayang: bila bertumpuk, tombol AI naik ke atasnya
-const rintangan=()=>['#nextbar.on .nbx','#home .fab','#upd>*','#hptoast.on'].map(s=>tampak(document.querySelector(s))).filter(Boolean);
+const rintangan=()=>['#fakhir .fnx','#home .fab','#upd>*','#hptoast.on'].map(s=>tampak(document.querySelector(s))).filter(Boolean);
 function hitung(){const S=uk(),[ki,at,ka,bw]=ruang();
  const x=pos.s==='l'?ki:ka-S,maksY=Math.max(at,bw-S);let y=at+(maksY-at)*pos.y;
  for(let i=0;i<3;i++){let geser=false;for(const r of rintangan()){if(x<r.right+JARAK&&x+S>r.left-JARAK&&y<r.bottom+JARAK&&y+S>r.top-JARAK){y=r.top-JARAK-S;geser=true}}if(!geser)break}
@@ -75,8 +75,8 @@ document.addEventListener('focusout',()=>{if(!fokus)return;setTimeout(()=>{if(!i
 addEventListener('resize',letak);addEventListener('orientationchange',()=>setTimeout(letak,300));addEventListener('scroll',letak,{passive:true});
 if(window.visualViewport)visualViewport.addEventListener('resize',letak);
 const amati=new MutationObserver(()=>{letak();setTimeout(letak,260)}),diamati=new Set();
-// tombol Lanjut, toast, dan banner pembaruan muncul/hilang: amati kelasnya (bukan seluruh halaman, agar hemat)
-function pasangAmat(){for(const id of ['nextbar','hptoast','upd']){const n=document.getElementById(id);if(n&&!diamati.has(n)){diamati.add(n);amati.observe(n,{attributes:true,attributeFilter:['class','hidden']});n.addEventListener('transitionend',letak)}}}
+// toast dan banner pembaruan muncul/hilang: amati kelasnya (bukan seluruh halaman, agar hemat)
+function pasangAmat(){for(const id of ['hptoast','upd']){const n=document.getElementById(id);if(n&&!diamati.has(n)){diamati.add(n);amati.observe(n,{attributes:true,attributeFilter:['class','hidden']});n.addEventListener('transitionend',letak)}}}
 const mulaiAmati=()=>{buat();pasangAmat();
  amati.observe(html,{attributes:true,attributeFilter:['class']});
  new MutationObserver(()=>{pasangAmat();letak()}).observe(document.body,{childList:true})};

@@ -25,5 +25,5 @@ const puppeteer=require('puppeteer-core');const sleep=ms=>new Promise(r=>setTime
  await pg.screenshot({path:(require('./folder').TMP+'/pt/hubt_light.png'),clip:{x:0,y:Math.max(0,bb.y-140),width:390,height:330}});
  await pg.emulateMediaFeatures([{name:'prefers-color-scheme',value:'dark'}]);await sleep(300);const bb2=await h.boundingBox();
  await pg.screenshot({path:(require('./folder').TMP+'/pt/hubt_dark.png'),clip:{x:0,y:Math.max(0,bb2.y-140),width:390,height:330}});
- await pg.evaluate(()=>document.querySelector('#p4 .hubt .hubg').click());await sleep(800);console.log('after click tab:',await pg.evaluate(()=>[...document.querySelectorAll('section')].filter(s=>!s.classList.contains('hid')).map(s=>s.id)));
+ console.log('rujukan impor:',await pg.evaluate(()=>document.querySelector('#p4 .hubt .hubg').textContent));
  console.log('errs',errs);await b.close()})();

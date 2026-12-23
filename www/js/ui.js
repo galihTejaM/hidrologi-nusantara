@@ -235,20 +235,4 @@ window.HidroUI=Object.assign(window.HidroUI||{},{sheet,closeSheet});
 watch();topbar();renderHome();
 window.addEventListener('scroll',()=>{const b=document.getElementById('pjbar');if(b)b.classList.toggle('scrolled',scrollY>40)},{passive:true});
 })();
-// ===== Tombol "Lanjut" menempel di atas menu bawah =====
-// Muncul saat tombol Lanjut di kartu alur (atas halaman) sudah tergulir keluar layar dan pengguna sudah dekat akhir halaman.
-(function(){let bar=null,io=null,tgt=null;
- function el(){if(!bar){bar=document.createElement('div');bar.id='nextbar';bar.innerHTML='<button type="button" class="nbx"></button>';document.body.appendChild(bar);
-  bar.firstChild.addEventListener('click',()=>{if(tgt)tgt.click();window.scrollTo({top:0,behavior:'smooth'})})}return bar}
- function hook(){const b=document.querySelector('#flow .fnx');if(b===tgt)return;tgt=b;if(io)io.disconnect();const B=el();
-  if(!b||document.documentElement.classList.contains('home')){B.classList.remove('on');return}
-  B.firstChild.innerHTML=b.textContent.replace(/\s*→\s*$/,'')+' <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  io=new IntersectionObserver(([e])=>{lepas=!e.isIntersecting&&e.boundingClientRect.top<0;atur()});io.observe(b)}
- // Tampil hanya di dekat akhir halaman (≤ ±1 layar dari bawah), agar tidak menutupi teks saat membaca (penilaian HP, Des 2026)
- let lepas=false;const dekat=()=>scrollY+innerHeight>=document.documentElement.scrollHeight-Math.max(480,innerHeight*0.9);
- function atur(){if(!bar)return;bar.classList.toggle('on',lepas&&!!tgt&&!document.documentElement.classList.contains('home')&&dekat())}
- window.addEventListener('scroll',atur,{passive:true});window.addEventListener('resize',atur);
- const f=document.getElementById('flow');if(f)new MutationObserver(hook).observe(f,{childList:true,subtree:true});
- new MutationObserver(()=>{if(document.documentElement.classList.contains('home')&&bar)bar.classList.remove('on')}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
- setTimeout(hook,800)})();
 

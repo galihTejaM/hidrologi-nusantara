@@ -45,52 +45,13 @@ html.rapi main section .w{border-left-width:3px;border-radius:8px;background:col
 html.rapi main section details.nrc>summary{font-size:12.5px}
 html.rapi main section .w.rk{--rkbg:color-mix(in srgb,var(--c2) 7%,var(--sf));-webkit-line-clamp:3}
 
-/* --- kepala langkah (kotak alur) --- */
-html.rapi main .flow{background:var(--sf)!important;border:1px solid var(--bd)!important;border-top:3px solid var(--c1)!important;border-radius:14px!important;box-shadow:0 1px 2px rgba(16,24,40,.05)!important;padding:12px 14px!important;color:var(--tx)!important}
-html.rapi main .flow::after{display:none}
-html.rapi main .flow .fhd{align-items:center}
-html.rapi main .flow .fno{width:28px!important;height:28px!important;font-size:14px!important;background:var(--c1)!important;color:#fff!important}
-html.rapi main .flow .fhd>div>b{font-size:17px!important;color:var(--tx)!important}
-html.rapi main .flow details.fio{margin-top:2px}
-html.rapi main .flow details.fio>summary{font-size:12.5px;color:var(--mu);cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:4px}
-html.rapi main .flow details.fio>summary::-webkit-details-marker{display:none}
-html.rapi main .flow details.fio>summary{position:relative;padding-right:16px}
-html.rapi main .flow details.fio>summary::after{right:2px!important;width:6px!important;height:6px!important;border-width:1.8px!important}
-html.rapi main .flow details.fio>.sm{margin-top:4px}
-html.rapi main .flow .fch{flex-wrap:wrap!important;overflow:visible!important;margin:10px 0 0!important;padding:0!important;gap:5px}
-html.rapi main .flow .fchip{font-size:11.5px!important;padding:3px 9px!important;border-radius:999px;white-space:normal;line-height:1.35}
-html.rapi main .flow .fbtn{padding:4px 11px;font-size:12px;border-radius:999px}
-html.rapi main .flow>.sm{margin-top:6px}
-html.rapi main .flow .fnav{margin-top:10px!important}
-html.rapi main .flow .fnav .fnx{padding:8px 14px!important;border-radius:10px!important;box-shadow:none!important;font-size:14px}
-html.rapi main .flow .fcc .btn{font-size:12px;padding:5px 9px;border-radius:8px}
-/* hasil debit puncak tab 5 di kepala langkah */
-html.rapi main .flow .fres{border-radius:12px}
-html.rapi main .flow .frt{background:var(--sf)!important;border:1px solid var(--bd);border-radius:10px;border-top:3px solid currentColor}
-html.rapi main .flow .frt.c1{color:var(--t1b)}html.rapi main .flow .frt.c2{color:var(--t2b)}html.rapi main .flow .frt.c3{color:var(--t3b)}html.rapi main .flow .frt.c4{color:var(--t4b)}
-html.rapi main .flow .frt b{color:var(--tx)!important;font-size:22px}
-html.rapi main .flow .frt.frc b{color:var(--mu)!important;font-size:19px}
-html.rapi main .flow .frt.frp{border-color:var(--c1);border-top-color:var(--c1);background:color-mix(in srgb,var(--c1) 6%,var(--sf))!important}
-
-/* --- ringkasan di kop (sub-DAS, tahun, satuan + indikator tab) --- */
-html.rapi #sub .sbc{border-radius:10px!important;font-size:12.5px!important;padding:4px 10px!important;font-weight:600}
-
 /* --- HP --- */
 @media (max-width:760px){
- /* kop: kapsul jadi kisi rapi, tidak ada yang terpotong di kanan */
- html.rapi #sub{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px!important;justify-content:stretch;padding:12px 10px 4px!important}
- html.rapi #sub .sbxg{display:contents!important}
- html.rapi #sub .sbc{min-width:0;justify-content:center;text-align:center;padding:5px 6px!important;font-size:12px!important;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
- html.rapi #sub .sbc>i{flex:none}
  html.rapi main section .card,html.rapi main section details.card{padding:12px 13px!important;border-radius:12px!important}
- html.rapi main .flow{padding:11px 12px!important}
- html.rapi main .flow .fnav .fnx{width:100%}
  html.rapi main .k{grid-template-columns:repeat(2,minmax(0,1fr))}
  html.rapi main .k>div b{font-size:17px}
 }
 /* --- desktop --- */
 @media (min-width:1100px){
- html.rapi body>main .flow{padding:16px 20px!important;background:var(--sf)!important}
  html.rapi body>main section .cc>h2{font-size:16px}
- html.rapi body>main .flow .fnav{justify-content:space-between}
 }

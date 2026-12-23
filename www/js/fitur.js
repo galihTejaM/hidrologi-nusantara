@@ -41,7 +41,10 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-23b',items:[
+ baru:[{id:'2026-12-23c',items:[
+  {i:'eye',t:'Kepala halaman lebih ringkas',p:'Tiap tab dibuka dengan satu kalimat dan satu baris angka penting.'},
+  {i:'check',t:'Tombol Lanjut ada di akhir tab',p:'Lihat hasilnya dulu, lalu lanjut. Isian dari tab lain cukup ditunjukkan nomor kartunya.'}]},
+  {id:'2026-12-23b',items:[
   {i:'star',t:'Lebih cepat dan ringan di HP',p:'Membuka pekerjaan dan mengubah isian lebih cepat, dan HP tidak lagi terus bekerja saat aplikasi dibiarkan terbuka.'}]},
  {id:'2026-12-23a',items:[
   {i:'check',t:'Pekerjaan kosong benar-benar kosong',p:'Tanpa sisa data Way Apu: judul memakai nama pekerjaan, lintang dan elevasi diambil dari DAS Anda.'}]},

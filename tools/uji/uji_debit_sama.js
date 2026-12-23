@@ -53,8 +53,8 @@ const HUJAN=[0,2,8,20,35,18,9,4,1,...Array(26).fill(0)];
   cek('tanpa sub-DAS: model DAS utuh, 636,7 m³/s',u.sd===0&&Math.abs(u.m[0]-636.7)<.05,[u.sd,u.m]);samaTabel('DAS utuh',u,u.W)})();
 
  const kalibrasi=(async()=>{const pg=await buka();await Promise.all([pg.waitForNavigation({waitUntil:'commit'}),pg.evaluate(()=>{HidroProyek.create({name:'Uji kalibrasi',meta:{data:'contoh'}})})]);await pg.siap();
-  const chip=()=>pg.evaluate(async()=>{const tab=async i=>{document.querySelector(`#nv button[data-i="${i}"]`).click();await jeda(900)};await tab(9);const l8=[...document.querySelectorAll('#flow .fch *')].map(e=>e.textContent).filter(t=>/Langkah 7/.test(t))[0]||'';await tab(8);const s8=document.getElementById('sub').innerText;await tab(2);
-   return{l8,s8,frp:(document.querySelector('#flow .frp')||{}).textContent||'',mS:LAST.mS,cn:HidroCnKartu.nilai(),tc:LAST.tc}});
+  const chip=()=>pg.evaluate(async()=>{const tab=async i=>{document.querySelector(`#nv button[data-i="${i}"]`).click();await jeda(900)};await tab(9);const l8=flowStatus(9).find(t=>/Langkah 7/.test(t))||'';await tab(8);const s8=document.getElementById('sub').innerText;await tab(2);
+   return{l8,s8,frp:document.getElementById('sub').textContent,mS:LAST.mS,cn:HidroCnKartu.nilai(),tc:LAST.tc}});
   const a=await chip();cek('sebelum kalibrasi: label belum dikalibrasi',/belum dikalibrasi/.test(a.l8)&&/Belum dikalibrasi/.test(a.s8)&&!/terkalibrasi/.test(a.frp),a);
   // kejadian buatan dari hitungan terpisah: CN 82, tc tiap sub-DAS × 1,4, aliran dasar 12 m³/s
   const D=await pg.evaluate(()=>LAST.sd.sub.map(s=>({u:uhBuild(Object.assign({},s.p,{tcm:'man',tcman:s.U.tc*1.4})).S,K:s.r.Lr/(3.6*SB.v),X:s.r.X}))),obs=cn=>gabung(D.map(s=>({...s,pe:peCN(HUJAN,cn)})),HUJAN.length,12);

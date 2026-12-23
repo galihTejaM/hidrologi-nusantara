@@ -1,6 +1,6 @@
 // Pecahan dari inti.js (perapian tahap E, isi tidak diubah): nomor subbab (noJ), pola hujan/hyetograf (tpPat, hyCalc), pembungkus grafik.
 // Dimuat berurutan sebelum inti.js; semua nama tetap global seperti sebelumnya.
-// Nomor subbab terkini menurut judul kartu (dipakai teks rujukan seperti "Ubah di 4.9" agar tidak usang saat urutan berubah)
+// Nomor subbab terkini menurut judul kartu (dipakai teks rujukan seperti "Diisi di 4.5" agar tidak usang saat urutan berubah)
 // Kartu GIUH (3.4) disisipkan sesaat sesudah tab 3 digambar; sebelum itu nomor di layar belum nomor akhir, jadi dipakai nomor cadangan.
 function noJ(p,judul,cad){if(+p===6&&!document.getElementById('giuhbox'))return cad;try{const sec=document.getElementById('p'+p);if(sec)for(const h of sec.querySelectorAll('h2')){const s=h.querySelector('.stn');if(!s)continue;const t=(h.dataset.k||h.textContent.slice(s.textContent.length)).trim();if(t.startsWith(judul))return s.textContent}}catch(_){}return cad}
 // Pola hujan (tpPat) dan hyetograf (hyCalc) satu-satunya, dipakai semua kartu (dulu ada salinan lama di sini dan versi baru di hujan-jam-jaman.js).

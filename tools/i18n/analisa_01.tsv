@@ -20,7 +20,6 @@ mm/hari	mm/day	mm/天	mm/日
 #. Hujan rencana	#. Design rainfall	#. 设计暴雨	#. 計画降雨
 #. Hidrograf banjir	#. Flood hydrograph	#. 洪水过程线	#. 洪水ハイドログラフ
 #. Debit andalan	#. Dependable flow	#. 保证流量	#. 確保流量
-Lanjut ke #. Readme	Next: #. Readme	下一步：#. 说明	次へ：#. 説明
 Pekerjaan baru	New project	新建项目	新規プロジェクト
 Kembali ke daftar pekerjaan	Back to project list	返回项目列表	プロジェクト一覧に戻る
 Menu pekerjaan	Project menu	项目菜单	プロジェクトメニュー
@@ -53,7 +52,6 @@ Memakai data bawaan (belum ada berkas diunggah)	Using built-in data (no file upl
 Belum diimpor	Not imported yet	尚未导入	未読み込み
 Ukuran maksimum DEM hasil potong (pilih sebelum impor)	Maximum size of clipped DEM (choose before import)	裁剪后 DEM 最大尺寸（导入前选择）	切り出し後の DEM 最大サイズ（読み込み前に選択）
 Saran ini sudah dipakai	This suggestion is already applied	已采用此建议	この提案は適用済みです
-Ubah di # Impor data	Change in # Data import	在 # 数据导入 中修改	# データ読み込みで変更
 Zoom ke Batas DAS / sub-DAS	Zoom to catchment / sub-catchment boundary	缩放至流域/子流域边界	流域／サブ流域境界にズーム
 Zoom ke Sungai	Zoom to rivers	缩放至河流	河川にズーム
 Zoom ke Sel GPM	Zoom to GPM cells	缩放至 GPM 网格	GPM セルにズーム

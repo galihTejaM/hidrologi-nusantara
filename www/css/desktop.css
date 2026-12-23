@@ -17,8 +17,6 @@ main section table{font-size:13px}
 main section table th,main section table td{white-space:normal}
 /* tabel sempit (≤5 kolom) tidak direntang selebar layar agar angka mudah dibaca berdampingan */
 main section table:not(:has(tr>:nth-child(6))){max-width:1000px}
-/* bilah berikutnya: di tengah kolom isi, bukan di tengah layar */
-#nextbar{left:calc(var(--dk-nav) + 24px);bottom:20px}
 /* penunjuk tetikus: elemen yang bisa diklik terlihat bisa diklik */
 nav button,.btn,summary,[data-i],.cc>h2{cursor:pointer}
 /* gulir halus dengan tetikus: bilah gulir tabel tipis tapi terlihat */
@@ -52,8 +50,9 @@ main section .cc>h2{font-size:17px;font-weight:650}
 main section .stn{border:0;background:color-mix(in srgb,var(--c1) 12%,var(--sf));border-radius:7px;padding:2px 7px}
 main section .grp{color:var(--c1);margin-top:26px}
 main section .grp::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--c1) 35%,transparent),transparent)}
-/* kartu langkah (kepala tiap tab) */
-body>main .flow{background:linear-gradient(135deg,var(--sf) 0%,color-mix(in srgb,var(--c1) 9%,var(--sf)) 100%)!important;border:1px solid color-mix(in srgb,var(--c1) 18%,var(--bd))!important;box-shadow:var(--dk-sh)!important;padding:22px 24px!important}
+/* judul aplikasi sudah ada di kepala biru; tetap terbaca pembaca layar */
+.hd{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fhd b{font-size:22px}.fno{width:36px;height:36px;font-size:16px}.fkt{font-size:15px}
 /* isian */
 main section input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),main section select{min-height:42px;border-radius:10px;border:1px solid var(--bd);background:var(--sf);-webkit-backdrop-filter:none;backdrop-filter:none;transition:border-color .15s,box-shadow .15s}
 main section input:not([type=checkbox]):not([type=radio]):hover,main section select:hover{border-color:color-mix(in srgb,var(--c1) 45%,var(--bd))}
@@ -68,5 +67,4 @@ main section table td{border-bottom:1px solid color-mix(in srgb,var(--bd) 55%,tr
 main .btn{border-radius:10px;box-shadow:none;transition:background .15s,border-color .15s,transform .1s}
 main .btn:hover{border-color:color-mix(in srgb,var(--c1) 45%,var(--bd))}
 main .btn:active{transform:translateY(1px)}
-#nextbar .nbx{background:linear-gradient(135deg,#1d4ed8,#2563eb);box-shadow:0 12px 28px -10px rgba(29,78,216,.6)}
 main section table th,main section table td{padding-left:8px;padding-right:8px}

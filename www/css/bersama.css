@@ -285,5 +285,5 @@ html.kg section:not(#p0):not(#p5):not(.hid)~#kgk{display:block}
 html.kd:not(.kg) .kdn{display:flex;flex-direction:column;gap:2px;margin:0 0 12px;padding:10px 14px;border-radius:12px;border:1px solid #fdba74;background:#fff7ed;color:#9a3412;font-size:13px}
 html.kosong #dasnote{display:none}
 @media (prefers-color-scheme:dark){html.kd:not(.kg) .kdn{background:#431407;border-color:#9a3412;color:#fed7aa}.kgc .kgi{background:#1e3a5f;color:#93c5fd}}
-html.kgt #flow,html.kg #sub{display:none!important}
+html.kgt #flow{display:none!important}
 html.kgt #kgk{display:block}

@@ -18,14 +18,14 @@ const bulat=(v,d)=>+v.toFixed(d),angka=id=>{const e=$(id);return e&&e.value!==''
 const sama=P=>P.every(([id,v])=>Math.abs(angka(id)-v)<=MIN_SELISIH*Math.max(1,Math.abs(v)));
 const JR=[9,'Penelusuran banjir waduk','8.1'],nomor=()=>`<span class="notr sdnj" data-j="${JR[0]}|${JR[1]}">${noJ(...JR)}</span>`;
 let usul={};
-function tulis(id,P,isi){const el=$(id);if(!el)return;usul[id]=P;const h=!P?`<span>Data waduk belum diisi.</span> <button type="button" class="btn sg" data-goto="9|rvtab"><span>Isi di</span> ${nomor()}</button>`
+function tulis(id,P,isi){const el=$(id);if(!el)return;usul[id]=P;const h=!P?`<span>Data waduk belum diisi.</span> <span>Isi di</span> ${nomor()}.`
   :sama(P)?`<span>Sama dengan data waduk di</span> ${nomor()}.`:`${isi} <button type="button" class="btn sg" data-waduk="${id}">Pakai angka ini</button>`;
  if(el.__h!==h){el.__h=h;el.innerHTML=h}}
 function segarkan(){const m=$('krbmode');if(m&&$('krbwd')){const t=runtuh(m.value!=='piping');
   tulis('krbwd',t&&[['krbhw',bulat(t.h,2)],['krbv',bulat(t.V,3)],['krbas',bulat(t.A,3)]],t&&`<span>Dari data waduk</span> ${nomor()} <span>pada ${t.acuan} ${f(t.E,2)} m:</span> <b><span class="notr">hw ${f(t.h,2)} m, Vw ${f(t.V,3)}</span> <span>juta m³</span><span class="notr">, ${f(t.A,3)} km²</span></b>. <span>Dasar bukaan dianggap di elevasi terendah lengkung kapasitas.</span>${t.lewat?' <span>Tampungan di atas data terakhir diperkirakan linear.</span>':''}`)}
  if($('sjwd')){const h=tinggi();tulis('sjwd',isFinite(h)&&h>0?[['sjh',bulat(h,2)]]:null,isFinite(h)&&h>0?`<span>Dari data waduk</span> ${nomor()}: <b class="notr">h ${f(h,2)} m</b>. <span>Puncak dikurangi elevasi terendah lengkung kapasitas; periksa bila pondasi lebih dalam.</span>`:'');
   // lengkung kapasitas sudah ada, hanya elevasi puncak yang kurang
-  if(!usul.sjwd&&RV.ok){const e=$('sjwd'),t=`<span>Isi elevasi puncak bendungan di</span> <button type="button" class="btn sg" data-goto="9|rvtop">${nomor()}</button>`;if(e.__h!==t){e.__h=t;e.innerHTML=t}}}}
+  if(!usul.sjwd&&RV.ok){const e=$('sjwd'),t=`<span>Isi elevasi puncak bendungan di</span> ${nomor()}.`;if(e.__h!==t){e.__h=t;e.innerHTML=t}}}}
 let tm=0;const nanti=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{segarkan()}catch(e){console.error(e)}},150)};
 const pantau=e=>{const t=e.target;if(t&&t.closest&&t.closest('#rvbox,#krbox,#sjbox'))nanti()};
 document.addEventListener('input',pantau);document.addEventListener('change',pantau);

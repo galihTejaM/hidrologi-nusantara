@@ -28,11 +28,11 @@ const TABS=[0,6,1,2,11,7,3,4,5,8,9,10];
     const gr=[...document.querySelectorAll('main section:not(.hid) .g,main section:not(.hid) .dg')].filter(e=>e.offsetParent&&e.querySelectorAll('input,select').length>=4).map(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length);
     return {n:T.length,g,sv,gr}});
    tabel+=r.n;geser.push(...r.g.map(x=>Object.assign({tab:t},x)));svgBesar.push(...r.sv);kolom=Math.max(kolom,...r.gr,0);
-   if(t===6)fnav=await pg.evaluate(()=>{const b=[...document.querySelectorAll('.flow .fnav .btn:not(.fnx)')].find(b=>b.offsetParent);if(!b)return null;const s=getComputedStyle(b);return {c:s.color,bg:s.backgroundColor}})}
+   if(t===6)fnav=await pg.evaluate(()=>{const b=[...document.querySelectorAll('.flow .fcc .btn,#fakhir .btn:not(.fnx)')].find(b=>b.offsetParent);if(!b)return null;const s=getComputedStyle(b);return {c:s.color,bg:s.backgroundColor}})}
   cek(`tidak ada tabel yang perlu digeser (${tabel} tabel di 12 tab, semua kartu dibuka)`,geser.length===0,geser.slice(0,5));
   cek(`isian parameter berkolom (grid isian terlebar ${kolom} kolom)`,kolom>=(W>1500?7:5),kolom);
   cek('grafik tidak lebih tinggi dari 60% layar',svgBesar.length===0,svgBesar.slice(0,5));
-  cek('tombol kartu langkah (sebelumnya, Buka semua) terbaca: bukan teks putih di latar terang',fnav&&fnav.c!=='rgb(255, 255, 255)',fnav);
+  cek('tombol kepala halaman dan akhir tab (Buka semua, sebelumnya) terbaca: bukan teks putih di latar terang',fnav&&fnav.c!=='rgb(255, 255, 255)',fnav);
   await c.close()}
  console.log('2. Tampilan HP 390 px tidak berubah');{const {c,pg}=await contoh(390,844);
   const r=await pg.evaluate(()=>({css:[...document.styleSheets].some(s=>/desktop\.css/.test(s.href||'')&&s.media.mediaText.includes('1100')),mw:getComputedStyle(document.querySelector('body>main')).maxWidth,nav:getComputedStyle(document.getElementById('nv')).flexDirection,disp:getComputedStyle(document.querySelector('body>main')).display}));

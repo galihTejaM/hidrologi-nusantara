@@ -10,11 +10,11 @@ function ikut(sumber){return{sendiri:null,
  nilai(){const s=sumber();if(this.sendiri!==null&&this.sendiri===s)this.sendiri=null;return this.sendiri===null?s:this.sendiri},
  isi(v){this.sendiri=v===sumber()?null:v},beda(){return this.sendiri!==null&&this.sendiri!==sumber()}}}
 // no = [tab, awal judul kartu, nomor cadangan]; kelas sdnj membuat nomornya dibetulkan sesudah kartu diberi nomor (subtab-das.js)
-const tombol=(tuju,no)=>`<button type="button" class="btn sg" data-goto="${tuju}"><span>Ubah di</span> <span class="notr sdnj" data-j="${no[0]}|${aman(no[1])}">${aman(noJ(...no))}</span></button>`;
+const rujuk=no=>`<span>Diisi di</span> <span class="notr sdnj" data-j="${no[0]}|${aman(no[1])}">${aman(noJ(...no))}</span>`;
 // tampilan nilai (bukan isian) + isian tersembunyi ber-id lama
-const fld=(id,label,teks,nilai,tuju,no,ket)=>`<div class="fld"><span class="cnlb">${label}</span><b class="cnv" data-ikut="${id}">${teks}</b><small>${ket?ket+' ':''}${tombol(tuju,no)}</small><input type="hidden" id="${id}" value="${aman(nilai)}"></div>`;
+const fld=(id,label,teks,nilai,no,ket)=>`<div class="fld"><span class="cnlb">${label}</span><b class="cnv" data-ikut="${id}">${teks}</b><small>${ket?`<span>${ket}</span>${/[.!?]$/.test(ket)?' ':'. '}`:''}${rujuk(no)}</small><input type="hidden" id="${id}" value="${aman(nilai)}"></div>`;
 // pemberitahuan nilai lama yang berbeda. b = [[label, nilai di sini, nilai di sumber], …]
 const kabar=(b,kunci)=>b.length?`<div class="w mt ikbeda"><b>Nilai lama di kartu ini berbeda dan masih dipakai.</b> ${b.map(x=>`<span class="ikb"><span>${x[0]}</span>: <b>${x[1]}</b> <span>di sini,</span> <b>${x[2]}</b> <span>di kartu sumber</span></span>`).join('; ')}. <button type="button" class="btn sg" data-samakan="${kunci}">Samakan dengan kartu sumber</button></div>`:'';
 const st=document.createElement('style');st.textContent='.fld>.cnlb,.fld>.cnv{display:block}.ikbeda{grid-column:1/-1}.ikbeda .btn{margin-top:6px}';document.head.appendChild(st);
-window.HidroIkut={ikut,fld,kabar,tombol};
+window.HidroIkut={ikut,fld,kabar,rujuk};
 })();

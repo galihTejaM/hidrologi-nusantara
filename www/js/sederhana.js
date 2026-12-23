@@ -27,7 +27,7 @@ function perbarui(){const b=BHS();document.querySelectorAll('#p2 details.dadv').
  const tc=$('iTc'),tm=$('iTcm');if(tc&&tm)tm.closest('.fld').style.display=tc.value==='man'?'':'none'}
 document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#p2'))setTimeout(perbarui,0)});
 document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#p2 details.dadv'))perbarui()});
-document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#nv button,[data-goto],[data-flow]'))setTimeout(perbarui,300)});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#nv button,[data-flow]'))setTimeout(perbarui,300)});
 // ---------- U6 ----------
 // [arti bahasa Indonesia, arti bahasa Inggris]; bahasa lain memakai arti bahasa Inggris
 const G={
