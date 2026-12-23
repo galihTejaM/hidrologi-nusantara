@@ -34,6 +34,7 @@ const PAGAR=[
  'uji_pekerjaan_kosong',   // pekerjaan kosong tanpa sisa data Way Apu di tab, kepala, dan laporan; lintang/elevasi dari DAS pengguna; simpanan lama dibersihkan
  'uji_simpanan_hitung',    // hitungan yang disimpan supaya cepat = hitungan segar sesudah tiap isian berubah; menu bawah tidak membebani saat diam
  'uji_kepala_halaman',     // kepala tiap tab satu kalimat dan satu baris ringkasan, tanpa tombol lompat, Lanjut ke di akhir tab; HP 360 px, 4 bahasa, kontras
+ 'uji_susunan_awal',       // tab 1–3: 3/3/6 kartu, satu kalimat per kartu, Rincian ≤ 3 butir, parameter DAS terisi dari KML, kunci simpan tetap; HP 360 px, 4 bahasa, kontras
  'uji_versi_capacitor',    // core, android, cli satu versi dan tidak di bawah versi yang menutup CVE-2026-103922
 ];
 const MIME={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.mjs':'application/javascript; charset=utf-8',

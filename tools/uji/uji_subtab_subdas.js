@@ -22,12 +22,12 @@ const U='http://127.0.0.1:8790/index.html';
    urut:K.every((c,i)=>!i||(K[i-1].compareDocumentPosition(c)&Node.DOCUMENT_POSITION_FOLLOWING)),bar:!!document.querySelector('#sdtab,.sdtl,[data-sdt]'),
    min:K.map(c=>c.classList.contains('min')),lebar:[...p.querySelectorAll('.card')].filter(c=>c.checkVisibility()&&c.getBoundingClientRect().right>innerWidth+0.5).length}},id);
  cek('tidak ada baris subtab/kelompok',!s0.bar,s0);
- cek('4 kartu terpisah di tab 3, urut, judul bernomor 3.1–3.4 tampil',s0.ada.every(Boolean)&&s0.urut&&s0.h2.join(' ')==='3.1 3.2 3.3 3.4',s0);
- cek('kartu inti terbuka (3.1, 3.2 Nilai CN, 3.3), GIUH ringkas (dapat dibuka)',s0.min.join()==='false,false,false,true',s0.min);
+ cek('kartu DAS terpisah di tab 3, urut, bernomor 3.1, 3.2, 3.3, dan 3.6',s0.ada.every(Boolean)&&s0.urut&&s0.h2.join(' ')==='3.1 3.2 3.3 3.6',s0);
+ cek('hanya Parameter DAS (3.3) yang terbuka, kartu lain ringkas (dapat dibuka)',s0.min.join()==='true,true,false,true',s0.min);
  cek('tidak ada kartu keluar layar HP',s0.lebar===0,s0);
- for(const i of [3]){await pg.click(`#${id[i]}>h2`);await sleep(300);cek(`ketuk judul ${3}.${i+1} membuka kartu #${id[i]}`,await pg.evaluate(i=>{const c=document.getElementById(i);return !c.classList.contains('min')&&[...c.children].filter(e=>e.tagName!=='H2'&&e.checkVisibility()).length>0},id[i]))}
- const lp=await pg.evaluate(()=>{const d=[...document.querySelectorAll('#p6 details.sdket')];return{n:d.length,isi:d.map(x=>x.textContent.length),das:/dipakai semua HSS/.test(document.querySelector('#dasbox details.sdket').textContent)}});
- cek('keterangan panjang dilipat (3.1, sungai di 3.1, CN, Parameter DAS), isi tetap ada',lp.n===4&&lp.isi.every(x=>x>60)&&lp.das,lp);
+ for(const i of [0,1,3]){await pg.click(`#${id[i]}>h2`);await sleep(300);cek(`ketuk judul ${s0.h2[i]} membuka kartu #${id[i]}`,await pg.evaluate(i=>{const c=document.getElementById(i);return !c.classList.contains('min')&&[...c.children].filter(e=>e.tagName!=='H2'&&e.checkVisibility()).length>0},id[i]))}
+ const lp=await pg.evaluate(()=>{const d=['sdb','sdcn','dasbox','giuhbox'].map(i=>document.querySelector('#'+i+' details.rin'));return{n:d.filter(Boolean).length,isi:d.map(x=>x?x.textContent.length:0),das:/Muskingum/.test(d[2].textContent)}});
+ cek('penjelasan panjang dilipat di Rincian (3.1, 3.2, 3.3, 3.6)',lp.n===4&&lp.isi.every(x=>x>60)&&lp.das,lp);
  const rk=await pg.evaluate(()=>{const d1=document.querySelector('#sdb>details.sdlt'),d2=document.querySelector('#rivcard>details.sdlt'),r=document.querySelector('#rivcard>.sdrs');
   return{d1:d1&&!d1.open&&d1.querySelectorAll('input[type=checkbox]').length,s1:d1&&d1.querySelector('summary').textContent,d2:d2&&!d2.open&&/Luas DAS A/.test(d2.textContent)&&!d2.querySelector('svg[role=img]')&&!!document.querySelector('#sdb #rivcard svg[role=img]')?.checkVisibility(),r:r&&r.textContent,h:Math.round(document.getElementById('sdb').getBoundingClientRect().height)}});
  cek('3.1: daftar 17 sub-DAS dilipat (centang tetap ada)',rk.d1===17&&/\(17\)/.test(rk.s1),rk);
@@ -37,13 +37,13 @@ const U='http://127.0.0.1:8790/index.html';
   const on=()=>PG.polys.filter(p=>p.on!==false).length,n1=on(),d2=document.querySelector('#sdb>details.sdlt');const cb2=d2.querySelector('input[type=checkbox]');cb2.click();await new Promise(r=>setTimeout(r,1200));return{n1,n2:on(),buka:d2.open,s:d2.querySelector('summary').textContent}});
  cek('centang di daftar terlipat tetap bekerja (17 → 16 → 17) dan lipatan tetap terbuka',ub.n1===16&&ub.n2===17&&ub.buka,ub);
  await pg.click('#sdb [data-sdpeta]');await sleep(1200);
- cek('3.1: tombol Lihat peta DAS menggulir ke peta (3.5) dan peta tampil',await pg.evaluate(()=>{const m=document.getElementById('lfmap').getBoundingClientRect();return !!document.querySelector('#sdb [data-ui="globe"]')&&m.height>100&&m.top<innerHeight&&m.bottom>0}));
+ cek('3.1: tombol Lihat peta DAS menggulir ke peta (3.4) dan peta tampil',await pg.evaluate(()=>{const m=document.getElementById('lfmap').getBoundingClientRect();return !!document.querySelector('#sdb [data-ui="globe"]')&&m.height>100&&m.top<innerHeight&&m.bottom>0}));
 
  console.log('2. Qp desain dari model sub-DAS');
  const d=await pg.evaluate(()=>{const L=LAST,Q=qAll(L),q2=Q.find(q=>q.T===L.Tk);let sb=NaN;try{const t=document.createElement('div');t.innerHTML=sbCard();const r=[...t.querySelectorAll('table tr')].pop();sb=+r.cells[r.cells.length-2].textContent.replace(/\./g,'').replace(',','.')}catch(_){}
   const I=HidroBendungan.inflow('Q'+L.Tk,'S');return{n:L.sd.n,mS:L.mS,lump:L.lump.mS,mN:L.mN,lN:L.lump.mN,q2:q2&&q2.S,q2sd:q2&&q2.sd,sb,inf:I&&Math.max(...I.q),infsd:I&&I.sd,Tk:L.Tk}});
  cek('17 sub-DAS Way Apu dipakai',d.n===17,d);
- cek('Qp SCS desain = jumlah tabel model sub-DAS (6.4)',Math.abs(d.mS-d.sb)<0.06,d);
+ cek('Qp SCS desain = jumlah tabel sub-DAS (3.3)',Math.abs(d.mS-d.sb)<0.06,d);
  cek('Qp SCS desain (sub-DAS) ≈ 518,9 m³/s, pembanding DAS utuh ≈ 636,7 m³/s',Math.abs(d.mS-518.94)<0.5&&Math.abs(d.lump-636.74)<0.5,d);
  cek('tabel semua kala ulang memakai model sub-DAS (sama dengan Qp utama)',d.q2sd===1&&Math.abs(d.q2-d.mS)<1e-6,d);
  cek('inflow waduk memakai model sub-DAS',d.infsd===1&&Math.abs(d.inf-d.mS)<1e-6,d);
@@ -76,13 +76,13 @@ const U='http://127.0.0.1:8790/index.html';
  // kontras tema gelap: teks kotak wajib/tanda kuning dan kartu 3.1–3.4 terbaca (≥ 4,5:1)
  const kont=async()=>pg.evaluate(()=>{const rgb=s=>s.match(/[\d.]+/g).slice(0,3).map(Number),lum=c=>{const a=c.map(v=>{v/=255;return v<=0.03928?v/12.92:((v+0.055)/1.055)**2.4});return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2]},rasio=(a,b)=>{const x=lum(rgb(a)),y=lum(rgb(b));return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05)};
   const bg=e=>{for(;e;e=e.parentElement){const c=getComputedStyle(e).backgroundColor;if(!/rgba\(.*,\s*0\)|transparent/.test(c))return c}return 'rgb(255,255,255)'};
-  return [...document.querySelectorAll('#sdb>h2,#sdcn .sdcnt b,#sdcn .sdcnt td,#dasbox .sdmod span,#sdb .sdpeta span,#rivcard>h3,#rivcard .rvsrc b,#rivcard .rvsrc span,#rivcard .sdrs b')].filter(e=>e.checkVisibility()).map(e=>+rasio(getComputedStyle(e).color,bg(e)).toFixed(2))});
+  return [...document.querySelectorAll('#sdb>h2,#sdcn .sdcnt b,#sdcn .sdcnt td,#dasbox .sub,#dasbox summary,#sdb .sdpeta span,#rivcard>h3,#rivcard .rvsrc b,#rivcard .rvsrc span,#rivcard .sdrs b')].filter(e=>e.checkVisibility()).map(e=>+rasio(getComputedStyle(e).color,bg(e)).toFixed(2))});
  await pg.emulateMedia({colorScheme:'dark'});await sleep(300);const kt=await kont();
  cek('tema gelap (sistem): kontras teks kartu 3.1–3.4 ≥ 4,5:1',kt.length>5&&Math.min(...kt)>=4.5,kt);
  await pg.evaluate(()=>HidroTema.set('gelap'));await pg.emulateMedia({colorScheme:'light'});await sleep(300);const kt2=await kont();
  cek('tema gelap dipilih manual: kontras ≥ 4,5:1',kt2.length>5&&Math.min(...kt2)>=4.5,kt2);
  await pg.context().close();pg=await buka({bhs:'en'});await tab(pg,6);
- const en=await pg.evaluate(()=>[...document.querySelectorAll('#sdb .sdpeta,#sdcn .sdcnt,#dasbox .sdmod')].map(e=>e.textContent).join(' | '));
+ const en=await pg.evaluate(()=>[...document.querySelectorAll('#sdb .sdpeta,#sdcn .sdcnt,#dasbox .sub')].map(e=>e.textContent).join(' | '));
  cek('bahasa Inggris: isi tambahan kartu diterjemahkan',/View catchment map/.test(en)&&/sub-basin/i.test(en)&&!/Lihat peta DAS/.test(en),en);
 
  console.log('6. Bagi otomatis jadi sub-DAS (DEM global, perlu jaringan)');

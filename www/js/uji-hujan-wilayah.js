@@ -1,5 +1,5 @@
 // ===== Uji metode hujan wilayah (Des 2026, dari kajian perangkat lunak pembanding) =====
-// Kartu di tab 3 bagian B, sesudah "Tabel bobot titik GPM". Membandingkan metode hujan wilayah pada data GPM pekerjaan ini:
+// Lipatan di kartu Hujan wilayah (tab 3). Membandingkan metode hujan wilayah pada data GPM pekerjaan ini:
 // A. Hujan wilayah tiap metode terhadap acuan sel grid (bobot = persentase luas sub-DAS di tiap sel GPM). Untuk data grid,
 //    cara sel grid adalah rata-rata luas yang eksak, jadi metode lain dinilai dari selisihnya terhadap acuan ini.
 // B. Uji tinggalkan-satu-titik (leave-one-out): hujan harian di satu titik GPM ditebak dari titik lain dengan cara tiap metode
@@ -48,22 +48,23 @@ function hitung(){const keep=PG.method;let C0;try{PG.method='grid';C0=pgCompute(
  return{A,B,bB,pilih,gridOk,covMin,nP:P.length,nY:amR.length,cor,mR,r100R}}
 function why(U){if(U.pilih==='grid')return `cakupan sel GPM terhadap setiap sub-DAS aktif ${g(U.covMin*100,0)}% (≥ 95%), sehingga bobot persentase luas sel adalah rata-rata luas yang eksak untuk data grid. Metode lain hanya mendekati nilai ini.`;
  return `<span>cakupan sel GPM hanya ${g(U.covMin*100,0)}% (< 95%), sehingga sel grid tidak menutup seluruh DAS.</span> <span>Dipilih metode titik dengan jumlah peringkat terkecil pada uji tinggalkan-satu-titik:</span> <span>${NM[U.pilih]}</span> <span>(jumlah peringkat ${U.bB?U.bB.sc:'-'}).</span>`}
+let HWO=false;document.addEventListener('toggle',e=>{if(e.target.id==='hwbox')HWO=e.target.open},true);
 function html(){if(typeof PG==='undefined'||!PG.polys||!PG.polys.length)return '';const U=HWU.k===key()?HWU.res:null;
  const btn=`<div class="mt"><button type="button" class="btn" data-hwuji>${U?'Uji ulang':'Uji metode hujan wilayah'}</button> <span class="sm">Membandingkan sel grid, Thiessen, isohyet, dan aritmetik pada data GPM pekerjaan ini, lalu memilih satu.</span></div>`;
- let h=`<div class="card" id="hwbox"><h2>Uji metode hujan wilayah</h2><div class="sub"><span>Memilih metode hujan wilayah dari data, bukan dari kebiasaan.</span> <span>Hujan rencana R100 memakai distribusi dari Pemilihan metode:</span> <span class="notr">${esc(ML[pgDist()]||pgDist())}</span>.</div>${btn}`;
- if(!U)return h+(HWU.err&&HWU.k===key()?`<div class="er mt">${esc(HWU.err)}</div>`:'')+'</div>';
+ let h=`<details class="lip" id="hwbox"${HWO?' open':''}><summary>Uji metode hujan wilayah</summary><div>${btn}`;
+ if(!U)return h+(HWU.err&&HWU.k===key()?`<div class="er mt">${esc(HWU.err)}</div>`:'')+'</div></details>';
  const cur=PG.method,pk=U.pilih,ap=!!AW;
  h+=`<div class="k mt"><div><b>${NM[pk]}</b><span>${cur===pk?'metode terpilih (sudah dipakai)':'metode terpilih'}</span></div><div><b>${g(U.covMin*100,0)}%</b><span>cakupan sel GPM terkecil di sub-DAS aktif</span></div><div><b>${f(U.nP,0)}</b><span>titik GPM · ${f(U.nY,0)} tahun</span></div></div>
  <div class="nt"><b>Alasan:</b> ${why(U)}</div>
- ${cur===pk?'':`<div class="mt"><button type="button" class="btn pri" data-hwpakai="${pk}"><span>Pakai</span> <span>${NM[pk]}</span></button>${ap?'':' <span class="sm"><span>Bobot hujan wilayah belum dipakai analisis; centang "Pakai bobot" di subbab</span> '+noJ(6,'Sel GPM dan metode','3.5')+'.</span>'}</div>`}
- <h3 style="font-size:15px;margin:14px 0 6px">A. Hujan wilayah tiap metode dibanding acuan sel grid</h3>
+ ${cur===pk?'':`<div class="mt"><button type="button" class="btn pri" data-hwpakai="${pk}"><span>Pakai</span> <span>${NM[pk]}</span></button>${ap?'':' <span class="sm">Bobot hujan wilayah belum dipakai analisis; centang "Pakai bobot" di atas.</span>'}</div>`}
+ <h3 style="font-size:15px;margin:14px 0 6px">Hujan wilayah tiap metode dibanding acuan sel grid</h3>
  <div class="sc"><table><tr><th style="text-align:left">Metode</th><th>Rata-rata maks. tahunan (mm)</th><th>R100 (mm)</th><th>Selisih maks. tahunan (%)</th><th>Selisih R100 (%)</th><th>RMSE harian (mm)</th></tr>
  ${U.A.map(r=>`<tr${r.m===pk?' style="background:var(--sf2,rgba(37,99,235,.08));font-weight:700"':''}><td style="text-align:left">${NM[r.m]}${r.m==='grid'?' <span class="sm">(acuan)</span>':''}${r.m===cur?' <span class="appl">Dipakai</span>':''}</td><td>${g(r.mu)}</td><td>${g(r.r100)}</td><td>${r.m==='grid'?'-':g(r.bm)}</td><td>${r.m==='grid'?'-':g(r.br)}</td><td>${r.m==='grid'?'-':g(r.rmse,2)}</td></tr>`).join('')}</table></div>
- <h3 style="font-size:15px;margin:14px 0 6px">B. Uji tinggalkan-satu-titik</h3>
+ <h3 style="font-size:15px;margin:14px 0 6px">Uji tinggalkan-satu-titik</h3>
  <div class="sc"><table><tr><th style="text-align:left">Metode</th><th>RMSE harian (mm) ↓</th><th>KGE ↑</th><th>|Bias maks. tahunan| (%) ↓</th><th>Jumlah peringkat</th></tr>
  ${U.B.map(r=>`<tr${U.bB&&r.m===U.bB.m?' style="font-weight:700"':''}><td style="text-align:left">${NM[r.m]}</td><td>${g(r.rmse,2)} <span class="sm">(${r.rk.rmse})</span></td><td>${g(r.kge,3)} <span class="sm">(${r.rk.kge})</span></td><td>${g(r.bam)} <span class="sm">(${r.rk.bam})</span></td><td><b>${r.sc}</b></td></tr>`).join('')}</table></div>
- <div class="sm mt">A: selisih terhadap sel grid; makin kecil makin dekat dengan rata-rata luas eksak. B: hujan harian tiap titik GPM ditebak dari titik lain (aritmetik = rata-rata titik lain, Thiessen = titik terdekat, isohyet = IDW pangkat ${g(PG.pw||2,1)}), menunjukkan seberapa baik metode titik mewakili tempat yang tidak teramati. Angka dalam kurung = peringkat (1 terbaik). </div><div class="sm">${U.cor?'GPM terkoreksi.':'GPM belum terkoreksi.'}</div>
- ${U.nP<4?'<div class="w mt">Titik GPM kurang dari 4, sehingga uji B lemah.</div>':''}<details class="nrc"><summary>Rincian</summary><div>Rujukan: Thiessen (1911); Chow dkk. (1988) Applied Hydrology bab 3.4; WMO-No. 168 (2009) bab 5; KGE: Gupta dkk. (2009). Sel grid dipakai sebagai acuan karena GPM IMERG adalah nilai rata-rata sel 0,1°, sehingga rata-rata berbobot luas sel yang jatuh di DAS adalah hujan wilayah yang sebenarnya dari data itu.</div></details></div>`;
+ <div class="sm mt">Angka dalam kurung = peringkat (1 terbaik).</div><div class="sm">${U.cor?'GPM terkoreksi.':'GPM belum terkoreksi.'}</div>
+ ${U.nP<4?'<div class="w mt">Titik GPM kurang dari 4, sehingga uji tinggalkan-satu-titik lemah.</div>':''}<details class="nrc"><summary>Cara uji dan rujukan</summary><div>Tinggalkan-satu-titik: hujan harian tiap titik GPM ditebak dari titik lain (aritmetik = rata-rata titik lain, Thiessen = titik terdekat, isohyet = IDW pangkat ${g(PG.pw||2,1)}). Rujukan: Thiessen (1911); Chow dkk. (1988) Applied Hydrology bab 3.4; WMO-No. 168 (2009) bab 5; KGE: Gupta dkk. (2009). Sel grid dipakai sebagai acuan karena GPM IMERG adalah nilai rata-rata sel 0,1°, sehingga rata-rata berbobot luas sel yang jatuh di DAS adalah hujan wilayah yang sebenarnya dari data itu.</div></details></div></details>`;
  return h}
 // siap(): hitung bila belum ada hasil untuk data sekarang (dipakai ekspor laporan dan Excel); hanya membaca data, tidak mengubah metode
 function siap(){if(typeof PG==='undefined'||!PG.polys||!PG.polys.length)return null;const k=key();if(HWU.k===k&&HWU.res)return HWU.res;try{const r=hitung();HWU=r.err?{k,res:null,err:r.err}:{k,res:r,err:''}}catch(er){HWU={k,res:null,err:String(er.message||er)}}

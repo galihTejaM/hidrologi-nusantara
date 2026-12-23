@@ -41,7 +41,10 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-23c',items:[
+ baru:[{id:'2026-12-23d',items:[
+  {i:'map',t:'Parameter DAS terisi sendiri',p:'Impor batas DAS dan sungai (KML/KMZ); luas, panjang, dan kemiringan sungai langsung terisi dan tetap bisa Anda ubah.'},
+  {i:'eye',t:'Tab 1 sampai 3 lebih ringkas',p:'Kartu lebih sedikit, satu kalimat per kartu, dan penjelasan lain ada di Rincian.'}]},
+  {id:'2026-12-23c',items:[
   {i:'eye',t:'Kepala halaman lebih ringkas',p:'Tiap tab dibuka dengan satu kalimat dan satu baris angka penting.'},
   {i:'check',t:'Tombol Lanjut ada di akhir tab',p:'Lihat hasilnya dulu, lalu lanjut. Isian dari tab lain cukup ditunjukkan nomor kartunya.'}]},
   {id:'2026-12-23b',items:[

@@ -273,7 +273,7 @@ html.pub-on #sheet{z-index:960}
 .npaw span{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px 12px}
 .npaw span small{font-weight:400;color:var(--mu,#64748b);font-size:12px;line-height:1.35}
 .npaw input:checked+span small{color:inherit;opacity:.85}
-html.kg #p1,html.kg #p2,html.kg #p3,html.kg #p4,html.kg #p6,html.kg #p7,html.kg #p8,html.kg #p9,html.kg #p10,html.kg #p11,html.kg #p0 #dat{display:none!important}
+html.kg #p1,html.kg #p2,html.kg #p3,html.kg #p4,html.kg #p6,html.kg #p7,html.kg #p8,html.kg #p9,html.kg #p10,html.kg #p11{display:none!important}
 #kgk{display:none}
 html.kg section:not(#p0):not(#p5):not(.hid)~#kgk{display:block}
 .kgc{text-align:center;padding:26px 18px}

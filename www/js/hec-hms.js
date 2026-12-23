@@ -46,7 +46,7 @@ function hmsCard(){const D=hmsData();if(!D)return '';const L=D.L,it='ITB-'+L.itV
  <div class="sc"><table><tr><th style="text-align:left">Waktu</th><th>Hujan (mm)</th></tr>${L.ord.map((p,i)=>`<tr><td style="text-align:left">${D.tstr(i+1)}</td><td>${g(p,2)}</td></tr>`).join('')}<tr style="font-weight:700"><td style="text-align:left">Jumlah</td><td>${g(L.cp,2)}</td></tr></table></div>
  <h3 class="mt">4. Ordinat HSS 1 jam untuk User-Specified Unit Hydrograph (m³/s per 1 mm)</h3>
  <div class="sc"><table><tr><th>Jam</th><th>HSS ${it}</th><th>HSS Nakayasu</th></tr>${[...Array(Math.max(L.uhI.length,L.uhK.length)).keys()].map(k=>`<tr><td>${k}</td><td>${g(L.uhI[k]||0,3)}</td><td>${g(L.uhK[k]||0,3)}</td></tr>`).join('')}</table></div>
- ${D.sub.length?`<h3 class="mt">5. Sub-DAS dan Reach Muskingum</h3><div class="sm">Dari kartu Model sub-DAS. Tiap sub-DAS menjadi Subbasin; Lr &gt; 0 diberi Reach Muskingum menuju titik tinjau.${SB.m==='mc'?' <span>K dan X dari Muskingum-Cunge dengan debit acuan HSS SCS.</span>':''}</div>
+ ${D.sub.length?`<h3 class="mt">5. Sub-DAS dan Reach Muskingum</h3><div class="sm">Dari kartu Parameter DAS. Tiap sub-DAS menjadi Subbasin; Lr &gt; 0 diberi Reach Muskingum menuju titik tinjau.${SB.m==='mc'?' <span>K dan X dari Muskingum-Cunge dengan debit acuan HSS SCS.</span>':''}</div>
  <div class="sc"><table><tr><th style="text-align:left">Sub-DAS</th><th>Area (KM2)</th><th>Curve Number</th><th>Initial Abstraction (MM)</th><th>SCS Lag Time (MIN)</th><th>Snyder Standard Lag (HR)</th><th>Muskingum K (HR)</th><th>Muskingum X</th><th>Number of Subreaches</th></tr>
  ${D.sub.map(s=>`<tr><td style="text-align:left">${esc(s.nm)}</td><td>${g(s.A,2)}</td><td>${g(s.cn,1)}</td><td>${g(s.Ia,2)}</td><td>${g(s.lag,1)}</td><td>${g(s.tp,3)}</td><td>${s.K>0?g(s.K,2):'-'}</td><td>${s.K>0?g(s.X,2):'-'}</td><td>${s.K>0?s.n:'-'}</td></tr>`).join('')}</table></div>`:''}
  <h3 class="mt">${D.sub.length?6:5}. Hasil aplikasi untuk dibandingkan</h3>
@@ -74,7 +74,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
  const wb=hmsBook();if(!wb){say('Pustaka Excel belum dimuat.');return}const name=namaHms();
  try{const d=typeof claude!=='undefined'?await claude.use('downloads'):null;if(!d){say('Unduhan tidak tersedia di tampilan ini.');return}
   await d.save({filename:name,data:new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})])});say('Tersimpan: '+name)}catch(err){say(err&&err.code==='declined'?'Penyimpanan dibatalkan.':'Gagal menyimpan'+(err&&err.message?': '+err.message:'.'))}});
-document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#sbbox'))re()});
+document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#sbbox,#sbhasil'))re()});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#sbreset'))re()});
 (function mount(){const o=document.getElementById('out');if(!o)return;if(!document.getElementById('hmsbox')){(o.parentNode||o).insertAdjacentHTML('beforeend','<div class="card" id="hmsbox"></div>')/* di akhir tab 5; kartu analisis lanjutan pindah ke tab 6 (tata.js) */}re();
  new MutationObserver(()=>re()).observe(o,{childList:true})})();

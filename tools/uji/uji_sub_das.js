@@ -21,7 +21,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  cek('L sub-DAS < L DAS dan ≥ 0,5·√A (bentuk wajar)',besar.every(r=>r.L<R.L&&r.L>=0.5*Math.sqrt(r.A)),besar.map(r=>[r.nm,r.A,r.L]));
  cek('S terukur dalam rentang wajar (0,001–0,1)',R.rows.every(r=>r.S>0.001&&r.S<0.1),R.rows.map(r=>r.S));
  cek('tabel menandai sumber nilai',/>sungai \+ batas</.test(R.h)&&/>Z KMZ</.test(R.h)&&/>skala √A</.test(R.h));
- cek('peringatan sub-DAS sangat kecil (W1010, W1100)',/Sub-DAS sangat kecil[^]*?W1010 \(0,01 km²\), W1100 \(0,35 km²\)/.test(R.h)&&(R.h.match(/⚠ sangat kecil/g)||[]).length===2);
+ cek('peringatan sub-DAS sangat kecil (W1010, W1100)',/Sub-DAS sangat kecil[^]*?W1010 \(0,01 km²\), W1100 \(0,35 km²\)/.test(R.h)&&(R.h.match(/title="sangat kecil">⚠</g)||[]).length===2);
 
  console.log('2. tc manual diskalakan per sub-DAS');
  cek('tc otomatis: tc tiap sub-DAS = Kirpich sendiri',R.rows.every(r=>Math.abs(r.tc-r.kir)<1e-9));

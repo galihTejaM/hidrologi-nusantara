@@ -1,0 +1,126 @@
+Pilih data hujan GPM dan batas DAS untuk memulai.	Choose the GPM rainfall data and the catchment boundary to begin.	选择 GPM 降雨数据和流域边界即可开始。	GPM 雨量データと流域界を選んで始めます。
+Data tambahan (opsional)	Additional data (optional)	附加数据（可选）	追加データ（任意）
+# dari # terisi	# of # filled	已填 #1 / #2	#2 件中 #1 件入力済み
+.xlsx atau .csv dengan kolom tanggal dan satu kolom per titik GPM; satu sheet per titik dan unduhan Giovanni juga dikenali. Sel kosong berarti tidak ada data.	.xlsx or .csv with a date column and one column per GPM point; one sheet per point and Giovanni downloads are also recognised. An empty cell means no data.	.xlsx 或 .csv，含日期列，每个 GPM 点一列；也支持每点一个工作表和 Giovanni 下载文件。空单元格表示无数据。	日付列と GPM 点ごとに 1 列をもつ .xlsx または .csv。点ごとに 1 シートの形式や Giovanni のダウンロードも読み込めます。空のセルはデータなしを表します。
+Stasiun:	Stations:	雨量站：	観測所：
+kolom selain “GPM …” dibaca sebagai stasiun hujan.	columns other than “GPM …” are read as rain gauges.	“GPM …” 以外的列按雨量站读取。	「GPM …」以外の列は雨量観測所として読み込みます。
+Sheet DAS (opsional):	DAS sheet (optional):	DAS 工作表（可选）：	DAS シート（任意）：
+pasangan nama dan nilai A, L, S, Lc, CN, Ct, Cp, F, Td.	name and value pairs for A, L, S, Lc, CN, Ct, Cp, F, Td.	A、L、S、Lc、CN、Ct、Cp、F、Td 的名称与数值。	A、L、S、Lc、CN、Ct、Cp、F、Td の名前と値の組。
+Rentang tahun dan kualitas data	Year range and data quality	年份范围与数据质量	対象年とデータ品質
+Rentang tahun ini dipakai di seluruh analisa.	This year range is used throughout the analysis.	整个分析都使用此年份范围。	この対象年を解析全体で使います。
+Data tersedia #–#.	Data available #–#.	可用数据 #–#。	利用できるデータ #–#。
+Grafik hujan	Rainfall charts	降雨图	雨量グラフ
+# mm hujan maksimum · # mm/tahun	# mm maximum rainfall · # mm/year	最大降雨 # mm · # mm/年	最大雨量 # mm · # mm/年
+Lihat hujan maksimum, bulanan, dan tahunan dari data Anda.	See the maximum, monthly and annual rainfall in your data.	查看您数据中的最大、月和年降雨量。	データの最大・月別・年間雨量を確認します。
+Hujan wilayah dihitung sebagai rata-rata aritmetik semua titik pada tiap tanggal (bobot tab # belum dipakai).	Areal rainfall is the arithmetic mean of all points on each date (the weights in tab # are not used yet).	面雨量为每日所有点的算术平均值（尚未使用第 # 页的权重）。	流域平均雨量は各日の全点の算術平均です（タブ # の重みは未使用）。
+Hujan wilayah dihitung dengan bobot tab #.	Areal rainfall uses the weights in tab #.	面雨量使用第 # 页的权重计算。	流域平均雨量はタブ # の重みで計算します。
+Data GPM belum dikoreksi bias terhadap stasiun hujan (tab #).	The GPM data have not been bias-corrected against rain gauges (tab #).	GPM 数据尚未按雨量站进行偏差校正（第 # 页）。	GPM データは雨量観測所によるバイアス補正をしていません（タブ #）。
+Dari kartu Parameter DAS. Tiap sub-DAS menjadi Subbasin; Lr > # diberi Reach Muskingum menuju titik tinjau.	From the Catchment parameters card. Each sub-catchment becomes a Subbasin; Lr > # gets a Muskingum Reach to the point of interest.	来自“流域参数”卡片。每个子流域为一个 Subbasin；Lr > # 时设置通往控制点的 Muskingum Reach。	「流域パラメータ」カードから作成します。各小流域は Subbasin になり、Lr > # の場合は検討地点までの Muskingum Reach を付けます。
+Bandingkan hujan GPM dengan hujan stasiun pada hari yang sama.	Compare GPM rainfall with gauge rainfall on the same day.	将同一天的 GPM 降雨与雨量站降雨进行比较。	同じ日の GPM 雨量と観測所雨量を比べます。
+Ada tahun dengan data harian yang sama persis, kemungkinan salah salin. Periksa data aslinya.	Some years have identical daily data, possibly a copying error. Check the original data.	有些年份的日数据完全相同，可能是复制错误。请核对原始数据。	日データが完全に同じ年があります。写し間違いの可能性があるため、元データを確認してください。
+Rumus:	Formula:	公式：	計算式：
+Rujukan:	Reference:	参考文献：	参考文献：
+Catatan:	Note:	说明：	注記：
+Status:	Status:	状态：	判定：
+PBIAS = (Σ GPM − Σ stasiun) ÷ Σ stasiun; negatif berarti GPM lebih rendah dari stasiun. POD dan CSI memakai ambang hujan # mm/hari.	PBIAS = (Σ GPM − Σ gauge) ÷ Σ gauge; a negative value means GPM is lower than the gauge. POD and CSI use a rain threshold of # mm/day.	PBIAS = (Σ GPM − Σ 雨量站) ÷ Σ 雨量站；负值表示 GPM 低于雨量站。POD 和 CSI 采用 # mm/天的降雨阈值。	PBIAS = (Σ GPM − Σ 観測所) ÷ Σ 観測所。負の値は GPM が観測所より少ないことを示します。POD と CSI の降雨しきい値は # mm/日です。
+Modul # BTB # subbab # menyarankan stasiun dengan r bulanan ≤ # tidak dipakai (bulan dengan ≥ #% hari berpasangan).	BTB Module # (#) section # advises against using gauges with a monthly r ≤ # (months with ≥ #% paired days).	BTB 模块 #（#）第 # 节建议不采用月相关系数 r ≤ # 的雨量站（配对天数 ≥ #% 的月份）。	BTB モジュール #（#）# 節は、月別 r ≤ # の観測所を使わないことを勧めています（対になる日が #% 以上の月）。
+korelasi harian rendah wajar karena data titik dibandingkan dengan rata-rata wilayah.	a low daily correlation is normal because point data are compared with an areal mean.	日相关性偏低属正常，因为是用点数据与区域平均值比较。	点データを面平均と比べるため、日単位の相関が低いのは自然です。
+Metode koreksi	Correction method	校正方法	補正方法
+Pilih metode koreksi dengan status validitas terbaik.	Choose the correction method with the best validity status.	选择有效性状态最好的校正方法。	妥当性の判定が最も良い補正方法を選びます。
+status validitas (# dari # kriteria belum terpenuhi)	validity status (# of # criteria not met)	有效性状态（#2 项标准中有 #1 项未满足）	妥当性の判定（#2 基準中 #1 件が未達）
+Menguji # metode dengan uji silang, lalu memilih yang terbaik.	Tests # methods by cross-validation, then picks the best.	用交叉验证检验 # 种方法，然后选出最佳方法。	# つの方法を交差検証し、最良のものを選びます。
+Kriteria validitas dan validasi silang	Validity criteria and cross-validation	有效性标准与交叉验证	妥当性の基準と交差検証
+MAE = rata-rata selisih peluang tak terlampaui (Weibull, i/(n + #)) antara stasiun dan GPM terkoreksi pada kedalaman hujan yang sama.	MAE = mean difference in non-exceedance probability (Weibull, i/(n + #)) between the gauge and corrected GPM at the same rainfall depth.	MAE = 相同雨深下雨量站与校正后 GPM 的不超过概率（Weibull，i/(n + #)）之差的平均值。	MAE = 同じ雨量における観測所と補正後 GPM の非超過確率（Weibull, i/(n + #)）の差の平均。
+VALID bila semua kriteria terpenuhi, VALID BERSYARAT bila #–# kriteria tidak terpenuhi, TIDAK VALID bila lebih dari #.	VALID if all criteria are met, CONDITIONALLY VALID if #–# criteria are not met, NOT VALID if more than #.	全部标准满足为“有效”，#–# 项不满足为“有条件有效”，超过 # 项为“无效”。	全基準を満たせば「有効」、#–# 件が未達なら「条件付き有効」、# 件を超えると「無効」です。
+koefisien dihitung dari hari yang ada di GPM dan stasiun, lalu dipakai untuk seluruh rentang tahun, dengan anggapan bias GPM stabil dari tahun ke tahun.	coefficients are computed from days present in both GPM and gauge data, then applied to the whole year range, assuming GPM bias is stable from year to year.	系数由 GPM 与雨量站共有的日期计算，然后用于整个年份范围，假设 GPM 偏差逐年稳定。	係数は GPM と観測所の両方にある日から計算し、GPM のバイアスが年によらず一定と仮定して対象年全体に使います。
+Status validitas setelah koreksi: TIDAK VALID. Periksa kriterianya sebelum dipakai.	Validity status after correction: NOT VALID. Check the criteria before using it.	校正后的有效性状态：无效。使用前请检查各项标准。	補正後の妥当性の判定：無効。使う前に基準を確認してください。
+Keputusan	Decision	决定	決定
+Tentukan apakah hujan GPM terkoreksi dipakai untuk hitungan berikutnya.	Decide whether corrected GPM rainfall is used in the next calculations.	决定后续计算是否使用校正后的 GPM 降雨。	以降の計算に補正後の GPM 雨量を使うかを決めます。
+Batas DAS dan sungai	Catchment boundary and rivers	流域边界与河流	流域界と河川
+# km² · L # km	# km² · L # km	# km² · L # km	# km² · L # km
+Periksa batas DAS, sungai utama, dan titik outlet.	Check the catchment boundary, main river and outlet point.	检查流域边界、主河道和出口点。	流域界・本川・流出地点を確認します。
+Berkas:	File:	文件：	ファイル：
+Bila berkas memuat batas DAS keseluruhan dan sub-DAS sekaligus, hilangkan centang pada batas keseluruhan agar luas tidak terhitung ganda.	If the file holds both the whole catchment and its sub-catchments, untick the whole boundary so the area is not counted twice.	若文件同时包含整个流域和子流域边界，请取消勾选整体边界，以免面积重复计算。	ファイルに流域全体と小流域の両方がある場合は、面積の二重計上を避けるため全体の境界のチェックを外してください。
+Sungai utama:	Main river:	主河道：	本川：
+jalur terpanjang dari outlet ke hulu pada jaringan # ruas (total # km).	the longest path upstream from the outlet in a network of # reaches (# km in total).	在 # 段河网（总长 # km）中从出口到上游的最长路径。	# 区間の河川網（全長 # km）で流出地点から上流への最長経路。
+L bisa lebih pendek dari jarak sampai batas DAS, karena jaringan sungai berawal dari ambang luas tertentu.	L can be shorter than the distance to the catchment divide, because the river network starts at a certain area threshold.	L 可能短于到流域分水岭的距离，因为河网从一定的面积阈值开始。	河川網はある面積しきい値から始まるため、L は分水界までの距離より短くなることがあります。
+# (CN DAS)	# (catchment CN)	#（流域 CN）	#（流域 CN）
+# (tiap sub-DAS)	# (each sub-catchment)	#（各子流域）	#（小流域ごと）
+#–# (tiap sub-DAS)	#–# (each sub-catchment)	#–#（各子流域）	#–#（小流域ごと）
+CN belum diisi	CN not entered yet	尚未填写 CN	CN が未入力です
+CN menunjukkan seberapa besar hujan menjadi aliran permukaan.	CN shows how much rainfall becomes surface runoff.	CN 表示降雨有多少转化为地表径流。	CN は雨のうちどれだけが表面流出になるかを示します。
+CN = Σ(CNᵢ·Aᵢ)/ΣAᵢ, rata-rata tertimbang luas dari tumpang susun sub-DAS, tutupan lahan, dan kelompok hidrologi tanah (kondisi kelembapan AMC II).	CN = Σ(CNᵢ·Aᵢ)/ΣAᵢ, the area-weighted mean from overlaying sub-catchments, land cover and hydrologic soil groups (AMC II moisture condition).	CN = Σ(CNᵢ·Aᵢ)/ΣAᵢ，由子流域、土地覆盖和水文土壤组叠加得到的面积加权平均值（AMC II 湿润条件）。	CN = Σ(CNᵢ·Aᵢ)/ΣAᵢ。小流域・土地被覆・水文土壌群を重ね合わせた面積加重平均（湿潤条件 AMC II）。
+USDA-NRCS (#) TR-55, Tabel #-2a–#-2c; NEH-630 Bab # (kelompok hidrologi tanah); Williams (#), koreksi lereng.	USDA-NRCS (#) TR-55, Tables #-2a–#-2c; NEH-630 Chapter # (hydrologic soil groups); Williams (#), slope correction.	USDA-NRCS (#) TR-55，表 #-2a–#-2c；NEH-630 第 # 章（水文土壤组）；Williams (#)，坡度校正。	USDA-NRCS (#) TR-55 表 #-2a–#-2c、NEH-630 第 # 章（水文土壌群）、Williams (#) 勾配補正。
+padanan kelas bertanda “tebakan” diisi otomatis dari nama kelas; periksa dan ubah bila perlu.	class matches marked “guess” are filled in automatically from the class name; check and change them if needed.	标有“猜测”的类别对应关系由类别名称自动填写；请检查并在需要时修改。	「推測」と付いた分類の対応は分類名から自動で入ります。確認し、必要なら変更してください。
+Debit banjir dihitung per sub-DAS dari nilai pada tabel ini.	Flood discharge is computed per sub-catchment from the values in this table.	洪水流量按子流域由本表中的数值计算。	洪水流量はこの表の値から小流域ごとに計算します。
+Hidrograf gabungan sub-DAS	Combined sub-catchment hydrograph	子流域合成过程线	小流域合成ハイドログラフ
+Nilai DAS utuh (pembanding)	Whole-catchment values (comparison)	整个流域的数值（对照）	流域全体の値（比較用）
+Nilai contoh Way Apu: S = # memakai perkiraan elevasi # / # / # m dari nilai Z ruas sungai KMZ. Ganti dengan data DAS Anda.	Way Apu example values: S = # uses estimated elevations # / # / # m from the Z values of the KMZ river reaches. Replace them with your catchment data.	Way Apu 示例值：S = # 采用 KMZ 河段 Z 值估算的高程 # / # / # m。请替换为您的流域数据。	Way Apu の例の値：S = # は KMZ 河川区間の Z 値から推定した標高 # / # / # m を使っています。ご自身の流域データに置き換えてください。
+Kehilangan hujan: λ, kedap air, AWC	Rainfall losses: λ, impervious area, AWC	降雨损失：λ、不透水面积、AWC	降雨損失：λ、不浸透域、AWC
+penelusuran Muskingum (McCarthy, #; Chow dkk., #): O₂ = C₀I₂ + C₁I₁ + C₂O₁ dengan Δt = # jam; alur dibagi beberapa ruas bila 2KX > Δt. Muskingum-Cunge (Cunge, #; Ponce, #) menghitung K = Δx/c dan X = ½[# − Qr/(T·S₀·c·Δx)] dari penampang sungai.	Muskingum routing (McCarthy, #; Chow et al., #): O₂ = C₀I₂ + C₁I₁ + C₂O₁ with Δt = # hour; the channel is split into several reaches if 2KX > Δt. Muskingum-Cunge (Cunge, #; Ponce, #) computes K = Δx/c and X = ½[# − Qr/(T·S₀·c·Δx)] from the river cross-section.	Muskingum 演算（McCarthy，#；Chow 等，#）：O₂ = C₀I₂ + C₁I₁ + C₂O₁，Δt = # 小时；当 2KX > Δt 时将河道分为若干段。Muskingum-Cunge（Cunge，#；Ponce，#）由河道断面计算 K = Δx/c 和 X = ½[# − Qr/(T·S₀·c·Δx)]。	Muskingum 追跡（McCarthy, #; Chow ほか, #）：O₂ = C₀I₂ + C₁I₁ + C₂O₁、Δt = # 時間。2KX > Δt の場合は河道を複数区間に分けます。Muskingum-Cunge（Cunge, #; Ponce, #）は河道断面から K = Δx/c と X = ½[# − Qr/(T·S₀·c·Δx)] を計算します。
+Nilai awal:	Initial values:	初始值：	初期値：
+A dari peta sub-DAS; L, Lc, dan S diukur dari DEM, atau dari sungai dan batas sub-DAS bila DEM belum ada. Lr adalah jarak menyusuri sungai dari sub-DAS ke titik tinjau.	A comes from the sub-catchment map; L, Lc and S are measured from the DEM, or from the rivers and sub-catchment boundaries if there is no DEM. Lr is the distance along the river from the sub-catchment to the point of interest.	A 来自子流域图；L、Lc 和 S 由 DEM 量测，无 DEM 时由河流和子流域边界量测。Lr 为从子流域沿河到控制点的距离。	A は小流域図から、L・Lc・S は DEM から、DEM がない場合は河川と小流域界から計測します。Lr は小流域から検討地点までの河川沿いの距離です。
+hujan rencana sama di semua sub-DAS, dan aliran dasar ditambahkan sekali pada hidrograf gabungan.	design rainfall is the same in all sub-catchments, and baseflow is added once to the combined hydrograph.	所有子流域的设计暴雨相同，基流只在合成过程线上加一次。	計画雨量は全小流域で同じとし、基底流量は合成ハイドログラフに一度だけ加えます。
+sangat kecil	very small	非常小	非常に小さい
+Bobot belum dipakai	Weights not used yet	权重尚未使用	重みは未使用
+Pilih cara merata-ratakan hujan titik GPM menjadi hujan DAS.	Choose how GPM point rainfall is averaged into catchment rainfall.	选择将 GPM 点雨量平均为流域雨量的方法。	GPM 点雨量を流域雨量に平均する方法を選びます。
+Titik GPM berupa grid teratur, jadi Thiessen dinonaktifkan.	The GPM points form a regular grid, so Thiessen is disabled.	GPM 点为规则网格，因此已停用泰森多边形。	GPM 点は規則格子のため、ティーセン法は使えません。
+Belum dipakai: hujan areal masih rata-rata aritmetik semua titik.	Not used yet: areal rainfall is still the arithmetic mean of all points.	尚未使用：面雨量仍为所有点的算术平均值。	未使用：流域平均雨量はまだ全点の算術平均です。
+bobot = luas irisan sub-DAS dengan sel GPM ÷ luas sub-DAS.	weight = area of the sub-catchment inside the GPM cell ÷ sub-catchment area.	权重 = 子流域与 GPM 网格的相交面积 ÷ 子流域面积。	重み = 小流域と GPM セルの重なり面積 ÷ 小流域面積。
+bobot = luas daerah pengaruh titik terdekat.	weight = area of influence of the nearest point.	权重 = 最近点的影响面积。	重み = 最も近い点の支配面積。
+bobot dari interpolasi IDW di dalam sub-DAS.	weights come from IDW interpolation within the sub-catchment.	权重来自子流域内的 IDW 插值。	重みは小流域内の IDW 補間から求めます。
+semua titik berbobot sama.	all points have equal weight.	所有点权重相同。	すべての点の重みは同じです。
+Sel GPM:	GPM cell:	GPM 网格：	GPM セル：
+satu sel GPM IMERG berukuran #° × #° (sekitar # km); lintang selatan bernilai negatif. Titik tanpa koordinat mendapat bobot #.	one GPM IMERG cell measures #° × #° (about # km); southern latitudes are negative. Points without coordinates get a weight of #.	一个 GPM IMERG 网格为 #° × #°（约 # km）；南纬为负值。无坐标的点权重为 #。	GPM IMERG の 1 セルは #° × #°（約 # km）です。南緯は負の値で入力します。座標のない点の重みは # になります。
+cara berbobot lebih tepat, karena hujan maksimum tiap titik tidak terjadi pada hari yang sama.	the weighted approach is more accurate, because the maximum rainfall at each point does not occur on the same day.	加权方法更准确，因为各点的最大降雨并不发生在同一天。	各点の最大雨量は同じ日に起こらないため、重み付きの方法がより正確です。
+Pilih tanggal pada tab # (Tampilan peta, bagian #) untuk menampilkan garis isohyet.	Choose a date in tab # (Map display, part #) to show the isohyets.	在第 # 页（地图显示，第 # 部分）选择日期以显示等雨量线。	タブ #（地図の表示、# 番）で日付を選ぶと等雨量線を表示します。
+Bobot titik GPM	GPM point weights	GPM 点权重	GPM 点の重み
+Jumlah bobot #%	Total weight #%	权重合计 #%	重みの合計 #%
+Bobot menunjukkan bagian DAS yang diwakili tiap titik GPM.	A weight shows the share of the catchment each GPM point represents.	权重表示每个 GPM 点所代表的流域部分。	重みは各 GPM 点が代表する流域の割合を示します。
+Bobot dan hujan tiap sub-DAS	Weights and rainfall of each sub-catchment	各子流域的权重与降雨	各小流域の重みと雨量
+Hujan rencana memakai	Design rainfall uses	设计暴雨采用	計画雨量に使う分布：
+dari deret maksimum tahunan sub-DAS.	from the sub-catchment annual maximum series.	，基于子流域年最大系列。	（小流域の年最大値系列）。
+Rata-rata maksimum tahunan dari deret sub-DAS.	Mean annual maximum from the sub-catchment series.	子流域系列的年最大平均值。	小流域系列の年最大値の平均。
+Rentang #–#, dengan GPM terkoreksi.	Range #–#, with corrected GPM.	范围 #–#，采用校正后的 GPM。	対象年 #–#、補正後の GPM を使用。
+Rentang #–#, dengan GPM belum terkoreksi.	Range #–#, with uncorrected GPM.	范围 #–#，采用未校正的 GPM。	対象年 #–#、未補正の GPM を使用。
+Persentase = luas irisan ÷ luas sub-DAS. Kolom "Tertutup sel" kurang dari #% berarti sebagian sub-DAS berada di luar sel GPM yang berkoordinat.	Percentage = overlap area ÷ sub-catchment area. A "Covered by cells" value below #% means part of the sub-catchment lies outside the GPM cells that have coordinates.	百分比 = 相交面积 ÷ 子流域面积。“网格覆盖”列低于 #% 表示部分子流域位于有坐标的 GPM 网格之外。	割合 = 重なり面積 ÷ 小流域面積。「セル被覆」列が #% 未満の場合、小流域の一部が座標のある GPM セルの外にあります。
+Cara (b) lebih tepat, karena hujan maksimum di tiap titik tidak terjadi pada hari yang sama, sehingga cara (a) cenderung menaksir terlalu besar.	Method (b) is more accurate: the maximum rainfall at each point does not occur on the same day, so method (a) tends to overestimate.	方法 (b) 更准确，因为各点最大降雨并不发生在同一天，方法 (a) 往往估计偏大。	各点の最大雨量は同じ日に起こらないため方法 (b) がより正確で、方法 (a) は過大になりがちです。
+Jumlah bobot kurang dari #%: sebagian sub-DAS berada di luar daerah pengaruh titik GPM yang berkoordinat.	Total weight is below #%: part of the sub-catchments lies outside the area covered by GPM points with coordinates.	权重合计低于 #%：部分子流域位于有坐标的 GPM 点影响范围之外。	重みの合計が #% 未満です。小流域の一部が、座標のある GPM 点の範囲外にあります。
+bobot Wᵢ = Aᵢ ÷ A dan hujan wilayah P = Σ Wᵢ·Pᵢ, dengan A = # km².	weight Wᵢ = Aᵢ ÷ A and areal rainfall P = Σ Wᵢ·Pᵢ, with A = # km².	权重 Wᵢ = Aᵢ ÷ A，面雨量 P = Σ Wᵢ·Pᵢ，其中 A = # km²。	重み Wᵢ = Aᵢ ÷ A、流域平均雨量 P = Σ Wᵢ·Pᵢ、A = # km²。
+Thiessen (#), Monthly Weather Review; NPTEL Hydrology Modul #; NWS Basic Hydrology Unit #.	Thiessen (#), Monthly Weather Review; NPTEL Hydrology Module #; NWS Basic Hydrology Unit #.	Thiessen (#), Monthly Weather Review；NPTEL Hydrology 模块 #；NWS Basic Hydrology 第 # 单元。	Thiessen (#), Monthly Weather Review、NPTEL Hydrology モジュール #、NWS Basic Hydrology ユニット #。
+hanya tahun dengan data minimal # hari yang dipakai; bobot dinormalkan terhadap bagian sub-DAS yang tertutup sel GPM.	only years with at least # days of data are used; weights are normalised to the part of the sub-catchment covered by GPM cells.	仅使用至少有 # 天数据的年份；权重按 GPM 网格覆盖的子流域部分归一化。	# 日以上のデータがある年だけを使い、重みは GPM セルに覆われた小流域部分で正規化します。
+Ct dan Cp tanpa data debit	Ct and Cp without discharge data	无流量数据时的 Ct 和 Cp	流量データなしの Ct と Cp
+Pilihan	Optional	可选	任意
+Perkirakan Ct dan Cp dari bentuk jaringan sungai bila tidak ada data debit.	Estimate Ct and Cp from the shape of the river network when there is no discharge data.	没有流量数据时，根据河网形状估算 Ct 和 Cp。	流量データがない場合に、河川網の形から Ct と Cp を推定します。
+Rodríguez-Iturbe dan Valdés (#), hidrograf satuan dari jaringan sungai (GIUH).	Rodríguez-Iturbe and Valdés (#), unit hydrograph from the river network (GIUH).	Rodríguez-Iturbe 和 Valdés (#)，由河网推求的单位线（GIUH）。	Rodríguez-Iturbe と Valdés (#)、河川網による単位図（GIUH）。
+Ct memakai A # km², L # km, Lc # km, F #, dan n #.	Ct uses A # km², L # km, Lc # km, F # and n #.	Ct 采用 A # km²、L # km、Lc # km、F # 和 n #。	Ct は A # km²、L # km、Lc # km、F #、n # を使います。
+Cp sama untuk semua v; makin besar v, makin kecil Ct dan makin cepat banjir datang. Bila ragu, pakai baris "sedang".	Cp is the same for all v; the larger v is, the smaller Ct and the sooner the flood arrives. If unsure, use the "medium" row.	所有 v 的 Cp 相同；v 越大，Ct 越小，洪水到来越快。如不确定，请用“中等”一行。	Cp はどの v でも同じです。v が大きいほど Ct は小さく、洪水は早く到達します。迷ったら「中」の行を使ってください。
+Kirim A, L, Lc di kartu Batas DAS dan sungai agar sama.	Send A, L, Lc from the Catchment boundary and rivers card to make them match.	请在“流域边界与河流”卡片中发送 A、L、Lc 使其一致。	「流域界と河川」カードで A・L・Lc を送ると一致します。
+Isi L, S, SF, SN, JN, D, WF, RUA untuk menghitung HSS Gama I. A, L, dan S diambil dari kartu Parameter DAS (tab #).	Fill in L, S, SF, SN, JN, D, WF, RUA to compute the Gama I unit hydrograph. A, L and S come from the Catchment parameters card (tab #).	填写 L、S、SF、SN、JN、D、WF、RUA 以计算 Gama I 单位线。A、L 和 S 取自“流域参数”卡片（第 # 页）。	L・S・SF・SN・JN・D・WF・RUA を入力して Gama I 単位図を計算します。A・L・S は「流域パラメータ」カード（タブ #）の値です。
+menunggu data hujan	waiting for rainfall data	等待降雨数据	雨量データ待ち
+di atas.	above.	。	（上）。
+Hidrograf belum dapat dihitung, periksa parameter DAS:	The hydrograph cannot be computed yet, check the catchment parameters:	暂时无法计算过程线，请检查流域参数：	ハイドログラフを計算できません。流域パラメータを確認してください：
+luas DAS (A) harus lebih dari #	catchment area (A) must be greater than #	流域面积 (A) 必须大于 #	流域面積 (A) は # より大きい値
+panjang sungai (L) harus lebih dari #	river length (L) must be greater than #	河长 (L) 必须大于 #	河川長 (L) は # より大きい値
+kemiringan sungai (S) harus lebih dari #	river slope (S) must be greater than #	河道坡度 (S) 必须大于 #	河川勾配 (S) は # より大きい値
+jarak ke titik berat (Lc) harus lebih dari #	distance to the centroid (Lc) must be greater than #	到重心的距离 (Lc) 必须大于 #	重心までの距離 (Lc) は # より大きい値
+CN harus di antara # dan #	CN must be between # and #	CN 必须在 # 到 # 之间	CN は #〜# の値
+Ct harus lebih dari #	Ct must be greater than #	Ct 必须大于 #	Ct は # より大きい値
+Cp harus lebih dari #	Cp must be greater than #	Cp 必须大于 #	Cp は # より大きい値
+durasi hujan (Td) minimal # jam	rainfall duration (Td) must be at least # hour	降雨历时 (Td) 至少 # 小时	降雨継続時間 (Td) は # 時間以上
+faktor F harus lebih dari #	factor F must be greater than #	系数 F 必须大于 #	係数 F は # より大きい値
+pangkat n harus di antara # dan #	exponent n must be between # and #	指数 n 必须在 # 到 # 之间	指数 n は #〜# の値
+faktor X harus lebih dari #	factor X must be greater than #	系数 X 必须大于 #	係数 X は # より大きい値
+Isi elevasi hulu dan hilir (titik tengah dianjurkan).	Fill in the upstream and downstream elevations (the midpoint is recommended).	请填写上游和下游高程（建议填写中点）。	上流と下流の標高を入力してください（中間点も推奨）。
+Hitung hidrograf terlebih dahulu.	Compute the hydrograph first.	请先计算过程线。	先にハイドログラフを計算してください。
+Hitung hidrograf di tab # terlebih dahulu.	Compute the hydrograph in tab # first.	请先在第 # 页计算过程线。	先にタブ # でハイドログラフを計算してください。
+Hitung hidrograf terlebih dahulu (luas, panjang sungai, dan kemiringan DAS diperlukan).	Compute the hydrograph first (catchment area, river length and slope are required).	请先计算过程线（需要流域面积、河长和坡度）。	先にハイドログラフを計算してください（流域面積・河川長・勾配が必要です）。
+Nilai DAS utuh	Whole-catchment values	整个流域的数值	流域全体の値
+Belum ada batas DAS	No catchment boundary yet	尚无流域边界	流域界はまだありません
+Isi ukuran DAS untuk menghitung debit banjir.	Enter the catchment measurements to compute the flood discharge.	填写流域尺寸以计算洪水流量。	洪水流量を計算するため流域の諸元を入力してください。
+Hujan wilayah tiap metode dibanding acuan sel grid	Areal rainfall by method compared with the grid cell reference	各方法面雨量与网格基准的比较	方法別の流域平均雨量とセル基準の比較
+Uji tinggalkan-satu-titik	Leave-one-out test	留一点检验	一点除外検定
+Angka dalam kurung = peringkat (# terbaik).	Numbers in brackets = rank (# is best).	括号内为排名（# 为最佳）。	かっこ内は順位（# が最良）。
+Titik GPM kurang dari #, sehingga uji tinggalkan-satu-titik lemah.	Fewer than # GPM points, so the leave-one-out test is weak.	GPM 点少于 # 个，因此留一点检验较弱。	GPM 点が # 点未満のため、一点除外検定の信頼性は低くなります。
+Cara uji dan rujukan	Test method and references	检验方法与参考文献	検定方法と参考文献
+Tinggalkan-satu-titik: hujan harian tiap titik GPM ditebak dari titik lain (aritmetik = rata-rata titik lain, Thiessen = titik terdekat, isohyet = IDW pangkat #). Rujukan: Thiessen (#); Chow dkk. (#) Applied Hydrology bab #; WMO-No. # (#) bab #; KGE: Gupta dkk. (#). Sel grid dipakai sebagai acuan karena GPM IMERG adalah nilai rata-rata sel #°, sehingga rata-rata berbobot luas sel yang jatuh di DAS adalah hujan wilayah yang sebenarnya dari data itu.	Leave-one-out: the daily rainfall at each GPM point is estimated from the other points (arithmetic = mean of the others, Thiessen = nearest point, isohyet = IDW with power #). References: Thiessen (#); Chow et al. (#) Applied Hydrology chapter #; WMO-No. # (#) chapter #; KGE: Gupta et al. (#). Grid cells are the reference because GPM IMERG values are means over a #° cell, so the area-weighted mean of the cells within the catchment is the true areal rainfall of that data.	留一点法：每个 GPM 点的日雨量由其他点估算（算术 = 其他点平均，泰森 = 最近点，等雨量线 = 幂次为 # 的 IDW）。参考文献：Thiessen (#)；Chow 等 (#) Applied Hydrology 第 # 章；WMO-No. # (#) 第 # 章；KGE：Gupta 等 (#)。以网格为基准，是因为 GPM IMERG 为 #° 网格的平均值，因此流域内网格的面积加权平均就是该数据的真实面雨量。	一点除外：各 GPM 点の日雨量を他の点から推定します（算術 = 他の点の平均、ティーセン = 最近点、等雨量線 = べき数 # の IDW）。参考文献：Thiessen (#)、Chow ほか (#) Applied Hydrology 第 # 章、WMO-No. # (#) 第 # 章、KGE：Gupta ほか (#)。GPM IMERG は #° セルの平均値なので、流域内セルの面積加重平均がそのデータの真の流域平均雨量となり、セルを基準に用います。

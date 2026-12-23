@@ -38,7 +38,7 @@ let IDT=0;function idfRe(){clearTimeout(IDT);IDT=setTimeout(idfRe0,0)}function i
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='idfs'){IDF.src=t.value;idfRe()}else if(t.id==='idfe'){IDF.eq=t.value;idfRe()}else if(t.id==='rsm'){RS.cm=t.value;idfRe()}else if(t.id==='rsc'){RS.C=Math.min(1,Math.max(0,+t.value||0));idfRe()}});
 (function(){const o=document.getElementById('out');if(o){new MutationObserver(()=>setTimeout(idfRe,0)).observe(o,{childList:true})}
  if(!document.getElementById('idfbox')){const a=document.getElementById('cibox')||document.getElementById('arfbox');if(a)a.insertAdjacentHTML('afterend',idfCard())}
- if(!document.getElementById('rsbox')){const b=document.getElementById('sbbox');if(b)b.insertAdjacentHTML('afterend','<div class="card" id="rsbox"></div>')}idfRe()})();
+ if(!document.getElementById('rsbox')){const b=document.getElementById('p11');if(b)b.insertAdjacentHTML('beforeend','<div class="card" id="rsbox"></div>')}idfRe()})();
 
 // ===== Analisis frekuensi debit teramati (AWLR) =====
 const QF={txt:'',dist:'best',jenis:'puncak'};

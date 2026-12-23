@@ -40,8 +40,8 @@ function kartu(){const L=typeof LAST!=='undefined'?LAST:null;if(!L||!L.uhS||!L.o
  <tr><td style="text-align:left">SCS-CN (hasil utama)</td>${U.map(u=>`<td>${fx(u[2])}</td>`).join('')}</tr>
  <tr><td style="text-align:left"><b>${nmM}</b></td>${U.map(u=>`<td><b>${fx(Math.max(...QM[u[1]]))}</b></td>`).join('')}</tr></table></div>
  <div class="sm">Indeks φ yang memberi hujan efektif sama dengan SCS-CN: <b>${fx(ph,2)} mm/jam</b>. ${ST.m==='ga'?'Parameter tanah dari Rawls dkk. (1983); untuk desain, sebaiknya diukur di lapangan (uji infiltrasi).':ST.m==='horton'?'Nilai f0, fc, dan k sebaiknya dari uji infiltrasi double ring di lokasi.':'φ biasanya dikalibrasi dari kejadian banjir teramati.'}</div></div>`}
-// Kartu pembanding diletakkan di tab 6 Analisis lanjutan (sesudah Uji sensitivitas dan HSS Gama I, sebelum Model sub-DAS).
-function re(){const sb=$('sbbox'),o=$('out');if(!sb&&!o)return;let el=$('khbox');const h=kartu();if(!h){if(el)el.remove();return}if(el){el.outerHTML=h;return}const t=$('p11');if(sb)sb.insertAdjacentHTML('beforebegin',h);else if(t)t.insertAdjacentHTML('beforeend',h);else o.insertAdjacentHTML('afterend',h)}
+// Kartu pembanding diletakkan di tab 6 Analisis lanjutan (sesudah Uji sensitivitas dan HSS Gama I).
+function re(){const o=$('out');if(!$('p11')&&!o)return;let el=$('khbox');const h=kartu();if(!h){if(el)el.remove();return}if(el){el.outerHTML=h;return}const t=$('p11');if(t)t.insertAdjacentHTML('beforeend',h);else o.insertAdjacentHTML('afterend',h)}
 let t=0;const nanti=()=>{clearTimeout(t);t=setTimeout(()=>{try{re()}catch(e){console.warn('kehilangan',e)}},180)};
 document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#khbox'))e.stopPropagation()},true);
 document.addEventListener('change',e=>{const id=e.target.id;if(!/^kh/.test(id))return;const v=e.target.value;

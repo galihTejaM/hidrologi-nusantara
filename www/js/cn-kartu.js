@@ -4,7 +4,7 @@
 // Berkas ini hanya tampilan. Aturan pemilihan CN ada di HidroCnSub dan sbRows (sensitivitas-subdas.js).
 // Pilihan disimpan di #cnsrc ('man'|'imp') dan #cnuse ('das'|'sub'). Kosong = belum pernah dipilih (semua pekerjaan lama): angka
 // dihitung seperti semula dan pilihan yang tampil disimpulkan dari datanya, tanpa mengubah isian.
-// Isian CN per sub-DAS di sini tanpa id/data-*, jadi tidak disimpan; yang disimpan tetap isian lama di kartu Model sub-DAS
+// Isian CN per sub-DAS di sini tanpa id/data-*, jadi tidak disimpan; yang disimpan tetap isian lama di tabel kartu Parameter DAS
 // (tersembunyi, kunci "p11|k=CN&sb=n"), sehingga pekerjaan lama dan versi aplikasi lama tetap cocok.
 (function(){'use strict';
 const $=id=>document.getElementById(id),g=(v,d=1)=>isFinite(v)?f(v,d):'-';
@@ -36,7 +36,7 @@ function tabel(K){const ket=K.filter(o=>!punya(o)).length,ketik=K.filter(o=>o.r.
  tulis(isi.querySelector('.cnkt'),`<div class="sm"><b>CN dipakai per sub-DAS</b> <span>(AMC II; hujan efektif dihitung di tiap sub-DAS).</span>${ket?` <span class="sdwt">${ket} sub-DAS belum punya CN sendiri dan memakai CN DAS ${g(cnDas())} [data perlu dilengkapi].</span>`:''}</div>${HidroCnSub.html(K.map(o=>o.r))}`);
  [...isi.querySelectorAll('.cnin')].forEach((e,k)=>{const r=K[k].r,v=String(r.CN);if(e!==document.activeElement&&e.value!==v)e.value=v;const s=e.closest('tr').cells[3],t=asal(r);if(s.__t!==t){s.__t=t;s.textContent=t}});
  tulis(isi.querySelector('.cnkb'),ketik?`<button type="button" class="btn sg mt" data-cnlepas="1">Hapus CN yang diketik (${ketik})</button>`:'')}
-function perbarui(){const S=sumber(),K=baris(),U=pakai(K),imp=S==='imp';
+function perbarui(){const S=sumber(),K=baris(),U=pakai(K),imp=S==='imp',kc=$('sdcn'),kv=nilai();if(kc){const ada=kv!=='-';kc.dataset.nilai=ada?kv+(U==='sub'?' (tiap sub-DAS)':' (CN DAS)'):'CN belum diisi';if(ada)delete kc.dataset.nilaiW;else kc.dataset.nilaiW='1'}
  A.querySelectorAll('.cnpan').forEach(e=>{e.hidden=e.dataset.p!==S});
  document.querySelectorAll('#cnlkh1 [data-cnpilih],#cnlkh2 [data-cnpilih]').forEach(b=>{const [k,v]=b.dataset.cnpilih.split('|'),on=v===(k==='cnsrc'?S:U);if(b.getAttribute('aria-pressed')!==String(on))b.setAttribute('aria-pressed',on);if(k==='cnuse'&&v==='sub'&&b.disabled!==K.length<2)b.disabled=K.length<2});
  if(U==='sub')tabel(K);

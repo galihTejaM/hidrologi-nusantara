@@ -39,7 +39,7 @@ function saran(p){const L=g('LAST'),PG=g('PG'),AW=g('AW');
   return kor?[T('GPM terkoreksi sudah dipakai. Periksa kotak "Yang perlu diperhatikan", lalu lanjut ke langkah 3.'),'flow|6']
    :[T('GPM belum dikoreksi. Isi data stasiun di subbab pertama, lalu putuskan di subbab Keputusan. Tanpa data stasiun, lewati ke langkah 3.'),'4|Keputusan']}
  case 6:{if(!PG||!PG.polys||!PG.polys.length)return [T('Unggah KML/KMZ batas DAS agar luas, panjang sungai, dan bobot hujan wilayah terhitung.'),'6|Batas DAS'];
-  if(!AW)return [T('Batas DAS sudah ada, tetapi bobot hujan wilayah belum dipakai. Centang "Pakai bobot" agar langkah 4 dan 5 memakai hujan wilayah berbobot.'),'6|Sel GPM dan metode'];
+  if(!AW)return [T('Batas DAS sudah ada, tetapi bobot hujan wilayah belum dipakai. Centang "Pakai bobot" agar langkah 4 dan 5 memakai hujan wilayah berbobot.'),'6|Hujan wilayah'];
   return [T('Bobot hujan wilayah sudah dipakai. Periksa Parameter DAS (A, L, S, CN), lalu lanjut ke langkah 4.'),'6|Parameter DAS']}
  case 1:{const row=document.querySelector('#p1 .gtb tr.gsel'),nm=row?(()=>{const c=row.cells[0].cloneNode(true);c.querySelectorAll('.gpil').forEach(x=>x.remove());return bersih(c.textContent)})():'';
   const tolak=row&&row.querySelector('.gno');if(tolak)return [T('Distribusi terpilih ({n}) ditolak uji kecocokan. Pilih distribusi yang lolos kedua uji di Pemilihan metode.',{n:esc(nm)}),'1|Pemilihan metode'];

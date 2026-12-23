@@ -19,14 +19,15 @@ const gpmContoh=()=>{try{return /\(bawaan\)/.test(SRC)||!GPMALL.length}catch(_){
 const dasKurang=()=>DASK.some(k=>{const e=document.getElementById(k);return !e||!(+e.value>0)});
 function blok(){return on&&gpmContoh()}
 function tabKunci(){const v=document.querySelector('main section[id^="p"]:not(.hid)');H.classList.toggle('kgt',on&&H.classList.contains('kg')&&!!v&&v.id!=='p0'&&v.id!=='p5')}
-function perbarui(){if(!on)return;H.classList.toggle('kg',gpmContoh());H.classList.toggle('kd',dasKurang());kartu();tabKunci()}
+// peringatan parameter DAS belum lengkap berlaku untuk semua pekerjaan (mis. contoh yang batas DAS-nya diganti berkas tanpa sungai)
+function perbarui(){const k=dasKurang();H.classList.toggle('kd',k);if(k)dasNote();if(!on)return;H.classList.toggle('kg',gpmContoh());kartu();tabKunci()}
 function kartu(){let k=document.getElementById('kgk');const p10=document.getElementById('p10');if(!k&&p10){k=document.createElement('div');k.id='kgk';p10.after(k)}if(!k)return;
  if(k.firstChild)return;
  k.innerHTML=`<div class="card kgc"><div class="kgi" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5H7z"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg></div>
  <h2>${T('Belum ada data hujan GPM')}</h2><p class="sm">${T('Pekerjaan ini dimulai kosong. Impor berkas hujan GPM di langkah 1 Data, lalu langkah lainnya akan terbuka.')}</p>
  <div class="kgb"><button type="button" class="gbtn" data-flow="0">${T('Ke 1. Data: impor GPM')}</button><button type="button" class="btn" data-kg="contoh">${T('Pakai data contoh Way Apu')}</button></div></div>`}
 function dasNote(){const p2=document.getElementById('p2');if(!p2||document.getElementById('kdn'))return;const d=document.createElement('div');d.id='kdn';d.className='kdn';d.setAttribute('role','note');
- d.innerHTML=`<b>${T('Parameter DAS belum lengkap')}</b><span>${T('Isi Luas DAS, Panjang sungai, Kemiringan, dan Lc di kartu Parameter DAS untuk hidrograf serta CN di kartu Nilai CN (tab 3), atau impor batas DAS (KML/KMZ) di langkah 1 lalu hitung di langkah 3.')}</span>`;p2.prepend(d)}
+ d.innerHTML=`<b>${T('Parameter DAS belum lengkap')}</b><span>${T('Isi Luas DAS, Panjang sungai, Kemiringan, dan Lc di kartu Parameter DAS serta CN di kartu Nilai CN (tab 3), atau impor batas DAS (KML/KMZ) di langkah 1 lalu hitung di langkah 3.')}</span>`;p2.prepend(d)}
 // Judul laporan dan peta bawaan menyebut "DAS Way Apu": diganti nama pekerjaan ini
 const JUDUL={rpt:rpDefTitle,rpte:rpDefTitleEn,rct:rcDefTitle,pltit:()=>PG.pl.title,plnm:()=>PG.pl.das};
 const LAMA=Object.fromEntries(Object.entries(JUDUL).map(([k,f])=>[k,f()]));
@@ -63,7 +64,7 @@ if(typeof hr==='function')window.hubRender=function(){const r=hr.apply(this,argu
 // tombol "Pakai data contoh" (GPM / stasiun) di pekerjaan kosong = ganti seluruh pekerjaan ke data contoh
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#rst,#rg2,[data-kg="contoh"]');if(!t||!on)return;e.preventDefault();e.stopImmediatePropagation();
  if(!window.confirm(T('Pakai data contoh Way Apu untuk pekerjaan ini? Data GPM, stasiun, dan batas DAS contoh akan dipakai selama belum ada berkas Anda sendiri.')))return;keContoh()},true);
-document.addEventListener('input',e=>{if(on&&DASK.includes(e.target.id))perbarui()},true);
-document.addEventListener('change',e=>{if(on&&DASK.includes(e.target.id))setTimeout(perbarui,0)},true);
+document.addEventListener('input',e=>{if(DASK.includes(e.target.id))perbarui()},true);
+document.addEventListener('change',e=>{if(DASK.includes(e.target.id))setTimeout(perbarui,0)},true);
 window.HidroKosong={mulai,bersih,blok,aktif:()=>on,perbarui,isKosong};
 })();

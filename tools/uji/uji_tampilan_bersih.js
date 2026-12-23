@@ -58,9 +58,9 @@ const U='http://127.0.0.1:8790/index.html',TAB=[0,4,6,1,2];
  cek('pembanding tc di lipatan peringatan (tertutup, isi utuh, tetap terbuka setelah digambar ulang)',f.tutup&&f.buka&&f.isi,f);
 
  console.log('6. Peringatan panjang dilipat 3 baris');
- await tab(pg,4);const w=await pg.evaluate(()=>{const e=[...document.querySelectorAll('#p4 .w.rk')].find(e=>e.checkVisibility());if(!e)return null;const t=e.textContent.length,h=e.clientHeight,lh=parseFloat(getComputedStyle(e).lineHeight)||19;
+ await tab(pg,6);const w=await pg.evaluate(()=>{const e=[...document.querySelectorAll('#p6 .w.rk')].find(e=>e.checkVisibility());if(!e)return null;const t=e.textContent.length,h=e.clientHeight,lh=parseFloat(getComputedStyle(e).lineHeight)||19;
   e.click();return{t,baris:Math.round(h/lh),buka:e.classList.contains('open'),penuh:e.scrollHeight<=e.clientHeight+2}});
- cek('peringatan panjang tab 2 dipendekkan (≤3 baris + Selengkapnya) dan terbuka penuh saat diketuk',w&&w.baris<=4&&w.buka&&w.penuh,w);
+ cek('peringatan panjang tab 3 dipendekkan (≤3 baris + Selengkapnya) dan terbuka penuh saat diketuk',w&&w.baris<=4&&w.buka&&w.penuh,w);
  cek('peringatan bertombol tidak dilipat',await pg.evaluate(()=>[...document.querySelectorAll('main .w.rk')].every(e=>!e.querySelector('button,input,select'))));
  await pg.context().close();
 

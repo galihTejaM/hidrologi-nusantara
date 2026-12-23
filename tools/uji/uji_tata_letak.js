@@ -21,7 +21,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
 
  console.log('2. Tab 3: Parameter DAS diisi di tab 3');
  const J3=await judul(6);
- cek('urutan tab 3: Batas DAS (berisi sungai utama) → Nilai CN → Parameter DAS untuk hidrograf → GIUH → hujan wilayah',urut(J3,['Batas DAS','Nilai CN','Parameter DAS untuk hidrograf','Tanpa data debit: GIUH','Sel GPM dan metode']),J3);
+ cek('urutan tab 3: Batas DAS (berisi sungai utama) → Nilai CN → Parameter DAS → hujan wilayah → bobot → Ct/Cp tanpa data debit',urut(J3,['Batas DAS','Nilai CN','Parameter DAS','Hujan wilayah','Bobot titik GPM','Ct dan Cp tanpa data debit']),J3);
  const d=await pg.evaluate(()=>({ins:['iA','iL','iS','iLc','eH','slbox'].every(id=>{const e=document.getElementById(id);return e&&e.closest('#p6 #dasbox')})&&['iCN','cnbox'].every(id=>{const e=document.getElementById(id);return e&&e.closest('#p6 #sdcn')}),p2:!!document.querySelector('#p2 #iA,#p2 #rivinfo,#p2 #slbox,#p2 #cnbox'),ring:(document.getElementById('das5')||{}).textContent||''}));
  cek('isian A, L, S, Lc, kalkulator kemiringan di kartu 3.3; CN dan tabel CN di kartu 3.2 Nilai CN',d.ins,d);
  cek('tab 5 tidak lagi memuat isian ganda (A, Informasi dari peta, kemiringan, tabel CN)',!d.p2,d);
@@ -51,8 +51,8 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  cek('menu: 6. Analisis lanjutan sesudah 5. Hidrograf, langkah sesudahnya bergeser (7 Kalibrasi … 12 Readme)',nav[4]==='5. Hidrograf banjir'&&nav[5]==='6. Analisis lanjutan'&&nav[6]==='7. Kalibrasi & validasi'&&nav[11]==='12. Readme',nav);
  const lj=await pg.evaluate(()=>(document.querySelector('#fakhir .fnx')||{}).textContent||'');cek('tombol lanjut di tab 5 menuju 6. Analisis lanjutan',/6\. Analisis lanjutan/.test(lj),lj);
  await buka(11);const J6=await judul(11);
- cek('tab 6: sensitivitas → Gama I → hujan efektif pembanding → sub-DAS → Rasional → hujan per titik → GPM vs stasiun',urut(J6,['Uji sensitivitas','HSS Gama I','Pembanding hujan efektif','Model sub-DAS','Metode Rasional','Hujan rencana per titik','Kurva hujan rencana'])&&J6[0].startsWith('6.1'),J6);
- const sisa=await pg.evaluate(()=>['snbox','gamabox','khbox','sbbox','rsbox','ptbox','cdfbox'].filter(id=>{const e=document.getElementById(id);return !e||!e.closest('#p11')}));cek('7 kartu ada di tab 6 dan tidak tersisa di tab 4/5',!sisa.length,sisa);
+ cek('tab 6: sensitivitas → Gama I → hujan efektif pembanding → Rasional → hujan per titik → GPM vs stasiun',urut(J6,['Uji sensitivitas','HSS Gama I','Pembanding hujan efektif','Metode Rasional','Hujan rencana per titik','Kurva hujan rencana'])&&J6[0].startsWith('6.1'),J6);
+ const sisa=await pg.evaluate(()=>['snbox','gamabox','khbox','rsbox','ptbox','cdfbox'].filter(id=>{const e=document.getElementById(id);return !e||!e.closest('#p11')}));cek('6 kartu ada di tab 6 dan tidak tersisa di tab 4/5; tabel sub-DAS ada di Parameter DAS (tab 3)',!sisa.length&&await pg.evaluate(()=>!!document.querySelector('#p6 #dasbox #sbbox')),sisa);
  const cd=await pg.evaluate(async()=>{const s=document.getElementById('mrM'),v=s.value,o=[...s.options].map(x=>x.value).find(x=>x!==v);s.value=o;s.dispatchEvent(new Event('change',{bubbles:true}));await new Promise(r=>setTimeout(r,500));const m=CDF.meth,h=document.getElementById('cdfm').value;s.value=v;s.dispatchEvent(new Event('change',{bubbles:true}));await new Promise(r=>setTimeout(r,500));return{o,m,h,in:!!document.querySelector('#p11 #cdfbox')}});
  cek('kartu GPM vs stasiun di tab 6 mengikuti metode di tab 4',cd.m===cd.o&&cd.h===cd.o&&cd.in,cd);
  await pg.evaluate(()=>render());await sleep(800);cek('setelah tab 4 digambar ulang, kartu hujan per titik tetap satu di tab 6',await pg.evaluate(()=>document.querySelectorAll('#ptbox').length===1&&document.querySelectorAll('#cdfbox').length===1&&!document.querySelector('#p1 #ptbox,#p1 #cdfbox')));
@@ -72,6 +72,6 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  await c.addInitScript(()=>localStorage.setItem('hidro-bahasa','en'));await pg.reload();
  await pg.waitForFunction(()=>typeof LAST!=='undefined'&&LAST&&document.getElementById('dasbox'),null,{timeout:60000});await sleep(2500);
  const en=await pg.evaluate(()=>[document.querySelector('#dasbox h2').textContent,document.querySelector('#tdbox h2').textContent,document.querySelector('#tdbox .sub').textContent,document.getElementById('das5').textContent]);
- cek('kartu baru diterjemahkan',/Catchment parameters for hydrograph/.test(en[0])&&/critical duration/.test(en[1])&&/tried one by one/.test(en[2])&&/Entered in 3\.3/.test(en[3]),en);
+ cek('kartu baru diterjemahkan',/Catchment parameters/.test(en[0])&&/critical duration/.test(en[1])&&/tried one by one/.test(en[2])&&/Entered in 3\.3/.test(en[3]),en);
  cek('tanpa galat (EN)',err.length===0,err);
  console.log(`\n${ok} lulus, ${gagal} gagal`);await br.close();process.exit(gagal?1:0)})().catch(e=>{console.error(e);process.exit(1)});

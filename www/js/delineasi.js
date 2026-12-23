@@ -1,5 +1,5 @@
 // ===== Batas DAS otomatis dari titik outlet (Des 2026, dari kajian perangkat lunak pembanding) =====
-// Bagian di akhir kartu 3.1 "Batas DAS, sungai, dan DEM" (tab 3). Tidak mengubah hasil apa pun sampai pengguna menekan
+// Bagian di akhir kartu 3.1 "Batas DAS dan sungai" (tab 3). Tidak mengubah hasil apa pun sampai pengguna menekan
 // "Pakai sebagai batas DAS"; saat itu batas dikirim sebagai berkas KML ke isian #kml (1.1 Impor data) sehingga ikut tersimpan
 // dan bisa dikembalikan.
 // Cara:
@@ -177,7 +177,7 @@ function html(){const R=DL.res,adaDem=!!PG.dem,src=DL.src||(adaDem?'dem':'web'),
  <details class="nrc"><summary>Rincian</summary><div><span>DEM:</span> ${R.G.sumber==='web'?`<span>Terrain Tiles (AWS Open Data, Terrarium), zoom ${R.G.zoom} (±${g(R.G.mpp,0)} m), dari SRTM 30 m untuk Indonesia; ketelitian tegak SRTM ±16 m (Rodríguez dkk., 2006), di hutan lebat elevasi mengikuti tajuk.</span>`:`<span>DEM pekerjaan</span> <span class="notr">${E(R.G.nama||'')}</span>.`} <span>Arah aliran D8 priority-flood (Barnes dkk., 2014), sama dengan GIUH.</span> <span>Outlet digeser ke alur utama terdekat (sel dengan aliran ≥ 50% aliran terbesar) dalam ±5 sel (maks. 500 m).</span> <span>Luas = jumlah luas sel; garis batas disederhanakan Douglas–Peucker 0,35 sel.</span> <span>IoU = luas irisan ÷ luas gabungan batas otomatis dan batas saat ini (1 = sama persis).</span></div></details>`}
  return h+'</div>'}
 
-function kartu31(){const p=$('p6');if(!p)return null;for(const h2 of p.querySelectorAll('h2')){const t=(h2.dataset.k||h2.textContent.replace(/^\d+\.\d+\s*/,'')).trim();if(t.startsWith('Batas DAS, sungai'))return h2.closest('.card')}return null}
+function kartu31(){const p=$('p6');if(!p)return null;for(const h2 of p.querySelectorAll('h2')){const t=(h2.dataset.k||h2.textContent.replace(/^\d+\.\d+\s*/,'')).trim();if(t.startsWith('Batas DAS dan sungai'))return h2.closest('.card')}return null}
 function pasang(){const c=kartu31();if(!c)return;if(!isFinite(DL.lat)&&!isFinite(DL.lon))awal();const el=$('delbox'),h=html();if(el&&c.contains(el)){el.outerHTML=h}else{if(el)el.remove();c.insertAdjacentHTML('beforeend',h)}}
 function awal(){try{const N=(PG.rivers||[]).length?(typeof RIV!=='undefined'&&RIV)||rivNet():null;if(N&&N.path&&N.path[0]){DL.lon=N.path[0][0];DL.lat=N.path[0][1]}}catch(_){}}
 const say=m=>{DL.msg=m;const e=$('dlmsg');if(e)e.textContent=m};
@@ -221,7 +221,7 @@ async function unduh(){const R=DL.res;if(!R)return;const nm=((PG.pl&&PG.pl.das)|
  try{if(window.HidroSimpan){await HidroSimpan.save({filename:fn,data:b});return}}catch(_){}
  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
 
-// ---------- peta Leaflet 3.5: lapisan pratinjau + pilih outlet ----------
+// ---------- peta Leaflet di kartu Hujan wilayah: lapisan pratinjau + pilih outlet ----------
 let lapis=[];
 function lfLapis(){if(typeof LF==='undefined'||!LF.map||!window.L)return;lapis.forEach(l=>{try{l.remove()}catch(_){}});lapis=[];const R=DL.res;if(!R)return;
  try{lapis.push(L.polygon(R.ring.map(v=>[v[1],v[0]]),{color:'#dc2626',weight:2.5,fillOpacity:.06}).bindTooltip('Batas DAS otomatis '+g(R.A,2)+' km²',{sticky:true}).addTo(LF.map));lapis.push(L.circleMarker([R.outlet[1],R.outlet[0]],{radius:6,color:'#fff',weight:2,fillColor:'#dc2626',fillOpacity:1}).bindTooltip('Outlet batas otomatis').addTo(LF.map))}catch(_){}}

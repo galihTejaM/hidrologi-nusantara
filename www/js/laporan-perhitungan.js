@@ -197,7 +197,7 @@ function rcTbl(t){const tx=c=>{const k=c.cloneNode(true);k.querySelectorAll('sel
 function rcSrc(card,title,cap){const id=card.id||'';if(/tabel CN lengkap/i.test(cap))return 'USDA-SCS (1986), TR-55 Tabel 2-2 (tabel ketetapan)';
  if(id==='ctbox'||/koefisien Ct dan Cp/i.test(cap))return 'Soemarto (1987); Triatmodjo (2008); hasil kalibrasi DAS di Indonesia sesuai keterangan pada tiap baris';
  if(id==='benchbox')return 'nilai acuan dari sumber pada kolom "Sumber acuan"; hasil hitungan dari perhitungan kegiatan ini';
- if(/^Impor data|^Kualitas data/.test(title))return 'data GPM IMERG dan data stasiun hujan, diolah';return 'Hasil perhitungan'}
+ if(/^Impor data|^Rentang tahun|^Grafik hujan/.test(title))return 'data GPM IMERG dan data stasiun hujan, diolah';return 'Hasil perhitungan'}
 function rcWalk(card,title){const items=[];let head='';
  const vis=el=>{for(const c of el.children){if(c.hidden||c.matches('h2,.fld,label.ck,button,input,select,textarea,script,style,.flow,.lg,.fqlg,.hhl,.hhk,.qbar,#qbhold,.chtb,.norc'))continue;
   if(c.matches('table')){items.push({t:'tbl',el:c,cap:head});continue}

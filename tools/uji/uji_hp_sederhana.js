@@ -17,15 +17,15 @@ const U='http://127.0.0.1:8790/index.html';
  let pg=await ctx(false);await sleep(4500);await pg.evaluate(()=>HidroUI.newForm());await pg.waitForSelector('#np-nama');await pg.fill('#np-nama','DAS Kosong');
  await pg.$eval('input[name="np-awal"][value="kosong"]',e=>e.click());await Promise.all([pg.waitForNavigation({timeout:20000}),pg.click('#np-ok')]);
  await pg.waitForFunction(()=>window.HidroProyek&&HidroProyek.current()&&!document.documentElement.classList.contains('restoring'),null,{timeout:60000});await sleep(2000);
- await tab(pg,0);const k1=await pg.evaluate(()=>({imp:!!document.getElementById('imp').offsetParent,dat:!!document.getElementById('dat').offsetParent}));
- cek('tab 1: kartu impor tampil, kartu kualitas data/grafik contoh tersembunyi',k1.imp&&!k1.dat,k1);
+ await tab(pg,0);const k1=await pg.evaluate(()=>({imp:!!document.getElementById('imp').offsetParent,t:[...document.querySelectorAll('#dat .card')].map(c=>c.classList.contains('tunggu')&&c.classList.contains('min')&&/menunggu data hujan/.test(c.querySelector('h2').textContent)&&![...c.children].some(e=>e.tagName!=='H2'&&e.checkVisibility()))}));
+ cek('tab 1: kartu impor tampil, kartu kualitas data dan grafik terkunci menunggu data hujan (tanpa angka contoh)',k1.imp&&k1.t.length===2&&k1.t.every(Boolean),k1);
  for(const p of [4,6,1,2,11]){await tab(pg,p);const v=await pg.evaluate(p=>({sec:!!document.getElementById('p'+p).offsetParent,kgk:!!(document.getElementById('kgk')||{}).offsetParent}),p);
   cek(`tab p${p}: isi contoh tersembunyi, kartu "Belum ada data hujan GPM" tampil`,!v.sec&&v.kgk,v)}
  await pg.context().close();
 
  console.log('2. U2 subbab inti');
  pg=await ctx(true);await pg.waitForFunction(()=>typeof LAST!=='undefined'&&LAST,null,{timeout:60000});await sleep(2500);
- const INTI={4:['2.1','2.2','2.4'],6:['3.1','3.2','3.3','3.5'],1:['4.1','4.5','4.6'],2:['5.1','5.5']};
+ const INTI={4:['2.1','2.2','2.3'],6:['3.3'],1:['4.1','4.5','4.6'],2:['5.1','5.5']};
  for(const p of [4,6,1,2]){await tab(pg,p);const s=await pg.evaluate(p=>[...document.querySelectorAll(`#p${p} .cc`)].filter(b=>b.querySelector('.stn')).map(b=>[b.querySelector('.stn').textContent,!b.classList.contains('min')]),p);
   const buka=s.filter(x=>x[1]).map(x=>x[0]);cek(`p${p}: yang terbuka hanya ${INTI[p].join(', ')}`,JSON.stringify(buka)===JSON.stringify(INTI[p]),buka)}
  await tab(pg,2);const bw=await pg.evaluate(()=>[...document.querySelectorAll('#p2 .cc.min')].filter(b=>b.querySelector('.cchw')).map(b=>b.querySelector('h2').dataset.k));
@@ -36,7 +36,7 @@ const U='http://127.0.0.1:8790/index.html';
  console.log('    panjang gulir (layar 800 px):',JSON.stringify(tinggi));
 
  console.log('3. U3 tabel di HP');
- await tab(pg,6);const t3=await pg.evaluate(()=>{const d=document.querySelector('#rivcard details.sdlt');d.open=true;const t=d.querySelector('table');
+ await tab(pg,6);const t3=await pg.evaluate(async()=>{const k=document.getElementById('sdb');if(k.classList.contains('min'))k.querySelector('h2').click();const d=document.querySelector('#rivcard details.sdlt');d.open=true;await new Promise(r=>setTimeout(r,600));const t=d.querySelector('table');
   const td=[...t.querySelectorAll('td[data-l]')].find(c=>/km²/.test(c.textContent));const r=td&&td.getBoundingClientRect();return{kv:t.classList.contains('tkv'),lbl:td&&td.dataset.l,kanan:r&&r.right<=360,muat:t.scrollWidth<=t.parentElement.clientWidth+2}});
  cek('3.1 Parameter sungai jadi daftar "nama: nilai", nilai km² terlihat di layar',t3.kv&&t3.lbl==='Nilai'&&t3.kanan&&t3.muat,t3);
  await tab(pg,4);const t2=await pg.evaluate(()=>{const ts=[...document.querySelectorAll('#p4 table.tsk')];const t=ts[0];if(!t)return{n:0};const c=t.querySelector('td');return{n:ts.length,pos:getComputedStyle(c).position}});

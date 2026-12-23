@@ -106,7 +106,7 @@ function cnLyrHtml(kind,R){const L=PG[kind],t=kind==='lc'?'Tutupan lahan':'Jenis
 // Kartu "Nilai CN" (3.2). Isi manual, pilihan sumber dan pemakaian, serta ringkasan dipasang cn-kartu.js ke #cnl1 dan #cnl2.
 const CNLIP={};// lipatan rincian impor yang dibuka/ditutup pengguna (selama sesi)
 document.addEventListener('toggle',e=>{const d=e.target;if(d.id==='cnrinci')CNLIP.o=d.open},true);
-function cnHtml(C){const kep=`<div class="card" id="sdcn"><h2>Nilai CN</h2><div class="sub">CN (SCS/NRCS TR-55, kondisi kelembapan AMC II) dihitung dari tumpang susun batas sub-DAS, tutupan lahan, dan kelompok hidrologi tanah (HSG A–D), lalu dirata-rata tertimbang luas: CN = Σ(CNᵢ·Aᵢ)/ΣAᵢ. Padanan kelas bertanda “tebakan” diisi otomatis dari nama kelas; periksa dan ubah bila perlu.</div><div id="cnl1"></div>`,kaki='<div id="cnl2"></div></div>';
+function cnHtml(C){const kep=`<div class="card" id="sdcn"><h2>Nilai CN</h2><div class="sub kk">CN menunjukkan seberapa besar hujan menjadi aliran permukaan.</div><div id="cnl1"></div>`,kaki='<div id="cnl2"></div>'+rinci('<b>Rumus:</b> CN = Σ(CNᵢ·Aᵢ)/ΣAᵢ, rata-rata tertimbang luas dari tumpang susun sub-DAS, tutupan lahan, dan kelompok hidrologi tanah (kondisi kelembapan AMC II).','<b>Rujukan:</b> USDA-NRCS (1986) TR-55, Tabel 2-2a–2-2c; NEH-630 Bab 7 (kelompok hidrologi tanah); Williams (1995), koreksi lereng.','<b>Catatan:</b> padanan kelas bertanda “tebakan” diisi otomatis dari nama kelas; periksa dan ubah bila perlu.')+'</div>';
  if(!PG.polys.length)return kep+'<div class="cnimp"><div class="nt">Batas DAS belum ada. Impor KML/KMZ di 1.1 agar CN dapat dihitung dari peta.</div></div>'+kaki;
  const R=cnCompute(C),g=(v,d)=>isFinite(v)?f(v,d):'-';
  let h=kep+`<div class="cnimp">${typeof cnaHtml==='function'?cnaHtml(C):''}<details class="nrc mt" id="cnrinci"${(CNLIP.o===undefined?!(R&&R.both)&&!!(PG.lc||PG.soil):CNLIP.o)?' open':''}><summary>Berkas tutupan lahan dan jenis tanah</summary><div>
@@ -121,7 +121,7 @@ function cnHtml(C){const kep=`<div class="card" id="sdcn"><h2>Nilai CN</h2><div 
  ${R.cmb.map(o=>`<tr><td>${esc(o.l)}</td><td>${esc(o.lab)}</td><td>${esc(o.h)}</td><td>${o.hsg}</td><td>${f(o.area,3)}</td><td>${f(o.area/R.tot.area*100,2)}</td><td>${o.cn}</td>${sl?`<td>${g(o.cns,1)}</td>`:''}</tr>`).join('')}</table></div></details>
  <div class="mt"><button type="button" class="btn" id="cnsend">Pakai CN rata-rata DAS (${g(sl?R.tot.cns:R.tot.cn,1)})</button> <span class="sm" id="cnmsg"></span></div>
  ${(()=>{const ac=R.cmb.reduce((a,o)=>a+o.area,0),ki=ac>0?R.cmb.reduce((a,o)=>a+(o.imp||0)*o.area,0)/ac:0;return R.cmb.some(o=>o.imp>0)?`<div class="mt"><button type="button" class="btn sg" id="impsend">Pakai kedap air tertimbang ${g(ki,1)}%</button> <span class="sm">Modul 2 BTB 2022 tabel 3.3, hanya dari padanan Indonesia (CN TR-55 permukiman sudah memuat bagian kedap).</span></div>`:''})()}
- <div class="sm mt">Resolusi hitung ±${f(R.d*1000,0)} m. Rujukan: USDA-NRCS (1986) TR-55, Tabel 2-2a–2-2c; NEH-630 Bab 7 (kelompok hidrologi tanah); Williams (1995), koreksi lereng.</div>`}
+ <div class="sm mt">Resolusi hitung ±${f(R.d*1000,0)} m.</div>`}
  else if(R)h+=`<div class="sm mt">Unggah ${PG.lc?'jenis tanah':'tutupan lahan'} agar CN dapat dihitung.</div>`;return h+'</div>'+kaki}
 function cnCol(v){const t=Math.max(0,Math.min(1,(v-CNR0)/(CNR1-CNR0)));let k=1;while(k<CNST.length-1&&CNST[k][0]<t)k++;const a=CNST[k-1],b=CNST[k],u=(t-a[0])/(b[0]-a[0]||1),h=x=>parseInt(x,16),c0=a[1],c1=b[1];
  return [1,3,5].map(j=>Math.round(h(c0.substr(j,2))+(h(c1.substr(j,2))-h(c0.substr(j,2)))*u))}
