@@ -13,6 +13,7 @@ input,select{width:100%;padding:7px;border:1px solid var(--bd);border-radius:6px
 .w{background:var(--ac);border-left:4px solid var(--c2);padding:8px 10px;font-size:13px;border-radius:4px;margin:8px 0}
 svg.ch{width:100%;height:auto;display:block;touch-action:pan-y;overflow:visible}svg.ch text{font-family:inherit}.lg{font-size:12px;color:var(--mu);display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:6px}.lg span{display:inline-flex;align-items:center}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}.lg i.l{width:16px;height:3px;border-radius:2px}.lg i.d{border-radius:50%}.lg i.r{width:16px;height:0;border-top:2px dashed var(--mu);background:none;border-radius:0}.cp{font-size:12px;color:var(--mu);margin-top:6px}.cp b{color:var(--tx)}
 #tip{position:fixed;display:none;pointer-events:none;z-index:9;background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 10px;font-size:12px;line-height:1.5;box-shadow:0 6px 18px rgba(0,0,0,.16);max-width:230px}#tip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+::placeholder{color:var(--mu);opacity:1}
 .hid{display:none}input[type=checkbox]{width:auto}.ck{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--tx)}details.card summary{font-weight:600;cursor:pointer}details.card[open] summary{margin-bottom:10px}#cnc td:first-child select{min-width:270px}.mt{margin-top:8px}.sm{font-size:12px;color:var(--mu)}.btn{border:1px solid var(--bd);background:var(--sf);color:var(--tx);padding:7px 12px;border-radius:8px;cursor:pointer;font:inherit;margin-top:6px}input[type=file]{width:auto;max-width:100%}
 
 .leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-zoom-box,.leaflet-image-layer,.leaflet-layer{position:absolute;left:0;top:0}
@@ -557,9 +558,9 @@ html.kontras a,html.kontras .lk{text-decoration:underline}
 .sc:focus-visible,.fch:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
 #pjst{color:#fff!important;opacity:1!important}
 .un{opacity:1;color:var(--mu)}
-:root{--warn:#b45309;--c3:#0f766e}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--warn:#fbbf24;--c3:#2dd4bf}}
-:root[data-theme="dark"]{--warn:#fbbf24;--c3:#2dd4bf}
+:root{--warn:#a84c08;--c3:#0f766e;--err:#c62828;--biru:#1d4ed8;--hijau:#047857}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--warn:#fbbf24;--c3:#2dd4bf;--err:#ff8a80;--biru:#93b4ff;--hijau:#4ade80}}
+:root[data-theme="dark"]{--warn:#fbbf24;--c3:#2dd4bf;--err:#ff8a80;--biru:#93b4ff;--hijau:#4ade80}
 label .un,.un{color:var(--mu)!important;opacity:1!important}
 /* Setelan > Fitur yang tersedia */
 .ftsub{margin:-4px 2px 10px;color:var(--mu);font-size:14px}
@@ -656,7 +657,7 @@ details:not(.pbgl):not([open])>summary{color:var(--c1)}
 @supports (grid-template-rows:subgrid){.dg>.fld{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start}.dg>.fld>label{align-self:end}}
 /* keterangan ringkas: inti tampil, rumus/rujukan disimpan di "Rincian" yang bisa dibuka */
 details.nrc{margin-top:6px}
-details.nrc>summary{display:inline-block;font-size:12px;font-weight:600;color:var(--c1);cursor:pointer;padding:3px 26px 3px 0}
+details.nrc>summary{display:inline-flex;align-items:center;font-size:12px;font-weight:600;color:var(--c1);cursor:pointer;padding:3px 26px 3px 0}
 details.nrc>summary::after{right:6px!important;width:6px!important;height:6px!important}
 details.nrc>div{margin-top:4px;font-size:12px;color:var(--mu);line-height:1.5}
 .rmp{margin:0 0 10px}
@@ -664,8 +665,8 @@ details.nrc>div{margin-top:4px;font-size:12px;color:var(--mu);line-height:1.5}
 .fln{display:none}@media (max-width:760px){.flw{display:none}.fln{display:block}}
 /* Paket A: penanda Qp tertinggi, cek volume, grafik data, kepekaan tahun, durasi kritis */
 .k div.kmx{box-shadow:inset 0 0 0 2.5px var(--c3)}
-td.qmx,span.qmx{background:rgba(13,148,136,.18);background:color-mix(in srgb,var(--c3) 18%,transparent);font-weight:700}
-.vok{color:var(--c3);font-weight:600}.vng{color:var(--c2);font-weight:700}
+td.qmx,span.qmx{background:rgba(13,148,136,.18);background:color-mix(in srgb,var(--c3) 12%,transparent);color:var(--tx);font-weight:700}
+.vok{color:var(--c3);font-weight:600}.vng{color:var(--warn);font-weight:700}
 .thchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .thchips button{border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:999px;padding:6px 10px;font-size:13px;min-height:36px;cursor:pointer}
 .thchips button[aria-pressed="true"]{background:var(--c2);border-color:var(--c2);color:#fff;text-decoration:line-through}
@@ -777,7 +778,7 @@ details.rin{margin-top:10px}details.rin ul{margin:0;padding-left:18px}details.ri
 .hubo{margin-top:12px}.hubo>summary{font-size:14px!important;min-height:44px;display:flex!important;align-items:center;flex-wrap:wrap;gap:0 8px}.hubo-n{font-weight:400;color:var(--mu)}
 .card.tunggu>h2{cursor:default}.card.tunggu>h2 .ccb{visibility:hidden}
 /* tabel sub-DAS di kartu Parameter DAS: A, L, S, dan CN muat di layar HP */
-.sbk{color:#b45309}
+.sbk{color:var(--warn)}
 #sbbox .sc.tcut{max-height:420px!important}
 @media (prefers-color-scheme:dark){.sbk{color:#ffc46b}}
 @media (max-width:760px){#sbbox td,#sbbox th{padding:6px 4px}#sbbox td input[type=number]{width:58px!important;padding:6px 5px;font-size:13px;min-height:40px}#sbbox td input[data-k=S]{width:72px!important}#sbbox td .sm{font-size:10.5px!important;white-space:normal!important;line-height:1.25}}
@@ -785,3 +786,6 @@ details.rin{margin-top:10px}details.rin ul{margin:0;padding-left:18px}details.ri
 .dcu{list-style:none;margin:10px 0 0;padding:0}.dcr{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:12px 0;border-top:1px solid var(--glb)}.dci{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}.dcr .btn{align-self:center}
 @media(max-width:600px){.dcr{display:block;position:relative}.dcr .btn{position:absolute;top:12px;right:0}.dcs{line-height:1.5}.dci>div:first-child{padding-right:88px}}
 .dcsorot{scroll-margin-top:130px;outline:3px solid var(--c1);outline-offset:4px;border-radius:8px}
+/* tombol dan nomor bertulisan putih di atas biru muda tema gelap: tulisan digelapkan agar kontras ≥ 4,5:1 */
+:root[data-theme="dark"] :is(.btn.pri,.dn,.tbb.pri,.tbs.pri){color:#0d1420}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.btn.pri,.dn,.tbb.pri,.tbs.pri){color:#0d1420}}

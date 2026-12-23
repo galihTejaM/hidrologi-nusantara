@@ -38,7 +38,7 @@ const qSub=(o,tpDari)=>maks(o.sub.reduce((T,s)=>{const q=rute(konv(peCN(o.P,s.CN
   cek('pilihan Ct: angka lama kembali, 369,0 dan 248,0 m³/s, isian Ct tampil',Math.abs(c.mN-369.02)<.05&&Math.abs(c.lN-248)<.05&&c.tampil.every(Boolean)&&rel(qSub(c,s=>1.5*(s.L*s.Lc)**.3),c.mN)<1e-6,c);
   // tombol yang mengisi Ct berarti pengguna memilih cara Ct
   const t=await pg.evaluate(async()=>{await ubah({iTpN:'tc'},900);const b=[...document.querySelectorAll('#ctbox [data-ct]')].find(x=>x.dataset.ct.startsWith('0.8,')),a0=b.classList.contains('applied');b.click();await jeda(900);const p=potret();
-   await ubah({iTpN:'tc'},900);const q=potret();setP('iCp',.7);calc();const r=potret();setP('iCp',.6);calc();return{a0,a1:b.classList.contains('applied'),p,q,r}});
+   await ubah({iTpN:'tc'},900);for(let i=0;i<40&&b.classList.contains('applied');i++)await jeda(100);const q=potret();setP('iCp',.7);calc();const r=potret();setP('iCp',.6);calc();return{a0,a1:b.classList.contains('applied'),p,q,r}});
   cek('tombol Terapkan di tabel Ct memindahkan pilihan ke Ct dan memakai nilainya',!t.a0&&t.p.pil==='ct'&&t.p.Ct===.8&&t.p.tampil[0]&&rel(t.p.tp,.8*(t.p.L*t.p.Lc)**.3)<1e-9,t);
   cek('mengubah Cp saja tidak memindahkan pilihan; tanda "sudah dipakai" hilang saat kembali ke 0,6·tc',t.q.pil==='tc'&&t.r.pil==='tc'&&!t.a1&&t.r.Cp===.7&&t.r.mN<t.q.mN,[t.a1,t.r.pil,t.q.mN,t.r.mN]);
   // kalibrasi Snyder: nilai yang dipakai menghasilkan hidrograf yang sama dengan hasil kalibrasi

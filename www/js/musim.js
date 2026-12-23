@@ -18,7 +18,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const fx=(v,d)=>isFinite(v)?(+v).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d}):'-';
 const BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 const BMAP={JAN:0,FEB:1,MAR:2,APR:3,MEI:4,JUN:5,JUL:6,AGT:7,AGU:7,AGS:7,SEP:8,OKT:9,NOV:10,DES:11};
-const SIFAT={AN:{lo:1.15,hi:Infinity,n:'Atas Normal',w:'#1d4ed8',b:'rgba(37,99,235,.14)'},N:{lo:0.85,hi:1.15,n:'Normal',w:'#047857',b:'rgba(16,185,129,.15)'},BN:{lo:0,hi:0.85,n:'Bawah Normal',w:'#b45309',b:'rgba(245,158,11,.18)'}};
+const SIFAT={AN:{lo:1.15,hi:Infinity,n:'Atas Normal',w:'var(--biru)',b:'rgba(37,99,235,.14)'},N:{lo:0.85,hi:1.15,n:'Normal',w:'var(--hijau)',b:'rgba(16,185,129,.15)'},BN:{lo:0,hi:0.85,n:'Bawah Normal',w:'var(--warn)',b:'rgba(245,158,11,.18)'}};
 // awalan kode ZOM → kode provinsi Kepmendagri (Papua: BMKG memakai 3 kelompok untuk 6 provinsi)
 const PROV={ACEH:[11],SUMUT:[12],SUMBAR:[13],RIAU:[14],JAMBI:[15],SUMSEL:[16],BENGKULU:[17],LAMPUNG:[18],BABEL:[19],KEPRI:[21],BANTENDKI:[31,36],JABAR:[32],JATENG:[33],DIY:[34],JATIM:[35],
  BALI:[51],NTB:[52],NTT:[53],KALBAR:[61],KALTENG:[62],KALSEL:[63],KALTIM:[64],KALTARA:[65],SULUT:[71],SULTENG:[72],SULSEL:[73],SULTRA:[74],GORONTALO:[75],SULBAR:[76],MALUKU:[81],MALUT:[82],

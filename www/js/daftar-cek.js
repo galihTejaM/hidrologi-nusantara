@@ -4,7 +4,7 @@
 // Patokan yang tidak punya rujukan baku ditandai INFO. Kartu ini hanya membaca hasil yang sudah dihitung; tidak mengubah apa pun.
 (function(){'use strict';
 const $=id=>document.getElementById(id),g=(v,d=1)=>isFinite(v)?f(v,d):'-',N=x=>`<span class="notr">${esc(x)}</span>`,S=t=>`<span>${esc(t)}</span>`;
-const ST={ok:['OK','var(--c3)'],periksa:['PERIKSA','var(--warn,#b45309)'],salah:['SALAH','#dc2626'],info:['INFO','var(--mu)']},URUT=['salah','periksa','info','ok'];
+const ST={ok:['OK','var(--c3)'],periksa:['PERIKSA','var(--warn,#b45309)'],salah:['SALAH','var(--err)'],info:['INFO','var(--mu)']},URUT=['salah','periksa','info','ok'];
 // kartu tujuan: [data-i tab, awal judul kartu, nomor cadangan]
 const K={tahun:[0,'Rentang tahun','1.2'],koreksi:[4,'Metode koreksi','2.2'],putus:[4,'Keputusan','2.3'],batas:[6,'Batas DAS dan sungai','3.1'],cn:[6,'Nilai CN','3.2'],das:[6,'Parameter DAS','3.3'],wilayah:[6,'Hujan wilayah','3.4'],
  bobot:[6,'Bobot titik GPM','3.5'],ctcp:[6,'Ct dan Cp','3.6'],maks:[1,'Hujan maksimum tahunan','4.1'],data:[1,'Pemeriksaan data','4.2'],dist:[1,'Pilihan distribusi','4.3'],rencana:[1,'Hujan rencana','4.4'],pmp:[1,'Hujan maksimum boleh jadi','4.5'],arf:[1,'Faktor reduksi luas','4.6'],

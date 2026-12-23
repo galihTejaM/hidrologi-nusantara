@@ -17,14 +17,15 @@ function tr(s){if(!s||!/[A-Za-z]/.test(s))return null;if(cache.has(s))return cac
  if(direct)out=direct;
  else{const nums=core.match(NUM)||[];if(nums.length){const k=core.replace(NUM,'#'),v=D.get(k);if(v){let i=0;out=v.replace(/#(\d)?/g,(_,n)=>n?(nums[+n-1]??''):(nums[i++]??''))}}}
  const r=out&&out!==core?m[1]+out+m[3]:null;if(cache.size>20000)cache.clear();cache.set(s,r);return r}
-const SKIP='script,style,textarea,[contenteditable],.notr,#pjbar .pjn';
+const SKIP='script,style,[contenteditable],.notr,#pjbar .pjn';
 const done=new WeakMap();
 // Judul subbab (h2) menyimpan teks Indonesia aslinya di data-k sebelum diterjemahkan, karena urutan kartu (flowOrder),
 // kelompok, dan status ringkas di kartu-ringkas.js mencocokkan judul Indonesia. Tanpa ini urutan tab 4 kacau di EN/ZH/JA.
 function keepKey(p){const h=p.closest('h2');if(h&&!h.dataset.k&&typeof ccKey==='function'){const k=ccKey(h);if(k)h.dataset.k=k}}
-function textNode(n){const p=n.parentElement;if(!p||p.closest(SKIP))return;const v=n.nodeValue;if(done.get(n)===v)return;const r=tr(v);if(r!=null){keepKey(p);n.nodeValue=r;done.set(n,r)}else done.set(n,v)}
+function textNode(n){const p=n.parentElement;if(!p||p.tagName==='TEXTAREA'||p.closest(SKIP))return;const v=n.nodeValue;if(done.get(n)===v)return;const r=tr(v);if(r!=null){keepKey(p);n.nodeValue=r;done.set(n,r)}else done.set(n,v)}
 const ATTR=['placeholder','title','aria-label','label'];
-function attrs(el){for(const a of ATTR){const v=el.getAttribute&&el.getAttribute(a);if(!v)continue;const r=tr(v);if(r!=null)el.setAttribute(a,r)}}
+// contoh isian beberapa baris: di kamus, baris baru dan tab ditulis \n dan \t
+function attrs(el){for(const a of ATTR){const v=el.getAttribute&&el.getAttribute(a);if(!v)continue;const r=tr(v);if(r!=null)el.setAttribute(a,a==='placeholder'?r.replace(/\\n/g,'\n').replace(/\\t/g,'\t'):r)}}
 function walk(root){if(root.nodeType===3)return textNode(root);if(root.nodeType!==1||root.closest&&root.closest(SKIP))return;attrs(root);
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode:x=>x.nodeType===1&&x.matches(SKIP)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
  let x;while(x=w.nextNode()){if(x.nodeType===3)textNode(x);else attrs(x)}}
