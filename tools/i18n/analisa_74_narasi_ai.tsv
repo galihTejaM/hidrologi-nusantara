@@ -43,6 +43,9 @@ Biarkan aplikasi tetap terbuka sampai selesai.	Keep the app open until it finish
 Baca atau ubah narasi	Read or edit the narrative	阅读或修改文字	文章を読む・直す
 Narasi AI sudah masuk ke naskah artikel dan laporan.	The AI narrative is now in the article and report.	AI 文字已写入文章和报告。	AI の文章を論文原稿と報告書に入れました。
 Narasi AI tidak dipakai di laporan.	The AI narrative is not used in the reports.	报告未使用 AI 文字。	AI の文章は報告書に使われていません。
-Lihat pratinjau	View preview	查看预览	プレビューを見る
+Terapkan narasi AI ke pratinjau	Apply AI narrative to preview	将 AI 文字应用到预览	AI の文章をプレビューに反映
 Abstrak	Abstract (Indonesian)	摘要（印尼语）	要旨（インドネシア語）
 Abstract (bahasa Inggris)	Abstract (English)	摘要（英语）	要旨（英語）
+Narasi AI dipakai di #1 dari #2 bab.	The AI narrative is used in #1 of #2 chapters.	AI 文字已用于 #2 章中的 #1 章。	AI の文章は #2 章中 #1 章で使われています。
+Masih kalimat bawaan:	Still the default text:	仍为默认文字：	既定の文章のまま：
+Lengkapi dengan AI	Complete with AI	用 AI 补全	AI で補う

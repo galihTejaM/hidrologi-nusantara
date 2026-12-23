@@ -40,9 +40,9 @@ function fakta(){const F=[],bab=['pendahuluan'],pus=new Set(['huff19','sni2415',
    if(M.rec.k===met)K('Alasan pemilihan','lolos uji dan paling dekat dengan data (selisih peluang terbesar paling kecil)');else A('distribusi_saran','distribusi lain yang disarankan hasil pemilihan metode',M.rec.nm)}
   [2,10,25,50,100,1000].forEach(t=>{const i=R.T.indexOf(t);if(i>=0)A('hujan_'+t,`hujan harian rencana kala ulang ${n(t)} tahun`,pq(met,i),1,'mm')});
   if(pm)A('pmp','hujan maksimum boleh jadi (PMP) cara Hershfield',pm.pmp,1,'mm')});
- if(L&&L.uhS)coba(()=>{const Q=qAll(L)||[],T=tdData();if(!Q.length)return;bab.push('banjir');R_('nrcs04','nrcs07','snyder','nata','soemarto');if(document.querySelector('#crbox table'))R_('creager','btb22');
+ if(L&&L.uhS)coba(()=>{const Q=qAll(L)||[];if(!Q.length)return;bab.push('banjir');R_('nrcs04','nrcs07','snyder','nata','soemarto');if(document.querySelector('#crbox table'))R_('creager','btb22');
   K('Pola hujan jam-jaman',(typeof tpPat==='function'&&tpPat(L.hy,L.Td)||{}).nm||'Mononobe dengan susunan Alternating Block');A('durasi','durasi hujan rencana yang dipakai',L.Td,0,'jam');
-  if(T&&!T.fixed)if(T.cur===T.rec)K('Durasi hujan','sudah sama dengan durasi kritis yang disarankan');else A('durasi_saran','durasi hujan yang disarankan (durasi kritis)',T.rec,0,'jam');
+  // durasi kritis tidak dikirim: nilainya mengikuti kala ulang yang sedang ditampilkan, sehingga draf dianggap basi padahal hasil tetap
   K('Kehilangan air','metode SCS-CN');[['S','TpS'],['N','TpN'],['I','TpI'],['K','TpK']].forEach(([k,t])=>A('tp_'+nama(k),`waktu puncak HSS ${lab(k)}`,L[t],1,'jam'));
   Q.filter(q=>[2,25,100,1000,'PMF'].includes(q.T)).forEach(q=>HSS.forEach(([k])=>A((q.T==='PMF'?'pmf_':'q'+q.T+'_')+nama(k),q.T==='PMF'?`debit banjir maksimum boleh jadi (PMF) HSS ${lab(k)}`:`debit puncak kala ulang ${n(q.T)} tahun HSS ${lab(k)}`,q[k],q[k]<10?1:0,'m³/s')));
   const s=Q.find(q=>q.T===100);if(s){const u=HSS.map(([k])=>[k,s[k]]).filter(x=>isFinite(x[1])).sort((a,b)=>b[1]-a[1]);if(u.length>1)K('Urutan debit puncak antar-HSS dari terbesar ke terkecil',u.map(x=>lab(x[0])).join(', '))}
@@ -77,8 +77,15 @@ function siap(){if(!D||D.pakai===0||!Object.values(D.bab).some(t=>t.trim())||kos
   lengkap:(()=>{const t=par('kesimpulan').join(' ');return['distribusi','hujan_100','pmp',...HSS.flatMap(([k])=>['q100_'+nama(k),'pmf_'+nama(k)])].every(k=>{const v=nilai(k);return v==null||t.includes(v)})})(),
   pernyataan:`Kalimat pendahuluan, pembahasan, dan kesimpulan disusun dengan bantuan AI (${String(D.model).replace(/ · .*/,'')}); semua angka berasal dari hasil perhitungan, bukan dari AI.`}}
 
+// bab yang belum punya tulisan AI: naskahnya masih memakai kalimat bawaan
+const kurang=X=>X.bab.filter(k=>!String(D.bab[k]||'').trim());
+const daftarBab=a=>a.map(k=>`<span>${JUDUL[k]}</span>`).join(', ');
+// keterangan di layar pratinjau, supaya jelas naskah yang dibuka memakai AI atau tidak
+function keterangan(T){if(!D)return T('Naskah ini belum memakai narasi AI.');if(D.pakai===0)return T('Narasi AI tidak dipakai di laporan.');if(!siap())return T('Narasi AI belum ikut karena hasil analisa berubah. Ketuk Susun ulang di kartu Naskah artikel.');
+ const X=fakta(),n=kurang(X).length;return T('Narasi AI dipakai di {n} dari {m} bab.',{n:X.bab.length-n,m:X.bab.length})}
+
 // ---------- panggilan server ----------
-async function minta(X,saatTeks,saatPindah){const A=window.HidroAsisten,C=window.HidroCloud,u=C&&C.user&&C.user();
+async function minta(X,sesudah,saatTeks,saatPindah){const A=window.HidroAsisten,C=window.HidroCloud,u=C&&C.user&&C.user();
  if(!A||!A.aktif())throw new Error('AI belum tersedia. Laporan tetap memakai kalimat yang ada.');if(!u)throw new Error('Masuk ke akun dulu untuk memakai AI.');
  henti=new AbortController();
  // server mengirim tanda hidup tiap 5 detik: diam 30 detik = sambungan putus; keseluruhan paling lama 6 menit
@@ -86,7 +93,7 @@ async function minta(X,saatTeks,saatPindah){const A=window.HidroAsisten,C=window
  try{const tok=await u.getIdToken();
   const pustaka=X.pus.map(k=>k+': '+P.sitasi(RPREF[k])+', '+(String(RPREF[k]).split(/\(\d{4}[a-z]?\)\.\s*/)[1]||'').replace(/\*/g,'').split('. ')[0].slice(0,90)).join('\n');
   const f=P.teksFakta(X.F)+(X.cek.length?'\n- Butir pemeriksaan mutu yang masih perlu perhatian: '+X.cek.join('; '):'\n- Pemeriksaan mutu: tidak ada butir yang perlu perhatian');
-  const res=await fetch(A.server()+'/narasi',{method:'POST',signal:henti.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({bab:X.bab,fakta:f,pustaka,sesudah:D?D.penyedia:undefined})});
+  const res=await fetch(A.server()+'/narasi',{method:'POST',signal:henti.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({bab:X.bab,fakta:f,pustaka,sesudah})});
   if(res.status===429)throw new Error('Kuota harian Anda sudah habis. Coba lagi besok.');
   if(!res.ok||!res.body||!/event-stream/.test(res.headers.get('Content-Type')||''))throw new Error('AI sedang tidak bisa dihubungi. Laporan tetap memakai kalimat yang ada.');
   const rd=res.body.getReader(),dek=new TextDecoder();let sisa='',teks='',akhir=null;
@@ -99,15 +106,22 @@ async function minta(X,saatTeks,saatPindah){const A=window.HidroAsisten,C=window
  catch(e){if(e&&e.name==='AbortError')throw new Error(putus?'Sambungan internet terputus saat AI bekerja. Coba lagi, dan biarkan aplikasi tetap terbuka.':'AI terlalu lama menjawab. Coba lagi sebentar.');if(e instanceof TypeError)throw new Error('AI sedang tidak bisa dihubungi. Laporan tetap memakai kalimat yang ada.');throw e}
  finally{clearTimeout(t);clearTimeout(habis);henti=null}}
 
-async function jalan(){if(sibuk)return;if(kosong()){kabar('Impor data hujan dulu di tab 1.',1);return}
+// lengkapi = true: hanya bab yang belum berisi yang diminta, tulisan yang sudah ada tetap
+async function jalan(lengkapi){if(sibuk)return;if(kosong()){kabar('Impor data hujan dulu di tab 1.',1);return}
  sibuk=true;maju={p:null,t0:Date.now()};kabar('AI sedang membaca ringkasan hasil…');gambar();const jam=setInterval(putar,1000),s0=$i('nrpr');
  // tombol "Tulis ulang" ada di bawah draf: bawa kemajuan ke layar
  if(s0){const r=s0.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-130)s0.scrollIntoView({block:'center'})}
- try{const X=fakta(),tahap=t=>{const m=P.kemajuan(t,X.bab);maju.p=m.ke?m.persen:null;kabar(m.ke?`AI sedang menulis bab ${m.ke} dari ${X.bab.length}…`:'AI sedang membaca ringkasan hasil…');putar()};
-  const sig=sidik(X),J=await minta(X,tahap,()=>{maju.p=null;kabar('Model pertama tidak menjawab, mencoba model lain…');putar()}),H=P.susun(J.teks,X.bab,pemeriksa(X));
-  if(!Object.keys(H.bab).length)throw new Error('Tulisan AI tidak lolos pemeriksaan. Coba lagi, atau pakai kalimat yang ada.');
+ try{const X=fakta(),sig=sidik(X),dasar=lengkapi&&D&&D.sig===sig?D:null,bab={...(dasar&&dasar.bab)},tolak=[...(dasar?dasar.tolak:[])],model=dasar?[dasar.model]:[];let penyedia=dasar?dasar.penyedia:'';
+  const sisa=()=>X.bab.filter(k=>!String(bab[k]||'').trim());
+  const tulis=async(minta_,sesudah)=>{const Y={...X,bab:minta_},n=X.bab.length-minta_.length;
+   const J=await minta(Y,sesudah,t=>{const m=P.kemajuan(t,Y.bab);maju.p=m.ke?Math.min(99,Math.round((100*n+m.persen*minta_.length)/X.bab.length)):n?Math.round(100*n/X.bab.length):null;kabar(m.ke?`AI sedang menulis bab ${n+m.ke} dari ${X.bab.length}…`:'AI sedang membaca ringkasan hasil…');putar()},()=>{if(!n)maju.p=null;kabar('Model pertama tidak menjawab, mencoba model lain…');putar()});
+   const H=P.susun(J.teks,Y.bab,pemeriksa(X));Object.assign(bab,H.bab);tolak.push(...H.tolak);if(Object.keys(H.bab).length&&!model.includes(J.model))model.push(J.model);penyedia=J.penyedia};
+  await tulis(sisa(),lengkapi||!D?undefined:D.penyedia);
+  // jawaban bisa berhenti di tengah atau satu bab ditolak seluruhnya: bab itu diminta sekali lagi, gagal pun tulisan pertama tetap dipakai
+  if(!lengkapi&&Object.keys(bab).length&&sisa().length)try{await tulis(sisa())}catch(e){console.warn('narasi',e)}
+  if(!Object.keys(bab).some(k=>!dasar||!dasar.bab[k]))throw new Error('Tulisan AI tidak lolos pemeriksaan. Coba lagi, atau pakai kalimat yang ada.');
   if(sidik(fakta())!==sig)throw new Error('Hasil analisa berubah saat AI menulis. Susun sekali lagi.');
-  LAMA=D;D={v:1,bab:H.bab,tolak:H.tolak.slice(0,20).map(x=>({bab:x.bab,kal:x.kal.slice(0,400),sebab:x.sebab.slice(0,4)})),model:J.model,penyedia:J.penyedia,sig,pakai:1};simpan();kabar('')}
+  LAMA=D;D={v:1,bab,tolak:tolak.slice(-20).map(x=>({bab:x.bab,kal:x.kal.slice(0,400),sebab:x.sebab.slice(0,4)})),model:model.join(' + '),penyedia,sig,pakai:1};simpan();kabar('')}
  catch(e){kabar(e.message,1,e.rinci)}
  finally{clearInterval(jam);sibuk=false;maju=null;gambar()}}
 
@@ -141,14 +155,14 @@ function isiBox(){const nB=D?Object.keys(D.bab).length:0;
 function kartu(){setTimeout(segar,0);return `<div id="nrbox"><input type="hidden" id="nrdata" value="${esc(D?JSON.stringify(D):'')}"><div id="nrisi">${isiBox()}</div></div>`}
 function gambar(){const b=$i('nrisi');if(!b)return;isiUlang(b,isiBox());putar();segar()}
 // status terhadap hasil terbaru: dijalankan saat tab 11 dibuka
-function segar(){const X=D&&!kosong()?coba(fakta):null,basi=!!(D&&(!X||sidik(X)!==D.sig)),b=$i('nrbasi');
+function segar(){const X=D&&!kosong()?coba(fakta):null,basi=!!(D&&(!X||sidik(X)!==D.sig)),b=$i('nrbasi'),kr=X&&!basi?kurang(X):[];
  if(b)b.innerHTML=basi?`<div class="w mt"><span>Hasil analisa berubah sejak draf ini disusun, jadi draf tidak dipakai di laporan.</span><div class="nrh mt">${TOMBOL('susun','Susun ulang')}${X?TOMBOL('tetap','Tetap pakai draf ini'):''}</div></div>`
-  :D.pakai===0?'<p class="sm">Narasi AI tidak dipakai di laporan.</p>':`<p class="nrok">Narasi AI sudah masuk ke naskah artikel dan laporan.</p><p class="sm">Baca dan ubah seperlunya; AI bisa keliru menafsirkan hasil.</p><div class="nrh">${TOMBOL('lihat','Lihat pratinjau',1)}</div>`;
+  :D.pakai===0?`<p class="sm">Narasi AI tidak dipakai di laporan.</p><div class="nrh">${TOMBOL('lihat','Terapkan narasi AI ke pratinjau',1)}</div>`:`<p class="nrok">${kr.length?`Narasi AI dipakai di ${X.bab.length-kr.length} dari ${X.bab.length} bab.`:'Narasi AI sudah masuk ke naskah artikel dan laporan.'}</p>${kr.length?`<p class="sm"><span>Masih kalimat bawaan:</span> ${daftarBab(kr)}</p>`:''}<p class="sm">Baca dan ubah seperlunya; AI bisa keliru menafsirkan hasil.</p><div class="nrh">${TOMBOL('lihat','Terapkan narasi AI ke pratinjau',1)}${kr.length?TOMBOL('lengkapi','Lengkapi dengan AI'):''}</div>`;
  if(X)URUT.forEach(k=>{if(D.bab[k]!=null)tandai(k,X)});
  const l=$i('nrlap');if(l)l.textContent=D&&D.pakai!==0&&!basi?'Narasi AI dari Naskah artikel ikut dipakai di laporan ini.':''}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-nr]');if(!t||sibuk)return;const k=t.dataset.nr;
- if(k==='susun')jalan();else if(k==='lama'){const x=D;D=LAMA;LAMA=x;simpan();gambar()}else if(k==='hapus'){LAMA=D;D=null;simpan();kabar('');gambar()}
- else if(k==='lihat'){const b=document.querySelector('#rpcard [data-rp="prev"]');if(b)b.click()}
+ if(k==='susun')jalan();else if(k==='lengkapi')jalan(true);else if(k==='lama'){const x=D;D=LAMA;LAMA=x;simpan();gambar()}else if(k==='hapus'){LAMA=D;D=null;simpan();kabar('');gambar()}
+ else if(k==='lihat'){if(D&&D.pakai===0){D.pakai=1;simpan();const c=document.querySelector('.nrpakai');if(c)c.checked=true;segar()}const b=document.querySelector('#rpcard [data-rp="prev"]');if(b)b.click()}
  else if(k==='tetap'){D.sig=sidik(fakta());simpan();segar()}});
 let jd=0;
 document.addEventListener('input',e=>{const t=e.target;if(!t.classList||!t.classList.contains('nrt')||!D)return;const k=t.name.slice(3);D.bab[k]=t.value;simpan();clearTimeout(jd);jd=setTimeout(()=>{const X=coba(fakta);if(X&&D)tandai(k,X)},500)});
@@ -162,5 +176,5 @@ document.addEventListener('change',e=>{const t=e.target;if(t.classList&&t.classL
 @keyframes nrjln{to{margin-left:70%}}@media (prefers-reduced-motion:reduce){.nrsp{animation-duration:2.4s}.nrtg i{animation:none}}`;document.head.appendChild(st);
  const st0=$i('rpst');if(st0&&!$i('nrbox'))st0.insertAdjacentHTML('afterend',kartu());
  const p3=$i('p3');let buka=!p3.classList.contains('hid');new MutationObserver(()=>{const b=!p3.classList.contains('hid');if(b&&!buka)segar();buka=b}).observe(p3,{attributes:true,attributeFilter:['class']})})();
-window.HidroNarasi={siap,fakta,segar,kartu};
+window.HidroNarasi={siap,keterangan,fakta,segar,kartu};
 })();

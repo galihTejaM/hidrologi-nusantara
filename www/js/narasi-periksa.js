@@ -61,7 +61,10 @@ function isi(kal,o){const P=Object.fromEntries(o.fakta.filter(x=>x.k).map(x=>[x.
 
 // ---------- jawaban AI → bab ----------
 const bersih=t=>String(t).replace(/```\w*/g,'').replace(/\*\*|__|`/g,'').replace(/^\s*(?:[-*•]|\d+[.)])\s+/gm,'').replace(/^\s*---+\s*$/gm,'');
-function bagi(teks,kunci){const o={};let k=null;String(teks||'').replace(/\r/g,'').split('\n').forEach(b=>{const m=b.match(/^\s*#{1,6}\s*(.+?)\s*#*\s*$/);
+// judul bab bisa datang sebagai "### hujan", "**Hujan rencana**", atau "Hujan rencana:" sebaris sendiri
+const JUDULB=Object.fromEntries(BAB.flatMap(([k,j])=>[[k,k],[j.toLowerCase(),k]]));
+function bagi(teks,kunci){const o={};let k=null;String(teks||'').replace(/\r/g,'').split('\n').forEach(b=>{let m=b.match(/^\s*#{1,6}\s*(.+?)\s*#*\s*$/);
+  if(!m&&b.length<60){const j=b.replace(/[*_:]/g,'').replace(/^\s*\d+[.)]\s*/,'').trim().toLowerCase();if(kunci.includes(JUDULB[j]))m=[b,JUDULB[j]]}
   if(m){const j=m[1].toLowerCase().replace(/[*:_]/g,'').trim();k=kunci.find(x=>j===x||j.split(/\W+/).includes(x))||null;if(k&&o[k]==null)o[k]='';return}
   if(k)o[k]+=b+'\n'});
  return o}
