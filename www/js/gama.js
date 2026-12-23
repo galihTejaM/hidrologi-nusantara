@@ -27,10 +27,11 @@ function dariSungai(){try{const N=typeof rivNet==='function'?rivNet():null,H=N&&
  const n=H.per.reduce((a,p)=>a+p.n,0),p1=H.per[0],A=num('iA');return{SF:p1.n*p1.L/H.tot,SN:p1.n/n,JN:Math.max(1,p1.n-1),D:isFinite(A)&&A>0?H.tot/A:NaN,nE:N.nE}}catch(e){console.warn('gama',e);return null}}
 function mount(){const p2=$('p11')||$('p2');if(!p2)return null;// tab 6 Analisis lanjutan
  let el=$('gamabox');if(el)return el;el=document.createElement('div');el.id='gamabox';el.className='card';
- el.innerHTML=`<h2>HSS Gama I (pembanding)</h2><div class="sm">Sri Harto (1993), dikembangkan dari 30 DAS di Pulau Jawa. Dipakai sebagai pembanding SCS, Snyder, ITB, dan Nakayasu, tidak mengubah hasil utama.</div>
+ el.innerHTML=`<h2>HSS Gama I</h2><div class="sub kk">Bandingkan hasil utama dengan HSS dari data DAS di Pulau Jawa.</div>
+ <div class="row" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button type="button" class="btn" id="gIsi">Isi SF, SN, JN, D dari jaringan sungai</button><label class="sm" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="gNorm" checked> Volume dijaga tepat 1 mm</label></div>
  <div class="dg mt">${IN.map(([id,k,l,h])=>`<div class="fld"><label for="${id}">${k} · ${l}</label><input id="${id}" type="number" step="any" min="0"><small>${h}</small></div>`).join('')}</div>
- <div class="row mt" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button type="button" class="btn" id="gIsi">Isi SF, SN, JN, D dari jaringan sungai</button><label class="sm" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="gNorm" checked> Volume dijaga tepat 1 mm</label></div>
- <div class="sm" id="gMsg" role="status"></div><div id="gOut"></div>`;
+ <div class="sm" id="gMsg" role="status"></div><div id="gOut"></div>
+ ${rinci('<b>Rujukan:</b> Sri Harto (1993), dari 30 DAS di Pulau Jawa.','<b>Catatan:</b> hujan efektif, durasi, pola hujan, CN, dan aliran dasar sama dengan HSS lain di tab 5; SIM = WF × RUA.')}`;
  p2.appendChild(el);return el}
 function render(){const el=mount();if(!el)return;const o=$('gOut');if(!o)return;const v=par(),G=hitung(v);
  if(!G){const kur=['A','L','S'].filter(k=>!(v[k]>0)).concat(IN.map(r=>r[1]).filter(k=>!(v[k]>0)));o.innerHTML=`<div class="nt">Isi ${kur.join(', ')} untuk menghitung HSS Gama I.${kur.some(k=>['A','L','S'].includes(k))?' A, L, dan S diambil dari kartu Parameter DAS (tab 3).':''}</div>`;return}
@@ -38,8 +39,8 @@ function render(){const el=mount();if(!el)return;const o=$('gOut');if(!o)return;
   if(QA&&typeof hyCalc==='function'){rows=QA.map(q=>{const Z=hyCalc(q.P,L.Td,L.hy,q.cn,q.T),pe=Z.H.map(h=>h.Pe),n=pe.length+G.uh.length,Q0=new Array(n).fill(0);pe.forEach((x,i)=>{for(let k=1;k<G.uh.length&&i+k<n;k++)Q0[i+k]+=x*G.uh[k]});const Q=qbTot(Q0,L.QB);let m=0,tm=0;Q.forEach((x,j)=>{if(x>m){m=x;tm=j}});
    return `<tr><td>${q.T==='PMF'?'PMF':q.T}</td><td>${fx(q.P,1)}</td><td><b>${fx(m,1)}</b></td><td>${tm}</td><td>${fx(q.S,1)}</td><td>${fx(q.N,1)}</td><td>${fx(q.I,1)}</td><td>${fx(q.K,1)}</td></tr>`}).join('')}}catch(e){console.warn('gama',e)}
  o.innerHTML=`<div class="k mt"><div><b>${fx(G.TR,2)} jam</b><span>TR waktu naik</span></div><div><b>${fx(G.QP,3)}</b><span>QP rumus (m³/s/mm)</span></div><div><b>${fx(G.TB,1)} jam</b><span>TB waktu dasar</span></div><div><b>${fx(G.K,2)} jam</b><span>K tampungan</span></div></div>
- <div class="sm">SIM = WF × RUA = ${fx(G.SIM,3)}. Volume hidrograf satuan dari rumus: ${fx(G.vol,3)} mm${v.norm?`; disesuaikan ke 1 mm sehingga QP menjadi ${fx(G.QPn,3)} m³/s/mm (sama seperti HSS lain di aplikasi)`:'; tidak disesuaikan'}.</div>
- ${rows?`<div class="sc mt"><table><tr><th>Kala ulang</th><th>Hujan (mm)</th><th>Qp Gama I (m³/s)</th><th>Jam puncak</th><th>Qp SCS</th><th>Qp Snyder</th><th>Qp ITB</th><th>Qp Nakayasu</th></tr>${rows}</table></div><div class="sm">Hujan efektif jam-jaman, durasi, pola hujan, CN, dan aliran dasar sama dengan HSS lain di tab ini.</div>`:''}`}
+ <div class="sm">Volume hidrograf satuan dari rumus ${fx(G.vol,3)} mm${v.norm?`, disesuaikan ke 1 mm sehingga QP menjadi ${fx(G.QPn,3)} m³/s/mm`:', tidak disesuaikan'}.</div>
+ ${rows?`<div class="sc mt"><table><tr><th>Kala ulang</th><th>Hujan (mm)</th><th>Qp Gama I (m³/s)</th><th>Jam puncak</th><th>Qp SCS</th><th>Qp Snyder</th><th>Qp ITB</th><th>Qp Nakayasu</th></tr>${rows}</table></div>`:''}`}
 // D untuk rumus aliran dasar Gama I (5.1, #iQbD) mengikuti #gD; nilai lama yang berbeda tetap dipakai sampai Samakan ditekan
 const DI=HidroIkut.ikut(()=>($('gD')||{}).value||''),kerapatan=()=>+DI.nilai()||0,dTeks=v=>+v>0?String(v).replace('.',','):'belum diisi';
 function kartuD(){const e=$('iQbD'),b=document.querySelector('[data-ikut="iQbD"]'),k=$('qbdk'),v=DI.nilai();if(!e||!b)return;if(e.value!==v)e.value=v;const x=dTeks(v);if(b.textContent!==x&&b.__v!==x){b.__v=x;b.textContent=x}

@@ -1,4 +1,4 @@
-// Uji kartu 6.14 Statistik lanjutan (AD, PPCC, L-moment, ML, MGBT), Des 2026.
+// Uji kartu 6.10 Statistik lanjutan (AD, PPCC, L-moment, ML, MGBT), Des 2026.
 // Angka acuan dihitung terpisah dengan Python: lmoments3 1.0.8 (L-moment Hosking), scipy 1.18 (ML: gumbel_r, genextreme,
 // pearson3, lognorm), A² dan PPCC dari rumus langsung, kuantil ω MGBT dari 400.000 sampel normal numpy. Data: contoh Way Apu.
 // Siapkan: python3 -m http.server 8790 -d www   lalu: node tools/uji/uji_statistik_lanjutan.js
@@ -13,7 +13,7 @@ const dekat=(a,b,t)=>Math.abs(a-b)<=t;
   const pg=await c.newPage();const err=[];pg.on('pageerror',e=>err.push(e.message));await pg.goto('http://127.0.0.1:8790/index.html');
   await pg.waitForFunction(()=>typeof R!=='undefined'&&R.am&&R.am.length&&typeof LAST!=='undefined'&&LAST,null,{timeout:90000});await sleep(2000);
   const buka=async p=>{await pg.evaluate(p=>document.querySelector(`#nv button[data-i="${p}"]`).click(),p);await sleep(1200)};
-  const kartu=async()=>{await pg.evaluate(()=>document.getElementById('stlbox').scrollIntoView());await pg.waitForFunction(()=>!document.querySelector('#stlbox [data-slwait]'),null,{timeout:90000});await sleep(300)};
+  const kartu=async()=>{await pg.evaluate(()=>{const h=document.querySelector('#ujlbox.min>h2');if(h)h.click()});await sleep(400);await pg.evaluate(()=>document.getElementById('ujlbox').scrollIntoView());await pg.waitForFunction(()=>!document.querySelector('#stlbox [data-slwait]'),null,{timeout:90000});await sleep(300)};
   return{pg,err,buka,kartu,c}};
  const {pg,err,buka,kartu}=await buat('id');
  const angka=()=>pg.evaluate(()=>JSON.stringify([R.am,R.gumbel,R.lp3,R.logn,R.p3,R.ln3,gevQs(R.am,KAP),document.getElementById('iM').value,LAST&&LAST.qp]));
@@ -22,8 +22,8 @@ const dekat=(a,b,t)=>Math.abs(a-b)<=t;
  console.log('1. Letak kartu dan hasil lama');
  await buka(11);await kartu();
  const L=await pg.evaluate(()=>({h:[...document.querySelectorAll('#p11 h2')].map(h=>[(h.querySelector('.stn')||{}).textContent,(h.dataset.k||'').slice(0,30)]),grp:(document.getElementById('stlbox').closest('.grp')||{}).id}));
- const i15=L.h.findIndex(x=>/^Statistik lanjutan/.test(x[1]));
- cek('kartu 6.14 sesudah 6.13 MLE untuk GEV di tab 6',i15>0&&L.h[i15][0]==='6.14'&&/^MLE untuk GEV/.test(L.h[i15-1][1])&&L.h[i15-1][0]==='6.13',L.h);
+ const i10=L.h.find(x=>x[1]==='Uji statistik lanjutan');
+ cek('kartu 6.10 Uji statistik lanjutan memuat uji lanjutan, Kolmogorov-Smirnov, dan MLE',i10&&i10[0]==='6.10'&&await pg.evaluate(()=>['stlbox','ksbox','mlebox'].every(i=>document.getElementById(i).closest('#ujlbox'))),L.h);
  const M=await pg.evaluate(()=>{const U=HidroSL.get(),j=R.T.indexOf(100),q=(d,e)=>U.rows.find(r=>r.d===d&&r.e===e).q[j];
   return{gum:[q('gum','mom'),R.gumbel[j]],gev:[q('gev','mom'),pq('gev',j)],p3:[q('p3','mom'),R.p3[j]],lp3:[q('lp3','mom'),R.lp3[j]],ln:[q('ln','mom'),R.logn[j]],ln3:[q('ln3','mom'),R.ln3[j]]}});
  cek('baris Momen = kolom tabel hujan rencana 4.4 (selisih < 0,06 mm, pembulatan tabel)',Object.values(M).every(([a,b])=>dekat(a,b,0.06)),M);
@@ -62,7 +62,7 @@ const dekat=(a,b,t)=>Math.abs(a-b)<=t;
  console.log('5. Kartu ringkas');
  const K=await pg.evaluate(()=>{const b=document.getElementById('stlbox');if(b.classList.contains('min'))b.querySelector('.ccb').click();const s=b.querySelector('#stlisi>.ok,#stlisi>.w,#stlisi>.nt');
   return{k:b.querySelectorAll('#stlisi>.k>div').length,kal:(s.textContent.match(/[.!?](\s|$)/g)||[]).length,cls:s.className,det:b.querySelectorAll('#stlisi>details').length,open:b.querySelector('#stlisi>details').open,t:s.textContent,hd:(b.querySelector('h2 .cch')||{}).textContent}});
- cek('3 kotak angka, 1 kotak ringkasan ≤ 3 kalimat (hijau), rincian dalam lipatan tertutup',K.k===3&&K.kal<=3&&K.cls==='ok'&&K.det===1&&!K.open,K);
+ cek('3 kotak angka, 1 kotak ringkasan ≤ 3 kalimat (hijau), rincian dalam lipatan tertutup',K.k===3&&K.kal<=3&&K.cls==='ok'&&K.det===2&&!K.open,K);
  cek('ringkasan menyebut metode dipakai, kombinasi layak, dan MGBT',/GEV-Max/.test(K.t)&&/18 layak/.test(K.t)&&/MGBT/.test(K.t),K.t);
  await pg.evaluate(()=>{const s=document.getElementById('iM');s.value='lp3';s.dispatchEvent(new Event('change',{bubbles:true}))});await sleep(1500);
  const K2=await pg.evaluate(()=>document.querySelector('#stlbox #stlisi').textContent);
@@ -81,11 +81,11 @@ const dekat=(a,b,t)=>Math.abs(a-b)<=t;
 
  console.log('7. Laporan Word (jurnal dan laporan lengkap)');
  const J=await pg.evaluate(async()=>{const I=await rpBuild0(),L=await rcIR(),cap=X=>X.filter(b=>b.t==='tbl').map(b=>b.cap),txt=X=>X.filter(b=>b.t==='p').map(b=>b.x).join('\n');
-  const t=I.find(b=>b.t==='tbl'&&/Anderson-Darling dan PPCC/.test(b.cap));return{t:t&&[t.rows.length,t.head.length],p:txt(I),refs:I.filter(b=>b.t==='ref').map(b=>b.x).join('\n'),capL:cap(L).filter(c=>/Statistik lanjutan|MGBT/.test(c))}});
+  const t=I.find(b=>b.t==='tbl'&&/Anderson-Darling dan PPCC/.test(b.cap));return{t:t&&[t.rows.length,t.head.length],p:txt(I),refs:I.filter(b=>b.t==='ref').map(b=>b.x).join('\n'),capL:cap(L).filter(c=>/kombinasi|MGBT/.test(c))}});
  cek('jurnal: tabel 18 kombinasi × 8 kolom',J.t&&J.t[0]===18&&J.t[1]===8,J.t);
  cek('jurnal: paragraf AD/PPCC dan MGBT',/diuji dengan Anderson-Darling/.test(J.p)&&/MGBT .*tidak menemukan pencilan bawah/.test(J.p),J.p.slice(-600));
  cek('jurnal: rujukan Stephens, Filliben, Vogel, Stute, Cohn, England (Bulletin 17C)',['Stephens','Filliben','Vogel','Stute','Cohn','Bulletin 17C'].every(k=>J.refs.includes(k)));
- cek('laporan lengkap: tabel kartu 6.14 ikut (kombinasi dan MGBT)',J.capL.length>=2,J.capL);
+ cek('laporan lengkap: tabel kartu 6.10 ikut (kombinasi dan MGBT)',J.capL.length>=2,J.capL);
  cek('menyusun laporan tidak mengubah angka hasil',a0===await angka());
 
  console.log('8. Excel: lembar Pemeriksaan bagian F');
@@ -116,8 +116,8 @@ print(json.dumps({'d':d,'ly':ly,'m':ws.cell(m,2).value,'w1':ws.cell(w,5).value})
  for(const lang of ['en','zh','ja']){const T=await buat(lang);await T.buka(11);await T.kartu();
   const s=await T.pg.evaluate(()=>{const b=document.getElementById('stlbox');if(b.classList.contains('min'))b.querySelector('.ccb').click();b.querySelectorAll('details').forEach(d=>d.open=true);
    const ID=/\b(dan|yang|tidak|dengan|pencilan|metode|sebaran|taksiran|layak|bawah|lolos|kombinasi|dipakai|sampel|rumus|Rincian|Distribusi|Penaksiran|Tahun|Hasil|dipilih|Bukan|Momen)\b/i,o=[];
-   const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement.closest('.notr'))continue;const t=n.nodeValue.trim();if(ID.test(t))o.push(t)}return{o,num:(b.querySelector('h2 .stn')||{}).textContent}});
-  cek(lang.toUpperCase()+': kartu 6.14 tanpa sisa teks Indonesia',s.o.length===0&&s.num==='6.14',s);await T.c.close();if(T.err.length)err.push(...T.err)}
+   const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement.closest('.notr'))continue;const t=n.nodeValue.trim();if(ID.test(t))o.push(t)}return{o,num:document.querySelector('#ujlbox h2 .stn').textContent}});
+  cek(lang.toUpperCase()+': kartu 6.10 tanpa sisa teks Indonesia',s.o.length===0&&s.num==='6.10',s);await T.c.close();if(T.err.length)err.push(...T.err)}
 
  cek('tidak ada galat halaman',err.length===0,err);
  console.log(`\nHasil: ${ok} lolos, ${gagal} gagal${lewat?', '+lewat+' dilewati':''}`);await br.close();process.exit(gagal?1:0)})();

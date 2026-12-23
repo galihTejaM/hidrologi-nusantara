@@ -1,14 +1,13 @@
 // ===== Ringkas (minimize) bagian yang tidak utama =====
-const CCMIN=['Uji Kolmogorov-Smirnov, seluruh','MLE untuk GEV-Max','Hujan rencana per titik GPM','Kurva hujan rencana: GPM dan stasiun'];
 let CCS={};try{CCS=JSON.parse(localStorage.getItem('gpm-cc')||'{}')||{}}catch(_){CCS={}}
 const ccKey=h=>[...h.childNodes].filter(n=>!(n.classList&&(n.classList.contains('stn')||n.classList.contains('ccb')||n.classList.contains('cch')))).map(n=>n.textContent).join('').trim();
 // Tab 2–5: hanya subbab inti yang terbuka bawaan (penilaian HP 360 px, Des 2026); subbab lain diringkas, tetap bisa dibuka
-const CCINTI={0:['Impor data','Rentang tahun'],4:['Data stasiun','Metode koreksi','Keputusan'],6:['Parameter DAS'],1:['Pilihan distribusi','Hujan rencana'],2:['Hasil hidrograf'],11:['Uji sensitivitas'],9:['Penelusuran banjir','Banjir desain'],3:['Laporan','Export hasil']};
+const CCINTI={0:['Impor data','Rentang tahun'],4:['Data stasiun','Metode koreksi','Keputusan'],6:['Parameter DAS'],1:['Pilihan distribusi','Hujan rencana'],2:['Hasil hidrograf'],11:['Kepekaan parameter'],9:['Penelusuran banjir','Banjir desain'],3:['Naskah','Laporan','Excel']};
 // Di HP hanya satu kartu per tab yang terbuka (permintaan pengguna, Des 2026): bawaannya kartu CCHP atau kartu pertama tab itu
 const CCHP={6:'Parameter DAS',1:'Hujan rencana',2:'Hasil hidrograf'};
 const ccHp=()=>matchMedia('(max-width:760px),(max-height:500px) and (pointer:coarse)').matches;
 const ccUtama=p=>{if(CCHP[p])return CCHP[p];const h=document.querySelector(`#p${p} .cc>h2[data-k]`);return h?h.dataset.k:''};
-const ccDef=(k,p)=>ccHp()?!k.startsWith(ccUtama(p)):CCMIN.some(m=>k.startsWith(m))||(p in CCINTI&&!CCINTI[p].some(m=>k.startsWith(m)));
+const ccDef=(k,p)=>ccHp()?!k.startsWith(ccUtama(p)):(p in CCINTI&&!CCINTI[p].some(m=>k.startsWith(m)));
 // subbab yang diringkas tetapi berisi peringatan diberi tanda agar tidak terlewat
 const ccWarn=box=>[...box.querySelectorAll('.w,.er')].some(e=>!e.closest('.cc>h2')&&e.textContent.trim()&&!e.closest('details:not([open])'));
 // Tampilan bersih: subbab yang diringkas menampilkan nilai utamanya di bawah judul (kotak angka .k, bila tidak ada: pilihan
@@ -47,7 +46,7 @@ const FLOW=[{p:0,n:1,t:'Data',k:'Masukkan berkas hujan harian dan batas DAS, lal
  {p:5,n:12,t:'Readme',k:'Panduan, rujukan, dan uji acuan aplikasi.'}];
 const FORD={1:['Hujan maksimum tahunan','Pemeriksaan data','Pilihan distribusi','Hujan rencana','Hujan maksimum boleh jadi','Faktor reduksi luas','Kurva IDF'],
  6:['Batas DAS dan sungai','Nilai CN','Parameter DAS','Hujan wilayah','Bobot titik GPM','Ct dan Cp tanpa data debit'],
- 11:['Uji sensitivitas','Kepekaan hidrograf','Skenario otomatis','Dua pasangan metode','HSS Gama I','Pembanding hujan efektif','Metode Rasional','Metode pembanding SNI 2415','Pembanding software','Pengaruh tahun tertentu','Selang kepercayaan','Uji Kolmogorov','MLE untuk GEV','Statistik lanjutan','Hujan rencana per titik','Kurva hujan rencana']};
+ 11:['Kepekaan parameter','Skenario otomatis','Dua pasangan metode','HSS Gama I','Metode hujan efektif','Metode Rasional','Hasil program lain','Pengaruh tahun tertentu','Selang kepercayaan','Uji statistik lanjutan','Hujan rencana per titik']};
 // parameter DAS dan CN tab 5 dibanding hasil tab 3: {das:true|false|null, cn:{v,ok}|null}
 function flowBeda(){const o={das:null,cn:null};
  try{const N=PG.rivers.length?(RIV||rivNet()):null,a=+($('#iA')||{}).value;if(N&&isFinite(N.A)&&a>0)o.das=Math.abs(a-N.A)/N.A<0.005}catch(_){}
@@ -85,7 +84,7 @@ function flowShow(p){FCUR=p;[['flow',flowHtml],['fakhir',flowAkhir]].forEach(([i
   if(el._h!==h){const buka=!!el.querySelector('details.fwr[open]');el._h=h;el.innerHTML=h;const d=el.querySelector('details.fwr');if(d&&buka)d.open=true;if(id==='flow'&&window.subInfo)subInfo()}})}
 function flowOrder(p){const sec=document.getElementById('p'+p),O=FORD[p];if(!sec||!O)return;sec.querySelectorAll(':scope>.grp.fx,:scope>#sdtab').forEach(x=>x.remove());const kids=[...sec.children],key=c=>{const h=c.querySelector('h2');const t=h?(h.dataset.k||h.textContent.replace(/^\d+\.\d+\s*/,'')):'';const i=O.findIndex(o=>t.startsWith(o));return i<0?99:i};
  const want=kids.map((c,i)=>({c,i,k:key(c)})).sort((a,b)=>a.k-b.k||a.i-b.i).map(o=>o.c);if(want.every((c,i)=>c===kids[i]))return;want.forEach(c=>sec.appendChild(c))}
-const FGRP={11:[['Uji sensitivitas','A. Hidrograf: kepekaan dan pembanding'],['Pengaruh tahun tertentu','B. Hujan rencana: pembanding']]};
+const FGRP={11:[['Kepekaan parameter','A. Hidrograf: kepekaan dan pembanding'],['Pengaruh tahun tertentu','B. Hujan rencana: pembanding']]};
 function flowGrp(p){const sec=document.getElementById('p'+p),G=FGRP[p];if(!sec||!G)return;const kids=[...sec.children].filter(c=>!c.classList.contains('fx')),want=[];kids.forEach(c=>{const h=c.querySelector('h2');const t=h?(h.dataset.k||h.textContent.replace(/^\d+\.\d+\s*/,'')):'';const g=G.find(q=>t.startsWith(q[0]));if(g)want.push([c,g[1]])});
  const cur=[...sec.querySelectorAll(':scope>.grp.fx')];if(cur.length===want.length&&want.every(([c,l],i)=>cur[i].nextElementSibling===c&&cur[i].textContent===l))return;cur.forEach(x=>x.remove());want.forEach(([c,l])=>{const d=document.createElement('div');d.className='grp fx';d.textContent=l;sec.insertBefore(d,c)})}
 function flowNum(p){const sec=document.getElementById('p'+p),S=FLOW.find(s=>s.p==p);if(!sec||!S||S.p==5)return;let j=0;sec.querySelectorAll('h2').forEach(h=>{if(h.closest('.flow'))return;const dt=h.closest('details');if(dt&&dt.id!=='advd'){const sp=h.querySelector('.stn');if(sp)sp.remove();return}j++;const sp=h.querySelector('.stn'),t=S.n+'.'+j;if(sp){if(sp.textContent!==t)sp.textContent=t}else h.insertAdjacentHTML('afterbegin',`<span class="stn">${t}</span>`)})}

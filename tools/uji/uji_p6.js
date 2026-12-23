@@ -23,7 +23,7 @@ const rel=(a,b)=>Math.abs(a-b)/Math.max(1e-9,Math.abs(b));
  cek('kartu memberi tahu ada 2 tahun < 50 mm',/Ada 2 tahun dengan HHMT < 50 mm/.test(b0),b0&&b0.slice(0,300));
  await pg.evaluate(()=>{const e=document.getElementById('ud50');e.checked=true;e.dispatchEvent(new Event('change',{bubbles:true}))});await sleep(800);
  const b1=await pg.evaluate(()=>({t:document.querySelector('#ud50').closest('.card').textContent,n:R.am.length}));
- cek('uji memakai n − 2 tahun, tahun dibuang disebut, analisis frekuensi tetap n',/n = 25 tahun/.test(b1.t)&&/Dibuang dari uji: 2002 \(42,1 mm\), 2008 \(48,0 mm\)/.test(b1.t)&&b1.n===27,b1.t.slice(0,400));
+ cek('uji memakai n − 2 tahun, tahun dibuang disebut, analisis frekuensi tetap n',/12 \+ 13/.test(b1.t)&&/Dibuang dari uji: 2002 \(42,1 mm\), 2008 \(48,0 mm\)/.test(b1.t)&&b1.n===27,b1.t.slice(0,400));
  await pg.evaluate(()=>{const e=document.getElementById('ud50');e.checked=false;e.dispatchEvent(new Event('change',{bubbles:true}));R.am[4]=50.54;R.am[10]=92.95;render()});await sleep(600);
 
  console.log('3. Pearson III (tabel 5.5) dan Log Normal 3 parameter (tabel 5.2)');

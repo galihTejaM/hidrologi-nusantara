@@ -160,7 +160,7 @@ function parTxt(d,P){if(!P)return '-';if(d==='gum')return `ξ = ${g(P.xi,2)}; α
 function mgTxt(M){if(!M)return '<span>MGBT (Bulletin 17C) memerlukan paling sedikit 10 tahun data.</span>';
  return M.m?`<span>MGBT (Bulletin 17C) menandai</span> <b>${M.m}</b> <span>pencilan bawah</span> <span>(${M.low.map(p=>p[0]+': '+g(p[1],1)+' mm').join('; ')});</span> <span>batas bawah</span> ${g(M.thr,1)} mm.`:'<span>MGBT (Bulletin 17C): tidak ada pencilan bawah.</span>'}
 // ---------- kartu ----------
-function card(){if(typeof R==='undefined'||!R.am||R.am.length<5)return '';return `<div class="card" id="stlbox"><h2>Statistik lanjutan: Anderson-Darling, PPCC, L-moment, ML, MGBT</h2><div id="stlisi">${isiHtml()}</div></div>`}
+function card(){if(typeof R==='undefined'||!R.am||R.am.length<5)return '';return `<div id="stlbox"><div id="stlisi">${isiHtml()}</div></div>`}
 function isiHtml(){const U=get();let h='';
  if(!U)return `<div class="sm" data-slwait="Menghitung uji bootstrap…">Menghitung uji bootstrap…</div>`;
  if(U.err)return `<div class="w">${esc(U.err)}</div>`;
@@ -172,27 +172,25 @@ function isiHtml(){const U=get();let h='';
  const cls=!rc?'nt':rc.ok?'ok':'w';
  h+=`<div class="k"><div><b style="color:var(--${!rc?'mu':rc.ok?'c3':'c2'})">${!rc?'-':rc.ok?'Lolos':'Tidak lolos'}</b><span>metode dipakai (AD, PPCC)</span></div><div><b>${U.mg?U.mg.m:'-'}</b><span>pencilan bawah MGBT</span></div><div><b>${U.nOk}/${U.rows.length}</b><span>kombinasi layak</span></div></div>
  <div class="${cls}">${s1} ${s2} ${mgTxt(U.mg)}</div>`;
- h+=`<details class="nrc mt"><summary>Rincian (${U.rows.length} kombinasi, MGBT)</summary><div>
- <div class="sc"><table class="gtb"><tr><th style="text-align:left">Distribusi</th><th>Penaksiran</th><th style="text-align:left">Parameter</th><th>A²</th><th>p AD</th><th>r PPCC</th><th>p PPCC</th><th>R${Tj} (mm)</th><th>Layak</th></tr>
+ h+=lip('stltab',`Tabel ${U.rows.length} kombinasi dan uji pencilan bawah`,`<div class="sc"><table class="gtb"><tr><th style="text-align:left">Distribusi</th><th>Penaksiran</th><th style="text-align:left">Parameter</th><th>A²</th><th>p AD</th><th>r PPCC</th><th>p PPCC</th><th>R${Tj} (mm)</th><th>Layak</th></tr>
  ${U.rows.map(r=>{const pil=U.per[r.d]===r;return `<tr${mp&&r.d===mp[0]&&r.e===mp[1]?' class="gsel"':''}><td style="text-align:left"><span class="notr">${DN[r.d]}</span>${pil?' <span class="gpil">dipilih</span>':''}</td><td>${EN[r.e]}</td><td style="text-align:left;white-space:nowrap">${r.why==='tidak dapat ditaksir'?'-':parTxt(r.d,r.P)}</td>`+
   (r.why&&!isFinite(r.A2)?`<td colspan="6" style="text-align:left">${esc(r.why)}</td>`:`<td>${g(r.A2,3)}</td><td>${g(r.pA,3)}</td><td>${g(r.r,4)}</td><td>${g(r.pR,3)}</td><td>${r.q?g(r.q[j],1):'-'}</td><td>${r.ok?'<span class="gbdg gok">Ya</span>':'<span class="gbdg gno">Tidak</span>'}${r.why?`<br><small>${esc(r.why)}</small>`:''}</td>`)+'</tr>'}).join('')}</table></div>
- <div class="sm mt"><span>Layak = parameter sah, p AD ≥ 0,05, dan p PPCC ≥ 0,05.</span> <span>"dipilih" = cara penaksiran dengan A² terkecil di antara yang layak untuk distribusi itu.</span> <span>Baris Momen memakai rumus yang sama dengan tabel hujan rencana, jadi R-nya sama.</span></div>
- ${mgTable(U.mg)}
- <div class="sm mt"><span>Anderson-Darling: A² = −n − (1/n) Σ (2i − 1)[ln F(x₍ᵢ₎) + ln(1 − F(x₍ₙ₊₁₋ᵢ₎))], lebih peka pada ekor sebaran daripada Smirnov-Kolmogorov (Stephens, 1974).</span> <span>PPCC: korelasi data terurut dengan kuantil sebaran pada posisi plot Gringorten (Gumbel, GEV), Blom (Log Normal, LN3), dan Cunnane (Pearson III, LP3) (Stedinger dkk., 1993).</span> <span>Karena parameter ditaksir dari data yang sama, nilai p dihitung dengan bootstrap parametrik</span> ${SLB} <span>sampel</span> <span>(Stute dkk., 1993): data acak dibangkitkan dari sebaran hasil taksiran, ditaksir ulang dengan cara yang sama, lalu A² dan r dihitung ulang.</span> <span>L-moment: Hosking dan Wallis (1997) lampiran A. ML: Nelder-Mead; GEV ML ditolak bila data &lt; 15 tahun atau κ &lt; −0,5 (aturan yang sama dengan kartu MLE untuk GEV); Pearson III ML ditolak bila |Cs| ≥ 2 karena likelihood tidak terbatas.</span> <span>Parameter GEV mengikuti Hosking: F = exp{−[1 − κ(x − ξ)/α]^(1/κ)}; κ di kartu MLE untuk GEV bertanda kebalikannya.</span> <span>L-moment GEV di sini memakai pendekatan Hosking dkk. (1985), sehingga sedikit berbeda dari kolom GEV-Max (L-Moments) Hydrognomon di tabel hujan rencana.</span></div>
- </div></details>`;
+ ${mgTable(U.mg)}`)+rinci(`<b>Cara membaca:</b> layak berarti parameter sah, p AD ≥ 0,05, dan p PPCC ≥ 0,05; "dipilih" adalah cara penaksiran dengan A² terkecil di antara yang layak.`,`<b>Rumus:</b> A² = −n − (1/n) Σ (2i − 1)[ln F(x₍ᵢ₎) + ln(1 − F(x₍ₙ₊₁₋ᵢ₎))]; PPCC adalah korelasi data terurut dengan kuantil sebaran (Gringorten, Blom, Cunnane); nilai p dari bootstrap parametrik ${SLB} sampel; ML GEV ditolak bila data di bawah 15 tahun atau κ di bawah −0,5, dan ML Pearson III ditolak bila |Cs| ≥ 2.`,'<b>Rujukan:</b> Stephens (1974); Stedinger dkk. (1993); Stute dkk. (1993); Hosking &amp; Wallis (1997); Hosking dkk. (1985). κ di sini bertanda kebalikan dari tabel MLE untuk GEV.');
  return h}
-function mgTable(M){if(!M)return '';return `<h3 style="font-size:15px;margin:14px 0 6px">MGBT: uji pencilan bawah berganda (Bulletin 17C)</h3>
+function mgTable(M){if(!M)return '';return `<h3>Uji pencilan bawah berganda MGBT (Bulletin 17C)</h3>
  <div class="sc"><table><tr><th>k</th><th>Tahun</th><th>X (mm)</th><th>ω<sub>k</sub></th><th>p</th><th style="text-align:left">Hasil</th></tr>
  ${M.rows.map(r=>`<tr><td>${r.k}</td><td>${r.yr}</td><td>${g(r.x,1)}</td><td>${g(r.w,3)}</td><td>${g(r.p,4)}</td><td style="text-align:left;color:var(--${r.k<=M.m?'c2':'c3'})">${r.k<=M.m?'Pencilan bawah':'Bukan pencilan'}</td></tr>`).join('')}</table></div>
- <div class="sm mt"><span>ω<sub>k</sub> = (log X₍ₖ₎ − rata-rata log data di atasnya)/simpangan baku log data di atasnya (Cohn dkk., 2013), untuk k = 1 sampai ⌊n/2⌋ =</span> ${M.K}. <span>Sapuan keluar dari median: k terbesar dengan p &lt; 0,005 =</span> ${M.kout}; <span>sapuan masuk dari data terkecil: jumlah k berurutan dengan p &lt; 0,10 =</span> ${M.kin}. <span>Jumlah pencilan bawah = yang terbesar dari keduanya (England dkk., 2019).</span> <span>Nilai p dari simulasi Monte Carlo</span> ${f(MCN,0)} <span>sampel normal baku berukuran n (distribusi nol eksak, benih tetap).</span> <span>Hasil ini informasi: tabel hujan rencana tetap memakai semua data; Bulletin 17C menyensor pencilan bawah dengan EMA, yang belum ada di aplikasi ini.</span></div>`}
+ <div class="sm mt"><span>Jumlah pencilan bawah adalah yang terbesar dari sapuan keluar</span> (${M.kout}) <span>dan sapuan masuk</span> (${M.kin}), <span>dengan nilai p dari simulasi Monte Carlo</span> ${f(MCN,0)} <span>sampel (Cohn dkk., 2013; England dkk., 2019).</span> <span>Tabel hujan rencana tetap memakai semua data.</span></div>`}
 // ---------- tampil: hitung saat kartu terlihat (bootstrap ±1–3 detik di HP) ----------
 let IO=null;
-const tulis=()=>{const c=document.getElementById('stlisi');if(!c)return;const h=isiHtml();if(c.__h===h)return;c.__h=h;c.innerHTML=h;try{if(typeof ccApply==='function')ccApply(11)}catch(_){}};
+const tulis=()=>{const c=document.getElementById('stlisi');if(!c)return;const h=isiHtml();if(c.__h===h)return;c.__h=h;isiUlang(c,h);try{if(typeof ccApply==='function')ccApply(11)}catch(_){}};
 function isi(){const b=document.getElementById('stlbox');if(!b||!b.isConnected)return;if(get()){if(b.querySelector('[data-slwait]'))tulis();return}
  if(!IO&&'IntersectionObserver' in window)IO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){IO.disconnect();IO=null;hitungBertahap(tulis)}});
- if(IO)IO.observe(b);else hitungBertahap(tulis)}
-function pantau(){const p=document.getElementById('p1');if(!p)return;new MutationObserver(()=>{if(IO){IO.disconnect();IO=null}setTimeout(isi,0)}).observe(p,{childList:true});setTimeout(isi,0)}
+ if(IO)IO.observe(b.querySelector('[data-slwait]')||b);else hitungBertahap(tulis)}// #stlbox sendiri tidak punya kotak (display:contents)
+// dipanggil p11Hujan tiap kali #stlbox digambar ulang, sebab elemen lama yang diamati sudah diganti
+const amati=()=>{if(IO){IO.disconnect();IO=null}setTimeout(isi,0)};
+function pantau(){const p=document.getElementById('p1');if(!p)return;new MutationObserver(amati).observe(p,{childList:true});amati()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pantau);else pantau();
 document.addEventListener('change',e=>{if(e.target&&(e.target.id==='iM'||e.target.id==='mrM')&&get())setTimeout(tulis,50)});
-window.slCard=card;window.HidroSL={siap,get,hitung,hitungBertahap,fit,stat,boot,mgbt,mgNull,lmom,QF,CDF,DN,EN,IMAP,SLB,MCN,_ad:ad,_ppcc:ppcc,rng};
+window.slCard=card;window.HidroSL={amati,siap,get,hitung,hitungBertahap,fit,stat,boot,mgbt,mgNull,lmom,QF,CDF,DN,EN,IMAP,SLB,MCN,_ad:ad,_ppcc:ppcc,rng};
 })();

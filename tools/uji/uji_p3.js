@@ -64,7 +64,7 @@ const peRef=(P,CN,lam,imp,awc)=>{const S=Math.min(25400/CN-254,awc||Infinity),Ia
  cek('NRCS kecepatan = sheet (TR-55 ft/inci) + shallow 16,1345√s ft/s + alur Manning (±0,1%)',rel(v.tc,ts+tsc+tch)<1e-3,[v.tc,ts+tsc+tch]);
  cek('P2 = hujan rencana T2 tab 4',v.P2>50&&v.P2<200,v.P2);
  cek('isian kecepatan tampil',v.hid.every(([t,h])=>t==='vel'?!h:h));
- const tb=await pg.evaluate(()=>document.querySelector('#out').textContent);
+ const tb=await pg.evaluate(()=>document.querySelector('#tcout').textContent);
  cek('tabel pembanding tc memuat Kerby–Kirpich, NRCS kecepatan, dan saran menurut luas',/Kerby–Kirpich/.test(tb)&&/NRCS kecepatan/.test(tb)&&/Saran untuk luas/.test(tb));
  await set({iTc:'kir'});
 

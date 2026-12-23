@@ -35,9 +35,9 @@ const near=(a,b,t)=>Math.abs(a-b)<=t;
 
  console.log('4. Kartu di tab 6 dan catatan tab 5');
  await pg.evaluate(()=>tab(11));await sleep(1500);
- const K=await pg.evaluate(()=>{const b=document.getElementById('snibox');const t=[...b.querySelectorAll('table')];return{prev:b.previousElementSibling&&b.previousElementSibling.id,h:b.querySelector('h2').textContent,n:t.length,r1:t[0].rows.length,w:!!b.querySelector('.w'),r100:[...t[0].rows].find(r=>/^100 /.test(r.cells[0].textContent)).textContent,
+ const K=await pg.evaluate(()=>{const b=document.getElementById('snibox');const t=[...b.querySelectorAll('table')];return{induk:(b.closest('#rsgbox')||{}).id,h:b.querySelector('h2').textContent,n:t.length,r1:t[0].rows.length,w:/lebih luas dari batas 50 km²/.test(document.getElementById('rsbox').textContent),r100:[...t[0].rows].find(r=>/^100 /.test(r.cells[0].textContent)).textContent,
   st:[...document.querySelectorAll('#out td')].some(td=>/lampiran F/.test(td.textContent)),A:LAST.A,R100:pq(LAST.met,R.T.indexOf(100)),L:LAST.L,S:LAST.S}});
- cek('kartu 6.x tepat sesudah Metode Rasional, 2 tabel + rincian',K.prev==='rsbox'&&/^6\.\d+Metode pembanding SNI 2415/.test(K.h)&&K.n>=3,K);
+ cek('rumus lama SNI 2415 ada di lipatan kartu Metode Rasional, 2 tabel + rincian',K.induk==='rsgbox'&&/^Rumus lama SNI 2415/.test(K.h)&&K.n>=3,K);
  cek('peringatan DAS > 50 km² tampil (Way Apu '+Math.round(K.A)+' km²)',K.w,K);
  const h100=await pg.evaluate(k=>HidroSNI.hasQ(k.A,k.L,k.S,k.R100).Q,K);
  cek('baris T100 memakai R100 tanpa ARF (Haspers '+h100.toFixed(1)+' m³/s)',K.r100.includes(h100.toFixed(1).replace('.',',')),K.r100);
@@ -50,6 +50,6 @@ const near=(a,b,t)=>Math.abs(a-b)<=t;
  await pg.evaluate(()=>sessionStorage.setItem('uji-bhs','en'));await pg.reload();
  await pg.waitForFunction(()=>typeof LAST!=='undefined'&&LAST,null,{timeout:60000});await sleep(2000);await pg.evaluate(()=>tab(11));await sleep(1500);
  const en=await pg.evaluate(()=>{const b=document.getElementById('snibox');return{h:b.querySelector('h2').textContent,t:b.textContent}});
- cek('judul dan teks utama diterjemahkan',/SNI 2415:2016 comparison methods/.test(en.h)&&/Lake index/.test(en.t)&&!/Hanya berlaku/.test(en.t),en.h);
+ cek('judul dan teks utama diterjemahkan',/Older formulas in SNI 2415:2016/.test(en.h)&&/Lake index/.test(en.t)&&!/Hanya berlaku/.test(en.t),en.h);
  cek('tanpa galat halaman',!err.length,err);
  console.log(`\n${ok} lulus, ${gagal} gagal`);await br.close();process.exit(gagal?1:0)})();

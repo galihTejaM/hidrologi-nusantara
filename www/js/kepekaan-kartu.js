@@ -22,36 +22,23 @@ function hasil(L,k){const H=L&&HidroKepekaan.hitung(L,k);if(!H)return '<div clas
  ${grafik(H,L)}
  <div class="sc mt" data-tc="1"><table class="kptb"><tr><th style="text-align:left">Skenario</th><th>Qp (m³/s)</th><th>Selisih Qp</th><th>Volume (juta m³)</th><th>Selisih volume</th><th>Jam puncak</th></tr>
  ${H.r.map(x=>`<tr${x.jenis==='dasar'?' class="kpd"':''}><td style="text-align:left">${nama(x)}</td><td>${g(x.qp)}</td><td>${x===d?'-':persen(x.dq)}</td><td>${g(x.vol,2)}</td><td>${x===d?'-':persen(x.dv)}</td><td>${x.tp}</td></tr>`).join('')}</table></div>
- <div class="sm">Volume = volume limpasan langsung (tanpa aliran dasar).</div>
  ${H.potong?`<div class="nt mt">CN dibatasi paling besar ${HidroKepekaan.CN_MAKS}, jadi kenaikan CN sebagian kurang dari 10%.</div>`:''}
- <div class="nt mt"><b>Kualitas analisa: uji kepekaan.</b> <span>Rentang ±10% dan ±20% adalah rentang uji, bukan batas kesalahan.</span> <span>Kesalahan sebenarnya perlu data debit banjir teramati (tab 7).</span> <b>[data perlu dilengkapi]</b></div>
- <details class="nrc"><summary>Cara hitung dan asumsi</summary><div>
- <p>${H.cnMin===H.cnMax?`CN dasar ${g(H.cnMin)}.`:`CN dasar tiap sub-DAS ${g(H.cnMin)} s.d. ${g(H.cnMax)}.`} <span>${L.sd?'Hidrograf dari model sub-DAS dan penelusuran Muskingum, sama dengan tab 5.':'Hidrograf dari DAS utuh, sama dengan tab 5.'}</span></p>
- <p>Lag = waktu respons HSS: tc untuk SCS, tp untuk Snyder, TL untuk ITB, tg untuk Nakayasu. Waktu tempuh di alur sungai antar sub-DAS tidak dikalikan.</p>
- <p>CN dan lag diubah terpisah: perubahan CN tidak ikut mengubah lag. Lag tidak mengubah volume limpasan, hanya bentuk dan puncak hidrograf.</p>
- ${L.isPMF&&!($('iPa')&&$('iPa').value==='2')?'<p>Untuk PMF, CN AMC II diubah dulu lalu dijadikan AMC III.</p>':''}
- <p>Hujan rencana, pola hujan, dan aliran dasar tetap. Parameter lain satu per satu ada di Uji sensitivitas debit puncak.</p></div></details>`}
+ ${rinci(`<b>Cara:</b> CN dan lag (waktu respons HSS) diubah terpisah; hujan, pola hujan, dan aliran dasar tetap. ${L.isPMF&&!($('iPa')&&$('iPa').value==='2')?'Untuk PMF, CN AMC II diubah dulu lalu dijadikan AMC III.':''}`,'<b>Volume:</b> limpasan langsung tanpa aliran dasar; lag tidak mengubah volume.','<b>Catatan:</b> ±10% dan ±20% adalah rentang uji, bukan batas kesalahan; kesalahan sebenarnya perlu data debit banjir (tab 7).')}`}
 // HSS mengikuti kartu Hidrograf banjir; lihat pilihan-hss.js
 function isianHss(){const e=$('kphf'),h=HidroHss.kabar('kp','Metode HSS')+'<div class="g">'+HidroHss.fld('kp','kphss','Metode HSS')+'</div>';if(e&&e.__h!==h){e.__h=h;e.innerHTML=h}}
 let digambar=null;// {L,k} yang sedang tampil
-const tampak=()=>{const b=$('kpbox'),p=b&&b.closest('section');return !!(p&&!p.classList.contains('hid')&&!b.classList.contains('min'))};
+const tampak=()=>{const b=$('kpbox'),p=b&&b.closest('section');return !!(p&&!p.classList.contains('hid')&&!b.closest('.min,details:not([open])'))};
 function segarkan(){const b=$('kpbox'),e=$('kpres');if(!b||!e)return;isianHss();const L=hasilTab5(),k=HidroHss.ikut.kp.nilai();if(digambar&&digambar.L===L&&digambar.k===k)return;
  // kartu tertutup: hasil lama dibuang agar angka usang tidak tampil di kepala kartu; dihitung lagi saat dibuka
  if(!tampak()){if(digambar){digambar=null;e.innerHTML=''}return}
  digambar={L,k};try{e.innerHTML=hasil(L,k)}catch(err){console.error(err);e.innerHTML='<div class="er mt">Hitungan gagal. Periksa isian.</div>'}}
 let tm=0;const nanti=()=>{if(!tm)tm=setTimeout(()=>{tm=0;segarkan()},120)};// tidak diundur oleh pemicu berikutnya
 (function pasang(){const p2=$('p2'),o=$('out');if(!p2||!o||$('kpbox'))return;const c=document.createElement('div');c.className='card norc';c.id='kpbox';
- c.innerHTML=`<h2>Kepekaan hidrograf terhadap CN dan lag</h2><span class="tgb">Pembanding</span><div class="sub">Tujuan: melihat perubahan debit banjir bila CN atau lag meleset.</div>
- <details class="nrc" id="kptuju"><summary>Fungsi dan tujuan kartu ini</summary><div><p>Sembilan skenario: garis dasar, CN ±10%, lag ±20%, dan kombinasinya.</p><ul>
- <li>Menunjukkan parameter yang paling menentukan Qp, agar parameter itu diperiksa atau dikalibrasi lebih dulu.</li>
- <li>Memberi rentang Qp dan volume sebagai bahan pertimbangan perencanaan, bukan hanya satu angka.</li>
- <li>Memperlihatkan perubahan bentuk hidrograf dan waktu puncak, misalnya untuk menilai tampungan dan peringatan dini.</li>
- <li>Menjadi bahan penjelasan kepada pemeriksa tentang ketidakpastian CN dan lag.</li></ul>
- <p>Kartu ini tidak menggantikan kalibrasi dan tidak menetapkan debit banjir rencana. Debit rencana tetap dari Hasil hidrograf di tab 5.</p></div></details>
- <div id="kphf"></div><div id="kpres"></div>`;
- ($('p11')||p2).appendChild(c);
+ c.innerHTML='<h2>Sembilan skenario CN dan lag</h2><div id="kphf"></div><div id="kpres"></div>';
+ ($('kpisi')||$('p11')||p2).appendChild(c);
  c.addEventListener('input',e=>e.stopPropagation());// pilihan di kartu ini tidak perlu menghitung ulang tab 5
  c.addEventListener('change',e=>{if(e.target.id==='kphss'){HidroHss.isi('kp',e.target.value);nanti()}});
  new MutationObserver(nanti).observe(o,{childList:true});
- [c.parentNode,c].forEach(x=>new MutationObserver(nanti).observe(x,{attributes:true,attributeFilter:['class']}));isianHss();nanti()})();
+ [c.closest('section'),$('kppbox')].forEach(x=>x&&new MutationObserver(nanti).observe(x,{attributes:true,attributeFilter:['class']}));
+ {const d=$('kplip');if(d)d.addEventListener('toggle',nanti)}isianHss();nanti()})();
 })();

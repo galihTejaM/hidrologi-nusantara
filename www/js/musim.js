@@ -112,33 +112,26 @@ function hasilHtml(R){if(!R)return '<div class="sm mt">Tambahkan ZOM yang menutu
  const ch=typeof chart==='function'?chart({t:'Perkiraan debit bulanan musim '+(Z?Z.judul.replace(/^.*Musim Hujan\s*/,''):''),xl:'Bulan',yl:'Debit (m³/s)',x:lab,u:' m³/s',td:2,s:[
   {type:'bar',c:'c1',n:'Debit tengah (median)',y:R.mid3,w:.6,td:2},{type:'line',c:'c2',n:'Terendah',y:R.lo3,td:2,dash:'5 4'},{type:'line',c:'c2',n:'Tertinggi',y:R.hi3,td:2,dash:'2 3'},
   {type:'line',c:'c3',n:'Rata-rata semua tahun',y:R.Qn,td:2},{type:'line',c:'c4',n:'Debit andalan Q'+R.q,y:R.Qd,td:2,dash:'6 3'}]}):'';
- const sel=R.sel.map(x=>`${x.z.k} ${sifatOf(x.z)} ${fx(R.w(x)*100,0)}%`).join(', ');
- return `<div class="k mt"><div><b>${fx(avg(R.mid3),2)}</b><span>debit tengah rata-rata (m³/s)</span></div><div><b>${fx(avg(R.Qn),2)}</b><span>rata-rata semua tahun (m³/s)</span></div><div><b>${rentang(R.lo,R.hi)}</b><span>hujan musim thd normal</span></div><div><b>${R.cara==='analog'?R.an.length+' tahun':'skala'}</b><span>${R.cara==='analog'?'tahun analog':'tahun analog < 2'}</span></div></div>
- <div class="sm mt"><span>Gabungan ZOM:</span> <span class="notr">${esc(sel)}.</span> <span>Hujan musim mulai</span> <span>${bul(p.s,p.y)}</span> <span>(${p.L} bulan) diperkirakan ${rentang(R.lo,R.hi)} dari normal.</span> <span>Normal = rata-rata hujan musim GPM ${R.ms[0].y}–${R.ms[R.ms.length-1].y} = ${fx(R.Pn,0)} mm (BMKG memakai normal 1991–2020).</span></div>
- <div class="sm mt"><b>Rasio hujan musim tiap tahun</b> <span>(garis bawah = tahun analog):</span><br><span class="notr">${ys}</span></div>
- ${R.cara==='analog'&&R.an.length>=0.8*R.ms.length?`<div class="w mt">Hampir semua tahun masuk rentang karena ZOM yang dipilih berbeda sifat atau rentangnya lebar. Hasilnya mendekati kondisi rata-rata. Periksa bobot luas tiap ZOM.</div>`:''}
- ${R.cara==='skala'?`<div class="w mt"><span>Tahun yang hujan musimnya masuk rentang ini kurang dari 2.</span> <span>Debit dihitung dengan cara skala: hujan musim semua tahun dikalikan ${R.fk.map(f=>fx(f,2)).join(' / ')}, lalu ${mod} dihitung ulang dan diambil median tiap bulan.</span></div>`:''}
+ return `<div class="k mt"><div><b>${fx(avg(R.mid3),2)}</b><span>debit tengah rata-rata (m³/s)</span></div><div><b>${fx(avg(R.Qn),2)}</b><span>rata-rata semua tahun (m³/s)</span></div><div><b>${rentang(R.lo,R.hi)}</b><span>hujan musim thd normal</span></div><div><b>${R.cara==='analog'?R.an.length+' tahun':'skala'}</b><span>${R.cara==='analog'?'hujannya serupa':'tahun serupa < 2'}</span></div></div>
+ ${R.cara==='analog'&&R.an.length>=0.8*R.ms.length?`<div class="w mt">Hampir semua tahun masuk rentang, jadi hasilnya mendekati rata-rata; periksa bobot luas tiap ZOM.</div>`:''}
+ ${R.cara==='skala'?`<div class="nt"><span>Kurang dari 2 tahun data yang hujan musimnya serupa.</span> <span>Debit dihitung dengan cara skala: hujan musim semua tahun dikalikan ${R.fk.map(f=>fx(f,2)).join(' / ')}, lalu ${mod} dihitung ulang dan diambil median tiap bulan.</span></div>`:''}
  ${ch}
- <div class="sc mt"><table><tr><th style="text-align:left">Bulan</th><th>Terendah</th><th>Tengah</th><th>Tertinggi</th><th>Rata-rata semua tahun</th><th>Q${R.q}</th></tr>
- ${lab.map((l,j)=>`<tr><td style="text-align:left">${l}</td><td>${fx(R.lo3[j],2)}</td><td><b>${fx(R.mid3[j],2)}</b></td><td>${fx(R.hi3[j],2)}</td><td>${fx(R.Qn[j],2)}</td><td>${fx(R.Qd[j],2)}</td></tr>`).join('')}</table></div>
- <div class="sm mt"><span>Debit dalam m³/s dari ${mod} dengan parameter di atas.</span> ${R.cara==='analog'?`<span>Terendah, tengah (median), dan tertinggi dari ${R.an.length} tahun analog.</span>`:''}</div>`}
+ ${lip('mstab','Tabel debit tiap bulan',`<div class="sc"><table><tr><th style="text-align:left">Bulan</th><th>Terendah</th><th>Tengah</th><th>Tertinggi</th><th>Rata-rata semua tahun</th><th>Q${R.q}</th></tr>
+ ${lab.map((l,j)=>`<tr><td style="text-align:left">${l}</td><td>${fx(R.lo3[j],2)}</td><td><b>${fx(R.mid3[j],2)}</b></td><td>${fx(R.hi3[j],2)}</td><td>${fx(R.Qn[j],2)}</td><td>${fx(R.Qd[j],2)}</td></tr>`).join('')}</table></div>`)}
+ ${lip('mstahun','Tahun yang hujannya serupa',`<div class="sm"><span>Persentase hujan musim terhadap normal; garis bawah = tahun yang dipakai.</span><br><span class="notr">${ys}</span></div>
+ <div class="sm mt"><span>Debit dari ${mod} dengan parameter kartu Debit andalan.</span> ${R.cara==='analog'?`<span>Terendah, tengah (median), dan tertinggi dari ${R.an.length} tahun serupa.</span>`:''}</div>`)}`}
 function html(){const sel=pilihan(),ada=new Set(MS.z.map(o=>o.k)),p=periode(sel),th=Z?Z.tahun:2026;let R=null;try{R=hitung()}catch(e){console.warn('musim',e);R={er:e.message}}
  const mOpt=[];for(let y=th;y<=th+1;y++)for(let m=0;m<12;m++)mOpt.push(`<option value="${y}-${m}"${p.y===y&&p.s===m?' selected':''}>${bul(m,y)}</option>`);
- return `<div class="card" id="msbox"><h2>Perkiraan debit musim ${Z?esc(Z.judul.replace(/^.*Musim Hujan\s*/,'')):'2026/2027'} (prakiraan BMKG)</h2>
- <div class="sub"><span>Memakai sifat hujan Zona Musim (ZOM) dari buku BMKG dan debit bulanan di atas.</span> <span class="notr">${Z?esc(Z.judul):''}</span></div>
+ return `<div class="card" id="msbox"><h2>Perkiraan musim</h2><div class="sub kk">Lihat perkiraan debit menurut prakiraan musim BMKG.</div>
  <input type="hidden" id="msset" value="${esc(JSON.stringify(MS))}">
- <h3 style="font-size:15px;margin:12px 0 6px">1. ZOM yang menutupi DAS</h3>
- ${sel.length?`<div class="sc"><table><tr><th style="text-align:left">ZOM</th><th>Sifat hujan</th><th>Awal musim</th><th>Puncak</th><th>Lama (dasarian)</th><th>Bobot luas (%)</th><th></th></tr>${sel.map(zRow).join('')}</table></div><div class="sm">Isi bobot sesuai perkiraan luas DAS di tiap ZOM (lihat peta ZOM di buku BMKG).</div>`:'<div class="sm">Belum ada ZOM dipilih.</div>'}
+ ${sel.length?`<div class="sc"><table><tr><th style="text-align:left">ZOM</th><th>Sifat hujan</th><th>Awal musim</th><th>Puncak</th><th>Lama (dasarian)</th><th>Bobot luas (%)</th><th></th></tr>${sel.map(zRow).join('')}</table></div><div class="sm">Isi bobot sesuai perkiraan luas DAS di tiap Zona Musim (ZOM).</div>`:'<div class="sm">Belum ada Zona Musim (ZOM) yang dipilih.</div>'}
  <div class="sm mt" id="mssm">${SARmsg}</div><div id="mssar" class="mt">${SAR?daftar(SAR,ada):''}</div>
  <div class="fld mt"><input name="msq" type="search" placeholder="Cari ZOM: nama kabupaten, kecamatan, atau kode" value="${esc(CARI)}" aria-label="Cari ZOM"></div><div id="mscari">${daftar(cariList(),ada)}</div>
- <h3 style="font-size:15px;margin:14px 0 6px">2. Periode musim</h3>
- <div class="g"><div class="fld"><label>Mulai</label><select name="mss">${mOpt.join('')}</select></div><div class="fld"><label>Lama</label><select name="msl">${[...Array(12)].map((_,i)=>`<option value="${i+1}"${p.L===i+1?' selected':''}>${i+1} bulan</option>`).join('')}</select></div></div>
- ${p.cat?`<div class="sm">${esc(p.cat)}</div>`:''}${MS.s!=null?'<div class="sm">Periode diubah manual. <button class="btn" type="button" data-msauto="1">Kembalikan dari ZOM</button></div>':'<div class="sm">Diisi otomatis dari awal dan lama musim ZOM utama.</div>'}
- <h3 style="font-size:15px;margin:14px 0 6px">3. Hasil</h3>${hasilHtml(R)}
- <div class="w mt"><b>Ini skenario, bukan angka pasti.</b> <span>Prakiraan BMKG berupa kategori tanpa angka peluang. Batas ZOM tidak sama dengan batas DAS.</span> <span>Ketepatan debit bergantung pada kalibrasi ${typeof DA!=='undefined'&&DA.mod==='nreca'?'NRECA':'F.J. Mock'} dengan debit terukur.</span> <span>Perbarui ZOM tiap BMKG menerbitkan buku prediksi baru.</span></div>
- <div class="sm mt"><span>Sumber:</span> <span class="notr">${Z?esc(Z.sumber)+', '+esc(Z.judul):'BMKG'}.</span> <span>Nama wilayah:</span> <span class="notr">Kepmendagri 2025 (cahyadsn/wilayah, MIT).</span></div></div>`}
-function pasang(){const el=$('p10');if(!el)return;const old=$('msbox');const box=document.createElement('div');box.innerHTML=html();const n=box.firstElementChild;if(old)old.replaceWith(n);else el.appendChild(n);
-}
+ ${hasilHtml(R)}
+ ${lip('msper','Periode musim',` <div class="g"><div class="fld"><label>Mulai</label><select name="mss">${mOpt.join('')}</select></div><div class="fld"><label>Lama</label><select name="msl">${[...Array(12)].map((_,i)=>`<option value="${i+1}"${p.L===i+1?' selected':''}>${i+1} bulan</option>`).join('')}</select></div></div>
+ ${p.cat?`<div class="sm">${esc(p.cat)}</div>`:''}${MS.s!=null?'<div class="sm">Periode diubah manual. <button class="btn" type="button" data-msauto="1">Kembalikan dari ZOM</button></div>':'<div class="sm">Diisi otomatis dari awal dan lama musim ZOM utama.</div>'}`)}
+ ${rinci(R&&!R.er?`<b>Data:</b> <span>gabungan ZOM</span> <span class="notr">${esc(R.sel.map(x=>`${x.z.k} ${sifatOf(x.z)} ${fx(R.w(x)*100,0)}%`).join(', '))}</span>; <span>hujan musim normal ${fx(R.Pn,0)} mm adalah rata-rata GPM ${R.ms[0].y}–${R.ms[R.ms.length-1].y} (BMKG memakai 1991–2020).</span>`:'','<b>Catatan:</b> ini skenario, bukan angka pasti: BMKG memberi kategori tanpa angka peluang, dan batas ZOM tidak sama dengan batas DAS. Perbarui ZOM tiap BMKG menerbitkan buku prediksi baru.',`<b>Rujukan:</b> <span class="notr">${Z?esc(Z.sumber)+', '+esc(Z.judul):'BMKG'}; Kepmendagri 2025 (cahyadsn/wilayah, MIT).</span>`)}</div>`}
+function pasang(){const el=$('p10');if(!el)return;const old=$('msbox'),buka=lipBuka(el);const box=document.createElement('div');box.innerHTML=html();const n=box.firstElementChild;if(old)old.replaceWith(n);else el.appendChild(n);buka()}
 function tampil(){try{pasang()}catch(e){console.warn('musim',e)}}
 function simpan(){const h=$('msset');if(h){h.value=JSON.stringify(MS);h.dispatchEvent(new Event('change',{bubbles:true}))}else tampil()}
 function setDari(v){try{const o=JSON.parse(v||'{}');MS.z=Array.isArray(o.z)?o.z.filter(x=>x&&typeof x.k==='string').map(x=>({k:x.k,w:+x.w||0})):[];MS.s=Number.isInteger(o.s)?o.s:null;MS.y=Number.isInteger(o.y)?o.y:null;MS.L=Number.isInteger(o.L)?o.L:null}catch(_){}}
@@ -157,7 +150,7 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closes
 // kotak cari: didengar di window (fase tangkap) karena ketersediaan-air.js menghentikan kejadian input di #p10
 window.addEventListener('input',e=>{const t=e.target;if(!t||t.name!=='msq'||!t.closest('#msbox'))return;CARI=t.value;const c=$('mscari');if(c)c.innerHTML=daftar(cariList(),new Set(MS.z.map(o=>o.k)))},true);
 // digambar ulang setiap tab debit andalan digambar (daRender)
-const asli=window.daRender;if(typeof asli==='function')window.daRender=function(){const r=asli.apply(this,arguments);if(!dimulai)mulai();else tampil();return r};
+const asli=window.daRender;if(typeof asli==='function')window.daRender=function(){const p=$('p10'),buka=p&&lipBuka(p),r=asli.apply(this,arguments);if(!dimulai)mulai();else tampil();if(buka)buka();return r};
 // Data ZOM, nama wilayah, dan desa (± 0,5 MB terkompresi) baru dimuat saat tab Debit andalan dibuka,
 // bukan saat aplikasi dibuka, agar website dan APK terbuka lebih cepat.
 let dimulai=false;

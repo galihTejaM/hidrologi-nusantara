@@ -10,8 +10,8 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
 
  console.log('1. Kartu Cek kewajaran hidrograf (tab 5)');
  const K=await pg.evaluate(()=>{const b=document.getElementById('ckbox');if(!b)return null;const rows=[...b.querySelectorAll('tr')].slice(1).map(r=>[...r.cells].map(c=>c.textContent));
-  const L=LAST,C=HidroCek.cek(L),vc=C.vc;return{prev:b.previousElementSibling.id,rows,V:C.V,Vh:L.L*1000/(L.tc*3600),lag:C.lag,exp:[0.6*L.tc,L.tp,L.TLI,L.tgK],vr:vc.map(v=>v&&v.vh/C.ve),half:C.half,q100:[C.q100.S,C.q100.N,C.q100.I,C.q100.K],pm:[C.pm.S,C.pm.N,C.pm.I,C.pm.K],bad:b.querySelectorAll('.vng').length,w:(b.querySelector('.w')||{}).textContent}});
- cek('kartu ada sesudah Dua pasangan metode',K&&K.prev==='pmbox',K&&K.prev);
+  const L=LAST,C=HidroCek.cek(L),vc=C.vc;return{induk:(b.closest('#cwbox')||{}).id,rows,V:C.V,Vh:L.L*1000/(L.tc*3600),lag:C.lag,exp:[0.6*L.tc,L.tp,L.TLI,L.tgK],vr:vc.map(v=>v&&v.vh/C.ve),half:C.half,q100:[C.q100.S,C.q100.N,C.q100.I,C.q100.K],pm:[C.pm.S,C.pm.N,C.pm.I,C.pm.K],bad:b.querySelectorAll('.vng').length,w:(b.querySelector('.w')||{}).textContent}});
+ cek('rincian ada di lipatan kartu Cek kewajaran',K&&K.induk==='cwbox',K&&K.induk);
  cek('V = L/tc (m/s)',Math.abs(K.V-K.Vh)<1e-12&&K.rows[0][1].startsWith(K.V.toFixed(2).replace('.',',')),[K.V,K.rows[0]]);
  cek('lag: SCS 0,6·tc, Snyder tp, ITB TL, Nakayasu tg',K.lag.every((v,i)=>Math.abs(v-K.exp[i])<1e-12),K.lag);
  cek('Δt 1 jam ≤ 0,29·lag dinilai per HSS (Nakayasu Way Apu tg 2,93 jam → kasar, disertai selisih Qp)',K.rows.filter(r=>/^Δt/.test(r[0])).length===4&&K.rows.some(r=>/Nakayasu/.test(r[0])&&/kasar, Qp beda [\d,]+%/.test(r[3]))===(0.29*K.lag[3]<1),K.rows.filter(r=>/^Δt/.test(r[0])));
@@ -42,7 +42,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  console.log('3. Bahasa Inggris');
  await pg.evaluate(()=>sessionStorage.setItem('uji-bhs','en'));await pg.reload();
  await pg.waitForFunction(()=>typeof LAST!=='undefined'&&LAST,null,{timeout:60000});await sleep(2500);
- const en=await pg.evaluate(()=>{const b=document.getElementById('ckbox');return{h:b.querySelector('h2').textContent,t:b.textContent}});
- cek('kartu diterjemahkan',/Hydrograph plausibility check/.test(en.h)&&/Mean velocity/.test(en.t)&&!/Kecepatan rata-rata/.test(en.t),en.h);
+ const en=await pg.evaluate(()=>{const b=document.getElementById('ckbox');return{h:document.querySelector('#cwbox>h2').textContent,t:b.textContent}});
+ cek('kartu diterjemahkan',/Plausibility check/i.test(en.h)&&/Mean velocity/.test(en.t)&&!/Kecepatan rata-rata/.test(en.t),en.h);
  cek('tanpa galat halaman',!err.length,err);
  console.log(`\n${ok} lulus, ${gagal} gagal`);await br.close();process.exit(gagal?1:0)})();
