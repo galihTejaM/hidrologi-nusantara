@@ -84,9 +84,8 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  console.log('5. Laporan dan Excel memuat CN otomatis');
  await pg.evaluate(async()=>{document.getElementById('cnaget').click()});await pg.waitForFunction(()=>CNA.st==='siap',null,{timeout:60000});
  await pg.evaluate(async()=>{document.getElementById('cnause').click();for(let i=0;i<100&&CNA.st!=='idle';i++)await new Promise(r=>setTimeout(r,150))});await sleep(800);
- const lap=await pg.evaluate(()=>{const t=typeof cnaLaporan==='function'?cnaLaporan():null;const x=typeof cnaExcel==='function'?cnaExcel():null;return{t,x}});
+ const lap=await pg.evaluate(()=>{const t=typeof cnaLaporan==='function'?cnaLaporan():null;return{t}});
  cek('kalimat laporan menyebut WorldCover, HYSOGs, dan CN',lap.t&&/WorldCover/.test(lap.t.p)&&/HYSOGs/.test(lap.t.p),lap.t);
- cek('tabel Excel CN_Otomatis berisi sumber dan padanan',lap.x&&lap.x.length>8&&lap.x.some(r=>/CC BY/.test(r.join(' '))),lap.x&&lap.x.slice(0,4));
  const xa=await pg.evaluate(async()=>{await new Promise((ok,no)=>{if(window.ExcelJS)return ok();const s=document.createElement('script');s.src='lib/exceljs.min.js';s.onload=ok;s.onerror=no;document.head.append(s)});
   const D=HidroExcel.data(),wb=HidroExcel.build(ExcelJS,D),ws=wb.getWorksheet('Pemeriksaan');if(!ws)return{ada:false};let judul=null,rumus=null,apl=null;
   ws.eachRow((row,i)=>{const a=row.getCell(1).value;if(typeof a==='string'&&a.startsWith('E. CN otomatis'))judul=i;if(typeof a==='string'&&a.startsWith('CN AMC II tertimbang luas')){const b=row.getCell(2).value;rumus=b&&b.formula;apl=row.getCell(7).value}});

@@ -83,7 +83,7 @@ function hasilHtml(L){const R0=SK.res;if(!R0)return SK.jalan?`<div class="sm" id
  ${lip('sktbl','Tabel semua skenario',`<div class="g"><div class="fld"><label for="skurut">Urutkan</label><select id="skurut">${opt([['no','Urutan skenario'],['qd','Qp terbesar dulu'],['qa','Qp terkecil dulu'],['vd','Volume terbesar dulu']],SK.urut)}</select></div></div>
  <div class="sc mt"><table class="sktb"><tr><th>No</th><th>Model</th><th>Kala ulang</th><th>AMC (CN)</th><th>Durasi (jam)</th><th style="text-align:left">Pola hujan</th><th>HSS</th><th>P (mm)</th><th>Pe (mm)</th><th>Qp (m³/s)</th><th>Jam puncak</th><th>Volume (juta m³)</th></tr>
  ${(SK.semua?idx:idx.slice(0,BARIS)).map(i=>{const r=R0[i];return `<tr class="${r.base?'skb':''}${i===sel?' skp':''}"><td><button type="button" class="skn" data-skp="${i}" aria-label="Lihat hidrograf skenario ${i+1}">${i+1}${r.base?' ★':''}</button></td><td>${r.m==='sd'?'Sub-DAS':'DAS utuh'}</td><td>${tLbl(r.T)}</td><td>${r.a}${r.cn!==null?' ('+g(r.cn,1)+')':''}</td><td>${r.d===null?r.dur+' (tetap)':r.d}</td><td style="text-align:left">${esc(polaNm(r.h))}</td><td>${hssNm(r.k)}</td><td>${g(r.P,1)}</td><td>${g(r.Pe,1)}</td><td><b>${g(r.qp,1)}</b></td><td>${r.tp}</td><td>${g(r.vol,2)}</td></tr>`}).join('')}</table></div>
- <div class="mt">${idx.length>BARIS&&!SK.semua?`<button type="button" class="btn sg" id="sksemua">${T('Tampilkan semua ({n} baris)',{n:idx.length})}</button> `:''}<button type="button" class="btn sg" id="skcsv">${T('Unduh CSV semua skenario')}</button></div>${sel5}`)}
+ <div class="mt">${idx.length>BARIS&&!SK.semua?`<button type="button" class="btn sg" id="sksemua">${T('Tampilkan semua ({n} baris)',{n:idx.length})}</button> `:''}</div>${sel5}`)}
  ${lip('skhid',`Hidrograf skenario ${sel+1}${ps&&ps.base?' ★':''}`,`<div class="sm">${ps?nm(ps):''}</div><div class="sm">Ketuk nomor di tabel untuk melihat skenario lain; garis putus-putus = HSS lain pada hujan yang sama.</div>${g2}`)}
  ${rinci('<b>Rumus:</b> hujan efektif, HSS, aliran dasar, dan sub-DAS sama dengan tab 5; volume adalah limpasan langsung tanpa aliran dasar.','<b>Rujukan:</b> <span class="notr">Chow dkk. (1988): AMC I CN<sub>I</sub> = 4,2CN/(10 − 0,058CN); AMC III CN<sub>III</sub> = 23CN/(10 + 0,13CN).</span>')}`}
 // selisih DAS utuh terhadap sub-DAS untuk skenario yang sama (kala ulang, AMC, durasi, pola, HSS)
@@ -118,12 +118,6 @@ function jalankan(){const L=typeof LAST!=='undefined'?LAST:null;if(!L||!L.uhS)re
 // Digambar ulang hanya bila hasil tab 5 (LAST) berubah sejak gambar terakhir (SK.gL). Menggambar kartu memicu pengamat kelas
 // di bawah yang memanggil nanti() lagi; tanpa SK.gL kartu yang belum dibuka menggambar dirinya terus-menerus.
 let tm=0;function nanti(){clearTimeout(tm);tm=setTimeout(()=>{const L=typeof LAST!=='undefined'?LAST:null;if(!$('skbox')||(L&&SK.L!==L&&SK.gL!==L&&!SK.jalan))gambar();if(tampak())jalankan()},400)}
-async function unduh(){const R0=SK.res;if(!R0||!window.HidroAlatGrafik)return;const n=(v,d)=>isFinite(v)?+v.toFixed(d):'';
- const rows=[['No','Model','Kala ulang','AMC','CN','Durasi (jam)','Pola hujan','HSS','P (mm)','Pe (mm)','Qp (m3/s)','Jam puncak','Volume limpasan langsung (juta m3)','Sama dengan tab 5'],
-  ...R0.map((r,i)=>[i+1,r.m==='sd'?'Sub-DAS':'DAS utuh',r.T==='PMF'?'PMF':r.T,r.a,r.cn!==null?n(r.cn,1):'per sub-DAS',r.d===null?r.dur+' (tetap)':r.d,polaNm(r.h),hssNm(r.k),n(r.P,2),n(r.Pe,2),n(r.qp,3),r.tp,n(r.vol,4),r.base?'ya':''])];
- const blob=new Blob([HidroAlatGrafik.csv(rows)],{type:'text/csv'}),nm='skenario-otomatis.csv';
- try{if(window.HidroSimpan){await HidroSimpan.save({filename:nm,data:blob});return}}catch(err){console.error(err)}
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nm;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 // ---------- kejadian ----------
 document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closest('#skbox'))return;const S=SK.sel;if(!S)return;
  if(t.id==='skdata'){try{SK.sel=rapikan(JSON.parse(t.value),LAST)}catch(_){}gambarForm();SK.sig='';nanti();return}
@@ -133,7 +127,7 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closes
  if(t.id==='skurut'){SK.urut=t.value;gambarHasil()}
  else if(['skgM','skgA','skgH','skgD'].includes(t.id)){S[{skgM:'gM',skgA:'gA',skgH:'gH',skgD:'gD'}[t.id]]=t.id==='skgD'?+t.value:t.value;simpanSel();gambarHasil()}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#skbox button');if(!b)return;
- if(b.id==='skbatal'){SK.batal=true;return}if(b.id==='sksemua'){SK.semua=true;gambarHasil();return}if(b.id==='skcsv'){unduh();return}if(b.id==='skulang'){SK.sig='';jalankan();return}
+ if(b.id==='skbatal'){SK.batal=true;return}if(b.id==='sksemua'){SK.semua=true;gambarHasil();return}if(b.id==='skulang'){SK.sig='';jalankan();return}
  if(b.dataset.skp!==undefined){SK.pilih=+b.dataset.skp;gambarHasil();const h3=$('skhid');if(h3)h3.open=true,h3.scrollIntoView({block:'nearest',behavior:'smooth'});return}
  const all=b.dataset.skall,none=b.dataset.sknone;if((all||none)&&SK.sel&&LAST){SK.sel.t=all?kalaList(LAST).map(o=>String(o.t)):[];gambarForm();SK.sig='';nanti()}});
 function mulai(){if(!$('p11')){setTimeout(mulai,300);return}pasang();nanti();

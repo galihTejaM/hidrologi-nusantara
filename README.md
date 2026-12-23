@@ -23,7 +23,7 @@ Metode mengikuti SNI 2415:2016 dan Modul Balai Teknik Bendungan 2022, dengan pad
 | 8. Penelusuran waduk | Modified Puls, pelimpah dan pintu, banjir desain dan tinggi jagaan SNI 3432:2020 |
 | 9. Debit andalan | ET0, F.J. Mock, NRECA, Q80/Q90, kurva durasi, perkiraan debit musim BMKG |
 | 10. Plotting peta | Peta cetak A4/A3, PDF/PNG/SVG |
-| 11. Export dan laporan | Excel berumus, CSV, isian HEC-HMS, laporan Word/PDF |
+| 11. Export dan laporan | Excel berumus, isian HEC-HMS, laporan Word/PDF |
 | 12. Readme | Panduan, rumus, padanan HEC-HMS, referensi, uji acuan |
 
 Di luar tab: simpan otomatis ke perangkat dan cloud, kerja bersama 2–4 orang, Ruang publikasi, Ruang chat,
