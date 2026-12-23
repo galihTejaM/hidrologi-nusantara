@@ -41,7 +41,7 @@ const TINGKAT={
  {n:'cek_kode --keamanan',p:'audit/cek_kode.js',a:['--keamanan'],k:'Keamanan',parah:'Tinggi'},
  {n:'uji_asisten_server',p:'uji/uji_asisten_server.mjs',k:'Keamanan',parah:'Tinggi',perlu:'worker'},
  ...uji('Keamanan','Kritis',['uji_aturan_keamanan','uji_aturan_bersama','uji_keamanan_login'],{perlu:'emulator'}),
- ...uji('Akun dan cloud','Tinggi',['uji_ruang','uji_blokir','uji_foto_publik'],{perlu:'emulator'}),
+ ...uji('Akun dan cloud','Tinggi',['uji_ruang','uji_blokir','uji_izin_pekerjaan','uji_foto_publik'],{perlu:'emulator'}),
  {n:'uji_aksesibilitas',p:'uji/uji_aksesibilitas.js',k:'Tampilan',parah:'Sedang',perlu:'emulator',buruk:/- \[(critical|serious)\]|geser samping YA/},
  // menghapus semua akun dan dokumen emulator, jadi paling akhir
  ...uji('Keamanan','Kritis',['uji_xss_lanjut'],{perlu:'emulator'}),

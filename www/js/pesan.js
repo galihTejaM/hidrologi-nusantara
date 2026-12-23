@@ -34,14 +34,17 @@ function kotak(){if(!me())return toast(T('Masuk ke akun dulu.'));dengar();
  const s=document.getElementById('sheet');if(s)s.dataset.dmv='kotak'}
 
 // ---------- percakapan ----------
-async function buka(uid,nama){const u=me();if(!u)return toast(T('Masuk ke akun dulu.'));if(!uid||uid===u.uid)return;
+// teks: isi awal kotak pesan (belum terkirim)
+async function buka(uid,nama,teks){const u=me();if(!u)return toast(T('Masuk ke akun dulu.'));if(!uid||uid===u.uid)return;
  const [a,b]=pasang(u.uid,uid),id=a+'_'+b,ref=doc(db(),'dm',id);
  try{const d=await getDoc(ref);if(!d.exists())await setDoc(ref,{anggota:[a,b],nama:{[u.uid]:namaSaya(),[uid]:String(nama||'?').slice(0,80)},dibuat:serverTimestamp()});
   else if((d.data().nama||{})[u.uid]!==namaSaya())await updateDoc(ref,{['nama.'+u.uid]:namaSaya()})}
  catch(e){return toast(T('Chat tidak bisa dibuka: {e}',{e:e.code||e.message}))}
- obrolan(id,nama)}
+ obrolan(id,nama);const ta=document.getElementById('dct');if(ta&&teks){ta.rows=3;ta.value=teks}}
+// admin: beri masa pakai + Pekerjaan baru langsung dari percakapan
+const tbIzin=(uid,nama)=>window.HidroAdmin&&HidroAdmin.aktif()?`<button type="button" class="tbs izbt" data-adm="izin" data-u="${esc(uid)}" data-n="${esc(nama)}">${T('Masa pakai')}</button>`:'';
 function obrolan(id,nama){const u=me();aktif=id;if(unChat){unChat();unChat=null}const d=daftar[id],o=d?lain(d):null;nama=nama||(d&&(d.nama||{})[o])||'';
- sheet(`<div class="dmh"><button type="button" class="tbs" data-dmk="1" aria-label="${T('Kembali')}">${SVG('<path d="M15 18l-6-6 6-6"/>',18)}</button><span class="tav">${esc(String(nama||'?').trim()[0]||'?').toUpperCase()}</span><b>${esc(nama)}</b></div>
+ sheet(`<div class="dmh"><button type="button" class="tbs" data-dmk="1" aria-label="${T('Kembali')}">${SVG('<path d="M15 18l-6-6 6-6"/>',18)}</button><span class="tav">${esc(String(nama||'?').trim()[0]||'?').toUpperCase()}</span><b>${esc(nama)}</b>${tbIzin(o||id.split('_').find(x=>x!==u.uid),nama)}</div>
  <div id="dcl" class="tcl"><p class="tsm">${T('Memuat…')}</p></div><p class="tsm dmp">${T('Pesan ini hanya bisa dibaca Anda berdua.')}</p>
  <form id="dcf" class="tcf"><textarea id="dct" rows="1" maxlength="1000" placeholder="${T('Tulis pesan…')}"></textarea><button class="tsend" aria-label="${T('Kirim')}">${SVG('<path d="M4 12l16-8-6 16-3-7z"/>',20)}</button></form>`);
  const s=document.getElementById('sheet');s.dataset.dmv=id;

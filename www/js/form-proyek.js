@@ -21,7 +21,7 @@ function form(p){const m=(p&&p.meta)||{},cu=window.HidroCloud&&window.HidroCloud
  const pf=window.HidroCloud&&HidroCloud.profil?HidroCloud.profil():null,awal=p?(m.awal||'contoh'):'kosong',pemb=m.pembuat||localStorage.getItem('hidro-pembuat')||(pf&&(pf.namaLengkap||pf.nama))||'';
  let f=document.getElementById('npf');if(!f){f=document.createElement('div');f.id='npf';document.body.appendChild(f)}
  f.innerHTML=`<form class="npw" novalidate><header class="nph"><button type="button" class="tbi" data-np="x" aria-label="${T('Tutup')}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <div><b>${p?T('Info proyek'):T('Proyek baru')}</b><span>${p?T('Ubah keterangan proyek'):T('Isi keterangan pekerjaan, data analisa diisi setelahnya')}</span></div></header>
+  <div><b>${p?T('Info proyek'):T('Proyek baru')}</b><span>${p?T('Ubah keterangan proyek'):T('Isi keterangan pekerjaan, data analisa diisi setelahnya')}</span>${!p&&window.HidroIzin?HidroIzin.baris():''}</div></header>
   <div class="npb">
   <section><h4><i>1</i>${T('Nama proyek')}</h4><input id="np-nama" required maxlength="80" placeholder="${T('mis. Bendungan Way Apu')}" value="${esc(p?p.name:'')}"><small class="npe" id="np-e1"></small></section>
   <section><h4><i>2</i>${T('Deskripsi pekerjaan')}</h4><textarea id="np-desk" rows="3" maxlength="600" placeholder="${T('mis. Analisa banjir rancangan untuk desain pelimpah bendungan')}">${esc(m.desk||'')}</textarea></section>
@@ -48,6 +48,6 @@ document.addEventListener('submit',async e=>{if(!e.target.classList.contains('np
  const meta={desk:v('np-desk'),prov:v('np-prov'),lokasi:v('np-lok'),pembuat:v('np-pemb'),instansi:v('np-inst'),crs:v('np-crs'),tz:(document.querySelector('input[name="np-tz"]:checked')||{}).value||'WIB',awal:(document.querySelector('input[name="np-awal"]:checked')||{}).value||'kosong'};
  if(meta.pembuat)localStorage.setItem('hidro-pembuat',meta.pembuat);
  const P=window.HidroProyek,id=document.getElementById('npf').dataset.id;document.getElementById('np-ok').disabled=true;
- if(id){const lama=((P.current()&&P.current().id===id&&P.current().meta)||{}).awal||'contoh';await P.updateMeta(id,{name:nama,desc:meta.desk,meta});close();if(lama!==meta.awal&&P.current()&&P.current().id===id)location.reload()}else await P.create({name:nama,desc:meta.desk,meta})});
+ if(id){const lama=((P.current()&&P.current().id===id&&P.current().meta)||{}).awal||'contoh';await P.updateMeta(id,{name:nama,desc:meta.desk,meta});close();if(lama!==meta.awal&&P.current()&&P.current().id===id)location.reload()}else if(await P.create({name:nama,desc:meta.desk,meta})===false)document.getElementById('np-ok').disabled=false});
 window.HidroUI=Object.assign(window.HidroUI||{},{newForm:()=>form(null),editForm:p=>form(p),crsName,TZ});
 })();
