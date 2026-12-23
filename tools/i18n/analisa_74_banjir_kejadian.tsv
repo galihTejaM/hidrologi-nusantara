@@ -1,0 +1,116 @@
+// Kartu Banjir kejadian nyata di tab 6 (Des 2026)
+Banjir kejadian nyata	Observed flood events	实际洪水事件	実際の洪水イベント
+Hitung hidrograf banjir dari hujan yang benar-benar terjadi.	Compute flood hydrographs from rainfall that actually occurred.	根据实际发生的降雨计算洪水过程线。	実際に降った雨から洪水ハイドログラフを計算します。
+# kejadian	# events	# 个事件	# イベント
+belum ada kejadian	no events yet	暂无事件	イベントなし
+Sumber hujan	Rainfall source	降雨来源	雨量データ
+GPM IMERG 30 menit, otomatis	GPM IMERG 30-minute, automatic	GPM IMERG 30 分钟，自动	GPM IMERG 30 分、自動
+GPM IMERG # menit, otomatis	GPM IMERG #-minute, automatic	GPM IMERG # 分钟，自动	GPM IMERG # 分、自動
+Berkas hujan jam-jaman dari 1.1	Hourly rainfall file from 1.1	来自 1.1 的逐时降雨文件	1.1 の時間雨量ファイル
+Berkas hujan jam-jaman dari #	Hourly rainfall file from #	来自 # 的逐时降雨文件	# の時間雨量ファイル
+Jam di berkas	Time in the file	文件中的时间	ファイル内の時刻
+Waktu setempat	Local time	当地时间	現地時間
+UTC (bawaan GPM)	UTC (GPM default)	UTC（GPM 默认）	UTC（GPM 既定）
+Tanggal mulai	Start date	开始日期	開始日
+Tanggal selesai	End date	结束日期	終了日
+Ambil hujan dan hitung	Get rainfall and compute	获取降雨并计算	雨量を取得して計算
+Tambah kejadian	Add event	添加事件	イベントを追加
+Ambil yang paling langka	Get the rarest one	获取最罕见的一场	最もまれな大雨を取得
+Kejadian ini sudah ada. Pakai Ambil ulang hujan untuk memperbaruinya.	This event is already listed. Use Fetch rainfall again to update it.	此事件已存在。请使用“重新获取降雨”来更新。	このイベントは既にあります。更新するには「雨量を再取得」を使ってください。
+Paling banyak empat kejadian. Hapus salah satu dulu.	Four events at most. Delete one first.	最多四个事件。请先删除一个。	イベントは最大 4 件です。先に 1 件削除してください。
+Hujan paling langka di rentang ini (T = kala ulang, tahun):	Rarest rainfall in this range (T = return period, years):	此时段内最罕见的降雨（T = 重现期，年）：	この期間で最もまれな大雨（T = 再現期間、年）：
+Tidak ada data hujan GPM harian di rentang ini. Data tersedia:	No daily GPM rainfall data in this range. Data available:	此时段内没有 GPM 日降雨数据。可用数据：	この期間の GPM 日雨量データはありません。利用可能なデータ：
+Tanah sebelum hujan	Soil before the rain	降雨前土壤状况	降雨前の土壌
+Kering (AMC I)	Dry (AMC I)	干燥（AMC I）	乾燥（AMC I）
+Normal (AMC II)	Normal (AMC II)	正常（AMC II）	標準（AMC II）
+Basah (AMC III)	Wet (AMC III)	湿润（AMC III）	湿潤（AMC III）
+Pakai koreksi bias tab # (hanya untuk hujan GPM)	Apply tab # bias correction (GPM rainfall only)	使用第 # 步的偏差校正（仅用于 GPM 降雨）	タブ # のバイアス補正を適用（GPM 雨量のみ）
+Impor dulu berkas hujan jam-jaman di kartu #.	Import an hourly rainfall file in card # first.	请先在卡片 # 中导入逐时降雨文件。	先にカード # で時間雨量ファイルを取り込んでください。
+Tersedia sejak # untuk seluruh Indonesia.	Available since # for all of Indonesia.	自 # 年起覆盖整个印度尼西亚。	# 年以降、インドネシア全域で利用できます。
+Pengambilan otomatis belum aktif. Pakai berkas hujan jam-jaman.	Automatic download is not active yet. Use an hourly rainfall file.	自动获取尚未启用。请使用逐时降雨文件。	自動取得はまだ利用できません。時間雨量ファイルを使ってください。
+Menghubungi server hujan GPM…	Contacting the GPM rainfall server…	正在连接 GPM 降雨服务器…	GPM 雨量サーバーに接続中…
+Mengambil hujan titik # dari #…	Getting rainfall for point #1 of #2…	正在获取第 #1 个点的降雨，共 #2 个…	#2 地点中 #1 地点目の雨量を取得中…
+Menghitung hidrograf…	Computing the hydrograph…	正在计算过程线…	ハイドログラフを計算中…
+Kemajuan pengambilan hujan	Rainfall retrieval progress	降雨获取进度	雨量取得の進み具合
+Biarkan aplikasi tetap terbuka sampai selesai.	Keep the app open until it finishes.	完成前请保持应用打开。	完了するまでアプリを開いたままにしてください。
+Isi tanggal mulai dan tanggal selesai.	Enter the start and end dates.	请填写开始和结束日期。	開始日と終了日を入力してください。
+Tanggal selesai harus sesudah tanggal mulai.	The end date must be after the start date.	结束日期必须晚于开始日期。	終了日は開始日より後にしてください。
+Satu kejadian paling lama # hari.	One event can last at most # days.	单个事件最长 # 天。	1 イベントは最長 # 日です。
+Data GPM tersedia sekitar sehari sesudah hujan. Pilih tanggal sebelum hari ini.	GPM data is available about one day after the rain. Choose a date before today.	GPM 数据约在降雨一天后提供。请选择今天之前的日期。	GPM データは降雨の約 1 日後に公開されます。今日より前の日付を選んでください。
+Koordinat titik GPM belum ada. Impor berkas GPM yang memuat koordinat di kartu #.	GPM point coordinates are missing. Import a GPM file with coordinates in card #.	缺少 GPM 点坐标。请在卡片 # 中导入含坐标的 GPM 文件。	GPM 地点の座標がありません。カード # で座標付きの GPM ファイルを取り込んでください。
+Data hujan GPM untuk tanggal ini belum tersedia.	GPM rainfall for these dates is not available yet.	这些日期的 GPM 降雨尚不可用。	この日付の GPM 雨量はまだ利用できません。
+Berkas tidak memuat hujan pada tanggal ini.	The file has no rainfall for these dates.	文件中没有这些日期的降雨。	ファイルにこの日付の雨量がありません。
+Masuk ke akun dulu.	Sign in first.	请先登录。	先にログインしてください。
+Hujan GPM belum bisa diambil. Coba lagi nanti atau pakai berkas.	GPM rainfall could not be retrieved. Try again later or use a file.	暂时无法获取 GPM 降雨。请稍后重试或使用文件。	GPM 雨量を取得できませんでした。後でもう一度試すか、ファイルを使ってください。
+Batas pengambilan hari ini sudah habis. Coba lagi besok.	Today's download limit has been reached. Try again tomorrow.	今日的获取次数已用完。请明天再试。	本日の取得上限に達しました。明日もう一度お試しください。
+Belum ada kejadian. Pilih tanggal hujan lebat, lalu ambil hujannya.	No events yet. Choose the dates of a heavy rainfall, then get its data.	暂无事件。请选择强降雨日期，然后获取数据。	イベントがありません。大雨の日付を選び、雨量を取得してください。
+Debit puncak ditentukan oleh lebatnya hujan, tidak hanya jumlahnya.	Peak discharge depends on rainfall intensity, not only on the total.	洪峰流量取决于降雨强度，而不仅是总量。	ピーク流量は総雨量だけでなく降雨強度で決まります。
+Hidrografnya berpuncak satu.	Its hydrograph has one peak.	其过程线为单峰。	ハイドログラフのピークは 1 つです。
+Pilih kejadian	Choose an event	选择事件	イベントを選択
+Hujan per jam	Hourly rainfall	逐时降雨	時間雨量
+Hujan per jam kejadian nyata	Hourly rainfall of the observed event	实际事件逐时降雨	実際のイベントの時間雨量
+Tanggal dan jam	Date and time	日期和时间	日時
+Hujan rata-rata DAS	Catchment mean rainfall	流域平均降雨	流域平均雨量
+Debit banjir	Flood discharge	洪水流量	洪水流量
+Hidrograf kejadian nyata	Observed event hydrograph	实际事件过程线	実際のイベントのハイドログラフ
+Jumlah hujan (mm)	Total rainfall (mm)	总降雨量（mm）	総雨量（mm）
+Jumlah hujan tiap kejadian	Total rainfall per event	各事件总降雨量	イベント別総雨量
+Jumlah hujan	Total rainfall	总降雨量	総雨量
+jumlah hujan	total rainfall	总降雨量	総雨量
+Debit puncak tiap kejadian	Peak discharge per event	各事件洪峰流量	イベント別ピーク流量
+hujan terlebat	heaviest rainfall	最大雨强	最大時間雨量
+Hujan terlebat (mm/jam)	Heaviest rainfall (mm/h)	最大雨强（mm/h）	最大時間雨量（mm/h）
+Berkas	File	文件	ファイル
+Kejadian	Event	事件	イベント
+GPM IMERG Late adalah versi cepat yang belum disesuaikan dengan stasiun hujan; angkanya dapat berubah pada versi Final.	GPM IMERG Late is a quick version not yet adjusted to rain gauges; its values may change in the Final version.	GPM IMERG Late 是尚未按雨量站校正的快速版本；数值可能在 Final 版本中变化。	GPM IMERG Late は雨量計で補正されていない速報版です。Final 版で値が変わることがあります。
+Koreksi bias tab # belum tersedia, jadi hujan asli yang dipakai.	Tab # bias correction is not available, so the original rainfall is used.	第 # 步的偏差校正尚不可用，因此使用原始降雨。	タブ # のバイアス補正がないため、元の雨量を使っています。
+Parameter memakai hasil kalibrasi tab #.	Parameters use the tab # calibration.	参数采用第 # 步的率定结果。	パラメータはタブ # の校正結果を使っています。
+Hasil ini simulasi yang belum dicocokkan dengan debit terukur.	This result is a simulation not yet checked against measured discharge.	该结果为尚未与实测流量核对的模拟值。	この結果は実測流量と照合していないシミュレーションです。
+hujan per jam dikurangi resapan (SCS-CN), lalu diubah menjadi debit dengan HSS, model sub-DAS, dan aliran dasar yang sama dengan hidrograf banjir rencana.	losses (SCS-CN) are subtracted from hourly rainfall, then runoff is converted to discharge with the same unit hydrograph, sub-watershed model and baseflow as the design flood hydrograph.	逐时降雨扣除损失（SCS-CN）后，用与设计洪水过程线相同的单位线、子流域模型和基流转换为流量。	時間雨量から損失（SCS-CN）を差し引き、計画洪水と同じ単位図、小流域モデル、基底流量で流量に変換します。
+hujan # menit dijumlahkan per jam; metode SCS-CN tidak memulihkan daya resap tanah selama jeda kering, jadi pisahkan hujan yang berjarak beberapa hari.	#-minute rainfall is summed per hour; the SCS-CN method does not restore infiltration capacity during dry gaps, so separate rains that are several days apart.	# 分钟降雨按小时累加；SCS-CN 方法不会在无雨间歇恢复土壤入渗能力，因此应将相隔数日的降雨分开计算。	# 分雨量を 1 時間ごとに合計します。SCS-CN 法は無降雨時の浸透能の回復を考慮しないため、数日離れた雨は分けて計算してください。
+Batas:	Limits:	限制：	制限：
+Kejadian A	Event A	事件 A	イベント A
+Hapus kejadian A	Delete event A	删除事件 A	イベント A を削除
+Kejadian A: # jam tanpa data hujan, dianggap 0.	Event A: # hours without rainfall data, taken as 0.	事件 A：# 小时无降雨数据，按 0 处理。	イベント A：雨量データのない # 時間を 0 としました。
+Debit puncak kejadian A: # m³/s.	Peak discharge of event A: # m³/s.	事件 A 的洪峰流量：# m³/s。	イベント A のピーク流量：# m³/s。
+Debit puncak terbesar terjadi pada kejadian A: # m³/s.	The highest peak discharge is in event A: # m³/s.	最大洪峰流量出现在事件 A：# m³/s。	最大のピーク流量はイベント A：# m³/s。
+Hujan kejadian A lebih sedikit #% daripada kejadian B, tetapi puncaknya lebih tinggi #%.	Event A had #% less rain than event B, but a #% higher peak.	事件 A 的降雨比事件 B 少 #%，但洪峰高 #%。	イベント A の雨量はイベント B より #% 少ないが、ピークは #% 高い。
+Hujan kejadian A lebih sedikit #% daripada kejadian C, tetapi puncaknya lebih tinggi #%.	Event A had #% less rain than event C, but a #% higher peak.	事件 A 的降雨比事件 C 少 #%，但洪峰高 #%。	イベント A の雨量はイベント C より #% 少ないが、ピークは #% 高い。
+Hujan kejadian A lebih sedikit #% daripada kejadian D, tetapi puncaknya lebih tinggi #%.	Event A had #% less rain than event D, but a #% higher peak.	事件 A 的降雨比事件 D 少 #%，但洪峰高 #%。	イベント A の雨量はイベント D より #% 少ないが、ピークは #% 高い。
+Kejadian B	Event B	事件 B	イベント B
+Hapus kejadian B	Delete event B	删除事件 B	イベント B を削除
+Kejadian B: # jam tanpa data hujan, dianggap 0.	Event B: # hours without rainfall data, taken as 0.	事件 B：# 小时无降雨数据，按 0 处理。	イベント B：雨量データのない # 時間を 0 としました。
+Debit puncak kejadian B: # m³/s.	Peak discharge of event B: # m³/s.	事件 B 的洪峰流量：# m³/s。	イベント B のピーク流量：# m³/s。
+Debit puncak terbesar terjadi pada kejadian B: # m³/s.	The highest peak discharge is in event B: # m³/s.	最大洪峰流量出现在事件 B：# m³/s。	最大のピーク流量はイベント B：# m³/s。
+Hujan kejadian B lebih sedikit #% daripada kejadian A, tetapi puncaknya lebih tinggi #%.	Event B had #% less rain than event A, but a #% higher peak.	事件 B 的降雨比事件 A 少 #%，但洪峰高 #%。	イベント B の雨量はイベント A より #% 少ないが、ピークは #% 高い。
+Hujan kejadian B lebih sedikit #% daripada kejadian C, tetapi puncaknya lebih tinggi #%.	Event B had #% less rain than event C, but a #% higher peak.	事件 B 的降雨比事件 C 少 #%，但洪峰高 #%。	イベント B の雨量はイベント C より #% 少ないが、ピークは #% 高い。
+Hujan kejadian B lebih sedikit #% daripada kejadian D, tetapi puncaknya lebih tinggi #%.	Event B had #% less rain than event D, but a #% higher peak.	事件 B 的降雨比事件 D 少 #%，但洪峰高 #%。	イベント B の雨量はイベント D より #% 少ないが、ピークは #% 高い。
+Kejadian C	Event C	事件 C	イベント C
+Hapus kejadian C	Delete event C	删除事件 C	イベント C を削除
+Kejadian C: # jam tanpa data hujan, dianggap 0.	Event C: # hours without rainfall data, taken as 0.	事件 C：# 小时无降雨数据，按 0 处理。	イベント C：雨量データのない # 時間を 0 としました。
+Debit puncak kejadian C: # m³/s.	Peak discharge of event C: # m³/s.	事件 C 的洪峰流量：# m³/s。	イベント C のピーク流量：# m³/s。
+Debit puncak terbesar terjadi pada kejadian C: # m³/s.	The highest peak discharge is in event C: # m³/s.	最大洪峰流量出现在事件 C：# m³/s。	最大のピーク流量はイベント C：# m³/s。
+Hujan kejadian C lebih sedikit #% daripada kejadian A, tetapi puncaknya lebih tinggi #%.	Event C had #% less rain than event A, but a #% higher peak.	事件 C 的降雨比事件 A 少 #%，但洪峰高 #%。	イベント C の雨量はイベント A より #% 少ないが、ピークは #% 高い。
+Hujan kejadian C lebih sedikit #% daripada kejadian B, tetapi puncaknya lebih tinggi #%.	Event C had #% less rain than event B, but a #% higher peak.	事件 C 的降雨比事件 B 少 #%，但洪峰高 #%。	イベント C の雨量はイベント B より #% 少ないが、ピークは #% 高い。
+Hujan kejadian C lebih sedikit #% daripada kejadian D, tetapi puncaknya lebih tinggi #%.	Event C had #% less rain than event D, but a #% higher peak.	事件 C 的降雨比事件 D 少 #%，但洪峰高 #%。	イベント C の雨量はイベント D より #% 少ないが、ピークは #% 高い。
+Kejadian D	Event D	事件 D	イベント D
+Hapus kejadian D	Delete event D	删除事件 D	イベント D を削除
+Kejadian D: # jam tanpa data hujan, dianggap 0.	Event D: # hours without rainfall data, taken as 0.	事件 D：# 小时无降雨数据，按 0 处理。	イベント D：雨量データのない # 時間を 0 としました。
+Debit puncak kejadian D: # m³/s.	Peak discharge of event D: # m³/s.	事件 D 的洪峰流量：# m³/s。	イベント D のピーク流量：# m³/s。
+Debit puncak terbesar terjadi pada kejadian D: # m³/s.	The highest peak discharge is in event D: # m³/s.	最大洪峰流量出现在事件 D：# m³/s。	最大のピーク流量はイベント D：# m³/s。
+Hujan kejadian D lebih sedikit #% daripada kejadian A, tetapi puncaknya lebih tinggi #%.	Event D had #% less rain than event A, but a #% higher peak.	事件 D 的降雨比事件 A 少 #%，但洪峰高 #%。	イベント D の雨量はイベント A より #% 少ないが、ピークは #% 高い。
+Hujan kejadian D lebih sedikit #% daripada kejadian B, tetapi puncaknya lebih tinggi #%.	Event D had #% less rain than event B, but a #% higher peak.	事件 D 的降雨比事件 B 少 #%，但洪峰高 #%。	イベント D の雨量はイベント B より #% 少ないが、ピークは #% 高い。
+Hujan kejadian D lebih sedikit #% daripada kejadian C, tetapi puncaknya lebih tinggi #%.	Event D had #% less rain than event C, but a #% higher peak.	事件 D 的降雨比事件 C 少 #%，但洪峰高 #%。	イベント D の雨量はイベント C より #% 少ないが、ピークは #% 高い。
+Hidrografnya berpuncak dua karena hujannya turun dalam beberapa kelompok.	Its hydrograph has two peaks because the rain fell in several bursts.	由于降雨分几段发生，其过程线有两个峰。	雨が何回かに分かれて降ったため、ハイドログラフのピークは2 つあります。
+Hidrografnya berpuncak tiga karena hujannya turun dalam beberapa kelompok.	Its hydrograph has three peaks because the rain fell in several bursts.	由于降雨分几段发生，其过程线有三个峰。	雨が何回かに分かれて降ったため、ハイドログラフのピークは3 つあります。
+Hidrografnya berpuncak empat karena hujannya turun dalam beberapa kelompok.	Its hydrograph has four peaks because the rain fell in several bursts.	由于降雨分几段发生，其过程线有四个峰。	雨が何回かに分かれて降ったため、ハイドログラフのピークは4 つあります。
+Hidrografnya berpuncak banyak karena hujannya turun dalam beberapa kelompok.	Its hydrograph has many peaks because the rain fell in several bursts.	由于降雨分几段发生，其过程线有多个峰。	雨が何回かに分かれて降ったため、ハイドログラフのピークは多数あります。
+NRCS NEH-630 bab # dan #; Huffman dkk. (#), IMERG V07. Hujan IMERG per jam di Indonesia berkorelasi rendah dengan pos hujan (#–#; Ramadhan dkk., #), jadi jam puncaknya adalah perkiraan.	NRCS NEH-630 chapters # and #; Huffman et al. (#), IMERG V07. Hourly IMERG rainfall in Indonesia correlates poorly with rain gauges (#–#; Ramadhan et al., #), so the time of peak is an estimate.	NRCS NEH-630 第 # 和 # 章；Huffman 等 (#)，IMERG V07。印度尼西亚的 IMERG 逐时降雨与雨量站相关性较低（#–#；Ramadhan 等，#），因此峰现时间为估计值。	NRCS NEH-630 第 #・# 章；Huffman ほか (#)、IMERG V07。インドネシアの IMERG 時間雨量は雨量計との相関が低いため（#–#；Ramadhan ほか、#）、ピーク時刻は推定値です。
+debit puncak	peak discharge	洪峰流量	ピーク流量
+Debit puncak	Peak discharge	洪峰流量	ピーク流量
+Tanggal	Date	日期	日付
+Banjir kejadian nyata menghitung hidrograf dari hujan per jam yang benar-benar terjadi.	Observed flood events computes hydrographs from hourly rainfall that actually occurred.	“实际洪水事件”根据实际发生的逐时降雨计算过程线。	「実際の洪水イベント」は実際に降った時間雨量からハイドログラフを計算します。
+Ambil ulang hujan	Fetch rainfall again	重新获取降雨	雨量を再取得
+Hapus semua kejadian	Delete all events	删除所有事件	すべてのイベントを削除
+Hujan sudah diambil ulang.	The rainfall has been fetched again.	降雨已重新获取。	雨量を再取得しました。
+Hujan yang lama tetap dipakai.	The previous rainfall is still used.	仍使用之前的降雨。	以前の雨量をそのまま使います。

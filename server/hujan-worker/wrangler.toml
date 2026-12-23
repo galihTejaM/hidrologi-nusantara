@@ -1,0 +1,19 @@
+name = "hujan-hidrologi"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+FIREBASE_PROJECT_ID = "aplikasi-hidrologi"
+# IMERG V07 Final berakhir 30 September 2025 (pengumuman NASA). Bila V08 terbit: ganti nama produk dan batas ini, aplikasi tidak perlu diubah.
+PRODUK_FINAL = "GPM_3IMERGHH_07_precipitation"
+PRODUK_LATE = "GPM_3IMERGHHL_07_precipitation"
+AKHIR_FINAL = "2025-10-01T00:00:00Z"
+# Batas permintaan per akun per hari (1 permintaan = paling banyak 10 titik)
+KUOTA_HARIAN = "40"
+
+# KV yang sama dengan Asisten AI (awalan kunci "hujan:"); id diisi workflow
+[[kv_namespaces]]
+binding = "KUOTA"
+id = "GANTI_DENGAN_ID_KV"
+
+# Rahasia EARTHDATA_TOKEN dipasang workflow .github/workflows/hujan-worker.yml, tidak ditulis di sini.

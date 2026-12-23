@@ -39,6 +39,7 @@ const TINGKAT={
 ]},
 4:{nama:'Penuh',kapan:'bulanan, atau sebelum desain penting',isi:[
  {n:'cek_kode --keamanan',p:'audit/cek_kode.js',a:['--keamanan'],k:'Keamanan',parah:'Tinggi'},
+ {n:'uji_hujan_server',p:'uji/uji_hujan_server.mjs',k:'Keamanan',parah:'Tinggi'},
  {n:'uji_asisten_server',p:'uji/uji_asisten_server.mjs',k:'Keamanan',parah:'Tinggi',perlu:'worker'},
  ...uji('Keamanan','Kritis',['uji_aturan_keamanan','uji_aturan_bersama','uji_keamanan_login'],{perlu:'emulator'}),
  ...uji('Akun dan cloud','Tinggi',['uji_ruang','uji_blokir','uji_foto_publik'],{perlu:'emulator'}),

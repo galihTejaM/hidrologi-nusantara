@@ -15,8 +15,8 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  console.log('1. Kotak saran ganda dihapus');
  const k41=await kartu('4.1');cek('4.1: kalimat tren tanpa Mann-Kendall dan tanpa kotak kuning',k41&&!/Mann-Kendall/.test(k41.t)&&k41.w===0&&/tren Sen/.test(k41.t),k41&&k41.t.slice(0,300));
  const k45=await kartu('4.3');cek('4.3 Uji kecocokan: tanpa kotak "terbaik"',k45&&!k45.k.some(s=>/terbaik/.test(s)),k45&&k45.k);
- const k46=await kartu('6.10');cek('6.10 K-S: tanpa kotak "DMax terkecil" dan tanpa "hampir semua distribusi lolos"',k46&&!/DMax terkecil/.test(k46.t)&&!/hampir semua distribusi lolos/.test(k46.t));
- const k47=k46;cek('6.10 (MLE): kalimat "κ sulit ditaksir" tidak diulang',k47&&/MLE/.test(k47.t)&&!/κ sulit ditaksir/.test(k47.t));
+ const k46=await kartu('6.11');cek('6.11 K-S: tanpa kotak "DMax terkecil" dan tanpa "hampir semua distribusi lolos"',k46&&!/DMax terkecil/.test(k46.t)&&!/hampir semua distribusi lolos/.test(k46.t));
+ const k47=k46;cek('6.11 (MLE): kalimat "κ sulit ditaksir" tidak diulang',k47&&/MLE/.test(k47.t)&&!/κ sulit ditaksir/.test(k47.t));
 
  console.log('2. Status 4.3 hanya dari uji pedoman');
  const u=await pg.evaluate(()=>{const U=udTests(R.am,R.years),P=U.rows.filter(r=>r.pd);return{np:P.length,nm:P.map(r=>r.u.split(':')[0]),ok:U.ok,ok2:P.every(r=>r.ok)}});
