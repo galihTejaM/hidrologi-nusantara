@@ -241,6 +241,7 @@ function readmeHtml(){const tb=(h,rows)=>`<div class="sc"><table><tr>${h.map(x=>
  <li>Green, W.H. dan Ampt, G.A. (1911). Studies on soil physics. <i>Journal of Agricultural Science</i>, 4(1), 1–24.</li>
  <li>Rawls, W.J., Brakensiek, D.L., dan Miller, N. (1983). Green-Ampt infiltration parameters from soils data. <i>Journal of Hydraulic Engineering</i>, 109(1), 62–70.</li>
  <li>Creager, W.P., Justin, J.D., dan Hinds, J. (1945). <i>Engineering for Dams</i>. Wiley.</li>
+ <li>Dalrymple, T., dan Benson, M.A. (1960). <i>Flood-frequency analyses</i>. USGS Water-Supply Paper 1543-A.</li>
  <li>Allen, R.G. dkk. (1998). <i>Crop Evapotranspiration, FAO Irrigation and Drainage Paper 56</i>. FAO.</li>
  <li>Huffman, G.J. dkk. (2019). <i>GPM IMERG Final Precipitation L3 1 day 0.1° × 0.1° V06</i>. NASA GES DISC.</li>
  <li>Hydrognomon, kode sumber proyek thelma (stat2.pas dan prob.pas), sebagai acuan rumus distribusi dan uji kecocokan.</li></ul>`)+
