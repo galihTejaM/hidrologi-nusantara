@@ -790,3 +790,9 @@ details.rin{margin-top:10px}details.rin ul{margin:0;padding-left:18px}details.ri
 /* tombol dan nomor bertulisan putih di atas biru muda tema gelap: tulisan digelapkan agar kontras ≥ 4,5:1 */
 :root[data-theme="dark"] :is(.btn.pri,.dn,.tbb.pri,.tbs.pri){color:#0d1420}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.btn.pri,.dn,.tbb.pri,.tbs.pri){color:#0d1420}}
+
+/* kemajuan pembuatan Excel: ikon berputar, tahap, persentase, garis isi */
+.mjbox{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:12px 0}.mjt{flex:1;min-width:0;font-size:14px;color:var(--tx)}.mjp{font-variant-numeric:tabular-nums}.mjbox .sm{flex:0 0 100%}
+.mjsp{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--bd);border-top-color:var(--c1);animation:mjputar 1s linear infinite;will-change:transform}
+.mjbar{flex:0 0 100%;height:8px;border-radius:4px;background:var(--bd);overflow:hidden}.mjbar i{display:block;height:100%;width:0;border-radius:4px;background:var(--c1);transition:width .3s}
+@keyframes mjputar{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.mjsp{animation-duration:2.4s}.mjbar i{transition:none}}

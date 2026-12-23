@@ -57,7 +57,11 @@ function gantiZip(buf,ganti){const u=new Uint8Array(buf),d=new DataView(u.buffer
 
 // ---------- tulis buku kerja beserta grafiknya ----------
 // grafik: [{lembar, kolom (0 = A), baris, lebar, tinggi (px), ...isi xmlGrafik}]
-async function tulis(wb,grafik){const L=wb.worksheets.filter(w=>grafik.some(g=>g.lembar===w.name));
+// ExcelJS menulis semua lembar sekaligus dan membuat layar diam beberapa detik di HP; di sini lembar ditulis satu per satu dengan jeda.
+function perLembar(wb,maju){const x=wb.xlsx,asli=x.addWorksheets;x.addWorksheets=async function(zip,model){const L=model.worksheets,B=L.map(w=>w.rows.reduce((a,r)=>a+r.cells.length,1)),tot=B.reduce((a,b)=>a+b,0);let n=0;
+  for(const[i,w]of L.entries()){maju('tulis',n/tot);await new Promise(r=>setTimeout(r,20));await asli.call(x,zip,Object.assign({},model,{worksheets:[w]}));n+=B[i]}
+  const z=zip.zip,buat=z.generateAsync;maju('padat',0);z.generateAsync=o=>buat.call(z,o,m=>maju('padat',m.percent/100))}}
+async function tulis(wb,grafik,maju){if(maju)perLembar(wb,maju);const L=wb.worksheets.filter(w=>grafik.some(g=>g.lembar===w.name));
  if(!L.length)return new Uint8Array(await wb.xlsx.writeBuffer());
  BACA=ref=>{const m=/^'(.+)'!(.+)$/.exec(ref),w=m&&wb.getWorksheet(m[1]),v=w&&w.getCell(m[2].replace(/\$/g,'')).value;return v==null?'':String(v.formula?v.result||'':v)};
  ISI=ref=>{const m=/^'(.+)'!\$?([A-Z]+)\$?(\d+):\$?[A-Z]+\$?(\d+)$/.exec(ref),w=m&&wb.getWorksheet(m[1]),h=[];if(w)for(let r=+m[3];r<=+m[4];r++){const c=w.getCell(m[2]+r);h.push(c.formula?c.result:c.value)}return h};

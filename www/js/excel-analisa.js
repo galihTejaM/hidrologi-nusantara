@@ -677,8 +677,15 @@ function namaBerkas(D){const t=new Date(),p=n=>String(n).padStart(2,'0'),tg=`${t
  const nm=String(D.nama||'Pekerjaan').replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim().slice(0,60)||'Pekerjaan';return `excel_analisa-Hidrologi_${nm}_${tg}.xlsx`}
 
 let muat=null;const lib=()=>muat||(muat=new Promise((ok,no)=>{if(root.ExcelJS)return ok(root.ExcelJS);const s=document.createElement('script');s.src='lib/exceljs.min.js';s.onload=()=>root.ExcelJS?ok(root.ExcelJS):no(new Error('pustaka Excel tidak terbaca'));s.onerror=()=>{muat=null;no(new Error('pustaka Excel gagal dimuat'))};document.head.append(s)}));
-// lapor(0..1) = kemajuan uji. Berkas yang tidak lolos tidak diserahkan ke simpan().
-async function ekspor(simpan,lapor){const D=data(),X=await lib(),wb=build(X,D),uji=await ujiExcel(wb,lapor);if(!uji.lolos)return{nama:null,uji};
- const buf=await root.HidroGrafikExcel.tulis(wb,wb.grafik);await simpan(namaBerkas(D),new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));return{nama:namaBerkas(D),uji}}
+// lapor(tahap, 0..1): tahap 'susun', 'hitung', 'tulis', 'padat'; bagian tiap tahap menurut waktu terukur di HP lambat (CPU 6x).
+// Berkas yang tidak lolos uji tidak diserahkan ke simpan().
+const TAHAP={susun:[0,.2],hitung:[.2,.55],tulis:[.55,.8],padat:[.8,1]};
+async function ekspor(simpan,lapor){const maju=(t,x)=>{if(lapor)lapor(t,TAHAP[t][0]+(TAHAP[t][1]-TAHAP[t][0])*x)},jeda=()=>new Promise(r=>setTimeout(r,30));
+ maju('susun',0);const X=await lib();await jeda();
+ // uji statistik lanjutan dan uji hujan wilayah dihitung di sini bila kartunya belum pernah dibuka: bagian terlama di HP, jadi bertahap
+ const SL=root.HidroSL,HW=root.HidroHW;if(SL&&!SL.get()){SL.hitungBertahap(()=>SL.amati());for(let x;(x=SL.kemajuan())!=null;){maju('susun',x*.6);await jeda()}}
+ maju('susun',.6);await jeda();if(HW)HW.siap();maju('susun',.85);await jeda();const D=data();const wb=build(X,D);maju('hitung',0);await jeda();
+ const uji=await ujiExcel(wb,x=>maju('hitung',x));if(!uji.lolos)return{nama:null,uji};
+ const buf=await root.HidroGrafikExcel.tulis(wb,wb.grafik,maju);await simpan(namaBerkas(D),new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));return{nama:namaBerkas(D),uji}}
 const api={data,build,ujiExcel,namaBerkas,ekspor,MET,POLA};root.HidroExcel=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

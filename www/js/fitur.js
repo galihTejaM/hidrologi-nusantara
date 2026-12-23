@@ -42,7 +42,8 @@ window.HidroFitur={
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
  baru:[{id:'2026-12-23q',items:[
-   {i:'chart',t:'Excel diuji sebelum diunduh',p:'Semua rumus dihitung dan dicocokkan dengan aplikasi; bila tidak cocok, berkas ditahan.'}]},
+   {i:'chart',t:'Excel diuji sebelum diunduh',p:'Semua rumus dihitung dan dicocokkan dengan aplikasi; bila tidak cocok, berkas ditahan.'},
+   {i:'chart',t:'Kemajuan pembuatan Excel',p:'Ikon proses, tahap, dan persentase tampil selama Excel dibuat.'}]},
   {id:'2026-12-23p',items:[
    {i:'chart',t:'Excel berumus dengan grafik',p:'Grafik, legenda, dan judulnya mengikuti isi sel; isian utama ada di lembar pertama, Datum.'}]},
   {id:'2026-12-23o',items:[
