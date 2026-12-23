@@ -35,7 +35,7 @@ function legenda(it){const t=tema();if(t==='hujan')return it;const i=it.findInde
  if((t==='soil'||t==='lc')&&ada(t)&&!PG.hide[t]){const a=kelas(t),maks=14,s=a.slice(maks-1);if(a.length>maks)a.splice(maks-1,a.length,{c:'#ffffff',n:'Kelas lain',a:s.reduce((p,q)=>p+q.a,0),p:s.reduce((p,q)=>p+q.p,0)});it.unshift({k:'u',y:t,t:t==='soil'?'Jenis tanah (kelompok hidrologi)':'Tutupan lahan',L:a})}return it}
 function data(){if(tema()!=='dem'||!ada('dem'))return null;const s=PG.dem.st,m=v=>f(v,0)+' m';return[['Elevasi terendah',m(s?s.mn:PG.dem.zmn)],['Elevasi tertinggi',m(s?s.mx:PG.dem.zmx)]].concat(s?[['Elevasi rata-rata',m(s.mean)]]:[])}
 // sumber lapisan tanah dan lahan yang sedang tampil; lapisan otomatis wajib menyebut lisensinya
-const sumber=()=>['soil','lc'].filter(k=>PG[k]&&!PG.hide[k]).map(k=>{const L=PG[k],m=L.meta;return plTr(TEMA[k].t)+': '+(m&&m.sumber?m.sumber+(m.lisensi?' ('+plTr(m.lisensi)+')':''):L.file)+(m&&m.atribusi?' · '+m.atribusi:'')});
+const sumber=()=>['soil','lc'].filter(k=>PG[k]&&!PG.hide[k]).map(k=>{const L=PG[k],m=L.meta;return plTr(TEMA[k].t)+': '+(m&&m.sumber?m.sumber+(m.lisensi?' ('+plTr(m.lisensi)+')':''):L.file)+(m&&m.atribusi?' · '+m.atribusi:'')}).concat(HidroPetaLahan.relief()&&!/relief/.test(PG.plBase&&PG.plBase.a||'')?[plTr('Bayangan relief: Terrain Tiles (Mapzen, NASA SRTM, dan lainnya)')]:[]);
 const hujanTampil=()=>tema()==='hujan'||['gpm','pts','thi','iso'].some(k=>!PG.hide[k]);
 // keterangan gambar peta di laporan
 const takarir=biasa=>tema()==='hujan'?biasa:TEMA[tema()].j+' DAS';
@@ -48,10 +48,11 @@ const geser=(k,t)=>`<div class="lyrop"${PG.hide[k]?' hidden':''}><input type="ra
 function atur(el){const k=el.dataset.plop,v=Math.min(100,Math.max(0,+el.value||0))/100;if(k==='dem')PG.demAlpha=v;else OP[k]=v;if(el.nextElementSibling)el.nextElementSibling.textContent=persen(k)+'%';
  document.querySelectorAll(`#plsvg [data-op="${k}"]`).forEach(e=>e.setAttribute('opacity',nilai(k,e.dataset.garis)))}
 // legenda dan peta tab 3 disusun ulang sekali saat penggeser dilepas
-function selesai(k){const s=document.getElementById('plstat');if(s&&PG.plC&&PG.plG){s.innerHTML=hurufAman(plStatic(PG.plC,PG.plG));plDyn()}
+function segarkan(){const s=document.getElementById('plstat');if(s&&PG.plC&&PG.plG){s.innerHTML=hurufAman(plStatic(PG.plC,PG.plG));plDyn()}}
+function selesai(k){segarkan();
  if(k==='dem'){const d=document.getElementById('dema');if(d){d.value=PG.demAlpha;const l=document.querySelector('label[for="dema"]');if(l)l.textContent=`Opacity DEM di peta: ${persen('dem')}%`}lfInit()}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pltema]'),s=b&&document.getElementById('pltema');if(!s||s.value===b.dataset.pltema)return;
  s.value=b.dataset.pltema;s.dispatchEvent(new Event('change',{bubbles:true}));const n=document.querySelector(`[data-pltema="${s.value}"]`);if(n)n.focus({preventScroll:true})});
 document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.plop)atur(e.target)});
 document.addEventListener('change',e=>{const el=e.target;if(el.id==='pltema'){pilih(el.value);pgRender()}else if(el.dataset&&el.dataset.plop){atur(el);selesai(el.dataset.plop)}});
-return{tema,siap,nama:()=>TEMA[tema()].t,awalan:()=>TEMA[tema()].j,berkas:()=>TEMA[tema()].b,op:nilai,atr,bungkus,subjudul,legenda,data,sumber,hujanTampil,takarir,opsi,kurang,geser}})();
+return{tema,siap,nama:()=>TEMA[tema()].t,awalan:()=>TEMA[tema()].j,berkas:()=>TEMA[tema()].b,op:nilai,atr,bungkus,subjudul,legenda,data,sumber,hujanTampil,takarir,opsi,kurang,geser,segarkan}})();

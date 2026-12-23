@@ -36,6 +36,8 @@ async function kisi(bb,nx,ny){let z=Math.min(13,Math.max(1,Math.ceil(Math.log2(n
  const o=new Float32Array(nx*ny);for(let j=0;j<ny;j++){const lat=bb[3]-(j+.5)/ny*(bb[3]-bb[1]),py=yU(lat,z)*256-.5,q=Math.floor(py),v=py-q;for(let i=0;i<nx;i++){const px=xU(bb[0]+(i+.5)/nx*(bb[2]-bb[0]),z)*256-.5,p=Math.floor(px),u=px-p;
   o[j*nx+i]=(titik(p,q)*(1-u)+titik(p+1,q)*u)*(1-v)+(titik(p,q+1)*(1-u)+titik(p+1,q+1)*u)*v}}return o}
 const kmBujur=lat=>111320*Math.cos(lat*rad);
+// bayangan relief 0–1 untuk bingkai bb, dipakai juga oleh peta-lahan.js
+const reliefKisi=(z,bb,nx,ny)=>bayangan(z,nx,ny,(bb[2]-bb[0])*kmBujur((bb[1]+bb[3])/2)/nx,(bb[3]-bb[1])*110574/ny,2),relief=async(bb,nx,ny)=>reliefKisi(await kisi(bb,nx,ny),bb,nx,ny);
 // di luar batas DAS: abu-abu, putih, atau tetap berwarna
 function luarDas(d,m,luar){if(luar==='warna')return;for(let i=0;i<d.length;i+=4){const a=m[i+3]/255;if(a>.99)continue;const y=.299*d[i]+.587*d[i+1]+.114*d[i+2],v=luar==='putih'?255-(255-y)*.12:150+y*.38;for(let k=0;k<3;k++)d[i+k]=d[i+k]*a+v*(1-a)}}
 const SIMPAN=new Map();
@@ -46,8 +48,8 @@ async function buat({bb,w,h,jenis,luar,cincin}){// k = perkecilan ukuran permint
  const url=(l,f,k=1)=>WMS+`&layers=${l}&bbox=${bb.map(v=>v.toFixed(6)).join(',')}&width=${Math.round(w*k)}&height=${Math.round(h*k)}&format=image/${f}`;
  const rw=Math.min(w,900),rh=Math.max(2,Math.round(h*rw/w)),rel=kisi(bb,rw,rh);
  const [zk,ci,ga]=await Promise.all([jenis==='relief'?rel:rel.catch(()=>null),jenis==='satelit'?gambar(url('s2cloudless-2024','jpeg')):jenis==='jalan'?gambar(url('osm','png',.65)):null,jenis==='satelit'?gambar(url('hydrography,streets','png')+'&transparent=true').catch(()=>null):null]);
- const C=kanvas(w,h),g=C.getContext('2d',{willReadFrequently:true}),lat=(bb[1]+bb[3])/2;let zmn=NaN,zmx=NaN,S=null;
- if(zk){const sh=bayangan(zk,rw,rh,(bb[2]-bb[0])*kmBujur(lat)/rw,(bb[3]-bb[1])*110574/rh,2),r=kanvas(rw,rh),q=r.getContext('2d'),I=q.createImageData(rw,rh),d=I.data;
+ const C=kanvas(w,h),g=C.getContext('2d',{willReadFrequently:true});let zmn=NaN,zmx=NaN,S=null;
+ if(zk){const sh=reliefKisi(zk,bb,rw,rh),r=kanvas(rw,rh),q=r.getContext('2d'),I=q.createImageData(rw,rh),d=I.data;
   if(jenis==='relief'){const u=Array.from(zk).filter((v,i)=>i%7===0).sort((a,b)=>a-b);zmn=Math.max(0,u[Math.floor(u.length*.01)]);zmx=Math.max(zmn+10,u[Math.floor(u.length*.99)])}
   for(let i=0;i<rw*rh;i++){const s=sh[i];if(jenis==='relief'){const c=zk[i]<=0?[150,180,205]:warna((zk[i]-zmn)/(zmx-zmn)),m=.45+.75*s;for(let j=0;j<3;j++)d[4*i+j]=c[j]*m}else d[4*i]=d[4*i+1]=d[4*i+2]=s*255;d[4*i+3]=255}
   q.putImageData(I,0,0);g.imageSmoothingQuality='high';g.drawImage(r,0,0,w,h);if(jenis!=='relief')S=g.getImageData(0,0,w,h).data}
@@ -74,5 +76,5 @@ function keLeaflet(L,m,jenis,gagal){const pane=(n,z,css)=>{const p=m.getPane(n)|
 // bidang di luar batas DAS: dunia dikurangi semua sub-DAS (aturan ganjil-genap)
 function tirai(L,m,cincin,luar){if(luar==='warna'||!cincin.length)return;const p=m.getPane('hntirai')||m.createPane('hntirai');p.style.zIndex=350;p.style.pointerEvents='none';
  L.polygon([[[-85,-180],[85,-180],[85,180],[-85,180]],...cincin.map(r=>r.map(v=>[v[1],v[0]]))],{pane:'hntirai',stroke:false,fillColor:luar==='putih'?'#fff':'#b4b8be',fillOpacity:luar==='putih'?.85:.72,interactive:false}).addTo(m)}
-window.HidroPetaDasar={JENIS,LUAR,WARNA,susun,bayangan,tinggi,keLeaflet,tirai};
+window.HidroPetaDasar={JENIS,LUAR,WARNA,susun,bayangan,relief,gambar,tinggi,keLeaflet,tirai};
 })();
