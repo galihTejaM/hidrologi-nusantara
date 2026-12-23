@@ -50,6 +50,7 @@ const PAGAR=[
  'uji_excel_grafik',       // Excel berumus: lembar Datum pertama, tautan daftar isi, grafik asli berisi acuan sel dan tidak menutupi tabel, PMF, tanpa hujan harian
  'uji_excel_hitung',       // penghitung rumus Excel vs SciPy, uji sebelum terbit untuk enam pilihan metode, berkas ditahan bila rumus rusak, 4 bahasa
  'uji_narasi',             // narasi AI laporan: angka/rujukan karangan ditolak, data pribadi tidak dikirim, tabel dan Qp tetap, simpan-pulihkan, HP 360 px, 4 bahasa
+ 'uji_laporan_kala_ulang', // laporan 11.2: tabel kehilangan hujan dan HEC-HMS memakai kala ulang pilihan, juga saat gambar lambat atau sesudah artikel 11.1
  'uji_versi_capacitor',    // core, android, cli satu versi dan tidak di bawah versi yang menutup CVE-2026-103922
 ];
 const MIME={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.mjs':'application/javascript; charset=utf-8',
