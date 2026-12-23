@@ -10,6 +10,8 @@
 'Peta hujan, elevasi, jenis tanah, dan tutupan lahan dipilih langsung di atas gambar peta.':['Choose the rainfall, elevation, soil type or land cover map right above the map.','可直接在地图上方选择降雨、高程、土壤类型或土地覆盖图。','降雨・標高・土壌種別・土地被覆の地図を、地図のすぐ上で選べます。'],
 'Teks lebih mudah dibaca':['Text is easier to read','文字更易阅读','文字が読みやすく'],
 'Warna tulisan peringatan dan tombol lebih jelas di tema cerah dan gelap.':['Warning text and button colours are clearer in light and dark themes.','浅色和深色主题下，警告文字和按钮颜色更清晰。','ライト・ダーク両テーマで警告文字とボタンの色が見やすくなりました。'],
+'Excel berumus dengan grafik':['Excel with formulas and charts','带公式和图表的 Excel','数式とグラフ付き Excel'],
+'Grafik, legenda, dan judulnya mengikuti isi sel; isian utama ada di lembar pertama, Datum.':['Charts, legends, and titles follow the cells; the main inputs are on the first sheet, Datum.','图表、图例和标题随单元格更新；主要输入在第一张工作表 Datum。','グラフ・凡例・タイトルはセルに連動し、主な入力は最初のシート Datum にあります。'],
 'Terjemahan lebih lengkap':['More complete translations','翻译更完整','翻訳を拡充'],
 'Contoh isian, nama sumbu grafik, dan Readme sudah tersedia dalam English, Mandarin, dan Jepang.':['Input examples, chart axis names and the Readme are now available in English, Chinese and Japanese.','输入示例、图表坐标轴名称和 Readme 现已提供英文、中文和日文。','入力例、グラフの軸名、Readme が英語・中国語・日本語で利用できます。'],
 'Daftar cek analisa lebih lengkap':['More complete analysis checklist','更完整的分析检查清单','解析チェックリストを拡充'],
