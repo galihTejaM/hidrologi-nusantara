@@ -14,8 +14,8 @@ FIREBASE_PROJECT_ID = "aplikasi-hidrologi"
 # Boleh berupa urutan dipisah koma: dicoba dari kiri; bila gagal/saldo habis pindah ke berikutnya.
 # Selama HOSTLINKU_API_KEY belum diisi, hostlinku dilewati (server tetap memakai Gemini seperti sebelumnya).
 PENYEDIA = "hostlinku,gemini,workers-ai"
-# Urutan untuk narasi laporan (POST /narasi): Gemini gratis dulu, lalu DeepSeek (HostLinku), lalu Gemma.
-PENYEDIA_NARASI = "gemini,hostlinku,workers-ai"
+# Urutan untuk narasi laporan (POST /narasi), dari perbandingan naskah Way Apu 24 Des 2026: DeepSeek (HostLinku, memakai saldo), Gemini gratis, Gemma.
+PENYEDIA_NARASI = "hostlinku,gemini,workers-ai"
 # HostLinku (format OpenAI). Ganti di sini bila reseller mengubah alamat atau nama model.
 HOSTLINKU_BASE_URL = "https://api.hostlinku.com/v1"
 MODEL_HOSTLINKU = "deepseek-v4-1-flash-hyper"

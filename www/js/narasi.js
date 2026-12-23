@@ -18,10 +18,10 @@ const acara=()=>typeof kvGetEv==='function'?kvGetEv('kv1'):null;
 const coba=fn=>{try{return fn()}catch(e){console.warn('narasi',e);return null}};
 
 function fakta(){const F=[],bab=['pendahuluan'],pus=new Set(['huff19','sni2415','chow']),L=LAST,met=($i('iM')||{}).value;
- // k kunci penanda, l arti, v nilai (angka) atau teks, d desimal, u satuan; nilai yang tidak ada dilewati
- const A=(k,l,v,d,u)=>{if(typeof v==='number'){if(!isFinite(v))return;v=n(v,d)}if(v==null||v==='')return;F.push({k,l,v,u:u||''})},K=(l,v)=>F.push({l,v}),R_=(...x)=>x.forEach(k=>pus.add(k));
+ // k kunci penanda, l arti, v nilai (angka) atau teks, d desimal, u satuan, b benda yang dihitung; nilai yang tidak ada dilewati
+ const A=(k,l,v,d,u,b)=>{if(typeof v==='number'){if(!isFinite(v))return;v=n(v,d)}if(v==null||v==='')return;F.push({k,l,v,u:u||'',...(b?{b}:{})})},K=(l,v)=>F.push({l,v}),R_=(...x)=>x.forEach(k=>pus.add(k));
  const nst=GSALL.filter(s=>!BC.off[s.name]).length,koreksi=!!(CF&&!CF.err&&nst);
- coba(()=>{A('tahun_awal','tahun pertama data hujan',String(YR[0]));A('tahun_akhir','tahun terakhir data hujan',String(YR[1]));A('titik_gpm','jumlah titik grid GPM IMERG',GPMALL.length,0);A('stasiun','jumlah stasiun hujan pembanding',nst,0);
+ coba(()=>{A('tahun_awal','tahun pertama data hujan',String(YR[0]));A('tahun_akhir','tahun terakhir data hujan',String(YR[1]));A('titik_gpm','jumlah titik grid GPM IMERG',GPMALL.length,0,'','titik');A('stasiun','jumlah stasiun hujan pembanding',nst,0,'','stasiun');
   const an=Object.values(R.pts||{}).map(p=>p.annual).filter(isFinite),mo=R.monthly||[];if(an.length)A('hujan_tahunan','hujan tahunan rata-rata wilayah',an.reduce((a,b)=>a+b,0)/an.length,0,'mm');
   if(mo.length)K('Bulan terbasah dan terkering',BLN[mo.indexOf(Math.max(...mo))]+' dan '+BLN[mo.indexOf(Math.min(...mo))])});
  if(koreksi)coba(()=>{const v=validity(),on=okCF();bab.push('koreksi');R_('gud','gupta');
@@ -29,7 +29,7 @@ function fakta(){const F=[],bab=['pendahuluan'],pus=new Set(['huff19','sni2415',
   K('Metode koreksi',methLbl());K('Status koreksi',v?v.st:'belum dinilai');K('Data yang dipakai untuk langkah berikutnya',on?'GPM terkoreksi':'GPM asli tanpa koreksi')});
  if(L&&L.A>0)coba(()=>{bab.push('wilayah');R_('thiessen','nrcs04');if((L.tcm||'kir')==='kir')R_('kirpich');
   A('luas','luas DAS',L.A,2,'km²');A('panjang_sungai','panjang sungai utama',L.L,2,'km');A('kemiringan','kemiringan sungai utama',L.S,5,'m/m');A('cn','Curve Number rata-rata DAS kondisi normal',+($i('iCN')||{}).value,1);A('tc','waktu konsentrasi',L.tc,2,'jam');
-  K('Hujan wilayah',typeof AW!=='undefined'&&AW?'dihitung dengan bobot luas pengaruh tiap titik GPM':'rata-rata biasa semua titik GPM, belum berbobot');if(L.sd)A('jumlah_subdas','jumlah sub-DAS pada model hidrograf',L.sd.n,0)});
+  K('Hujan wilayah',typeof AW!=='undefined'&&AW?'dihitung dengan bobot luas pengaruh tiap titik GPM':'rata-rata biasa semua titik GPM, belum berbobot');if(L.sd)A('jumlah_subdas','jumlah sub-DAS pada model hidrograf',L.sd.n,0,'','subdas')});
  if(R.am&&R.am.length>=5)coba(()=>{bab.push('hujan');R_('iacwd','buishand','mann','soewarno','wmo','efron','triat');
   const gb=grubbs(R.years.map((y,i)=>[y,R.am[i]])),U=udTests(R.am,R.years),M=mrData(),pm=pmpFull(R.am);
   A('n_tahun','panjang seri hujan maksimum tahunan',R.am.length,0,'tahun');A('hujan_terbesar','hujan harian terbesar yang tercatat dalam seri',Math.max(...R.am),1,'mm');
@@ -37,7 +37,7 @@ function fakta(){const F=[],bab=['pendahuluan'],pus=new Set(['huff19','sni2415',
   if(U)K('Uji konsistensi, kecenderungan, stasioner, dan persistensi',U.okAll?'semua lolos':'tidak semua lolos; yang tidak lolos: '+U.rows.filter(r=>!r.ok).map(r=>r.u).join(', '));
   A('distribusi','distribusi terpilih untuk hujan rencana',ML[met]||met);
   if(M){const me=M.rows.find(r=>r.k===met);if(me)K('Distribusi terpilih pada uji Smirnov-Kolmogorov dan Chi-kuadrat',(me.uji?'lolos':'tidak lolos')+(me.sy.ok?'; syarat parameter statistik terpenuhi':'; syarat parameter statistik tidak terpenuhi'));
-   if(M.rec.k===met)K('Alasan pemilihan','lolos uji dan paling dekat dengan data (selisih peluang terbesar paling kecil)');else A('distribusi_saran','distribusi lain yang disarankan hasil pemilihan metode',M.rec.nm)}
+   if(M.rec.k===met)K('Alasan pemilihan',M.lv===2?'tidak ada distribusi yang lolos kedua uji; yang terpilih selisih peluang terbesarnya paling kecil':'selisih peluang terbesarnya paling kecil DI ANTARA distribusi yang lolos uji; distribusi yang tidak lolos bisa lebih dekat dengan data');else A('distribusi_saran','distribusi lain yang disarankan hasil pemilihan metode',M.rec.nm)}
   [2,10,25,50,100,1000].forEach(t=>{const i=R.T.indexOf(t);if(i>=0)A('hujan_'+t,`hujan harian rencana kala ulang ${n(t)} tahun`,pq(met,i),1,'mm')});
   if(pm)A('pmp','hujan maksimum boleh jadi (PMP) cara Hershfield',pm.pmp,1,'mm')});
  if(L&&L.uhS)coba(()=>{const Q=qAll(L)||[];if(!Q.length)return;bab.push('banjir');R_('nrcs04','nrcs07','snyder','nata','soemarto');if(document.querySelector('#crbox table'))R_('creager','btb22');
@@ -144,7 +144,7 @@ function baca(s){try{const o=JSON.parse(s||'null');if(!o||typeof o!=='object'||!
   return{v:1,bab,tolak,model:String(o.model||'AI').slice(0,120),penyedia:String(o.penyedia||'').slice(0,20),sig:String(o.sig||''),pakai:o.pakai===0?0:1}}catch(_){return null}}
 
 // ---------- tampilan ----------
-const SEBAB={angka:'angka di luar hasil',rujukan:'rujukan di luar daftar pustaka',tempat:'nama tempat tidak dikenal',penanda:'penanda tidak dikenal',terpotong:'kalimat terpotong'};
+const SEBAB={angka:'angka di luar hasil',rujukan:'rujukan di luar daftar pustaka',tempat:'nama tempat tidak dikenal',penanda:'penanda tidak dikenal',terpotong:'kalimat terpotong',ganda:'nilai yang sama ditulis dua kali'};
 const sebab=a=>a.map(([k,v])=>`<span>${SEBAB[k]||SEBAB.angka}</span>${k==='terpotong'?'':`: <b class="notr">${esc(v)}</b>`}`).join('; ');
 function tandai(k,X){const e=document.querySelector(`#nrbox .nrt[name="nr-${k}"]`),w=e&&e.parentElement.querySelector('.nrw');if(!w)return;const m=new Map(P.tinjau(D.bab[k],{...pemeriksa(X),en:k==='abstract'}).map(x=>[x.join('|'),x])),a=[...m.values()].slice(0,5);
  w.hidden=!a.length;w.innerHTML=a.length?`<span>Periksa lagi:</span> ${sebab(a)}`:''}
