@@ -49,9 +49,9 @@ const U='http://127.0.0.1:8790/index.html';
  cek('tabel semua kala ulang memakai model sub-DAS (sama dengan Qp utama)',d.q2sd===1&&Math.abs(d.q2-d.mS)<1e-6,d);
  cek('inflow waduk memakai model sub-DAS',d.infsd===1&&Math.abs(d.inf-d.mS)<1e-6,d);
  await tab(pg,2);
- const t5=await pg.evaluate(()=>{const o=document.querySelector('#out .sdok');return{ada:!!o,t:o&&o.textContent,k:(()=>{const h=[...document.querySelectorAll('#out h2')].find(h=>/Hidrograf banjir/.test(h.textContent));return h?h.parentElement.querySelector('.k').textContent:''})()}});
+ const t5=await pg.evaluate(()=>{const o=document.querySelector('#out .sdok');return{ada:!!o,t:o&&o.textContent,k:(()=>{const h=[...document.querySelectorAll('#out h2')].find(h=>/Hasil hidrograf/.test(h.textContent));return h?h.parentElement.querySelector('.k').textContent:''})()}});
  cek('tab 5 menyebut model sub-DAS dan pembanding DAS utuh',t5.ada&&/17 sub-DAS/.test(t5.t)&&/Pembanding DAS utuh/.test(t5.t)&&/637/.test(t5.t),t5);
- cek('angka Qp di kartu Hidrograf banjir = model sub-DAS (518,9)',/518,9/.test(t5.k)||/519/.test(t5.k),t5.k);
+ cek('angka Qp di kartu Hasil hidrograf = model sub-DAS (518,9)',/518,9/.test(t5.k)||/519/.test(t5.k),t5.k);
 
  console.log('3. CN per sub-DAS (hujan efektif tidak linier terhadap CN)');
  const c1=await pg.evaluate(async()=>{const R=sbRows();R.forEach((r,i)=>{r.CN=i%2?65:88;r.cnEd=true});calc();await new Promise(r=>setTimeout(r,300));const L=LAST,At=R.reduce((a,r)=>a+r.A,0),cnA=R.reduce((a,r)=>a+r.A*r.CN,0)/At;

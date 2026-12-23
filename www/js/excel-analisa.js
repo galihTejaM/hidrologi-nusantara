@@ -578,7 +578,7 @@ function build(ExcelJS,D){
     set(wc,'A'+(m1+2),'Sapuan masuk: jumlah k berurutan dari 1 dengan p < 0,10',{b:1});set(wc,'B'+(m1+2),`=IF(COUNTIF(F${m0}:F${m1},">=0.1")=0,${K},MATCH(1,INDEX((F${m0}:F${m1}>=0.1)*1,0),0)-1)`,{ok:1,nf:'0'});
     set(wc,'A'+(m1+3),'Jumlah pencilan bawah = MAX(keluar, masuk)',{bold:1});set(wc,'B'+(m1+3),`=MAX(B${m1+1},B${m1+2})`,{ok:1,nf:'0'});set(wc,'F'+(m1+3),'Aplikasi:',{mu:1});set(wc,'G'+(m1+3),M.m,{b:1,nf:'0'});
     set(wc,'A'+(m1+4),'ω_k = (log X₍ₖ₎ − rata-rata log data di atasnya)/simpangan baku log data di atasnya (Cohn dkk., 2013). Nilai p dari simulasi Monte Carlo '+S.MC+' sampel normal baku (aplikasi). Semua data tetap dipakai di hujan rencana.',{mu:1});r=m1+6}}
-  if(CK.pb){const P=CK.pb,t1=r+2,t2=r+3;sec(wc,r,'G. Pembanding software lain (tab 5)',18);
+  if(CK.pb){const P=CK.pb,t1=r+2,t2=r+3;sec(wc,r,'G. Pembanding software lain (tab 6)',18);
    set(wc,'A'+(r+1),'Selisih = pembanding / aplikasi − 1. Ubah sel kuning batas toleransi; kolom Hasil ikut berubah. Angka aplikasi tidak diubah.',{mu:1});
    set(wc,'A'+t1,'Batas Layak, |selisih| ≤',{b:1});set(wc,'B'+t1,P.tol.a/100,{in:1,nf:'0.0%'});set(wc,'A'+t2,'Batas Perlu dicek, |selisih| ≤',{b:1});set(wc,'B'+t2,P.tol.b/100,{in:1,nf:'0.0%'});
    let z=r+5;if(P.rows.length){head(wc,z,1,['Sumber dan besaran','Kala ulang','Aplikasi','Pembanding','Selisih','Hasil'],30);

@@ -35,6 +35,7 @@ const PAGAR=[
  'uji_simpanan_hitung',    // hitungan yang disimpan supaya cepat = hitungan segar sesudah tiap isian berubah; menu bawah tidak membebani saat diam
  'uji_kepala_halaman',     // kepala tiap tab satu kalimat dan satu baris ringkasan, tanpa tombol lompat, Lanjut ke di akhir tab; HP 360 px, 4 bahasa, kontras
  'uji_susunan_awal',       // tab 1–3: 3/3/6 kartu, satu kalimat per kartu, Rincian ≤ 3 butir, parameter DAS terisi dari KML, kunci simpan tetap; HP 360 px, 4 bahasa, kontras
+ 'uji_susunan_tab_4_5',    // tab 4–5: 7/5 kartu, satu kalimat per kartu, kartu pembanding pindah, laporan lengkap, simpan-pulihkan, kosong, HP 360 px, 4 bahasa, kontras
  'uji_satu_kartu',         // HP: satu kartu terbuka per tab, isian dan Qp tetap, judul yang diketuk tidak bergeser; laptop tetap bisa banyak kartu
  'uji_versi_capacitor',    // core, android, cli satu versi dan tidak di bawah versi yang menutup CVE-2026-103922
 ];

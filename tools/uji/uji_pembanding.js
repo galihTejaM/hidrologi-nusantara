@@ -1,4 +1,4 @@
-// Uji kartu "Pembanding software lain" (tab 5, sesudah Isian HEC-HMS): cara HEC-HMS, tempel/unggah hasil software lain,
+// Uji kartu "Pembanding software lain" (tab 6): cara HEC-HMS, tempel/unggah hasil software lain,
 // tanda Layak/Perlu dicek/Tidak layak, simpan di pekerjaan, lebar HP 360 px, angka aplikasi tidak berubah.
 // Mesin cara HEC-HMS sendiri diuji terhadap HEC-HMS 4.14 asli oleh tools/hec-hms/uji_mesin.js.
 // Siapkan: python3 -m http.server 8790 -d www   lalu: node tools/uji/uji_pembanding.js
@@ -10,16 +10,16 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  const pg=await c.newPage();const err=[];pg.on('pageerror',e=>err.push(e.message));
  // siap = halaman tidak sedang dibuka atau dipulihkan selama 2 detik berturut-turut
  const siap=async()=>{await pg.waitForFunction(()=>{const k=document.documentElement.classList,s=typeof LAST==='undefined'||!LAST||k.contains('booting')||k.contains('restoring')||document.getElementById('skel');if(s){window.tenang=0;return false}window.tenang=window.tenang||performance.now();return performance.now()-window.tenang>2000},null,{timeout:180000});await sleep(3500)};
- const ke5=async()=>{await pg.evaluate(()=>document.querySelector('#nv button[data-i="2"]').click());await sleep(1500);await pg.evaluate(()=>{const b=document.getElementById('pbbox'),cc=b&&b.closest('.cc');if(cc&&cc.classList.contains('min'))b.querySelector('h2').click();else if(b&&b.classList.contains('min'))b.querySelector('h2').click()});await sleep(400)};
+ const ke5=async()=>{await pg.evaluate(()=>document.querySelector('#nv button[data-i="11"]').click());await sleep(1500);await pg.evaluate(()=>{const b=document.getElementById('pbbox'),cc=b&&b.closest('.cc');if(cc&&cc.classList.contains('min'))b.querySelector('h2').click();else if(b&&b.classList.contains('min'))b.querySelector('h2').click()});await sleep(400)};
  await pg.goto('http://127.0.0.1:8790/index.html');await sleep(3000);
  await Promise.all([pg.waitForNavigation({waitUntil:'commit'}),pg.evaluate(()=>{HidroProyek.create({name:'DAS Way Apu uji pembanding',meta:{data:'contoh'}})})]);await sleep(1500);await siap();await ke5();
 
  console.log('1. Letak kartu');
  const L0=await pg.evaluate(()=>{const b=document.getElementById('pbbox');return{ada:!!b,prev:b&&b.previousElementSibling&&b.previousElementSibling.id,
-  no:b&&(b.querySelector('h2 .stn')||{}).textContent,grp:[...document.querySelectorAll('#p2>.grp.fx')].map(x=>x.textContent),p2:!!b.closest('#p2'),
+  no:b&&(b.querySelector('h2 .stn')||{}).textContent,grp:[...document.querySelectorAll('#p11>.grp.fx')].map(x=>x.textContent),p2:!!b.closest('#p11'),
   app:JSON.stringify([LAST.mS,LAST.mN,LAST.mI,LAST.mK,LAST.qS.length])}});
- cek('kartu di tab 5, tepat sesudah Isian HEC-HMS',L0.ada&&L0.p2&&L0.prev==='hmsbox',L0);
- cek('bernomor 5.x dan grup C berjudul baru',/^5\.\d+$/.test(L0.no||'')&&L0.grp.includes('C. HEC-HMS dan pembanding software lain'),L0);
+ cek('kartu di tab 6, sesudah pembanding SNI 2415',L0.ada&&L0.p2&&L0.prev==='snibox',L0);
+ cek('bernomor 6.x di kelompok pembanding hidrograf',/^6\.\d+$/.test(L0.no||'')&&L0.grp.includes('A. Hidrograf: kepekaan dan pembanding'),L0);
 
  console.log('2. Cara HEC-HMS');
  await pg.click('#pbrun');await sleep(1500);

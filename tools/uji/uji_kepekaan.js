@@ -15,7 +15,7 @@ const rel=(a,b)=>Math.abs(a/b-1);
   const pg=await c.newPage();pg.err=[];pg.on('pageerror',e=>pg.err.push(e.message));pg.on('console',m=>{if(m.type()==='error'&&!/net::|Failed to load/.test(m.text()))pg.err.push(m.text())});return pg};
  // siap = halaman tidak sedang dibuka atau dipulihkan selama 2 detik berturut-turut
  const siap=async pg=>{await pg.waitForFunction(()=>{const k=document.documentElement.classList,s=typeof R==='undefined'||!R.am||typeof LAST==='undefined'||!LAST||!document.getElementById('kpbox')||k.contains('booting')||k.contains('restoring')||document.getElementById('skel');if(s){window.tenang=0;return false}window.tenang=window.tenang||performance.now();return performance.now()-window.tenang>2000},null,{timeout:90000});await sleep(2000)};
- const ke5=async pg=>{await pg.evaluate(()=>document.querySelector('#nv button[data-i="2"]').click());await sleep(900)},buka=async pg=>{await pg.evaluate(()=>{const h=document.querySelector('#kpbox.min>h2');if(h)h.click()});await sleep(600)};
+ const ke5=async pg=>{await pg.evaluate(()=>document.querySelector('#nv button[data-i="11"]').click());await sleep(900)},buka=async pg=>{await pg.evaluate(()=>{const h=document.querySelector('#kpbox.min>h2');if(h)h.click()});await sleep(600)};
  const pg=await buat('id',360,'light');await pg.goto('http://127.0.0.1:8790/index.html');await siap(pg);
  await Promise.all([pg.waitForNavigation({waitUntil:'commit'}),pg.evaluate(()=>{HidroProyek.create({name:'Uji kepekaan',meta:{data:'contoh'}})})]);await sleep(1500);await siap(pg);await ke5(pg);
  // tunggu sampai pemulihan pekerjaan benar-benar selesai: LAST sub-DAS terisi dan tidak diganti lagi selama 1,5 detik (mesin CI bisa lambat)
@@ -49,7 +49,7 @@ const rel=(a,b)=>Math.abs(a/b-1);
 
  console.log('4. Kartu di HP 360 px');
  const T0=await pg.evaluate(()=>{const b=document.getElementById('kpbox');return{h:b.querySelector('h2').textContent,min:b.classList.contains('min'),isi:document.getElementById('kpres').innerHTML,norc:b.classList.contains('norc'),seb:b.previousElementSibling.id}});
- cek('kartu 5.8 terlipat sesudah Cek kewajaran, belum dihitung sebelum dibuka',/^5\.8Kepekaan/.test(T0.h)&&T0.min&&T0.isi===''&&T0.norc&&T0.seb==='ckbox',T0);
+ cek('kartu 6.2 terlipat sesudah Uji sensitivitas, belum dihitung sebelum dibuka',/^6\.2Kepekaan/.test(T0.h)&&T0.min&&T0.isi===''&&T0.norc&&T0.seb==='snbox',T0);
  await buka(pg);await pg.waitForFunction(()=>document.querySelectorAll('#kpres .chtb').length>=2,null,{timeout:20000}).catch(()=>{});await sleep(500);const baca=q=>q.evaluate(()=>({b:[...document.querySelectorAll('#kpres table tr')].map(r=>[...r.cells].map(c=>c.textContent)),k:[...document.querySelectorAll('#kpres .k b')].map(x=>x.textContent),w:document.querySelectorAll('#kpres .w').length,g:document.querySelectorAll('#kpres svg.ch path[fill=none]').length,sw:[...document.querySelectorAll('#kpres svg.ch path[fill=none]')].map(p=>+p.getAttribute('stroke-width')),alat:[...document.querySelectorAll('#kpres .chtb [data-cha]')].map(x=>x.dataset.cha)}));
  const B=await baca(pg);cek('kesembilan baris terlihat tanpa dipotong',await pg.evaluate(()=>[...document.querySelectorAll('#kpres table tr')].every(r=>r.offsetHeight>0)));cek('tabel 9 skenario, Qp dasar 518,9',B.b.length===10&&B.b[1][1]==='518,9'&&B.k[0]==='518,9 m³/s'&&!B.w,B);
  cek('grafik 9 garis, garis dasar paling tebal dan paling atas',B.g===9&&B.sw[8]===Math.max(...B.sw)&&B.sw.filter(x=>x<2).length===4,B.sw);
@@ -58,9 +58,9 @@ const rel=(a,b)=>Math.abs(a/b-1);
  const W=await pg.evaluate(()=>({s:document.documentElement.scrollWidth,c:document.documentElement.clientWidth,b:document.getElementById('kpbox').getBoundingClientRect().right}));cek('tanpa geser samping',W.s<=W.c+1&&W.b<=360,W);
  await (await pg.$('#kpbox')).screenshot({path:TMP+'/uji-kepekaan-hp.png'});
  const mut=await pg.evaluate(async()=>{let n=0;const m=new MutationObserver(x=>n+=x.length);m.observe(document.getElementById('kpres'),{childList:true,subtree:true});await new Promise(r=>setTimeout(r,2500));m.disconnect();return n});cek('tidak menggambar ulang saat diam',mut===0,mut);
- // di HP kartu lain menutup saat kartu dibuka: buka kartu hidrograf untuk memilih, lalu kembali ke kartu kepekaan
- await pg.evaluate(()=>{const h=document.querySelector('#hssp').closest('.cc').querySelector('h2');if(h.parentNode.classList.contains('min'))h.click()});await sleep(500);
- await pg.selectOption('#hssp','N');await sleep(900);await buka(pg);await pg.waitForFunction(()=>{const r=document.querySelectorAll('#kpres table tr')[1];return r&&r.cells[1].textContent==='516,2'},null,{timeout:8000}).catch(()=>{});const N=await baca(pg);cek('HSS Snyder dipilih di Hidrograf banjir: Qp dasar 516,2',N.b[1][1]==='516,2',N.b[1]);
+ // HSS dipilih di bilah atas tab 5, lalu kembali ke kartu kepekaan di tab 6
+ await pg.evaluate(()=>document.querySelector('#nv button[data-i="2"]').click());await sleep(700);
+ await pg.selectOption('#hssp','N');await sleep(900);await ke5(pg);await buka(pg);await pg.waitForFunction(()=>{const r=document.querySelectorAll('#kpres table tr')[1];return r&&r.cells[1].textContent==='516,2'},null,{timeout:8000}).catch(()=>{});const N=await baca(pg);cek('HSS Snyder dipilih di bilah atas tab 5: Qp dasar 516,2',N.b[1][1]==='516,2',N.b[1]);
  cek('angka tab 5 tidak berubah',await kunci()===K0);
  await pg.evaluate(()=>{const e=document.getElementById('iCN');e.value=80;calc()});const m80=await pg.evaluate(()=>f(LAST.mN,1));await pg.waitForFunction(m=>{const r=document.querySelectorAll('#kpres table tr')[1];return r&&r.cells[1].textContent===m},m80,{timeout:8000}).catch(()=>{});const C=await baca(pg);cek('ikut berubah saat CN diganti 80',C.b[1][1]===m80&&C.b[1][1]!=='516,2',[C.b[1],m80]);
  await pg.evaluate(()=>{const e=document.getElementById('iCN');e.value=95;calc()});await sleep(600);cek('CN dibatasi 99 dan diberi keterangan',await pg.waitForFunction(()=>/CN dibatasi paling besar 99/.test(document.getElementById('kpres').textContent),null,{timeout:8000}).then(()=>true,()=>false));

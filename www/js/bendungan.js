@@ -21,11 +21,11 @@ function crKartu(){const L=typeof LAST!=='undefined'?LAST:null;if(!L||!L.uhS||!(
  const st=C=>!isFinite(C)?'-':C>150?'<span class="vng">di atas C150: terlalu besar !</span>':C<20?'<span class="vng">di bawah C20: terlalu kecil !</span>':'<span class="vok">wajar (C20–C150) ✓</span>';
  const rows=K.map((k,i)=>{const cP=pm?crC(pm[k],A):NaN,c1=q1?crC(q1[k],A):NaN;return `<tr><td style="text-align:left"><span style="color:var(--${cl[i]})">●</span> HSS ${HN[k]==='ITB'?'ITB-'+L.itV:HN[k]}</td><td>${g(pm&&pm[k],0)}</td><td>${g(cP,0)}</td><td>${st(cP)}</td><td>${g(q1&&q1[k],0)}</td><td>${g(c1,0)}</td></tr>`}).join('');
  const nP=pm?K.filter(k=>{const c=crC(pm[k],A);return c>150||c<20}).length:0;
- return `<div class="card" id="crbox"><h2>Kewajaran debit puncak: kurva Creager</h2><div class="sub">Modul 2 BTB 2022 subbab 6.3: debit PMF dianggap wajar bila titiknya di antara kurva C20 dan C150. Di atas C150 terlalu besar, di bawah C20 terlalu kecil, sehingga analisis perlu ditinjau ulang.</div>
+ return `<div class="card" id="crbox"><h2>Kewajaran debit puncak: kurva Creager</h2>
  ${pm?`<div class="${nP?'w':'ok'} mt">${nP?`<b>${nP} dari 4 HSS memberi PMF di luar batas C20–C150.</b> <span>Periksa PMP, ARF, CN AMC III, dan waktu konsentrasi sebelum memakai PMF itu.</span>`:'<b>PMF keempat HSS berada di antara C20 dan C150.</b>'}</div>`:'<div class="nt mt">PMP belum tersedia, jadi hanya Q1000 yang dinilai.</div>'}
  <div class="mt">${crSvg(A,pts)}</div><div class="sm">Titik penuh = PMF, titik kosong = Q1000; garis tebal = batas C20 dan C150. Luas DAS ${g(A,1)} km².</div>
  <div class="sc mt"><table><tr><th>HSS</th><th>Qp PMF (m³/s)</th><th>C Creager PMF</th><th>Penilaian PMF</th><th>Qp Q1000 (m³/s)</th><th>C Creager Q1000</th></tr>${rows}</table></div>
- <div class="sm mt">Q = 46·C·A^(0,894·A^−0,048) dengan Q dalam ft³/s dan A dalam mi² (Creager dkk., 1945; Modul 2 BTB 2022). Rumus di modul ditulis dengan m³/s dan km² tanpa konversi; di sini dikonversi: Q = 1,303·C·(0,386·A)^(0,936·A^−0,048) m³/s, A dalam km².</div></div>`}
+ ${rinci('<b>Rumus:</b> Q = 1,303·C·(0,386·A)^(0,936·A^−0,048) m³/s, A dalam km².','<b>Rujukan:</b> Creager dkk. (1945); Modul 2 BTB 2022 subbab 6.3.','<b>Catatan:</b> PMF wajar bila berada di antara kurva C20 dan C150.')}</div>`}
 // ===== Banjir desain SNI 3432:2020 (Modul 2 tabel 8.1 dan 8.2) =====
 const TB={lama:[['Q100','Q100'],['Q500','Q100'],['QX','Q500'],['QX','QX'],['QX','QX'],['QX','QX']],baru:[['Q100','Q100'],['QX','Q100'],['QX','Q500'],['PMF','P50'],['PMF','P75'],['PMF','PMF']]},TBB={lama:'Q100',baru:'Q1000'};
 const NM={Q100:'Q100',Q500:'Q500',Q1000:'Q1000',QX:'Q1000 atau 0,5 PMF (terbesar)',PMF:'PMF',P50:'0,5 PMF',P75:'0,75 PMF'};
@@ -68,7 +68,8 @@ function sjHasil(){const el=$('sjres');if(!el)return;const L=typeof LAST!=='unde
  ${rowF('H2 banjir Q1000 atau 0,5 PMF'+(HX&&HX.pil?' ('+HX.pil+')':''),HX,H2)}${rowF('H3 banjir PMF (pelimpah '+(gated?'berpintu':'tanpa pintu')+')',PM,H3)}${kap}</table></div>
  ${rv?(isFinite(top)?'':'<div class="nt mt">Isi elevasi puncak bendungan di kartu penelusuran untuk menilai tinggi jagaan.</div>'):'<div class="nt mt">Isi lengkung kapasitas dan pelimpah di kartu penelusuran waduk di atas agar outflow, TMA, dan tinggi jagaan dapat dinilai.</div>'}
  <div class="sm mt"><span>H1 = 0,75·Hw + Hs + Hr + He + hu + hc = ${g(H1,2)} m; H2 = 0,75·Hw + Hs + Hr + hu + hc = ${g(H2,2)} m; H3 &gt; ${gated?'1,25':'0,75'} m.</span> <span>Hidrograf memakai HSS</span> <b>${hn}</b> <span>(pilihan HSS penelusuran), pola hujan, ARF, dan aliran dasar yang sama dengan tab 5; 0,5 PMF dan 0,75 PMF dari hujan 0,5 dan 0,75 PMP.</span> <span>Batas kelas tinggi mengikuti tabel 8.1–8.2 Modul (40–80 m dan ≥ 80 m); teks Modul menulis 75 m.</span></div>`}
-function crRe(){const p8=$('p8');if(!p8)return;let el=$('crbox');const h=crKartu();if(el){el.outerHTML=h;return}const ph=$('phbox');if(ph)ph.insertAdjacentHTML('afterend',h);else p8.insertAdjacentHTML('beforeend',h)}
+// kurva Creager digambar di lipatan kartu Cek kewajaran (5.5); peringatannya tampil di luar lipatan
+function crRe(){const o=$('crisi');if(!o)return;o.innerHTML=crKartu();const w=o.querySelector('#crbox>.w'),i=$('crinfo');if(i)i.innerHTML=w?`<div class="w mt">${w.innerHTML}</div>`:''}
 function sjMount(){const p9=$('p9');if(!p9)return;if(!$('sjbox')){const h=sjKartu();if(h){const rb=$('rvbox');if(rb)rb.insertAdjacentHTML('afterend',h);else p9.insertAdjacentHTML('beforeend',h)}}sjHasil()}
 let TT=0;const re=()=>{clearTimeout(TT);TT=setTimeout(()=>{try{crRe()}catch(e){console.error(e)}try{sjMount()}catch(e){console.error(e)}},60)};
 document.addEventListener('change',e=>{const t=e.target;if(t&&t.closest&&(t.closest('#p9')||t.closest('#p8')))re()});

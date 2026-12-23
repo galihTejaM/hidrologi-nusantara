@@ -41,7 +41,10 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-23e',items:[
+ baru:[{id:'2026-12-23f',items:[
+  {i:'rain',t:'Tab 4 dan 5 lebih ringkas',p:'Hujan rencana kini 7 kartu dan hidrograf 5 kartu; hasil hitungan tidak berubah.'},
+  {i:'chart',t:'Kartu pembanding dikumpulkan',p:'Kartu pembanding ada di tab 6, keruntuhan bendungan di tab 8, dan isian HEC-HMS di tab 11.'}]},
+  {id:'2026-12-23e',items:[
   {i:'eye',t:'Satu kartu terbuka di HP',p:'Membuka kartu lain langsung menutup kartu sebelumnya. Isian tetap tersimpan.'}]},
   {id:'2026-12-23d',items:[
   {i:'map',t:'Parameter DAS terisi sendiri',p:'Impor batas DAS dan sungai (KML/KMZ); luas, panjang, dan kemiringan sungai langsung terisi dan tetap bisa Anda ubah.'},

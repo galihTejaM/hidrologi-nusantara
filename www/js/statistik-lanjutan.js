@@ -187,7 +187,7 @@ function mgTable(M){if(!M)return '';return `<h3 style="font-size:15px;margin:14p
  <div class="sm mt"><span>ω<sub>k</sub> = (log X₍ₖ₎ − rata-rata log data di atasnya)/simpangan baku log data di atasnya (Cohn dkk., 2013), untuk k = 1 sampai ⌊n/2⌋ =</span> ${M.K}. <span>Sapuan keluar dari median: k terbesar dengan p &lt; 0,005 =</span> ${M.kout}; <span>sapuan masuk dari data terkecil: jumlah k berurutan dengan p &lt; 0,10 =</span> ${M.kin}. <span>Jumlah pencilan bawah = yang terbesar dari keduanya (England dkk., 2019).</span> <span>Nilai p dari simulasi Monte Carlo</span> ${f(MCN,0)} <span>sampel normal baku berukuran n (distribusi nol eksak, benih tetap).</span> <span>Hasil ini informasi: tabel hujan rencana tetap memakai semua data; Bulletin 17C menyensor pencilan bawah dengan EMA, yang belum ada di aplikasi ini.</span></div>`}
 // ---------- tampil: hitung saat kartu terlihat (bootstrap ±1–3 detik di HP) ----------
 let IO=null;
-const tulis=()=>{const c=document.getElementById('stlisi');if(!c)return;const h=isiHtml();if(c.__h===h)return;c.__h=h;c.innerHTML=h;try{if(typeof ccApply==='function')ccApply(1)}catch(_){}};
+const tulis=()=>{const c=document.getElementById('stlisi');if(!c)return;const h=isiHtml();if(c.__h===h)return;c.__h=h;c.innerHTML=h;try{if(typeof ccApply==='function')ccApply(11)}catch(_){}};
 function isi(){const b=document.getElementById('stlbox');if(!b||!b.isConnected)return;if(get()){if(b.querySelector('[data-slwait]'))tulis();return}
  if(!IO&&'IntersectionObserver' in window)IO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){IO.disconnect();IO=null;hitungBertahap(tulis)}});
  if(IO)IO.observe(b);else hitungBertahap(tulis)}

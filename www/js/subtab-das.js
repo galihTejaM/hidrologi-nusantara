@@ -60,7 +60,7 @@ function pasang(){try{nomor()}catch(_){}{const d=$('dasbox');if(d)try{modelInfo(
  if(!K[0].id)K[0].id='sdb';
  try{lipatDel(K[0]);urutSungai(K[0])}catch(_){}try{ringkas(K)}catch(e){console.warn(e)}
  try{petaBtn(K[0])}catch(e){console.warn(e)}try{wajib(K[0])}catch(e){console.warn(e)}}
-window.HidroSdTab={pasang};
+window.HidroSdTab={pasang,nomor};
 document.addEventListener('click',e=>{const bg=e.target.closest&&e.target.closest('[data-sdbagi]');if(bg){DLB=true;const K=kartu();if(K){buka(K[0],true);pasang()}setTimeout(()=>{const d=$('delbox');if(d)d.scrollIntoView({block:'start',behavior:'smooth'})},80);return}
  if(e.target.closest&&e.target.closest('[data-sdpeta]')){const m=$('lfmap');if(m){buka(m.closest('.card'),true);
   setTimeout(()=>{m.scrollIntoView({block:'center',behavior:'smooth'});try{if(typeof LF!=='undefined'&&LF.map)LF.map.invalidateSize()}catch(_){}},60)}}},true);

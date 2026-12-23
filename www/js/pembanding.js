@@ -145,7 +145,7 @@ document.addEventListener('change',async e=>{const t=e.target;if(!t||!t.closest|
   $('pbtx').value=tx.slice(0,MAXTX);if(!$('pbnm').value)$('pbnm').value=fl.name.replace(/\.[^.]+$/,'').slice(0,60);say('Berkas terbaca. Tekan Tambahkan.')}catch(err){say('Berkas gagal dibaca.')}t.value='';return}
  // ditunda sebentar: bila langsung digambar ulang, isian berikutnya yang baru diketuk hilang sebelum sempat diketik
  if(['pbtr','pbdt','pbt1','pbt2','pbnse','pbpb'].includes(t.id))re()});
-(function mount(){const o=$('out');if(!o)return;const put=()=>{if($('pbbox'))return;const h=$('hmsbox');if(h)h.insertAdjacentHTML('afterend','<div class="card" id="pbbox"></div>');else (o.parentNode||o).insertAdjacentHTML('beforeend','<div class="card" id="pbbox"></div>')};put();re(1);
+(function mount(){const o=$('out');if(!o)return;const put=()=>{if($('pbbox'))return;($('p11')||o.parentNode).insertAdjacentHTML('beforeend','<div class="card" id="pbbox"></div>')};put();re(1);
  new MutationObserver(()=>{put();re()}).observe(o,{childList:true})})();
 // ringkasan untuk Excel analisa (lembar Pemeriksaan): baris per kala ulang (aplikasi vs pembanding) dan ukuran hidrograf
 function ringkas(){const L=typeof LAST!=='undefined'?LAST:null;if(!L||!L.uhS||(!PB.hms&&!PB.e.length))return null;const Q=qA(),rows=[],hid=[];

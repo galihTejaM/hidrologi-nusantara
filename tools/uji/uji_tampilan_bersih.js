@@ -43,14 +43,13 @@ const U='http://127.0.0.1:8790/index.html',TAB=[0,4,6,1,2];
 
  console.log('4. Nilai utama di subbab yang diringkas');
  await tab(pg,1);const s1=await pg.evaluate(()=>[...document.querySelectorAll('#p1 .cc.min>h2')].map(h=>[h.dataset.k,(h.querySelector('.cch')||{}).textContent,(h.querySelector('.cch.ccv')?1:0)]));
- const pen=s1.find(x=>/^Uji pencilan/.test(x[0]));
- cek('4.2 Uji pencilan diringkas menampilkan hasil uji (LOLOS/TIDAK + batas)',pen&&pen[2]&&/LOLOS|TIDAK/i.test(pen[1])&&/mm/.test(pen[1]),pen);
- cek('subbab diringkas tanpa nilai tetap memakai teks "diringkas · klik untuk membuka"',s1.some(x=>!x[2]&&/diringkas/.test(x[1])),s1);
- const kon=s1.find(x=>/^Uji konsistensi/.test(x[0]));cek('4.3 Uji konsistensi menampilkan jumlah uji terpenuhi',kon&&kon[2],kon);
- await pg.evaluate(()=>{const h=[...document.querySelectorAll('#p1 .cc.min>h2')].find(h=>/^Uji pencilan/.test(h.dataset.k));h.click()});await sleep(500);
- cek('subbab dibuka: isi lengkap tampil, ringkasan disembunyikan',await pg.evaluate(()=>{const h=[...document.querySelectorAll('#p1 .cc>h2')].find(h=>/^Uji pencilan/.test(h.dataset.k));const c=h.parentElement;
+ const pen=s1.find(x=>/^Pemeriksaan data/.test(x[0]));
+ cek('4.2 diringkas menampilkan hasil uji pencilan dan jumlah uji pedoman',pen&&pen[2]&&/Lolos|Tidak/.test(pen[1])&&/4 dari 4/.test(pen[1]),pen);
+ cek('semua subbab tab 4 yang diringkas menampilkan nilai utamanya',s1.length===6&&s1.every(x=>x[2]),s1);
+ await pg.evaluate(()=>{const h=[...document.querySelectorAll('#p1 .cc.min>h2')].find(h=>/^Pemeriksaan data/.test(h.dataset.k));h.click()});await sleep(500);
+ cek('subbab dibuka: isi lengkap tampil, ringkasan disembunyikan',await pg.evaluate(()=>{const h=[...document.querySelectorAll('#p1 .cc>h2')].find(h=>/^Pemeriksaan data/.test(h.dataset.k));const c=h.parentElement;
   return !c.classList.contains('min')&&!h.querySelector('.cch').checkVisibility()&&[...c.children].filter(e=>e!==h).some(e=>e.checkVisibility())}));
- await pg.evaluate(()=>{const h=[...document.querySelectorAll('#p1 .cc>h2')].find(h=>/^Uji pencilan/.test(h.dataset.k));h.click()});
+ await pg.evaluate(()=>{const h=[...document.querySelectorAll('#p1 .cc>h2')].find(h=>/^Pemeriksaan data/.test(h.dataset.k));h.click()});
 
  console.log('5. Kepala halaman');
  await tab(pg,2);const f=await pg.evaluate(()=>{const e=document.querySelector('#flow .flow'),d=document.querySelector('#flow details.fwr'),o={bg:getComputedStyle(e).backgroundImage,bayang:getComputedStyle(e).boxShadow,tutup:!!d&&!d.open};if(d){d.open=true;flowShow(FCUR);o.buka=document.querySelector('#flow details.fwr').open;o.isi=/Bransby-Williams .* jam/.test(d.textContent)}return o});

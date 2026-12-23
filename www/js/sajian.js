@@ -36,13 +36,11 @@ function histo(x){const n=x.length,k=Math.max(4,Math.min(12,Math.ceil(1+3.322*Ma
  x.forEach(v=>{c[Math.min(m-1,Math.floor((v-a)/st))]++});return{lab:c.map((_,i)=>f(a+i*st,0)+'–'+f(a+(i+1)*st,0)),c,st}}
 function dataCard(){if(!ada())return '';const yr=R.years,x=R.am,n=x.length,m=x.reduce((p,q)=>p+q,0)/n,imx=x.indexOf(Math.max(...x)),imn=x.indexOf(Math.min(...x)),T=senMK(yr,x),H=histo(x);
  const tr=yr.map(y=>T.a+T.b*y),d10=T.b*10;
- return `<div class="card" id="sjdata"><h2>Data hujan harian maksimum tahunan</h2><div class="sub">Periksa tahun ekstrem dan kecenderungan data sebelum menghitung hujan rencana.</div>
+ return `<div class="card" id="sjdata"><h2>Hujan maksimum tahunan</h2><div class="sub kk">Hujan harian terbesar tiap tahun menjadi dasar hujan rencana.</div>
  <div class="k"><div><b>${n} tahun</b><span>${yr[0]}–${yr[n-1]}</span></div><div><b>${fx(m)} mm</b><span>rata-rata</span></div><div><b>${fx(x[imx])} mm</b><span>tertinggi, tahun ${yr[imx]}</span></div><div><b>${fx(x[imn])} mm</b><span>terendah, tahun ${yr[imn]}</span></div></div>
- ${chart({t:'Hujan maksimum tahunan',mode:'band',xl:'Tahun',yl:'Hujan harian maks. (mm)',x:yr,xp:'Tahun ',u:' mm',ref:[{y:m,c:'mu',label:'rata-rata '+fx(m)+' mm'}],s:[{type:'bar',c:'c1',n:'Hujan maks. tahunan',y:x,hi:1},{type:'line',c:'c4',n:'Tren Sen',y:tr,dash:'6 4',td:1}],cap:'Batang oranye = tahun dengan hujan tertinggi. Garis putus-putus ungu = garis tren Sen.'})}
- <div class="sm"><b>Tren:</b> ${d10>=0?'naik':'turun'} ${fx(Math.abs(d10))} mm per 10 tahun (kemiringan Sen). Hasil uji trend ada di kartu Uji konsistensi.</div>
- <h3 style="font-size:15px;margin:16px 0 4px">Sebaran data (histogram)</h3>
- ${chart({t:'Histogram hujan maksimum tahunan',mode:'band',xl:'Kelas hujan (mm)',yl:'Jumlah tahun',x:H.lab,xp:'Kelas ',u:' tahun',s:[{type:'bar',c:'c3',n:'Jumlah tahun',y:H.c,lab:1,d:0,td:0}],cap:`${H.c.length} kelas selebar ${fx(H.st,0)} mm (aturan Sturges). Ekor panjang ke kanan berarti data menceng ke kanan, yang umum pada hujan ekstrem.`})}
- <details class="nrc"><summary>Rumus</summary><div>Kemiringan Sen b = median[(x<sub>j</sub> − x<sub>i</sub>)/(t<sub>j</sub> − t<sub>i</sub>)] untuk semua pasangan i &lt; j (Sen, 1968). Jumlah kelas histogram k = 1 + 3,322 log n (Sturges).</div></details></div>`}
+ ${chart({t:'Hujan maksimum tahunan',mode:'band',xl:'Tahun',yl:'Hujan harian maks. (mm)',x:yr,xp:'Tahun ',u:' mm',ref:[{y:m,c:'mu',label:'rata-rata '+fx(m)+' mm'}],s:[{type:'bar',c:'c1',n:'Hujan maks. tahunan',y:x,hi:1},{type:'line',c:'c4',n:'Tren Sen',y:tr,dash:'6 4',td:1}],cap:`Batang oranye = tahun tertinggi. Garis putus-putus = tren Sen, ${d10>=0?'naik':'turun'} ${fx(Math.abs(d10))} mm per 10 tahun.`})}
+ ${lip('sjhist','Sebaran data',chart({t:'Histogram hujan maksimum tahunan',mode:'band',xl:'Kelas hujan (mm)',yl:'Jumlah tahun',x:H.lab,xp:'Kelas ',u:' tahun',s:[{type:'bar',c:'c3',n:'Jumlah tahun',y:H.c,lab:1,d:0,td:0}],cap:`${H.c.length} kelas selebar ${fx(H.st,0)} mm.`}))}
+ ${rinci('<b>Rumus:</b> kemiringan Sen b = median[(x<sub>j</sub> − x<sub>i</sub>)/(t<sub>j</sub> − t<sub>i</sub>)]; jumlah kelas histogram k = 1 + 3,322 log n (Sturges).','<b>Rujukan:</b> Sen (1968).')}</div>`}
 
 // ---- 2. Kepekaan terhadap tahun tertentu ----
 const EX=new Set();let THALL=false;
@@ -51,14 +49,14 @@ function thnTable(){const m=($('iM')||{}).value||'gev',x=R.am,y=R.years,keep=x.f
  if(!EX.size)return `<div class="nt">Ketuk satu atau beberapa tahun di atas untuk melihat hasil tanpa tahun itu.</div>`;
  if(keep.length<5)return `<div class="er">Sisa data ${keep.length} tahun, terlalu sedikit (minimal 5 tahun).</div>`;
  let q0=null,q1=null;try{q0=qFor(x,m);q1=qFor(keep,m)}catch(_){}
- if(!q0||!q1)return `<div class="er">${esc(ML[m]||m)} tidak dapat dihitung untuk sisa data ini. Pilih distribusi lain di ${noJ(1,'Pemilihan metode','4.5')}.</div>`;
+ if(!q0||!q1)return `<div class="er">${esc(ML[m]||m)} tidak dapat dihitung untuk sisa data ini. Pilih distribusi lain di ${noJ(1,'Pilihan distribusi','4.3')}.</div>`;
  const rows=TT.map(t=>{const i=R.T.indexOf(t),a=q0[i],b=q1[i],d=(b-a)/a*100;return `<tr><td>${f(t,0)}</td><td>${fx(a)}</td><td><b>${fx(b)}</b></td><td class="${Math.abs(d)>=10?'vng':''}">${d>0?'+':''}${fx(d)}%</td></tr>`}).join('');
  const i100=R.T.indexOf(100),d100=i100>=0?(q1[i100]-q0[i100])/q0[i100]*100:NaN;
  return `<div class="sc"><table><tr><th>T (tahun)</th><th>Semua (mm)</th><th>Tanpa (mm)</th><th>Selisih</th></tr>${rows}</table></div>
  <div class="sm"><b>${esc(ML[m]||m)}</b><span>: ${x.length} tahun dibanding ${keep.length} tahun, tanpa tahun </span><b>${[...EX].sort().join(', ')}</b><span>.</span> ${isFinite(d100)?`<span>Hujan rencana 100 tahun ${d100>=0?'naik':'turun'} ${fx(Math.abs(d100))}%.</span> `:''}<span>${Math.abs(d100)>=10?'Hasil sangat bergantung pada tahun itu: pastikan kejadiannya benar (cocokkan dengan stasiun atau berita banjir) sebelum memutuskan. Data asli tidak diubah.':'Hasil tidak terlalu bergantung pada tahun itu. Data asli tidak diubah.'}</span></div>`}
 function thnCard(){if(!ada())return '';const gb=gbYears(),o=R.years.map((y,i)=>[y,R.am[i]]).sort((p,q)=>q[1]-p[1]);
  [...EX].forEach(y=>{if(!R.years.includes(y))EX.delete(y)});
- return `<div class="card" id="sjthn"><h2>Kepekaan hujan rencana terhadap tahun tertentu</h2><div class="sub">Ketuk tahun untuk mengeluarkannya sementara, lalu bandingkan hasilnya berdampingan. Tahun diurutkan dari hujan terbesar${gb.size?'; garis putus-putus = pencilan Grubbs-Beck':''}.</div>
+ return `<div class="card" id="sjthn"><h2>Pengaruh tahun tertentu</h2><div class="sub kk">Keluarkan satu tahun untuk melihat perubahan hujan rencana.</div>
  <div class="thchips" role="group" aria-label="Pilih tahun yang dikeluarkan">${o.filter(([y],i)=>THALL||i<8||EX.has(y)||gb.has(y)).map(([y,v])=>`<button type="button" data-thn="${y}" aria-pressed="${EX.has(y)}"${gb.has(y)?' class="gb"':''}>${y} · ${fx(v,0)} mm</button>`).join('')}${o.length>8?`<button type="button" data-thall="1" class="sg">${THALL?'Ringkas':'Semua '+o.length+' tahun'}</button>`:''}</div>
  <div id="sjthnout">${thnTable()}</div>${EX.size?'<button type="button" class="btn sg" data-thn="reset">Kembalikan semua tahun</button>':''}</div>`}
 function thnRe(){const el=$('sjthn');if(el)el.outerHTML=thnCard()}
@@ -70,13 +68,14 @@ function pmpCard(){if(!ada()||typeof pmpFull!=='function'||typeof PMPTB==='undef
  const rg=(a,b,n)=>[...Array(n+1).keys()].map(i=>a+(b-a)*i/n);
  const g=(o,dt)=>chart({...o,mode:'lin',s:[...o.s,{type:'dots',c:'c2',n:'Bacaan deret wilayah',x:dt.x,y:dt.y,tt:dt.t}]});
  const x1=rg(Math.min(.6,p.r1-.05),1,40),x2=rg(Math.min(.3,p.r2-.05),1,40),xN=rg(5,60,55),xK=rg(0,Math.max(600,Math.ceil(p.Xc*1.3/50)*50),60);
- return `<div class="card" id="sjpmp"><h2>Asal angka PMP Hershfield</h2><div class="sub">Deret hujan wilayah: N = ${p.N} tahun, Xn = ${fx(p.Xn)} mm, Sn = ${fx(p.Sn)} mm → PMP = ${fx(p.pmp)} mm. Titik oranye = nilai yang dibaca untuk data ini.</div>
- <details><summary style="cursor:pointer;font-weight:600">Lihat 4 grafik pembacaan faktor</summary><div class="pmpg mt">
+ return `<div class="card" id="sjpmp"><h2>Hujan maksimum boleh jadi (PMP)</h2><div class="sub kk">PMP adalah perkiraan batas atas hujan untuk menghitung banjir PMF.</div>
+ <div class="k"><div><b>${fx(p.pmp)} mm</b><span>PMP</span></div><div><b>${fx(p.pmp/p.rmax,2)}×</b><span>hujan terbesar yang tercatat</span></div></div>
+ <details class="lip" id="pmpgr"><summary>Grafik pembacaan faktor</summary><div><div class="sm">Titik oranye = nilai yang dibaca untuk data ini.</div><div class="pmpg mt">
  <div>${g({t:'Faktor k1',xst:.1,xtl:v=>f(v,1),xl:'Xn-m/Xn',yl:'k1',x:x1,xp:'Xn-m/Xn = ',xf:v=>f(v,3),s:[{type:'line',c:'c1',n:'k1',y:x1.map(k1),td:3}],cap:`k1 = ${fx(k1(p.r1),3)} pada Xn-m/Xn = ${fx(p.r1,3)} (rata-rata tanpa nilai terbesar dibanding rata-rata semua data).`},{x:[p.r1],y:[k1(p.r1)],t:['k1 = '+fx(k1(p.r1),3)]})}</div>
  <div>${g({t:'Faktor k2',xst:.1,xtl:v=>f(v,1),xl:'Sn-m/Sn',yl:'k2',x:x2,xp:'Sn-m/Sn = ',xf:v=>f(v,3),s:[{type:'line',c:'c1',n:'k2',y:x2.map(k2),td:3}],cap:`k2 = ${fx(k2(p.r2),3)} pada Sn-m/Sn = ${fx(p.r2,3)} (simpangan baku tanpa nilai terbesar dibanding semua data).`},{x:[p.r2],y:[k2(p.r2)],t:['k2 = '+fx(k2(p.r2),3)]})}</div>
  <div>${g({t:'Koreksi panjang data',xl:'Panjang data N (tahun)',yl:'Faktor koreksi',x:xN,xp:'N = ',xf:v=>f(v,0)+' tahun',s:[{type:'line',c:'c1',n:'fN rata-rata',y:xN.map(fN1),td:3},{type:'line',c:'c3',n:'fN simpangan baku',y:xN.map(fN2),td:3,dash:'6 4'}],cap:`N = ${p.N} tahun: fN rata-rata ${fx(fN1(p.N),3)}, fN simpangan baku ${fx(fN2(p.N),3)}. Makin panjang data, koreksi makin kecil (mendekati 1).`},{x:[p.N,p.N],y:[fN1(p.N),fN2(p.N)],t:['fN rata-rata','fN simpangan baku']})}</div>
  <div>${g({t:'Faktor Km',xl:'Xn terkoreksi (mm)',yl:'Km',x:xK,xp:'Xn = ',xf:v=>f(v,0)+' mm',s:[{type:'line',c:'c1',n:'Km',y:xK.map(Km),td:2}],cap:`Km = ${fx(p.Km,2)} pada Xn terkoreksi = ${fx(p.Xc)} mm. Xm = Xn + Km·Sn = ${fx(p.Xm)} mm; PMP = 1,13·Xm = ${fx(p.pmp)} mm.`},{x:[p.Xc],y:[p.Km],t:['Km = '+fx(p.Km,2)]})}</div>
- </div><div class="sm">Kurva adalah rumus pendekatan grafik Hershfield (WMO) yang dipakai aplikasi untuk menghitung PMP. Faktor 1,13 mengubah hujan pengamatan harian tetap menjadi hujan 24 jam sembarang.</div></details></div>`}
+ </div></div></details>${rinci(`<b>Rumus:</b> PMP = 1,13·(Xn + Km·Sn), dari ${p.N} tahun data dengan Xn = ${fx(p.Xn)} mm dan Sn = ${fx(p.Sn)} mm sebelum dikoreksi.`,'<b>Rujukan:</b> Hershfield (1961); WMO.','<b>Catatan:</b> faktor 1,13 mengubah hujan harian jam tetap menjadi hujan 24 jam sesungguhnya.')}</div>`}
 
 // ---- 4. Durasi kritis: digabung ke kartu "Durasi hujan rencana" (durasi-hujan.js, durKritis) agar hanya ada satu saran durasi ----
 
@@ -84,15 +83,14 @@ function pmpCard(){if(!ada()||typeof pmpFull!=='function'||typeof PMPTB==='undef
 let sib=0;
 function pasangP1(){const p=$('p1');if(!p||!ada()||sib)return;sib=1;try{
  if(!$('sjdata'))p.insertAdjacentHTML('afterbegin',dataCard());
- if(!$('sjthn')){const d=$('sjdata'),h=[...p.querySelectorAll(':scope > .card')].find(c=>/Uji konsistensi|Uji pencilan/.test((c.querySelector('h2')||{}).textContent||''));const a=[...p.querySelectorAll(':scope > .card')].filter(c=>/Uji konsistensi/.test((c.querySelector('h2')||{}).textContent||'')).pop()||h||d;
-  if(a)a.insertAdjacentHTML('afterend',thnCard());else p.insertAdjacentHTML('beforeend',thnCard())}
- {const u=[...p.querySelectorAll(':scope > .card')].find(c=>/^(\d+\.\d+)?Uji konsistensi/.test((c.querySelector('h2')||{}).textContent||''));if(u&&!u.querySelector('#sjcp')){const z=u.querySelector('#udtam > div');const h=cpHtml(R.years,R.am);if(z)z.insertAdjacentHTML('beforeend',h);else u.insertAdjacentHTML('beforeend',h)}}
+ {const t=$('p11');if(t&&!$('sjthn')){t.insertAdjacentHTML('beforeend',thnCard());try{flowFix(11)}catch(_){}}}
+ {const u=[...p.querySelectorAll('.card')].find(c=>c.id!=='ujidata'&&/^(\d+\.\d+)?Uji konsistensi/.test((c.querySelector('h2')||{}).textContent||''));if(u&&!u.querySelector('#sjcp')){const z=u.querySelector('#udtam > div');const h=cpHtml(R.years,R.am);if(z)z.insertAdjacentHTML('beforeend',h);else u.insertAdjacentHTML('beforeend',h)}}
  if(!$('sjpmp')){const c=$('arfbox');if(c&&p.contains(c))c.insertAdjacentHTML('beforebegin',pmpCard());else p.insertAdjacentHTML('beforeend',pmpCard())}
 }catch(e){console.warn('sajian',e)}finally{sib=0}}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-thall]')){THALL=!THALL;thnRe();return}const b=e.target.closest&&e.target.closest('[data-thn]');if(b){const v=b.dataset.thn;if(v==='reset')EX.clear();else{const y=+v;EX.has(y)?EX.delete(y):EX.add(y)}thnRe();const n=document.querySelector(`#sjthn [data-thn="${v}"]`);if(n)n.focus();return}
 });
 document.addEventListener('change',e=>{if(e.target.id==='iM'){const o=$('sjthnout');if(o)o.innerHTML=thnTable()}});
-const p1=$('p1');if(p1)new MutationObserver(()=>{if(!sib&&(!$('sjdata')||!$('sjthn')||!$('sjpmp')||!$('sjcp')))pasangP1()}).observe(p1,{childList:true});
-window.HidroSajian={senMK,histo,pettitt,snhtT,snhtKrit,cpHtml,dkHitung:(L,hy)=>typeof durKritis==='function'?durKritis(L,hy):null,thnTable,EX};
+const p1=$('p1');if(p1)new MutationObserver(()=>{if(!sib&&(!$('sjdata')||!$('sjpmp')||!$('sjcp')))pasangP1()}).observe(p1,{childList:true});
+window.HidroSajian={senMK,histo,pettitt,snhtT,snhtKrit,cpHtml,dkHitung:(L,hy)=>typeof durKritis==='function'?durKritis(L,hy):null,thnTable,thnCard,EX};
 const mulai=()=>{pasangP1()};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mulai);else mulai();
 })();

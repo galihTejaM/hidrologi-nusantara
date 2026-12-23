@@ -42,10 +42,10 @@ function saran(p){const L=g('LAST'),PG=g('PG'),AW=g('AW');
   if(!AW)return [T('Batas DAS sudah ada, tetapi bobot hujan wilayah belum dipakai. Centang "Pakai bobot" agar langkah 4 dan 5 memakai hujan wilayah berbobot.'),'6|Hujan wilayah'];
   return [T('Bobot hujan wilayah sudah dipakai. Periksa Parameter DAS (A, L, S, CN), lalu lanjut ke langkah 4.'),'6|Parameter DAS']}
  case 1:{const row=document.querySelector('#p1 .gtb tr.gsel'),nm=row?(()=>{const c=row.cells[0].cloneNode(true);c.querySelectorAll('.gpil').forEach(x=>x.remove());return bersih(c.textContent)})():'';
-  const tolak=row&&row.querySelector('.gno');if(tolak)return [T('Distribusi terpilih ({n}) ditolak uji kecocokan. Pilih distribusi yang lolos kedua uji di Pemilihan metode.',{n:esc(nm)}),'1|Pemilihan metode'];
-  return [nm?T('Distribusi {n} lolos uji kecocokan. Pilih kala ulang yang diperlukan, lalu lanjut ke langkah 5.',{n:esc(nm)}):T('Pilih distribusi yang lolos uji kecocokan, lalu lanjut ke langkah 5.'),nm?'flow|2':'1|Pemilihan metode']}
- case 2:{if(!L||!isFinite(L.mS))return [T('Lengkapi Parameter DAS (A, L, S, CN) agar hidrograf terhitung.'),'2|Parameter DAS'];
-  if(L.tc>0&&L.Td<L.tc)return [T('Durasi hujan ({d} jam) lebih pendek dari tc ({t} jam). Periksa durasi kritis sebelum memakai Qp.',{d:fm(L.Td,0),t:fm(L.tc,1)}),'2|Durasi hujan'];
+  const tolak=row&&row.querySelector('.gno');if(tolak)return [T('Distribusi terpilih ({n}) ditolak uji kecocokan. Pilih distribusi yang lolos kedua uji di Pilihan distribusi.',{n:esc(nm)}),'1|Pilihan distribusi'];
+  return [nm?T('Distribusi {n} lolos uji kecocokan. Pilih kala ulang yang diperlukan, lalu lanjut ke langkah 5.',{n:esc(nm)}):T('Pilih distribusi yang lolos uji kecocokan, lalu lanjut ke langkah 5.'),nm?'flow|2':'1|Pilihan distribusi']}
+ case 2:{if(!L||!isFinite(L.mS))return [T('Lengkapi Parameter DAS (A, L, S, CN) agar hidrograf terhitung.'),'2|Parameter hidrograf'];
+  if(L.tc>0&&L.Td<L.tc)return [T('Durasi hujan ({d} jam) lebih pendek dari tc ({t} jam). Periksa durasi kritis sebelum memakai Qp.',{d:fm(L.Td,0),t:fm(L.tc,1)}),'2|Hujan jam-jaman'];
   return [T('Qp sudah terhitung. Periksa Cek kewajaran di bawah, lalu lanjut ke kalibrasi (langkah 7) atau laporan (langkah 11).'),'2|#ckbox']}
  }}catch(e){console.warn('pemandu',e)}return null}
 

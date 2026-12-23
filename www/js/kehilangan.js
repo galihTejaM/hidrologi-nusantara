@@ -11,7 +11,7 @@ const $=id=>document.getElementById(id),fx=(v,d=1)=>isFinite(v)?f(v,d):'-';
 const TANAH=[['pasir','Pasir',.417,4.95,11.78],['lpasir','Pasir berlempung',.401,6.13,2.99],['lbp','Lempung berpasir',.412,11.01,1.09],['lempung','Lempung',.434,8.89,.34],
  ['ldebu','Lempung berdebu',.486,16.68,.65],['llp','Lempung liat berpasir',.330,21.85,.15],['ll','Lempung liat',.309,20.88,.10],['lld','Lempung liat berdebu',.432,27.30,.10],
  ['lip','Liat berpasir',.321,23.90,.06],['lid','Liat berdebu',.423,29.22,.05],['liat','Liat',.385,31.63,.03]];
-// tanah dan Se Green-Ampt mengikuti kartu Dua pasangan metode (tab 5); lihat ikut-isian.js
+// tanah dan Se Green-Ampt mengikuti kartu Dua pasangan metode (tab 6); lihat ikut-isian.js
 const sumber=()=>window.HidroPasangan?HidroPasangan.tanah():{soil:'lempung',se:.3},SOIL=HidroIkut.ikut(()=>sumber().soil),SE=HidroIkut.ikut(()=>sumber().se);
 const ST={m:'phi',phi:5,f0:50,fc:10,k:2,get soil(){return SOIL.nilai()},set soil(v){SOIL.isi(v)},get se(){return SE.nilai()},set se(v){SE.isi(v)}};
 function peMetode(P,o){const n=P.length;
@@ -25,7 +25,7 @@ function isian(){const fl=(id,lab,v,u,h)=>`<div class="fld"><label for="${id}">$
  if(ST.m==='phi')return fl('khphi','Indeks φ',ST.phi,'mm/jam','kehilangan tetap tiap jam');
  if(ST.m==='horton')return fl('khf0','f0 kapasitas awal',ST.f0,'mm/jam','')+fl('khfc','fc kapasitas akhir',ST.fc,'mm/jam','')+fl('khk','k peluruhan',ST.k,'1/jam','');
  const s=TANAH.find(t=>t[0]===ST.soil)||TANAH[3];
- const nm=k=>(TANAH.find(t=>t[0]===k)||TANAH[3])[1],no=[2,'Dua pasangan metode','5.6'],A=sumber();
+ const nm=k=>(TANAH.find(t=>t[0]===k)||TANAH[3])[1],no=[11,'Dua pasangan metode','6.3'],A=sumber();
  return HidroIkut.fld('khsoil','Jenis tanah',nm(ST.soil),ST.soil,no,`K ${fx(s[4]*10,1)} mm/jam · ψ ${fx(s[3]*10,0)} mm · θe ${fx(s[2],3)}`)+HidroIkut.fld('khse','Kejenuhan awal Se',fx(ST.se,2),ST.se,no,'0 = kering, 1 = jenuh')
   +HidroIkut.kabar([...(SOIL.beda()?[['Jenis tanah',nm(ST.soil),nm(A.soil)]]:[]),...(SE.beda()?[['Kejenuhan awal Se',fx(ST.se,2),fx(A.se,2)]]:[])],'kh')}
 function kartu(){const L=typeof LAST!=='undefined'?LAST:null;if(!L||!L.uhS||!L.ord)return '';

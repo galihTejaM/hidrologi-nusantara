@@ -17,9 +17,9 @@ const HP={viewport:{width:360,height:780},isMobile:true,hasTouch:true},LAPTOP={v
  const hp=(async()=>{const pg=await buka(HP);
   const a=await pg.evaluate(async T=>{const o={};for(const p of T){await ke(p);o[p]=terbuka(p)}return o},TAB);
   cek('HP: tepat satu kartu terbuka di tiap tab saat pertama dibuka',TAB.every(p=>a[p].length===1),a);
-  cek('HP: tab 3 membuka Parameter DAS, tab 4 hujan rencana, tab 5 hidrograf',a[6][0]==='3.3'&&a[1][0]==='4.6'&&a[2][0]==='5.5',[a[6],a[1],a[2]]);
+  cek('HP: tab 3 membuka Parameter DAS, tab 4 hujan rencana, tab 5 hidrograf',a[6][0]==='3.3'&&a[1][0]==='4.4'&&a[2][0]==='5.3',[a[6],a[1],a[2]]);
   // ketuk kartu di atas dan di bawah kartu yang sedang terbuka
-  const g=[];for(const [p,n] of [[6,'3.5'],[6,'3.2'],[1,'4.12'],[1,'4.2'],[2,'5.8'],[2,'5.1']]){await pg.evaluate(p=>ke(p),p);
+  const g=[];for(const [p,n] of [[6,'3.5'],[6,'3.2'],[1,'4.7'],[1,'4.2'],[2,'5.5'],[2,'5.1']]){await pg.evaluate(p=>ke(p),p);
    const h=await pg.evaluateHandle(([p,n])=>kartu(p,n).querySelector('h2'),[p,n]);await h.evaluate(e=>e.scrollIntoView({block:'center'}));await pg.waitForTimeout(150);const y0=await h.evaluate(e=>e.getBoundingClientRect().top);
    await h.tap();await pg.waitForTimeout(500);g.push({n,b:await pg.evaluate(p=>terbuka(p),p),y0:Math.round(y0),y:Math.round(await h.evaluate(e=>e.getBoundingClientRect().top)),aria:await pg.evaluate(p=>[...document.querySelectorAll(`#p${p} .cc`)].every(c=>c.querySelector(':scope>h2 .ccb').getAttribute('aria-expanded')===String(!c.classList.contains('min'))),p)})}
   cek('HP: membuka kartu menutup kartu sebelumnya di tab itu',g.every(x=>x.b.join()===x.n&&x.aria),g);
