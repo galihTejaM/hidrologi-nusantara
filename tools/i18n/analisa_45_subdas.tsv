@@ -38,7 +38,6 @@ Qp desain tab 5 memakai model sub-DAS:	The design Qp in tab 5 uses the sub-basin
 # sub-DAS, CN #–#.	# sub-basins, CN #–#.	# 个子流域，CN #–#。	# 小流域、CN #–#。
 Nilai DAS utuh di bawah dipakai untuk pembanding lumped; Ct, Cp, n, λ, dan pola hujan berlaku untuk semua sub-DAS.	The lumped catchment values below are used for the lumped comparison; Ct, Cp, n, λ and the rainfall pattern apply to all sub-basins.	下方整体流域数值用于整体（lumped）对比；Ct、Cp、n、λ 和雨型适用于所有子流域。	下の流域全体の値は一括（lumped）比較に使用；Ct、Cp、n、λ と降雨パターンは全小流域に適用。
 v belum dikalibrasi dengan debit terukur [data perlu dilengkapi].	v is not yet calibrated against measured discharge [data to be completed].	v 尚未用实测流量率定 [需补充数据]。	v は実測流量で未校正 [データ要補完]。
-Ubah per sub-DAS di	Edit per sub-basin in	按子流域修改：	小流域ごとに変更：
 Wajib sub-DAS.	Sub-basins are required.	必须划分子流域。	小流域分割が必要です。
 Batas DAS masih satu poligon.	The catchment boundary is still a single polygon.	流域边界仍为单个多边形。	流域境界はまだ 1 つのポリゴンです。
 Hujan efektif, tc, dan debit dihitung per sub-DAS agar beda CN dan jarak tiap bagian DAS terwakili.	Effective rainfall, tc and discharge are computed per sub-basin so that differences in CN and distance across the catchment are represented.	有效降雨、tc 和流量按子流域计算，以反映流域各部分 CN 与距离的差异。	有効雨量、tc、流量を小流域ごとに計算し、流域各部の CN と距離の違いを反映します。

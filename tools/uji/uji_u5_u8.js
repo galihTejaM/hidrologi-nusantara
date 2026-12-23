@@ -39,10 +39,9 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  await pg.mouse.click(10,400);await sleep(200);cek('ketuk di tempat lain menutup gelembung',await pg.evaluate(()=>!document.querySelector('.gsing')));
  const teks=await pg.evaluate(()=>!document.querySelector('main [data-sing]')&&!document.querySelector('main abbr.gs'));cek('teks halaman tidak diubah (penerjemah tetap bekerja)',teks);
 
- console.log('3. U7 tombol Lanjut');await tab(1);await pg.evaluate(()=>scrollTo(0,900));await sleep(700);
- const n1=await pg.evaluate(()=>document.getElementById('nextbar').classList.contains('on'));
- await pg.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));await sleep(700);const n2=await pg.evaluate(()=>document.getElementById('nextbar').classList.contains('on'));
- cek('tombol Lanjut tidak menutupi teks di tengah halaman, muncul di akhir halaman',!n1&&n2,{n1,n2});
+ console.log('3. U7 tombol Lanjut');await tab(1);
+ const lj=await pg.evaluate(()=>{const e=document.querySelector('#fakhir .fnx');return{p:getComputedStyle(e).position,bawah:e.getBoundingClientRect().top>document.getElementById('p1').getBoundingClientRect().bottom-1,layang:!!document.getElementById('nextbar')}});
+ cek('tombol Lanjut diam di akhir tab, tidak melayang menutupi teks',lj.p==='static'&&lj.bawah&&!lj.layang,lj);
 
  cek('tanpa galat halaman',err.length===0,err);
  console.log(`\n${ok} lulus, ${gagal} gagal`);await br.close();process.exit(gagal?1:0)})();

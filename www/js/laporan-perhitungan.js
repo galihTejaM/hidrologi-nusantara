@@ -260,7 +260,7 @@ function rcPv(){if(!RC.urls.length)return '';const n=RC.urls.length,k=RC.cur;ret
  <div class="rcpg"><img src="${RC.urls[k]}" alt="Pratinjau halaman ${k+1}"></div><div class="rcth">${RC.urls.map((u,i)=>`<figure><img src="${u}" loading="lazy" data-rcg="${i}" class="${i===k?'on':''}" alt="Halaman ${i+1}"><figcaption>${i+1}</figcaption></figure>`).join('')}</div>`}
 const rcDpi=v=>(DPIO.find(x=>x[0]===String(v))||[0,v+' DPI'])[1],RCJ=[3,'Laporan hasil analisa','11.1'];
 const rcTeks=k=>k==='by'?(RC.by?`<span class="notr">${esc(RC.by)}</span>`:'belum diisi'):rcDpi(RC.dpi);
-const rcIkut=k=>k==='by'?HidroIkut.fld('rco','Disusun oleh',rcTeks('by'),RC.by,'3|rpa',RCJ):HidroIkut.fld('rcdpi','Kualitas PDF',rcTeks('dpi'),RC.dpi,'3|rpdpi',RCJ);
+const rcIkut=k=>k==='by'?HidroIkut.fld('rco','Disusun oleh',rcTeks('by'),RC.by,RCJ):HidroIkut.fld('rcdpi','Kualitas PDF',rcTeks('dpi'),RC.dpi,RCJ);
 const rcBeda=()=>HidroIkut.kabar([...(RCIKUT.by.beda()?[['Disusun oleh',esc(RC.by),RP.auth?esc(RP.auth):'belum diisi']]:[]),...(RCIKUT.dpi.beda()?[['Kualitas PDF',rcDpi(RC.dpi),rcDpi(RP.dpi||150)]]:[])],'lap');
 // hanya nilai yang ditulis ulang, agar pratinjau dan isian lain di kartu tidak digambar ulang
 function rcSegar(){[['rco','by'],['rcdpi','dpi']].forEach(([id,k])=>{const e=document.getElementById(id),b=document.querySelector(`[data-ikut="${id}"]`);if(!e||!b)return;e.value=RC[k];const h=rcTeks(k);if(b.__h!==h){b.__h=h;b.innerHTML=h}});

@@ -26,7 +26,7 @@ function isian(){const fl=(id,lab,v,u,h)=>`<div class="fld"><label for="${id}">$
  if(ST.m==='horton')return fl('khf0','f0 kapasitas awal',ST.f0,'mm/jam','')+fl('khfc','fc kapasitas akhir',ST.fc,'mm/jam','')+fl('khk','k peluruhan',ST.k,'1/jam','');
  const s=TANAH.find(t=>t[0]===ST.soil)||TANAH[3];
  const nm=k=>(TANAH.find(t=>t[0]===k)||TANAH[3])[1],no=[2,'Dua pasangan metode','5.6'],A=sumber();
- return HidroIkut.fld('khsoil','Jenis tanah',nm(ST.soil),ST.soil,'2|pmbox',no,`K ${fx(s[4]*10,1)} mm/jam · ψ ${fx(s[3]*10,0)} mm · θe ${fx(s[2],3)}`)+HidroIkut.fld('khse','Kejenuhan awal Se',fx(ST.se,2),ST.se,'2|pmbox',no,'0 = kering, 1 = jenuh')
+ return HidroIkut.fld('khsoil','Jenis tanah',nm(ST.soil),ST.soil,no,`K ${fx(s[4]*10,1)} mm/jam · ψ ${fx(s[3]*10,0)} mm · θe ${fx(s[2],3)}`)+HidroIkut.fld('khse','Kejenuhan awal Se',fx(ST.se,2),ST.se,no,'0 = kering, 1 = jenuh')
   +HidroIkut.kabar([...(SOIL.beda()?[['Jenis tanah',nm(ST.soil),nm(A.soil)]]:[]),...(SE.beda()?[['Kejenuhan awal Se',fx(ST.se,2),fx(A.se,2)]]:[])],'kh')}
 function kartu(){const L=typeof LAST!=='undefined'?LAST:null;if(!L||!L.uhS||!L.ord)return '';
  const D=L.sd,P=L.ord,peS=D?P.map((_,i)=>D.sub.reduce((a,x)=>a+x.pe[i]*x.r.A,0)/D.A):L.pe||[],peM=peMetode(P,ST),sP=P.reduce((a,b)=>a+b,0),sS=peS.reduce((a,b)=>a+b,0),sM=peM.reduce((a,b)=>a+b,0),QM=sdBanjir(L,L.P24,undefined,['S','N','I','K'],{pe:()=>peM}).q;

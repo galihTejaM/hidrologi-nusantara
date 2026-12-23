@@ -1,8 +1,8 @@
 // Uji penyederhanaan tab 1–5 di HP 360 px (Des 2026, U1–U4):
 // U1 Pekerjaan "Mulai kosong": tab 1 tidak menampilkan data contoh, tab 6 menampilkan kartu "Belum ada data hujan GPM";
-// U2 hanya subbab inti terbuka bawaan, subbab berperingatan bertanda, tombol "Ubah di" tetap membuka subbab;
+// U2 hanya subbab inti terbuka bawaan, subbab berperingatan bertanda, tautan "Lihat grafik" membuka subbab yang diringkas;
 // U3 tabel kecil yang tidak muat jadi daftar "nama: nilai", tabel lebar berkolom pertama tetap;
-// U4 tab 5: satu debit puncak bertanda "Dipakai", peringatan tc ringkas (bisa dibuka).
+// U4 tab 5: kepala halaman menyebut satu debit yang dipakai, peringatan tc ringkas (bisa dibuka).
 // Siapkan: npx http-server www -p 8790 -s   lalu: node tools/uji/uji_hp_sederhana.js
 const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{gagal++;console.log('  ✗',n,info===undefined?'':JSON.stringify(info))}};
@@ -30,8 +30,8 @@ const U='http://127.0.0.1:8790/index.html';
   const buka=s.filter(x=>x[1]).map(x=>x[0]);cek(`p${p}: yang terbuka hanya ${INTI[p].join(', ')}`,JSON.stringify(buka)===JSON.stringify(INTI[p]),buka)}
  await tab(pg,2);const bw=await pg.evaluate(()=>[...document.querySelectorAll('#p2 .cc.min')].filter(b=>b.querySelector('.cchw')).map(b=>b.querySelector('h2').dataset.k));
  cek('subbab diringkas yang berisi peringatan diberi tanda (5.3 durasi)',bw.some(k=>/^Durasi hujan/.test(k)),bw);
- await pg.evaluate(()=>document.querySelector('[data-goto="2|tpbox"]').click());await sleep(1500);
- cek('tombol "Ubah di 5.2" membuka subbab yang diringkas',await pg.evaluate(()=>!document.getElementById('tpbox').classList.contains('min')));
+ await pg.evaluate(()=>{const h=[...document.querySelectorAll('#p2 h2')].find(h=>/^Hidrograf banjir/.test(h.dataset.k));if(!h.closest('.cc').classList.contains('min'))h.click();document.querySelector('#flow [data-flowgo]').click()});await sleep(1500);
+ cek('tautan "Lihat grafik hidrograf" membuka subbab yang diringkas dan menampilkannya',await pg.evaluate(()=>{const h=[...document.querySelectorAll('#p2 h2')].find(h=>/^Hidrograf banjir/.test(h.dataset.k)),y=h.getBoundingClientRect().top;return !h.closest('.cc').classList.contains('min')&&y>=0&&y<400}));
  const tinggi={};for(const p of [4,6,1,2]){await tab(pg,p);await pg.evaluate(()=>scrollTo(0,0));tinggi[p]=await pg.evaluate(p=>+(document.getElementById('p'+p).getBoundingClientRect().height/800).toFixed(1),p)}
  console.log('    panjang gulir (layar 800 px):',JSON.stringify(tinggi));
 
@@ -45,11 +45,10 @@ const U='http://127.0.0.1:8790/index.html';
  cek('tabel daftar tidak perlu digeser ke samping',sisa===0,sisa);
 
  console.log('4. U4 debit puncak tab 5');
- await tab(pg,2);const q=await pg.evaluate(()=>{const f=document.querySelector('#flow .fres');return{pakai:[...f.querySelectorAll('.frt.frp')].map(e=>e.querySelector('span').textContent),banding:f.querySelectorAll('.frt.frc').length,
-  ring:(f.querySelector('details.frw summary')||{}).textContent||'',buka:!!(f.querySelector('details.frw')||{}).open}});
- cek('satu Qp bertanda "Dipakai" (SCS, acuan SNI bila belum dikalibrasi), tiga pembanding',q.pakai.length===1&&/^SCS/.test(q.pakai[0])&&q.banding===3,q);
+ await tab(pg,2);const q=await pg.evaluate(()=>{const f=document.getElementById('flow'),d=f.querySelector('details.fwr')||{querySelector:()=>({})};return{s:document.getElementById('sub').textContent,ring:d.querySelector('summary').textContent||'',buka:!!d.open}});
+ cek('kepala tab 5 hanya menyebut satu debit, yaitu HSS yang dipakai',q.s==='T 2 th · Hujan 96,4 mm · Qp SCS 518,9 m³/s',q);
  cek('peringatan tc diringkas satu baris dan tertutup',/tc Kirpich hanya untuk DAS kecil/.test(q.ring)&&!q.buka,q);
- const dipakai=()=>pg.evaluate(()=>{flowShow(2);return[...document.querySelectorAll('#flow .frt.frp')].map(e=>e.textContent)});
+ const dipakai=()=>pg.evaluate(()=>{flowShow(2);return[document.getElementById('sub').textContent]});
  await pg.evaluate(()=>{const u=(i,v)=>{const e=document.getElementById(i);e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))};u('hssp','N');u('kv1','1 0 5\n2 20 5\n3 30 40\n4 5 90\n5 0 60\n6 0 30')});await sleep(900);
  await pg.evaluate(()=>{KV.cn=78;KV.kt=1.1;kvShow()});const q1=await dipakai();await pg.evaluate(()=>document.getElementById('kvuse').click());await sleep(900);const q2=await dipakai();
  cek('hasil kalibrasi disebut terkalibrasi hanya sesudah dipakai (langkah 7)',q1.length===1&&/Snyder/.test(q1[0])&&!/terkalibrasi/.test(q1[0])&&q2.length===1&&/Snyder/.test(q2[0])&&/terkalibrasi/.test(q2[0]),[q1,q2]);

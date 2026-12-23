@@ -29,8 +29,8 @@ const andal=(Q,p)=>{const s=[...Q].sort((a,b)=>b-a),m=p*(s.length+1),i=Math.floo
   const c=await pg.evaluate(async()=>{await ubah({yr0:'2010'});return{...tab9(),basi:await segar()}});
   cek('rentang tahun mulai 2010: tab 9 memakai 15 tahun, Q80 2,07 m³/s',c.Q.length===180&&c.sub.includes('2010–2024')&&c.q80==='2,07'&&Math.abs(andal(c.Q,.8)-2.07)<.005,[c.q80,c.Q.length]);
   cek('rentang tahun: bobot hujan wilayah (tab 3) dan peta tab 10 ikut',!c.basi.length,c.basi);
-  const k=await pg.evaluate(async()=>{const o={};for(const m of ['mock','nreca']){await ubah({damod:m});document.querySelector('#nv button[data-i="10"]').click();const t=tab9();for(let i=0;i<50&&!((document.querySelector('.sbxg')||{}).textContent||'').includes('Q80 '+t.q80);i++)await jeda(100);o[m]=[t.q80,(document.querySelector('.sbxg')||{}).textContent]}return o});
-  cek('kapsul Q80 di kepala tab 9 = tabel, untuk Mock maupun NRECA',Object.values(k).every(([q,s])=>s&&s.includes(`Q80 ${q} m³/s`))&&k.mock[0]!==k.nreca[0],k);
+  const k=await pg.evaluate(async()=>{const o={};for(const m of ['mock','nreca']){await ubah({damod:m});document.querySelector('#nv button[data-i="10"]').click();const t=tab9();for(let i=0;i<50&&!(document.getElementById('sub').textContent||'').includes('Q80 '+t.q80);i++)await jeda(100);o[m]=[t.q80,document.getElementById('sub').textContent]}return o});
+  cek('ringkasan Q80 di kepala tab 9 = tabel, untuk Mock maupun NRECA',Object.values(k).every(([q,s])=>s&&s.includes(`Q80 ${q} m³/s`))&&k.mock[0]!==k.nreca[0],k);
   await pg.context().close()})();
 
  const koreksi=(async()=>{const pg=await buka(true);await pg.siap(true);

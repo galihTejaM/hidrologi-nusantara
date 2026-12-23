@@ -14,7 +14,7 @@ const note=$i('dasnote');if(note)card.appendChild(note);
 card.appendChild(dg);
 // Isian CN dan kalkulator tabel CN menjadi panel #cnman, dipasang cn-kartu.js di kartu Nilai CN (3.2); di sini hanya tampil nilainya (#cnlihat)
 const man=document.createElement('div');man.id='cnman';const kf=card.querySelector('#iCN').closest('.fld'),kc=document.createElement('span');kc.id='cnket';kc.style.display='block';kc.setAttribute('role','status');(kf.querySelector('small')||kf).appendChild(kc);// CN DAS vs CN sub-DAS; di dalam <small> karena .fld hanya punya 3 baris grid
-const kl=document.createElement('div');kl.className='fld';kl.innerHTML='<span class="cnlb">Curve Number</span><b id="cnlihat" class="cnv notr"></b><small><button type="button" class="btn sg" data-goto="6|sdcn">Ubah di kartu Nilai CN</button></small>';kf.replaceWith(kl);man.appendChild(kf);
+const kl=document.createElement('div');kl.className='fld';kl.innerHTML='<span class="cnlb">Curve Number</span><b id="cnlihat" class="cnv notr"></b><small>Diisi di kartu Nilai CN</small>';kf.replaceWith(kl);man.appendChild(kf);
 const sl=$i('slbox');if(sl)card.appendChild(sl);
 const cn=$i('cnbox');if(cn){cn.classList.remove('card');cn.classList.add('slb');man.appendChild(cn)}
 const ri=$i('rivinfo');if(ri)ri.remove();// salinan tabel 3.2, tidak perlu lagi
@@ -23,7 +23,7 @@ const sm=document.createElement('div');sm.id='das5';sm.className='das5';sec.appe
 const st=document.createElement('style');st.textContent='.das5{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:13px}.das5 b{font-weight:700}.das5 .btn{padding:2px 10px!important;font-size:12px!important;margin:0!important}#dasbox .slb{margin-top:12px}';document.head.appendChild(st);
 const v=id=>{const e=$i(id);return e&&e.value!==''?+e.value:NaN},g=(x,d)=>isFinite(x)?f(x,d):'-';
 function ringkas(){const n=noJ(6,'Parameter DAS untuk hidrograf','3.3');
- const h=`<span>A <b>${g(v('iA'),2)} km²</b></span><span>L <b>${g(v('iL'),2)} km</b></span><span>S <b>${g(v('iS'),5)} m/m</b></span><span>Lc <b>${g(v('iLc'),2)} km</b></span><span>CN <b>${typeof HidroCnKartu!=='undefined'?HidroCnKartu.nilai():g(v('iCN'),1)}</b></span>${(()=>{const K=typeof lossK==='function'?lossK():null;if(!K)return '';return (K.lam!==0.2?`<span>λ <b>${g(K.lam,2)}</b></span>`:'')+(K.imp>0?`<span>kedap air <b>${g(K.imp,1)}%</b></span>`:'')+(isFinite(K.awc)?`<span>AWC <b>${g(K.awc,0)} mm</b></span>`:'')})()}<button type="button" class="btn sg" data-goto="6|dasbox">Ubah di ${n}</button>`;
+ const h=`<span>A <b>${g(v('iA'),2)} km²</b></span><span>L <b>${g(v('iL'),2)} km</b></span><span>S <b>${g(v('iS'),5)} m/m</b></span><span>Lc <b>${g(v('iLc'),2)} km</b></span><span>CN <b>${typeof HidroCnKartu!=='undefined'?HidroCnKartu.nilai():g(v('iCN'),1)}</b></span>${(()=>{const K=typeof lossK==='function'?lossK():null;if(!K)return '';return (K.lam!==0.2?`<span>λ <b>${g(K.lam,2)}</b></span>`:'')+(K.imp>0?`<span>kedap air <b>${g(K.imp,1)}%</b></span>`:'')+(isFinite(K.awc)?`<span>AWC <b>${g(K.awc,0)} mm</b></span>`:'')})()}<span><span>Diisi di</span> <span class="notr">${n}</span></span>`;
  if(sm.__h!==h){sm.__h=h;sm.innerHTML=h}
  const cl=$i('cnlihat'),cv=typeof HidroCnKartu!=='undefined'?HidroCnKartu.nilai():g(v('iCN'),1);if(cl&&cl.textContent!==cv)cl.textContent=cv;
  const k=typeof HidroCnSub!=='undefined'?HidroCnSub.ket():'';if(kc.__h!==k){kc.__h=k;kc.innerHTML=k}}

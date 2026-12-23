@@ -51,8 +51,8 @@ function saran(p){const L=g('LAST'),PG=g('PG'),AW=g('AW');
 
 // ---------- ringkasan angka untuk Asisten AI (tanpa data mentah, tanpa nama Pekerjaan) ----------
 function ringkasan(p){const n=LANGKAH[p],r={langkah:n+'. '+T(JUDUL[n])};
- try{const fn=window.HidroIndikator&&HidroIndikator.TAB&&HidroIndikator.TAB[p];if(fn){const d=document.createElement('div');d.innerHTML=fn();r.indikator=[...d.children].map(c=>bersih(c.textContent)).filter(Boolean)}}catch(_){}
- const ch=[...document.querySelectorAll('#flow .fch .fchip')].map(e=>bersih(e.textContent)).filter(Boolean);if(ch.length)r.langkah_sebelumnya=ch;
+ try{if(window.HidroIndikator)r.indikator=HidroIndikator.teks(p)}catch(_){}
+ try{const ch=flowStatus(p);if(ch.length)r.langkah_sebelumnya=ch}catch(_){}
  const L=g('LAST');
  try{if(+p===2&&L&&isFinite(L.mS)){const d=(v,k)=>isFinite(v)?+(+v).toFixed(k):null;r.hidrograf={kala_ulang:L.isPMF?'PMF':L.Tk,hujan_mm:d(L.P24,1),A_km2:d(L.A,2),L_km:d(L.L,2),S:d(L.S,5),CN:d(L.CN,1),tc_jam:d(L.tc,2),durasi_jam:d(L.Td,1),Qp_m3s:{SCS:d(L.mS,1),Snyder:d(L.mN,1),ITB:d(L.mI,1),Nakayasu:d(L.mK,1)}}}}catch(_){}
  try{if(+p===1){const t=document.querySelector('#p1 .gtb');if(t)r.uji_kecocokan=[...t.rows].map(tr=>[...tr.cells].map(c=>bersih(c.textContent)).join(' | '))}}catch(_){}

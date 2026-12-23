@@ -35,7 +35,6 @@ A. Hidrograf: kepekaan dan pembanding	A. Hydrograph: sensitivity and comparisons
 B. Hujan rencana: pembanding	B. Design rainfall: comparisons	B. 设计降雨：对比	B. 計画降雨：比較
 C. Isian HEC-HMS	C. HEC-HMS input	C. HEC-HMS 输入	C. HEC-HMS 入力
 hujan rencana dari langkah #, hidrograf dan HSS dari langkah #	design rainfall from step #, hydrograph and unit hydrographs from step #	第 # 步的设计降雨，第 # 步的洪水过程线与单位线	手順 # の計画雨量、手順 # のハイドログラフと単位図
-kepekaan Qp, pembanding HSS Gama I dan metode kehilangan, sub-DAS + Muskingum, Rasional, hujan rencana per titik GPM	Qp sensitivity, comparison with Gama I SUH and loss methods, sub-catchments + Muskingum, Rational method, design rainfall per GPM point	Qp 敏感性、与 Gama I 单位线及损失方法对比、子流域 + Muskingum、推理公式、各 GPM 点设计降雨	Qp の感度、Gama I 単位図と損失法との比較、小流域 + Muskingum、合理式、GPM 地点別計画雨量
 Sensitivitas Qp; pembanding HSS Gama I	Qp sensitivity; Gama I SUH comparison	Qp 敏感性；Gama I 单位线对比	Qp 感度；Gama I 単位図との比較
 Sub-DAS + Muskingum, Rasional	Sub-catchments + Muskingum, Rational	子流域 + Muskingum、推理公式	小流域 + Muskingum、合理式
 Hujan rencana per titik GPM, GPM vs stasiun	Design rainfall per GPM point, GPM vs gauges	各 GPM 点设计降雨、GPM 与雨量站	GPM 地点別計画雨量、GPM と観測所

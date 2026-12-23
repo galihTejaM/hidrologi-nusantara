@@ -1,5 +1,9 @@
 // Terjemahan: Setelan > Fitur yang tersedia (HidroFitur.modul di fitur.js). Kunci = teks Indonesia asli.
 (function(){if(!window.HidroI18n||!HidroI18n.add)return;HidroI18n.add({
+'Kepala halaman lebih ringkas':['Shorter page header','页首更简洁','ページ上部を簡潔に'],
+'Tiap tab dibuka dengan satu kalimat dan satu baris angka penting.':['Each tab opens with one sentence and one line of key figures.','每个标签页以一句说明和一行关键数字开头。','各タブは一文の説明と一行の主要数値から始まります。'],
+'Tombol Lanjut ada di akhir tab':['The Next button is at the end of the tab','“下一步”按钮位于标签页末尾','「次へ」ボタンはタブの最後に'],
+'Lihat hasilnya dulu, lalu lanjut. Isian dari tab lain cukup ditunjukkan nomor kartunya.':['See the results first, then continue. Inputs from other tabs simply show their card number.','先查看结果再继续。来自其他标签页的输入仅显示其卡片编号。','結果を見てから次へ進めます。他タブの入力はカード番号だけを示します。'],
 'Elevasi outlet kini satu angka di 3.1':['One outlet elevation, now in 3.1','出口高程统一显示在 3.1','流出口標高を 3.1 に一本化'],
 'Profil memanjang sungai dan tombol Kirim pindah ke kartu 3.1 dan mengikuti DEM batas DAS otomatis.':['The river profile and the Send button moved to card 3.1 and follow the DEM of the automatic catchment boundary.','河流纵剖面和“发送”按钮已移至 3.1 卡片，并采用自动流域边界的 DEM。','河川縦断図と「送る」ボタンを 3.1 に移し、自動流域界の DEM に合わせました。'],
 'Garis profil sungai lebih halus':['Smoother river profile line','河流纵剖面线更平滑','河川縦断線を滑らかに'],

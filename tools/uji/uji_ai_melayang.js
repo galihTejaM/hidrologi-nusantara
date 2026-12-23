@@ -18,7 +18,7 @@ const info=pg=>pg.evaluate(()=>{const e=document.getElementById('aifab');if(!e)r
  const vis=x=>{if(!x)return null;const s=getComputedStyle(x);if(s.display==='none'||s.visibility==='hidden'||+s.opacity<.05)return null;const q=x.getBoundingClientRect();return q.width&&q.height?q:null};
  const tindih=s=>{const q=vis(document.querySelector(s));return !!q&&r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top};
  return {tampil:!e.hidden&&cs.display!=='none',x:r.left,y:r.top,w:r.width,h:r.height,W:innerWidth,H:innerHeight,dalam:r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight,
-  bnav:tindih('#bnav'),next:tindih('#nextbar.on .nbx'),fab:tindih('#home .fab'),bar:tindih('#pjbar.tb'),nv:tindih('#nv'),label:e.getAttribute('aria-label'),bg:cs.backgroundImage+cs.backgroundColor}});
+  bnav:tindih('#bnav'),next:tindih('#fakhir .fnx'),fab:tindih('#home .fab'),bar:tindih('#pjbar.tb'),nv:tindih('#nv'),label:e.getAttribute('aria-label'),bg:cs.backgroundImage+cs.backgroundColor}});
 async function geser(pg,dx,dy){const r=await pg.$eval('#aifab',e=>{const q=e.getBoundingClientRect();return {x:q.left+q.width/2,y:q.top+q.height/2}});
  await pg.mouse.move(r.x,r.y);await pg.mouse.down();for(let i=1;i<=8;i++){await pg.mouse.move(r.x+dx*i/8,r.y+dy*i/8);await sleep(16)}await pg.mouse.up();await sleep(500)}
 (async()=>{const br=await chromium.launch();
@@ -36,9 +36,9 @@ async function geser(pg,dx,dy){const r=await pg.$eval('#aifab',e=>{const q=e.get
   const y1=i.y;await pg.reload();await pg.waitForFunction(()=>!document.getElementById('boot'),null,{timeout:30000});await sleep(1200);
   i=await info(pg);cek('setelah dibuka ulang posisi tetap di kiri',i&&i.x<=12,i);
   await buka(pg);i=await info(pg);cek('posisi tinggi kira-kira sama (±40 px)',i&&Math.abs(i.y-y1)<40,{y1,y:i&&i.y});
-  // geser ke bawah kanan lalu gulir ke akhir halaman: tombol Lanjut muncul, tombol AI naik
-  await geser(pg,300,600);await pg.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));await sleep(900);
-  i=await info(pg);const nb=await pg.evaluate(()=>!!document.querySelector('#nextbar.on'));
+  // geser ke bawah kanan lalu gulir ke akhir halaman: tombol Lanjut terlihat utuh, tombol AI naik
+  await geser(pg,300,600);for(let k=0;k<2;k++){await pg.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));await sleep(900)}
+  i=await info(pg);const nb=await pg.evaluate(()=>{const r=document.querySelector('#fakhir .fnx').getBoundingClientRect(),m=document.getElementById('bnav').getBoundingClientRect();return r.height>=44&&r.top>0&&r.bottom<=m.top});
   cek('tombol Lanjut tampil di akhir halaman',nb);cek('tidak menutupi tombol Lanjut maupun menu bawah',i&&!i.next&&!i.bnav&&i.dalam,i);
   await pg.screenshot({path:OUT+'/hp-lanjut.png'});
   // isian: sembunyi saat mengetik

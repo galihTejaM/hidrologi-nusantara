@@ -16,16 +16,13 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  let a=await lihat();
  cek('dropdown #pgdist sudah tidak ada',!a.sel,a);
  cek('teks distribusi = metode di Pemilihan metode (#iM)',a.teks===a.iM,a);
- cek('tombol Ubah menunjuk Pemilihan metode di tab 4',/^Ubah di 4\.\d+$/.test(a.btn),a.btn);
+ cek('distribusi hanya ditampilkan, tanpa tombol lompat',a.btn==='',a.btn);
  await pg.evaluate(()=>{const m=document.getElementById('iM');m.value='gevKL';m.dispatchEvent(new Event('change',{bubbles:true}))});await sleep(1500);
  a=await lihat();
  cek('ganti metode di tab 4 → peta ikut (GEV-Max kappa specified, L-Moments)',a.teks==='GEV-Max (kappa specified, L-Moments)'&&a.teks===a.iM,a);
  cek('keterangan tabel bobot sub-DAS memakai metode yang sama',a.sub.includes('GEV-Max (kappa specified, L-Moments)'),a.sub);
  cek('nama distribusi panjang tidak terpotong di 360 px',a.lebar,a);
  await pg.screenshot({path:(require('./folder').TMP+'/peta_dist.png'),fullPage:false,clip:await pg.evaluate(()=>{const r=document.querySelector('#p6 .pgdv').closest('section').getBoundingClientRect();window.scrollBy(0,r.top-60);const q=document.querySelector('#p6 .pgdv').closest('section').getBoundingClientRect();return{x:0,y:Math.max(0,q.top-10),width:360,height:Math.min(700,q.height+20)}})});
- await pg.evaluate(()=>document.querySelector('#p6 .pgdv button').click());await sleep(1500);
- const t=await pg.evaluate(()=>{const b=document.querySelector('#nv button.on');const m=document.getElementById('mrbox');return{tab:b&&b.dataset.i,ada:!!m&&m.offsetParent!==null}});
- cek('tombol Ubah membuka tab 4 kartu Pemilihan metode',t.tab==='1'&&t.ada,t);
  const s=await pg.evaluate(()=>{const o=Object.keys((window.HidroProyek&&0)||{});const f=[...document.querySelectorAll('main select')].map(e=>e.id);return f.includes('pgdist')});
  cek('isian pgdist tidak ikut tersimpan lagi',!s);
  cek('tanpa galat halaman',!err.length,err);

@@ -15,7 +15,7 @@ const puppeteer=require('puppeteer-core');const sleep=ms=>new Promise(r=>setTime
  console.log('status impor:',await pg.evaluate(()=>[...document.querySelectorAll('.hubr')].map(r=>r.className.replace('hubr','').trim()+':'+(r.querySelector('b')||{}).textContent).join(' | ')));
  await pg.screenshot({path:(require('./folder').TMP+'/pt/a2.png')});
  // ikuti tombol Lanjut sampai langkah 5
- for(let k=0;k<4;k++){await pg.evaluate(()=>window.scrollTo(0,0));await tap('.flow .fnx');await sleep(1500);console.log('  di langkah',await pg.evaluate(()=>(document.querySelector('.flow .fhd b')||{}).textContent))}
+ for(let k=0;k<4;k++){await pg.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));await tap('#fakhir .fnx');await sleep(1500);console.log('  di langkah',await pg.evaluate(()=>(document.querySelector('.flow .fhd b')||{}).textContent))}
  await tap('#iCN');await pg.evaluate(()=>{const e=document.getElementById('iCN');e.select()});await pg.keyboard.type('82');await sleep(1500);await st('CN diisi');
  const res=await pg.evaluate(()=>({Qp:LAST&&[LAST.mS,LAST.mN,LAST.mI].map(v=>+v.toFixed(2))}));console.log('hasil',JSON.stringify(res));
  // di mana hasil Qp terlihat? jarak gulir dari atas

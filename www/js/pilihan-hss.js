@@ -11,7 +11,7 @@ const isiIkut=(k,v)=>{if(KODE.includes(v))ikut[k].isi(v)};
 // isian utama di kartu Hidrograf banjir
 const kartu=()=>`<div class="g mb"><div class="fld"><label for="hssp">HSS yang dipakai</label><select id="hssp">${KODE.map(k=>`<option value="${k}"${k===utama?' selected':''}>${nama(k)}</option>`).join('')}</select><small>Dipakai juga di model sub-DAS, sensitivitas, kalibrasi, dan penelusuran waduk.</small></div></div>`;
 // tampilan di kartu pengikut: id = id isian lama, label = nama isian di kartu itu
-const fld=(k,id,label,ket)=>{const v=ikut[k].nilai();return HidroIkut.fld(id,label,nama(v),v,'2|hssp',HB,ket)};
+const fld=(k,id,label,ket)=>{const v=ikut[k].nilai();return HidroIkut.fld(id,label,nama(v),v,HB,ket)};
 const kabar=(k,label)=>HidroIkut.kabar(ikut[k].beda()?[[label,nama(ikut[k].nilai()),nama(utama)]]:[],'hss-'+k);
 // hasil kalibrasi (CN, kT) milik satu HSS: dilepas bila HSS yang dikalibrasi berubah
 function ubah(fn){const a=ikut.kv.nilai();fn();if(ikut.kv.nilai()!==a&&typeof KV!=='undefined'){KV.cn=null;KV.kt=1}}

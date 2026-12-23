@@ -34,8 +34,8 @@ const dekat=(a,b,t=0.05)=>Math.abs(a-b)<=t,HP={viewport:{width:360,height:780},i
   cek('jenis tanah dan Se kartu pembanding hujan efektif mengikuti pasangan 2',d.kh.join()==='liat,0.5'&&d.kabar==='',d);
   await pg.evaluate(()=>HidroProyek.save());await pg.ulang();const e=await pg.evaluate(()=>st());
   cek('dibuka lagi: nilai dan Qp sama, tetap mengikuti',e.q1===d.q1&&e.q2===d.q2&&e.kh.join()===d.kh.join()&&e.kabar==='',e);
-  const g=await pg.evaluate(async()=>{document.querySelector('#pmbox [data-goto="2|iCp"]').click();await jeda(1500);const r=document.getElementById('iCp').getBoundingClientRect();return[r.height,r.top,innerHeight]});
-  cek('tombol Ubah di 5.1 membuka dan menampilkan isian Cp',g[0]>0&&g[1]>=0&&g[1]<g[2],g)})();
+  const g=await pg.evaluate(async()=>{return[document.querySelector('#pmbox [data-ikut="pmcp"]').closest('.fld').querySelector('small').textContent,document.getElementById('iCp').closest('.card').querySelector('h2 .stn').textContent,document.querySelectorAll('main [data-goto]').length]});
+  cek('Cp di pasangan 2 hanya menyebut nomor kartu isiannya, tanpa tombol lompat',g[0].endsWith('Diisi di '+g[1])&&g[2]===0,g)})();
 
  const lama=(async()=>{const pg=await buka();await pg.evaluate(async()=>{await ubah('khm','ga')});
   await pg.lama({'#iImp':'20','#pmimp':'0','#iCp':'0.7','#pmcp':'0.6','#khm':'ga','#khsoil':'liat','#khse':'0.5'});
@@ -50,7 +50,7 @@ const dekat=(a,b,t=0.05)=>Math.abs(a-b)<=t,HP={viewport:{width:360,height:780},i
 
  const hujan=(async()=>{const pg=await buka();const t=()=>pg.evaluate(()=>({m:document.getElementById('mrM').value,iM:document.getElementById('iM').value,c:[CDF.meth,document.getElementById('cdfm').value],i:[CI.dist,document.getElementById('cim').value],
    judul:[...document.querySelectorAll('#cdfbox [data-ikut],#cibox [data-ikut]')].map(e=>e.textContent).join('|'),q:cdfData().find(s=>s.id==='areal1'||s.id==='areal0').q,ci:document.querySelector('#cibox table').textContent.length,kabar:[...document.querySelectorAll('.ikbeda')].map(e=>e.closest('.card').id).join(),
-   n:document.querySelectorAll('#kap').length+','+document.querySelectorAll('#p1 select#cim,#p11 select#cdfm').length,di:!!document.querySelector('#mrbox #kap'),kap:document.getElementById('kap').value,iK:document.getElementById('iK').value,kv:document.getElementById('kapv').textContent,qs:LAST.mS,no:[...document.querySelectorAll('[data-goto="1|mrbox"] .sdnj')].map(e=>e.textContent).join(),mr:document.querySelector('#mrbox h2 .stn').textContent}));
+   n:document.querySelectorAll('#kap').length+','+document.querySelectorAll('#p1 select#cim,#p11 select#cdfm').length,di:!!document.querySelector('#mrbox #kap'),kap:document.getElementById('kap').value,iK:document.getElementById('iK').value,kv:document.getElementById('kapv').textContent,qs:LAST.mS,no:['cdfm','cim'].map(i=>document.querySelector(`[data-ikut="${i}"]`).closest('.fld').querySelector('.sdnj').textContent).join(),mr:document.querySelector('#mrbox h2 .stn').textContent}));
   const a=await t();cek('distribusi dan kappa hanya diisi di '+a.mr+'; nomor rujukan benar',a.n==='1,0'&&a.di&&a.m==='gev'&&a.c.join()==='gev,gev'&&a.i.join()==='gev,gev'&&a.no.split(',').every(x=>x===a.mr)&&dekat(a.qs,518.94)&&a.kabar==='',a);
   await pg.evaluate(async()=>{await ubah('mrM','ln3')});const b=await t();
   cek('metode diganti: hidrograf, selang kepercayaan, dan kurva GPM vs stasiun ikut',b.iM==='ln3'&&b.c.join()==='ln3,ln3'&&b.i.join()==='ln3,ln3'&&b.judul==='Log Normal 3 parameter|Log Normal 3 parameter'&&b.q.every(isFinite)&&b.q[7]!==a.q[7]&&b.qs!==a.qs,b);
@@ -69,13 +69,13 @@ const dekat=(a,b,t=0.05)=>Math.abs(a-b)<=t,HP={viewport:{width:360,height:780},i
   const t=()=>pg.evaluate(()=>{const v=i=>document.getElementById(i).value,q=k=>LAST['q'+k];return{p:v('hssp'),n:document.querySelectorAll('#hssp').length+','+document.querySelectorAll('select#sbh,select#snh,select#kphss,select#kvh,select#rvh').length,
    k:[v('sbh'),v('snh'),v('kphss'),v('kvh'),v('rvh')].join(),s:[SB.hss,SN.hss,HidroHss.ikut.kp.nilai(),KV.hss,KV.rh].join(),qp:[LAST.mS,LAST.mN,LAST.mI,LAST.mK],
    rv:document.querySelector('#rvres .k b').textContent,mx:f(Math.max(...q(KV.rh)),1)+' m³/s',kabar:[...document.querySelectorAll('.ikbeda')].map(e=>e.closest('.card').id).sort().join(),kal:[KV.cn,KV.kt].join(),
-   no:[...new Set([...document.querySelectorAll('[data-goto="2|hssp"] .sdnj')].map(e=>e.textContent))].join(),hb:document.getElementById('hssp').closest('.card').querySelector('h2 .stn').textContent}});
+   no:[...new Set([...document.querySelectorAll('[data-ikut="sbh"],[data-ikut="snh"],[data-ikut="kphss"],[data-ikut="kvh"],[data-ikut="rvh"]')].map(e=>e.closest('.fld').querySelector('.sdnj')).map(e=>e.textContent))].join(),hb:document.getElementById('hssp').closest('.card').querySelector('h2 .stn').textContent}});
   const a=await t();cek('HSS hanya dipilih di '+a.hb+'; bawaan SCS, Qp 518,9, lima kartu mengikuti',a.n==='1,0'&&a.p==='S'&&a.k==='S,S,S,S,S'&&a.s===a.k&&a.no===a.hb&&dekat(a.qp[0],518.94)&&a.rv===a.mx&&a.kabar==='',a);
   await pg.evaluate(async()=>{KV.cn=80;KV.kt=1.2;await ubah('hssp','N')});const b=await t();
   cek('pilih Snyder: lima kartu ikut, inflow waduk = hidrograf Snyder, kalibrasi SCS dilepas',b.p==='N'&&b.k==='N,N,N,N,N'&&b.s===b.k&&b.rv===b.mx&&b.rv!==a.rv&&b.kal===',1'&&b.kabar==='',b);
   cek('keempat hidrograf tidak berubah oleh pilihan HSS',b.qp.join()===a.qp.join(),[a.qp,b.qp]);
-  const kd=await pg.evaluate(async()=>{document.querySelector('#nv button[data-i="2"]').click();for(let i=0;i<20&&!/Qp Snyder/.test(document.getElementById('sub').textContent);i++)await jeda(300);return[...document.querySelectorAll('.frt.frp')].map(e=>e.textContent).join()+'|'+document.getElementById('sub').textContent});
-  cek('ringkasan tab 5 menandai Snyder sebagai yang dipakai',/^Snyder/.test(kd)&&/Qp Snyder/.test(kd.split('|')[1]),kd);
+  const kd=await pg.evaluate(async()=>{document.querySelector('#nv button[data-i="2"]').click();for(let i=0;i<20&&!/Qp Snyder/.test(document.getElementById('sub').textContent);i++)await jeda(300);return document.getElementById('sub').textContent});
+  cek('ringkasan tab 5 menyebut debit Snyder yang dipakai',/Qp Snyder 516,2 m³\/s$/.test(kd),kd);
   await pg.evaluate(()=>HidroProyek.save());await pg.ulang();const c=await t();cek('dibuka lagi: pilihan HSS dan inflow waduk sama',c.p==='N'&&c.k===b.k&&c.rv===b.rv&&c.kabar==='',c);
   await pg.evaluate(async()=>{const p=await HidroProyek.get(HidroProyek.current().id);delete p.fields['#hssp'];Object.assign(p.fields,{'#sbh':'K','#snh':'S','#kphss':'S','#kvh':'S','#rvh':'N'});HidroProyek.current().fields=p.fields;await HidroProyek.put(p)});await pg.ulang();const d=await t();
   cek('pekerjaan lama dengan HSS berbeda: inflow waduk tetap Snyder, bedanya ditampilkan',d.p==='S'&&d.k==='K,S,S,S,N'&&d.s===d.k&&d.rv===b.rv&&d.kabar==='rvbox,sbbox',d);
@@ -104,7 +104,7 @@ const dekat=(a,b,t=0.05)=>Math.abs(a-b)<=t,HP={viewport:{width:360,height:780},i
  // penyusun dan kualitas PDF laporan lengkap (11.2) mengikuti 11.1
  const laporan=(async()=>{const pg=await buka();
   const t=()=>pg.evaluate(async()=>{const v=i=>document.getElementById(i).value,x=i=>document.querySelector(`[data-ikut="${i}"]`).textContent;const c=(await rcIR()).find(o=>o.t==='cover');return{rp:[v('rpa'),v('rpdpi')].join(),rc:[v('rco'),v('rcdpi')].join(),pakai:[RC.by,RC.dpi].join(),teks:[x('rco'),x('rcdpi')],sampul:c.by,judul:c.title,kabar:!!document.querySelector('[data-samakan="lap"]'),n:document.querySelectorAll('select#rcdpi,#rco:not([type=hidden])').length,
-   no:document.querySelector('[data-goto="3|rpa"] .sdnj').textContent,na:document.querySelector('#rpcard h2 .stn').textContent}});
+   no:document.querySelector('[data-ikut="rco"]').closest('.fld').querySelector('.sdnj').textContent,na:document.querySelector('#rpcard h2 .stn').textContent}});
   const a=await t();cek('penyusun dan kualitas PDF hanya diisi di '+a.na,a.n===0&&a.no===a.na&&a.rc===',150'&&a.teks[0]==='belum diisi'&&a.sampul==='[Nama penyusun]'&&!a.kabar,a);
   await pg.evaluate(async()=>{await ubah('rpa','Budi & Sari');await ubah('rpdpi','300')});const b=await t();
   cek('diisi di 11.1: sampul dan kualitas laporan lengkap ikut, judul laporan tetap sendiri',b.rc==='Budi & Sari,300'&&b.pakai===b.rc&&b.teks[0]==='Budi & Sari'&&/^300 DPI/.test(b.teks[1])&&b.sampul==='Budi & Sari'&&b.judul===a.judul&&!b.kabar,b);
