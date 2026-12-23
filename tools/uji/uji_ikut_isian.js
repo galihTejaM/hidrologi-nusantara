@@ -60,7 +60,7 @@ const dekat=(a,b,t=0.05)=>Math.abs(a-b)<=t,HP={viewport:{width:360,height:780},i
   await pg.evaluate(()=>HidroProyek.save());await pg.ulang();const d=await t();cek('dibuka lagi: metode, kappa, dan Qp sama',d.m==='gevK'&&d.kap==='0.25'&&d.qs===c.qs&&d.kabar==='',d);
   await pg.evaluate(()=>render());await sleep(900);const g=await t();cek('tab 4 digambar ulang: kappa tetap satu isian',g.n==='1,0'&&g.kap==='0.25'&&g.m==='gevK',g);
   await pg.lama({'#iM':'lp3','#mrM':'lp3','#cdfm':'gumbel','#cim':'gevL'});const e=await t();
-  cek('pekerjaan lama dengan distribusi berbeda: pilihan lama tetap dan ditampilkan bedanya',e.iM==='lp3'&&e.c.join()==='gumbel,gumbel'&&e.i.join()==='gevL,gevL'&&e.kabar.split(',').sort().join()==='cdfbox,cibox',e);
+  cek('pekerjaan lama dengan distribusi berbeda: pilihan lama tetap dan ditampilkan bedanya',e.iM==='lp3'&&e.c.join()==='gumbel,gumbel'&&e.i.join()==='gevL,gevL'&&e.kabar.split(',').sort().join()==='cibox,pttbox',e);
   await samakan(pg,'cdf');await samakan(pg,'ci');const h=await t();cek('Samakan pada kedua kartu',h.c.join()==='lp3,lp3'&&h.i.join()==='lp3,lp3'&&h.kabar==='',h)})();
 
  // HSS dipilih sekali di bilah atas tab 5 (#hssp)

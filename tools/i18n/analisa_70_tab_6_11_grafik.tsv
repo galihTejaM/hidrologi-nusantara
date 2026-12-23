@@ -1,0 +1,59 @@
+f = #/(β − #) − # + #β; V = #·(β·q·f·i²)^#; t = L/(#,6V); q = R/(#,6t) seperti contoh lampiran D.1, tanpa persentase hujan Gambar #, sehingga cenderung besar.	f = #/(β − #) − # + #β; V = #·(β·q·f·i²)^#; t = L/(#.6V); q = R/(#.6t) as in the example in Appendix D.1, without the rainfall percentage of Figure #, so it tends to be large.	f = #/(β − #) − # + #β；V = #·(β·q·f·i²)^#；t = L/(#.6V)；q = R/(#.6t)，按附录 D.1 算例，未用图 # 的降雨百分比，因此偏大。	f = #/(β − #) − # + #β；V = #·(β·q·f·i²)^#；t = L/(#.6V)；q = R/(#.6t)。付録 D.1 の例に従い図 # の雨量率を使わないため、大きめになります。
+MAF = #·#⁻⁶·A^v·P^#·S^#·(# + indeks danau)^# = # m³/s, v = # − #·log A = #, P = rata-rata hujan maksimum # mm × ARF # = # mm, S = # m/km.	MAF = #·#⁻⁶·A^v·P^#·S^#·(# + lake index)^# = # m³/s, v = # − #·log A = #, P = mean maximum rainfall # mm × ARF # = # mm, S = # m/km.	MAF = #·#⁻⁶·A^v·P^#·S^#·(# + 湖泊指数)^# = # m³/s，v = # − #·log A = #，P = 年最大降雨均值 # mm × ARF # = # mm，S = # m/km。	MAF = #·#⁻⁶·A^v·P^#·S^#·(# + 湖沼指数)^# = # m³/s、v = # − #·log A = #、P = 最大雨量の平均 # mm × ARF # = # mm、S = # m/km。
+* T = # tahun dari lengkung regional pers. # (u #; a #; k #).	* T = # years from the regional curve, eq. # (u #; a #; k #).	* T = # 年取自区域曲线式 #（u #；a #；k #）。	* T = # 年は地域曲線の式 # による（u #、a #、k #）。
+Galat puncak (%)	Peak error (%)	洪峰误差（%）	ピーク誤差（%）
++ = model lebih tinggi	+ = model is higher	+ = 模型偏高	+ = モデルが高い
+Selisih waktu puncak (jam)	Peak time difference (h)	峰现时差（h）	ピーク時刻の差（h）
+Debit teramati, GEV-Max (L-Moments)	Observed flow, GEV-Max (L-Moments)	实测流量，GEV-Max (L-Moments)	観測流量、GEV-Max (L-Moments)
+Garis putus-putus: debit puncak HSS dari hujan rencana (tab #). Kedekatan kurva HSS dengan kurva debit teramati menunjukkan kewajaran HSS.	Dashed lines: UH peak flow from the design rainfall (tab #). The closer the UH curve is to the observed flow curve, the more plausible the UH.	虚线：由设计降雨得到的单位线洪峰（第 # 页）。单位线曲线越接近实测流量曲线，越合理。	破線：計画雨量による単位図のピーク流量（タブ #）。単位図の曲線が観測流量の曲線に近いほど妥当です。
+Frekuensi debit teramati (# tahun, GEV-Max (L-Moments))	Observed flow frequency (# years, GEV-Max (L-Moments))	实测流量频率（# 年，GEV-Max (L-Moments)）	観測流量の頻度（# 年、GEV-Max (L-Moments)）
+outflow puncak	peak outflow	最大出流	最大放流量
+reduksi puncak	peak reduction	削峰率	ピーク低減
+keterlambatan puncak	peak delay	洪峰滞后	ピークの遅れ
+Reduksi puncak (%)	Peak reduction (%)	削峰率（%）	ピーク低減（%）
+Tinggi di atas mercu (m)	Height above crest (m)	堰顶以上高度（m）	堰頂からの高さ（m）
+Titik # (# km)	Point # (# km)	点 #（# km）	地点 #（# km）
+MEMENUHI	ACCEPTABLE	达标	適合
+BELUM MEMENUHI	NOT ACCEPTABLE	未达标	不適合
+Sangat baik	Very good	很好	非常に良い
+Baik	Good	良好	良い
+Memuaskan	Satisfactory	满意	満足
+Tidak memuaskan	Unsatisfactory	不满意	不満足
+Jam	Hour	小时	時刻
+Debit	Flow	流量	流量
+Frekuensi debit	Flow frequency	流量频率	流量頻度
+Rasio rata-rata Qp HSS ÷ Q teramati (T #–#)	Mean ratio UH Qp ÷ observed Q (T #–#)	单位线 Qp ÷ 实测 Q 平均比值（T #–#）	単位図 Qp ÷ 観測 Q の平均比（T #–#）
+Debit teramati, GEV-Max	Observed flow, GEV-Max	实测流量，GEV-Max	観測流量、GEV-Max
+Frekuensi debit teramati (# tahun, GEV-Max)	Observed flow frequency (# years, GEV-Max)	实测流量频率（# 年，GEV-Max）	観測流量の頻度（# 年、GEV-Max）
+Q teramati, GEV-Max (m³/s)	Observed Q, GEV-Max (m³/s)	实测 Q，GEV-Max（m³/s）	観測 Q、GEV-Max（m³/s）
+Q teramati, GEV-Max (L-Moments) (m³/s)	Observed Q, GEV-Max (L-Moments) (m³/s)	实测 Q，GEV-Max (L-Moments)（m³/s）	観測 Q、GEV-Max (L-Moments)（m³/s）
+Debit teramati, GEV-Max (kappa specified)	Observed flow, GEV-Max (kappa specified)	实测流量，GEV-Max (kappa specified)	観測流量、GEV-Max (kappa specified)
+Frekuensi debit teramati (# tahun, GEV-Max (kappa specified))	Observed flow frequency (# years, GEV-Max (kappa specified))	实测流量频率（# 年，GEV-Max (kappa specified)）	観測流量の頻度（# 年、GEV-Max (kappa specified)）
+Q teramati, GEV-Max (kappa specified) (m³/s)	Observed Q, GEV-Max (kappa specified) (m³/s)	实测 Q，GEV-Max (kappa specified)（m³/s）	観測 Q、GEV-Max (kappa specified)（m³/s）
+Debit teramati, GEV-Max (kappa specified, L-Moments)	Observed flow, GEV-Max (kappa specified, L-Moments)	实测流量，GEV-Max (kappa specified, L-Moments)	観測流量、GEV-Max (kappa specified, L-Moments)
+Frekuensi debit teramati (# tahun, GEV-Max (kappa specified, L-Moments))	Observed flow frequency (# years, GEV-Max (kappa specified, L-Moments))	实测流量频率（# 年，GEV-Max (kappa specified, L-Moments)）	観測流量の頻度（# 年、GEV-Max (kappa specified, L-Moments)）
+Q teramati, GEV-Max (kappa specified, L-Moments) (m³/s)	Observed Q, GEV-Max (kappa specified, L-Moments) (m³/s)	实测 Q，GEV-Max (kappa specified, L-Moments)（m³/s）	観測 Q、GEV-Max (kappa specified, L-Moments)（m³/s）
+Debit teramati, Gumbel	Observed flow, Gumbel	实测流量，Gumbel	観測流量、Gumbel
+Frekuensi debit teramati (# tahun, Gumbel)	Observed flow frequency (# years, Gumbel)	实测流量频率（# 年，Gumbel）	観測流量の頻度（# 年、Gumbel）
+Q teramati, Gumbel (m³/s)	Observed Q, Gumbel (m³/s)	实测 Q，Gumbel（m³/s）	観測 Q、Gumbel（m³/s）
+Debit teramati, Gumbel SNI # (Yn, Sn)	Observed flow, Gumbel SNI # (Yn, Sn)	实测流量，Gumbel SNI # (Yn, Sn)	観測流量、Gumbel SNI # (Yn, Sn)
+Frekuensi debit teramati (# tahun, Gumbel SNI # (Yn, Sn))	Observed flow frequency (# years, Gumbel SNI # (Yn, Sn))	实测流量频率（# 年，Gumbel SNI # (Yn, Sn)）	観測流量の頻度（# 年、Gumbel SNI # (Yn, Sn)）
+Q teramati, Gumbel SNI # (Yn, Sn) (m³/s)	Observed Q, Gumbel SNI # (Yn, Sn) (m³/s)	实测 Q，Gumbel SNI # (Yn, Sn)（m³/s）	観測 Q、Gumbel SNI # (Yn, Sn)（m³/s）
+Debit teramati, Log Pearson III	Observed flow, Log Pearson III	实测流量，Log Pearson III	観測流量、Log Pearson III
+Frekuensi debit teramati (# tahun, Log Pearson III)	Observed flow frequency (# years, Log Pearson III)	实测流量频率（# 年，Log Pearson III）	観測流量の頻度（# 年、Log Pearson III）
+Q teramati, Log Pearson III (m³/s)	Observed Q, Log Pearson III (m³/s)	实测 Q，Log Pearson III（m³/s）	観測 Q、Log Pearson III（m³/s）
+Debit teramati, Log Normal	Observed flow, Log Normal	实测流量，Log Normal	観測流量、Log Normal
+Frekuensi debit teramati (# tahun, Log Normal)	Observed flow frequency (# years, Log Normal)	实测流量频率（# 年，Log Normal）	観測流量の頻度（# 年、Log Normal）
+Q teramati, Log Normal (m³/s)	Observed Q, Log Normal (m³/s)	实测 Q，Log Normal（m³/s）	観測 Q、Log Normal（m³/s）
+Debit teramati, Pearson III	Observed flow, Pearson III	实测流量，Pearson III	観測流量、Pearson III
+Frekuensi debit teramati (# tahun, Pearson III)	Observed flow frequency (# years, Pearson III)	实测流量频率（# 年，Pearson III）	観測流量の頻度（# 年、Pearson III）
+Q teramati, Pearson III (m³/s)	Observed Q, Pearson III (m³/s)	实测 Q，Pearson III（m³/s）	観測 Q、Pearson III（m³/s）
+Debit teramati, Log Normal # parameter	Observed flow, Log Normal # parameter	实测流量，Log Normal # parameter	観測流量、Log Normal # parameter
+Frekuensi debit teramati (# tahun, Log Normal # parameter)	Observed flow frequency (# years, Log Normal # parameter)	实测流量频率（# 年，Log Normal # parameter）	観測流量の頻度（# 年、Log Normal # parameter）
+Q teramati, Log Normal # parameter (m³/s)	Observed Q, Log Normal # parameter (m³/s)	实测 Q，Log Normal # parameter（m³/s）	観測 Q、Log Normal # parameter（m³/s）
+Jumlah pencilan bawah adalah yang terbesar dari sapuan keluar	The number of low outliers is the larger of the outward sweep	低异常值个数取外向扫描	低い外れ値の数は外向き掃引
+dan sapuan masuk	and the inward sweep	与内向扫描	と内向き掃引
+dengan nilai p dari simulasi Monte Carlo	with p-values from a Monte Carlo simulation of	的较大者，p 值来自蒙特卡洛模拟	の大きい方です。p 値はモンテカルロ計算
+sampel (Cohn dkk., 2013; England dkk., 2019).	samples (Cohn et al., 2013; England et al., 2019).	个样本（Cohn 等，2013；England 等，2019）。	標本によります（Cohn ら 2013、England ら 2019）。
+layak berarti parameter sah, p AD ≥ #, dan p PPCC ≥ #; "dipilih" adalah cara penaksiran dengan A² terkecil di antara yang layak.	acceptable means valid parameters, AD p ≥ #, and PPCC p ≥ #; "selected" is the estimation method with the smallest A² among the acceptable ones.	合格指参数有效、AD p ≥ #、PPCC p ≥ #；“选用”为合格者中 A² 最小的估计方法。	適合とは、母数が有効で AD の p ≥ #、PPCC の p ≥ # のことです。「選択」は適合する中で A² が最小の推定法です。
+A² = −n − (1/n) Σ (2i − 1)[ln F(x₍ᵢ₎) + ln(1 − F(x₍ₙ₊₁₋ᵢ₎))]; PPCC adalah korelasi data terurut dengan kuantil sebaran (Gringorten, Blom, Cunnane); nilai p dari bootstrap parametrik 200 sampel; ML GEV ditolak bila data di bawah 15 tahun atau κ di bawah −0,5, dan ML Pearson III ditolak bila |Cs| ≥ 2.	A² = −n − (1/n) Σ (2i − 1)[ln F(x₍ᵢ₎) + ln(1 − F(x₍ₙ₊₁₋ᵢ₎))]; PPCC is the correlation of the ordered data with the distribution quantiles (Gringorten, Blom, Cunnane); p-values come from a parametric bootstrap of 200 samples; ML for GEV is rejected when there are fewer than 15 years of data or κ is below −0.5, and ML for Pearson III when |Cs| ≥ 2.	A² = −n − (1/n) Σ (2i − 1)[ln F(x₍ᵢ₎) + ln(1 − F(x₍ₙ₊₁₋ᵢ₎))]；PPCC 为排序数据与分布分位数的相关系数（Gringorten、Blom、Cunnane）；p 值来自 200 个样本的参数自助法；数据少于 15 年或 κ 低于 −0.5 时不采用 GEV 的极大似然，|Cs| ≥ 2 时不采用 Pearson III 的极大似然。	A² = −n − (1/n) Σ (2i − 1)[ln F(x₍ᵢ₎) + ln(1 − F(x₍ₙ₊₁₋ᵢ₎))]。PPCC は順序データと分布分位点の相関（Gringorten、Blom、Cunnane）。p 値は 200 標本のパラメトリックブートストラップによります。データが 15 年未満または κ が −0.5 未満のとき GEV の最尤法を、|Cs| ≥ 2 のとき Pearson III の最尤法を採用しません。

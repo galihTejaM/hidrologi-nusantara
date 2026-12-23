@@ -18,7 +18,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  const L0=await pg.evaluate(()=>{const b=document.getElementById('pbbox');return{ada:!!b,prev:b&&b.previousElementSibling&&b.previousElementSibling.id,
   no:b&&(b.querySelector('h2 .stn')||{}).textContent,grp:[...document.querySelectorAll('#p11>.grp.fx')].map(x=>x.textContent),p2:!!b.closest('#p11'),
   app:JSON.stringify([LAST.mS,LAST.mN,LAST.mI,LAST.mK,LAST.qS.length])}});
- cek('kartu di tab 6, sesudah pembanding SNI 2415',L0.ada&&L0.p2&&L0.prev==='snibox',L0);
+ cek('kartu di tab 6, sesudah Metode Rasional dan rumus lama',L0.ada&&L0.p2&&L0.prev==='rsgbox',L0);
  cek('bernomor 6.x di kelompok pembanding hidrograf',/^6\.\d+$/.test(L0.no||'')&&L0.grp.includes('A. Hidrograf: kepekaan dan pembanding'),L0);
 
  console.log('2. Cara HEC-HMS');
@@ -38,8 +38,8 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  await pg.selectOption('#pbtr','S');await pg.selectOption('#pbdt','auto');await sleep(1200);
 
  console.log('3. Hasil software lain: contoh Excel HEC-HMS Way Apu');
- await pg.evaluate(()=>{document.querySelector('#pbbox details.pbadd').open=true});await pg.selectOption('#pbj','Q');await pg.click('#pbcontoh');await pg.click('#pbadd');await sleep(900);
- await pg.evaluate(()=>{document.querySelector('#pbbox details.pbadd').open=true});await pg.selectOption('#pbj','R');await pg.click('#pbcontoh');await pg.click('#pbadd');await sleep(900);
+ await pg.evaluate(()=>{document.querySelector('#pbaddd').open=true});await pg.selectOption('#pbj','Q');await pg.click('#pbcontoh');await pg.click('#pbadd');await sleep(900);
+ await pg.evaluate(()=>{document.querySelector('#pbaddd').open=true});await pg.selectOption('#pbj','R');await pg.click('#pbcontoh');await pg.click('#pbadd');await sleep(900);
  const B=await pg.evaluate(()=>[...document.querySelectorAll('#pbbox .pbe')].map(e=>[...e.querySelectorAll('table tr')].slice(1).map(r=>[...r.cells].map(c=>c.textContent.trim()))));
  cek('Qp 710/2032/2451 terbaca 3 baris',B[0]&&B[0].length===3&&B[0][0][2]==='710,0'&&B[0][2][2]==='2.451,0',B[0]);
  cek('R 96,3/193,0/221,9: selisih ≤ 1,3%, semua Layak',B[1]&&B[1].length===3&&B[1].every(r=>/Layak/.test(r[4])&&Math.abs(parseFloat(r[3].replace(',','.')))<=1.3),B[1]);
@@ -48,7 +48,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  const tx=await pg.evaluate(()=>{const r=HidroPembanding.hmsAll().rows.find(x=>x.T===100).r,p=n=>String(n).padStart(2,'0');
   return 'Date\tTime\tPrecip (MM)\tTotal Flow (M3/S)\tBaseflow (M3/S)\n'+r.t.map((t,i)=>{const d=new Date(Date.UTC(2000,0,1)+t*3600e3);return p(d.getUTCDate())+'Jan2000\t'+(d.getUTCHours()===0&&d.getUTCMinutes()===0&&t>0?'24:00':p(d.getUTCHours())+':'+p(d.getUTCMinutes()))+'\t0\t'+r.q[i].toFixed(2)+'\t0'}).join('\n')});
  const tx2=tx.split('\n').map((l,i)=>i?l.replace(/(\d{2}Jan2000)\t24:00/,(m,a)=>String(+a.slice(0,2)-1).padStart(2,'0')+'Jan2000\t24:00'):l).join('\n');
- await pg.evaluate(()=>{document.querySelector('#pbbox details.pbadd').open=true});await pg.selectOption('#pbj','H');await pg.selectOption('#pbT','100');await pg.fill('#pbnm','HEC-HMS 4.14');await pg.fill('#pbtx',tx2);await pg.click('#pbadd');await sleep(1200);
+ await pg.evaluate(()=>{document.querySelector('#pbaddd').open=true});await pg.selectOption('#pbj','H');await pg.selectOption('#pbT','100');await pg.fill('#pbnm','HEC-HMS 4.14');await pg.fill('#pbtx',tx2);await pg.click('#pbadd');await sleep(1200);
  const H=await pg.evaluate(()=>{const e=[...document.querySelectorAll('#pbbox .pbe')].pop();return{svg:!!e.querySelector('svg.ch'),t:[...e.querySelectorAll('table tr')].slice(1).map(r=>[...r.cells].map(c=>c.textContent.trim()))}});
  cek('hidrograf terbaca: grafik + NSE ≥ 0,99, volume selisih ≤ 1%',H.svg&&H.t.length===4&&parseFloat(H.t[3][1].replace(',','.'))>=0.99&&Math.abs(parseFloat(H.t[2][3].replace(',','.')))<=1,H.t);
 

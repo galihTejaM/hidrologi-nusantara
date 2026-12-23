@@ -12,12 +12,12 @@ let TK=[];// titik hilir: teks isian apa adanya, disimpan di #krbdata (JSON)
 const bersih=o=>{const r={};KOL.forEach(([k])=>r[k]=String((o&&o[k])??'').slice(0,40));return r};
 const inp=(id,lab,ph,sm)=>`<div class="fld"><label for="${id}">${lab}</label><input id="${id}" type="number" step="any" min="0" inputmode="decimal" placeholder="${ph}">${sm?`<small>${sm}</small>`:''}</div>`;
 const sel=(id,lab,O)=>`<div class="fld"><label for="${id}">${lab}</label><select id="${id}">${O.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></div>`;
-function kerangka(){return `<h2>Keruntuhan bendungan</h2><div class="sub">Perkiraan debit bobol bendungan urugan dan penelusurannya ke hilir, untuk penapisan awal.</div>
+function kerangka(){return `<h2>Keruntuhan bendungan</h2><div class="sub kk">Perkirakan debit di hilir bila bendungan urugan runtuh.</div>
  <div class="g">${sel('krbmode','Mode bobol',[['limpas','Limpas di atas puncak (overtopping)'],['piping','Rembesan (piping)']])}
  ${inp('krbhw','Tinggi air di atas dasar bukaan hw (m)','mis. 20')}${inp('krbv','Volume tampungan saat runtuh Vw (juta m³)','mis. 5')}
  ${sel('krbmat','Bahan timbunan',[['tanah','Tanah homogen, mudah tererosi'],['inti','Berinti kedap air atau urugan batu']])}</div>
  <div class="wdkt norc" id="krbwd"></div>
- <details class="mt" id="krbopsi"><summary>Isian pilihan: bukaan, luas genangan, debit awal</summary><div class="g mt">
+ <details class="lip" id="krbopsi"><summary>Isian bukaan, luas genangan, dan debit awal</summary><div class="g">
  ${inp('krbhb','Tinggi bukaan hb (m)','sama dengan hw')}${inp('krbb','Lebar bukaan rata-rata B (m)','Froehlich')}${inp('krbt','Waktu bukaan tf (jam)','Froehlich')}
  ${inp('krbas','Luas muka air waduk (km²)','2·Vw/hw')}${inp('krbq0','Debit sungai awal (m³/s)','0')}
  ${sel('krbq','Debit puncak yang dipakai',Object.entries(NQ).map(([k,v])=>[k,k==='f'?v+', bawaan':v]))}</div></details>
@@ -43,23 +43,16 @@ function hasil(D){if(!D)return `<div class="nt mt"><span>Isi tinggi air dan volu
  <div class="${luar.length?'w':'ok'} mt">${luar.length?'<b>Perlu dicek.</b> <span>Ada rumus pemeriksa di luar rentang 95% Froehlich. Pakai rentang debit, bukan satu angka, dan periksa data bendungan.</span>':'<b>Sejalan.</b> <span>Kedua rumus pemeriksa berada di dalam rentang 95% Froehlich.</span>'}</div>
  ${R.Qp>R.maks?'<div class="w mt">Qp melebihi batas atas aliran lewat bukaan yang terbentuk seketika. Periksa lebar bukaan dan tinggi air.</div>':''}
  ${R.potong?`<div class="nt mt"><span>Waktu bukaan ${jam(R.t0)} jam terlalu panjang untuk volume dan Qp ini.</span> <span>Waktu puncak dibatasi ${jam(R.tp)} jam agar volume tetap terjaga.</span></div>`:''}
- <h3 class="krbh">Perbandingan rumus</h3><div class="sc"><table>${th(['Rumus','Qp (m³/s)','Hasil','Lebar B (m)','Waktu tf (jam)'])}
- ${tr([NQ.f,g(R.Q.f,0),R.k==='f'?'<b>Dipakai</b>':'Acuan',g(R.F.B),jam(R.F.t)],R.k==='f')}${tr([NQ.m,g(R.Q.m,0),(R.k==='m'?'<b>Dipakai</b> ':'')+st('m'),'-',jam(R.M.t)],R.k==='m')}${tr([NQ.v,g(R.Q.v,0),(R.k==='v'?'<b>Dipakai</b> ':'')+st('v'),g(R.G.B),jam(R.G.t)],R.k==='v')}${adaB||R.k==='b'?tr([NQ.b,g(R.Q.b,0),(R.k==='b'?'<b>Dipakai</b> ':'')+st('b'),g(R.B),jam(R.t)],R.k==='b'):''}</table></div>
+ ${lip('krbrm','Perbandingan rumus',`<div class="sc"><table>${th(['Rumus','Qp (m³/s)','Hasil','Lebar B (m)','Waktu tf (jam)'])}
+ ${tr([NQ.f,g(R.Q.f,0),R.k==='f'?'<b>Dipakai</b>':'Acuan',g(R.F.B),jam(R.F.t)],R.k==='f')}${tr([NQ.m,g(R.Q.m,0),(R.k==='m'?'<b>Dipakai</b> ':'')+st('m'),'-',jam(R.M.t)],R.k==='m')}${tr([NQ.v,g(R.Q.v,0),(R.k==='v'?'<b>Dipakai</b> ':'')+st('v'),g(R.G.B),jam(R.G.t)],R.k==='v')}${adaB||R.k==='b'?tr([NQ.b,g(R.Q.b,0),(R.k==='b'?'<b>Dipakai</b> ':'')+st('b'),g(R.B),jam(R.t)],R.k==='b'):''}</table></div>`)}
  ${H?grafik(D):''}
  <h3 class="krbh">Debit dan muka air di hilir</h3>${akhir?`<div class="sc"><table>${th(['Titik','Qp (m³/s)','Tiba (jam)','Kedalaman (m)','Puncak (jam)','Elevasi muka air (m)','Kecepatan (m/s)','Jarak (km)','Reduksi Qp (%)'])}
  ${H.titik.map(t=>tr([`<span class="notr">${esc(t.p.nm)}</span>`,g(t.qp,0),jam(t.ta),g(t.h,2),jam(t.tp),isFinite(t.p.el)?g(t.p.el+t.h,2):'-',g(t.v,1),g(t.p.x,2),g(t.red*100,1)])).join('')}</table></div>
  ${landai.length?`<div class="w mt"><b>Sungai landai.</b> <span>Qp Muskingum-Cunge di hilir bisa terlalu kecil. Qp pembanding gelombang difusi:</span> <span class="notr">${landai.map(t=>`${esc(t.p.nm)} ${g(t.qh,0)} m³/s`).join('; ')}</span></div>`:''}
  <div class="sm">Tiba = saat kenaikan debit mencapai 5% dari kenaikan puncaknya.</div>`:`<div class="nt"><span>Tambahkan titik hilir untuk melihat waktu tiba dan tinggi muka air.</span> <b>${KOSONG}</b></div>`}
  ${T.kurang.length?`<div class="w mt"><span>Titik belum dihitung karena jarak, kemiringan, atau lebar belum terisi:</span> <span class="notr">${T.kurang.map(t=>esc(t.nm)).join(', ')}</span> <b>${KOSONG}</b></div>`:''}
- <div class="nt mt"><b>Kualitas analisa: penapisan awal.</b> <span>Gunakan model dinamis 2D dan data survei untuk peta genangan atau rencana tindak darurat.</span>${H?` <span>Selisih volume penelusuran terbesar ${g(evol,2)}%.</span>`:''}</div>
- <details class="nrc"><summary>Asumsi dan rujukan</summary><div>
- <p>Rumus empiris ini hanya untuk bendungan urugan, bukan bendungan beton.</p>
- <p>Hidrograf berbentuk segitiga dengan luas sama dengan volume tampungan: waktu dasar = 2·Vw/Qp.</p>
- <p>Qp Von Thun & Gillette dan Qp isian dihitung dari lebar dan waktu bukaan dengan persamaan Wetmore & Fread (1984).</p>
- ${R.AsKira?`<p>Luas muka air waduk belum diisi, jadi diperkirakan 2·Vw/hw = ${g(R.As/1e6,2)} km².</p>`:''}
- <p>Penelusuran memakai Muskingum-Cunge parameter tetap dengan penampang trapesium. Kedalaman dihitung dengan Manning pada debit puncak; bantaran, jembatan, dan aliran balik tidak dihitung.</p>
- <p class="notr">Froehlich (1995a, 1995b); MacDonald & Langridge-Monopolis (1984); Von Thun & Gillette (1990); Wetmore & Fread (1984); Wahl (1998, 2004); Cunge (1969); Hayami (1951); Ponce (1989); HEC TD-39 (2014).</p></div></details>`}
-function segarkan(){const b=$('krbox'),e=$('krbres');if(!b||!e)return;let D=null;try{D=hitung();const h=hasil(D);if(e.__h!==h){e.__h=h;e.innerHTML=h}}catch(err){console.error(err);e.__h='';e.innerHTML='<div class="er mt">Hitungan gagal. Periksa isian.</div>'}
+ ${rinci(`<b>Rumus:</b> hidrograf segitiga dengan waktu dasar 2·Vw/Qp; Qp dari lebar dan waktu bukaan memakai Wetmore &amp; Fread (1984); penelusuran Muskingum-Cunge dan kedalaman Manning pada penampang trapesium${R.AsKira?`; <span>luas muka air diperkirakan 2·Vw/hw = ${g(R.As/1e6,2)} km²</span>`:''}.`,'<b>Rujukan:</b> <span class="notr">Froehlich (1995a, 1995b); MacDonald &amp; Langridge-Monopolis (1984); Von Thun &amp; Gillette (1990); Wahl (1998, 2004); Cunge (1969); Hayami (1951); Ponce (1989); HEC TD-39 (2014).</span>',`<b>Catatan:</b> hanya penapisan awal untuk bendungan urugan; bantaran, jembatan, dan aliran balik tidak dihitung, jadi peta genangan perlu model 2D dan data survei.${H?` <span>Selisih volume penelusuran terbesar ${g(evol,2)}%.</span>`:''}`)}`}
+function segarkan(){const b=$('krbox'),e=$('krbres');if(!b||!e)return;let D=null;try{D=hitung();const h=hasil(D);if(e.__h!==h){e.__h=h;isiUlang(e,h)}}catch(err){console.error(err);e.__h='';e.innerHTML='<div class="er mt">Hitungan gagal. Periksa isian.</div>'}
  b.classList.toggle('norc',!D);try{ccApply(9)}catch(_){}}
 let TM=0;const nanti=()=>{clearTimeout(TM);TM=setTimeout(segarkan,180)};
 function simpan(){const h=$('krbdata');if(h){h.value=JSON.stringify(TK);h.dispatchEvent(new Event('input',{bubbles:true}))}}

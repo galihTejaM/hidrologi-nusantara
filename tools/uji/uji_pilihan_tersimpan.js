@@ -47,7 +47,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  await sleep(1500);await pg.evaluate(()=>HidroProyek.save());f=await simpanan();
  cek('simpan berikutnya tetap menyimpan pilihan lama (#iM)',f['#iM']==='metode-belum-ada',f['#iM']);
  // pengguna sendiri memilih metode lewat daftar "Metode dipakai" (Pemilihan metode, mengisi #iM lewat kode) → pilihan baru disimpan
- await pg.evaluate(()=>{const s=document.getElementById('mrM');for(const b of document.querySelectorAll('#nv button')){b.click();if(s.offsetParent)break}s.scrollIntoView({block:'center'})});await sleep(500);
+ await pg.evaluate(()=>{const s=document.getElementById('mrM');document.querySelector('#nv button[data-i="1"]').click();const h=s.closest('.cc.min');if(h)h.querySelector('h2').click();for(let d=s.closest('details');d;d=d.parentElement.closest('details'))d.open=true;s.scrollIntoView({block:'center'})});await sleep(500);
  await pg.focus('#mrM');await pg.keyboard.press('Home');await pg.keyboard.press('ArrowDown');await sleep(1500);await pg.evaluate(()=>HidroProyek.save());
  const pilihUser=await pg.$eval('#iM',e=>e.value);f=await simpanan();
  cek('setelah pengguna memilih sendiri, pilihan baru yang disimpan',f['#iM']===pilihUser&&pilihUser!=='metode-belum-ada',[f['#iM'],pilihUser]);

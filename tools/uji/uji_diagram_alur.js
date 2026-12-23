@@ -20,7 +20,7 @@ const BOLEH=/^(Tab \d+|1\.1|→ HSG A–D|IDF|ET0 Penman-Monteith|quantile mappi
   cek(`lebar ${w}px: tidak perlu digeser ke samping`,!r.geser,JSON.stringify(r));cek(`lebar ${w}px: tanpa galat`,!pg.err.length,pg.err);await pg.c.close()}
  console.log('Isi diagram');
  {const pg=await buka('id',390),t=await teks(pg);
-  for(const s of ['Masuk akun, lalu buat Pekerjaan baru','Uji Chi² dan Smirnov-Kolmogorov','GIUH (pilihan)','Analisis lanjutan','Debit bulanan F.J. Mock atau NRECA','Perkiraan debit musim (BMKG)','isian HEC-HMS','Simpan dan bagikan'])cek('memuat: '+s,t.includes(s));
+  for(const s of ['Masuk akun, lalu buat Pekerjaan baru','Uji Chi² dan Smirnov-Kolmogorov','GIUH (pilihan)','Analisis lanjutan','Neraca air F.J. Mock atau NRECA','Perkiraan musim (BMKG)','isian HEC-HMS','Simpan dan bagikan'])cek('memuat: '+s,t.includes(s));
   const p=await pg.evaluate(()=>{const d=document.createElement('div');d.innerHTML=flowSvg(1);const t=[...d.querySelectorAll('text')].map(x=>x.textContent);return{awal:t.includes('Awal'),simpan:t.includes('Simpan dan bagikan'),selesai:t.includes('Selesai')}});
   cek('diagram laporan penelitian tanpa langkah Awal/Simpan',!p.awal&&!p.simpan&&p.selesai,JSON.stringify(p));
   const sub=await pg.evaluate(()=>document.querySelector('#p5 .sub').textContent);cek('Readme memakai nama Hidrologi Nusantara dan menyebut cloud',/Hidrologi Nusantara/.test(sub)&&/cloud/.test(sub)&&!/tidak dikirim ke server/.test(sub),sub);

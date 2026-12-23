@@ -1,0 +1,274 @@
+Kepekaan parameter	Parameter sensitivity	参数敏感性	パラメータの感度
+Lihat parameter yang paling mengubah debit puncak.	See which parameter changes the peak flow most.	查看哪个参数对洪峰流量影响最大。	ピーク流量を最も変えるパラメータを確認します。
+paling mengubah debit puncak	changes the peak flow most	对洪峰流量影响最大	ピーク流量への影響が最大
+perubahan debit puncak	change in peak flow	洪峰流量变化	ピーク流量の変化
+HSS yang diuji	Unit hydrograph tested	所检验的单位线	検討する単位図
+Hasil untuk semua HSS	Results for all unit hydrographs	所有单位线的结果	すべての単位図の結果
+tiap parameter diubah satu per satu, parameter lain tetap: hujan T = # tahun (# mm), CN #, durasi # jam.	each parameter is changed one at a time, the others stay fixed: rainfall T = # years (# mm), CN #, duration # hours.	每次只改变一个参数，其他保持不变：降雨 T = # 年（# mm）、CN #、历时 # 小时。	パラメータを一つずつ変え、他は固定：雨量 T = # 年（# mm）、CN #、継続時間 # 時間。
+tiap parameter diubah satu per satu, parameter lain tetap: hujan PMP (# mm), CN #, durasi # jam.	each parameter is changed one at a time, the others stay fixed: PMP rainfall (# mm), CN #, duration # hours.	每次只改变一个参数，其他保持不变：PMP 降雨（# mm）、CN #、历时 # 小时。	パラメータを一つずつ変え、他は固定：PMP 雨量（# mm）、CN #、継続時間 # 時間。
+batang jingga berarti debit naik, batang biru berarti debit turun.	an orange bar means the flow rises, a blue bar means it falls.	橙色条表示流量增大，蓝色条表示流量减小。	橙色の棒は流量の増加、青色の棒は減少を示します。
+parameter dengan batang terpanjang perlu ditetapkan paling teliti atau dikalibrasi di tab #.	the parameter with the longest bar needs the most careful estimate, or calibration in tab #.	条形最长的参数需最仔细地确定，或在第 # 页率定。	棒が最も長いパラメータは最も慎重に設定するか、タブ # で検定します。
+Sembilan skenario CN dan lag	Nine CN and lag scenarios	CN 与滞时的九种情景	CN と遅れ時間の 9 シナリオ
+CN dan lag (waktu respons HSS) diubah terpisah; hujan, pola hujan, dan aliran dasar tetap.	CN and lag (unit hydrograph response time) are changed separately; rainfall, rainfall pattern and baseflow stay fixed.	CN 与滞时（单位线响应时间）分别改变；降雨、雨型和基流保持不变。	CN と遅れ時間（単位図の応答時間）を別々に変え、雨量・雨量パターン・基底流量は固定します。
+limpasan langsung tanpa aliran dasar; lag tidak mengubah volume.	direct runoff without baseflow; lag does not change the volume.	不含基流的直接径流；滞时不改变洪量。	基底流量を除く直接流出。遅れ時間は総量を変えません。
+±#% dan ±#% adalah rentang uji, bukan batas kesalahan; kesalahan sebenarnya perlu data debit banjir (tab #).	±#% and ±#% are test ranges, not error limits; the real error needs flood flow data (tab #).	±#% 和 ±#% 是检验范围，而非误差界限；实际误差需洪水流量数据（第 # 页）。	±#% と ±#% は検討範囲であり誤差の限界ではありません。実際の誤差には洪水流量データが必要です（タブ #）。
+Hitung banyak kombinasi pilihan sekaligus dan bandingkan debitnya.	Compute many option combinations at once and compare their flows.	一次计算多种选项组合并比较其流量。	多くの組み合わせを一度に計算し、流量を比較します。
+Pilih kombinasi yang dihitung	Choose the combinations to compute	选择要计算的组合	計算する組み合わせを選択
+Model DAS: DAS utuh (belum ada ≥ # sub-DAS).	Basin model: whole basin (fewer than # sub-basins so far).	流域模型：整个流域（子流域尚不足 # 个）。	流域モデル：流域全体（サブ流域が # 未満）。
+Dua pasangan metode	Two method pairs	两组方法	二組の手法
+Bandingkan pasangan SCS-CN dan HSS SCS dengan pasangan Green-Ampt dan HSS Snyder.	Compare the SCS-CN and SCS unit hydrograph pair with the Green-Ampt and Snyder unit hydrograph pair.	比较“SCS-CN + SCS 单位线”与“Green-Ampt + Snyder 单位线”两组方法。	「SCS-CN と SCS 単位図」の組と「Green-Ampt と Snyder 単位図」の組を比較します。
+Pasangan # lebih besar di semua kala ulang.	Pair # is larger at every return period.	第 # 组在所有重现期都较大。	組 # はすべての再現期間で大きくなります。
+Pasangan # lebih kecil di semua kala ulang.	Pair # is smaller at every return period.	第 # 组在所有重现期都较小。	組 # はすべての再現期間で小さくなります。
+Isian tanah dan waktu tunda	Soil and lag inputs	土壤与滞时输入	土壌と遅れ時間の入力
+hujan jam-jaman kedua pasangan sama, dihitung per sub-DAS; HSS Snyder tp # jam, tpR # jam, Cp #, puncak # m³/s/mm.	both pairs use the same hourly rainfall, computed per sub-basin; Snyder unit hydrograph tp # h, tpR # h, Cp #, peak # m³/s/mm.	两组采用相同的逐时降雨，按子流域计算；Snyder 单位线 tp # 小时，tpR # 小时，Cp #，峰值 # m³/s/mm。	両組とも同じ時間雨量をサブ流域ごとに計算。Snyder 単位図 tp # 時間、tpR # 時間、Cp #、ピーク # m³/s/mm。
+hujan jam-jaman kedua pasangan sama; HSS Snyder tp # jam, tpR # jam, Cp #, puncak # m³/s/mm.	both pairs use the same hourly rainfall; Snyder unit hydrograph tp # h, tpR # h, Cp #, peak # m³/s/mm.	两组采用相同的逐时降雨；Snyder 单位线 tp # 小时，tpR # 小时，Cp #，峰值 # m³/s/mm。	両組とも同じ時間雨量。Snyder 単位図 tp # 時間、tpR # 時間、Cp #、ピーク # m³/s/mm。
+, bab # dan #–#; Rawls dkk. (#); Chow dkk. (#) §#–#; USACE (#).	, chapters # and #–#; Rawls et al. (#); Chow et al. (#) §#–#; USACE (#).	，第 # 章和第 #–# 章；Rawls 等 (#)；Chow 等 (#) §#–#；USACE (#)。	、# 章と #–# 章；Rawls ら (#)；Chow ら (#) §#–#；USACE (#)。
+bila ada debit atau TMA tercatat, pakai pasangan yang lebih cocok di tab #; parameter tanah sebaiknya diukur di lapangan.	if recorded flow or water level is available, use the pair that fits better in tab #; soil parameters should be measured in the field.	若有实测流量或水位，请在第 # 页采用更吻合的一组；土壤参数宜现场测定。	流量や水位の記録があれば、タブ # でよりよく合う組を使います。土壌パラメータは現地測定が望まれます。
+HSS Gama I	Gama I unit hydrograph	Gama I 单位线	Gama I 単位図
+Bandingkan hasil utama dengan HSS dari data DAS di Pulau Jawa.	Compare the main result with a unit hydrograph derived from river basins on Java.	将主要结果与由爪哇岛流域数据建立的单位线进行比较。	主な結果を、ジャワ島の流域データから作られた単位図と比較します。
+Isi SF, SN, JN, D, WF, RUA untuk menghitung HSS Gama I.	Fill in SF, SN, JN, D, WF and RUA to compute the Gama I unit hydrograph.	填写 SF、SN、JN、D、WF、RUA 以计算 Gama I 单位线。	SF、SN、JN、D、WF、RUA を入力すると Gama I 単位図を計算します。
+Sri Harto (#), dari # DAS di Pulau Jawa.	Sri Harto (#), from # river basins on Java.	Sri Harto (#)，基于爪哇岛 # 个流域。	Sri Harto (#)、ジャワ島の # 流域から。
+hujan efektif, durasi, pola hujan, CN, dan aliran dasar sama dengan HSS lain di tab #; SIM = WF × RUA.	effective rainfall, duration, rainfall pattern, CN and baseflow are the same as for the other unit hydrographs in tab #; SIM = WF × RUA.	有效降雨、历时、雨型、CN 和基流与第 # 页其他单位线相同；SIM = WF × RUA。	有効雨量、継続時間、雨量パターン、CN、基底流量はタブ # の他の単位図と同じ。SIM = WF × RUA。
+Volume hidrograf satuan dari rumus # mm, disesuaikan ke # mm sehingga QP menjadi # m³/s/mm.	The formula gives a unit hydrograph volume of # mm, adjusted to # mm so that QP becomes # m³/s/mm.	公式得到的单位线体积为 # mm，调整为 # mm 后 QP 为 # m³/s/mm。	式による単位図の総量 # mm を # mm に調整し、QP は # m³/s/mm になります。
+Metode hujan efektif	Effective rainfall methods	有效降雨方法	有効雨量の手法
+Bandingkan SCS-CN dengan indeks φ, Horton, dan Green-Ampt.	Compare SCS-CN with the φ index, Horton and Green-Ampt.	将 SCS-CN 与 φ 指数、Horton 和 Green-Ampt 比较。	SCS-CN を φ 指標、Horton、Green-Ampt と比較します。
+hujan jam-jaman dan HSS sama dengan hasil utama; hanya cara menghitung kehilangan air yang berbeda.	hourly rainfall and unit hydrograph are the same as in the main result; only the loss method differs.	逐时降雨和单位线与主要结果相同；仅损失计算方法不同。	時間雨量と単位図は主な結果と同じで、損失の計算方法だけが異なります。
+φ biasanya dikalibrasi dari banjir yang tercatat.	φ is usually calibrated from recorded floods.	φ 通常由实测洪水率定。	φ は通常、記録された洪水から検定します。
+parameter tanah dari Rawls dkk. (#).	soil parameters from Rawls et al. (#).	土壤参数取自 Rawls 等 (#)。	土壌パラメータは Rawls ら (#) による。
+untuk desain, parameter tanah sebaiknya diukur di lapangan (uji infiltrasi).	for design, soil parameters should be measured in the field (infiltration test).	设计时土壤参数宜现场测定（入渗试验）。	設計では土壌パラメータを現地で測定することが望まれます（浸透試験）。
+f0, fc, dan k sebaiknya dari uji infiltrasi cincin ganda di lokasi.	f0, fc and k should come from a double-ring infiltration test on site.	f0、fc 和 k 宜取自现场双环入渗试验。	f0、fc、k は現地の二重リング浸透試験で求めるのが望まれます。
+Metode Rasional dan rumus lama	Rational Method and older formulas	推理公式法与旧公式	合理式と旧公式
+Bandingkan hasil utama dengan rumus empiris untuk DAS kecil.	Compare the main result with empirical formulas for small basins.	将主要结果与小流域经验公式进行比较。	主な結果を小流域向けの経験式と比較します。
+DAS ini # km², lebih luas dari batas # km² untuk rumus DAS kecil, jadi hasilnya hanya pembanding.	This basin covers # km², larger than the # km² limit for small-basin formulas, so the result is only a comparison.	本流域面积 # km²，超过小流域公式的 # km² 上限，因此结果仅供比较。	この流域は # km² で小流域式の上限 # km² を超えるため、結果は比較用です。
+Q = #·C·I·A; I dari kurva IDF tab # pada durasi tc = # jam (Kirpich).	Q = 0.278·C·I·A; I from the IDF curve in tab #2 at duration tc = #3 h (Kirpich).	Q = 0.278·C·I·A；I 取自第 #2 页 IDF 曲线，历时 tc = #3 小时（Kirpich）。	Q = 0.278·C·I·A。I はタブ #2 の IDF 曲線、継続時間 tc = #3 時間（Kirpich）。
+C = Pe/R24 memakai CN # dan Ia = # S; Qp HSS sudah termasuk aliran dasar # m³/s.	C = Pe/R24 uses CN # and Ia = # S; the unit hydrograph Qp includes a baseflow of # m³/s.	C = Pe/R24，采用 CN # 和 Ia = # S；单位线 Qp 已含基流 # m³/s。	C = Pe/R24 は CN # と Ia = # S を使用。単位図の Qp は基底流量 # m³/s を含みます。
+Rumus lama SNI #:#	Older formulas in SNI 2415:2016	SNI 2415:2016 中的旧公式	SNI 2415:2016 の旧公式
+Melchior, Der Weduwen, Haspers, dan Jepang	Melchior, Der Weduwen, Haspers and Japanese	Melchior、Der Weduwen、Haspers 和日本公式	Melchior、Der Weduwen、Haspers、日本式
+Jepang:	Japanese:	日本公式：	日本式：
+f = #/(β − #) − # + 1720β; V = #·(β·q·f·i²)^#; t = L/(#,6V); q = R/(#,6t) seperti contoh lampiran D.1, tanpa persentase hujan Gambar #, sehingga cenderung besar.	f = 1970/(β − 0.12) − 3960 + 1720β; V = 1.31·(β·q·f·i²)^0.2; t = L/(3.6V); q = R/(3.6t) as in the example in Appendix D.1, without the rainfall percentage of Figure 5, so it tends to be large.	f = 1970/(β − 0.12) − 3960 + 1720β；V = 1.31·(β·q·f·i²)^0.2；t = L/(3.6V)；q = R/(3.6t)，按附录 D.1 算例，未用图 5 的降雨百分比，因此偏大。	f = 1970/(β − 0.12) − 3960 + 1720β；V = 1.31·(β·q·f·i²)^0.2；t = L/(3.6V)；q = R/(3.6t)。付録 D.1 の例に従い図 5 の雨量率を使わないため、大きめになります。
+α = # − #/(βq + #); β = (# + (t+#)/(t+#)·f)/(# + f); q = (R/#)·#/(t + #); t = #·L·Q^#·i^# (SNI pers. # menulis #; dipakai # sesuai rumus asli), untuk t #/#–# jam.	α = 1 − 4.1/(βq + 7); β = (120 + (t+1)/(t+9)·f)/(120 + f); q = (R/240)·67.65/(t + 1.45); t = 0.25·L·Q^−0.125·i^−0.25 (SNI eq. 50 prints 0.125; 0.25 is used as in the original formula), for t 1/6–12 h.	α = 1 − 4.1/(βq + 7)；β = (120 + (t+1)/(t+9)·f)/(120 + f)；q = (R/240)·67.65/(t + 1.45)；t = 0.25·L·Q^−0.125·i^−0.25（SNI 式 50 写作 0.125；按原公式采用 0.25），适用于 t 1/6–12 小时。	α = 1 − 4.1/(βq + 7)；β = (120 + (t+1)/(t+9)·f)/(120 + f)；q = (R/240)·67.65/(t + 1.45)；t = 0.25·L·Q^−0.125·i^−0.25（SNI 式 50 は 0.125 と記載、原式の 0.25 を使用）、t 1/6〜12 時間に適用。
+V = #·i^# km/jam; t = L/V; r = R/#·(#/t)^(#/#); Q = C·r·f/#, C sama dengan metode Rasional di atas.	V = 72·i^0.6 km/h; t = L/V; r = R/24·(24/t)^(2/3); Q = C·r·f/3.6, with the same C as the Rational Method above.	V = 72·i^0.6 km/h；t = L/V；r = R/24·(24/t)^(2/3)；Q = C·r·f/3.6，C 与上方推理公式法相同。	V = 72·i^0.6 km/h；t = L/V；r = R/24·(24/t)^(2/3)；Q = C·r·f/3.6。C は上の合理式と同じ。
+Banjir rata-rata tahunan (MAF) dan faktor pembesar IOH	Mean annual flood (MAF) and IOH growth factor	多年平均洪峰 (MAF) 与 IOH 增长系数	年平均洪水 (MAF) と IOH 増幅係数
+Untuk pos duga air dengan data #–# tahun; pilih ambang q0 sehingga ada #–# puncak per tahun.	For gauging stations with #–# years of data; choose the threshold q0 so that there are #–# peaks per year.	适用于有 #–# 年数据的水文站；选择阈值 q0，使每年有 #–# 个洪峰。	#〜# 年のデータがある観測所向け。年 #〜# 回のピークになるよう閾値 q0 を選びます。
+hujan harian rencana	daily design rainfall	日设计暴雨	日計画雨量
+tanpa ARF untuk empat rumus pertama;	without ARF for the first four formulas;	前四个公式不使用 ARF；	最初の 4 式は ARF なし；
+GF diinterpolasi menurut luas DAS dan variat Gumbel; P idealnya dari peta isohiet IOH.	GF is interpolated by basin area and Gumbel variate; P should ideally come from the IOH isohyet map.	GF 按流域面积和 Gumbel 变量内插；P 宜取自 IOH 等雨量线图。	GF は流域面積と Gumbel 変量で補間。P は IOH の等雨量線図から求めるのが理想です。
+Hasil program lain	Results from other programs	其他程序的结果	他プログラムの結果
+Bandingkan hasil aplikasi dengan hasil program lain.	Compare the app's results with those of other programs.	将本应用的结果与其他程序的结果进行比较。	アプリの結果を他プログラムの結果と比較します。
+Cara HEC-HMS dengan data yang sama	HEC-HMS method with the same data	相同数据的 HEC-HMS 方法	同じデータでの HEC-HMS 方式
+Tambah hasil dari program lain	Add results from another program	添加其他程序的结果	他プログラムの結果を追加
+cara HEC-HMS # yang ditulis ulang di aplikasi, bukan keluaran resmi HEC-HMS; hujan tiap jam dibagi rata ke tiap Δt, HSS SCS memakai kurva NEH-4, dan Snyder dibentuk lewat Clark.	the HEC-HMS # method rewritten in the app, not official HEC-HMS output; hourly rainfall is spread evenly over each Δt, the SCS unit hydrograph uses the NEH-4 curve, and Snyder is built through Clark.	在应用中重写的 HEC-HMS # 方法，并非 HEC-HMS 官方输出；逐时降雨平均分配到每个 Δt，SCS 单位线采用 NEH-4 曲线，Snyder 通过 Clark 构建。	アプリ内で書き直した HEC-HMS # の方式で、HEC-HMS の公式出力ではありません。時間雨量は各 Δt に均等配分、SCS 単位図は NEH-4 曲線、Snyder は Clark で作成します。
+Aliran dasar dibagi ke sub-DAS menurut luas.	Baseflow is divided among the sub-basins by area.	基流按面积分配到各子流域。	基底流量は面積に応じてサブ流域へ配分します。
+diuji dengan HEC-HMS # asli pada # kasus: selisih Qp ≤ #%, waktu puncak sama, NSE ≥ #.	tested against the original HEC-HMS # in # cases: Qp difference ≤ #%, same peak time, NSE ≥ #.	与原版 HEC-HMS # 对比 # 个案例：Qp 差异 ≤ #%，峰现时间相同，NSE ≥ #。	本物の HEC-HMS # と # ケースで照合：Qp 差 ≤ #%、ピーク時刻は同じ、NSE ≥ #。
+Lihat rentang ketidakpastian hujan dan debit rencana.	See the uncertainty range of design rainfall and flow.	查看设计暴雨和设计流量的不确定范围。	計画雨量と計画流量の不確実性の幅を確認します。
+hujan # tahun	#-year rainfall	# 年一遇降雨	# 年確率雨量
+Tabel tiap kala ulang	Table for each return period	各重现期表	再現期間ごとの表
+Kolom Qp: batas bawah – taksiran – batas atas. * Kala ulang lebih dari # tahun sangat tidak pasti.	Qp column: lower limit – estimate – upper limit. * Return periods above # years are very uncertain.	Qp 列：下限 – 估计值 – 上限。* 超过 # 年的重现期非常不确定。	Qp 列：下限 – 推定値 – 上限。* # 年を超える再現期間は非常に不確実です。
+# hujan maksimum tahunan diambil ulang secara acak sebanyak B kali, lalu batasnya diambil dari persentil #% dan #%; debit memakai CN, pola hujan, ARF, dan HSS yang sama dengan tab #.	# annual maximum rainfalls are resampled at random B times, and the limits are the #% and #% percentiles; the flow uses the same CN, rainfall pattern, ARF and unit hydrograph as tab #.	将 # 个年最大降雨随机重抽样 B 次，界限取 #% 和 #% 百分位；流量采用与第 # 页相同的 CN、雨型、ARF 和单位线。	# 個の年最大雨量を B 回無作為に再抽出し、限界は #% と #% の百分位。流量はタブ # と同じ CN、雨量パターン、ARF、単位図を使用。
+bootstrap non-parametrik, Efron & Tibshirani (#).	non-parametric bootstrap, Efron & Tibshirani (#).	非参数自助法，Efron & Tibshirani (#)。	ノンパラメトリック・ブートストラップ、Efron & Tibshirani (#)。
+tab # tetap memakai nilai taksiran; batas atas dapat dipakai untuk kajian risiko.	tab # still uses the estimate; the upper limit can be used for a risk study.	第 # 页仍采用估计值；上限可用于风险研究。	タブ # は推定値を使い続けます。上限はリスク検討に使えます。
+Uji statistik lanjutan	Advanced statistical tests	高级统计检验	高度な統計検定
+Bandingkan cara lain untuk menguji dan menaksir distribusi.	Compare other ways to test and fit the distributions.	比较检验和拟合分布的其他方法。	分布の検定と推定の別の方法を比較します。
+Tabel # kombinasi dan uji pencilan bawah	Table of # combinations and low-outlier test	# 种组合表与低值离群检验	# 組み合わせの表と下側外れ値検定
+Uji pencilan bawah berganda MGBT (Bulletin 17C)	Multiple low-outlier test MGBT (Bulletin 17C)	多重低值离群检验 MGBT（Bulletin 17C）	多重下側外れ値検定 MGBT（Bulletin 17C）
+Uji Kolmogorov-Smirnov semua distribusi	Kolmogorov-Smirnov test for all distributions	所有分布的 Kolmogorov-Smirnov 检验	全分布の Kolmogorov-Smirnov 検定
+ACCEPT berarti Attained α lebih besar dari taraf α; N/A berarti parameter tidak dapat ditaksir.	ACCEPT means the attained α is larger than the α level; N/A means the parameters cannot be estimated.	ACCEPT 表示 Attained α 大于 α 水平；N/A 表示无法估计参数。	ACCEPT は Attained α が有意水準 α より大きいこと、N/A はパラメータを推定できないことを示します。
+mengikuti Hydrognomon: deret Kolmogorov dengan z = DMax·√n + (# − n)/# untuk n di bawah #, Gumbel dengan # dan #, L-moment tak bias, dan peluang empiris Weibull.	follows Hydrognomon: Kolmogorov series with z = DMax·√n + (# − n)/# for n below #, Gumbel with # and #, unbiased L-moments, and Weibull plotting positions.	遵循 Hydrognomon：Kolmogorov 级数，n 小于 #3 时 z = DMax·√n + (#1 − n)/#2，Gumbel 采用 #4 和 #5，无偏 L 矩，Weibull 经验频率。	Hydrognomon に準拠：n が #3 未満では z = DMax·√n + (#1 − n)/#2 の Kolmogorov 級数、Gumbel は #4 と #5、不偏 L モーメント、Weibull プロット。
+parameter ditaksir dari data yang sama sehingga uji cenderung longgar; Log Pearson III di tabel ini memakai nilai mutlak skewness logaritma (di bawah # dianggap nol), berbeda dari tabel hujan rencana.	the parameters are estimated from the same data, so the test tends to be lenient; Log Pearson III in this table uses the absolute log skewness (below # taken as zero), unlike the design rainfall table.	参数由同一数据估计，因此检验偏宽松；本表 Log Pearson III 采用对数偏态的绝对值（小于 # 视为零），与设计暴雨表不同。	パラメータを同じデータから推定するため検定は緩めです。この表の Log Pearson III は対数歪度の絶対値（# 未満はゼロ扱い）を使い、計画雨量の表とは異なります。
+MLE untuk GEV	MLE for GEV	GEV 的极大似然估计	GEV の最尤推定
+Untuk hujan # tahunan: momen # mm, MLE #–# mm.	For the #-year rainfall: moments # mm, MLE #–# mm.	# 年一遇降雨：矩法 # mm，极大似然法 #–# mm。	# 年確率雨量：積率法 # mm、最尤法 #〜# mm。
+Untuk hujan # tahunan: momen # mm, MLE # mm (MLE tanpa batas diabaikan karena tidak layak untuk data ini).	For the #-year rainfall: moments # mm, MLE # mm (unbounded MLE is ignored because it is not suitable for these data).	# 年一遇降雨：矩法 # mm，极大似然法 # mm（无界极大似然法不适用于本数据，已忽略）。	# 年確率雨量：積率法 # mm、最尤法 # mm（制約なし最尤法はこのデータに適さないため除外）。
+Selisihnya kecil (#%), jadi hasilnya relatif stabil.	The difference is small (#%), so the result is relatively stable.	差异较小（#%），结果相对稳定。	差は小さく（#%）、結果は比較的安定しています。
+Selisihnya besar (#%), jadi pakai sebagai rentang, bukan satu angka.	The difference is large (#%), so use it as a range, not a single value.	差异较大（#%），应作为范围而非单一数值使用。	差が大きい（#%）ため、単一の値ではなく幅として使ってください。
+MLE tanpa batas tidak layak dipakai untuk data ini.	Unbounded MLE is not suitable for these data.	无界极大似然法不适用于本数据。	制約なし最尤法はこのデータに適しません。
+Data hanya # tahun, terlalu pendek untuk menaksir κ tanpa batas.	Only # years of data, too short to estimate κ without bounds.	仅有 # 年数据，过短，无法无界估计 κ。	データは # 年のみで、制約なしで κ を推定するには短すぎます。
+Nilai κ di atas # membuat hujan kala ulang besar tidak wajar.	A κ above 0.5 makes the rainfall at long return periods unrealistic.	κ 大于 0.5 会使大重现期降雨不合理。	κ が 0.5 を超えると、長い再現期間の雨量が不自然になります。
+Hasil ini ditentukan oleh batas pencarian, bukan puncak likelihood:	These results are set by the search bounds, not by the likelihood peak:	这些结果由搜索边界决定，而非似然峰值：	これらの結果は尤度のピークではなく探索範囲の限界で決まっています：
+F(x) = exp{−[# + κ(x/λ − ψ)]^(#/κ)}; κ di bawah # berarti ekor atas terbatas, κ di atas # tidak terbatas.	F(x) = exp{−[1 + κ(x/λ − ψ)]^(−1/κ)}; κ below 0 means a bounded upper tail, κ above 0 an unbounded one.	F(x) = exp{−[1 + κ(x/λ − ψ)]^(−1/κ)}；κ 小于 0 表示上尾有界，κ 大于 0 表示无界。	F(x) = exp{−[1 + κ(x/λ − ψ)]^(−1/κ)}。κ が 0 未満なら上側の裾は有界、0 より大きければ無界です。
+batas pencarian #× sampai #× nilai awal mengikuti menu Parameters MLE Hydrognomon, yang hanya tersedia untuk GEV-Max momen.	the search bounds of 0.5× to 2× the starting value follow Hydrognomon's MLE Parameters menu, which is available only for GEV-Max moments.	搜索边界为初值的 0.5× 至 2×，遵循 Hydrognomon 的 MLE Parameters 菜单，该菜单仅适用于 GEV-Max 矩法。	探索範囲は初期値の 0.5×〜2× で、GEV-Max 積率法だけに用意された Hydrognomon の MLE Parameters メニューに従います。
+nilai awal berasal dari metode masing-masing; pada baris κ tetap hanya λ dan ψ yang dicari.	the starting values come from each method; in the fixed-κ rows only λ and ψ are searched.	初值取自各自的方法；固定 κ 的行仅搜索 λ 和 ψ。	初期値は各手法の値です。κ 固定の行では λ と ψ だけを探索します。
+Hujan rencana per titik	Design rainfall per point	各点设计暴雨	地点別の計画雨量
+Bandingkan hujan rencana tiap titik GPM dan stasiun.	Compare the design rainfall of each GPM point and gauge.	比较各 GPM 点与雨量站的设计暴雨。	各 GPM 点と観測所の計画雨量を比較します。
+Data pendek:	Short records:	数据较短：	短いデータ：
+kurvanya hanya untuk pembanding.	their curves are for comparison only.	其曲线仅供比较。	その曲線は比較用です。
+Pilih deret dan cara tampil	Choose series and display	选择序列与显示方式	系列と表示方法を選択
+hujan harian maksimum tahunan tiap sumber #–#; tahun dengan data kurang dari # hari tidak dipakai.	annual maximum daily rainfall of each source #–#; years with fewer than # days of data are not used.	各来源 #–# 年的年最大日降雨；数据少于 # 天的年份不采用。	各データ源の年最大日雨量 #〜#。データが # 日未満の年は使いません。
+batas pencilan = #^(ȳ ± Kn·s), Kn = # + #,28446n^# − #,49835n^# + #,491436n^# − #,037911n (Bulletin 17B), untuk n #–#.	outlier limits = 10^(ȳ ± Kn·s), Kn = −3.62201 + 6.28446n^0.25 − 2.49835n^0.5 + 0.491436n^0.75 − 0.037911n (Bulletin 17B), for n 10–149.	离群界限 = 10^(ȳ ± Kn·s)，Kn = −3.62201 + 6.28446n^0.25 − 2.49835n^0.5 + 0.491436n^0.75 − 0.037911n（Bulletin 17B），适用于 n 10–149。	外れ値の限界 = 10^(ȳ ± Kn·s)、Kn = −3.62201 + 6.28446n^0.25 − 2.49835n^0.5 + 0.491436n^0.75 − 0.037911n（Bulletin 17B）、n 10〜149 に適用。
+pencilan atas jangan dibuang bila kejadiannya nyata; kala ulang di atas # tahun dari data stasiun yang pendek sangat tidak pasti.	do not remove a high outlier if the event was real; return periods above # years from short gauge records are very uncertain.	若事件真实，请勿剔除高值离群点；由短期站点数据推求 # 年以上的重现期非常不确定。	実際の事象なら上側の外れ値を除外しないでください。短い観測データから求めた # 年超の再現期間は非常に不確実です。
+Tabel hujan rencana dan PMP tiap titik GPM	Design rainfall and PMP table for each GPM point	各 GPM 点设计暴雨与 PMP 表	GPM 点ごとの計画雨量と PMP の表
+Rincian PMP Hershfield (titik GPM, GPM areal, stasiun)	Hershfield PMP details (GPM points, areal GPM, gauges)	Hershfield PMP 详情（GPM 点、面 GPM、雨量站）	Hershfield PMP の詳細（GPM 点、流域平均 GPM、観測所）
+hujan harian maksimum tahunan tiap titik #–#, GPM sebelum terkoreksi, satuan mm.	annual maximum daily rainfall of each point #–#, GPM before correction, in mm.	各点 #–# 年的年最大日降雨，校正前 GPM，单位 mm。	各点の年最大日雨量 #〜#、補正前 GPM、単位 mm。
+hujan harian maksimum tahunan tiap titik #–#, GPM terkoreksi, satuan mm.	annual maximum daily rainfall of each point #–#, corrected GPM, in mm.	各点 #–# 年的年最大日降雨，校正后 GPM，单位 mm。	各点の年最大日雨量 #〜#、補正後 GPM、単位 mm。
+hujan harian maksimum tahunan tiap titik #–#, GPM setelah terkoreksi, satuan mm.	annual maximum daily rainfall of each point #–#, GPM after correction, in mm.	各点 #–# 年的年最大日降雨，校正后 GPM，单位 mm。	各点の年最大日雨量 #〜#、補正後 GPM、単位 mm。
+PMP = # × (Xn′ + Km·Sn′) dengan koreksi pencilan dan panjang data serta Km dari regresi, Hershfield (#).	PMP = # × (Xn′ + Km·Sn′) with outlier and record-length corrections and Km from regression, Hershfield (#).	PMP = # × (Xn′ + Km·Sn′)，含离群值与资料长度修正，Km 取自回归，Hershfield (#)。	PMP = # × (Xn′ + Km·Sn′)、外れ値とデータ長の補正あり、Km は回帰による、Hershfield (#)。
+PMP = X̄ + Km·S tanpa koreksi pencilan dan panjang data; Km #.	PMP = X̄ + Km·S without outlier and record-length corrections; Km #.	PMP = X̄ + Km·S，不含离群值与资料长度修正；Km #。	PMP = X̄ + Km·S、外れ値とデータ長の補正なし。Km #。
+R100/R2 adalah hujan # tahun dibagi hujan # tahun; deret di bawah # tahun tidak bermakna, dan stasiun memakai tahun dengan data minimal # hari.	R100/R2 is the #-year rainfall divided by the #-year rainfall; series shorter than # years are not meaningful, and gauges use years with at least # days of data.	R100/R2 为 # 年一遇降雨除以 # 年一遇降雨；少于 # 年的序列无意义，雨量站采用至少 # 天数据的年份。	R100/R2 は # 年確率雨量を # 年確率雨量で割った値です。# 年未満の系列は意味がなく、観測所は # 日以上のデータがある年を使います。
+Curah hujan rancangan (mm)	Design rainfall (mm)	设计暴雨 (mm)	計画雨量 (mm)
+Cocokkan CN dan waktu hidrograf dengan kejadian banjir yang tercatat.	Match the CN and hydrograph timing to recorded flood events.	使 CN 和过程线时间与实测洪水事件吻合。	CN とハイドログラフの時間を、記録された洪水に合わせます。
+Kolom per jam: hujan rata-rata DAS (mm), debit (m³/s), dan TMA waduk (m) bila ada.	Hourly columns: basin mean rainfall (mm), flow (m³/s), and reservoir level (m) if available.	逐时列：流域平均降雨 (mm)、流量 (m³/s)，如有则加水库水位 (m)。	毎時の列：流域平均雨量 (mm)、流量 (m³/s)、あれば貯水位 (m)。
+Tempel data kejadian kalibrasi untuk mulai.	Paste calibration event data to start.	粘贴率定事件数据以开始。	検定する洪水のデータを貼り付けて開始します。
+Pilihan kalibrasi	Calibration options	率定选项	検定の設定
+Ukuran kecocokan	Goodness of fit	拟合度指标	適合度の指標
+NSE = # − Σ(Qobs − Qsim)²/Σ(Qobs − Q̄obs)²; PBIAS = Σ(Qobs − Qsim)/ΣQobs × #%, positif bila hitungan lebih rendah dari catatan; KGE = # − √((r − #)² + (α − #)² + (β − #)²); RSR = √(# − NSE).	NSE = 1 − Σ(Qobs − Qsim)²/Σ(Qobs − Q̄obs)²; PBIAS = Σ(Qobs − Qsim)/ΣQobs × 100%, positive when the computed flow is below the record; KGE = 1 − √((r − 1)² + (α − 1)² + (β − 1)²); RSR = √(1 − NSE).	NSE = 1 − Σ(Qobs − Qsim)²/Σ(Qobs − Q̄obs)²；PBIAS = Σ(Qobs − Qsim)/ΣQobs × 100%，计算值低于实测时为正；KGE = 1 − √((r − 1)² + (α − 1)² + (β − 1)²)；RSR = √(1 − NSE)。	NSE = 1 − Σ(Qobs − Qsim)²/Σ(Qobs − Q̄obs)²；PBIAS = Σ(Qobs − Qsim)/ΣQobs × 100%（計算値が記録より小さいと正）；KGE = 1 − √((r − 1)² + (α − 1)² + (β − 1)²)；RSR = √(1 − NSE)。
+Moriasi dkk. (#); Modul # BTB # tabel #: NSE > # / # / #, RSR ≤ # / # / #, |PBIAS| < # / # / #%.	Moriasi et al. (2007); BTB Module 2 2022 table 6.1: NSE > 0.6 / 0.4 / 0.2, RSR ≤ 0.5 / 0.6 / 0.7, |PBIAS| < 10 / 15 / 25%.	Moriasi 等 (2007)；BTB 模块 2（2022）表 6.1：NSE > 0.6 / 0.4 / 0.2，RSR ≤ 0.5 / 0.6 / 0.7，|PBIAS| < 10 / 15 / 25%。	Moriasi ら (2007)；BTB モジュール 2（2022）表 6.1：NSE > 0.6 / 0.4 / 0.2、RSR ≤ 0.5 / 0.6 / 0.7、|PBIAS| < 10 / 15 / 25%。
+kalibrasi otomatis mencari CN #–# dan faktor waktu k	automatic calibration searches CN #–# and the time factor k	自动率定搜索 CN #–# 和时间系数 k	自動検定は CN #〜# と時間係数 k
+#–#; volume hidrograf satuan tetap, dan kejadian kedua diuji dengan parameter hasil kalibrasi.	0.3–3.0; the unit hydrograph volume stays fixed, and the second event is tested with the calibrated parameters.	0.3–3.0；单位线体积不变，第二场洪水用率定后的参数检验。	0.3〜3.0 を探索します。単位図の総量は固定し、二つ目の洪水は検定後のパラメータで検証します。
+CN (awal #)	CN (initial #)	CN（初始 #）	CN（初期 #）
+CN awal	initial CN	初始 CN	初期 CN
+faktor waktu k	time factor k	时间系数 k	時間係数 k
+aliran dasar	baseflow	基流	基底流量
+Frekuensi debit tercatat	Recorded flow frequency	实测流量频率	観測流量の頻度
+Bandingkan debit rencana dengan debit maksimum tahunan yang tercatat.	Compare the design flow with recorded annual maximum flows.	将设计流量与实测年最大流量进行比较。	計画流量を記録された年最大流量と比較します。
+Tempel tahun dan debit (m³/s), satu baris per tahun, minimal # tahun.	Paste year and flow (m³/s), one line per year, at least # years.	粘贴年份和流量 (m³/s)，每年一行，至少 # 年。	年と流量 (m³/s) を 1 年 1 行で貼り付けます（最低 # 年）。
+angka dalam kurung adalah debit HSS dibagi debit tercatat; makin dekat ke # makin cocok.	the number in brackets is the unit hydrograph flow divided by the recorded flow; the closer to #, the better the fit.	括号内为单位线流量除以实测流量；越接近 # 越吻合。	括弧内は単位図の流量を観測流量で割った値で、# に近いほどよく合います。
+data harian dibandingkan dengan rata-rata # jam terbesar dari hidrograf HSS.	daily data are compared with the largest #-hour mean of the hydrograph.	日数据与过程线最大 # 小时平均值比较。	日データはハイドログラフの最大 # 時間平均と比較します。
+bila rasionya jauh dari #, tinjau CN, waktu konsentrasi, atau hujan rencana; data # tahun atau lebih memberi hasil yang lebih dapat dipercaya.	if the ratio is far from #, review the CN, time of concentration or design rainfall; # or more years of data give a more reliable result.	若比值远离 #，请复核 CN、汇流时间或设计暴雨；# 年或以上数据的结果更可靠。	比が # から大きく離れる場合は CN、到達時間、計画雨量を見直してください。# 年以上のデータがあると信頼性が高まります。
+Saran HSS	Unit hydrograph suggestion	单位线建议	単位図の提案
+HSS terbaik adalah yang paling cocok dengan data tercatat.	The best unit hydrograph is the one that fits the recorded data best.	最佳单位线是与实测数据最吻合的那一条。	最良の単位図は、記録データに最もよく合うものです。
+Belum ada debit tercatat, jadi HSS terbaik belum bisa dipastikan.	There is no recorded flow yet, so the best unit hydrograph cannot be confirmed.	尚无实测流量，因此无法确定最佳单位线。	流量の記録がまだないため、最良の単位図は確定できません。
+Untuk sementara keempat HSS layak dipakai karena debitnya tidak saling menyimpang jauh.	For now all four unit hydrographs are acceptable because their flows do not differ much.	目前四种单位线均可采用，因为其流量相差不大。	流量の差が小さいため、当面は四つの単位図すべてを使えます。
+Debit keempat HSS berbeda jauh, sehingga belum ada yang lebih layak.	The four unit hydrographs give very different flows, so none is preferable yet.	四种单位线的流量相差很大，暂无更合适者。	四つの単位図の流量が大きく異なるため、まだ優劣をつけられません。
+Kecocokan dengan data tercatat	Fit to recorded data	与实测数据的吻合度	記録データとの適合
+Tempel kejadian banjir di kartu Kalibrasi, lalu tekan tombol di bawah.	Paste a flood event in the Calibration card, then press the button below.	在“率定”卡片粘贴洪水事件，然后按下方按钮。	「検定」カードに洪水データを貼り付け、下のボタンを押します。
+Kewajaran bila belum ada data	Plausibility when there are no data	无数据时的合理性	データがない場合の妥当性
+angka tebal hijau adalah yang paling baik atau memenuhi kriteria pada baris itu.	bold green marks the best value, or one that meets the criterion, in that row.	绿色粗体表示该行最佳或满足标准的数值。	緑の太字は、その行で最良または基準を満たす値です。
+kriteria kinerja Moriasi dkk. (#).	performance criteria of Moriasi et al. (#).	Moriasi 等 (#) 的性能标准。	Moriasi ら (#) の性能基準。
+kewajaran hanya menyaring calon; pastikan dengan data tercatat. Hujan rencana, CN, dan aliran dasar sama dengan tab #.	plausibility only screens the candidates; confirm with recorded data. Design rainfall, CN and baseflow are the same as in tab #.	合理性仅用于筛选；请用实测数据确认。设计暴雨、CN 和基流与第 # 页相同。	妥当性は候補を絞るだけです。記録データで確認してください。計画雨量、CN、基底流量はタブ # と同じです。
+Hitung muka air tertinggi dan debit keluar waduk saat banjir.	Compute the highest water level and reservoir outflow during a flood.	计算洪水期间的最高水位和水库出流。	洪水時の最高水位と貯水池の放流量を計算します。
+Pintu air dan tinggi jagaan (opsional)	Gates and freeboard (optional)	闸门与安全超高（可选）	ゲートと余裕高（任意）
+(2S₂/Δt + O₂) = I₁ + I₂ + (2S₁/Δt − O₁) dengan Δt # jam; debit pelimpah O = C·B·(H − mercu)	(2S₂/Δt + O₂) = I₁ + I₂ + (2S₁/Δt − O₁) with Δt # h; spillway flow O = C·B·(H − crest)	(2S₂/Δt + O₂) = I₁ + I₂ + (2S₁/Δt − O₁)，Δt # 小时；溢洪道流量 O = C·B·(H − 堰顶)	(2S₂/Δt + O₂) = I₁ + I₂ + (2S₁/Δt − O₁)、Δt # 時間。洪水吐流量 O = C·B·(H − 越流頂)
+ditambah debit pintu dan debit keluar tetap; tinggi jagaan = elevasi puncak − TMA maksimum.	plus gate flow and constant outflow; freeboard = crest elevation of the dam − maximum water level.	再加闸门流量和恒定出流；安全超高 = 坝顶高程 − 最高水位。	にゲート流量と一定放流量を加えます。余裕高 = 堤頂標高 − 最高水位。
+debit masuk semua kala ulang sama dengan debit di tab #.	the inflow at every return period is the same as in tab #.	各重现期的入流与第 # 页相同。	全再現期間の流入量はタブ # と同じです。
+TMA melampaui lengkung kapasitas; lengkapi sampai elevasi puncak bendungan.	The water level exceeds the capacity curve; extend it to the dam crest elevation.	水位超出库容曲线；请补充至坝顶高程。	水位が容量曲線を超えています。堤頂標高まで補ってください。
+Banjir desain dan tinggi jagaan	Design flood and freeboard	设计洪水与安全超高	設計洪水と余裕高
+Tentukan banjir desain dan periksa tinggi jagaan bendungan.	Set the design flood and check the dam freeboard.	确定设计洪水并检查大坝安全超高。	設計洪水を定め、ダムの余裕高を確認します。
+Komponen tinggi jagaan (opsional)	Freeboard components (optional)	安全超高组成（可选）	余裕高の構成要素（任意）
+SNI #:#; Modul # BTB # bab #, tabel # dan # (batas # m menurut tabel; teks Modul menulis # m).	SNI 3432:2020; BTB Module 2 2022 chapter 8, tables 8.1 and 8.2 (80 m limit from the table; the module text says 75 m).	SNI 3432:2020；BTB 模块 2（2022）第 8 章，表 8.1 和 8.2（表中界限为 80 m；正文写 75 m）。	SNI 3432:2020；BTB モジュール 2（2022）8 章、表 8.1 と 8.2（表の限界は 80 m、本文は 75 m）。
+Perkirakan debit di hilir bila bendungan urugan runtuh.	Estimate the downstream flow if an embankment dam fails.	估算土石坝溃决时的下游流量。	フィルダムが決壊した場合の下流流量を推定します。
+Isian bukaan, luas genangan, dan debit awal	Breach, reservoir area and initial flow inputs	溃口、水库面积与初始流量输入	決壊口、湛水面積、初期流量の入力
+hidrograf segitiga dengan waktu dasar #·Vw/Qp; Qp dari lebar dan waktu bukaan memakai Wetmore & Fread (#); penelusuran Muskingum-Cunge dan kedalaman Manning pada penampang trapesium.	triangular hydrograph with a base time of 2·Vw/Qp; Qp from breach width and time uses Wetmore & Fread (1984); Muskingum-Cunge routing and Manning depth in a trapezoidal section.	三角形过程线，底宽时间 2·Vw/Qp；由溃口宽度和时间求 Qp 采用 Wetmore & Fread (1984)；Muskingum-Cunge 演算，梯形断面 Manning 水深。	底辺時間 2·Vw/Qp の三角形ハイドログラフ。決壊幅と時間からの Qp は Wetmore & Fread (1984)、追跡は Muskingum-Cunge、台形断面の水深は Manning。
+hidrograf segitiga dengan waktu dasar #·Vw/Qp; Qp dari lebar dan waktu bukaan memakai Wetmore & Fread (#); penelusuran Muskingum-Cunge dan kedalaman Manning pada penampang trapesium;	triangular hydrograph with a base time of 2·Vw/Qp; Qp from breach width and time uses Wetmore & Fread (1984); Muskingum-Cunge routing and Manning depth in a trapezoidal section;	三角形过程线，底宽时间 2·Vw/Qp；由溃口宽度和时间求 Qp 采用 Wetmore & Fread (1984)；Muskingum-Cunge 演算，梯形断面 Manning 水深；	底辺時間 2·Vw/Qp の三角形ハイドログラフ。決壊幅と時間からの Qp は Wetmore & Fread (1984)、追跡は Muskingum-Cunge、台形断面の水深は Manning；
+luas muka air diperkirakan #·Vw/hw = # km²	the water surface area is estimated as #·Vw/hw = # km²	水面面积按 #·Vw/hw 估算 = # km²	水面面積は #·Vw/hw = # km² と推定
+hanya penapisan awal untuk bendungan urugan; bantaran, jembatan, dan aliran balik tidak dihitung, jadi peta genangan perlu model 2D dan data survei.	preliminary screening for embankment dams only; floodplains, bridges and backwater are not computed, so an inundation map needs a 2D model and survey data.	仅为土石坝的初步筛查；未计算滩地、桥梁和回水，因此淹没图需要二维模型和测量数据。	フィルダムの予備的な検討用です。氾濫原、橋、背水は計算しないため、浸水図には 2D モデルと測量データが必要です。
+Evapotranspirasi	Evapotranspiration	蒸散发	蒸発散
+Isi data iklim bulanan untuk menghitung penguapan.	Enter monthly climate data to compute evaporation.	填写逐月气候数据以计算蒸发。	月別の気候データを入力して蒸発量を計算します。
+Angka iklim awal bersifat umum; ganti dengan data stasiun BMKG terdekat.	The initial climate values are generic; replace them with data from the nearest BMKG station.	初始气候值为通用值；请替换为最近 BMKG 气象站的数据。	初期の気候値は一般値です。最寄りの BMKG 観測所のデータに置き換えてください。
+Rumus Penman-Monteith:	Penman-Monteith formula:	Penman-Monteith 公式：	Penman-Monteith 式：
+ET0 = [#,408Δ(Rn − G) + γ·#/(T + #)·u₂(es − ea)] / [Δ + γ(# + #,34u₂)], G = # (bulanan), Rs = (# + #,5n/N)Ra.	ET0 = [0.408Δ(Rn − G) + γ·900/(T + 273)·u₂(es − ea)] / [Δ + γ(1 + 0.34u₂)], G = 0 (monthly), Rs = (0.25 + 0.5n/N)Ra.	ET0 = [0.408Δ(Rn − G) + γ·900/(T + 273)·u₂(es − ea)] / [Δ + γ(1 + 0.34u₂)]，G = 0（逐月），Rs = (0.25 + 0.5n/N)Ra。	ET0 = [0.408Δ(Rn − G) + γ·900/(T + 273)·u₂(es − ea)] / [Δ + γ(1 + 0.34u₂)]、G = 0（月単位）、Rs = (0.25 + 0.5n/N)Ra。
+Rumus Hargreaves:	Hargreaves formula:	Hargreaves 公式：	Hargreaves 式：
+ET0 = #·#,408Ra·(T + #)·√(Tmaks − Tmin), dipakai bila hanya ada data suhu.	ET0 = 0.0023·0.408Ra·(T + 17.8)·√(Tmax − Tmin), used when only temperature data are available.	ET0 = 0.0023·0.408Ra·(T + 17.8)·√(Tmax − Tmin)，仅有气温数据时采用。	ET0 = 0.0023·0.408Ra·(T + 17.8)·√(Tmax − Tmin)、気温データしかない場合に使用。
+FAO-56, Allen dkk. (#). Angka iklim awal adalah nilai umum daerah tropis dataran rendah.	FAO-56, Allen et al. (1998). The initial climate values are generic for tropical lowlands.	FAO-56，Allen 等 (1998)。初始气候值为热带低地通用值。	FAO-56、Allen ら (1998)。初期の気候値は熱帯低地の一般値です。
+Hitung debit yang tersedia pada #% dan #% waktu.	Compute the flow available #% and #% of the time.	计算 #% 和 #% 时间内可用的流量。	時間の #% と #% で利用できる流量を計算します。
+Sertakan debit andalan di naskah artikel	Include dependable flow in the article draft	在论文草稿中包含保证流量	確保流量を論文原稿に含める
+Parameter F.J. Mock	F.J. Mock parameters	F.J. Mock 参数	F.J. Mock のパラメータ
+Parameter NRECA	NRECA parameters	NRECA 参数	NRECA のパラメータ
+Kurva durasi debit	Flow duration curve	流量历时曲线	流況曲線
+Hitungan per tahun	Calculation by year	逐年计算	年ごとの計算
+Rumus F.J. Mock:	F.J. Mock formula:	F.J. Mock 公式：	F.J. Mock 式：
+Rumus NRECA:	NRECA formula:	NRECA 公式：	NRECA 式：
+neraca air bulanan dari evapotranspirasi terbatas, lengas tanah, infiltrasi, dan tampungan air tanah; lengas tanah awal = SMC. Persamaannya ada di tabel Hitungan per tahun.	monthly water balance from limited evapotranspiration, soil moisture, infiltration and groundwater storage; initial soil moisture = SMC. The equations are in the Calculation by year table.	由有限蒸散发、土壤水分、入渗和地下水蓄量构成的逐月水量平衡；初始土壤水分 = SMC。方程见“逐年计算”表。	制限蒸発散、土壌水分、浸透、地下水貯留による月別水収支。初期土壌水分 = SMC。式は「年ごとの計算」の表にあります。
+Nominal = # + #,2Ra = # mm (Ra hujan tahunan rata-rata # mm); AET/PET = (P/PET)(# − #,5Wi) + #,5Wi bila P/PET < # dan Wi < #, selain itu #; rasio kelebihan kelengasan #[# + tanh((Wi − #)/#)] bila WB > #, selain itu #.	Nominal = 100 + 0.2Ra = #3 mm (Ra mean annual rainfall #4 mm); AET/PET = (P/PET)(1 − 0.5Wi) + 0.5Wi if P/PET < 1 and Wi < 2, otherwise 1; excess moisture ratio 0.5[1 + tanh((Wi − 1)/0.52)] if WB > 0, otherwise 0.	Nominal = 100 + 0.2Ra = #3 mm（Ra 为多年平均降雨 #4 mm）；当 P/PET < 1 且 Wi < 2 时 AET/PET = (P/PET)(1 − 0.5Wi) + 0.5Wi，否则为 1；WB > 0 时超额水分比 0.5[1 + tanh((Wi − 1)/0.52)]，否则为 0。	Nominal = 100 + 0.2Ra = #3 mm（Ra は平均年雨量 #4 mm）。P/PET < 1 かつ Wi < 2 なら AET/PET = (P/PET)(1 − 0.5Wi) + 0.5Wi、それ以外は 1。過剰水分比は WB > 0 なら 0.5[1 + tanh((Wi − 1)/0.52)]、それ以外は 0。
+Debit andalan:	Dependable flow:	保证流量：	確保流量：
+debit # tahun diurutkan dari terbesar, peluang terlampaui m/(n + #), lalu dibaca pada peluang #%; kolom tahunan memakai semua bulan.	the flows of # years are sorted from the largest, exceedance probability m/(n + #), then read at #%; the annual column uses all months.	将 # 年流量由大到小排序，超过概率 m/(n + #)，读取 #% 处的值；年列采用所有月份。	# 年分の流量を大きい順に並べ、超過確率 m/(n + #) から #% の値を読み取ります。年の列は全月を使います。
+hujan wilayah GPM #–#, luas # km². Rujukan Mock (#). Cocokkan parameter dengan debit bulanan tercatat bila ada.	areal GPM rainfall #–#, area # km². Reference Mock (#). Match the parameters to recorded monthly flows if available.	面平均 GPM 降雨 #–#，面积 # km²。参考文献 Mock (#)。如有实测月流量，请据此调整参数。	流域平均 GPM 雨量 #〜#、面積 # km²。参考文献 Mock (#)。月流量の記録があればパラメータを合わせてください。
+hujan wilayah GPM #–# terkoreksi, luas # km². Rujukan Mock (#). Cocokkan parameter dengan debit bulanan tercatat bila ada.	corrected areal GPM rainfall #–#, area # km². Reference Mock (#). Match the parameters to recorded monthly flows if available.	校正后的面平均 GPM 降雨 #–#，面积 # km²。参考文献 Mock (#)。如有实测月流量，请据此调整参数。	補正済み流域平均 GPM 雨量 #〜#、面積 # km²。参考文献 Mock (#)。月流量の記録があればパラメータを合わせてください。
+hujan wilayah GPM #–#, luas # km². Rujukan Crawford & Thurin (#). Cocokkan parameter dengan debit bulanan tercatat bila ada.	areal GPM rainfall #–#, area # km². Reference Crawford & Thurin (#). Match the parameters to recorded monthly flows if available.	面平均 GPM 降雨 #–#，面积 # km²。参考文献 Crawford & Thurin (#)。如有实测月流量，请据此调整参数。	流域平均 GPM 雨量 #〜#、面積 # km²。参考文献 Crawford & Thurin (#)。月流量の記録があればパラメータを合わせてください。
+hujan wilayah GPM #–# terkoreksi, luas # km². Rujukan Crawford & Thurin (#). Cocokkan parameter dengan debit bulanan tercatat bila ada.	corrected areal GPM rainfall #–#, area # km². Reference Crawford & Thurin (#). Match the parameters to recorded monthly flows if available.	校正后的面平均 GPM 降雨 #–#，面积 # km²。参考文献 Crawford & Thurin (#)。如有实测月流量，请据此调整参数。	補正済み流域平均 GPM 雨量 #〜#、面積 # km²。参考文献 Crawford & Thurin (#)。月流量の記録があればパラメータを合わせてください。
+Perkiraan musim	Seasonal outlook	季节预估	季節の見通し
+Lihat perkiraan debit menurut prakiraan musim BMKG.	See the flow outlook based on the BMKG seasonal forecast.	查看根据 BMKG 季节预报的流量预估。	BMKG の季節予報に基づく流量の見通しを確認します。
+Isi bobot sesuai perkiraan luas DAS di tiap Zona Musim (ZOM).	Enter weights according to the estimated basin area in each Season Zone (ZOM).	按流域在各季节区（ZOM）中的估计面积填写权重。	各季節区分（ZOM）に占める流域面積の見積もりに応じて重みを入力します。
+Belum ada Zona Musim (ZOM) yang dipilih.	No Season Zone (ZOM) has been selected yet.	尚未选择季节区（ZOM）。	季節区分（ZOM）はまだ選択されていません。
+Periode musim	Season period	季节时段	季節の期間
+hujannya serupa	with similar rainfall	降雨相似	雨量が類似
+tahun serupa < #	similar years < #	相似年份 < #	類似年 < #
+Kurang dari # tahun data yang hujan musimnya serupa.	Fewer than # years of data have a similar seasonal rainfall.	季节降雨相似的数据年份少于 # 年。	季節雨量が類似する年が # 年未満です。
+Hampir semua tahun masuk rentang, jadi hasilnya mendekati rata-rata; periksa bobot luas tiap ZOM.	Almost all years fall in the range, so the result is close to the average; check the area weight of each ZOM.	几乎所有年份都在范围内，结果接近平均值；请检查各 ZOM 的面积权重。	ほぼすべての年が範囲に入るため結果は平均に近くなります。各 ZOM の面積重みを確認してください。
+Tabel debit tiap bulan	Monthly flow table	逐月流量表	月別流量の表
+Tahun yang hujannya serupa	Years with similar rainfall	降雨相似的年份	雨量が類似する年
+Persentase hujan musim terhadap normal; garis bawah = tahun yang dipakai.	Seasonal rainfall as a percentage of normal; underlined = years used.	季节降雨占常年的百分比；下划线＝所用年份。	平年に対する季節雨量の割合。下線＝使用した年。
+Debit dari NRECA dengan parameter kartu Debit andalan.	Flow from NRECA with the parameters of the Dependable flow card.	流量由 NRECA 计算，参数取自“保证流量”卡片。	流量は「確保流量」カードのパラメータによる NRECA の計算値です。
+Debit dari F.J. Mock dengan parameter kartu Debit andalan.	Flow from F.J. Mock with the parameters of the Dependable flow card.	流量由 F.J. Mock 计算，参数取自“保证流量”卡片。	流量は「確保流量」カードのパラメータによる F.J. Mock の計算値です。
+Terendah, tengah (median), dan tertinggi dari # tahun serupa.	Lowest, middle (median) and highest of # similar years.	# 个相似年份的最低、中位和最高值。	類似する # 年の最低、中央値、最高。
+gabungan ZOM	combined ZOM	ZOM 组合	ZOM の組み合わせ
+hujan musim normal # mm adalah rata-rata GPM #–# (BMKG memakai #–#).	the normal seasonal rainfall of # mm is the GPM mean for #–# (BMKG uses #–#).	常年季节降雨 # mm 为 GPM #–# 年平均（BMKG 采用 #–#）。	平年の季節雨量 # mm は GPM の #〜# 年平均です（BMKG は #〜# 年を使用）。
+ini skenario, bukan angka pasti: BMKG memberi kategori tanpa angka peluang, dan batas ZOM tidak sama dengan batas DAS. Perbarui ZOM tiap BMKG menerbitkan buku prediksi baru.	this is a scenario, not an exact figure: BMKG gives categories without probabilities, and ZOM boundaries differ from basin boundaries. Update the ZOM whenever BMKG issues a new forecast book.	这是情景而非确定数值：BMKG 只给出类别而无概率，且 ZOM 边界与流域边界不同。BMKG 发布新预报册时请更新 ZOM。	これはシナリオであり確定値ではありません。BMKG は確率なしの区分のみを示し、ZOM の境界は流域境界と異なります。BMKG が新しい予報書を出すたびに ZOM を更新してください。
+Naskah artikel	Article draft	论文草稿	論文原稿
+Unduh draf artikel dari hasil analisa, lalu lengkapi bagian bertanda [ … ].	Download an article draft from the results, then complete the parts marked [ … ].	下载由分析结果生成的论文草稿，然后补全标有 [ … ] 的部分。	解析結果から論文の下書きをダウンロードし、[ … ] の部分を補ってください。
+Kop, afiliasi, dan kualitas PDF	Header, affiliation and PDF quality	页眉、单位与 PDF 质量	ヘッダー、所属、PDF の品質
+Makin tinggi, makin tajam tetapi berkas lebih besar.	Higher is sharper, but the file is larger.	越高越清晰，但文件越大。	高いほど鮮明ですが、ファイルは大きくなります。
+Isi:	Contents:	内容：	内容：
+Bentuk:	Layout:	版式：	体裁：
+Nomor:	Numbers:	编号：	番号：
+pendahuluan, pembahasan, dan kesimpulan adalah draf otomatis dari angka hasil analisa; sesuaikan dengan kalimat Anda sendiri.	the introduction, discussion and conclusion are automatic drafts from the result figures; adapt them in your own words.	引言、讨论和结论是根据结果数据自动生成的草稿；请用您自己的语言修改。	序論、考察、結論は結果の数値から自動作成した下書きです。ご自身の言葉に直してください。
+kertas A4 dengan tata letak jurnal JTRESDA; tabel, gambar, persamaan, dan daftar pustaka diberi nomor.	A4 paper with the JTRESDA journal layout; tables, figures, equations and references are numbered.	A4 纸，采用 JTRESDA 期刊版式；表、图、公式和参考文献均编号。	A4 用紙、JTRESDA 誌の体裁。表、図、式、参考文献に番号が付きます。
+Word dapat diedit, sedangkan PDF berupa gambar halaman.	Word can be edited, while the PDF consists of page images.	Word 可编辑，而 PDF 为页面图像。	Word は編集できますが、PDF はページ画像です。
+Laporan perhitungan	Calculation report	计算报告	計算報告書
+Unduh laporan lengkap berisi semua isian dan hasil.	Download the full report with all inputs and results.	下载包含所有输入和结果的完整报告。	すべての入力と結果を含む報告書をダウンロードします。
+Gambaran umum DAS	Basin overview	流域概况	流域の概要
+Teks bagian pendahuluan	Text for the introduction	引言部分文字	序論の文章
+Pisahkan paragraf dengan satu baris kosong.	Separate paragraphs with one blank line.	段落之间空一行。	段落は空行 1 行で区切ります。
+Kota dan kualitas PDF	City and PDF quality	城市与 PDF 质量	都市名と PDF の品質
+sampul dengan ringkasan hasil, kata pengantar, daftar isi, isian dan hasil setiap bagian, kesimpulan, saran, dan lampiran.	cover with a results summary, foreword, table of contents, inputs and results of each section, conclusions, recommendations and appendices.	含结果摘要的封面、前言、目录、各部分的输入与结果、结论、建议和附录。	結果概要付きの表紙、まえがき、目次、各章の入力と結果、結論、提言、付録。
+nomor bagian sama dengan nomor kartu di aplikasi, dan setiap tabel diberi sumber.	section numbers match the card numbers in the app, and every table states its source.	章节编号与应用中的卡片编号一致，每个表都注明来源。	節番号はアプリのカード番号に対応し、すべての表に出典が付きます。
+Isian berubah; tekan "Buat pratinjau" lagi.	Inputs have changed; press "Create preview" again.	输入已更改；请再次按“生成预览”。	入力が変わりました。もう一度「プレビュー作成」を押してください。
+Excel dan CSV	Excel and CSV	Excel 与 CSV	Excel と CSV
+Unduh hitungan dengan rumus Excel yang dapat diperiksa.	Download the calculations with Excel formulas you can check.	下载带有可核查 Excel 公式的计算。	確認できる Excel の数式付きの計算をダウンロードします。
+Salin nilai ini untuk menghitung ulang di HEC-HMS.	Copy these values to recompute in HEC-HMS.	复制这些数值以在 HEC-HMS 中重新计算。	これらの値をコピーして HEC-HMS で再計算します。
+Basin Model dan Subbasin	Basin Model and Subbasin	Basin Model 与 Subbasin	Basin Model と Subbasin
+Isi dari Ordinat HSS # jam (M3/S untuk # mm)	From the #-hour unit hydrograph ordinates (M3/S per # mm)	取自 # 小时单位线纵坐标（每 # mm 的 M3/S）	# 時間単位図の縦距から（# mm あたり M3/S）
+Meteorologic Model dan Control Specifications	Meteorologic Model and Control Specifications	Meteorologic Model 与 Control Specifications	Meteorologic Model と Control Specifications
+Total Storm Gage = hujan total per jam	Total Storm Gage = hourly total rainfall	Total Storm Gage = 逐时总降雨	Total Storm Gage = 毎時の総雨量
+Hujan total per jam (mm)	Hourly total rainfall (mm)	逐时总降雨 (mm)	毎時の総雨量 (mm)
+Tempel ke tabel Time-Series Gage.	Paste into the Time-Series Gage table.	粘贴到 Time-Series Gage 表。	Time-Series Gage の表に貼り付けます。
+Ordinat HSS # jam (m³/s per # mm)	#-hour unit hydrograph ordinates (m³/s per # mm)	# 小时单位线纵坐标（每 # mm 的 m³/s）	# 時間単位図の縦距（# mm あたり m³/s）
+Sub-DAS dan Reach Muskingum	Sub-basins and Muskingum reaches	子流域与 Muskingum 河段	サブ流域と Muskingum 河道
+Tiap sub-DAS menjadi Subbasin; Lr > # diberi Reach Muskingum menuju titik tinjau.	Each sub-basin becomes a Subbasin; Lr > # gets a Muskingum Reach to the outlet.	每个子流域作为一个 Subbasin；Lr > # 时设置通往控制点的 Muskingum Reach。	各サブ流域を Subbasin とし、Lr > # には基準点までの Muskingum Reach を設けます。
+Hasil aplikasi untuk dibandingkan	App results for comparison	用于对比的应用结果	比較用のアプリの結果
+Langkah waktu:	Time step:	时间步长：	計算時間間隔：
+HSS SCS dan Snyder:	SCS and Snyder unit hydrographs:	SCS 与 Snyder 单位线：	SCS と Snyder の単位図：
+pakai Δt # jam di HEC-HMS #.x dengan satuan Metric agar sama dengan aplikasi.	use Δt # h in HEC-HMS #.x with Metric units to match the app.	在 HEC-HMS #.x 中采用 Δt # 小时和 Metric 单位，以与应用一致。	アプリと合わせるため、HEC-HMS #.x では Δt # 時間、Metric 単位を使います。
+centang “Setara HEC-HMS” di tab #, karena HEC-HMS memakai kurva SCS tak berdimensi (PRF #) dan membentuk Snyder dari model Clark.	tick “Equivalent to HEC-HMS” in tab #, because HEC-HMS uses the dimensionless SCS curve (PRF #) and builds Snyder from the Clark model.	在第 # 页勾选“等同 HEC-HMS”，因为 HEC-HMS 采用 SCS 无量纲曲线（PRF #），并由 Clark 模型构建 Snyder。	タブ # で「HEC-HMS 相当」を選んでください。HEC-HMS は SCS 無次元曲線（PRF #）を使い、Snyder を Clark モデルから作るためです。
+isikan hujan total, bukan hujan efektif, karena HEC-HMS menghitung sendiri kehilangan SCS-CN.	enter total rainfall, not effective rainfall, because HEC-HMS computes the SCS-CN losses itself.	请填写总降雨而非有效降雨，因为 HEC-HMS 会自行计算 SCS-CN 损失。	有効雨量ではなく総雨量を入力してください。SCS-CN の損失は HEC-HMS が計算します。
+Lag # menit terlalu pendek untuk Δt # jam; pakai Δt lebih kecil dan bandingkan debit puncaknya saja.	A lag of # minutes is too short for Δt # h; use a smaller Δt and compare only the peak flow.	滞时 # 分钟对 Δt # 小时过短；请用更小的 Δt，并仅比较洪峰流量。	遅れ時間 # 分は Δt # 時間に対して短すぎます。Δt を小さくし、ピーク流量だけを比較してください。
+Debit teramati	Observed flow	实测流量	観測流量
+Kepekaan parameter dan skenario otomatis	Parameter sensitivity and automatic scenarios	参数敏感性与自动情景	パラメータ感度と自動シナリオ
+HSS Gama I dan metode hujan efektif lain	Gama I unit hydrograph and other effective rainfall methods	Gama I 单位线与其他有效降雨方法	Gama I 単位図と他の有効雨量手法
+Selang kepercayaan dan uji statistik	Confidence intervals and statistical tests	置信区间与统计检验	信頼区間と統計検定
+Hujan rencana per titik GPM dan stasiun	Design rainfall per GPM point and gauge	各 GPM 点与雨量站设计暴雨	GPM 点・観測所別の計画雨量
+Perkiraan musim (BMKG)	Seasonal outlook (BMKG)	季节预估（BMKG）	季節の見通し（BMKG）
+Neraca air F.J. Mock atau NRECA	F.J. Mock or NRECA water balance	F.J. Mock 或 NRECA 水量平衡	F.J. Mock または NRECA の水収支
+debit # tahun, HSS SCS	#-year flow, SCS unit hydrograph	# 年一遇流量，SCS 单位线	# 年確率流量、SCS 単位図
+Hasil SCS paling stabil terhadap kesalahan isian.	SCS results are the most stable against input errors.	SCS 的结果对输入误差最稳定。	SCS の結果は入力誤差に対して最も安定しています。
+Paling dekat dengan frekuensi debit teramati: SCS	Closest to the observed flow frequency: SCS	最接近实测流量频率：SCS	観測流量の頻度に最も近い：SCS
+Paling dekat dengan debit banjir lapangan: SCS	Closest to the field flood flow: SCS	最接近现场洪水流量：SCS	現地の洪水流量に最も近い：SCS
+inflow puncak (HSS SCS, T = # tahun)	peak inflow (SCS unit hydrograph, T = # years)	入库洪峰（SCS 单位线，T = # 年）	ピーク流入量（SCS 単位図、T = # 年）
+inflow puncak (HSS SCS, PMF)	peak inflow (SCS unit hydrograph, PMF)	入库洪峰（SCS 单位线，PMF）	ピーク流入量（SCS 単位図、PMF）
+hidrograf memakai HSS SCS dengan pola hujan, ARF, dan aliran dasar yang sama dengan tab #; # PMF dan # PMF dari hujan # dan # PMP.	the hydrograph uses the SCS unit hydrograph with the same rainfall pattern, ARF and baseflow as tab #; # PMF and # PMF come from # and # PMP rainfall.	过程线采用 SCS 单位线，雨型、ARF 和基流与第 # 页相同；# PMF 和 # PMF 取自 # 和 # PMP 降雨。	ハイドログラフは SCS 単位図を使い、雨量パターン、ARF、基底流量はタブ # と同じ。# PMF と # PMF は # と # PMP の雨量によります。
+debit # tahun, HSS Snyder	#-year flow, Snyder unit hydrograph	# 年一遇流量，Snyder 单位线	# 年確率流量、Snyder 単位図
+Hasil Snyder paling stabil terhadap kesalahan isian.	Snyder results are the most stable against input errors.	Snyder 的结果对输入误差最稳定。	Snyder の結果は入力誤差に対して最も安定しています。
+Paling dekat dengan frekuensi debit teramati: Snyder	Closest to the observed flow frequency: Snyder	最接近实测流量频率：Snyder	観測流量の頻度に最も近い：Snyder
+Paling dekat dengan debit banjir lapangan: Snyder	Closest to the field flood flow: Snyder	最接近现场洪水流量：Snyder	現地の洪水流量に最も近い：Snyder
+inflow puncak (HSS Snyder, T = # tahun)	peak inflow (Snyder unit hydrograph, T = # years)	入库洪峰（Snyder 单位线，T = # 年）	ピーク流入量（Snyder 単位図、T = # 年）
+inflow puncak (HSS Snyder, PMF)	peak inflow (Snyder unit hydrograph, PMF)	入库洪峰（Snyder 单位线，PMF）	ピーク流入量（Snyder 単位図、PMF）
+hidrograf memakai HSS Snyder dengan pola hujan, ARF, dan aliran dasar yang sama dengan tab #; # PMF dan # PMF dari hujan # dan # PMP.	the hydrograph uses the Snyder unit hydrograph with the same rainfall pattern, ARF and baseflow as tab #; # PMF and # PMF come from # and # PMP rainfall.	过程线采用 Snyder 单位线，雨型、ARF 和基流与第 # 页相同；# PMF 和 # PMF 取自 # 和 # PMP 降雨。	ハイドログラフは Snyder 単位図を使い、雨量パターン、ARF、基底流量はタブ # と同じ。# PMF と # PMF は # と # PMP の雨量によります。
+debit # tahun, HSS ITB-1	#-year flow, ITB-1 unit hydrograph	# 年一遇流量，ITB-1 单位线	# 年確率流量、ITB-1 単位図
+Hasil ITB-1 paling stabil terhadap kesalahan isian.	ITB-1 results are the most stable against input errors.	ITB-1 的结果对输入误差最稳定。	ITB-1 の結果は入力誤差に対して最も安定しています。
+Paling dekat dengan frekuensi debit teramati: ITB-1	Closest to the observed flow frequency: ITB-1	最接近实测流量频率：ITB-1	観測流量の頻度に最も近い：ITB-1
+Paling dekat dengan debit banjir lapangan: ITB-1	Closest to the field flood flow: ITB-1	最接近现场洪水流量：ITB-1	現地の洪水流量に最も近い：ITB-1
+inflow puncak (HSS ITB-1, T = # tahun)	peak inflow (ITB-1 unit hydrograph, T = # years)	入库洪峰（ITB-1 单位线，T = # 年）	ピーク流入量（ITB-1 単位図、T = # 年）
+inflow puncak (HSS ITB-1, PMF)	peak inflow (ITB-1 unit hydrograph, PMF)	入库洪峰（ITB-1 单位线，PMF）	ピーク流入量（ITB-1 単位図、PMF）
+hidrograf memakai HSS ITB-1 dengan pola hujan, ARF, dan aliran dasar yang sama dengan tab #; # PMF dan # PMF dari hujan # dan # PMP.	the hydrograph uses the ITB-1 unit hydrograph with the same rainfall pattern, ARF and baseflow as tab #; # PMF and # PMF come from # and # PMP rainfall.	过程线采用 ITB-1 单位线，雨型、ARF 和基流与第 # 页相同；# PMF 和 # PMF 取自 # 和 # PMP 降雨。	ハイドログラフは ITB-1 単位図を使い、雨量パターン、ARF、基底流量はタブ # と同じ。# PMF と # PMF は # と # PMP の雨量によります。
+debit # tahun, HSS ITB-2	#-year flow, ITB-2 unit hydrograph	# 年一遇流量，ITB-2 单位线	# 年確率流量、ITB-2 単位図
+Hasil ITB-2 paling stabil terhadap kesalahan isian.	ITB-2 results are the most stable against input errors.	ITB-2 的结果对输入误差最稳定。	ITB-2 の結果は入力誤差に対して最も安定しています。
+Paling dekat dengan frekuensi debit teramati: ITB-2	Closest to the observed flow frequency: ITB-2	最接近实测流量频率：ITB-2	観測流量の頻度に最も近い：ITB-2
+Paling dekat dengan debit banjir lapangan: ITB-2	Closest to the field flood flow: ITB-2	最接近现场洪水流量：ITB-2	現地の洪水流量に最も近い：ITB-2
+inflow puncak (HSS ITB-2, T = # tahun)	peak inflow (ITB-2 unit hydrograph, T = # years)	入库洪峰（ITB-2 单位线，T = # 年）	ピーク流入量（ITB-2 単位図、T = # 年）
+inflow puncak (HSS ITB-2, PMF)	peak inflow (ITB-2 unit hydrograph, PMF)	入库洪峰（ITB-2 单位线，PMF）	ピーク流入量（ITB-2 単位図、PMF）
+hidrograf memakai HSS ITB-2 dengan pola hujan, ARF, dan aliran dasar yang sama dengan tab #; # PMF dan # PMF dari hujan # dan # PMP.	the hydrograph uses the ITB-2 unit hydrograph with the same rainfall pattern, ARF and baseflow as tab #; # PMF and # PMF come from # and # PMP rainfall.	过程线采用 ITB-2 单位线，雨型、ARF 和基流与第 # 页相同；# PMF 和 # PMF 取自 # 和 # PMP 降雨。	ハイドログラフは ITB-2 単位図を使い、雨量パターン、ARF、基底流量はタブ # と同じ。# PMF と # PMF は # と # PMP の雨量によります。
+debit # tahun, HSS Nakayasu	#-year flow, Nakayasu unit hydrograph	# 年一遇流量，Nakayasu 单位线	# 年確率流量、Nakayasu 単位図
+Hasil Nakayasu paling stabil terhadap kesalahan isian.	Nakayasu results are the most stable against input errors.	Nakayasu 的结果对输入误差最稳定。	Nakayasu の結果は入力誤差に対して最も安定しています。
+Paling dekat dengan frekuensi debit teramati: Nakayasu	Closest to the observed flow frequency: Nakayasu	最接近实测流量频率：Nakayasu	観測流量の頻度に最も近い：Nakayasu
+Paling dekat dengan debit banjir lapangan: Nakayasu	Closest to the field flood flow: Nakayasu	最接近现场洪水流量：Nakayasu	現地の洪水流量に最も近い：Nakayasu
+inflow puncak (HSS Nakayasu, T = # tahun)	peak inflow (Nakayasu unit hydrograph, T = # years)	入库洪峰（Nakayasu 单位线，T = # 年）	ピーク流入量（Nakayasu 単位図、T = # 年）
+inflow puncak (HSS Nakayasu, PMF)	peak inflow (Nakayasu unit hydrograph, PMF)	入库洪峰（Nakayasu 单位线，PMF）	ピーク流入量（Nakayasu 単位図、PMF）
+hidrograf memakai HSS Nakayasu dengan pola hujan, ARF, dan aliran dasar yang sama dengan tab #; # PMF dan # PMF dari hujan # dan # PMP.	the hydrograph uses the Nakayasu unit hydrograph with the same rainfall pattern, ARF and baseflow as tab #; # PMF and # PMF come from # and # PMP rainfall.	过程线采用 Nakayasu 单位线，雨型、ARF 和基流与第 # 页相同；# PMF 和 # PMF 取自 # 和 # PMP 降雨。	ハイドログラフは Nakayasu 単位図を使い、雨量パターン、ARF、基底流量はタブ # と同じ。# PMF と # PMF は # と # PMP の雨量によります。

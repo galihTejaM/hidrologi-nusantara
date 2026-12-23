@@ -15,9 +15,9 @@ const andal=(Q,p)=>{const s=[...Q].sort((a,b)=>b-a),m=p*(s.length+1),i=Math.floo
     while(performance.now()-t0<15000&&(performance.now()-akhir<700||performance.now()-t0<min))await jeda(100);m.disconnect()};
    // isi kartu: teks tanpa tombol dan keterangan ringkas, ditambah nilai isian
    window.isi=(p,nm)=>{const b=rpCardEl(p,nm);if(!b)return null;const c=b.cloneNode(true);c.querySelectorAll('.leaflet-container,.cch,.stn,button').forEach(e=>e.remove());return c.textContent.replace(/\s+/g,' ')+'|'+[...b.querySelectorAll('input,select')].map(e=>e.type==='checkbox'?e.checked:e.value).join(',')};
-   window.KARTU=[[6,'Bobot titik GPM'],[6,'Hujan wilayah'],[7,'Pratinjau dan unduh'],[10,'Evapotranspirasi'],[10,'Debit bulanan'],[1,'Pilihan distribusi'],[1,'Faktor reduksi luas'],[11,'MLE untuk GEV']];
+   window.KARTU=[[6,'Bobot titik GPM'],[6,'Hujan wilayah'],[7,'Pratinjau dan unduh'],[10,'Evapotranspirasi'],[10,'Debit andalan'],[1,'Pilihan distribusi'],[1,'Faktor reduksi luas'],[11,'Uji statistik lanjutan']];
    window.segar=async()=>{const a=KARTU.map(k=>isi(...k));refreshAll();pgRender();daRender();arfIkut();ujiIkut();await diam(900);const b=KARTU.map(k=>isi(...k));return KARTU.map((k,i)=>{if(a[i]===b[i]&&a[i])return'';const x=a[i]||'',y=b[i]||'';let j=0;while(j<x.length&&x[j]===y[j])j++;return k[1]+': '+x.slice(Math.max(0,j-40),j+40)+' → '+y.slice(Math.max(0,j-10),j+40)}).filter(Boolean)};
-   window.tab9=()=>{const t=[...rpCardEl(10,'Debit bulanan').querySelectorAll('tr')].find(r=>/Debit andalan Q/.test(r.textContent));return{q80:t.lastElementChild.textContent,Q:daQ().map(r=>r.Q),sub:rpCardEl(10,'Debit bulanan').querySelector('.sub').textContent,A:LAST&&LAST.A}}},contoh);
+   window.tab9=()=>{const t=[...rpCardEl(10,'Debit andalan').querySelectorAll('tr')].find(r=>/Debit andalan Q/.test(r.textContent));return{q80:t.lastElementChild.textContent,Q:daQ().map(r=>r.Q),sub:document.querySelector('#damock details.rin').textContent,A:LAST&&LAST.A}}},contoh);
   const pg=await c.newPage();pg.on('pageerror',e=>err.push(e.message));
   pg.siap=sd=>pg.waitForFunction(sd=>{const c=document.documentElement.classList,s=typeof LAST==='undefined'||!window.HidroProyek||c.contains('booting')||c.contains('restoring')||document.getElementById('skel')||sd&&(!LAST||!LAST.sd);if(s){window.tenang=0;return false}window.tenang=window.tenang||performance.now();return performance.now()-window.tenang>1500},sd,{timeout:90000,polling:100});
   await pg.goto('http://127.0.0.1:8790/index.html');return pg};
@@ -25,7 +25,7 @@ const andal=(Q,p)=>{const s=[...Q].sort((a,b)=>b-a),m=p*(s.length+1),i=Math.floo
  const tab9=(async()=>{const pg=await buka(true);await pg.siap(true);const a=await pg.evaluate(()=>tab9());
   cek('contoh Way Apu: Q80 tahunan 1,65 m³/s = peluang Weibull hitungan terpisah',a.q80==='1,65'&&Math.abs(andal(a.Q,.8)-1.65)<.005,a.q80);
   const b=await pg.evaluate(async()=>{await ubah({iA:'225'});return tab9()});
-  cek('luas DAS 451,26 → 225 km²: debit tab 9 ikut, sebanding dengan luas',b.A===225&&b.sub.includes('A = 225,00')&&Math.abs(ang(b.q80)-andal(a.Q,.8)*225/451.26)<.006&&rel(b.Q[7],a.Q[7]*225/451.26)<1e-9,[b.q80,b.sub]);
+  cek('luas DAS 451,26 → 225 km²: debit tab 9 ikut, sebanding dengan luas',b.A===225&&b.sub.includes('luas 225,00 km²')&&Math.abs(ang(b.q80)-andal(a.Q,.8)*225/451.26)<.006&&rel(b.Q[7],a.Q[7]*225/451.26)<1e-9,[b.q80,b.sub]);
   const c=await pg.evaluate(async()=>{await ubah({yr0:'2010'});return{...tab9(),basi:await segar()}});
   cek('rentang tahun mulai 2010: tab 9 memakai 15 tahun, Q80 2,07 m³/s',c.Q.length===180&&c.sub.includes('2010–2024')&&c.q80==='2,07'&&Math.abs(andal(c.Q,.8)-2.07)<.005,[c.q80,c.Q.length]);
   cek('rentang tahun: bobot hujan wilayah (tab 3) dan peta tab 10 ikut',!c.basi.length,c.basi);
@@ -41,7 +41,7 @@ const andal=(Q,p)=>{const s=[...Q].sort((a,b)=>b-a),m=p*(s.length+1),i=Math.floo
 
  const distribusi=(async()=>{const pg=await buka(true);await pg.siap(true);
   const a=await pg.evaluate(async()=>{const d=()=>document.getElementById('mrgof'),o={};d().open=true;await ubah({mrM:'gumbel'});o.gum=d().querySelector('.gsel').textContent;o.buka=d().open;o.cc=d().closest('.card').className;o.arf=isi(1,'Faktor reduksi luas');o.basi=await segar();
-   await ubah({mrM:'gevK'});const m0=isi(11,'MLE untuk GEV'),g0=isi(1,'Pilihan distribusi');await ubah({kap:'0.05'});o.kap=[m0!==isi(11,'MLE untuk GEV'),g0!==isi(1,'Pilihan distribusi'),/κ tetap = 0,0500/.test(isi(11,'MLE untuk GEV'))];o.basi2=await segar();o.no=[...document.querySelectorAll('#p1 h2 .stn')].map(e=>e.textContent);o.mr=d().closest('.card').id;return o});
+   await ubah({mrM:'gevK'});const m0=isi(11,'Uji statistik lanjutan'),g0=isi(1,'Pilihan distribusi');await ubah({kap:'0.05'});o.kap=[m0!==isi(11,'Uji statistik lanjutan'),g0!==isi(1,'Pilihan distribusi'),/κ tetap = 0,0500/.test(isi(11,'Uji statistik lanjutan'))];o.basi2=await segar();o.no=[...document.querySelectorAll('#p1 h2 .stn')].map(e=>e.textContent);o.mr=d().closest('.card').id;return o});
   cek('distribusi Gumbel dipilih di 4.3: tanda "terpilih" di uji kecocokan dan kartu ARF ikut',/^Gumbel terpilih/.test(a.gum)&&/R24 \(Gumbel, mm\)/.test(a.arf)&&!a.basi.length,[a.basi,a.gum]);
   cek('lipatan yang terbuka tetap terbuka, kartu tetap bisa diringkas, urutan dan nomor kartu tetap',a.buka&&/\bcc\b/.test(a.cc)&&a.mr==='mrbox'&&a.no.every((n,i)=>n==='4.'+(i+1)),[a.buka,a.cc,a.mr,a.no]);
   cek('kappa 0,05: uji kecocokan dan MLE ikut',a.kap.every(Boolean)&&!a.basi2.length,[a.kap,a.basi2]);await pg.context().close()})();
@@ -59,7 +59,7 @@ const andal=(Q,p)=>{const s=[...Q].sort((a,b)=>b-a),m=p*(s.length+1),i=Math.floo
 
  const kosong=(async()=>{const pg=await buka(false,360);await pg.waitForFunction(()=>window.HidroProyek&&typeof HidroProyek.create==='function',null,{timeout:60000});
   await Promise.all([pg.waitForNavigation({waitUntil:'commit'}),pg.evaluate(()=>{HidroProyek.create({name:'Uji kosong',meta:{awal:'kosong'}})})]);await pg.waitForTimeout(800);await pg.siap(false);
-  const o=await pg.evaluate(async()=>{await ubah({iA:'120',iL:'18',iLc:'8',iS:'0.02',iCN:'80',dalat:'-2.5'});const k=rpCardEl(10,'Debit bulanan');return{A:LAST&&LAST.A,s:k?k.querySelector('.sub').textContent:document.getElementById('p10').textContent.trim().slice(0,80)}});
-  cek('pekerjaan kosong: luas dan lintang yang diisi langsung dipakai tab 9',o.A===120&&(/A = 120,00/.test(o.s)||/belum cukup/.test(o.s)),o);await pg.context().close()})();
+  const o=await pg.evaluate(async()=>{await ubah({iA:'120',iL:'18',iLc:'8',iS:'0.02',iCN:'80',dalat:'-2.5'});const k=rpCardEl(10,'Debit andalan');return{A:LAST&&LAST.A,s:k?k.textContent:document.getElementById('p10').textContent.trim().slice(0,80)}});
+  cek('pekerjaan kosong: luas dan lintang yang diisi langsung dipakai tab 9',o.A===120&&(/luas 120,00 km²/.test(o.s)||/belum cukup/.test(o.s)),o);await pg.context().close()})();
  await Promise.all([tab9,koreksi,distribusi,batas,kosong].map(x=>x.catch(e=>cek('uji berjalan sampai selesai',false,e.message))));
  cek('tanpa galat halaman',!err.length,err);console.log(`${ok} lulus, ${gagal} gagal`);await br.close();process.exit(gagal?1:0)})();

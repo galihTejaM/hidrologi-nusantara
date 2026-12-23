@@ -80,12 +80,12 @@ function hasilHtml(L){const R0=SK.res;if(!R0)return SK.jalan?`<div class="sm" id
  ${beda(R0)}<h3 class="skh3">Grafik debit puncak vs kala ulang</h3><div class="g">${S.m.length>1?`<div class="fld"><label for="skgM">Model DAS</label><select id="skgM">${opt(MOD.filter(m=>S.m.includes(m[0])),gM)}</select></div>`:''}<div class="fld"><label for="skgA">Kondisi CN</label><select id="skgA">${opt(AMC.filter(a=>S.a.includes(a[0])),gA)}</select></div>
  <div class="fld"><label for="skgH">Pola hujan</label><select id="skgH">${opt(polaList().filter(p=>S.h.includes(p[0])),gH)}</select></div>
  ${fix?'':`<div class="fld"><label for="skgD">Durasi (jam)</label><select id="skgD">${opt(S.d.slice().sort((a,b)=>a-b).map(d=>[d,d+' jam']),gD)}</select></div>`}</div>${g1}
- <h3 class="skh3">Tabel semua skenario</h3><div class="g"><div class="fld"><label for="skurut">Urutkan</label><select id="skurut">${opt([['no','Urutan skenario'],['qd','Qp terbesar dulu'],['qa','Qp terkecil dulu'],['vd','Volume terbesar dulu']],SK.urut)}</select></div></div>
+ ${lip('sktbl','Tabel semua skenario',`<div class="g"><div class="fld"><label for="skurut">Urutkan</label><select id="skurut">${opt([['no','Urutan skenario'],['qd','Qp terbesar dulu'],['qa','Qp terkecil dulu'],['vd','Volume terbesar dulu']],SK.urut)}</select></div></div>
  <div class="sc mt"><table class="sktb"><tr><th>No</th><th>Model</th><th>Kala ulang</th><th>AMC (CN)</th><th>Durasi (jam)</th><th style="text-align:left">Pola hujan</th><th>HSS</th><th>P (mm)</th><th>Pe (mm)</th><th>Qp (m³/s)</th><th>Jam puncak</th><th>Volume (juta m³)</th></tr>
  ${(SK.semua?idx:idx.slice(0,BARIS)).map(i=>{const r=R0[i];return `<tr class="${r.base?'skb':''}${i===sel?' skp':''}"><td><button type="button" class="skn" data-skp="${i}" aria-label="Lihat hidrograf skenario ${i+1}">${i+1}${r.base?' ★':''}</button></td><td>${r.m==='sd'?'Sub-DAS':'DAS utuh'}</td><td>${tLbl(r.T)}</td><td>${r.a}${r.cn!==null?' ('+g(r.cn,1)+')':''}</td><td>${r.d===null?r.dur+' (tetap)':r.d}</td><td style="text-align:left">${esc(polaNm(r.h))}</td><td>${hssNm(r.k)}</td><td>${g(r.P,1)}</td><td>${g(r.Pe,1)}</td><td><b>${g(r.qp,1)}</b></td><td>${r.tp}</td><td>${g(r.vol,2)}</td></tr>`}).join('')}</table></div>
- <div class="mt">${idx.length>BARIS&&!SK.semua?`<button type="button" class="btn sg" id="sksemua">${T('Tampilkan semua ({n} baris)',{n:idx.length})}</button> `:''}<button type="button" class="btn sg" id="skcsv">${T('Unduh CSV semua skenario')}</button></div>${sel5}
- <h3 class="skh3">Hidrograf skenario ${sel+1}${ps&&ps.base?' ★':''}</h3><div class="sm">${ps?nm(ps):''}</div><div class="sm">Ketuk nomor di tabel untuk melihat skenario lain; garis putus-putus = HSS lain pada hujan yang sama.</div>${g2}
- <div class="sm mt"><span>Volume = volume limpasan langsung (tanpa aliran dasar).</span> <span class="notr">AMC I: CN<sub>I</sub> = 4,2CN/(10 − 0,058CN); AMC III: CN<sub>III</sub> = 23CN/(10 + 0,13CN) (Chow dkk., 1988).</span> <span>Rumus hujan efektif, HSS, aliran dasar, dan sub-DAS sama dengan tab 5.</span></div>`}
+ <div class="mt">${idx.length>BARIS&&!SK.semua?`<button type="button" class="btn sg" id="sksemua">${T('Tampilkan semua ({n} baris)',{n:idx.length})}</button> `:''}<button type="button" class="btn sg" id="skcsv">${T('Unduh CSV semua skenario')}</button></div>${sel5}`)}
+ ${lip('skhid',`Hidrograf skenario ${sel+1}${ps&&ps.base?' ★':''}`,`<div class="sm">${ps?nm(ps):''}</div><div class="sm">Ketuk nomor di tabel untuk melihat skenario lain; garis putus-putus = HSS lain pada hujan yang sama.</div>${g2}`)}
+ ${rinci('<b>Rumus:</b> hujan efektif, HSS, aliran dasar, dan sub-DAS sama dengan tab 5; volume adalah limpasan langsung tanpa aliran dasar.','<b>Rujukan:</b> <span class="notr">Chow dkk. (1988): AMC I CN<sub>I</sub> = 4,2CN/(10 − 0,058CN); AMC III CN<sub>III</sub> = 23CN/(10 + 0,13CN).</span>')}`}
 // selisih DAS utuh terhadap sub-DAS untuk skenario yang sama (kala ulang, AMC, durasi, pola, HSS)
 function beda(R0){if(!R0.some(r=>r.m==='sd')||!R0.some(r=>r.m==='lu'))return '';const key=r=>[r.T,r.a,r.d,r.h,r.k].join('|'),sd={};R0.forEach(r=>{if(r.m==='sd')sd[key(r)]=r});
  const P=R0.filter(r=>r.m==='lu'&&sd[key(r)]).map(r=>{const s=sd[key(r)];return{T:r.T,k:r.k,a:r.a,d:r.d,h:r.h,qs:s.qp,ql:r.qp,dq:s.qp>0?(r.qp-s.qp)/s.qp*100:NaN,ps:s.Pe,pl:r.Pe,dv:s.vol>0?(r.vol-s.vol)/s.vol*100:NaN}}).filter(x=>isFinite(x.dq));if(!P.length)return '';
@@ -95,15 +95,15 @@ function beda(R0){if(!R0.some(r=>r.m==='sd')||!R0.some(r=>r.m==='lu'))return '';
  <div class="sc mt"><table><tr><th>Kala ulang</th><th>Pe sub-DAS / DAS utuh (mm)</th>${ks.map(k=>`<th>Qp ${hssNm(k)} sub-DAS / DAS utuh (m³/s)</th><th>Δ Qp ${hssNm(k)} (%)</th>`).join('')}<th>Δ volume (%)</th></tr>
  ${Ts.map(t=>{const r=V.filter(x=>x.T===t),r0=r[0];return `<tr><td>${tLbl(t)}</td><td>${g(r0.ps,1)} / ${g(r0.pl,1)}</td>${ks.map(k=>{const x=r.find(y=>y.k===k);return x?`<td>${g(x.qs,1)} / ${g(x.ql,1)}</td><td>${x.dq>0?'+':''}${g(x.dq,1)}</td>`:'<td>-</td><td>-</td>'}).join('')}<td>${r0.dv>0?'+':''}${g(r0.dv,1)}</td></tr>`}).join('')}</table></div>
  <div class="sm"><span>Tabel ini memakai:</span> <span>AMC ${gA}</span>, <span>${esc(polaNm(gH))}</span>${gD?`, <span>durasi ${gD} jam</span>`:''} <span>(ubah di pilihan grafik di bawah).</span> <span>Selisih timbul karena rumus SCS-CN tidak linier (CN rata-rata ≠ rata-rata hujan efektif) dan karena DAS utuh tidak menelusuri waktu tempuh tiap sub-DAS.</span></div>`}
-function kartu(){const L=typeof LAST!=='undefined'?LAST:null;if(!L||!L.uhS)return `<h2>Skenario otomatis</h2><div class="nt">Hidrograf tab 5 belum dapat dihitung.</div>`;
+function kartu(){const L=typeof LAST!=='undefined'?LAST:null;if(!L||!L.uhS)return `<h2>Skenario otomatis</h2><div class="sub kk">Hitung banyak kombinasi pilihan sekaligus dan bandingkan debitnya.</div><div class="nt">Hidrograf tab 5 belum dapat dihitung.</div>`;
  SK.sel=rapikan(SK.sel,L);
- return `<h2>Skenario otomatis</h2><span class="tgb">Pembanding</span><div class="sub">Banyak skenario dihitung sekaligus dengan rumus tab 5, lalu Qp dan volumenya dibandingkan.</div>
- <input type="hidden" id="skdata" value="${esc(JSON.stringify(SK.sel))}"><div id="skform">${formHtml(L,SK.sel)}</div><div id="skhasil">${hasilHtml(L)}</div>`}
-function pasang(){let el=$('skbox');if(el)return el;const sn=$('snbox'),p=$('p11');if(!sn&&!p)return null;el=document.createElement('div');el.className='card';el.id='skbox';if(sn&&sn.parentNode)sn.after(el);else p.appendChild(el);return el}
+ return `<h2>Skenario otomatis</h2><div class="sub kk">Hitung banyak kombinasi pilihan sekaligus dan bandingkan debitnya.</div>
+ <input type="hidden" id="skdata" value="${esc(JSON.stringify(SK.sel))}">${lip('skpil','Pilih kombinasi yang dihitung',`<div id="skform">${formHtml(L,SK.sel)}</div>`)}<div id="skhasil">${hasilHtml(L)}</div>`}
+function pasang(){let el=$('skbox');if(el)return el;const sn=$('kppbox'),p=$('p11');if(!sn&&!p)return null;el=document.createElement('div');el.className='card';el.id='skbox';if(sn&&sn.parentNode)sn.after(el);else p.appendChild(el);return el}
 function tampak(){const p=$('p11'),el=$('skbox');return !!(p&&el&&!p.classList.contains('hid')&&!(el.classList.contains('min')))}
-function gambar(){const el=pasang();if(!el)return;const h2=el.querySelector('h2'),k=h2&&h2.dataset.k,stn=h2&&h2.querySelector('.stn');SK.gL=typeof LAST!=='undefined'?LAST:null;el.innerHTML=kartu();
+function gambar(){const el=pasang();if(!el)return;const h2=el.querySelector('h2'),k=h2&&h2.dataset.k,stn=h2&&h2.querySelector('.stn');SK.gL=typeof LAST!=='undefined'?LAST:null;isiUlang(el,kartu());
  const nh=el.querySelector('h2');if(nh&&k)nh.dataset.k=k;if(nh&&stn)nh.insertAdjacentElement('afterbegin',stn)}
-function gambarHasil(){const h=$('skhasil');if(!h){gambar();return}const L=LAST;h.innerHTML=hasilHtml(L)}
+function gambarHasil(){const h=$('skhasil');if(!h){gambar();return}const L=LAST;isiUlang(h,hasilHtml(L))}
 function gambarForm(){const h=$('skform'),L=LAST;if(!h||!L){gambar();return}SK.sel=rapikan(SK.sel,L);h.innerHTML=formHtml(L,SK.sel);simpanSel()}
 // ---------- hitung bertahap ----------
 function jalankan(){const L=typeof LAST!=='undefined'?LAST:null;if(!L||!L.uhS)return;SK.sel=rapikan(SK.sel,L);const S=SK.sel,s=sig(L,S);
@@ -134,7 +134,7 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closes
  else if(['skgM','skgA','skgH','skgD'].includes(t.id)){S[{skgM:'gM',skgA:'gA',skgH:'gH',skgD:'gD'}[t.id]]=t.id==='skgD'?+t.value:t.value;simpanSel();gambarHasil()}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#skbox button');if(!b)return;
  if(b.id==='skbatal'){SK.batal=true;return}if(b.id==='sksemua'){SK.semua=true;gambarHasil();return}if(b.id==='skcsv'){unduh();return}if(b.id==='skulang'){SK.sig='';jalankan();return}
- if(b.dataset.skp!==undefined){SK.pilih=+b.dataset.skp;gambarHasil();const h=$('skhasil'),h3=h&&[...h.querySelectorAll('h3')].pop();if(h3)h3.scrollIntoView({block:'nearest',behavior:'smooth'});return}
+ if(b.dataset.skp!==undefined){SK.pilih=+b.dataset.skp;gambarHasil();const h3=$('skhid');if(h3)h3.open=true,h3.scrollIntoView({block:'nearest',behavior:'smooth'});return}
  const all=b.dataset.skall,none=b.dataset.sknone;if((all||none)&&SK.sel&&LAST){SK.sel.t=all?kalaList(LAST).map(o=>String(o.t)):[];gambarForm();SK.sig='';nanti()}});
 function mulai(){if(!$('p11')){setTimeout(mulai,300);return}pasang();nanti();
  const o=$('out');if(o)new MutationObserver(nanti).observe(o,{childList:true});

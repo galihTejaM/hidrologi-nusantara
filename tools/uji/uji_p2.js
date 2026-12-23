@@ -44,10 +44,10 @@ function gaRef(i,D,K,psi,dth){const pd=psi*dth;if(i<=K)return i*D;const tp=K*pd/
  cek('Qp naik bersama kala ulang',t.rows.filter(r=>r.T!=='PMF').every((r,i,a)=>!i||r.Q2>=a[i-1].Q2));
  const pmf=t.rows.find(r=>r.T==='PMF');cek('PMF memakai Se basah (1) bila CN PMF = AMC III',!t.amc3||pmf.se===1,pmf&&pmf.se);
 
- console.log('4. Kartu di tab 5');
+ console.log('4. Kartu di tab 6');
  const ui=await pg.evaluate(()=>{const ids=[...document.querySelectorAll('#p2 .card[id]')].map(e=>e.id);return{ids,h:document.querySelector('#pmbox h2').textContent,before:document.getElementById('pmbox').previousElementSibling.id}});
- cek('kartu tepat setelah hasil hidrograf dan sebelum isian HEC-HMS',ui.before==='out'&&ui.ids.indexOf('pmbox')<ui.ids.indexOf('hmsbox'),ui);
- cek('judul bernomor 5.x',/^5\.\d+Dua pasangan metode/.test(ui.h),ui.h);
+ cek('kartu ada di tab 6 sesudah Skenario otomatis, tidak lagi di tab 5',ui.before==='skbox'&&!ui.ids.includes('pmbox'),ui);
+ cek('judul bernomor 6.3',/^6\.3Dua pasangan metode/.test(ui.h),ui.h);
  const q0=await pg.evaluate(()=>HidroPasangan.hitung().rows[1].Q2);
  await pg.evaluate(()=>{const e=document.getElementById('pmse');e.value='0.9';e.dispatchEvent(new Event('change',{bubbles:true}))});await sleep(500);
  const q1=await pg.evaluate(()=>({q:HidroPasangan.hitung().rows[1].Q2,v:document.getElementById('pmse').value,mS:LAST.mS}));

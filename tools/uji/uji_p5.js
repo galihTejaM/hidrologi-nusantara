@@ -14,12 +14,12 @@ const creagerSI=(C,Akm)=>{const mi=Akm/2.589988,cfs=46*C*Math.pow(mi,0.894*Math.
 
  console.log('1. Kurva Creager');
  const cr=await pg.evaluate(()=>({q:[1,10,100,1000,5000].map(A=>HidroBendungan.crQ(100,A)),A:LAST.A,pm:qAll(LAST).find(q=>q.T==='PMF'),c:HidroBendungan.crC(1000,451.26),
-  pos:(()=>{const p=document.getElementById('phbox'),c=document.getElementById('crbox');return !!c&&c.closest('#p8')&&(!p||p.compareDocumentPosition(c)&Node.DOCUMENT_POSITION_FOLLOWING)})(),
+  pos:(()=>{const c=document.getElementById('crbox');return !!c&&!!c.closest('#cwbox')})(),
   t:document.getElementById('crbox').textContent}));
  cek('rumus SI = rumus asli 46·C·A^(0,894A^−0,048) ft³/s, mi² (A 1–5000 km²)',[1,10,100,1000,5000].every((A,i)=>rel(cr.q[i],creagerSI(100,A))<1e-5),cr.q);
  cek('bentuk ringkas 1,303·C·(0,386A)^(0,936A^−0,048) selisih < 0,2%',[1,10,100,1000,5000].every((A,i)=>rel(cr.q[i],1.303*100*Math.pow(0.386*A,0.936*Math.pow(A,-0.048)))<2e-3));
  cek('C balik dari Q: crQ(crC(Q)) = Q',rel(creagerSI(cr.c,451.26),1000)<1e-5,cr.c);
- cek('kartu Creager di tab Kalibrasi & validasi sesudah Pemilihan HSS',cr.pos);
+ cek('kurva Creager ada di kartu Cek kewajaran (5.5)',cr.pos);
  const cS=cr.pm.S/creagerSI(1,cr.A);
  cek('C PMF SCS di tabel sama dengan acuan',cr.t.includes(String(Math.round(cS))),cS);
  cek('PMF SCS Way Apu di atas C150 ditandai terlalu besar',cS>150&&/di atas C150: terlalu besar/.test(cr.t),cS);

@@ -50,7 +50,7 @@ function bagA(L,T){if(!PB.hms)return `<div class="mt"><button type="button" clas
  <tr><td style="text-align:left">Waktu puncak (jam)</td><td>${g(cm.ta,0)}</td><td>${g(cm.tb,H.dtm<60?2:0)}</td><td>${g(cm.tb-cm.ta,2)} jam</td><td>${Math.abs(cm.tb-cm.ta)<=1+1e-9?'<span class="pbs l">Layak</span>':'<span class="pbs c">Perlu dicek</span>'}</td></tr>
  <tr><td style="text-align:left">Volume (juta m³)</td><td>${g(cm.va,2)}</td><td>${g(cm.vb,2)}</td><td>${sg(pct(cm.vb,cm.va))}</td><td>${stD(pct(cm.vb,cm.va),T)}</td></tr>
  <tr><td style="text-align:left">NSE, PBIAS</td><td colspan="2">${g(cm.nse,3)}; ${sg(cm.pb)}</td><td>${cm.n} jam</td><td>${stH(cm.nse,cm.pb,T)}</td></tr></table></div>`:''}
- <div class="sm mt"><span>Cara HEC-HMS adalah rumus mesin HEC-HMS 4.14 yang ditulis ulang di aplikasi (bukan keluaran resmi HEC-HMS).</span> <span>Diuji terhadap HEC-HMS 4.14 asli pada 17 kasus (Δt 10–60 menit, SCS, Snyder, Recession, 17 sub-DAS + Muskingum): selisih Qp ≤ 0,7%, waktu puncak sama, NSE ≥ 0,9999.</span> <span>Hujan Specified Hyetograph jam-jaman dibagi rata ke tiap Δt; HSS SCS memakai kurva NEH-4 (Standard); Snyder dibentuk lewat Clark.</span>${C.ns>1&&L.Qb>0?' <span>Aliran dasar dibagi ke sub-DAS menurut luas, seperti isian HEC-HMS per Subbasin.</span>':''}</div>
+ ${rinci(`<b>Rumus:</b> cara HEC-HMS 4.14 yang ditulis ulang di aplikasi, bukan keluaran resmi HEC-HMS; hujan tiap jam dibagi rata ke tiap Δt, HSS SCS memakai kurva NEH-4, dan Snyder dibentuk lewat Clark.${C.ns>1&&L.Qb>0?' <span>Aliran dasar dibagi ke sub-DAS menurut luas.</span>':''}`,'<b>Catatan:</b> diuji dengan HEC-HMS 4.14 asli pada 17 kasus: selisih Qp ≤ 0,7%, waktu puncak sama, NSE ≥ 0,9999.')}
  <div class="mt"><button type="button" class="btn sg" id="pbhmsadd">Simpan sebagai data pembanding</button> <button type="button" class="btn sg" id="pboff">Sembunyikan</button></div>`}
 // ---------- B. hasil software lain ----------
 const MON={jan:0,feb:1,mar:2,apr:3,may:4,mei:4,jun:5,jul:6,aug:7,agu:7,agt:7,sep:8,oct:9,okt:9,nov:10,dec:11,des:11};
@@ -93,7 +93,7 @@ function kartuE(e,i,T,Q){const k=e.k||'S',hdr=`<div class="pbe mt"><div class="p
 function contohWa(){const p=window.HidroProyek&&HidroProyek.current&&HidroProyek.current();return !p||/way\s*apu/i.test(p.name||'')}
 function bagB(T,Q){const Ts=(typeof R!=='undefined'&&R.T?R.T:[]).map(t=>`<option value="${t}">${tTxt(t)}</option>`).join('')+'<option value="PMF">PMF</option>';
  return `${PB.e.map((e,i)=>kartuE(e,i,T,Q)).join('')}
- <details class="pbadd mt norc" id="pbaddd"${PB.e.length?'':' open'}><summary>Tambah data dari software lain</summary>
+ <details class="lip norc" id="pbaddd"><summary>Tambah hasil dari program lain</summary>
  <div class="g mt"><div class="fld"><label for="pbnm">Nama software dan versi</label><input id="pbnm" type="text" maxlength="60" placeholder="mis. HEC-HMS 4.14, Excel"></div>
  <div class="fld"><label for="pbj">Jenis data</label><select id="pbj">${Object.entries(JN).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div>
  <div class="fld"><label for="pbk">Dibanding HSS</label><select id="pbk">${Object.entries(HSN).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div>
@@ -103,13 +103,13 @@ function bagB(T,Q){const Ts=(typeof R!=='undefined'&&R.T?R.T:[]).map(t=>`<option
  <small>Hujan/debit: kala ulang lalu nilai (jam puncak boleh di kolom ketiga). Hidrograf: waktu (jam, atau tanggal dan jam) lalu debit; tabel HEC-HMS bisa ditempel langsung.</small></div>
  <div class="mt"><label class="btn sg">Unggah CSV/XLSX<input type="file" id="pbfile" accept=".csv,.txt,.tsv,.xlsx,.xls" hidden></label> <button type="button" class="btn" id="pbadd">Tambahkan</button>${contohWa()?' <button type="button" class="btn sg" id="pbcontoh">Isi contoh Excel HEC-HMS Way Apu</button>':''} <span class="sm" id="pbst" role="status"></span></div></details>`}
 function kartu(){const L=typeof LAST!=='undefined'?LAST:null;if(!L||!L.uhS)return '';const T=tol(),Q=qA();
- return `<h2>Pembanding software lain</h2><span class="tgb">Pembanding</span><div class="sub">Hasil aplikasi dibandingkan berdampingan dengan cara HEC-HMS atau hasil software lain.</div>
- <h3 class="mt">A. Cara HEC-HMS (data awal sama)</h3>
+ return `<h2>Hasil program lain</h2><div class="sub kk">Bandingkan hasil aplikasi dengan hasil program lain.</div>
+ <h3>Cara HEC-HMS dengan data yang sama</h3>
  <div class="g"><div class="fld"><label for="pbtr">Transform (HSS)</label><select id="pbtr"><option value="S">SCS</option><option value="N">Snyder</option></select></div>
  <div class="fld"><label for="pbdt">Langkah waktu Δt</label><select id="pbdt"><option value="auto">Otomatis</option>${[60,30,15,10,5].map(m=>`<option value="${m}">${m} menit</option>`).join('')}</select></div></div>
  ${bagA(L,T)}
- <h3 class="mt">B. Hasil software lain</h3>${bagB(T,Q)}
- <details class="mt" id="pbtold"><summary>Batas toleransi</summary><div class="g mt"><div class="fld"><label for="pbt1">Layak bila selisih ≤ (%)</label><input id="pbt1" type="number" step="0.5" min="0" value="5"></div>
+ ${bagB(T,Q)}
+ <details class="lip" id="pbtold"><summary>Batas toleransi</summary><div class="g mt"><div class="fld"><label for="pbt1">Layak bila selisih ≤ (%)</label><input id="pbt1" type="number" step="0.5" min="0" value="5"></div>
  <div class="fld"><label for="pbt2">Perlu dicek bila selisih ≤ (%)</label><input id="pbt2" type="number" step="0.5" min="0" value="10"></div>
  <div class="fld"><label for="pbnse">Hidrograf layak bila NSE ≥</label><input id="pbnse" type="number" step="0.05" min="0" max="1" value="0.75"></div>
  <div class="fld"><label for="pbpb">dan |PBIAS| ≤ (%)</label><input id="pbpb" type="number" step="1" min="0" value="10"></div></div>

@@ -65,10 +65,10 @@ const med=a=>{const s=[...a].sort((x,y)=>x-y),n=s.length;return n%2?s[(n-1)/2]:(
  await pg.evaluate(()=>{HidroMusim._set('{"z":[]}');daRender()});await sleep(400);
  await pg.evaluate(()=>{const h=document.querySelector('#msbox.min>h2,.cc.min:has(#msbox)>h2');if(h)h.click()});await sleep(500); // HP: kartu ini teringkas bawaan
  await pg.click('#msbox [data-mstambah="MALUKU_04"]');await sleep(600);
- const V=await pg.evaluate(()=>({h:document.getElementById('msset').value,snap:HidroProyek.snapshot()['#msset'],t:document.getElementById('msbox').innerText}));
+ const V=await pg.evaluate(()=>({h:document.getElementById('msset').value,snap:HidroProyek.snapshot()['#msset'],t:document.getElementById('msbox').textContent}));
  cek('tombol + menambah ZOM, bobot 100 %',JSON.parse(V.h).z[0].k==='MALUKU_04'&&JSON.parse(V.h).z[0].w===100,V.h);
  cek('isian ikut tersimpan di pekerjaan (#msset)',V.snap===V.h,V.snap);
- cek('hasil tampil: tabel debit dan tahun analog',/tahun analog/.test(V.t)&&/Rata-rata semua tahun/.test(V.t));
+ cek('hasil tampil: tabel debit dan tahun serupa',/tahun serupa/.test(V.t)&&/Rata-rata semua tahun/.test(V.t));
  await pg.fill('#msbox [name=msq]','lhokseumawe');await sleep(300);
  cek('kotak cari menemukan ACEH_03 (Kota Lhokseumawe)',await pg.evaluate(()=>!!document.querySelector('#mscari [data-mstambah="ACEH_03"]')));
  await pg.evaluate(()=>{const e=document.querySelector('#msbox [name=msl]');e.value='6';e.dispatchEvent(new Event('change',{bubbles:true}))});await sleep(400);
