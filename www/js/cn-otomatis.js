@@ -153,7 +153,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 document.addEventListener('change',e=>{const el=e.target;if(el.id==='cnaamc'){S.amc=el.value;pgRender();return}
  if(el.dataset&&el.dataset.cnam&&S.pv){const X=el.dataset.cnam==='lc'?S.pv.lc:tanahPv();if(!X)return;X.map[el.dataset.c]=el.value===''?null:el.dataset.cnam==='lc'?+el.value:el.value;pgRender();return}
  if(el.id==='cnref'&&S.pv){[['lc',S.pv.lc],['soil',S.pv.soil]].forEach(([k,X])=>{if(!X)return;Object.keys(X.map).forEach(c=>{if(X.guess&&X.guess[c])delete X.map[c]});cnRemap(k,X)});setTimeout(pgRender,0)}});
-// ---- laporan Word (kalimat metode) dan Excel (lembar CN_Otomatis); aktif bila lapisan terpasang berasal dari data global ----
+// ---- laporan Word (kalimat metode); aktif bila lapisan terpasang berasal dari data global ----
 const aktif=()=>PG.lc&&PG.lc.src==='wc';
 window.cnaLaporan=function(){if(!aktif())return null;const R=CNC,L=PG.lc,Sl=PG.soil,F=(v,d)=>isFinite(v)?f(v,d):'-';
  let p=`Tutupan lahan diambil otomatis dari ESA WorldCover 10 m tahun 2021 {cw} (lisensi CC BY 4.0) yang dikumpulkan ke grid ±${L.meta.res_m} m dengan kelas terbanyak`;
@@ -161,12 +161,6 @@ window.cnaLaporan=function(){if(!aktif())return null;const R=CNC,L=PG.lc,Sl=PG.s
  if(R&&R.both)p+=` Hasil tumpang susun memberikan CN tertimbang luas ${F(R.tot.cn,1)} (AMC II)${R.slope?` atau ${F(R.tot.cns,1)} setelah koreksi lereng`:''} dari ${R.cmb.length} kombinasi tutupan lahan × kelompok tanah.`;
  p+=' Padanan kelas ke tabel CN dapat diperiksa dan diubah pengguna; data global ini tidak menggantikan peta tanah dan tutupan lahan setempat bila tersedia.';
  return{p,ref:['© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Zanaga, D. dkk. (2022) ESA WorldCover 10 m 2021 v200. doi:10.5281/zenodo.7254221.','Ross, C.W., Prihodko, L., Anchang, J.Y., Kumar, S.S., Ji, W., Hanan, N.P. (2018) HYSOGs250m, global gridded hydrologic soil groups for curve-number-based runoff modeling. Scientific Data 5, 180091; ORNL DAAC doi:10.3334/ORNLDAAC/1566.']}};
-window.cnaExcel=function(){if(!aktif())return null;const L=PG.lc,Sl=PG.soil,R=CNC,rows=[['Butir','Nilai']];
- rows.push(['Tutupan lahan',L.meta.sumber],['Lisensi tutupan lahan',L.meta.lisensi],['Atribusi',L.meta.atribusi],['Pengolahan tutupan lahan',L.meta.olah],['Resolusi tutupan lahan (m)',L.meta.res_m]);
- if(Sl&&Sl.src==='hysogs')rows.push(['Kelompok tanah',Sl.meta.sumber],['Lisensi kelompok tanah',Sl.meta.lisensi],['Resolusi kelompok tanah (m)',Sl.meta.res_m]);
- if(R&&R.both)rows.push(['CN AMC II tertimbang',R.tot.cn],['CN AMC I',amc(R.tot.cn,1)],['CN AMC III',amc(R.tot.cn,3)],['Tercakup (%)',R.tot.cov]);
- rows.push([],['Kelas tutupan lahan','Padanan tabel CN','CN A','CN B','CN C','CN D']);cnClassesOf(L).forEach(c=>{const v=L.map[c],r=typeof v==='number'&&v>=0?cnRow(v):null;rows.push([c,r?r[0]:v===-1?'Abaikan':'(belum dipilih)',...(r?r.slice(1,5):['','','',''])])});
- if(Sl){rows.push([],['Kelompok tanah (data)','HSG dipakai']);cnClassesOf(Sl).forEach(c=>rows.push([c,Sl.map[c]||'(belum dipilih)']))}return rows};
 // untuk uji dan laporan
 // kartu tab 3 bisa sudah digambar sebelum berkas ini dimuat
 try{if(typeof PG!=='undefined'&&PG.polys&&PG.polys.length&&typeof pgRender==='function')setTimeout(()=>{if(!document.querySelector('.cna'))pgRender()},0)}catch(_){}

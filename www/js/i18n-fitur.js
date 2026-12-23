@@ -12,6 +12,8 @@
 'Warna tulisan peringatan dan tombol lebih jelas di tema cerah dan gelap.':['Warning text and button colours are clearer in light and dark themes.','浅色和深色主题下，警告文字和按钮颜色更清晰。','ライト・ダーク両テーマで警告文字とボタンの色が見やすくなりました。'],
 'Kemajuan pembuatan Excel':['Excel creation progress','Excel 生成进度','Excel 作成の進み具合'],
 'Ikon proses, tahap, dan persentase tampil selama Excel dibuat.':['A process icon, stage, and percentage show while the Excel file is built.','生成 Excel 时显示进度图标、阶段和百分比。','Excel の作成中に、処理アイコン、段階、割合を表示します。'],
+'Ekspor cukup Excel berumus':['Export is now Excel with formulas only','仅导出含公式的 Excel','出力は数式付き Excel のみに'],
+'Tombol CSV dan Excel tanpa rumus dihapus; isi tabel tetap bisa disalin lewat tombol Data.':['The CSV and formula-free Excel buttons are removed; table contents can still be copied with the Data button.','已移除 CSV 和无公式 Excel 按钮；表格内容仍可用“数据”按钮复制。','CSV と数式なし Excel のボタンを削除しました。表の内容は「データ」ボタンでコピーできます。'],
 'Excel diuji sebelum diunduh':['Excel tested before download','Excel 下载前先检验','ダウンロード前に Excel を検査'],
 'Semua rumus dihitung dan dicocokkan dengan aplikasi; bila tidak cocok, berkas ditahan.':['All formulas are calculated and matched with the app; if they differ, the file is held back.','所有公式都会计算并与应用核对；不一致时不提供文件。','すべての数式を計算してアプリと照合し、一致しない場合はファイルを渡しません。'],
 'Excel berumus dengan grafik':['Excel with formulas and charts','带公式和图表的 Excel','数式とグラフ付き Excel'],

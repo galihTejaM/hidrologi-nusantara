@@ -31,7 +31,7 @@ const FITUR=[
  {id:'l10',kata:['peta','plotting','cetak','a4','a3','pdf','png','svg','layout','globe','3d','maplibre'],
   teks:'Langkah 10 Plotting peta: batas DAS, sungai, DEM, sel GPM, nilai hujan → peta cetak A4/A3 (PDF, PNG, SVG). Menu Globe 3D (MapLibre) di Lainnya untuk melihat DAS dan lapisan dalam 3D.'},
  {id:'l11',kata:['laporan','export','ekspor','word','pdf','excel','jurnal','unduh','cetak','lampiran','hec-hms','csv'],
-  teks:'Langkah 11 Export & laporan: 11.1 Naskah artikel (draf Word/PDF, bagian [ … ] dilengkapi pengguna), 11.2 Laporan perhitungan lengkap otomatis (PDF) dengan pratinjau layar penuh, 11.3 Excel dan CSV (Excel berumus hidup, angka bisa ditelusuri), 11.4 Isian HEC-HMS.'},
+  teks:'Langkah 11 Export & laporan: 11.1 Naskah artikel (draf Word/PDF, bagian [ … ] dilengkapi pengguna), 11.2 Laporan perhitungan lengkap otomatis (PDF) dengan pratinjau layar penuh, 11.3 Excel berumus (rumus hidup, angka bisa ditelusuri), 11.4 Isian HEC-HMS.'},
  {id:'pekerjaan',kata:['pekerjaan','proyek','project','simpan','baru','buka','hapus','cloud','sinkron','cadangan','.hidro','offline','duplikat'],
   teks:'Pekerjaan (proyek): dibuat dari beranda, satu per kegiatan/DAS. Tersimpan otomatis di HP dan akun cloud (Firebase), tanpa input ulang. Menu proyek: info, duplikat, ekspor/impor berkas .hidro untuk cadangan, hapus.'},
  {id:'bersama',kata:['bersama','tim','anggota','giliran','undang','gabung','kolaborasi','diskusi','publikasi','publik','ruang chat','chat'],

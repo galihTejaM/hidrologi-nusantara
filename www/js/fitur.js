@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-23s',items:[
+ baru:[{id:'2026-12-23t',items:[
+   {i:'chart',t:'Ekspor cukup Excel berumus',p:'Tombol CSV dan Excel tanpa rumus dihapus; isi tabel tetap bisa disalin lewat tombol Data.'}]},
+  {id:'2026-12-23s',items:[
    {i:'chart',t:'Excel diuji sebelum diunduh',p:'Semua rumus dihitung dan dicocokkan dengan aplikasi; bila tidak cocok, berkas ditahan.'},
    {i:'chart',t:'Kemajuan pembuatan Excel',p:'Ikon proses, tahap, dan persentase tampil selama Excel dibuat.'}]},
   {id:'2026-12-23r',items:[
