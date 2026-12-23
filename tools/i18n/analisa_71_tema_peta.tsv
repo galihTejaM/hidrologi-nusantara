@@ -42,3 +42,4 @@ Zoom ke Poligon Thiessen	Zoom to Thiessen polygons	缩放至泰森多边形	テ�
 Zoom ke Isohyet	Zoom to isohyets	缩放至等雨量线	等雨量線にズーム
 Pilih tema (hujan dan DAS, elevasi, jenis tanah, atau tutupan lahan), peta dasar, dan lapisan beserta opacity-nya, geser dan perbesar peta, lalu unduh lembar A4 atau A3 sebagai PDF, PNG, atau SVG.	Choose the theme (rainfall and catchment, elevation, soil type or land cover), the basemap, and the layers with their opacity, pan and zoom the map, then download the A4 or A3 sheet as PDF, PNG or SVG.	选择主题（降雨与流域、高程、土壤类型或土地覆盖）、底图以及图层和不透明度，平移并缩放地图，然后将 A4 或 A3 图幅下载为 PDF、PNG 或 SVG。	テーマ（降雨と流域・標高・土壌種別・土地被覆）、背景地図、レイヤとその不透明度を選び、地図を移動・拡大して、A4 または A3 の図面を PDF・PNG・SVG でダウンロードします。
 belum ada data	no data yet	尚无数据	データなし（未取込）
+Bayangan relief: Terrain Tiles (Mapzen, NASA SRTM, dan lainnya)	Relief shading: Terrain Tiles (Mapzen, NASA SRTM and others)	地形阴影：Terrain Tiles（Mapzen、NASA SRTM 等）	陰影起伏：Terrain Tiles（Mapzen、NASA SRTM など）
