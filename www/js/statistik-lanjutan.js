@@ -152,6 +152,8 @@ let JALAN=null;function hitungBertahap(cb){const k=keyOf();if(JALAN&&JALAN.k===k
 function get(){return ST.k===keyOf()?ST.res:null}
 // siap(): hitung bila belum ada hasil untuk data sekarang (dipakai laporan, Excel); kartu ikut diperbarui. Tidak mengubah hasil lain.
 function siap(){if(typeof R==='undefined'||!R.am)return null;const k=keyOf();if(ST.k===k&&ST.res)return ST.res;try{ST={k,res:hitung()}}catch(er){console.error(er);ST={k,res:{err:String(er.message||er)}}}try{tulis()}catch(_){}return ST.res}
+// siap() tanpa membekukan layar; ikut menunggu hitungan kartu yang sedang berjalan
+async function siapTahap(){if(typeof R==='undefined'||!R.am)return null;if(!get())hitungBertahap(()=>{try{tulis()}catch(_){}});while(!get()&&JALAN)await new Promise(r=>setTimeout(r,60));return get()}
 const row=(U,d,e)=>U.rows.find(r=>r.d===d&&r.e===e);
 const nmDE=(d,e)=>`<span class="notr">${DN[d]}</span> <span>(${EN[e]})</span>`;
 const i100=U=>{const i=U.T.indexOf(100);return i>=0?i:U.T.length-1};
@@ -192,5 +194,5 @@ const amati=()=>{if(IO){IO.disconnect();IO=null}setTimeout(isi,0)};
 function pantau(){const p=document.getElementById('p1');if(!p)return;new MutationObserver(amati).observe(p,{childList:true});amati()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pantau);else pantau();
 document.addEventListener('change',e=>{if(e.target&&(e.target.id==='iM'||e.target.id==='mrM')&&get())setTimeout(tulis,50)});
-window.slCard=card;window.HidroSL={amati,siap,get,hitung,hitungBertahap,fit,stat,boot,mgbt,mgNull,lmom,QF,CDF,DN,EN,IMAP,SLB,MCN,_ad:ad,_ppcc:ppcc,rng};
+window.slCard=card;window.HidroSL={siapTahap,amati,siap,get,hitung,hitungBertahap,fit,stat,boot,mgbt,mgNull,lmom,QF,CDF,DN,EN,IMAP,SLB,MCN,_ad:ad,_ppcc:ppcc,rng};
 })();

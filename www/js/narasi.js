@@ -113,7 +113,7 @@ async function jalan(lengkapi){if(sibuk)return;if(kosong()){kabar('Impor data hu
  sibuk=true;maju={p:null,t0:Date.now()};kabar('AI sedang membaca ringkasan hasil…');gambar();const jam=setInterval(putar,1000),s0=$i('nrpr');
  // tombol "Tulis ulang" ada di bawah draf: bawa kemajuan ke layar
  if(s0){const r=s0.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-130)s0.scrollIntoView({block:'center'})}
- try{await new Promise(r=>setTimeout(r,30));if(window.HidroSL)coba(()=>HidroSL.siap());const X=fakta(),sig=sidik(X),dasar=lengkapi&&D&&D.sig===sig?D:null,bab={...(dasar&&dasar.bab)},tolak=[...(dasar?dasar.tolak:[])],model=dasar?[dasar.model]:[];let penyedia=dasar?dasar.penyedia:'';
+ try{if(window.HidroSL)await HidroSL.siapTahap();const X=fakta(),sig=sidik(X),dasar=lengkapi&&D&&D.sig===sig?D:null,bab={...(dasar&&dasar.bab)},tolak=[...(dasar?dasar.tolak:[])],model=dasar?[dasar.model]:[];let penyedia=dasar?dasar.penyedia:'';
   const sisa=()=>X.bab.filter(k=>!String(bab[k]||'').trim());
   const tulis=async(minta_,sesudah)=>{const Y={...X,bab:minta_},n=X.bab.length-minta_.length;
    const J=await minta(Y,sesudah,t=>{const m=P.kemajuan(t,Y.bab);maju.p=m.ke?Math.min(99,Math.round((100*n+m.persen*minta_.length)/X.bab.length)):n?Math.round(100*n/X.bab.length):null;kabar(m.ke?`AI sedang menulis bab ${n+m.ke} dari ${X.bab.length}…`:'AI sedang membaca ringkasan hasil…');putar()},()=>{if(!n)maju.p=null;kabar('Model pertama tidak menjawab, mencoba model lain…');putar()});
