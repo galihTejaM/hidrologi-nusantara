@@ -121,7 +121,7 @@ function plMinta(ms=500){clearTimeout(PLD.t);PLD.t=setTimeout(()=>{const e=docum
 // dipanggil sebelum lembar diubah menjadi gambar; paling lama 15 detik, setelah itu peta dipakai tanpa peta dasar
 async function plSiap(){clearTimeout(PLD.t);await Promise.race([plDasar(true),new Promise(r=>setTimeout(r,15000))]).catch(()=>{})}
 function plSetDasar(k,v){if(k==='base')PG.pl.base=v;else PG.luar=v;const e=document.getElementById('plset');if(e)e.dataset.nilai=plNilai();document.querySelectorAll('#plluar,#lfluar').forEach(s=>{s.value=PG.luar});plMinta(0)}
-const plNilai=()=>HidroTemaPeta.tema()==='hujan'?HidroPetaDasar.JENIS[PG.pl.base||'polos'].t:HidroTemaPeta.nama();
+const plNilai=()=>HidroPetaDasar.JENIS[PG.pl.base||'polos'].t;
 const plLuar=id=>`<div class="fld"><label for="${id}">Di luar batas DAS</label><select id="${id}">${Object.entries(HidroPetaDasar.LUAR).map(([k,t])=>`<option value="${k}"${PG.luar===k?' selected':''}>${t}</option>`).join('')}</select></div>`;
 function plotHtml(C,M){const p2=HidroTemaPeta.tema()==='hujan'?hurufAman(plPage2(C)):'',G=plGeom(),P=PG.pl,a=G.fw/G.fh;PG.plG=G;PG.plM=M;PG.plC=C;
  if(!P.lv){let w=M.WW,h=M.HH,x=0,y=0;if(w/h>a){const nh=w/a;y=-(nh-h)/2;h=nh}else{const nw=h*a;x=-(nw-w)/2;w=nw}P.lv=[x,y,w,h]}
@@ -130,14 +130,15 @@ function plotHtml(C,M){const p2=HidroTemaPeta.tema()==='hujan'?hurufAman(plPage2
  <svg id="plmap" x="${G.fx}" y="${G.fy}" width="${G.fw}" height="${G.fh}" viewBox="${P.lv.join(' ')}" preserveAspectRatio="none"><defs>${palFix(M.defs)}</defs>${palFix(M.inner)}</svg><g id="plvek"></g></g><rect id="plhit" x="${G.fx}" y="${G.fy}" width="${G.fw}" height="${G.fh}" fill="#fff" fill-opacity="0" style="cursor:grab;touch-action:none"/>
  <g id="plgrat"></g><rect x="${G.fx}" y="${G.fy}" width="${G.fw}" height="${G.fh}" fill="none" stroke="#111827" stroke-width=".4"/><g id="plstat">${hurufAman(plStatic(C,G))}</g>${p2?hurufAman(plT(G.W-G.m,G.H-1.8,2.3,'Halaman 1 dari 2',{a:'end',c:'#6b7280'})):''}</svg>`;
  const tb=(k,t,i)=>`<button type="button" class="btn ib" data-zt="${k}" title="${t}" aria-label="${t}">${ico(i)}</button>`;
- return `<div class="card" id="plbox" data-nilai="${esc(P.paper)} ${P.ori==='L'?'lanskap':'potret'}"><h2>Pratinjau dan unduh</h2><div class="sub kk">Peta siap cetak lengkap dengan legenda, skala, dan koordinat.</div>
+ return `<div class="card" id="plbox" data-nilai="${esc(HidroTemaPeta.nama())}"><h2>Pratinjau dan unduh</h2><div class="sub kk">Peta siap cetak lengkap dengan legenda, skala, dan koordinat.</div>
+ ${HidroTemaPeta.opsi()}${HidroTemaPeta.kurang()}
  <div class="sc" id="plsc">${svg}</div><div class="sm" id="plbst" role="status" hidden></div><div class="sm" id="pllewat" hidden></div>
  <div class="lyrtb">${tb('in','Perbesar','plus')}${tb('out','Perkecil','minus')}${tb('full','Tampilan penuh','full')}<button type="button" class="btn sg" data-pllebar aria-pressed="false">Perbesar pratinjau</button></div>
  <div class="lyrtb"><button type="button" class="btn" data-plx="pdf">Unduh PDF ${P.paper}</button><button type="button" class="btn" data-plx="png">Unduh PNG</button><button type="button" class="btn" data-plx="svg">Unduh SVG</button><span class="sm" id="plst"></span></div>
  ${p2?`<details class="lip" id="plhal2"${PG.pl2?' open':''}><summary>Halaman 2: persentase luas dan bobot titik GPM</summary><div><div class="sc">${p2}</div></div></details>`:''}
  ${rinci('<b>Geser peta:</b> seret peta di dalam bingkai; skala dan koordinat tepi ikut menyesuaikan.','<b>Halaman 2</b> ikut diunduh bersama halaman 1.',`<b>Nama berkas:</b> <span id="plfn" class="notr">${esc(plFileName())}</span>`)}</div>
- <div class="card" id="plset" data-nilai="${esc(plNilai())}"><h2>Lapisan dan peta dasar</h2><div class="sub kk">Pilih tema, peta dasar, dan lapisan yang tampil di peta.</div>
- <div class="g">${HidroTemaPeta.opsi()}<div class="fld"><label for="plbase">Peta dasar</label><select id="plbase">${Object.entries(HidroPetaDasar.JENIS).map(([k,q])=>`<option value="${k}"${(P.base||'polos')===k?' selected':''}>${q.t}</option>`).join('')}</select></div>${plLuar('plluar')}</div>${HidroTemaPeta.kurang()}${lyrPanel(C)}
+ <div class="card" id="plset" data-nilai="${esc(plNilai())}"><h2>Lapisan dan peta dasar</h2><div class="sub kk">Pilih peta dasar dan lapisan yang tampil di peta.</div>
+ <div class="g"><div class="fld"><label for="plbase">Peta dasar</label><select id="plbase">${Object.entries(HidroPetaDasar.JENIS).map(([k,q])=>`<option value="${k}"${(P.base||'polos')===k?' selected':''}>${q.t}</option>`).join('')}</select></div>${plLuar('plluar')}</div>${lyrPanel(C)}
  ${rinci('<b>Satelit + relief:</b> citra Sentinel-2 tahun 2024 dengan ketelitian sekitar 10 m, diberi bayangan relief.','<b>Lisensi:</b> gratis untuk pemakaian nonkomersial; sumbernya selalu tercantum di bawah peta.','<b>Internet:</b> peta dasar hanya bisa dimuat saat ada sambungan internet.')}</div>
  <div class="card" id="plktr" data-nilai="${esc(P.paper)} · ${P.dpi} dpi"><h2>Kertas dan judul</h2><div class="sub kk">Atur ukuran kertas, judul, dan ketajaman unduhan.</div>
  <div class="g"><div class="fld"><label for="plpap">Ukuran kertas</label><select id="plpap"><option${P.paper==='A4'?' selected':''}>A4</option><option${P.paper==='A3'?' selected':''}>A3</option></select></div>
