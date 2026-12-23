@@ -1,0 +1,105 @@
+Debit semua kala ulang	Discharge for all return periods	所有重现期流量	全再現期間の流量
+Hujan maksimum boleh jadi	Probable maximum precipitation	可能最大降水	可能最大降水量
+Faktor reduksi luas	Areal reduction factor	面积折减系数	面積低減係数
+Lihat juga	See also	另见	関連カード：
+Kelengkapan data hujan harian	Completeness of daily rainfall data	日雨量数据完整性	日雨量データの完全性
+Tahun dengan data kurang dari # hari:	Years with fewer than # days of data:	数据少于 # 天的年份：	データが # 日未満の年：
+Setiap tahun berisi minimal # hari data	Every year has at least # days of data	每年至少有 # 天数据	各年に # 日以上のデータあり
+# nilai kosong dan # nilai negatif dibuang	# blank and # negative values removed	已剔除 # 个空值和 # 个负值	空白値 # 個と負値 # 個を除外
+Lengkapi data tahun itu, atau keluarkan tahunnya dari rentang.	Complete the data for those years, or leave them out of the range.	补全这些年份的数据，或将其排除在年份范围之外。	その年のデータを補うか、期間から外してください。
+Tambah tahun data, atau batasi pemakaian hasil pada kala ulang kecil.	Add more years of data, or use the results only for short return periods.	增加数据年份，或仅将结果用于较小的重现期。	データ年数を増やすか、結果の利用を短い再現期間に限ってください。
+Impor data stasiun hujan agar hujan GPM bisa dikoreksi.	Import rain gauge data so the GPM rainfall can be corrected.	导入雨量站数据，以便校正 GPM 降雨。	GPM 降雨を補正できるよう、雨量観測所データを取り込んでください。
+Tentukan apakah GPM terkoreksi dipakai, lalu centang pilihannya.	Decide whether to use the corrected GPM data, then tick the option.	确定是否使用校正后的 GPM，然后勾选该选项。	補正済み GPM を使うか決め、該当項目にチェックを入れてください。
+Belum terpenuhi:	Not met:	未满足：	未達：
+Bandingkan metode koreksi lain, atau periksa stasiun yang tidak sesuai.	Compare other correction methods, or check the gauges that do not agree.	比较其他校正方法，或检查不一致的雨量站。	他の補正手法と比べるか、合わない観測所を確認してください。
+Impor batas DAS (KML/KMZ).	Import the catchment boundary (KML/KMZ).	导入流域边界（KML/KMZ）。	流域境界（KML/KMZ）を取り込んでください。
+sel grid	grid cell	网格单元	格子セル
+Pakai bobot ini	Use these weights	使用这些权重	この重みを使う
+Centang pemakaian bobot agar hujan DAS mengikuti luas tiap sel GPM.	Tick the option to use the weights so catchment rainfall follows the area of each GPM cell.	勾选使用权重，使流域降雨按各 GPM 单元面积计算。	重みの使用にチェックを入れると、流域雨量が各 GPM セルの面積に従います。
+Samakan metode dengan hasil uji, atau catat alasan memakai metode lain.	Match the method to the test result, or note why another method is used.	使方法与检验结果一致，或注明采用其他方法的理由。	手法を検定結果に合わせるか、別の手法を使う理由を記録してください。
+Cakupan sel GPM	GPM cell coverage	GPM 单元覆盖率	GPM セルの被覆率
+#% luas DAS berada di dalam sel GPM	#% of the catchment area lies inside GPM cells	#% 的流域面积位于 GPM 单元内	流域面積の #% が GPM セル内
+belum tertutup penuh:	not fully covered:	未完全覆盖：	完全には覆われていない：
+kolom Tertutup sel (%)	column Covered by cells (%)	“网格覆盖 (%)”列	「セル被覆 (%)」列
+Tambahkan titik GPM yang menutup sub-DAS itu, atau periksa koordinat selnya.	Add GPM points that cover those sub-catchments, or check the cell coordinates.	添加覆盖这些子流域的 GPM 点，或检查单元坐标。	そのサブ流域を覆う GPM 点を追加するか、セルの座標を確認してください。
+Luas sub-DAS	Sub-catchment area	子流域面积	サブ流域面積
+Jumlah luas sub-DAS # km², luas DAS # km² (beda lebih dari #%); model sub-DAS tidak dipakai	Total sub-catchment area # km², catchment area # km² (difference above #%); the sub-catchment model is not used	子流域面积合计 # km²，流域面积 # km²（差异超过 #%）；未使用子流域模型	サブ流域面積の合計 # km²、流域面積 # km²（差が #% 超）。サブ流域モデルは不使用
+Samakan luas DAS dengan jumlah luas sub-DAS yang ikut dihitung.	Match the catchment area to the total of the sub-catchments included.	使流域面积与参与计算的子流域面积之和一致。	流域面積を、計算に含めたサブ流域面積の合計に合わせてください。
+Jumlah luas sub-DAS sama dengan luas DAS # km² (beda paling banyak #%)	Total sub-catchment area matches the catchment area of # km² (difference at most #%)	子流域面积合计与流域面积 # km² 一致（差异不超过 #%）	サブ流域面積の合計は流域面積 # km² と一致（差 #% 以内）
+Kirim ulang nilai dari peta, atau catat sumber luas yang diketik.	Send the value from the map again, or note the source of the typed area.	从地图重新发送数值，或注明所输入面积的来源。	地図から値を再送信するか、入力した面積の出典を記録してください。
+Lc tidak lebih kecil dari L	Lc is not smaller than L	Lc 不小于 L	Lc が L より小さくない
+sungai terlalu pendek untuk luas DAS ini	the river is too short for this catchment area	河长相对该流域面积过短	この流域面積に対して河川が短すぎる
+kemiringan sungai nol atau negatif	the river slope is zero or negative	河道坡度为零或负值	河川勾配がゼロまたは負
+Panjang dan kemiringan sungai	River length and slope	河长与坡度	河川の長さと勾配
+L, Lc, dan S	L, Lc, and S	L、Lc 和 S	L、Lc、S
+Periksa garis sungai utama, titik outlet, dan elevasinya.	Check the main river line, the outlet point, and their elevations.	检查主河道线、出口点及其高程。	本川の線、流出点、その標高を確認してください。
+Pakai CN dari peta, atau catat alasan memakai CN lain.	Use the CN from the map, or note why another CN is used.	使用地图得出的 CN，或注明采用其他 CN 的理由。	地図の CN を使うか、別の CN を使う理由を記録してください。
+Cakupan peta lahan dan tanah	Land cover and soil map coverage	土地覆盖与土壤图覆盖率	土地被覆図と土壌図の被覆率
+#% luas DAS mempunyai kelas lahan dan tanah untuk CN	#% of the catchment area has land and soil classes for CN	#% 的流域面积具有用于 CN 的土地与土壤类别	流域面積の #% に CN 用の土地・土壌区分あり
+Isi padanan kelas yang masih kosong, atau impor peta yang menutup seluruh DAS.	Fill in the unmatched classes, or import maps that cover the whole catchment.	填写尚未对应的类别，或导入覆盖整个流域的地图。	未対応の区分を埋めるか、流域全体を覆う地図を取り込んでください。
+Cocokkan hujan pada tahun itu dengan stasiun atau catatan banjir; hapus hanya bila datanya keliru.	Compare the rainfall in that year with gauges or flood records; remove it only if the data are wrong.	将该年降雨与雨量站或洪水记录核对；仅在数据有误时删除。	その年の雨量を観測所や洪水記録と照合し、誤りの場合のみ削除してください。
+Cari tahun saat datanya mulai berubah, lalu coba rentang tahun yang seragam.	Find the year when the data start to change, then try a consistent range of years.	找出数据开始变化的年份，然后尝试一致的年份范围。	データが変わり始めた年を探し、均質な期間を試してください。
+Bandingkan dengan distribusi yang lolos uji.	Compare with the distributions that pass the tests.	与通过检验的分布比较。	検定に合格した分布と比べてください。
+Bandingkan dengan distribusi yang disarankan (baris tebal), lalu catat alasan pilihannya.	Compare with the recommended distribution (bold row), then note the reason for your choice.	与推荐分布（粗体行）比较，然后注明选择理由。	推奨分布（太字の行）と比べ、選んだ理由を記録してください。
+Bandingkan R100 metode yang lolos dengan metode yang dipakai.	Compare the R100 of the methods that pass with the method in use.	比较通过检验的方法与所用方法的 R100。	合格した手法と使用中の手法の R100 を比べてください。
+R100 = # mm melebihi rekor dunia hujan # jam (±# mm); periksa satuan dan data	R100 = # mm exceeds the world record for # hour rainfall (±# mm); check units and data	R100 = # mm 超过 # 小时降雨世界纪录（±# mm）；请检查单位和数据	R100 = # mm は # 時間雨量の世界記録（±# mm）を超過。単位とデータを確認
+Periksa satuan data (harus mm/hari) dan nilai yang tidak masuk akal.	Check the data units (must be mm/day) and any unreasonable values.	检查数据单位（须为 mm/天）和不合理的数值。	データの単位（mm/日）と不自然な値を確認してください。
+Cv data rendah (#): hujan maksimum tiap tahun hampir seragam	Low data Cv (#): annual maximum rainfall is nearly uniform	数据 Cv 偏低（#）：各年最大降雨几乎相同	データの Cv が低い（#）：年最大雨量がほぼ一様
+Cv data tinggi (#): hujan maksimum tiap tahun sangat beragam	High data Cv (#): annual maximum rainfall varies widely	数据 Cv 偏高（#）：各年最大降雨差异很大	データの Cv が高い（#）：年最大雨量のばらつきが大きい
+Cv data lazim (#)	Data Cv is in the usual range (#)	数据 Cv 正常（#）	データの Cv は通常の範囲（#）
+Hasil semua distribusi, kolom R100/R2	Results of all distributions, column R100/R2	所有分布的结果，R100/R2 列	全分布の結果、R100/R2 列
+Bandingkan R100 distribusi lain dan periksa hujan maksimum tahunan; bila distribusinya lolos uji, cukup diberi catatan.	Compare the R100 of other distributions and check the annual maximum rainfall; if the distribution passes the tests, a note is enough.	比较其他分布的 R100 并检查年最大降雨；若该分布通过检验，加注说明即可。	他の分布の R100 と比べ、年最大雨量を確認してください。分布が検定に合格していれば注記で十分です。
+R100 terhadap hujan terbesar tercatat	R100 against the largest recorded rainfall	R100 与实测最大降雨对比	R100 と観測最大雨量の比較
+R100 = # mm, hujan terbesar # mm (#)	R100 = # mm, largest rainfall # mm (#)	R100 = # mm，最大降雨 # mm（#）	R100 = # mm、最大雨量 # mm（#）
+peluang R100 terlampaui dalam # tahun hanya #%	the chance of exceeding R100 within # years is only #%	# 年内超过 R100 的概率仅为 #%	# 年間に R100 を超える確率はわずか #%
+Periksa kebenaran hujan tahun itu, lalu bandingkan distribusi lain.	Check that year's rainfall, then compare other distributions.	核实该年降雨，然后比较其他分布。	その年の雨量が正しいか確認し、他の分布と比べてください。
+PMP terhadap hujan rencana	PMP against design rainfall	PMP 与设计降雨对比	PMP と計画降雨の比較
+PMP = # mm = # × R100	PMP = # mm = # × R100	PMP = # mm = # × R100	PMP = # mm = # × R100
+PMP harus lebih besar dari hujan rencana dan hujan terbesar tercatat	PMP must be larger than the design rainfall and the largest recorded rainfall	PMP 必须大于设计降雨和实测最大降雨	PMP は計画降雨と観測最大雨量より大きくなければなりません
+Periksa pencilan pada data dan distribusi yang dipakai.	Check the outliers in the data and the distribution in use.	检查数据中的离群值和所用分布。	データの外れ値と使用中の分布を確認してください。
+ARF = # untuk DAS # km²; sesuai bila hujan sudah berupa rata-rata wilayah	ARF = # for a # km² catchment; suitable when the rainfall is already an areal average	ARF = #，流域 # km²；适用于降雨已为面平均值的情况	ARF = #、流域 # km²。雨量がすでに面積平均の場合に適切
+Pilih metode ARF bila hujan rencana berasal dari satu titik atau satu stasiun.	Choose an ARF method if the design rainfall comes from a single point or gauge.	若设计降雨来自单点或单站，请选择 ARF 方法。	計画降雨が 1 地点または 1 観測所の値なら、ARF の手法を選んでください。
+ARF = # pada kala ulang # tahun, DAS # km²	ARF = # at the # year return period, catchment # km²	重现期 # 年的 ARF = #2，流域 #3 km²	再現期間 #2 年の ARF = #1、流域 #3 km²
+ARF tidak boleh lebih dari satu; periksa nilai yang diisi.	ARF cannot exceed one; check the value entered.	ARF 不得大于一；请检查输入值。	ARF は一を超えられません。入力値を確認してください。
+Ketidakpastian R100	R100 uncertainty	R100 不确定性	R100 の不確実性
+Selang kepercayaan #%: #–# mm, lebar #% dari R100	#% confidence interval: #–# mm, width #% of R100	#% 置信区间：#–# mm，宽度为 R100 的 #%	#% 信頼区間：#–# mm、幅は R100 の #%
+# tahun lebih dari # × panjang data (# tahun)	# years is more than # × the record length (# years)	# 年超过数据长度的 # 倍（# 年）	# 年はデータ長の # 倍（# 年）を超える
+Untuk bangunan penting, pertimbangkan batas atas selang.	For important structures, consider the upper limit of the interval.	对于重要建筑物，请考虑区间上限。	重要構造物では区間の上限を検討してください。
+Bandingkan tc dari rumus lain di lipatan Bandingkan rumus waktu konsentrasi.	Compare tc from other formulas under Compare time of concentration formulas.	在“比较汇流时间公式”中比较其他公式的 tc。	「到達時間の式を比較」で他の式の tc と比べてください。
+Durasi hujan rencana	Design rainfall duration	设计降雨历时	計画降雨の継続時間
+Durasi pola tetap # jam, tc = # jam	Fixed pattern duration # h, tc = # h	固定雨型历时 # 小时，tc = # 小时	固定波形の継続時間 # 時間、tc = # 時間
+Pilih pola dengan durasi yang tidak lebih pendek dari tc.	Choose a pattern whose duration is not shorter than tc.	选择历时不短于 tc 的雨型。	継続時間が tc より短くない波形を選んでください。
+Durasi # jam, durasi kritis # jam, tc = # jam	Duration # h, critical duration # h, tc = # h	历时 # 小时，临界历时 # 小时，tc = # 小时	継続時間 # 時間、限界継続時間 # 時間、tc = # 時間
+durasi lebih pendek dari tc	the duration is shorter than tc	历时短于 tc	継続時間が tc より短い
+Pakai durasi kritis, atau catat alasan memakai durasi lain.	Use the critical duration, or note why another duration is used.	使用临界历时，或注明采用其他历时的理由。	限界継続時間を使うか、別の継続時間を使う理由を記録してください。
+Bandingkan rumus waktu konsentrasi.	Compare the time of concentration formulas.	比较汇流时间公式。	到達時間の式を比べてください。
+Beri catatan bahwa puncak HSS itu mendekati; selisihnya tertulis di tabel.	Note that the peak of that unit hydrograph is approximate; the difference is shown in the table.	注明该单位线的洪峰为近似值；差异见表。	その単位図のピークは近似値であると注記してください。差は表にあります。
+Periksa luas DAS dan parameter HSS.	Check the catchment area and the unit hydrograph parameters.	检查流域面积和单位线参数。	流域面積と単位図のパラメータを確認してください。
+tabel kecepatan, langkah waktu, dan volume	table of velocity, time step, and volume	流速、时间步长和体积表	流速・時間刻み・体積の表
+Urutan debit banjir	Order of flood discharges	洪水流量的大小顺序	洪水流量の大小関係
+Q2 = #, Q100 = #, PMF = # m³/s	Q2 = #, Q100 = #, PMF = # m³/s	Q2 = #，Q100 = #，PMF = # m³/s	Q2 = #、Q100 = #、PMF = # m³/s
+debit harus naik mengikuti kala ulang dan PMF paling besar	discharge must rise with the return period and PMF must be the largest	流量应随重现期增大，且 PMF 最大	流量は再現期間とともに増え、PMF が最大でなければなりません
+Periksa hujan rencana tiap kala ulang, PMP, dan ARF.	Check the design rainfall for each return period, PMP, and ARF.	检查各重现期设计降雨、PMP 和 ARF。	各再現期間の計画降雨、PMP、ARF を確認してください。
+Selisih HSS SCS dan Snyder	Difference between SCS and Snyder unit hydrographs	SCS 与 Snyder 单位线的差异	SCS と Snyder 単位図の差
+tidak ada batas baku	there is no standard limit	无标准限值	標準の限界値なし
+Bila selisihnya besar, periksa Ct, Cp, dan waktu tunda, lalu kalibrasi dengan debit terukur.	If the difference is large, check Ct, Cp, and the lag time, then calibrate with measured discharge.	若差异较大，请检查 Ct、Cp 和滞时，然后用实测流量率定。	差が大きい場合は Ct、Cp、遅れ時間を確認し、実測流量で校正してください。
+Koefisien limpasan Q100	Runoff coefficient for Q100	Q100 的径流系数	Q100 の流出係数
+Pe ÷ P = # ÷ # mm = #	Pe ÷ P = # ÷ # mm = #	Pe ÷ P = # ÷ # mm = #	Pe ÷ P = # ÷ # mm = #
+Bandingkan dengan keadaan lahan; nilainya ditentukan oleh CN.	Compare with the land condition; the value is set by CN.	与土地状况比较；该值由 CN 决定。	土地の状態と比べてください。値は CN で決まります。
+PMF terhadap kurva Creager	PMF against the Creager curves	PMF 与 Creager 曲线对比	PMF と Creager 曲線の比較
+C = #–# (batas wajar #–#, Modul # BTB #)	C = #–# (reasonable limits #–#, BTB Module # #)	C = #–#（合理范围 #–#，BTB 模块 # #）	C = #–#（妥当な範囲 #–#、BTB モジュール # #）
+di luar batas:	outside the limits:	超出范围：	範囲外：
+Periksa PMP, ARF, CN AMC III, dan waktu konsentrasi.	Check PMP, ARF, CN for AMC III, and the time of concentration.	检查 PMP、ARF、AMC III 的 CN 和汇流时间。	PMP、ARF、AMC III の CN、到達時間を確認してください。
+Langkah:	Next step:	步骤：	手順：
+Lokasi:	Location:	位置：	場所：
+Tab	Tab	页面	タブ
+Tidak ada butir yang perlu diperiksa	No items need review	没有需要检查的项目	確認が必要な項目はありません
+# butir OK	# items OK	# 项 OK	OK # 項目
+OK = memenuhi patokan. PERIKSA = perlu pertimbangan teknis Anda. SALAH = ada yang keliru dan perlu diperbaiki sebelum dipakai. INFO = tidak ada patokan baku. Daftar ini hanya membaca hasil; keputusan tetap pada penyusun analisa.	OK = meets the benchmark. REVIEW = needs your engineering judgement. ERROR = something is incorrect and must be fixed before use. INFO = there is no standard benchmark. This list only reads the results; decisions remain with the analyst.	OK = 符合基准。需检查 = 需要您的技术判断。错误 = 有误，使用前须修正。INFO = 无标准基准。本清单只读取结果；决定权在分析人员。	OK = 基準を満たす。要確認 = 技術的な判断が必要。エラー = 使用前に修正が必要。INFO = 標準の基準なし。この一覧は結果を読むだけで、判断は解析者が行います。
+Rentang tahun	Year range	年份范围	対象年
+Rujukan data dan hujan:	Data and rainfall references:	数据与降雨依据：	データと降雨の出典：
+panjang data minimal # tahun untuk kala ulang # tahun (Dalrymple dan Benson, #); R100/R2 dan uji data (Modul # BTB #); rekor dunia hujan # jam (WMO); peluang terlampaui # − (# − #/T)ⁿ (Chow dkk., #).	record length of at least # years for the # year return period (Dalrymple and Benson, #); R100/R2 and data tests (BTB Module # #); world record # hour rainfall (WMO); chance of exceedance # − (# − #/T)ⁿ (Chow et al., #).	# 年数据适用于 # 年重现期（Dalrymple 与 Benson，#）；R100/R2 与数据检验（BTB 模块 # #）；# 小时降雨世界纪录（WMO）；超越概率 # − (# − #/T)ⁿ（Chow 等，#）。	データ長 # 年以上で再現期間 # 年に対応（Dalrymple と Benson、#）。R100/R2 とデータ検定（BTB モジュール # #）。# 時間雨量の世界記録（WMO）。超過確率 # − (# − #/T)ⁿ（Chow ほか、#）。
+Rujukan hidrograf:	Hydrograph references:	过程线依据：	ハイドログラフの出典：
+batas luas tc (Kirpich, #); langkah waktu ≤ # × lag (HEC-HMS); PMF (Creager dkk., #; Modul # BTB #).	tc area limit (Kirpich, #); time step ≤ # × lag (HEC-HMS); PMF (Creager et al., #; BTB Module # #).	tc 面积界限（Kirpich，#）；时间步长 ≤ # × 滞时（HEC-HMS）；PMF（Creager 等，#；BTB 模块 # #）。	tc の面積限界（Kirpich、#）。時間刻み ≤ # × 遅れ時間（HEC-HMS）。PMF（Creager ほか、#；BTB モジュール # #）。
+Batas aplikasi, bukan patokan baku:	App limits, not standard benchmarks:	应用内设界限，非标准基准：	アプリ独自の限界値（標準の基準ではない）：
+# hari data per tahun, cakupan sel GPM #%, cakupan peta lahan dan tanah #%, beda luas #%, dan kecepatan #–# m/s.	# days of data per year, GPM cell coverage #%, land and soil map coverage #%, area difference #%, and velocity #–# m/s.	每年 # 天数据、GPM 单元覆盖率 #%、土地与土壤图覆盖率 #%、面积差异 #%、流速 #–# m/s。	年 # 日のデータ、GPM セル被覆率 #%、土地・土壌図の被覆率 #%、面積差 #%、流速 #–# m/s。

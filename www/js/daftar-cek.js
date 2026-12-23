@@ -1,63 +1,102 @@
-// ===== Daftar cek analisa (Des 2026, dari kajian perangkat lunak pembanding) =====
-// Satu kartu di awal tab Export & laporan yang mengumpulkan peringatan dari semua langkah dengan status
-// OK / PERIKSA / SALAH dan tombol menuju subbabnya. Kartu ini hanya membaca hasil yang sudah dihitung; tidak mengubah apa pun.
+// ===== Daftar cek analisa =====
+// Satu kartu di awal tab Export & laporan yang mengumpulkan peringatan dari semua langkah dengan status OK / PERIKSA / SALAH / INFO.
+// Tiap butir menyebut lokasi (tab, kartu, bagian) dan langkah yang perlu dilakukan; tombol Lihat membuka langsung bagian itu.
+// Patokan yang tidak punya rujukan baku ditandai INFO. Kartu ini hanya membaca hasil yang sudah dihitung; tidak mengubah apa pun.
 (function(){'use strict';
 const $=id=>document.getElementById(id),g=(v,d=1)=>isFinite(v)?f(v,d):'-',N=x=>`<span class="notr">${esc(x)}</span>`,S=t=>`<span>${esc(t)}</span>`;
-const ST={ok:['OK','var(--c3)'],periksa:['PERIKSA','var(--warn,#b45309)'],salah:['SALAH','#dc2626'],info:['INFO','var(--mu)']};
-const J=(tab,judul,cad)=>{try{return noJ(tab,judul,cad)}catch(_){return cad}};
-function butir(){const B=[],add=(s,t,v,p,ref)=>B.push({s,t,v,p,ref}),tr=fn=>{try{fn()}catch(e){/* butir dilewati bila datanya belum ada */}};
- // 1. Panjang data
- tr(()=>{const n=R.am.length;add(n>=20?'ok':n>=10?'periksa':'salah','Panjang data hujan maksimum tahunan',S(`${n} tahun (${R.years[0]}–${R.years[R.years.length-1]})`)+'; '+S('dianjurkan ≥ 20 tahun, kurang dari 10 tahun tidak andal untuk kala ulang 100 tahun'),1,J(1,'Hujan maksimum tahunan','4.1'))});
- // 2. Koreksi bias
- tr(()=>{const ada=GSALL.some(s=>!BC.off[s.name]);if(!ada){add('info','Koreksi bias GPM',S('Tidak ada data stasiun hujan; GPM dipakai tanpa koreksi'),4,J(4,'Metode koreksi','2.2'));return}
-  if(!okCF()){add('periksa','Koreksi bias GPM',S('Data stasiun ada, tetapi GPM terkoreksi belum dipakai (centang di langkah keputusan tab 2)'),4,J(4,'Keputusan','2.3'));return}
-  const v=validity(),st=v?v.st:'';add(st==='VALID'?'ok':st==='VALID BERSYARAT'?'periksa':'salah','Koreksi bias GPM',S('Metode:')+' '+N(methLbl())+'; '+S('status validitas:')+' '+S(st||'-')+(v&&v.rows?' '+S(`(${v.rows.filter(x=>x[3]===false).length} dari ${v.rows.length} kriteria belum terpenuhi)`):''),4,J(4,'Metode koreksi','2.2'))});
- // 3. Hujan wilayah
- tr(()=>{if(!PG.polys.length){add('periksa','Hujan wilayah',S('Batas DAS belum diimpor; hujan wilayah = rata-rata aritmetik semua titik GPM'),6,J(6,'Batas DAS dan sungai','3.1'));return}
+const ST={ok:['OK','var(--c3)'],periksa:['PERIKSA','var(--warn,#b45309)'],salah:['SALAH','#dc2626'],info:['INFO','var(--mu)']},URUT=['salah','periksa','info','ok'];
+// kartu tujuan: [data-i tab, awal judul kartu, nomor cadangan]
+const K={tahun:[0,'Rentang tahun','1.2'],koreksi:[4,'Metode koreksi','2.2'],putus:[4,'Keputusan','2.3'],batas:[6,'Batas DAS dan sungai','3.1'],cn:[6,'Nilai CN','3.2'],das:[6,'Parameter DAS','3.3'],wilayah:[6,'Hujan wilayah','3.4'],
+ bobot:[6,'Bobot titik GPM','3.5'],ctcp:[6,'Ct dan Cp','3.6'],maks:[1,'Hujan maksimum tahunan','4.1'],data:[1,'Pemeriksaan data','4.2'],dist:[1,'Pilihan distribusi','4.3'],rencana:[1,'Hujan rencana','4.4'],pmp:[1,'Hujan maksimum boleh jadi','4.5'],arf:[1,'Faktor reduksi luas','4.6'],
+ jam:[2,'Hujan jam-jaman','5.1'],par:[2,'Parameter hidrograf','5.2'],hasil:[2,'Hasil hidrograf','5.3'],debit:[2,'Debit semua kala ulang','5.4'],wajar:[2,'Cek kewajaran','5.5'],selang:[11,'Selang kepercayaan','6.9'],lanjut:[11,'Uji statistik lanjutan','6.10'],kalib:[8,'Kalibrasi','7.1']};
+const no=k=>{try{return noJ(...K[k])}catch(_){return K[k][2]}},kartu=k=>[...document.querySelectorAll(`#p${K[k][0]} .cc`)].find(c=>{const h=c.querySelector(':scope>h2');return h&&(h.dataset.k||'').startsWith(K[k][1])});
+// kalimat langkah diikuti nomor kartu yang dirujuk
+const lk=(t,...r)=>S(t)+(r.length?' '+S('Lihat juga')+' '+N(r.map(no).join(', ')+'.'):'');
+// pekerjaan kosong sebelum GPM diimpor masih memegang deret contoh, jadi belum ada yang bisa diperiksa
+function butir(){if(window.HidroKosong&&HidroKosong.blok())return[];const B=[],tr=fn=>{try{fn()}catch(e){/* butir dilewati bila datanya belum ada */}};
+ // s status, t judul, v hasil, k kartu tujuan, id bagian yang disorot, bag nama bagiannya, lang langkah (hanya untuk PERIKSA dan SALAH)
+ const add=(s,t,v,k,id,bag,lang)=>B.push({s,t,v,p:K[k][0],ref:no(k),k,id,bag,lang:s==='ok'?'':lang||''});
+ const C=PG.plC,met=()=>$('iM').value,hujan=T=>{const i=R.T.indexOf(T);return i<0?NaN:pq(met(),i)};
+ // ---- tab 1 dan panjang data ----
+ tr(()=>{const w=/:\s*(.+?)\.?$/.exec(R.warn||'');add(R.warn?'periksa':'ok','Kelengkapan data hujan harian',(R.warn?(w?S('Tahun dengan data kurang dari 300 hari:')+' '+N(w[1]):S(R.warn)):S('Setiap tahun berisi minimal 300 hari data'))+'; '+S(`${g(R.fill,0)} nilai kosong dan ${g(R.neg,0)} nilai negatif dibuang`),'tahun','yr0','Rentang tahun',lk('Lengkapi data tahun itu, atau keluarkan tahunnya dari rentang.'))});
+ tr(()=>{const n=R.am.length;add(n>=20?'ok':n>=10?'periksa':'salah','Panjang data hujan maksimum tahunan',S(`${n} tahun (${R.years[0]}–${R.years[R.years.length-1]})`)+'; '+S('dianjurkan ≥ 20 tahun, kurang dari 10 tahun tidak andal untuk kala ulang 100 tahun'),'maks','sjdata','',lk('Tambah tahun data, atau batasi pemakaian hasil pada kala ulang kecil.','tahun'))});
+ // ---- tab 2 ----
+ tr(()=>{const ada=GSALL.some(s=>!BC.off[s.name]);if(!ada){add('info','Koreksi bias GPM',S('Tidak ada data stasiun hujan; GPM dipakai tanpa koreksi'),'koreksi','','',lk('Impor data stasiun hujan agar hujan GPM bisa dikoreksi.'));return}
+  if(!okCF()){add('periksa','Koreksi bias GPM',S('Data stasiun ada, tetapi GPM terkoreksi belum dipakai (centang di langkah keputusan tab 2)'),'putus','','',lk('Tentukan apakah GPM terkoreksi dipakai, lalu centang pilihannya.'));return}
+  const v=validity(),st=v?v.st:'',bad=v&&v.rows?v.rows.filter(x=>x[3]===false):[];add(st==='VALID'?'ok':st==='VALID BERSYARAT'?'periksa':'salah','Koreksi bias GPM',S('Metode:')+' '+N(methLbl())+'; '+S('status validitas:')+' '+S(st||'-')+(v&&v.rows?' '+S(`(${bad.length} dari ${v.rows.length} kriteria belum terpenuhi)`):'')+(bad.length?'. '+S('Belum terpenuhi:')+' '+bad.map(x=>S(x[0])).join('; '):''),'koreksi','','',lk('Bandingkan metode koreksi lain, atau periksa stasiun yang tidak sesuai.'))});
+ // ---- tab 3 ----
+ tr(()=>{if(!PG.polys.length){add('periksa','Hujan wilayah',S('Batas DAS belum diimpor; hujan wilayah = rata-rata aritmetik semua titik GPM'),'batas','','',lk('Impor batas DAS (KML/KMZ).'));return}
   const U=window.HidroHW&&HidroHW.get(),nm={grid:'sel grid',thiessen:'Thiessen',isohyet:'isohyet',aritmetik:'aritmetik'};
-  if(!AW){add('periksa','Hujan wilayah',S('Bobot hujan wilayah belum dipakai; analisis masih memakai rata-rata aritmetik'),6,J(6,'Hujan wilayah','3.4'));return}
-  if(U&&U.pilih!==PG.method){add('periksa','Hujan wilayah',S('Dipakai:')+' '+S(nm[PG.method])+'; '+S('Uji metode hujan wilayah memilih:')+' '+S(nm[U.pilih]),6,J(6,'Hujan wilayah','3.4'));return}
-  add('ok','Hujan wilayah',S('Berbobot, metode:')+' '+S(nm[PG.method]||PG.method)+(U?' '+S('(sesuai Uji metode hujan wilayah)'):''),6,J(6,'Hujan wilayah','3.4'))});
- // 4. Pencilan
+  if(!AW){add('periksa','Hujan wilayah',S('Bobot hujan wilayah belum dipakai; analisis masih memakai rata-rata aritmetik'),'wilayah','pgapply','Pakai bobot ini',lk('Centang pemakaian bobot agar hujan DAS mengikuti luas tiap sel GPM.'));return}
+  if(U&&U.pilih!==PG.method){add('periksa','Hujan wilayah',S('Dipakai:')+' '+S(nm[PG.method])+'; '+S('Uji metode hujan wilayah memilih:')+' '+S(nm[U.pilih]),'wilayah','hwbox','Uji metode hujan wilayah',lk('Samakan metode dengan hasil uji, atau catat alasan memakai metode lain.'));return}
+  add('ok','Hujan wilayah',S('Berbobot, metode:')+' '+S(nm[PG.method]||PG.method)+(U?' '+S('(sesuai Uji metode hujan wilayah)'):''),'wilayah','pgapply','Pakai bobot ini')});
+ tr(()=>{const G=gridIx(C);if(!G||!G.rows.length)return;const kur=G.rows.filter(r=>r.cover<99.5).map(r=>r.name);add(G.cover>=99.5?'ok':'periksa','Cakupan sel GPM',S(`${g(G.cover)}% luas DAS berada di dalam sel GPM`)+(G.cover<99.5&&kur.length?'; '+S('belum tertutup penuh:')+' '+N(kur.slice(0,6).join(', ')+(kur.length>6?', …':'')):''),'bobot','irisbox','kolom Tertutup sel (%)',lk('Tambahkan titik GPM yang menutup sub-DAS itu, atau periksa koordinat selnya.','wilayah'))});
+ tr(()=>{if(typeof SDBEDA!=='undefined'&&SDBEDA){add('periksa','Luas sub-DAS',S(`Jumlah luas sub-DAS ${g(SDBEDA.As,2)} km², luas DAS ${g(SDBEDA.A,2)} km² (beda lebih dari 2%); model sub-DAS tidak dipakai`),'das','iA','Luas DAS (A)',lk('Samakan luas DAS dengan jumlah luas sub-DAS yang ikut dihitung.'));return}
+  if(LAST&&LAST.sd)add('ok','Luas sub-DAS',S(`Jumlah luas sub-DAS sama dengan luas DAS ${g(LAST.A,2)} km² (beda paling banyak 2%)`),'das','iA','Luas DAS (A)')});
+ tr(()=>{if(!PG.rivers||!PG.rivers.length)return;const N_=RIV||rivNet(),a=+($('iA')||{}).value;if(!N_||!isFinite(N_.A)||!(a>0))return;const ok=Math.abs(a-N_.A)/N_.A<0.005;
+  add(ok?'ok':'periksa','Luas DAS di hidrograf',ok?S(`A = ${g(a,2)} km², sama dengan analisis DAS`):S(`A tab 5 = ${g(a,2)} km², analisis DAS = ${g(N_.A,2)} km²`),'das','iA','Luas DAS (A)',lk('Kirim ulang nilai dari peta, atau catat sumber luas yang diketik.','batas'))});
+ // batas geometri: semua titik DAS berjarak paling jauh L dari outlet, jadi A ≤ π·L²; titik berat berada di sepanjang sungai, jadi Lc < L
+ tr(()=>{const A=+$('iA').value,L=+$('iL').value,c=+$('iLc').value,s=+$('iS').value,bad=[];if(!(A>0&&L>0))return;if(c>=L)bad.push('Lc tidak lebih kecil dari L');if(A>Math.PI*L*L)bad.push('sungai terlalu pendek untuk luas DAS ini');if(!(s>0))bad.push('kemiringan sungai nol atau negatif');
+  add(bad.length?'salah':'ok','Panjang dan kemiringan sungai',S(`L = ${g(L,2)} km, Lc = ${g(c,2)} km, S = ${g(s,5)}`)+(bad.length?'; '+bad.map(S).join('; '):''),'das','iL','L, Lc, dan S',lk('Periksa garis sungai utama, titik outlet, dan elevasinya.','batas'))});
+ tr(()=>{const Q=typeof CNC!=='undefined'?CNC:null,cn=+($('iCN')||{}).value;if(!Q||!Q.both)return;const v=Q.slope?Q.tot.cns:Q.tot.cn,ok=Math.abs(cn-v)<0.06;
+  add(ok?'ok':'periksa','CN di hidrograf',ok?S(`CN = ${g(cn,1)}, sama dengan tutupan lahan dan jenis tanah`):S(`CN tab 5 = ${g(cn,1)}, hasil tutupan lahan = ${g(v,1)}`),'cn','iCN','CN-DAS',lk('Pakai CN dari peta, atau catat alasan memakai CN lain.'));
+  add(Q.tot.cov>=95?'ok':'periksa','Cakupan peta lahan dan tanah',S(`${g(Q.tot.cov)}% luas DAS mempunyai kelas lahan dan tanah untuk CN`),'cn','cnrinci','Berkas tutupan lahan dan jenis tanah',lk('Isi padanan kelas yang masih kosong, atau impor peta yang menutup seluruh DAS.'))});
+ // ---- tab 4 ----
  tr(()=>{const gb=grubbs(R.years.map((y,i)=>[y,R.am[i]]));if(!gb)return;const o=[...gb.up.map(p=>p[0]+' (atas)'),...gb.dn.map(p=>p[0]+' (bawah)')];
-  add(o.length?'periksa':'ok','Pencilan (Grubbs-Beck)',o.length?S('Pencilan:')+' '+N(o.join(', '))+'. '+S('Periksa kebenaran data tahun itu; pencilan atas yang benar tetap dipakai'):S(`Tidak ada pencilan (batas ${g(gb.lo)}–${g(gb.hi)} mm)`),1,J(1,'Pemeriksaan data','4.2'))});
- // 5. Uji konsistensi
+  add(o.length?'periksa':'ok','Pencilan (Grubbs-Beck)',o.length?S('Pencilan:')+' '+o.map(S).join(', ')+'. '+S('Periksa kebenaran data tahun itu; pencilan atas yang benar tetap dipakai'):S(`Tidak ada pencilan (batas ${g(gb.lo)}–${g(gb.hi)} mm)`),'data','ujipcl','Uji pencilan',lk('Cocokkan hujan pada tahun itu dengan stasiun atau catatan banjir; hapus hanya bila datanya keliru.','maks'))});
  tr(()=>{const U=udTests(R.am,R.years);if(!U)return;const bad=U.rows.filter(r=>r.pd&&!r.ok).map(r=>r.g+' ('+String(r.u).split(':')[0]+')');
-  add(U.ok?'ok':'periksa','Uji konsistensi dan kelayakan data',U.ok?S('Semua uji pedoman lolos'):S('Ada uji pedoman yang tidak lolos')+(bad.length?': '+N(bad.join(', ')):''),1,J(1,'Pemeriksaan data','4.2'))});
- // 6. Distribusi yang dipakai
- tr(()=>{const D=mrData();if(!D)return;const r=D.rows.find(x=>x.k===D.cur),nm=ML[D.cur]||D.cur;if(!r){add('info','Distribusi hujan rencana',N(nm)+' '+S('(tidak termasuk uji kecocokan)'),1,J(1,'Pilihan distribusi','4.3'));return}
-  add(r.all?'ok':r.uji?'periksa':'salah','Distribusi hujan rencana',r.all?N(nm)+' '+S('lolos uji Smirnov-Kolmogorov, Chi-kuadrat, dan syarat parameter statistik'):r.uji?N(nm)+' '+S('lolos uji kecocokan, tetapi syarat Cs dan Ck tidak terpenuhi')+' '+S('('+r.sy.t+')'):N(nm)+' '+S('tidak lolos uji kecocokan; pertimbangkan')+' '+N(ML[D.rec.k]||D.rec.k),1,J(1,'Pilihan distribusi','4.3'))});
- // 6b. Statistik lanjutan (hanya bila sudah dihitung di kartu Statistik lanjutan; tidak memicu hitungan)
- tr(()=>{const U=window.HidroSL&&HidroSL.get();if(!U||U.err)return;const mp=HidroSL.IMAP[$('iM').value],rc=mp?U.rows.find(r=>r.d===mp[0]&&r.e===mp[1]):null,m=U.mg?U.mg.m:0,P=[];
+  add(U.ok?'ok':'periksa','Uji konsistensi dan kelayakan data',U.ok?S('Semua uji pedoman lolos'):S('Ada uji pedoman yang tidak lolos')+(bad.length?': '+bad.map(S).join(', '):''),'data','ujikon','Uji konsistensi, tren, dan stasioner',lk('Cari tahun saat datanya mulai berubah, lalu coba rentang tahun yang seragam.','tahun'))});
+ tr(()=>{const D=mrData();if(!D)return;const r=D.rows.find(x=>x.k===D.cur),nm=ML[D.cur]||D.cur;if(!r){add('info','Distribusi hujan rencana',N(nm)+' '+S('(tidak termasuk uji kecocokan)'),'dist','mrgof','Bandingkan semua distribusi',lk('Bandingkan dengan distribusi yang lolos uji.'));return}
+  add(r.all?'ok':r.uji?'periksa':'salah','Distribusi hujan rencana',r.all?N(nm)+' '+S('lolos uji Smirnov-Kolmogorov, Chi-kuadrat, dan syarat parameter statistik'):r.uji?N(nm)+' '+S('lolos uji kecocokan, tetapi syarat Cs dan Ck tidak terpenuhi')+' '+S('('+r.sy.t+')'):N(nm)+' '+S('tidak lolos uji kecocokan; pertimbangkan')+' '+N(ML[D.rec.k]||D.rec.k),'dist','mrgof','Bandingkan semua distribusi',lk('Bandingkan dengan distribusi yang disarankan (baris tebal), lalu catat alasan pilihannya.'))});
+ // hanya bila sudah dihitung di kartunya; tidak memicu hitungan
+ tr(()=>{const U=window.HidroSL&&HidroSL.get();if(!U||U.err)return;const mp=HidroSL.IMAP[met()],rc=mp?U.rows.find(r=>r.d===mp[0]&&r.e===mp[1]):null,m=U.mg?U.mg.m:0,P=[];
   if(rc)P.push(rc.ok?S('Metode dipakai lolos Anderson-Darling dan PPCC'):S('Metode dipakai tidak lolos Anderson-Darling atau PPCC'));P.push(m?S(`MGBT: ${m} pencilan bawah`):S('MGBT: tidak ada pencilan bawah'));
-  add((rc&&!rc.ok)||m?'periksa':'ok','Statistik lanjutan (AD, PPCC, MGBT)',P.join('; '),1,J(11,'Statistik lanjutan','6.14'))});
- // 7. Kewajaran hujan rencana
- tr(()=>{const m=$('iM').value,i1=R.T.indexOf(100),i2=R.T.indexOf(2);if(i1<0)return;const a=pq(m,i1),b=i2>=0?pq(m,i2):NaN,rr=a/b;
-  if(a>1825){add('salah','Kewajaran hujan rencana',S(`R100 = ${g(a)} mm melebihi rekor dunia hujan 24 jam (±1.825 mm); periksa satuan dan data`),1,J(1,'Hujan rencana','4.4'));return}
-  const ok=!isFinite(rr)||(rr>=1.7&&rr<=3.2);add(ok?'ok':'periksa','Kewajaran hujan rencana',S(`R100 = ${g(a)} mm`)+'; '+S(`R100 ÷ R2 = ${g(rr,2)} (patokan kasar 1,7–3,2, Modul 1 BTB 2022)`),1,J(1,'Hujan rencana','4.4'))});
- // 8. Parameter DAS dan CN di tab 5 sama dengan tab 3
- tr(()=>{if(!PG.rivers||!PG.rivers.length)return;const N=RIV||rivNet(),a=+($('iA')||{}).value;if(!N||!isFinite(N.A)||!(a>0))return;const ok=Math.abs(a-N.A)/N.A<0.005;
-  add(ok?'ok':'periksa','Luas DAS di hidrograf',ok?S(`A = ${g(a,2)} km², sama dengan analisis DAS`):S(`A tab 5 = ${g(a,2)} km², analisis DAS = ${g(N.A,2)} km²`),6,J(6,'Parameter DAS','3.3'))});
- tr(()=>{const C=typeof CNC!=='undefined'?CNC:null,cn=+($('iCN')||{}).value;if(!C||!C.both)return;const v=C.slope?C.tot.cns:C.tot.cn,ok=Math.abs(cn-v)<0.06;
-  add(ok?'ok':'periksa','CN di hidrograf',ok?S(`CN = ${g(cn,1)}, sama dengan tutupan lahan dan jenis tanah`):S(`CN tab 5 = ${g(cn,1)}, hasil tutupan lahan = ${g(v,1)}`),6,J(6,'Nilai CN','3.2'))});
- // 9. tc dan cek kewajaran hidrograf
- tr(()=>{const L=LAST,tm=$('iTc');if(!L||!tm)return;if(tm.value==='kir'&&L.A>0.45)add('periksa','Waktu konsentrasi',S(`tc Kirpich dipakai untuk DAS ${g(L.A,1)} km²; rumus ini untuk DAS kecil (0,4–45 ha)`),2,J(2,'Parameter hidrograf','5.2'))});
- tr(()=>{const L=LAST;if(!L||!window.HidroCek||!L.uhS||!(L.tc>0)||!(L.L>0))return;const C=HidroCek.cek(L),msg=[];
-  if(!(C.V>=0.5&&C.V<=2))msg.push(`Kecepatan L/tc ${g(C.V,2)} m/s di luar 0,5–2 m/s`);
-  C.lag.forEach((l,i)=>{if(isFinite(l)&&1>0.29*l+1e-9&&!(Math.abs(C.dq[i])<=0.02))msg.push('Δt 1 jam terlalu kasar untuk salah satu HSS')});
-  if(C.vc&&isFinite(C.ve))C.vc.forEach(v=>{if(v&&Math.abs(v.vh/C.ve-1)>0.05)msg.push('Volume hidrograf tidak sama dengan Pe × A')});
-  const u=[...new Set(msg)];add(u.length?'periksa':'ok','Kewajaran hidrograf banjir',u.length?u.map(S).join('; '):S('Kecepatan, langkah waktu, dan volume wajar'),2,'5')});
- return B}
-function html(){let B;try{B=butir()}catch(_){return ''}if(!B.length)return '';const n=k=>B.filter(b=>b.s===k).length,ns=n('salah'),np=n('periksa');
- const sum=ns?`<b style="color:${ST.salah[1]}">${ns} SALAH</b>, <span>${np} PERIKSA</span>`:np?`<b style="color:${ST.periksa[1]}">${np} butir perlu diperiksa</b>`:`<b style="color:${ST.ok[1]}">Semua butir OK</b>`;
+  add((rc&&!rc.ok)||m?'periksa':'ok','Statistik lanjutan (AD, PPCC, MGBT)',P.join('; '),'lanjut','stlbox','',lk('Bandingkan R100 metode yang lolos dengan metode yang dipakai.','dist'))});
+ tr(()=>{const a=hujan(100),b=hujan(2),rr=a/b;if(!isFinite(a))return;
+  if(a>1825){add('salah','Kewajaran hujan rencana',S(`R100 = ${g(a)} mm melebihi rekor dunia hujan 24 jam (±1.825 mm); periksa satuan dan data`),'rencana','hrsemua','Hasil semua distribusi',lk('Periksa satuan data (harus mm/hari) dan nilai yang tidak masuk akal.','tahun'));return}
+  const ok=!isFinite(rr)||r12In(rr),V=r12Cv();add(ok?'ok':'periksa','Kewajaran hujan rencana',S(`R100 = ${g(a)} mm`)+'; '+S(`R100 ÷ R2 = ${g(rr,2)} (patokan kasar ${g(R12LO)}–${g(R12HI)}, Modul 1 BTB 2022)`)+(ok?'':'; '+(rr<R12LO&&V.cv<V.lo?S(`Cv data rendah (${g(V.cv,3)}): hujan maksimum tiap tahun hampir seragam`):rr>R12HI&&V.cv>V.hi?S(`Cv data tinggi (${g(V.cv,3)}): hujan maksimum tiap tahun sangat beragam`):S(`Cv data lazim (${g(V.cv,3)})`))),'rencana','hrsemua','Hasil semua distribusi, kolom R100/R2',
+   lk('Bandingkan R100 distribusi lain dan periksa hujan maksimum tahunan; bila distribusinya lolos uji, cukup diberi catatan.','dist','maks'))});
+ // peluang hujan T tahun terlampaui sekurangnya sekali dalam n tahun = 1 − (1 − 1/T)^n (risiko hidrologi, Chow dkk. 1988)
+ tr(()=>{const a=hujan(100),n=R.am.length,mx=Math.max(...R.am),th=R.years[R.am.indexOf(mx)];if(!isFinite(a))return;const p=(1-Math.pow(.99,n))*100;add(mx>a?'periksa':'ok','R100 terhadap hujan terbesar tercatat',S(`R100 = ${g(a)} mm, hujan terbesar ${g(mx)} mm (${th})`)+(mx>a?'; '+S(`peluang R100 terlampaui dalam ${n} tahun hanya ${g(p,0)}%`):''),'maks','sjdata','',lk('Periksa kebenaran hujan tahun itu, lalu bandingkan distribusi lain.','dist'))});
+ tr(()=>{const pm=pmpArea(),a=hujan(100),b=hujan(1000),mx=Math.max(...R.am);if(!isFinite(pm)||!isFinite(a))return;const bad=pm<=Math.max(a,mx,isFinite(b)?b:0);add(bad?'salah':'ok','PMP terhadap hujan rencana',S(`PMP = ${g(pm)} mm = ${g(pm/a,2)} × R100`)+(bad?'; '+S('PMP harus lebih besar dari hujan rencana dan hujan terbesar tercatat'):''),'pmp','sjpmp','',lk('Periksa pencilan pada data dan distribusi yang dipakai.','data','dist'))});
+ tr(()=>{const k=arfK(0,100),A=+$('iA').value;if(!(A>0))return;if(ARF.m==='none')add('info','Faktor reduksi luas (ARF)',S(`ARF = 1 untuk DAS ${g(A,1)} km²; sesuai bila hujan sudah berupa rata-rata wilayah`),'arf','arfm','Metode ARF',lk('Pilih metode ARF bila hujan rencana berasal dari satu titik atau satu stasiun.'));
+  else add(k>0&&k<=(ARF.f113?1.13:1)?'ok':'salah','Faktor reduksi luas (ARF)',S(`ARF = ${g(k,3)} pada kala ulang 100 tahun, DAS ${g(A,1)} km²`),'arf','arfm','Metode ARF',lk('ARF tidak boleh lebih dari satu; periksa nilai yang diisi.'))});
+ // rentang bootstrap hanya dibaca bila kartunya sudah menghitung
+ tr(()=>{const q=CI.cache[[CI.dist,CI.B,KAP,R.am.join(',')].join('|')],i=R.T.indexOf(100),e=pq(CI.dist,i),n=R.am.length;if(!q||i<0)return;const a=(1-CI.lv/100)/2,lo=ciPct(q[i],a),hi=ciPct(q[i],1-a);if(!isFinite(hi-lo))return;
+  add('info','Ketidakpastian R100',S(`Selang kepercayaan ${CI.lv}%: ${g(lo)}–${g(hi)} mm, lebar ${g((hi-lo)/e*100,0)}% dari R100`)+(100>2*n?'; '+S(`100 tahun lebih dari 2 × panjang data (${n} tahun)`):''),'selang','citab','Tabel tiap kala ulang',lk('Untuk bangunan penting, pertimbangkan batas atas selang.'))});
+ // ---- tab 5 ----
+ tr(()=>{const L=LAST,tm=$('iTc');if(!L||!tm)return;if(tm.value==='kir'&&L.A>0.45)add('periksa','Waktu konsentrasi',S(`tc Kirpich dipakai untuk DAS ${g(L.A,1)} km²; rumus ini untuk DAS kecil (${g(.4)}–45 ha)`),'par','iTc','Rumus waktu konsentrasi tc',lk('Bandingkan tc dari rumus lain di lipatan Bandingkan rumus waktu konsentrasi.'))});
+ tr(()=>{const D=tdData();if(!D)return;const pendek=D.cur<D.tc-1e-9;if(D.fixed){add(pendek?'periksa':'ok','Durasi hujan rencana',S(`Durasi pola tetap ${g(D.cur,0)} jam, tc = ${g(D.tc,2)} jam`),'jam','tdlip','Durasi kritis',lk('Pilih pola dengan durasi yang tidak lebih pendek dari tc.'));return}
+  add(D.cur===D.rec?'ok':'periksa','Durasi hujan rencana',S(`Durasi ${g(D.cur,0)} jam, durasi kritis ${g(D.rec,0)} jam, tc = ${g(D.tc,2)} jam`)+(pendek?'; '+S('durasi lebih pendek dari tc'):''),'jam','tdlip','Durasi kritis',lk('Pakai durasi kritis, atau catat alasan memakai durasi lain.'))});
+ tr(()=>{const L=LAST;if(!L||!window.HidroCek||!L.uhS||!(L.tc>0)||!(L.L>0))return;const c=HidroCek.cek(L),msg=[],lang=[];
+  if(!(c.V>=0.5&&c.V<=2)){msg.push(`Kecepatan L/tc ${g(c.V,2)} m/s di luar 0,5–2 m/s`);lang.push(lk('Bandingkan rumus waktu konsentrasi.','par'))}
+  if(c.lag.some((l,i)=>isFinite(l)&&1>0.29*l+1e-9&&!(Math.abs(c.dq[i])<=0.02))){msg.push('Δt 1 jam terlalu kasar untuk salah satu HSS');lang.push(lk('Beri catatan bahwa puncak HSS itu mendekati; selisihnya tertulis di tabel.'))}
+  if(c.vc&&isFinite(c.ve)&&c.vc.some(v=>v&&Math.abs(v.vh/c.ve-1)>0.05)){msg.push('Volume hidrograf tidak sama dengan Pe × A');lang.push(lk('Periksa luas DAS dan parameter HSS.','das','par'))}
+  add(msg.length?'periksa':'ok','Kewajaran hidrograf banjir',msg.length?msg.map(S).join('; '):S('Kecepatan, langkah waktu, dan volume wajar'),'wajar','ckbox','tabel kecepatan, langkah waktu, dan volume',lang.join(' '))});
+ tr(()=>{const L=LAST,Q=qAll(L)||[],q=Q.find(o=>o.T===100),pm=Q.find(o=>o.T==='PMF'),h=HidroHss.utama();if(!Q.length)return;
+  const D=Q.filter(o=>o.T!=='PMF'&&isFinite(o[h])).sort((a,b)=>a.T-b.T),d2=D.find(o=>o.T===2),naik=D.every((o,i)=>!i||o[h]>=D[i-1][h]-1e-9)&&(!pm||pm[h]>D[D.length-1][h]);
+  add(naik?'ok':'salah','Urutan debit banjir',S(`Q2 = ${g(d2&&d2[h],0)}, Q100 = ${g(q&&q[h],0)}, PMF = ${g(pm&&pm[h],0)} m³/s`)+(naik?'':'; '+S('debit harus naik mengikuti kala ulang dan PMF paling besar')),'debit','qabox','',lk('Periksa hujan rencana tiap kala ulang, PMP, dan ARF.','rencana','pmp','arf'));
+  if(q&&q.S>0&&q.N>0){const b=(q.N/q.S-1)*100;add('info','Selisih HSS SCS dan Snyder',S(`Q100 SCS ${g(q.S,0)} m³/s, Snyder ${g(q.N,0)} m³/s (${Math.abs(b)<.5?'':b>0?'+':'−'}${g(Math.abs(b),0)}%)`)+'; '+S('tidak ada batas baku'),'hasil','hhpar','Parameter tiap HSS',lk('Bila selisihnya besar, periksa Ct, Cp, dan waktu tunda, lalu kalibrasi dengan debit terukur.','par','ctcp','kalib'))}
+  if(q&&q.P>0&&isFinite(q.Pe)){const c=q.Pe/q.P;add(c>1?'salah':'info','Koefisien limpasan Q100',S(`Pe ÷ P = ${g(q.Pe)} ÷ ${g(q.P)} mm = ${g(c,2)}`),'jam','hylip','Hujan per jam dan hujan efektif',lk('Bandingkan dengan keadaan lahan; nilainya ditentukan oleh CN.','cn'))}
+  if(pm&&window.HidroBendungan){const HN={S:'SCS',N:'Snyder',I:'ITB',K:'Nakayasu'},x=Object.keys(HN).map(k=>[HN[k],HidroBendungan.crC(pm[k],L.A)]).filter(v=>isFinite(v[1])),bad=x.filter(v=>v[1]<20||v[1]>150);if(x.length)add(bad.length?'periksa':'ok','PMF terhadap kurva Creager',S(`C = ${g(Math.min(...x.map(v=>v[1])),0)}–${g(Math.max(...x.map(v=>v[1])),0)} (batas wajar 20–150, Modul 2 BTB 2022)`)+(bad.length?'; '+S('di luar batas:')+' '+N(bad.map(v=>v[0]).join(', ')):''),'wajar','crlip','Kurva Creager',lk('Periksa PMP, ARF, CN AMC III, dan waktu konsentrasi.','pmp','arf','cn','par'))}});
+ return B.map((b,i)=>[b,i]).sort((x,y)=>URUT.indexOf(x[0].s)-URUT.indexOf(y[0].s)||x[1]-y[1]).map(x=>x[0])}
+const lokasi=b=>`${S('Tab')} ${N(String(b.ref).split('.')[0])} · ${N(b.ref)} ${S(((kartu(b.k)||document.createElement('i')).querySelector(':scope>h2')||{dataset:{}}).dataset.k||K[b.k][1])}${b.bag?' · '+S(b.bag):''}`;
+const baris=b=>`<li class="dcr"><b class="dcs" style="color:${ST[b.s][1]}">${ST[b.s][0]}</b><div class="dci"><div><b>${esc(b.t)}</b></div><div>${b.v}</div><div${b.s==='ok'?' class="sm"':''}><b>Lokasi:</b> ${lokasi(b)}</div>${b.lang?`<div><b>${b.s==='info'?'Catatan:':'Langkah:'}</b> ${b.lang}</div>`:''}</div><button type="button" class="btn" data-dck="${b.k}" data-dci="${b.id||''}" aria-label="${esc(b.t)}: Lihat">Lihat</button></li>`;
+function html(){let B;try{B=butir()}catch(_){return ''}if(!B.length)return '';const n=k=>B.filter(b=>b.s===k).length,ns=n('salah'),np=n('periksa'),A=B.filter(b=>b.s!=='ok'),O=B.filter(b=>b.s==='ok'),el=$('dcok');
+ const sum=ns?`<b style="color:${ST.salah[1]}">${ns} SALAH</b>, <span>${np} PERIKSA</span>`:np?`<b style="color:${ST.periksa[1]}">${np} butir perlu diperiksa</b>`:`<b style="color:${ST.ok[1]}">Tidak ada butir yang perlu diperiksa</b>`;
  return `<div class="card" id="dcbox"><h3 style="font-size:17px;margin:0 0 6px">Daftar cek analisa</h3><div class="sub"><span>Ringkasan pemeriksaan dari semua langkah sebelum hasil diekspor.</span> ${sum} <span>dari ${B.length} butir.</span></div>
- <div class="sc"><table><tr><th>Status</th><th style="text-align:left">Butir</th><th style="text-align:left">Hasil</th><th></th></tr>
- ${B.map(b=>`<tr><td><b style="color:${ST[b.s][1]}">${ST[b.s][0]}</b></td><td style="text-align:left">${esc(b.t)}</td><td style="text-align:left;white-space:normal;min-width:220px">${b.v}</td><td>${b.p?`<button type="button" class="btn" data-dcke="${b.p}" style="padding:4px 10px" title="${esc(String(b.ref))}">Lihat</button>`:''}</td></tr>`).join('')}</table></div>
- <div class="sm mt">OK = memenuhi patokan. PERIKSA = perlu pertimbangan teknis Anda. SALAH = ada yang keliru dan perlu diperbaiki sebelum dipakai. Daftar ini hanya membaca hasil; keputusan tetap pada penyusun analisa.</div></div>`}
+ ${A.length?`<ul class="dcu">${A.map(baris).join('')}</ul>`:''}
+ ${O.length?`<details class="lip" id="dcok"${(el?el.open:!ccHp())?' open':''}><summary>${O.length} butir OK</summary><div><ul class="dcu">${O.map(baris).join('')}</ul></div></details>`:''}
+ <div class="sm mt">OK = memenuhi patokan. PERIKSA = perlu pertimbangan teknis Anda. SALAH = ada yang keliru dan perlu diperbaiki sebelum dipakai. INFO = tidak ada patokan baku. Daftar ini hanya membaca hasil; keputusan tetap pada penyusun analisa.</div>
+ ${rinci('<b>Rujukan data dan hujan:</b> panjang data minimal 20 tahun untuk kala ulang 100 tahun (Dalrymple dan Benson, 1960); R100/R2 dan uji data (Modul 1 BTB 2022); rekor dunia hujan 24 jam (WMO); peluang terlampaui 1 − (1 − 1/T)ⁿ (Chow dkk., 1988).',`<b>Rujukan hidrograf:</b> batas luas tc (Kirpich, 1940); langkah waktu ≤ ${g(.29,2)} × lag (HEC-HMS); PMF (Creager dkk., 1945; Modul 2 BTB 2022).`,`<b>Batas aplikasi, bukan patokan baku:</b> 300 hari data per tahun, cakupan sel GPM ${g(99.5)}%, cakupan peta lahan dan tanah 95%, beda luas 2%, dan kecepatan ${g(.5)}–2 m/s.`)}</div>`}
 function pasang(){const p=$('p3');if(!p)return;const h=html(),el=$('dcbox');if(!h){if(el)el.remove();return}if(el){el.outerHTML=h;return}p.insertAdjacentHTML('afterbegin',h)}
 let TT=0;const re=()=>{clearTimeout(TT);TT=setTimeout(()=>{try{pasang()}catch(e){console.error(e)}},150)};
 const p3=$('p3');if(p3)new MutationObserver(m=>{if(!$('dcbox'))re()}).observe(p3,{childList:true});
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dcke]');if(b){const t=document.querySelector(`#nv button[data-i="${b.dataset.dcke}"]`);if(t)t.click();return}
+// buka tab, kartu, dan lipatan tujuan, lalu tandai bagiannya beberapa detik
+function menuju(k,id){const t=document.querySelector(`#nv button[data-i="${K[k][0]}"]`);if(!t)return;t.click();let n=0;const cari=()=>{const c=kartu(k);let el=id&&$(id)||c;if(!el||!c){if(++n<12)setTimeout(cari,250);return}
+  if(c.classList.contains('min')&&!c.classList.contains('tunggu'))c.querySelector(':scope>h2').click();for(let d=el.closest('details');d;d=d.parentElement.closest('details'))d.open=true;if(el.tagName==='DETAILS')el.open=true;
+  if(/^(INPUT|SELECT)$/.test(el.tagName))el=el.closest('.fld,label,.g>div')||el;requestAnimationFrame(()=>{el.classList.add('dcsorot');el.scrollIntoView({block:el.offsetHeight>innerHeight*.7?'start':'center'});setTimeout(()=>el.classList.remove('dcsorot'),4000)})};setTimeout(cari,350)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dck]');if(b){menuju(b.dataset.dck,b.dataset.dci);return}
  const n=e.target.closest&&e.target.closest('#nv button[data-i="3"]');if(n)re()});
 window.HidroDaftarCek={butir,html,pasang};re();
 })();

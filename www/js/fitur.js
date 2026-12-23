@@ -33,7 +33,7 @@ window.HidroFitur={
   {n:'8',tab:9,t:'Penelusuran waduk',items:['Penelusuran banjir waduk, banjir desain SNI 3432, dan tinggi jagaan','Keruntuhan bendungan: debit bobol dan penelusuran ke hilir']},
   {n:'9',tab:10,t:'Debit andalan',items:['ET0 Penman-Monteith FAO-56, Hargreaves, atau isian sendiri','Debit bulanan F.J. Mock atau NRECA','Debit andalan Q50, Q70, Q80, Q90 per bulan','Perkiraan debit musim dari prediksi musim BMKG']},
   {n:'10',tab:7,t:'Plotting peta',items:['Peta DAS siap cetak (A4/A3, judul, skala)','Peta dasar satelit, relief, atau jalan']},
-  {n:'11',tab:3,t:'Export & laporan',items:['Naskah artikel Word dan PDF','Laporan perhitungan lengkap (PDF)','Excel hasil dan Excel analisa dengan rumus aktif','Isian HEC-HMS']},
+  {n:'11',tab:3,t:'Export & laporan',items:['Naskah artikel Word dan PDF','Laporan perhitungan lengkap (PDF)','Excel hasil dan Excel analisa dengan rumus aktif','Isian HEC-HMS','Daftar cek analisa dengan lokasi dan langkah tiap butir']},
   {n:'12',tab:5,t:'Readme',items:['Penjelasan rumus, padanan HEC-HMS, dan referensi','Uji acuan perhitungan (benchmark)']},
   {n:'',tab:-1,t:'Aplikasi',items:['Akun, ingat saya, sidik jari, kunci otomatis saat ditinggal','Simpan otomatis di HP dan cloud, bisa dipakai luring','Pekerjaan bersama 2–4 orang, diskusi, dan Ruang publikasi','Ekspor dan impor pekerjaan (.hidro)','Tema cerah/gelap, kontras tinggi, ukuran huruf, 4 bahasa','Prakiraan cuaca BMKG di beranda dan pembaruan aplikasi']}],
  petunjuk:[
@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-23k',items:[
+ baru:[{id:'2026-12-23l',items:[
+  {i:'doc',t:'Daftar cek analisa lebih lengkap',p:'Setiap butir di awal tab 11 menyebut lokasi dan langkahnya; tombol Lihat langsung membuka bagian yang perlu diperiksa.'}]},
+  {id:'2026-12-23k',items:[
   {i:'map',t:'Tema peta di tab 10',p:'Pilih peta hujan dan DAS, elevasi, jenis tanah, atau tutupan lahan; judul, legenda, dan sumbernya ikut menyesuaikan.'},
   {i:'map',t:'Opacity tiap lapisan peta',p:'Geser 0 sampai 100% pada setiap lapisan; hasil unduhan sama dengan yang tampil.'}]},
   {id:'2026-12-23j',items:[

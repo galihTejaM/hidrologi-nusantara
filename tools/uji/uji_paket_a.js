@@ -53,24 +53,24 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
 
  console.log('4. Daftar cek analisa');
  await buka(3);await sleep(600);
- const d=await pg.evaluate(()=>{const b=document.getElementById('dcbox'),rows=b?[...b.querySelectorAll('tr')].slice(1).map(r=>[r.cells[0].textContent.trim(),r.cells[1].textContent.trim()]):[];
+ const d=await pg.evaluate(()=>{const b=document.getElementById('dcbox'),rows=b?[...b.querySelectorAll('.dcr')].map(r=>[r.querySelector('.dcs').textContent.trim(),r.querySelector('.dci>div').textContent.trim()]):[];
   return{first:document.getElementById('p3').firstElementChild===b,rows,num:[...document.querySelectorAll('#p3 h2 .stn')].map(s=>s.textContent).slice(0,2)}});
  cek('kartu di awal tab Export & laporan, nomor subbab 11.1 tetap kartu Export',d.first&&d.num[0]==='11.1',d.num);
  cek('≥ 9 butir dengan status OK/PERIKSA/SALAH/INFO',d.rows.length>=9&&d.rows.every(r=>/^(OK|PERIKSA|SALAH|INFO)$/.test(r[0])),d.rows);
  const st=n=>(d.rows.find(r=>r[1]===n)||[])[0];
  cek('koreksi bias belum dipakai → PERIKSA; tc Kirpich DAS besar → PERIKSA; panjang data 27 th → OK',st('Koreksi bias GPM')==='PERIKSA'&&st('Waktu konsentrasi')==='PERIKSA'&&st('Panjang data hujan maksimum tahunan')==='OK',d.rows);
  await pg.evaluate(()=>{BC.use=true;bcCompute();refreshAll();PG.apply=true;pgApply()});await sleep(2500);await buka(6);await pg.evaluate(()=>document.querySelector('[data-hwuji]').click());await sleep(3500);await buka(3);await sleep(600);
- const d2=await pg.evaluate(()=>[...document.querySelectorAll('#dcbox tr')].slice(1).map(r=>[r.cells[0].textContent.trim(),r.cells[1].textContent.trim(),r.cells[2].textContent.trim()]));
+ const d2=await pg.evaluate(()=>[...document.querySelectorAll('#dcbox .dcr')].map(r=>[r.querySelector('.dcs').textContent.trim(),r.querySelector('.dci>div').textContent.trim(),r.querySelector('.dci>div+div').textContent.trim()]));
  const r2=n=>d2.find(r=>r[1]===n)||[];
  cek('koreksi dipakai → status mengikuti validitas; bobot dipakai sesuai uji → Hujan wilayah OK',/VALID/.test(r2('Koreksi bias GPM')[2])&&r2('Koreksi bias GPM')[0]!=='PERIKSA'||/BERSYARAT/.test(r2('Koreksi bias GPM')[2]),d2);
  cek('Hujan wilayah OK (sel grid, sesuai Uji metode)',r2('Hujan wilayah')[0]==='OK'&&/sesuai Uji metode/.test(r2('Hujan wilayah')[2]),r2('Hujan wilayah'));
- await pg.evaluate(()=>document.querySelector('#dcbox [data-dcke="2"]').click());await sleep(1200);
+ await pg.evaluate(()=>document.querySelector('#dcbox [data-dck="jam"]').click());await sleep(1200);
  cek('tombol Lihat membuka tab terkait (tab 5)',await pg.evaluate(()=>!document.getElementById('p2').hidden&&getComputedStyle(document.getElementById('p2')).display!=='none'));
  cek('tanpa galat halaman',err.length===0,err);
 
  console.log('5. Terjemahan EN');
  const E=await buat('en');await E.buka(3);await sleep(700);
- const en=await E.pg.evaluate(()=>{const b=document.getElementById('dcbox');return b?b.innerText:''});
+ const en=await E.pg.evaluate(()=>{const b=document.getElementById('dcbox'),d=document.getElementById('dcok');if(d)d.open=true;return b?b.innerText:''});
  cek('Daftar cek dalam bahasa Inggris',/Analysis checklist/.test(en)&&/Length of the annual maximum rainfall record/.test(en)&&!/Panjang data|belum dipakai|Lihat/.test(en),en.slice(0,300));
  await E.buka(6);await E.pg.evaluate(()=>{const b=document.getElementById('hwbox');const k=b.closest('.card');if(k.classList.contains('min'))k.querySelector('h2').click();b.open=true;document.querySelector('[data-hwuji]').click()});await sleep(3500);
  const hen=await E.pg.evaluate(()=>document.getElementById('hwbox').innerText);

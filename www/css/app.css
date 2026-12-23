@@ -781,3 +781,7 @@ details.rin{margin-top:10px}details.rin ul{margin:0;padding-left:18px}details.ri
 #sbbox .sc.tcut{max-height:420px!important}
 @media (prefers-color-scheme:dark){.sbk{color:#ffc46b}}
 @media (max-width:760px){#sbbox td,#sbbox th{padding:6px 4px}#sbbox td input[type=number]{width:58px!important;padding:6px 5px;font-size:13px;min-height:40px}#sbbox td input[data-k=S]{width:72px!important}#sbbox td .sm{font-size:10.5px!important;white-space:normal!important;line-height:1.25}}
+/* Daftar cek analisa (tab 11) dan tanda bagian yang dituju tombol Lihat */
+.dcu{list-style:none;margin:10px 0 0;padding:0}.dcr{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:12px 0;border-top:1px solid var(--glb)}.dci{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}.dcr .btn{align-self:center}
+@media(max-width:600px){.dcr{display:block;position:relative}.dcr .btn{position:absolute;top:12px;right:0}.dcs{line-height:1.5}.dci>div:first-child{padding-right:88px}}
+.dcsorot{scroll-margin-top:130px;outline:3px solid var(--c1);outline-offset:4px;border-radius:8px}
