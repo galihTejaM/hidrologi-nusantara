@@ -54,7 +54,10 @@ function rpBedaHss(L,q){const H=L&&q?[['SCS',L.TpS,q.S],['Snyder',L.TpN,q.N],['I
 // DAS utuh lawan gabungan sub-DAS (HSS SCS), dari angka hidrograf yang sedang dihitung
 function rpBedaSub(L){const U=L&&L.sd&&L.lump,a=L&&L.mS,b=U&&U.mS;if(!isFinite(a)||!isFinite(b)||!(b>0))return '';const p=(a-b)/b*100;
  return `Debit puncak HSS SCS gabungan sub-DAS ${f(a,1)} m³/dt, `+(Math.abs(p)<1?'hampir sama dengan':(p>0?'lebih tinggi':'lebih rendah')+' '+f(Math.abs(p),0)+'% dari')+` DAS utuh ${f(b,1)} m³/dt. Selisih ini berasal dari CN dan parameter HSS tiap sub-DAS serta waktu rambat banjir ke titik tinjau.`}
-async function rpSiap(){try{if(window.HidroLancar&&HidroLancar.flush)HidroLancar.flush()}catch(e){console.error(e)}}
+// Sebagian kartu digambar tertunda (setTimeout ≤ 400 ms, ada yang berantai) sesudah calc(). Laporan membaca isi kartu, jadi tunggu semuanya selesai;
+// penghitung waktu dijalankan menurut urutan jatuh temponya, jadi tetap benar di HP lambat.
+const rpTenang=()=>new Promise(r=>setTimeout(r,700));
+async function rpSiap(){try{if(window.HidroLancar&&HidroLancar.flush)HidroLancar.flush()}catch(e){console.error(e)}await rpTenang()}
 async function rpBuild(){await rpSiap();const root=document.documentElement,th=root.getAttribute('data-theme');root.setAttribute('data-theme','light');try{return await rpBuild0()}finally{if(th===null)root.removeAttribute('data-theme');else root.setAttribute('data-theme',th)}}
 async function rpBuild0(){const IR=[],F=(v,d=2)=>isFinite(v)?f(v,d):'-',T0=t=>t==='PMF'?'PMF':f(t,t%1?2:0),C=(...k)=>k.map(x=>'⟦'+x+'⟧').join('');let nt=0,nf=0,ne=0,s1=0,s2=0,s3=0;
  const H1=(x,num=true)=>{if(num){s1++;s2=0;s3=0}IR.push({t:'h1',x,n:num?s1+'.':''})},H2=x=>{s2++;s3=0;IR.push({t:'h2',x,n:s1+'.'+s2})},H3=x=>{s3++;IR.push({t:'h3',x,n:s1+'.'+s2+'.'+s3})},

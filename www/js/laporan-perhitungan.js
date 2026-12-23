@@ -198,7 +198,7 @@ function rcWalk(card,title){const items=[];let head='';
   if(c.matches('.card')){const h=c.querySelector(':scope>h2');if(h)head=h.dataset.k||rcText(h)}
   vis(c)}};
  vis(card);return items}
-async function rcIR(){const IR=[],F=(v,d=2)=>isFinite(v)?f(v,d):'-',das=(PG.pl&&PG.pl.das)||'DAS';let nt=0,nf=0,sid=0,chap='';const ct={},cf={},tn=()=>{ct[chap]=(ct[chap]||0)+1;return chap?chap+'.'+ct[chap]:String(ct[chap])},fn=()=>{cf[chap]=(cf[chap]||0)+1;return chap?chap+'.'+cf[chap]:String(cf[chap])};
+async function rcIR(){await rpSiap();const IR=[],F=(v,d=2)=>isFinite(v)?f(v,d):'-',das=(PG.pl&&PG.pl.das)||'DAS';let nt=0,nf=0,sid=0,chap='';const ct={},cf={},tn=()=>{ct[chap]=(ct[chap]||0)+1;return chap?chap+'.'+ct[chap]:String(ct[chap])},fn=()=>{cf[chap]=(cf[chap]||0)+1;return chap?chap+'.'+cf[chap]:String(cf[chap])};
  const TB=(cap,T,src,note)=>{if(!T||!T.rows||!T.rows.length)return;nt++;const lab=T.nonum?'':tn();cap=String(cap).replace(/^Tabel \d+[.:]\s*/,'');IR.push({t:'tbl',cap:T.nonum?cap:'Tabel '+lab+': '+cap,nolist:!!T.nonum,head:T.head,rows:T.rows,sub:T.sub,src:src||'Hasil perhitungan'});if(T.cut)IR.push({t:'note',k:'nt',x:`Tabel dipotong: ditampilkan 150 dari ${T.cut} baris. Data lengkap tersedia dalam berkas Excel hasil perhitungan.`});return lab};
  const IM=async(cap,el,leg)=>{let im=null;try{im=await rpSvg(el,2,leg)}catch(_){}if(!im)return;nf++;IR.push({t:'img',cap:'Gambar '+fn()+': '+rcCapFix(rcDeApp(rcClean(cap))),...im})};
  IR.NR=window.HidroNarasi?HidroNarasi.siap():null; // narasi AI (narasi.js); null = kalimat pola
@@ -241,7 +241,7 @@ function rcCover(b,c){const {g,lay,drawL,mw,T,M,cw,pt}=c,SF="Calibri,Carlito,'Li
  [['Disusun oleh',b.by],['Tanggal',b.date]].forEach(([k,v])=>{const fs=11*pt;y+=fs*1.5;g(T(M,y,k,fs,{b:1}));lay(v,fs,cw-38,{}).forEach((L,i)=>{if(i)y+=fs*1.25;g(drawL(L,M+38,y,cw-38,fs,'l'))})});
  y+=7;g(`<line x1="${M}" x2="${M+cw}" y1="${y}" y2="${y}" stroke="#1f3b63" stroke-width="0.35"/>`);return y+6}
 async function rcMake(say){const root=document.documentElement,th=root.getAttribute('data-theme');root.setAttribute('data-theme','light');
- try{say('Mengumpulkan isian, tabel, dan grafik…');if(typeof rpSiap==='function')await rpSiap();const IR=await rcIR(),title=RC.title||rcDefTitle(),rom=n=>{let r='',v=n;[[1000,'m'],[900,'cm'],[500,'d'],[400,'cd'],[100,'c'],[90,'xc'],[50,'l'],[40,'xl'],[10,'x'],[9,'ix'],[5,'v'],[4,'iv'],[1,'i']].forEach(([a,b])=>{while(v>=a){r+=b;v-=a}});return r},O={cover:rcCover,M:20,fs:10.5,ts:0.92,float:1,figH:74,figW:0.9,figFrame:1,shrink:0.42};
+ try{say('Mengumpulkan isian, tabel, dan grafik…');const IR=await rcIR(),title=RC.title||rcDefTitle(),rom=n=>{let r='',v=n;[[1000,'m'],[900,'cm'],[500,'d'],[400,'cd'],[100,'c'],[90,'xc'],[50,'l'],[40,'xl'],[10,'x'],[9,'ix'],[5,'v'],[4,'iv'],[1,'i']].forEach(([a,b])=>{while(v>=a){r+=b;v-=a}});return r},O={cover:rcCover,M:20,fs:10.5,ts:0.92,float:1,figH:74,figW:0.9,figFrame:1,shrink:0.42};
   say('Menyusun halaman…');const lists=IR.filter(b=>b.t==='toc');const secOf={},cardOf={},dispOf={};IR.forEach(b=>{if(b.t==='sec'&&b.app){secOf[b.app]=b.id;dispOf[b.id]=b.n.replace(/\.$/,'')}else if(b.t==='h2c'&&/^\d+\.\d+$/.test(b.app||'')){cardOf[b.app]=b.id;dispOf[b.id]=b.n}});
   const resolve=pg=>IR.forEach(b=>{if(b._x!=null)b.x=rcRes(b._x,secOf,cardOf,pg,dispOf);if(b._rows)b.rows=b._rows.map(r=>r.map(c=>rcRes(c,secOf,cardOf,pg,dispOf)))});
   resolve(()=>'00');let Lo=rpLayout(IR,{...O,pn:()=>''});
@@ -329,7 +329,7 @@ async function rcHgGrid(IR,fn){const keep=$('#iT').value,opts=[...$('#iT').optio
    const vb=s.viewBox.baseVal,t=lab(v),fs=15,tw=t.length*fs*0.6+16,g=document.createElementNS(NS,'g');g.innerHTML=`<rect x="${vb.width-tw-14}" y="8" width="${tw}" height="${fs+12}" rx="5" fill="#ffffff" stroke="#1f3b63" stroke-width="1.2"/><text x="${vb.width-14-tw/2}" y="${8+fs+3}" font-size="${fs}" font-weight="700" text-anchor="middle" fill="#1f3b63">${t}</text>`;s.appendChild(g);
    let im=null;try{im=await rpSvg(s,2,rpLeg(s.nextElementSibling))}catch(_){}g.remove();if(!im)continue;
    it.push({...im,cap:'Gambar '+fn()+': Hidrograf banjir '+(v==='pmf'?'PMF':'kala ulang '+f(R.T[+v],R.T[+v]%1?2:0)+' tahun')})}}
- finally{$('#iT').value=keep;calc()}
+ finally{$('#iT').value=keep;calc();await rpTenang()}// kartu sesudahnya dibaca lagi dengan kala ulang pilihan pengguna
  if(!it.length)return;IR.push({t:'p',x:`Hidrograf banjir untuk setiap kala ulang, dari ${f(R.T[0],2)} tahun sampai PMF, disajikan pada gambar berikut. Setiap grafik memuat hidrograf dari keempat HSS, dan kala ulangnya ditulis di pojok kanan atas grafik.`});
  for(let i=0;i<it.length;i+=2)IR.push({t:'img2',items:it.slice(i,i+2)});
  const L=LAST,q=L&&qAll(L),p=q&&q.find(x=>x.T==='PMF'),a=q&&q[0];
