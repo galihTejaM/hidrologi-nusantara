@@ -193,7 +193,7 @@ function prompt2(msg,def){const v=window.prompt(msg,def);return v&&v.trim()?v.tr
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function status(t){const s=document.getElementById('pjst');if(s)s.textContent=t}
 function bar(){let b=document.getElementById('pjbar');if(!b){b=document.createElement('div');b.id='pjbar';const m=document.querySelector('main'),nv=document.getElementById('nv');m.insertBefore(b,nv)}
- b.innerHTML=`<div class="pjn"><span class="pjl">Proyek</span><b>${cur?esc(cur.name):'Contoh DAS Way Apu (tidak disimpan)'}</b><span id="pjst" class="pjs">${cur?'':'Buat proyek agar isian tersimpan otomatis'}</span></div>
+ b.innerHTML=`<div class="pjn"><span class="pjl">Proyek</span><b>${cur?esc(cur.name):'Contoh DAS Way Apu (tidak disimpan)'}</b><span id="pjst" class="pjs"></span></div>
  <div class="pjb"><button type="button" class="btn" data-pj="new">+ Proyek baru</button><button type="button" class="btn" data-pj="list">Buka</button><button type="button" class="btn" data-pj="saveas">Simpan sebagai</button>${cur?'<button type="button" class="btn" data-pj="export">Ekspor</button>':''}<span id="pjcloud"></span></div>`;document.dispatchEvent(new Event('hidro-bar'))}
 async function listDlg(){const me=window.HidroCloud&&window.HidroCloud.user()?window.HidroCloud.user().uid:null;const all=(await pAll()).filter(p=>!me||!p.owner||p.owner===me).sort((a,b)=>String(b.updated).localeCompare(String(a.updated)));let d=document.getElementById('pjdlg');if(!d){d=document.createElement('dialog');d.id='pjdlg';document.body.appendChild(d)}
  const fmt=s=>s?new Date(s).toLocaleString(L(),{dateStyle:'medium',timeStyle:'short'}):'-';

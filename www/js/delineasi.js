@@ -148,7 +148,7 @@ function mutu(R){const B=[],add=(s,t,v)=>B.push({s,t,v}),S=t=>`<span>${t}</span>
  add(R.datar>.1?'periksa':'ok','Daerah datar/cekungan',S(`${g(R.datar*100,1)}% luas berada di cekungan yang diisi DEM (> 1 m).`)+(R.datar>.1?' '+S('Arah aliran di rawa, sawah, atau dataran pasang surut kurang pasti; periksa dengan peta sungai.'):''));
  if(R.cmp){const C=R.cmp,dA=C.Al>0?(R.A/C.Al-1)*100:NaN,b=C.iou<.8||Math.abs(dA)>10;add(b?'periksa':'ok','Banding batas DAS yang ada',S(`Luas ${g(C.Al,2)} km² → selisih ${g(dA,1)}%; IoU ${g(C.iou,2)}.`)+(b?' '+S('Periksa outlet dan DEM sebelum mengganti batas.'):''))}
  return B}
-const WS={ok:['OK','var(--c3)'],periksa:['PERIKSA','var(--warn,#b45309)'],salah:['SALAH','#dc2626']};
+const WS={ok:['OK','var(--c3)'],periksa:['PERIKSA','var(--warn,#b45309)'],salah:['SALAH','var(--err)']};
 
 // ---------- tampilan ----------
 function pratinjau(R){const [c0,r0,c1,r1]=R.box,G=R.G,m=Math.max(4,Math.round((c1-c0+r1-r0)*.06)),x0=Math.max(0,c0-m),y0=Math.max(0,r0-m),x1=Math.min(G.nx-1,c1+m),y1=Math.min(G.ny-1,r1+m),w=x1-x0+1,h=y1-y0+1;
