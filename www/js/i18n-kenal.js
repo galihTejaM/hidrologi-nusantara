@@ -97,4 +97,6 @@
 ,'Aplikasi dan website terbuka lebih cepat.':['The app and website open faster.','应用和网页版打开更快。','アプリとウェブ版がより速く開きます。']
 ,'Readme diperbarui':['Updated Readme','Readme 已更新','Readme を更新']
 ,'Langkah, rumus, dan istilah sesuai fitur terbaru.':['Steps, formulas and terms match the latest features.','步骤、公式和术语与最新功能一致。','手順・数式・用語を最新機能に合わせました。']
+,'Narasi laporan dengan AI':['Report narrative with AI','AI 撰写报告文字','AI による報告書の文章作成']
+,'Satu tombol di tab 11 menyusun draf abstrak, pendahuluan, pembahasan, dan kesimpulan; angkanya tetap dari hasil hitungan.':['One button in tab 11 drafts the abstract, introduction, discussion and conclusions; all figures still come from the calculations.','第 11 页的一个按钮即可起草摘要、引言、讨论和结论；所有数字仍来自计算结果。','タブ 11 のボタン一つで要旨・序論・考察・結論の下書きを作成します。数値はすべて計算結果のままです。']
 })})();

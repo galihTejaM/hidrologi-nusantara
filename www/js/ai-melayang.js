@@ -20,8 +20,9 @@ const tampak=e=>{if(!e)return null;const cs=getComputedStyle(e);if(cs.display===
 const uk=()=>el?el.offsetWidth||56:56;
 
 // ruang aman: [kiri, atas, kanan, bawah] dalam px layar
-function ruang(){const W=innerWidth,H=innerHeight;let ki=JARAK,at=JARAK,ka=W-JARAK,bw=H-JARAK;
- for(const s of ['#pjbar.tb','#home .hhead']){const r=tampak(document.querySelector(s));if(r&&r.top<=2&&r.bottom<H/3)at=Math.max(at,r.bottom+JARAK)}
+function ruang(){const W=innerWidth,H=innerHeight,sb=parseFloat(getComputedStyle(html).paddingTop)||0;// sb = tinggi lajur jam HP
+ let ki=JARAK,at=sb+JARAK,ka=W-JARAK,bw=H-JARAK;
+ for(const s of ['#pjbar.tb','#home .hhead']){const r=tampak(document.querySelector(s));if(r&&r.top<=sb+2&&r.bottom<H/3)at=Math.max(at,r.bottom+JARAK)}
  const nv=tampak(document.getElementById('nv'));if(nv&&nv.left<W/4&&nv.width<W/3&&nv.height>H/3)ki=Math.max(ki,nv.right+JARAK);// menu kiri layar lebar
  const bn=tampak(document.getElementById('bnav'));if(bn&&bn.bottom>=H*.85)bw=Math.min(bw,bn.top-JARAK);
  return [ki,at,ka,bw]}

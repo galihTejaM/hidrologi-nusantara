@@ -60,6 +60,7 @@ Uji server tanpa jaringan: `node tools/uji_asisten_server.mjs` (setelah `npm ins
 ## Pengaman yang sudah ada
 
 - Hanya akun aplikasi yang sudah masuk dan emailnya terverifikasi (token login Firebase diperiksa di server).
+- `POST /narasi` (draf kalimat laporan): urutan penyedia `PENYEDIA_NARASI`, instruksi tiap bab di `BAB_NARASI`; satu kali susun = satu kuota.
 - Kuota per akun per hari (`KUOTA_HARIAN`, bawaan 20 pertanyaan).
 - Riwayat chat dibatasi 12 pesan × 2.000 karakter; ringkasan Pekerjaan maksimal 8.000 karakter.
 

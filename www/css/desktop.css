@@ -9,7 +9,7 @@ body>main{max-width:min(1760px,100%);padding:16px 24px 40px;display:grid;grid-te
 body>main>*{grid-column:2;min-width:0}
 body>main>#pjbar.tb{grid-column:1/-1;margin:-16px -24px 12px;padding-left:16px;padding-right:16px}
 /* menu langkah: kolom kiri, menempel di bawah kepala */
-body>main>nav#nv{grid-column:1;grid-row:2/span 40;position:sticky;top:78px;margin:0;flex-direction:column;flex-wrap:nowrap;gap:2px;padding:8px;max-height:calc(100vh - 96px);overflow-y:auto;overscroll-behavior:contain}
+body>main>nav#nv{grid-column:1;grid-row:2/span 40;position:sticky;top:calc(78px + env(safe-area-inset-top,0px));margin:0;flex-direction:column;flex-wrap:nowrap;gap:2px;padding:8px;max-height:calc(100vh - 96px - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain}
 body>main>nav#nv button{width:100%;justify-content:flex-start;text-align:left;padding:9px 12px;font-size:14px;line-height:1.25;white-space:normal}
 /* isi lebih lega: kartu, tabel, dan grafik memakai lebar penuh */
 main section .g,main section .dg{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
