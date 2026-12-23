@@ -15,7 +15,11 @@ Tanggal mulai	Start date	开始日期	開始日
 Tanggal selesai	End date	结束日期	終了日
 Ambil hujan dan hitung	Get rainfall and compute	获取降雨并计算	雨量を取得して計算
 Tambah kejadian	Add event	添加事件	イベントを追加
-Hari hujan terbesar di data GPM:	Wettest days in the GPM data:	GPM 数据中降雨最大的日期：	GPM データで雨量が最大の日：
+Ambil yang paling langka	Get the rarest one	获取最罕见的一场	最もまれな大雨を取得
+Kejadian ini sudah ada. Pakai Ambil ulang hujan untuk memperbaruinya.	This event is already listed. Use Fetch rainfall again to update it.	此事件已存在。请使用“重新获取降雨”来更新。	このイベントは既にあります。更新するには「雨量を再取得」を使ってください。
+Paling banyak empat kejadian. Hapus salah satu dulu.	Four events at most. Delete one first.	最多四个事件。请先删除一个。	イベントは最大 4 件です。先に 1 件削除してください。
+Hujan paling langka di rentang ini (T = kala ulang, tahun):	Rarest rainfall in this range (T = return period, years):	此时段内最罕见的降雨（T = 重现期，年）：	この期間で最もまれな大雨（T = 再現期間、年）：
+Tidak ada data hujan GPM harian di rentang ini. Data tersedia:	No daily GPM rainfall data in this range. Data available:	此时段内没有 GPM 日降雨数据。可用数据：	この期間の GPM 日雨量データはありません。利用可能なデータ：
 Tanah sebelum hujan	Soil before the rain	降雨前土壤状况	降雨前の土壌
 Kering (AMC I)	Dry (AMC I)	干燥（AMC I）	乾燥（AMC I）
 Normal (AMC II)	Normal (AMC II)	正常（AMC II）	標準（AMC II）
@@ -106,3 +110,7 @@ debit puncak	peak discharge	洪峰流量	ピーク流量
 Debit puncak	Peak discharge	洪峰流量	ピーク流量
 Tanggal	Date	日期	日付
 Banjir kejadian nyata menghitung hidrograf dari hujan per jam yang benar-benar terjadi.	Observed flood events computes hydrographs from hourly rainfall that actually occurred.	“实际洪水事件”根据实际发生的逐时降雨计算过程线。	「実際の洪水イベント」は実際に降った時間雨量からハイドログラフを計算します。
+Ambil ulang hujan	Fetch rainfall again	重新获取降雨	雨量を再取得
+Hapus semua kejadian	Delete all events	删除所有事件	すべてのイベントを削除
+Hujan sudah diambil ulang.	The rainfall has been fetched again.	降雨已重新获取。	雨量を再取得しました。
+Hujan yang lama tetap dipakai.	The previous rainfall is still used.	仍使用之前的降雨。	以前の雨量をそのまま使います。

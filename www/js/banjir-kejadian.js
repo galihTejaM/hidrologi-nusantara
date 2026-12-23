@@ -38,5 +38,9 @@ function hitung(L,k,P,tanah){if(!L||!L['q'+k]||!P.length)return null;const amc=A
  return{q,qd,pe,Pe,qp,tp:q.indexOf(qp),pk:puncak(q),P,hujan:P.reduce((a,v)=>a+v,0),lebat:Math.max(...P),vol:qd.reduce((a,v)=>a+v,0)*3600/1e6}}
 // pasangan kejadian yang paling jelas memperlihatkan pengaruh kelebatan: hujan i lebih kecil dari j, tetapi puncaknya lebih besar
 function berlawanan(H){let b=null;H.forEach((x,i)=>H.forEach((y,j)=>{if(!(x.hujan<y.hujan&&x.qp>y.qp))return;const dP=(1-x.hujan/y.hujan)*100,dQ=(x.qp/y.qp-1)*100;if(dP<1||dQ<1)return;if(!b||dP+dQ>b.dP+b.dQ)b={i,j,dP,dQ}}));return b}
-window.HidroKejadian={MAKS_HARI,MAKS:4,tgl,iso,periksa,banyakJam,utc,perJam,wilayah,koreksi,puncak,hitung,berlawanan};
+// n hari hujan terbesar pada rentang a–b (waktu UTC, ujung ikut); hari yang berjarak ≤ 3 hari dianggap satu kejadian dan diwakili hari terbesarnya
+function langka(X,a,b,n){const o=[];for(const [t,v] of X.filter(x=>x[0]>=a&&x[0]<=b&&x[1]>0).sort((p,q)=>q[1]-p[1]||p[0]-q[0])){if(o.every(x=>Math.abs(x[0]-t)>3*HARI))o.push([t,v]);if(o.length>=n)break}return o}
+// letak hujan v di antara hujan rencana q tiap kala ulang T, tanpa interpolasi: '< 2', '50–100', '> 1000'
+function kalaUlang(v,q,T){const X=T.map((t,i)=>[t,q[i]]).filter(x=>isFinite(x[1])).sort((p,r)=>p[0]-r[0]);if(!X.length||!isFinite(v))return '';const i=X.findIndex(x=>v<x[1]);return i===0?'< '+X[0][0]:i<0?'> '+X[X.length-1][0]:X[i-1][0]+'–'+X[i][0]}
+window.HidroKejadian={MAKS_HARI,MAKS:4,tgl,iso,periksa,banyakJam,utc,perJam,wilayah,koreksi,puncak,hitung,berlawanan,langka,kalaUlang};
 })();

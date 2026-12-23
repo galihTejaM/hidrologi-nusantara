@@ -11,9 +11,9 @@ async function minta(tok,isi,maju){const h=new AbortController(),tm=setTimeout((
  try{const r=await fetch(server()+'/hujan',{method:'POST',signal:h.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({...isi,alir:true})}),d=r.ok?await baca(r,maju):{};
   if(!r.ok||!Array.isArray(d.titik)){const e=new Error(r.status===429?'Batas pengambilan hari ini sudah habis. Coba lagi besok.':r.status===401?'Masuk ke akun dulu.':GAGAL);e.jelas=1;throw e}return d}
  finally{clearTimeout(tm)}}
-// maju(selesai, jumlah) dipanggil setiap titik terbaca. titik = [{nm,lat,lon}], a dan b = waktu UTC (ms); hasil {versi:'final'|'late', p:{nama:[mm/jam tiap 30 menit]}}
-async function ambil(titik,a,b,maju){const u=window.HidroCloud&&HidroCloud.user&&HidroCloud.user();if(!u)throw new Error('Masuk ke akun dulu.');
- try{const tok=await u.getIdToken(),p={},versi=new Set();for(let i=0;i<titik.length;i+=KELOMPOK){const G=titik.slice(i,i+KELOMPOK),d=await minta(tok,{titik:G.map(t=>[t.lat,t.lon]),mulai:new Date(a).toISOString(),selesai:new Date(b).toISOString()},n=>{if(maju)maju(i+n,titik.length)});
+// segar = lewati simpanan server. maju(selesai, jumlah) dipanggil setiap titik terbaca. titik = [{nm,lat,lon}], a dan b = waktu UTC (ms); hasil {versi:'final'|'late', p:{nama:[mm/jam tiap 30 menit]}}
+async function ambil(titik,a,b,maju,segar){const u=window.HidroCloud&&HidroCloud.user&&HidroCloud.user();if(!u)throw new Error('Masuk ke akun dulu.');
+ try{const tok=await u.getIdToken(),p={},versi=new Set();for(let i=0;i<titik.length;i+=KELOMPOK){const G=titik.slice(i,i+KELOMPOK),d=await minta(tok,{titik:G.map(t=>[t.lat,t.lon]),mulai:new Date(a).toISOString(),selesai:new Date(b).toISOString(),...(segar?{segar:true}:{})},n=>{if(maju)maju(i+n,titik.length)});
    if(d.titik.length!==G.length)throw new Error(GAGAL);G.forEach((t,j)=>p[t.nm]=d.titik[j]);versi.add(d.versi)}
   return{versi:versi.has('late')?'late':'final',p}}
  catch(e){if(e.jelas||e.message==='Masuk ke akun dulu.')throw e;throw new Error(GAGAL)}}

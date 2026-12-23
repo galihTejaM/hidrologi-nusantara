@@ -2,7 +2,7 @@
 // Alur: aplikasi -> POST /hujan (token login Firebase) -> periksa token dan kuota -> layanan deret waktu NASA Giovanni -> laju hujan tiap 30 menit.
 // Token NASA Earthdata hanya ada di rahasia Worker EARTHDATA_TOKEN, tidak pernah ke HP dan tidak ditulis di log.
 // Permintaan: {titik:[[lintang,bujur],…] (≤ 10), mulai, selesai} (ISO UTC, ≤ 11 hari).
-// Dengan alir:true jawabannya berbaris: {selesai,jumlah} tiap titik terbaca, lalu satu baris jawaban atau {galat}.
+// segar:true = ambil lagi dari NASA walau ada di simpanan sementara server. Dengan alir:true jawabannya berbaris: {selesai,jumlah} tiap titik terbaca, lalu satu baris jawaban atau {galat}.
 // Jawaban: {versi:"final"|"late", titik:[[mm/jam atau null tiap 30 menit],…]}; indeks 0 = mulai.
 const CORS = {
   "Access-Control-Allow-Origin": "*", // aman: tidak memakai cookie, setiap permintaan wajib membawa token login
@@ -56,7 +56,7 @@ export function baca(d) {
   if (!T.every((t) => Array.isArray(t) && Number.isFinite(t[0]) && Number.isFinite(t[1]) && t[0] >= -12 && t[0] <= 7 && t[1] >= 94 && t[1] <= 142)) return null;
   const n = (b - a) / LANGKAH;
   if (!Number.isInteger(n) || n < 1 || n > MAKS_LANGKAH || a % LANGKAH || a < Date.UTC(1998, 0, 1) || b > Date.now()) return null;
-  return { titik: T.map((t) => [+t[0].toFixed(4), +t[1].toFixed(4)]), a, b, n, alir: d.alir === true };
+  return { titik: T.map((t) => [+t[0].toFixed(4), +t[1].toFixed(4)]), a, b, n, alir: d.alir === true, segar: d.segar === true };
 }
 
 // Teks Giovanni: baris metadata "kunci,nilai", lalu baris "waktu,nilai". Nilai kosong (undef) atau negatif = null.
@@ -80,7 +80,7 @@ async function ambilTitik(env, ctx, produk, [lat, lon], q) {
   u.searchParams.set("location", `[${lat},${lon}]`);
   u.searchParams.set("time", `${iso(q.a)}/${iso(q.b - 1000)}`);
   const tembolok = globalThis.caches && caches.default, kunci = new Request(u.toString());
-  const lama = tembolok && (await tembolok.match(kunci));
+  const lama = tembolok && !q.segar && (await tembolok.match(kunci));
   if (lama) return lama.json();
   const r = await fetch(u, { headers: { Authorization: "Bearer " + env.EARTHDATA_TOKEN }, signal: AbortSignal.timeout(60000) });
   if (!r.ok) throw new Error("NASA " + r.status);

@@ -51,12 +51,23 @@ const csv=()=>{const a=Date.UTC(2012,6,20),L=['waktu,hujan'];for(let i=0;i<30*24
  cek('jam tanpa data dihitung dan dianggap 0',C.h[0]===0&&C.h[1]===1&&C.h[2]===4,C.h);
  cek('koefisien bias mengikuti hari UTC (berganti jam 9.00 WIT)',JSON.stringify(C.k)==='[1,2,2,1]'&&C.hari.map(x=>x[1]).join()==='9,24,15',C);
  cek('rentang salah ditolak, 10 hari diterima',C.s.slice(0,4).every(Boolean)&&C.s[4]==='',C.s);
+ const LK=await pg.evaluate(()=>{const K=HidroKejadian,d=s=>K.tgl(s),A=[...getA()],a=d('2010-01-01'),b=d('2015-12-31');
+  // pembanding: berulang ambil hari terbesar, lalu buang hari yang berjarak ≤ 3 hari
+  let S=A.filter(x=>x[0]>=a&&x[0]<=b);const h=[];while(h.length<6){const m=S.reduce((p,x)=>x[1]>p[1]?x:p);h.push(m);S=S.filter(x=>Math.abs(x[0]-m[0])>3*864e5)}
+  const T=[100,2,5],q=[200,80,120];return{x:K.langka(A,a,b,6),h,t:[79.9,80,119,120,199,200].map(v=>K.kalaUlang(v,q,T)),n:K.kalaUlang(5,[NaN],[2]),k:K.langka(A,d('1990-01-01'),d('1990-12-31'),6).length}});
+ cek('hujan langka pada rentang = pencarian terpisah',LK.x.length===6&&JSON.stringify(LK.x)===JSON.stringify(LK.h)&&LK.k===0,LK);
+ cek('kala ulang = letak di antara hujan rencana',LK.t.join('|')==='< 2|2–5|2–5|5–100|5–100|> 100'&&LK.n==='',LK.t);
  cek('contoh gambar: hujan 165 vs 210 mm (−21%), puncak 302 vs 236 (+28%)',Math.round(C.b.dP)===21&&Math.round(C.b.dQ)===28,C.b);
 
  console.log('4. Alur di HP 360 px');
  const T0=await pg.evaluate(()=>({r:document.getElementById('bkres').textContent,s:document.querySelectorAll('[data-bktgl]').length,d:document.getElementById('bkadd').disabled,k:document.getElementById('bksk').textContent,no:document.querySelector('#bkbox .stn').textContent,norc:document.getElementById('bkbox').classList.contains('norc')}));
- cek('kartu 6.3, kosong, 4 saran tanggal, tidak masuk laporan',T0.no==='6.3'&&/Belum ada kejadian/.test(T0.r)&&T0.s===4&&T0.norc,T0);
+ cek('kartu 6.3, kosong, 6 saran hujan langka, tidak masuk laporan',T0.no==='6.3'&&/Belum ada kejadian/.test(T0.r)&&T0.s===6&&T0.norc,T0);
  cek('tanpa alamat server: tombol mati dan diberi keterangan',T0.d&&/belum aktif/.test(T0.k)||await pg.evaluate(()=>HidroImerg.aktif()),T0);
+ const cari=async(a,b)=>{await pg.fill('#bkm',a);await pg.fill('#bks',b);await pg.evaluate(()=>document.getElementById('bks').dispatchEvent(new Event('change',{bubbles:true})));await sleep(400);return pg.evaluate(()=>({b:[...document.querySelectorAll('[data-bktgl]')].map(x=>[x.dataset.bktgl,x.textContent]),t:document.getElementById('bksr').textContent,k:document.getElementById('bkadd').textContent}))};
+ const c1=await cari('2010-01-01','2015-12-31');cek('rentang 2010–2015: enam hujan langka di dalamnya, lengkap dengan mm dan kala ulang',c1.b.length===6&&c1.b.every(x=>x[0]>='2010-01-01'&&x[0]<='2015-12-31'&&/ mm · T (< |> )?\d/.test(x[1])),c1);
+ cek('rentang panjang: tombol mengambil yang paling langka',c1.k==='Ambil yang paling langka',c1.k);
+ const c2=await cari('1990-01-01','1990-12-31'),c3=await cari('2012-07-27','2012-07-29');cek('rentang tanpa data: pesan jelas; rentang ≤ 10 hari diambil langsung',!c2.b.length&&/Tidak ada data/.test(c2.t)&&/1998/.test(c2.t)&&!c3.b.length&&!c3.t&&c3.k==='Ambil hujan dan hitung',[c2,c3]);
+ const c4=await cari('','');cek('rentang kosong = seluruh data',c4.b.length===6&&/4 Jul 2024/.test(c4.b[0][1]),c4);console.log('   ',c4.b.map(x=>x[1]).join(' | '));
  await impor(pg);await ke6(pg);await isi(pg,'2012-07-27','2012-07-29');await isi(pg,'2012-08-10','2012-08-11');
  const baca=()=>pg.evaluate(()=>({k:[...document.querySelectorAll('#bkres .k b')].map(x=>x.textContent),t:[...document.querySelectorAll('#bkres .bktb tr')].slice(1).map(r=>[...r.cells].map(c=>c.textContent)),i:document.querySelector('#bkres .bkinti')?.textContent,g:document.querySelectorAll('#bkres svg.ch').length,e:document.getElementById('bkst').textContent}));
  const R1=await baca(),harap=await pg.evaluate(([a,b])=>[a,b].map(P=>HidroKejadian.hitung(LAST,'S',P,'normal').qp),[DUA,LEBAT]);
@@ -70,10 +81,10 @@ const csv=()=>{const a=Date.UTC(2012,6,20),L=['waktu,hujan'];for(let i=0;i<30*24
  const hss=async k=>{await pg.evaluate(()=>document.querySelector('#nv button[data-i="2"]').click());await sleep(700);await pg.selectOption('#hssp',k);await sleep(1200);await ke6(pg)};await hss('N');const R4=await baca();cek('ikut HSS yang dipilih di tab 5',R4.t[0][5]===await pg.evaluate(P=>f(HidroKejadian.hitung(LAST,'N',P,'normal').qp,1),DUA),R4.t[0]);cek('nama HSS tampil di kartu',/HSS Snyder/.test(await pg.evaluate(()=>document.getElementById('bkres').textContent)));await hss('S');
  await isi(pg,'2010-01-01','2010-01-02');cek('tanggal di luar berkas: pesan jelas, tidak ditambahkan',/tidak memuat hujan/.test((await baca()).e)&&(await baca()).t.length===2);
  // server tiruan: laju 30 menit tetap 2 mm/jam di semua titik
- const minta=[];let mode='ok';await pg.context().route('https://hujan.uji/hujan',async r=>{if(r.request().method()==='OPTIONS')return r.fulfill({status:204,headers:{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'}});const d=r.request().postDataJSON();minta.push(d);const n=(Date.parse(d.selesai)-Date.parse(d.mulai))/18e5;
-  await r.fulfill({status:mode==='ok'?200:mode==='habis'?429:502,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify(mode==='ok'?{versi:'late',titik:d.titik.map(()=>new Array(n).fill(2))}:{galat:'x'})})});
+ const minta=[];let mode='ok',laju=2;await pg.context().route('https://hujan.uji/hujan',async r=>{if(r.request().method()==='OPTIONS')return r.fulfill({status:204,headers:{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'}});const d=r.request().postDataJSON();minta.push(d);const n=(Date.parse(d.selesai)-Date.parse(d.mulai))/18e5;
+  await r.fulfill({status:mode==='ok'?200:mode==='habis'?429:502,headers:{'Access-Control-Allow-Origin':'*'},contentType:'application/json',body:JSON.stringify(mode==='ok'?{versi:'late',titik:d.titik.map(()=>new Array(n).fill(laju))}:{galat:'x'})})});
  await pg.evaluate(()=>{window.HIDRO_HUJAN={server:'https://hujan.uji'};window.__u=HidroCloud&&HidroCloud.user;window.HidroCloud=Object.assign({},window.HidroCloud,{user:()=>({getIdToken:async()=>'tiruan'})});const e=document.getElementById('bksrc');e.value='gpm';e.dispatchEvent(new Event('change',{bubbles:true}))});await sleep(400);
- await pg.click('[data-bktgl]');await sleep(300);const tg=await pg.evaluate(()=>[document.getElementById('bkm').value,document.getElementById('bks').value]);cek('saran tanggal mengisi 3 hari',(Date.parse(tg[1])-Date.parse(tg[0]))/864e5===2,tg);
+ await cari('2020-01-01','2024-12-31');const tg=await pg.evaluate(()=>document.querySelector('[data-bktgl]').dataset.bktgl);
  mode='habis';await pg.click('#bkadd');await sleep(700);cek('batas harian: pesan jelas',/besok/.test((await baca()).e));mode='rusak';await pg.click('#bkadd');await sleep(700);cek('server gagal: pesan jelas, tidak ada angka palsu',/belum bisa diambil/.test((await baca()).e)&&(await baca()).t.length===2);
  mode='ok';minta.length=0;await pg.click('#bkadd');await sleep(1200);const R5=await baca();cek('otomatis: 72 jam × 2 mm = 144 mm, ditandai Late',R5.t.length===3&&R5.t[2][2]==='144,0'&&/Late/.test(R5.t[2][7]),R5.t[2]);
  // jawaban mengalir: persen mengikuti titik yang sudah terbaca
@@ -83,12 +94,20 @@ const csv=()=>{const a=Date.UTC(2012,6,20),L=['waktu,hujan'];for(let i=0;i<30*24
  cek('ikon berputar dan waktu tunggu sebelum titik pertama terbaca',G[0]&&G[0][4]&&G[0][2]&&/^0:0[12]$/.test(G[0][1]),G);
  cek('persen dari titik yang terbaca: 2 dari 8 = 25%, 8 dari 8 = 100%',G[1]&&G[1][1]==='25%'&&/2 dari 8/.test(G[1][0])&&!G[1][2]&&G[1][3]==='25'&&G[2]&&G[2][1]==='100%',G);
  cek('aliran berakhir galat: pesan jelas, ikon berhenti',G[3]===null&&/belum bisa diambil/.test(G[4]),G);
+ {const n=minta.length;await pg.click(`[data-bktgl="${tg}"]`);await sleep(500);const v=await baca(),w=await pg.evaluate(()=>[document.getElementById('bkm').value,document.getElementById('bks').value,document.querySelector('[data-bktgl][aria-pressed="true"]')?.dataset.bktgl]);cek('rentang pencarian tidak berubah, hujan yang sudah diambil ditandai dan tidak diambil dua kali',w.join()==='2020-01-01,2024-12-31,'+tg&&v.t.length===3&&minta.length===n&&/sudah ada/.test(v.e),[w,v.e])}
  cek('yang dikirim hanya koordinat dan waktu',minta.length>=1&&minta.every(d=>Object.keys(d).sort().join()==='alir,mulai,selesai,titik'&&/T15:00/.test(d.mulai)),minta[0]);
+ // ambil ulang: hujan kejadian terpilih diganti, simpanan server dilewati; bila gagal hujan lama tetap
+ laju=3;minta.length=0;await pg.click('[data-bkulang]');await sleep(1200);const U1=await baca();cek('ambil ulang: hujan kejadian C diganti (144 → 216 mm), yang lain tetap',U1.t.length===3&&U1.t[2][2]==='216,0'&&JSON.stringify(U1.t.slice(0,2))===JSON.stringify(R5.t.slice(0,2))&&/diambil ulang/.test(U1.e)&&minta.every(d=>d.segar===true),[U1.t,U1.e]);
+ mode='rusak';await pg.click('[data-bkulang]');await sleep(900);const U2=await baca();cek('ambil ulang gagal: hujan lama tetap dipakai',JSON.stringify(U2.t)===JSON.stringify(U1.t)&&/tetap dipakai/.test(U2.e),U2.e);
+ mode='ok';laju=2;await pg.click('[data-bkulang]');await sleep(1200);cek('ambil ulang mengembalikan angka semula',JSON.stringify((await baca()).t)===JSON.stringify(R5.t));
+ await pg.click('[data-bkpil="0"]');await sleep(400);cek('kejadian dari berkas tidak punya tombol ambil ulang',await pg.evaluate(()=>!document.querySelector('[data-bkulang]')&&!!document.querySelector('[data-bkreset]')));await pg.click('[data-bkpil="2"]');await sleep(400);
  await pg.evaluate(()=>HidroProyek.save());await sleep(900);const F=await pg.evaluate(async()=>(await HidroProyek.get(HidroProyek.current().id)).fields);cek(`tersimpan di #bkdata (${(F['#bkdata']||'').length} huruf)`,JSON.parse(F['#bkdata']).e.length===3&&!Object.keys(F).some(k=>/bkpil|bkdel|bktgl/.test(k)),Object.keys(F).filter(k=>/bk/.test(k)));
  await pg.reload();await siap(pg);await sleep(1500);await ke6(pg);const R6=await baca();cek('dibuka lagi: kejadian dan angka sama tanpa internet',JSON.stringify(R6.t)===JSON.stringify(R5.t),[R6.t,R5.t]);cek('angka tab 5 tidak berubah',await kunci()===K0);
  await pg.click('[data-bkdel="2"]');await sleep(500);cek('kejadian dihapus',(await baca()).t.length===2);
  const cdp=await pg.context().newCDPSession(pg);for(const r of [4,6]){await cdp.send('Emulation.setCPUThrottlingRate',{rate:r});const ms=await pg.evaluate(P=>{const t=performance.now();for(let i=0;i<4;i++)HidroKejadian.hitung(LAST,'S',P,'normal');return performance.now()-t},DUA.concat(new Array(168).fill(.5)));cek(`hitung 4 kejadian 10 hari, CPU ${r}x: ${ms.toFixed(0)} ms (< 1000)`,ms<1000)}await cdp.send('Emulation.setCPUThrottlingRate',{rate:1});
  const mut=await pg.evaluate(async()=>{await new Promise(r=>setTimeout(r,1500));const n=[];const m=new MutationObserver(x=>x.forEach(y=>n.push(y.target.id||y.target.className||y.target.tagName)));m.observe(document.getElementById('bkbox'),{childList:true,subtree:true});await new Promise(r=>setTimeout(r,2500));m.disconnect();return n});cek('tidak menggambar ulang saat diam',!mut.length,mut);
+ await pg.click('[data-bkreset]');await sleep(600);cek('hapus semua: kartu kosong lagi',/Belum ada kejadian/.test(await pg.evaluate(()=>document.getElementById('bkres').textContent))&&!(await baca()).t.length);
+ await pg.evaluate(()=>HidroProyek.save());await sleep(900);cek('hapus semua ikut tersimpan, Qp tab 5 tetap',await pg.evaluate(async()=>!JSON.parse((await HidroProyek.get(HidroProyek.current().id)).fields['#bkdata']).e.length)&&await kunci()===K0);
  cek('tanpa galat halaman',!pg.err.length,pg.err);await pg.context().close();
 
  console.log('5. Bahasa, tema, laptop, pekerjaan kosong');

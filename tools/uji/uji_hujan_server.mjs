@@ -41,6 +41,10 @@ cek("tanpa token login 401", (await kirim(env(), isi)).s === 401);
 cek("email belum terverifikasi 401", (await kirim(env(), isi, await token({ email_verified: false }))).s === 401);
 cek("proyek lain dan token kedaluwarsa 401", (await kirim(env(), isi, await token({ aud: "lain" }))).s === 401 && (await kirim(env(), isi, await token({ exp: 1 }))).s === 401);
 cek("tanda tangan diubah 401", (await kirim(env(), isi, tok.slice(0, -6) + "AAAAAA")).s === 401);
+{ const S = new Map(); globalThis.caches = { default: { match: async (k) => S.get(k.url)?.clone(), put: async (k, v) => void S.set(k.url, v) } }; const u = { ...isi, titik: [[-3.45, 126.65]] }, n0 = minta.length, f0 = globalThis.fetch;
+  globalThis.fetch = async (x, o) => { const j = await f0(x, o); return String(x).includes("giovanni") ? new Response((await j.text()).replace("-9999.9\n2012-07-26T16:30", "1\n2012-07-26T16:30")) : j; };
+  await kirim(env(), u, tok); await kirim(env(), u, tok); const n1 = minta.length; await kirim(env(), { ...u, segar: true }, tok);
+  cek("simpanan server dipakai ulang; segar:true mengambil lagi dari NASA", n1 === n0 + 1 && minta.length === n1 + 1, [n0, n1, minta.length]); delete globalThis.caches; globalThis.fetch = f0; }
 const N = minta.length;
 for (const [n, x] of [["11 titik", { titik: Array(11).fill([-3, 126]) }], ["di luar Indonesia", { titik: [[40, 10]] }], ["teks sebagai titik", { titik: [["-3", "126"]] }], ["lebih dari 11 hari", { selesai: "2012-08-20T15:00:00Z" }], ["terbalik", { selesai: "2012-07-01T00:00:00Z" }], ["sebelum 1998", { mulai: "1997-12-30T00:00:00Z", selesai: "1997-12-31T00:00:00Z" }], ["masa depan", { mulai: "2099-01-01T00:00:00Z", selesai: "2099-01-02T00:00:00Z" }], ["bukan kelipatan 30 menit", { mulai: "2012-07-26T15:10:00Z", selesai: "2012-07-27T15:10:00Z" }]]) cek(`ditolak 400: ${n}`, (await kirim(env(), { ...isi, ...x }, tok)).s === 400);
 cek("permintaan salah tidak sampai ke NASA", minta.length === N);

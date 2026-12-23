@@ -12,8 +12,13 @@ function zona(){const p=window.HidroProyek&&HidroProyek.current&&HidroProyek.cur
 const waktu=(t,o)=>new Intl.DateTimeFormat(LOC,Object.assign({timeZone:'UTC',day:'numeric',month:'short',year:'numeric'},o)).format(t),jamKe=(e,i)=>waktu(K.tgl(e.m)+i*36e5,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'})+' '+NZ[e.z];
 const rentang=e=>waktu(K.tgl(e.m))+(e.s===e.m?'':' – '+waktu(K.tgl(e.s)));
 const berkasAda=()=>typeof HR!=='undefined'&&!!HR.ser;
-// hari hujan DAS terbesar di data GPM harian, sebagai saran tanggal; jarak antar saran minimal 3 hari
-function saran(){if(window.HidroKosong&&HidroKosong.blok())return[];const o=[];for(const [t,v] of [...getA()].filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1])){if(o.every(x=>Math.abs(x[0]-t)>3*HARI))o.push([t,v]);if(o.length>=4)break}return o}
+// hari hujan DAS paling langka pada rentang yang dipilih (kosong = seluruh data GPM harian), jarak antar kejadian minimal 3 hari.
+// Kala ulangnya = letak hujan itu di antara hujan rencana tab 4 (distribusi terpilih, hujan asli tanpa koreksi bias).
+let SR=null;
+function saran(){if(window.HidroKosong&&HidroKosong.blok())return{S:[]};const A=getA(),m=($('iM')||{}).value,k=[$('bkm').value,$('bks').value,m,KAP,YR,AWm,SRC].join('|');if(SR&&SR.A===A&&SR.k===k)return SR;
+ let a=Infinity,b=-Infinity;for(const t of A.keys()){if(t<a)a=t;if(t>b)b=t}const d0=K.tgl($('bkm').value),d1=K.tgl($('bks').value),r0=isFinite(d0)?d0:a,r1=isFinite(d1)?d1:b;
+ let q=null,T=null;try{const r=computeR(false),j=GM.indexOf(m);if(!r.err){T=r.T;q=j<0?r[m]:gevQs(r.am,KAP)[j]}}catch(_){}
+ return SR={A,k,a,b,S:K.langka([...A],r0,r1,6).map(([t,v])=>[t,v,q&&T?K.kalaUlang(v,q,T):''])}}
 const kerangka=()=>`<h2>Banjir kejadian nyata</h2><div class="sub kk">Hitung hidrograf banjir dari hujan yang benar-benar terjadi.</div>
  <div class="g"><div class="fld"><label for="bksrc">Sumber hujan</label><select id="bksrc"><option value="gpm">GPM IMERG 30 menit, otomatis</option><option value="berkas">Berkas hujan jam-jaman dari 1.1</option></select><small id="bksk"></small></div>
  <div class="fld" id="bkjf"><label for="bkjam">Jam di berkas</label><select id="bkjam"><option value="lokal">Waktu setempat</option><option value="utc">UTC (bawaan GPM)</option></select></div>
@@ -31,21 +36,34 @@ function maju(i,n){const e=$('bkst'),b=e&&e.querySelector('.bkbar');if(!b||!i)re
 const tulis=(id,h)=>{const e=$(id);if(e.__h!==h){e.__h=h;e.innerHTML=h}};// tidak menulis ulang isi yang sama agar pengamat halaman tidak berputar
 function isian(){const s=$('bksrc');if(!s)return;const berkas=s.value==='berkas',ada=berkas?berkasAda():HidroImerg.aktif();$('bkjf').hidden=!berkas;
  tulis('bksk',berkas?(ada?`<span class="notr">${esc(HR.file)}: ${waktu(HR.t0)} – ${waktu(HR.t1)}</span>`:'Impor dulu berkas hujan jam-jaman di kartu 1.1.'):ada?'Tersedia sejak 1998 untuk seluruh Indonesia.':'Pengambilan otomatis belum aktif. Pakai berkas hujan jam-jaman.');
- const b=$('bkadd');b.disabled=sibuk||!ada||D.e.length>=K.MAKS;const t=berkas?'Tambah kejadian':'Ambil hujan dan hitung';if(b.dataset.t!==t){b.dataset.t=t;b.textContent=t}
- const S=berkas?[]:saran(),h=S.length?`<div class="sm mt">Hari hujan terbesar di data GPM:</div><div class="bkpil notr">${S.map(([t,v])=>`<button type="button" class="btn" data-bktgl="${K.iso(t)}">${waktu(t)} · ${g(v,0)} mm</button>`).join('')}</div>`:'';tulis('bksr',h)}
+ // rentang lebih dari satu kejadian (atau kosong) = daerah pencarian hujan langka; rentang ≤ 10 hari diambil langsung
+ const cari=!berkas&&panjang(),r=cari?saran():{S:[]},b=$('bkadd');b.disabled=sibuk||!ada||D.e.length>=K.MAKS||(cari&&!r.S.length);const t=berkas?'Tambah kejadian':cari?'Ambil yang paling langka':'Ambil hujan dan hitung';if(b.dataset.t!==t){b.dataset.t=t;b.textContent=t}
+ tulis('bksr',!cari?'':r.S.length?`<div class="sm mt">Hujan paling langka di rentang ini (T = kala ulang, tahun):</div><div class="bkpil notr">${r.S.map(([t,v,T])=>`<button type="button" class="btn" data-bktgl="${K.iso(t)}" aria-pressed="${D.e.some(e=>e.src!=='berkas'&&e.m===K.iso(t-HARI)&&e.s===K.iso(t+HARI))}"${ada?'':' disabled'}>${waktu(t)} · ${g(v,0)} mm${T?' · T '+T:''}</button>`).join('')}</div>`
+  :isFinite(r.a)?`<div class="nt mt"><span>Tidak ada data hujan GPM harian di rentang ini. Data tersedia:</span> <span class="notr">${waktu(r.a)} – ${waktu(r.b)}</span></div>`:'')}
+const panjang=()=>{const a=K.tgl($('bkm').value),b=K.tgl($('bks').value);return !(b>=a)?!isFinite(a)&&!isFinite(b):(b-a)/HARI+1>K.MAKS_HARI};
 function dariBerkas(m,s){const z=zona(),e={m,s,z,src:'berkas'},n=K.banyakJam(e),a=K.tgl(m)-($('bkjam').value==='utc'?z*36e5:0),i0=Math.round(a/36e5)-HR.h0;e.p={'*':Array.from({length:n},(_,i)=>{const v=HR.ser[i0+i];return v===undefined?null:+v.toFixed(3)})};
  return e.p['*'].every(v=>v==null)?null:e}
-async function dariGpm(m,s){const z=zona(),e={m,s,z},n=K.banyakJam(e),T=GPMALL.filter(x=>wOf(x.name)>0&&PG.coords[x.name]).map(x=>({nm:x.name,lat:+PG.coords[x.name].lat.toFixed(4),lon:+PG.coords[x.name].lon.toFixed(4)}));
+async function dariGpm(m,s,segar){const z=zona(),e={m,s,z},n=K.banyakJam(e),T=GPMALL.filter(x=>wOf(x.name)>0&&PG.coords[x.name]).map(x=>({nm:x.name,lat:+PG.coords[x.name].lat.toFixed(4),lon:+PG.coords[x.name].lon.toFixed(4)}));
  if(!T.length)throw new Error('Koordinat titik GPM belum ada. Impor berkas GPM yang memuat koordinat di kartu 1.1.');
- const a=K.utc(e,0),r=await HidroImerg.ambil(T,a,a+n*36e5,maju);e.src=r.versi;e.p={};T.forEach(t=>e.p[t.nm]=K.perJam(r.p[t.nm]||[],n));
+ const a=K.utc(e,0),r=await HidroImerg.ambil(T,a,a+n*36e5,maju,segar);e.src=r.versi;e.p={};T.forEach(t=>e.p[t.nm]=K.perJam(r.p[t.nm]||[],n));
  if(Object.values(e.p).every(v=>v.every(x=>x==null)))throw new Error('Data hujan GPM untuk tanggal ini belum tersedia.');return e}
-async function tambah(){if(sibuk||D.e.length>=K.MAKS)return;const m=$('bkm').value,s=$('bks').value,salah=K.periksa(m,s),berkas=$('bksrc').value==='berkas';if(salah)return kabar(salah,'er');
+// t0 = hari hujan langka yang diketuk: diambil sehari sebelum sampai sehari sesudahnya; isian rentang tidak diubah
+async function tambah(t0){const berkas=$('bksrc').value==='berkas';if(sibuk)return;if(!berkas&&!t0&&panjang())t0=(saran().S[0]||[])[0];
+ const m=t0?K.iso(t0-HARI):$('bkm').value,s=t0?K.iso(t0+HARI):$('bks').value,salah=K.periksa(m,s);if(salah)return kabar(salah,'er');
+ const ada=berkas?-1:D.e.findIndex(e=>e.src!=='berkas'&&e.m===m&&e.s===s);if(ada>=0){D.pil=ada;simpan();kabar('Kejadian ini sudah ada. Pakai Ambil ulang hujan untuk memperbaruinya.');return segarkan()}
+ if(D.e.length>=K.MAKS)return kabar('Paling banyak empat kejadian. Hapus salah satu dulu.','er');
  if(!berkas&&K.tgl(s)>=Math.floor(Date.now()/HARI)*HARI)return kabar('Data GPM tersedia sekitar sehari sesudah hujan. Pilih tanggal sebelum hari ini.','er');
  const p0=window.HidroProyek&&HidroProyek.current&&HidroProyek.current();sibuk=true;isian();if(berkas)kabar('');else mulai();
  try{const e=berkas?dariBerkas(m,s):await dariGpm(m,s);if(!e)throw new Error('Berkas tidak memuat hujan pada tanggal ini.');
   const p1=window.HidroProyek&&HidroProyek.current&&HidroProyek.current();if((p0&&p0.id)!==(p1&&p1.id))return;// pekerjaan sudah berganti saat menunggu
   D.e.push(e);D.pil=D.e.length-1;simpan();$('bkdata').dispatchEvent(new Event('change',{bubbles:true}));kabar('');digambar=null}
  catch(err){henti();kabar(esc(err.message),'er')}
+ finally{henti();sibuk=false;isian();segarkan()}}
+// ambil ulang hujan kejadian yang dipilih; hujan lama baru diganti sesudah yang baru lengkap terbaca
+async function ulang(){const e0=D.e[D.pil];if(sibuk||!e0||e0.src==='berkas')return;const p0=window.HidroProyek&&HidroProyek.current&&HidroProyek.current();sibuk=true;isian();mulai();$('bkst').scrollIntoView({block:'center'});
+ try{const e=await dariGpm(e0.m,e0.s,true),p1=window.HidroProyek&&HidroProyek.current&&HidroProyek.current(),i=D.e.indexOf(e0);if((p0&&p0.id)!==(p1&&p1.id)||i<0)return kabar('');
+  D.e[i]=e;simpan();$('bkdata').dispatchEvent(new Event('change',{bubbles:true}));digambar=null;kabar('Hujan sudah diambil ulang.')}
+ catch(err){henti();kabar(`<span>${esc(err.message)}</span> <span>Hujan yang lama tetap dipakai.</span>`,'er')}
  finally{henti();sibuk=false;isian();segarkan()}}
 // ---------- hasil ----------
 const kBias=(t,v)=>{if(getA().has(t)||!/^(bin|qm)$/.test(BC.meth))return coefAt(t);return BC.meth==='bin'?kBin(v):qmK(v)};
@@ -68,6 +86,7 @@ function hasil(L,k){if(!D.e.length)return '<div class="nt mt">Belum ada kejadian
  return `<p class="bkinti">${kalimat(H)}</p>
  ${H.length>1?`<div class="bkpil" role="group" aria-label="Pilih kejadian">${H.map((y,i)=>`<button type="button" class="btn" data-bkpil="${i}" aria-pressed="${i===p}"><span>Kejadian ${HURUF[i]}</span></button>`).join('')}</div>`:''}
  <h3 class="bkh"><span>Kejadian ${HURUF[p]}</span> <span class="notr">· ${rentang(x.e)}</span></h3>
+ <div class="bkpil">${x.e.src==='berkas'||!HidroImerg.aktif()?'':'<button type="button" class="btn" data-bkulang>Ambil ulang hujan</button>'}<button type="button" class="btn" data-bkreset>Hapus semua kejadian</button></div>
  <div class="k"><div class="kmx"><b>${g(x.qp)} m³/s</b><span>debit puncak</span></div><div><b class="notr">${jamKe(x.e,x.tp)}</b><span>waktu puncak</span></div><div><b>${g(x.hujan,0)} mm</b><span>jumlah hujan</span></div><div><b>${g(x.lebat)} mm/jam</b><span>hujan terlebat</span></div></div>
  ${grafik(x,k)}${H.length>1?batang(H):''}
  <div class="sc mt" data-tc="1"><table class="bktb"><tr><th style="text-align:left">Kejadian</th><th>Tanggal</th><th>Hujan (mm)</th><th>Hujan terlebat (mm/jam)</th><th>Hujan efektif (mm)</th><th>Debit puncak (m³/s)</th><th>Volume (juta m³)</th><th>Sumber hujan</th><th></th></tr>
@@ -89,11 +108,13 @@ function baca(){let o=null;try{o=JSON.parse($('bkdata').value||'null')}catch(_){
  D={v:1,pil:o&&o.pil>=0&&o.pil<e.length?o.pil|0:0,e};digambar=null;nanti()}
 (function pasang(){const p=$('p11'),o=$('out');if(!p||!o||$('bkbox'))return;const c=document.createElement('div');c.className='card norc';c.id='bkbox';c.innerHTML=kerangka();p.appendChild(c);if(typeof flowFix==='function')flowFix(11);
  c.addEventListener('input',e=>e.stopPropagation());// isian kartu ini tidak perlu menghitung ulang banjir rencana
- c.addEventListener('change',e=>{const id=e.target.id;if(id==='bkdata'){if(e.isTrusted||e.target.value!==JSON.stringify(D))baca()}else{if(id==='bkm'&&$('bkm').value&&(!$('bks').value||$('bks').value<$('bkm').value))$('bks').value=$('bkm').value;if(/^bk(src|m|s)$/.test(id))kabar('');nanti()}});
+ c.addEventListener('change',e=>{const id=e.target.id;if(id==='bkdata'){if(e.isTrusted||e.target.value!==JSON.stringify(D))baca()}else{if(id==='bkm'&&$('bkm').value&&(!$('bks').value||$('bks').value<$('bkm').value))$('bks').value=$('bkm').value;if(/^bk(src|m|s)$/.test(id))kabar('');isian();nanti()}});
  c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(b.id==='bkadd')tambah();
-  else if(d.bktgl){const t=K.tgl(d.bktgl);$('bkm').value=K.iso(t-HARI);$('bks').value=K.iso(t+HARI);$('bks').dispatchEvent(new Event('change',{bubbles:true}))}
+  else if(d.bkulang!==undefined)ulang();
+  else if(d.bkreset!==undefined){if(!sibuk&&confirm(window.T?T('Hapus semua kejadian dan hujannya?'):'Hapus semua kejadian dan hujannya?')){D={v:1,pil:0,e:[]};simpan();$('bkdata').dispatchEvent(new Event('change',{bubbles:true}));kabar('');digambar=null;isian();segarkan()}}
+  else if(d.bktgl)tambah(K.tgl(d.bktgl));
   else if(d.bkpil!==undefined){D.pil=+d.bkpil;simpan();segarkan()}
-  else if(d.bkdel!==undefined&&confirm((window.T?T('Hapus kejadian ini?'):'Hapus kejadian ini?'))){D.e.splice(+d.bkdel,1);D.pil=0;simpan();digambar=null;isian();segarkan()}});
+  else if(d.bkdel!==undefined&&!sibuk&&confirm((window.T?T('Hapus kejadian ini?'):'Hapus kejadian ini?'))){D.e.splice(+d.bkdel,1);D.pil=0;simpan();$('bkdata').dispatchEvent(new Event('change',{bubbles:true}));digambar=null;isian();segarkan()}});
  new MutationObserver(nanti).observe(o,{childList:true});[c.closest('section'),c].forEach(x=>new MutationObserver(nanti).observe(x,{attributes:true,attributeFilter:['class']}));isian();nanti()})();
 })();
