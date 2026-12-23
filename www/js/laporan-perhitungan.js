@@ -199,7 +199,7 @@ function rcWalk(card,title){const items=[];let head='';
   vis(c)}};
  vis(card);return items}
 async function rcIR(){await rpSiap();const IR=[],F=(v,d=2)=>isFinite(v)?f(v,d):'-',das=(PG.pl&&PG.pl.das)||'DAS';let nt=0,nf=0,sid=0,chap='';const ct={},cf={},tn=()=>{ct[chap]=(ct[chap]||0)+1;return chap?chap+'.'+ct[chap]:String(ct[chap])},fn=()=>{cf[chap]=(cf[chap]||0)+1;return chap?chap+'.'+cf[chap]:String(cf[chap])};
- const TB=(cap,T,src,note)=>{if(!T||!T.rows||!T.rows.length)return;nt++;const lab=T.nonum?'':tn();cap=String(cap).replace(/^Tabel \d+[.:]\s*/,'');IR.push({t:'tbl',cap:T.nonum?cap:'Tabel '+lab+': '+cap,nolist:!!T.nonum,head:T.head,rows:T.rows,sub:T.sub,src:src||'Hasil perhitungan'});if(T.cut)IR.push({t:'note',k:'nt',x:`Tabel dipotong: ditampilkan 150 dari ${T.cut} baris. Data lengkap tersedia dalam berkas Excel hasil perhitungan.`});return lab};
+ const TB=(cap,T,src,note)=>{if(!T||!T.rows||!T.rows.length)return;nt++;const lab=T.nonum?'':tn();cap=String(cap).replace(/^Tabel \d+[.:]\s*/,'');IR.push({t:'tbl',cap:T.nonum?cap:'Tabel '+lab+': '+cap,nolist:!!T.nonum,head:T.head,rows:T.rows,sub:T.sub,src:src||'Hasil perhitungan'});if(T.cut)IR.push({t:'note',k:'nt',x:`Tabel dipotong: ditampilkan 150 dari ${T.cut} baris.`});return lab};
  const IM=async(cap,el,leg)=>{let im=null;try{im=await rpSvg(el,2,leg)}catch(_){}if(!im)return;nf++;IR.push({t:'img',cap:'Gambar '+fn()+': '+rcCapFix(rcDeApp(rcClean(cap))),...im})};
  IR.NR=window.HidroNarasi?HidroNarasi.siap():null; // narasi AI (narasi.js); null = kalimat pola
  // sampul dan ringkasan

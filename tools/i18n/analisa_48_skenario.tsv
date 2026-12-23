@@ -70,7 +70,6 @@ Pe (mm)	Pe (mm)	Pe（mm）	Pe（mm）
 Qp (m³/s)	Qp (m³/s)	Qp（m³/s）	Qp（m³/s）
 Volume (juta m³)	Volume (million m³)	洪量（百万 m³）	流出量（百万 m³）
 Tampilkan semua (# baris)	Show all (# rows)	显示全部（# 行）	すべて表示（# 行）
-Unduh CSV semua skenario	Download CSV of all scenarios	下载全部情景 CSV	全シナリオの CSV をダウンロード
 Sub-DAS: CN per sub-DAS sesuai AMC, hidrograf tiap sub-DAS ditelusuri Muskingum lalu dijumlahkan (seperti tab #).	Sub-basins: CN of each sub-basin per AMC, each sub-basin hydrograph routed with Muskingum and then summed (as in tab #).	子流域：各子流域 CN 按 AMC 取值，各子流域过程线经 Muskingum 演算后叠加（同第 # 步）。	小流域：各小流域の CN を AMC に応じて用い、各ハイドログラフをマスキンガムで追跡して合計（タブ # と同じ）。
 DAS utuh: satu CN rata-rata tertimbang luas dan satu HSS untuk seluruh DAS.	Lumped catchment: one area-weighted average CN and one unit hydrograph for the whole catchment.	整体流域：全流域采用一个面积加权平均 CN 和一条单位线。	流域全体：面積加重平均の CN 1 つと単位図 1 つを流域全体に用います。
 HSS Gama I hanya dihitung sebagai DAS utuh.	The Gama I unit hydrograph is computed for the lumped catchment only.	Gama I 单位线仅按整体流域计算。	Gama I 単位図は流域全体としてのみ計算します。

@@ -1,5 +1,5 @@
 // Uji alat grafik dan tabel (Des 2026): tombol Skala log/linier, Salin gambar, Salin data, PNG di setiap grafik,
-// Salin data dan CSV di setiap tabel, kotak centang pilih kurva. Angka hasil tidak boleh berubah.
+// Salin data di setiap tabel, kotak centang pilih kurva. Angka hasil tidak boleh berubah.
 // Siapkan: python3 -m http.server 8790 -d www   lalu: node tools/uji/uji_alat_grafik.js
 const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const U='http://127.0.0.1:8790/index.html';
@@ -89,8 +89,7 @@ const TABS=[0,4,6,1,2,11,8,9,10,7,3,5];
  await pg.evaluate(()=>navigator.clipboard.writeText(''));await klik(pg,'#ujitb [data-cha=td]');
  const tt=await pg.evaluate(()=>navigator.clipboard.readText());
  cek('tabel tersalin: '+tsel.rows+' baris, kolom dipisah tab',tt.split('\r\n').length===tsel.rows&&tt.split('\r\n')[0].startsWith(tsel.h)&&tt.includes('\t'),tt.slice(0,120));
- const [d2]=await Promise.all([pg.waitForEvent('download',{timeout:15000}),pg.click('#ujitb [data-cha=csv]')]);
- const cs=fs.readFileSync(await d2.path(),'utf8');cek('CSV diunduh (pemisah ; untuk Excel Indonesia)',/\.csv$/.test(d2.suggestedFilename())&&cs.includes(';')&&cs.split('\r\n').length===tsel.rows);
+ cek('tidak ada tombol unduh CSV di tabel mana pun',await pg.evaluate(()=>!document.querySelector('[data-cha=csv]')&&document.querySelectorAll('.chtt [data-cha=td]').length>5));
 
  console.log('7. Laporan tidak memuat teks tombol');
  const rw=await pg.evaluate(()=>{const card=document.getElementById('fqbox');return JSON.stringify(rcWalk(card,'x').filter(i=>i.t!=='img'&&i.t!=='tbl'))});

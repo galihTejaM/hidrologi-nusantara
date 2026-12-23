@@ -1,6 +1,6 @@
 // ===== Alat grafik dan tabel (Des 2026) =====
 // Setiap grafik di bab analisa mendapat baris tombol kecil: Skala log/linier (bila cocok), Salin gambar,
-// Salin data (TSV, langsung tempel ke Excel) dan PNG. Setiap tabel hasil: Salin data dan CSV.
+// Salin data (TSV, langsung tempel ke Excel) dan PNG. Setiap tabel hasil: Salin data.
 // - Gambar dibuat dengan rpSvg (sama dengan gambar laporan), selalu tema terang, legenda ikut.
 // - Data grafik diambil dari angka asli (CHO di inti-dasar.js), hanya kurva yang sedang dicentang.
 // - Angka ditulis dengan pemisah desimal bahasa aplikasi tanpa pemisah ribuan, agar Excel membacanya sebagai angka.
@@ -83,15 +83,13 @@ function selTeks(c){const sel=c.querySelector('select'),inp=c.querySelector('inp
  k.querySelectorAll('input').forEach(i=>i.replaceWith(i.type==='checkbox'||i.type==='radio'?(i.checked?'✓':''):i.value));
  k.querySelectorAll('button,svg,script,style,.chtb').forEach(x=>x.remove());k.querySelectorAll('br').forEach(b=>b.replaceWith(' '));return bersih(k.textContent)}
 function dataTabel(t){const out=[];[...t.rows].forEach(r=>{const row=[];[...r.cells].forEach(c=>{row.push(selTeks(c));for(let j=1;j<(c.colSpan||1);j++)row.push('')});if(row.some(x=>x!==''))out.push(row)});return out}
-function csv(rows){const sep=DEC===','?';':',',q=s=>{s=bersih(s);return /["\n;,]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};return '\ufeff'+rows.map(r=>r.map(q).join(sep)).join('\r\n')}
 
 function pasangTabel(sc){const t=sc.querySelector(':scope>table')||sc.querySelector('table');if(!t||t.rows.length<2)return;
  let tb=sc.previousElementSibling;if(tb&&tb.classList.contains('chtb'))return;
  tb=document.createElement('div');tb.className='chtb chtt notr';tb.setAttribute('role','toolbar');tb.setAttribute('aria-label',T('Alat tabel'));
- tb.innerHTML=tombol('td','dat',T('Salin data'),T('Data'))+tombol('csv','dl',T('Unduh CSV'),'CSV');sc.before(tb)}
+ tb.innerHTML=tombol('td','dat',T('Salin data'),T('Data'));sc.before(tb)}
 async function aksiTabel(a,tb){const sc=tb.nextElementSibling,t=sc&&sc.querySelector('table');if(!t)return;const d=dataTabel(t);if(!d.length)return;
- if(a==='td'){const ok=await salinTeks(tsv(d));toast(ok?T('Data disalin ({n} baris). Tempel di Excel.',{n:d.length-1}):T('Gagal menyalin. Coba lagi.'));return}
- if(a==='csv'){await HidroSimpan.save({filename:namaBerkas(tb,'csv'),data:new Blob([csv(d)],{type:'text/csv'})});if(!HidroSimpan.native)toast(T('CSV diunduh.'))}}
+ if(a==='td'){const ok=await salinTeks(tsv(d));toast(ok?T('Data disalin ({n} baris). Tempel di Excel.',{n:d.length-1}):T('Gagal menyalin. Coba lagi.'));return}}
 
 // ---------- pemasangan ----------
 const AKAR=()=>document.querySelector('main')||document.body;
@@ -109,5 +107,5 @@ let tm=0;const jadwal=()=>{clearTimeout(tm);tm=setTimeout(run,80)};
 new MutationObserver(jadwal).observe(AKAR(),{childList:true,subtree:true});
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='cdfs')jadwal()});
 setTimeout(run,600);
-window.HidroAlatGrafik={run,dataGrafik,dataTabel,tsv,csv};
+window.HidroAlatGrafik={run,dataGrafik,dataTabel,tsv};
 })();

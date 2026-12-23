@@ -7,7 +7,7 @@ const dekat=(a,b,t=0.05)=>Math.abs(a-b)<=t,HP={viewport:{width:360,height:780},i
 // data-i bagian → [nomor tab, judul kartu]
 const SUSUN={11:[6,['Kepekaan parameter','Skenario otomatis','Banjir kejadian nyata','Dua pasangan metode','HSS Gama I','Metode hujan efektif','Metode Rasional dan rumus lama','Hasil program lain','Pengaruh tahun tertentu','Selang kepercayaan','Uji statistik lanjutan','Hujan rencana per titik']],
  8:[7,['Kalibrasi','Frekuensi debit tercatat','Saran HSS']],9:[8,['Penelusuran banjir waduk','Banjir desain dan tinggi jagaan','Keruntuhan bendungan']],
- 10:[9,['Evapotranspirasi','Debit andalan','Perkiraan musim']],3:[11,['Naskah artikel','Laporan perhitungan','Excel dan CSV','Isian HEC-HMS']]},TAB=[11,8,9,10,3];
+ 10:[9,['Evapotranspirasi','Debit andalan','Perkiraan musim']],3:[11,['Naskah artikel','Laporan perhitungan','Excel berumus','Isian HEC-HMS']]},TAB=[11,8,9,10,3];
 // kartu lama yang kini menjadi lipatan: [id, bagian, kartu induk]
 const LIPAT=[['snbox','p11','kppbox'],['rsbox','p11','rsgbox'],['snibox','p11','rsgbox'],['ksbox','p11','ujlbox'],['mlebox','p11','ujlbox'],['stlbox','p11','ujlbox']];
 (async()=>{const br=await chromium.launch(),err=[];
