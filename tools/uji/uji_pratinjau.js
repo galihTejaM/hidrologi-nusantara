@@ -19,7 +19,7 @@ async function keTab3(pg){await pg.evaluate(()=>{tab(3);const c=document.getElem
   cek('tabel Pettitt dan SNHT',J.cap.some(x=>/Pettitt dan SNHT/.test(x)));
   cek('tabel dan rumus Lilliefors/AIC tidak ada lagi (subtab dihapus)',!J.lfRow&&!/AIC = 2k/.test(J.txt),J.lfRow);
   cek('pasangan 2 Green-Ampt: rumus + tabel',/f = K·\(1 \+ ψ·Δθ \/ F\)/.test(J.txt)&&J.cap.some(x=>/pasangan 2 \(Green-Ampt/.test(x)));
-  cek('alasan beda antar-HSS sesuai angkanya (Way Apu: Nakayasu tercepat, bukan tertinggi)',/Waktu puncak HSS dari yang terpendek adalah Nakayasu/.test(J.txt)&&/tidak mengikuti urutan waktu puncak/.test(J.txt)&&!/terutama disebabkan oleh waktu puncak/.test(J.txt));
+  cek('alasan beda antar-HSS sesuai angkanya (Way Apu: Nakayasu tercepat, bukan tertinggi)',/Waktu puncak HSS dari yang terpendek adalah Nakayasu/.test(J.txt)&&/lebih pendek tidak selalu menghasilkan/.test(J.txt)&&!/terutama disebabkan oleh waktu puncak/.test(J.txt));
   const EN=await pg.evaluate(async()=>{const I=await rpBuild();return{t:I.find(b=>b.t==='meta').titleEn,a:I.find(b=>b.t==='abs').en,it:'ITB-'+LAST.itV}});
   cek('judul dan abstract Inggris: tanpa "DAS … Watershed" ganda, nama ITB lengkap',/of the Way Apu Watershed/.test(EN.t)&&/in the Way Apu watershed/.test(EN.a)&&EN.a.includes('Snyder, '+EN.it+', and Nakayasu'),JSON.stringify(EN));
   const SB=await pg.evaluate(async()=>{const m=DA.mod,r=DA.rep;DA.rep=true;DA.mod='nreca';const I=await rpBuild();DA.mod='mock';const K=await rpBuild();DA.mod=m;DA.rep=r;const t=x=>x.filter(b=>b.t==='p').map(b=>b.x).join(' ');
