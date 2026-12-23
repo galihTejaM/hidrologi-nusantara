@@ -27,19 +27,8 @@ jobs:
               except urllib.error.HTTPError as e: k,b,u=e.code,e.read(),e.geturl()
               except Exception as e: print('##',nama,type(e).__name__,str(e)[:200]);return b''
               x=b[:n].decode('utf8','replace').replace(t,'***');print('##',nama,k,round(time.time()-t0,2),'dtk',len(b),'B',u.split('?')[0][:120]);print(x);return b
-          B={'Authorization':'Bearer '+t};G='https://api.giovanni.earthdata.nasa.gov/'
-          def ts(data,tm): return G+'timeseries?'+urllib.parse.urlencode({'data':data,'location':'[-3.45,126.65]','time':tm})
-          M=ts('M2T1NXSLV_5_12_4_T2M','2020-01-01T00:00:00/2020-01-02T00:00:00');I=ts('GPM_3IMERGHH_07_precipitation','2012-07-27T00:00:00/2012-07-28T00:00:00')
-          ambil('MERRA2 Bearer',M,B);ambil('MERRA2 authorizationtoken',M,{'authorizationtoken':t});ambil('IMERG authorizationtoken',I,{'authorizationtoken':t});ambil('IMERG tanpa token',I)
-          s=ambil('signin Bearer',G+'signin',B,60).decode('utf8','replace').strip().strip('"')
-          if 20<len(s)<4000 and '<' not in s and '{' not in s: ambil('IMERG token signin',I,{'authorizationtoken':s});ambil('MERRA2 token signin',M,{'authorizationtoken':s})
-          c=json.loads(ambil('CMR',"https://cmr.earthdata.nasa.gov/search/granules.json?short_name=GPM_3IMERGHH&version=07&temporal=2012-07-27T00:00:00Z,2012-07-27T00:20:00Z&page_size=1",{},0) or '{}')
-          for g in c.get('feed',{}).get('entry',[]):
-              print(g['title'],g.get('collection_concept_id'))
-              for l in g['links']:
-                  if 'href' in l: print('  ',l.get('rel','')[-12:],l['href'][:220])
-              for l in [x['href'] for x in g['links'] if 'opendap' in x.get('href','')][:1]:
-                  ambil('OPeNDAP dmr',l+'.dmr',B,300)
-                  ce=urllib.parse.quote('/Grid/precipitation[0:1:0][3065:1:3068][863:1:867]',safe='/:')
-                  ambil('OPeNDAP csv',l+'.dap.csv?dap4.ce='+ce,B)
+          B={'Authorization':'Bearer '+t}
+          F='https://data.gesdisc.earthdata.nasa.gov/data/GPM_L3/GPM_3IMERGHH.07/2012/209/3B-HHR.MS.MRG.3IMERG.20120727-S000000-E002959.0000.V07B.HDF5'
+          ambil('data dmrpp',F+'.dmrpp',B,900);ambil('data xml',F+'.xml',B,900)
+          ambil('Giovanni Bearer',"https://api.giovanni.earthdata.nasa.gov/timeseries?data=GPM_3IMERGHH_07_precipitation&location=%5B-3.45,126.65%5D&time=2012-07-27T00:00:00/2012-07-28T00:00:00",B)
           P
