@@ -7,7 +7,7 @@
 'use strict';
 const P=HidroNarasiPeriksa,JUDUL=Object.fromEntries(P.BAB),URUT=P.BAB.map(b=>b[0]);
 const $i=id=>document.getElementById(id);
-let D=null,LAMA=null,sibuk=false,kabarTeks='',galat=false,henti=null; // D = {v,bab,tolak,model,penyedia,sig,pakai}
+let D=null,LAMA=null,sibuk=false,kabarTeks='',galat=false,henti=null,maju=null; // D = {v,bab,tolak,model,penyedia,sig,pakai}
 
 // ---------- fakta: angka hasil analisa, format Indonesia tetap (laporan selalu berbahasa Indonesia) ----------
 const NF={},n=(v,d=0)=>(NF[d]||(NF[d]=new Intl.NumberFormat('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d}))).format(+v);
@@ -98,14 +98,16 @@ async function minta(X,saatTeks){const A=window.HidroAsisten,C=window.HidroCloud
  finally{clearTimeout(t);henti=null}}
 
 async function jalan(){if(sibuk)return;if(kosong()){kabar('Impor data hujan dulu di tab 1.',1);return}
- sibuk=true;kabar('AI sedang membaca ringkasan hasil…');gambar();
- try{const X=fakta(),tahap=t=>{const b=X.bab.filter(k=>new RegExp('^\\s*#+\\s*'+k,'mi').test(t)).length;if(b)kabar(`AI sedang menulis bab ${b} dari ${X.bab.length}…`)};
+ sibuk=true;maju={p:null,t0:Date.now()};kabar('AI sedang membaca ringkasan hasil…');gambar();const jam=setInterval(putar,1000),s0=$i('nrpr');
+ // tombol "Tulis ulang" ada di bawah draf: bawa kemajuan ke layar
+ if(s0){const r=s0.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-130)s0.scrollIntoView({block:'center'})}
+ try{const X=fakta(),tahap=t=>{const m=P.kemajuan(t,X.bab);maju.p=m.ke?m.persen:null;kabar(m.ke?`AI sedang menulis bab ${m.ke} dari ${X.bab.length}…`:'AI sedang membaca ringkasan hasil…');putar()};
   const sig=sidik(X),J=await minta(X,tahap),H=P.susun(J.teks,X.bab,pemeriksa(X));
   if(!Object.keys(H.bab).length)throw new Error('Tulisan AI tidak lolos pemeriksaan. Coba lagi, atau pakai kalimat yang ada.');
   if(sidik(fakta())!==sig)throw new Error('Hasil analisa berubah saat AI menulis. Susun sekali lagi.');
   LAMA=D;D={v:1,bab:H.bab,tolak:H.tolak.slice(0,20).map(x=>({bab:x.bab,kal:x.kal.slice(0,400),sebab:x.sebab.slice(0,4)})),model:J.model,penyedia:J.penyedia,sig,pakai:1};simpan();kabar('')}
  catch(e){kabar(e.message,1)}
- finally{sibuk=false;gambar();const d=$i('nrdraf');if(d&&D&&!galat)d.open=true}}
+ finally{clearInterval(jam);sibuk=false;maju=null;gambar();const d=$i('nrdraf');if(d&&D&&!galat)d.open=true}}
 
 // ---------- simpan ----------
 function simpan(){const h=$i('nrdata');if(h){h.value=D?JSON.stringify(D):'';h.dispatchEvent(new Event('input',{bubbles:true}))}RC.dirty=true}
@@ -119,10 +121,14 @@ const SEBAB={angka:'angka di luar hasil',rujukan:'rujukan di luar daftar pustaka
 const sebab=a=>a.map(([k,v])=>`<span>${SEBAB[k]||SEBAB.angka}</span>${k==='terpotong'?'':`: <b class="notr">${esc(v)}</b>`}`).join('; ');
 function tandai(k,X){const e=document.querySelector(`#nrbox .nrt[name="nr-${k}"]`),w=e&&e.parentElement.querySelector('.nrw');if(!w)return;const m=new Map(P.tinjau(D.bab[k],pemeriksa(X)).map(x=>[x.join('|'),x])),a=[...m.values()].slice(0,5);
  w.hidden=!a.length;w.innerHTML=a.length?`<span>Periksa lagi:</span> ${sebab(a)}`:''}
+// belum ada tulisan: waktu tunggu (m:dd) dan garis berjalan; sesudahnya persentase bab yang sudah ditulis
+function putar(){const b=$i('nrpr');if(!b||!maju)return;const p=maju.p,d=Math.floor((Date.now()-maju.t0)/1000),g=b.querySelector('.nrbar');
+ b.querySelector('.nrpc').textContent=p==null?`${Math.floor(d/60)}:${String(d%60).padStart(2,'0')}`:p+'%';g.classList.toggle('nrtg',p==null);g.firstChild.style.width=p==null?'':p+'%';
+ if(p==null)g.removeAttribute('aria-valuenow');else g.setAttribute('aria-valuenow',p)}
 function kabar(t,g){kabarTeks=t;galat=!!g;const s=$i('nrst');if(s){s.textContent=t;s.className='sm mt'+(g?' nrg':'')}}
 const TOMBOL=(k,t,p)=>`<button type="button" class="btn${p?' pri':''}" data-nr="${k}"${sibuk?' disabled':''}>${t}</button>`;
 function isiBox(){const nB=D?Object.keys(D.bab).length:0;
- return `<div class="nrh">${D?'':TOMBOL('susun','Susun narasi dengan AI')}</div><div class="sm mt${galat?' nrg':''}" id="nrst" aria-live="polite">${esc(kabarTeks)}</div>
+ return `<div class="nrh">${D?'':TOMBOL('susun','Susun narasi dengan AI')}</div><div id="nrpr"${sibuk?' class="nrjl"':''}>${sibuk?'<i class="nrsp" aria-hidden="true"></i>':''}<div class="sm mt${galat?' nrg':''}" id="nrst" aria-live="polite">${esc(kabarTeks)}</div>${sibuk?'<b class="nrpc notr"></b><div class="nrbar nrtg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Kemajuan penulisan AI"><i></i></div>':''}</div>
  ${D?`<div id="nrbasi"></div><label class="ck mt"><input type="checkbox" class="nrpakai"${D.pakai===0?'':' checked'}> <span>Pakai narasi AI di naskah artikel dan laporan</span></label>
  ${lip('nrdraf','Draf narasi AI',`<p class="sm">Baca dan ubah seperlunya; AI bisa keliru menafsirkan hasil.</p>${URUT.filter(k=>D.bab[k]!=null).map(k=>`<div class="fld nrf"><label>${JUDUL[k]}</label><textarea class="nrt notr" aria-label="${JUDUL[k]}" name="nr-${k}" rows="7">${esc(D.bab[k])}</textarea><div class="w nrw" hidden></div></div>`).join('')}
  ${D.tolak.length?`<details class="nrc nrtol"><summary>Kalimat yang ditolak: ${D.tolak.length}</summary><div><ul>${D.tolak.map(x=>`<li><span class="notr">${esc(x.kal)}</span><br><small>${sebab(x.sebab)}</small></li>`).join('')}</ul></div></details>`:''}
@@ -130,7 +136,7 @@ function isiBox(){const nB=D?Object.keys(D.bab).length:0;
  :'<div class="sm">Yang dikirim ke AI hanya ringkasan angka hasil, tanpa nama Pekerjaan, nama DAS, dan data harian.</div>'}`}
 // tab 11 digambar ulang tiap hasil berubah (renderExp), jadi kotak ini bagian dari rpCard() dan isinya diambil dari D
 function kartu(){setTimeout(segar,0);return `<div id="nrbox"><input type="hidden" id="nrdata" value="${esc(D?JSON.stringify(D):'')}"><div id="nrisi">${isiBox()}</div></div>`}
-function gambar(){const b=$i('nrisi');if(!b)return;isiUlang(b,isiBox());segar()}
+function gambar(){const b=$i('nrisi');if(!b)return;isiUlang(b,isiBox());putar();segar()}
 // status terhadap hasil terbaru: dijalankan saat tab 11 dibuka
 function segar(){const X=D&&!kosong()?coba(fakta):null,basi=!!(D&&(!X||sidik(X)!==D.sig)),b=$i('nrbasi');
  if(b)b.innerHTML=basi?`<div class="w mt"><span>Hasil analisa berubah sejak draf ini disusun, jadi draf tidak dipakai di laporan.</span><div class="nrh mt">${TOMBOL('susun','Susun ulang')}${X?TOMBOL('tetap','Tetap pakai draf ini'):''}</div></div>`:'';
@@ -144,7 +150,11 @@ document.addEventListener('input',e=>{const t=e.target;if(!t.classList||!t.class
 document.addEventListener('change',e=>{const t=e.target;if(t.classList&&t.classList.contains('nrpakai')&&D){D.pakai=t.checked?1:0;simpan();segar()}
  else if(t.id==='nrdata'){D=baca(t.value);LAMA=null;gambar()}});
 (function(){const st=document.createElement('style');st.textContent=`#nrbox{margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)}.nrh{display:flex;gap:8px;flex-wrap:wrap}.nrh .btn{min-height:44px}
-#nrst:empty,#nrlap:empty{display:none}.nrg{color:var(--err)}.nrf{margin-top:10px}.nrf textarea{width:100%;box-sizing:border-box;font:inherit;line-height:1.5;padding:9px 12px;resize:vertical}.nrw{margin-top:6px}.nrtol li{margin-bottom:8px}#nrbox .ck{min-height:44px;display:flex;align-items:center;gap:8px}`;document.head.appendChild(st);
+#nrst:empty,#nrlap:empty{display:none}.nrg{color:var(--err)}.nrf{margin-top:10px}.nrf textarea{width:100%;box-sizing:border-box;font:inherit;line-height:1.5;padding:9px 12px;resize:vertical}.nrw{margin-top:6px}.nrtol li{margin-bottom:8px}#nrbox .ck{min-height:44px;display:flex;align-items:center;gap:8px}
+.nrjl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:12px 0}.nrjl #nrst{flex:1;min-width:0;margin:0;color:var(--tx)}.nrpc{font-variant-numeric:tabular-nums}
+.nrsp{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--bd);border-top-color:var(--c1);animation:hsp 1s linear infinite}
+.nrbar{flex:0 0 100%;height:8px;border-radius:4px;background:var(--bd);overflow:hidden}.nrbar i{display:block;height:100%;width:0;border-radius:4px;background:var(--c1);transition:width .4s}.nrtg i{width:30%;animation:nrjln 1.6s ease-in-out infinite alternate}
+@keyframes nrjln{to{margin-left:70%}}@media (prefers-reduced-motion:reduce){.nrsp{animation-duration:2.4s}.nrtg i{animation:none}}`;document.head.appendChild(st);
  const st0=$i('rpst');if(st0&&!$i('nrbox'))st0.insertAdjacentHTML('afterend',kartu());
  const p3=$i('p3');let buka=!p3.classList.contains('hid');new MutationObserver(()=>{const b=!p3.classList.contains('hid');if(b&&!buka)segar();buka=b}).observe(p3,{attributes:true,attributeFilter:['class']})})();
 window.HidroNarasi={siap,fakta,segar,kartu};

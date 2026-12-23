@@ -72,6 +72,10 @@ const tinjau=(teks,o)=>String(teks||'').split(/\n+/).flatMap(pecah).flatMap(kal=
 const teksFakta=F=>F.map(x=>x.k?`{${x.k}} = ${x.v}${x.u?(x.u==='%'?'%':' '+x.u):''} : ${x.l}`:`- ${x.l}${x.v!=null&&x.v!==''?': '+x.v:''}`).join('\n');
 function sidik(s){let h=5381;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)}
 
-const API={BAB,sitasi,baku,angka,pecah,periksa,isi,bagi,susun,tinjau,teksFakta,sidik};
+// kemajuan tulisan yang masih mengalir: bab ke berapa dan persen; bab yang sedang ditulis dinilai dari panjangnya (±700 huruf per bab)
+function kemajuan(teks,bab){const p=String(teks||'').split(/^\s*#+\s*/m).slice(1).filter(x=>bab.some(k=>x.toLowerCase().startsWith(k))),n=Math.min(p.length,bab.length);
+ return{ke:n,persen:n?Math.min(99,Math.round(100*(n-1+Math.min(.95,p[p.length-1].length/700))/bab.length)):0}}
+
+const API={BAB,kemajuan,sitasi,baku,angka,pecah,periksa,isi,bagi,susun,tinjau,teksFakta,sidik};
 if(typeof module!=='undefined'&&module.exports)module.exports=API;else akar.HidroNarasiPeriksa=API;
 })(typeof window!=='undefined'?window:globalThis);
