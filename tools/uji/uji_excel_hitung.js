@@ -51,6 +51,13 @@ const VARIAN=[['contoh Way Apu',{}],['Log Pearson III, SCS lengkung, Alexeyev',{
  cek(`semua kala ulang (${KU.T.join(', ')}) × 4 HSS sama dengan aplikasi; Qp T 2 SCS ${KU.qp.toFixed(1)}`,KU.n===12&&KU.T[11]==='PMF'&&KU.awal<1e-5&&Math.abs(KU.qp-518.9)<.05,KU);
  cek('kecepatan sungai, CN sub-DAS, dan aliran dasar diubah di Excel: debit sama dengan aplikasi',KU.ubah<1e-5&&KU.geser>.01,KU);
  cek('Muskingum-Cunge dan DAS utuh lolos uji; sesudahnya hasil kembali seperti semula',KU.mc[0]&&KU.utuh[0]&&!KU.utuh[3]&&Math.abs(KU.mc[2]-518.9)>1&&Math.abs(KU.lama-518.9)<.05,KU);
+ // data yang condong ke kiri (Cs < 0): Log Normal 3 parameter tidak berlaku, ekspor harus tetap jalan. Hujan harian contoh diskalakan per tahun agar maksimumnya sesuai bentuk yang diuji
+ const CS=await pg.evaluate(async s=>{const asal=GPMALL,rentang=YR.slice(),tunggu=t=>new Promise(r=>setTimeout(r,t)),o=[],mk={};asal.forEach(x=>x.pts.forEach(([t,v])=>{const y=new Date(t).getUTCFullYear();if(v>(mk[y]||0))mk[y]=v}));
+  const urut=i=>((i*7)%27+.5)/27;for(const[nm,f]of[['condong kiri',i=>60+90*(1-Math.pow(urut(i),3))],['satu tahun sangat rendah',i=>i===3?15:100+40*urut(i)],['hujan kecil, debit T 1,01 nol',i=>20*Math.exp(3*urut(i)**2)]]){
+   GPMALL=asal.map(x=>Object.assign({},x,{pts:x.pts.map(([t,v])=>{const y=new Date(t).getUTCFullYear();return[t,v*f(y-1998)/mk[y]]})}));YR=[0,1];setYR(...rentang);const e=document.getElementById('iM');e.value='gumbel';e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));await tunggu(2500);
+   const u=await HidroExcel.ujiExcel(HidroExcel.build(ExcelJS,HidroExcel.data()));o.push([nm,+HM.skew(R.am).toFixed(2),u.lolos,u.galat.slice(0,3),Math.min(...qAll(LAST).map(q=>q.S))])}
+  GPMALL=asal;YR=[0,1];setYR(...rentang);const e=document.getElementById('iM');e.value=s.iM;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));await tunggu(2500);return{o,qp:LAST.mS}},semula);
+ cek(`data condong kiri dan debit nol tetap lolos (Cs ${CS.o.map(x=>x[1]).join('; ')})`,CS.o.every(x=>x[2])&&CS.o[0][1]<0&&CS.o[1][1]<0&&CS.o[2][4]===0&&Math.abs(CS.qp-518.9)<.05,CS);
  // rumus sengaja dirusak: berkas harus ditahan
  await pg.evaluate(s=>{for(const[k,v]of Object.entries(s)){const e=document.getElementById(k);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}},semula);await sleep(1200);
  for(const[nm,sel,rusak,pola]of[['rumus salah',['HSS','G9'],'F9*kN_SCS*1.1',/Ringkasan!B\d+: /],['nama tidak dikenal',['Frekuensi','E40'],'Nama_Hilang*2',/Frekuensi!E40: #NAME\?/]]){

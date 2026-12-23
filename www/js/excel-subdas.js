@@ -117,7 +117,7 @@ function isi(c,D){const M=D.sd;if(!M)return null;const{wb,set,head,title,sec,col
     const lo=Math.max(0,x-nh+1),pz=E0(j)+nh-1;
     set(wl,c0+zl,`=SUMPRODUCT('${w.nm}'!$${a}$${t0+lo}:$${b}$${t0+x},'Pe kala ulang'!$${eA}$${pz-(x-lo)}:$${eZ}$${pz})+IF(Qb_metode="Recession",Qb_dasar*Qb_k^($A${zl}/24),Qb_dasar)`,{nf:'0.00'});
     set(wb0,c0+zb,`=IF($A${zb}<'Q sebelum ambang'!${c0}$8,'Q sebelum ambang'!${c0}${zl},MAX('Q sebelum ambang'!${c0}${zl},'Q sebelum ambang'!${c0}$7*Qb_k^(($A${zb}-'Q sebelum ambang'!${c0}$8)/24)))`,{nf:'0.00'})}});
-  set(wb0,'R'+z,`=MAX(ABS(F${z}/N${z}-1),ABS(G${z}/O${z}-1),ABS(H${z}/P${z}-1),ABS(I${z}/Q${z}-1))`,{b:1,nf:'0.00%'})});
+  set(wb0,'R'+z,'=MAX('+[['F','N'],['G','O'],['H','P'],['I','Q']].map(([a,b])=>`ABS(${a}${z}-${b}${z})/MAX(${b}${z},0.000001)`).join(',')+')',{b:1,nf:'0.00%'})});
  set(wb0,'A'+(TB+1),(M.mc?'Muskingum-Cunge: K dan X berubah menurut debit, jadi hanya kala ulang terpilih yang berumus; kala ulang lain angka dari aplikasi. ':'')+'Hujan PMF = PMP Hershfield × ARF dari aplikasi. ARF tiap kala ulang dari aplikasi.',{mu:1});
  NM(wb0,`A6:A${TB}`,'Banjir_T');NM(wb0,`F6:I${TB}`,'Banjir_Qp');NM(wb0,`J6:M${TB}`,'Banjir_jam');
  // warna kala ulang: terang ke gelap menurut besar banjir; PMF digambar sendiri karena skalanya jauh berbeda
