@@ -53,7 +53,7 @@ function fakta(){const F=[],bab=['pendahuluan'],pus=new Set(['huff19','sni2415',
  if(typeof DA!=='undefined'&&DA.rep)coba(()=>{const M=daMock();if(!M.length)return;bab.push('andalan');R_(DA.mod==='nreca'?'sni6738':'mock','sni6738');
   K('Model neraca air',DA.mod==='nreca'?'NRECA':'F.J. Mock');K('Data iklim','perlu dicocokkan dengan stasiun klimatologi terdekat');A('keandalan','tingkat keandalan debit andalan (terlampaui dari waktu)',DA.q,0,'%');
   const q=BLN.map((_,i)=>daPct(M.filter(r=>r.mo===i).map(r=>r.Q),DA.q/100)),j=q.indexOf(Math.min(...q));A('andalan_terkecil',`debit andalan bulan terkecil, yaitu bulan ${BLN[j]}`,q[j],2,'m³/s')});
- bab.push('kesimpulan');
+ bab.push('kesimpulan','abstrak','abstract');
  // butir daftar cek hanya konteks untuk AI; tidak ikut sidik karena bergantung pada kala ulang yang sedang ditampilkan
  const cek=coba(()=>window.HidroDaftarCek?HidroDaftarCek.butir().filter(b=>b.s==='periksa'||b.s==='salah').map(b=>b.t):[])||[];
  return{F,bab:URUT.filter(k=>bab.includes(k)),pus:[...pus].filter(k=>RPREF[k]),cek}}
@@ -72,7 +72,7 @@ function siap(){if(!D||D.pakai===0||!Object.values(D.bab).some(t=>t.trim())||kos
  const par=k=>String(D.bab[k]||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
  URUT.forEach(k=>par(k).forEach(t=>sit(t,(a,m)=>{a.forEach(x=>pakai.add(x));return m})));
  const nilai=k=>{const x=X.F.find(y=>y.k===k);return x?x.v:null};
- return{jurnal:k=>par(k).map(t=>sit(t,a=>a.map(x=>'⟦'+x+'⟧').join('')).replace(/m³\/s/g,'m³/dt')),laporan:par,rujukan:[...pakai],model:D.model,
+ return{jurnal:k=>par(k).map(t=>sit(t,a=>a.map(x=>'⟦'+x+'⟧').join('')).replace(/m³\/s/g,k==='abstract'?'m³/s':'m³/dt')),laporan:par,rujukan:[...pakai],model:D.model,
   // kesimpulan AI dianggap lengkap bila memuat distribusi, hujan 100 tahun, PMP, debit 100 tahun keempat HSS, dan PMF
   lengkap:(()=>{const t=par('kesimpulan').join(' ');return['distribusi','hujan_100','pmp',...HSS.flatMap(([k])=>['q100_'+nama(k),'pmf_'+nama(k)])].every(k=>{const v=nilai(k);return v==null||t.includes(v)})})(),
   pernyataan:`Kalimat pendahuluan, pembahasan, dan kesimpulan disusun dengan bantuan AI (${String(D.model).replace(/ · .*/,'')}); semua angka berasal dari hasil perhitungan, bukan dari AI.`}}
@@ -121,7 +121,7 @@ function baca(s){try{const o=JSON.parse(s||'null');if(!o||typeof o!=='object'||!
 // ---------- tampilan ----------
 const SEBAB={angka:'angka di luar hasil',rujukan:'rujukan di luar daftar pustaka',tempat:'nama tempat tidak dikenal',penanda:'penanda tidak dikenal',terpotong:'kalimat terpotong'};
 const sebab=a=>a.map(([k,v])=>`<span>${SEBAB[k]||SEBAB.angka}</span>${k==='terpotong'?'':`: <b class="notr">${esc(v)}</b>`}`).join('; ');
-function tandai(k,X){const e=document.querySelector(`#nrbox .nrt[name="nr-${k}"]`),w=e&&e.parentElement.querySelector('.nrw');if(!w)return;const m=new Map(P.tinjau(D.bab[k],pemeriksa(X)).map(x=>[x.join('|'),x])),a=[...m.values()].slice(0,5);
+function tandai(k,X){const e=document.querySelector(`#nrbox .nrt[name="nr-${k}"]`),w=e&&e.parentElement.querySelector('.nrw');if(!w)return;const m=new Map(P.tinjau(D.bab[k],{...pemeriksa(X),en:k==='abstract'}).map(x=>[x.join('|'),x])),a=[...m.values()].slice(0,5);
  w.hidden=!a.length;w.innerHTML=a.length?`<span>Periksa lagi:</span> ${sebab(a)}`:''}
 // belum ada tulisan: waktu tunggu (m:dd) dan garis berjalan; sesudahnya persentase bab yang sudah ditulis
 function putar(){const b=$i('nrpr');if(!b||!maju)return;const p=maju.p,d=Math.floor((Date.now()-maju.t0)/1000),g=b.querySelector('.nrbar');

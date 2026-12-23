@@ -5,7 +5,7 @@
 (function(akar){
 'use strict';
 const BAB=[['pendahuluan','Pendahuluan'],['koreksi','Koreksi bias data GPM'],['wilayah','DAS dan hujan wilayah'],['hujan','Hujan rencana'],['banjir','Hidrograf banjir'],
- ['kalibrasi','Kalibrasi'],['andalan','Debit andalan'],['kesimpulan','Kesimpulan']];
+ ['kalibrasi','Kalibrasi'],['andalan','Debit andalan'],['kesimpulan','Kesimpulan'],['abstrak','Abstrak'],['abstract','Abstract (bahasa Inggris)']]; // abstrak ditulis terakhir: merangkum bab lain
 const re=s=>String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const rapi=s=>String(s).replace(/\s+/g,' ').trim();
 
@@ -20,8 +20,13 @@ function sitasi(ref){const m=String(ref||'').match(/^([\s\S]*?)\s*\((\d{4}[a-z]?
 // 1.031,2 (Indonesia) dan 201.3 (Inggris) → nilai baku; dibandingkan persis, tanpa pembulatan
 function baku(s){s=String(s).replace(/[.,]+$/,'');if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(',','.');const v=Number(s);return isFinite(v)?String(v):s}
 const ANGKA=/\d[\d.,]*/g;
+// tukar titik dan koma angka: 1.567,8 ⇄ 1,567.8 (abstract berbahasa Inggris)
+const tukar=s=>String(s).replace(/\d(?:[\d.,]*\d)?/g,x=>x.replace(/[.,]/g,c=>c==='.'?',':'.'));
+const namaEn=d=>String(d||'').replace(/^DAS\s+/i,'');
 const angka=s=>(String(s).match(ANGKA)||[]).map(baku);
 const KATA=/\b(?:belas|puluh|ratus|ribu|juta|miliar)(?:an)?\b|\bse(?:puluh|belas|ratus|ribu|juta|paruh|tengah|pertiga|perempat)\b|\b(?:dua|tiga|empat|lima|enam|tujuh|delapan|sembilan) kali\b|\bkali lipat\b|\bdua pertiga\b|\bpersen\b/i;
+const KATA_EN=/\b(?:hundreds?|thousands?|millions?|billions?|dozens?|twice|thrice|half|halves|doubled?|tripled?|percent|two-thirds|one-third|(?:two|three|four|five|six|seven|eight|nine|ten) times)\b/i;
+const TEMPAT_EN=/\b(?!The\b|This\b|Main\b)[A-Z][a-z]+ (?:Regency|District|Province|City|Village|Island|Islands|River|Reservoir|Dam|Mountain)\b/;
 const TEMPAT=/\b(?:Kabupaten|Kecamatan|Provinsi|Kota|Desa|Pulau|Kepulauan|Sungai|Waduk|Bendungan|Gunung)\s+[A-Z][a-z]+/;
 const daftarAngka=(fakta)=>{const s=new Set();fakta.forEach(x=>angka((x.l||'')+' '+(x.v||'')).forEach(n=>s.add(n)));return s};
 
@@ -31,23 +36,25 @@ function pecah(p){return rapi(p).split(/(?<=[.!?]["”)\]]?)\s+(?=[A-ZÀ-Þ{“"
 // o = {fakta, pustaka, das}; kalimat boleh memuat sitasi "(Chow dkk., 1988)" dari daftar pustaka aplikasi
 function periksa(kal,o){const A=[],boleh=o._a||(o._a=daftarAngka(o.fakta));let s=String(kal);
  if(o.das)s=s.replace(new RegExp(re(o.das),'g'),' ');
+ if(o.en){if(namaEn(o.das))s=s.replace(new RegExp(re(namaEn(o.das)),'g'),' ');s=tukar(s)}
  Object.values(o.pustaka||{}).forEach(c=>{if(c)s=s.split(c).join(' ')});
  s=s.replace(/\bSNI \d+:\d{4}\b/g,m=>Object.values(o.pustakaPenuh||{}).some(r=>r.includes(m))?' ':m);
  const lain=s.match(/\(?[A-Z][\p{L}-]+(?: (?:dkk\.|dan [A-Z][\p{L}-]+|et al\.))?,? \(?(?:19|20)\d{2}[a-z]?\)/u);
  if(lain){A.push(['rujukan',lain[0]]);s=s.replace(lain[0],' ')}
  if(/https?:|www\.|\bdoi\b/i.test(s))A.push(['rujukan','tautan']);
  [...new Set((s.match(ANGKA)||[]).filter(n=>!boleh.has(baku(n))).map(n=>n.replace(/[.,]+$/,'')))].forEach(n=>A.push(['angka',n]));
- const k=s.match(KATA);if(k)A.push(['angka',k[0]]);
- const t=s.match(TEMPAT);if(t)A.push(['tempat',t[0]]);
+ const k=s.match(o.en?KATA_EN:KATA);if(k)A.push(['angka',k[0]]);
+ const t=s.match(o.en?TEMPAT_EN:TEMPAT);if(t)A.push(['tempat',t[0]]);
  const b=s.match(/\{[^}]*\}|\[\[[^\]]*\]\]/);if(b)A.push(['penanda',b[0]]);
  return A}
 
 // ---------- isi penanda ----------
 // {hujan_100} → "201,3 mm"; satuan yang ditulis lagi oleh AI sesudah penanda dibuang
 function isi(kal,o){const P=Object.fromEntries(o.fakta.filter(x=>x.k).map(x=>[x.k.toLowerCase(),x]));
- let s=kal.replace(/\{\s*([^{}]+?)\s*\}(?:\s*(mm|km²|km2|km|m³\/s|m3\/s|m³\/dt|m3\/dt|m\/m|jam|tahun|%)(?![\p{L}\d²³/]))?/gu,(m,k,u)=>{k=k.toLowerCase();if(k==='das')return (o.das||'DAS ini')+(u?' '+u:'');const x=P[k];if(!x)return '{'+k+'}';
+ let s=kal.replace(/\{\s*([^{}]+?)\s*\}(?:\s*(mm|km²|km2|km|m³\/s|m3\/s|m³\/dt|m3\/dt|m\/m|jam|tahun|hours?|years?|%)(?![\p{L}\d²³/]))?/gu,(m,k,u)=>{k=k.toLowerCase();if(k==='das'&&o.en)return (namaEn(o.das)?namaEn(o.das)+' watershed':'study watershed')+(u?' '+u:'');if(k==='das')return (o.das||'DAS ini')+(u?' '+u:'');const x=P[k];if(!x)return '{'+k+'}';
+  if(o.en){const w={jam:'hours',tahun:'years'}[x.u]||x.u;return tukar(x.v)+(w?(w==='%'?'%':' '+w):u?' '+u:'')}
   return x.v+(x.u?(x.u==='%'?'%':' '+x.u):u?' '+u:'')});
- s=s.replace(/\bDAS (?=DAS\b)/g,'').replace(/±\s*(?=±)/g,'');
+ s=s.replace(/\bDAS (?=DAS\b)/g,'').replace(/±\s*(?=±)/g,'').replace(/\b(watershed)(?: watershed\b)+/gi,'$1');
  // [[chow]] atau [[chow]][[wmo]] → (Chow dkk., 1988; WMO, 2009); kunci yang tidak dikenal dibiarkan agar ditolak periksa()
  return rapi(s.replace(/(?:\[\[[^\]]+\]\]\s*)+/g,m=>{const k=m.match(/\[\[([^\]]+)\]\]/g).flatMap(x=>x.slice(2,-2).split(/[,;]/)).map(x=>x.trim().toLowerCase());const j=k.find(x=>!(o.pustaka||{})[x]);
   return (j!=null?'[['+j+']]':'('+[...new Set(k)].map(x=>o.pustaka[x]).join('; ')+')')+' '}).replace(/\s+([.,;:])/g,'$1'))}
@@ -60,10 +67,11 @@ function bagi(teks,kunci){const o={};let k=null;String(teks||'').replace(/\r/g,'
  return o}
 // hasil: {bab:{kunci:'paragraf\n\nparagraf'}, tolak:[{bab,kal,sebab}]}
 function susun(teks,kunci,o){const B=bagi(teks,kunci),bab={},tolak=[];
- kunci.forEach(k=>{if(B[k]==null)return;const par=bersih(B[k]).split(/\n\s*\n|\n/).map(rapi).filter(Boolean).map(p=>pecah(p).map(kal=>isi(kal,o)).filter(kal=>{
+ kunci.forEach(k=>{if(B[k]==null)return;const ab=/^abstra/.test(k);if(ab){o={...o,en:k==='abstract'};B[k]=B[k].replace(/\s*\[\[[^\]]*\]\]/g,'')} // abstrak tanpa rujukan
+  const par=bersih(B[k]).split(/\n\s*\n|\n/).map(rapi).filter(Boolean).map(p=>pecah(p).map(kal=>isi(kal,o)).filter(kal=>{
    let A=periksa(kal,o);if(!A.length&&!/[.!?\]]["”)]?$/.test(kal))A=[['terpotong',kal.slice(-20)]];
    if(A.length){tolak.push({bab:k,kal,sebab:A});return false}return true}).join(' ')).filter(Boolean);
-  if(par.length)bab[k]=par.join('\n\n')});
+  if(par.length)bab[k]=par.join(ab?' ':'\n\n')});
  return{bab,tolak}}
 // periksa ulang tulisan yang sudah diubah pengguna: hanya ditandai, tidak dihapus
 const tinjau=(teks,o)=>String(teks||'').split(/\n+/).flatMap(pecah).flatMap(kal=>periksa(kal,o));

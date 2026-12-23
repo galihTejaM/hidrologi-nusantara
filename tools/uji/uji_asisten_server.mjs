@@ -256,9 +256,9 @@ cek("narasi: Gemini dulu, walau tanya jawab memakai HostLinku dulu", nn.akhir.se
 cek("narasi: hanya bab yang dikenal, sekali saja", (isiN.match(/^### /gm) || []).length === 2 && !/rahasia|__proto__/.test(isiN));
 cek("narasi: fakta dipotong dan tidak bisa menutup tanda datanya", isiN.length < 16000 && (isiN.match(/<\/fakta>/g) || []).length === 1);
 cek("narasi: aturan angka, rujukan, dan lokasi ada di server", /Jangan menulis angka lain/.test(sisN) && /\[\[kunci\]\]/.test(sisN) && /\{das\}/.test(sisN));
-cek("narasi: jatah jawaban lebih panjang", geminiBody.generationConfig.maxOutputTokens === 8000);
+cek("narasi: jatah jawaban lebih panjang", geminiBody.generationConfig.maxOutputTokens === 10000);
 geminiMode = "429"; nn = await nrs(envN(), ok, NB);
-cek("kuota Gemini habis -> DeepSeek", nn.akhir.penyedia === "hostlinku" && /cadangan \(Gemini 429\)/.test(nn.akhir.model) && nn.gabung === "Jawaban DeepSeek" && hlBody.max_tokens === 4000, JSON.stringify(nn.akhir));
+cek("kuota Gemini habis -> DeepSeek", nn.akhir.penyedia === "hostlinku" && /cadangan \(Gemini 429\)/.test(nn.akhir.model) && nn.gabung === "Jawaban DeepSeek" && hlBody.max_tokens === 5000, JSON.stringify(nn.akhir));
 hlPutus = true; nn = await nrs(envN(), ok, NB);
 cek("putus di tengah -> diulang dengan Gemma, potongan lama dibuang", nn.ev.some((x) => x.ulang) && nn.akhir.penyedia === "workers-ai" && nn.gabung === "Jawaban Gemma", JSON.stringify(nn.ev));
 hlPutus = false; geminiMode = "ok"; nn = await nrs(envN(), ok, { ...NB, sesudah: "gemini" });

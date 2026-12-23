@@ -20,6 +20,8 @@ console.log('1. Pemeriksa kalimat');
  cek('jawaban dibagi per bab; kalimat salah dan terpotong dibuang, sisanya utuh',H.bab.pendahuluan==='Kalimat pertama aman. Kalimat ketiga menurut Chow dkk. dipakai umum.\n\nParagraf kedua.'&&H.bab.kesimpulan==='Hujan 1.190,8 mm.'&&H.tolak.length===2,H);
  {const b=['pendahuluan','hujan','banjir','kesimpulan'],m=t=>{const x=P.kemajuan(t,b);return x.ke+':'+x.persen},t='### pendahuluan\n'+'a'.repeat(338)+'\n### hujan\n'+'b'.repeat(2000)+'\n### banjir\nx\n### kesimpulan\n'+'c'.repeat(3000);let lalu=0,naik=true;for(let i=0;i<=t.length;i+=7){const p=P.kemajuan(t.slice(0,i),b).persen;if(p<lalu)naik=false;lalu=p}
   cek('persentase: 0 sebelum menulis, naik terus, tidak menyentuh 100 sebelum selesai',m('')==='0:0'&&m('Baik, saya mulai')==='0:0'&&m('### pendahuluan\n'+'a'.repeat(338))==='1:13'&&naik&&lalu===99,[m(''),m('### pendahuluan\n'+'a'.repeat(338)),naik,lalu])}
+ {const e={...o,en:true},E=s=>P.periksa(P.isi(s,e),e);
+  cek('abstract Inggris: angka benar diterima, angka asing, kata bilangan, dan nama tempat ditolak',!E('Rainfall of {hujan_100} over {luas} gave 1,567 m³/s in the {das}.').length&&P.isi('{hujan_100}, {selisih}',e)==='1,190.8 mm, 10.4%'&&['It is 1,568 m³/s.','It is 1.567 m³/s.','It doubled.','It is in Buru Regency.','See (Smith, 2019).'].every(x=>E(x).length),[E('Rainfall of {hujan_100} over {luas} gave 1,567 m³/s in the {das}.')])}
  cek('sitasi dibentuk dari daftar pustaka',P.sitasi('Efron, B., & Tibshirani, R. J. (1993). *An*.')==='Efron dan Tibshirani, 1993'&&P.sitasi('Triatmodjo, B. (2008). *Hidrologi*.')==='Triatmodjo, 2008'&&P.sitasi('Soewarno. (1995). *H*.')==='Soewarno, 1995'&&P.sitasi('Chow, V. T., Maidment, D. R., & Mays, L. W. (1988). *A*.')==='Chow dkk., 1988')}
 
 const JAWAB=`### pendahuluan
@@ -36,6 +38,10 @@ Debit puncak kala ulang 100 tahun menurut HSS SCS sebesar {q100_scs} dan menurut
 Debit andalan terkecil sebesar {andalan_terkecil} perlu diperhatikan [[mock]].
 ### kesimpulan
 Distribusi {distribusi} memberi hujan {hujan_100} dan PMP {pmp}. Debitnya {q100_scs}, {q100_snyder}, {q100_itb}, dan {q100_nakayasu}. PMF sebesar {pmf_scs}, {pmf_snyder}, {pmf_itb}, dan {pmf_nakayasu}. Mutu analisis cukup untuk kajian awal (Susanto, 2019).
+### abstrak
+Banjir rencana {das} dihitung dari hujan satelit [[huff19]]. Hujan 100 tahun sebesar {hujan_100} dan debit puncaknya {q100_scs}.
+### abstract
+Design floods in the {das} were estimated from satellite rainfall over {n_tahun}. The 100-year design rainfall is {hujan_100} mm and the peak discharge is {q100_scs}. The runoff was twice the baseline. The area covers 77.7 km².
 `;
 const sse=(t,p='gemini')=>t.match(/[\s\S]{1,60}/g).map(x=>`data: ${JSON.stringify({t:x})}\n\n`).join('')+`data: ${JSON.stringify({selesai:true,model:p==='gemini'?'Gemini 3.8 Flash':'DeepSeek V4.1 Flash',penyedia:p})}\n\n`;
 (async()=>{const br=await chromium.launch(),err=[];
@@ -64,13 +70,15 @@ const sse=(t,p='gemini')=>t.match(/[\s\S]{1,60}/g).map(x=>`data: ${JSON.stringif
   cek('satu tombol AI di tab 11; tombol lama tidak ada',await pg.evaluate(()=>[...document.querySelectorAll('#p3 button')].filter(b=>/\bAI\b|Claude/.test(b.textContent)).length===1));
   await pg.susun();const q=pg.S.req[0],kirim=JSON.stringify(q.b),D=JSON.parse(await nilai(pg));
   const nama=await pg.evaluate(()=>[PG.pl&&PG.pl.das,...GSALL.map(s=>s.name),...Object.keys(GPMB||{})].filter(Boolean));
-  cek('dikirim ke /narasi dengan token; bab, fakta, dan pustaka saja',/\/narasi$/.test(q.url)&&q.h.authorization==='Bearer tok'&&Object.keys(q.b).sort().join()==='bab,fakta,pustaka'&&q.b.bab.join()==='pendahuluan,koreksi,wilayah,hujan,banjir,andalan,kesimpulan',Object.keys(q.b));
+  cek('dikirim ke /narasi dengan token; bab, fakta, dan pustaka saja',/\/narasi$/.test(q.url)&&q.h.authorization==='Bearer tok'&&Object.keys(q.b).sort().join()==='bab,fakta,pustaka'&&q.b.bab.join()==='pendahuluan,koreksi,wilayah,hujan,banjir,andalan,kesimpulan,abstrak,abstract',Object.keys(q.b));
   cek('nama DAS, stasiun, titik, dan koordinat tidak dikirim; muat batas server',!nama.some(n=>kirim.includes(n))&&!/Way Apu|Buru|°/.test(kirim)&&q.b.fakta.length<8000&&q.b.pustaka.length<5000,[nama.filter(n=>kirim.includes(n)),q.b.fakta.length,q.b.pustaka.length]);
   cek('Qp yang dikirim = angka kunci (519 dan 1.567 m³/s)',/\{q2_scs\} = 519 m³\/s/.test(q.b.fakta)&&/\{q100_scs\} = 1\.567 m³\/s/.test(q.b.fakta));
-  cek('kalimat dengan angka dan rujukan karangan ditolak, terlihat di draf',D.tolak.length===2&&/12\.345/.test(D.tolak[0].kal)&&/Susanto/.test(D.tolak[1].kal)&&!/12\.345|Susanto/.test(JSON.stringify(D.bab)),D.tolak);
+  cek('kalimat dengan angka dan rujukan karangan ditolak, terlihat di draf',D.tolak.length===4&&/twice/.test(D.tolak[2].kal)&&/77\.7/.test(D.tolak[3].kal)&&/12\.345/.test(D.tolak[0].kal)&&/Susanto/.test(D.tolak[1].kal)&&!/12\.345|Susanto/.test(JSON.stringify(D.bab)),D.tolak);
   if(OUT){await pg.evaluate(()=>document.getElementById('nrbox').scrollIntoView());await pg.screenshot({path:OUT+'/laptop.png'})}
   const a1=await laporan(pg);
   cek('naskah artikel: pendahuluan, pembahasan, dan pernyataan AI terisi; satuan m³/dt; rujukan bernomor',/dihitung dari hujan satelit pada 8 titik grid \[\d+\]/.test(a1.a)&&!/\[Ceritakan mengapa/.test(a1.a)&&/menurut HSS SCS sebesar 1\.567 m³\/dt/.test(a1.a)&&/Gemini 3\.8 Flash/.test(a1.ai)&&!/⟦|\{|\[\[/.test(a1.a),a1.ai);
+  const ab=await pg.evaluate(async()=>{const x=(await rpBuild()).find(b=>b.t==='abs');return[x.id,x.en]});
+  cek('abstrak Indonesia dan Inggris dari AI, tanpa rujukan, format angka sesuai bahasa',/^Banjir rencana DAS Way Apu dihitung dari hujan satelit\. Hujan 100 tahun sebesar 190,8 mm dan debit puncaknya 1\.567 m³\/dt\.$/.test(ab[0])&&/^Design floods in the Way Apu watershed were estimated from satellite rainfall over \d+ years\. The 100-year design rainfall is 190\.8 mm and the peak discharge is 1,567 m³\/s\.$/.test(ab[1]),ab);
   cek('kesimpulan AI yang lengkap menggantikan pola',/^Distribusi GEV-Max memberi hujan 190,8 mm/.test(a1.kes),a1.kes);
   cek('laporan: Pembahasan di 5 bagian, "kegiatan ini", rujukan masuk Lampiran A',a1.pb===5&&/Kegiatan ini memakai data tahun 1998/.test(a1.b)&&/Gupta/.test(a1.b)&&/semua angka berasal dari hasil perhitungan/.test(a1.b),a1.pb);
   cek('semua tabel dan Qp sama dengan sebelum memakai AI (518,9 dan 636,7)',a1.tab===a0.tab&&Math.abs(a1.q1-518.94)<.05&&Math.abs(a1.l1-636.74)<.05&&a1.q0===a1.q1,[a1.q1,a1.l1]);
