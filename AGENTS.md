@@ -55,6 +55,7 @@ android/             proyek Capacitor (kunci tanda tangan APK hanya di Secret KU
 assets/              sumber ikon dan splash (@capacitor/assets)
 cn-data/             ubin 1°×1° tutupan lahan (ESA WorldCover) + HSG (HYSOGs250m) untuk CN otomatis; hanya di Hosting, tidak masuk APK
 server/asisten-worker/  Cloudflare Worker perantara Asisten AI (kunci API hanya rahasia Worker)
+server/hujan-worker/    Cloudflare Worker perantara hujan GPM IMERG 30 menit (token NASA hanya rahasia Worker; pemasangan .github/workflows/hujan-worker.yml)
 tools/               uji dan pembangun:
   uji/               uji_*.js (120 uji Playwright/Node, lihat §3, §6), jalankan_uji.js (npm test), acuan/angka-kunci.json,
                      folder.js (folder kerja uji: UJI_TMP, bawaan /tmp), banding_hasil.js, lewati_pengenalan.js (prapemuat uji puppeteer lama)
@@ -97,7 +98,7 @@ giliran edit 5 menit) + `data/isi`, `berkas/*`, `pesan/*`; `undangan/{KODE}`; `p
 npm ci                                   # dependensi Capacitor
 npx http-server www -p 8790 -s           # server lokal (atau: python3 -m http.server 8790 -d www)
 node tools/uji/uji_<nama>.js             # satu uji (Playwright, butuh server di 8790)
-npm test                                 # pagar uji: 40 uji angka/rumus (wajib lulus)
+npm test                                 # pagar uji: 42 uji angka/rumus (wajib lulus)
 npm run audit:1                          # audit 4 tingkat: audit:1 Cepat … audit:4 Penuh (lihat di bawah)
 npm run audit:pasang                     # sekali per mesin: alat audit tambahan (axe-core, emulator Firebase) di luar repositori
 node tools/uji/uji_rumus_lanjut.js       # rumus vs acuan independen (334 cek)
@@ -108,7 +109,7 @@ npx -y firebase-tools@latest emulators:start --only firestore,auth --project dem
 npm run bangun:cek                       # kelengkapan komputer untuk build dan uji lokal
 npm run bangun:apk                       # APK release lokal tanpa GitHub Actions → bangun-lokal/ (lihat di bawah)
 ```
-- **Pagar uji `npm test`** (`tools/uji/jalankan_uji.js`): menyalakan server `www/` sendiri lalu menjalankan 40 uji angka dan rumus tanpa akun
+- **Pagar uji `npm test`** (`tools/uji/jalankan_uji.js`): menyalakan server `www/` sendiri lalu menjalankan 42 uji angka dan rumus tanpa akun
   dan internet (±7 menit); juga otomatis di GitHub Actions (`.github/workflows/uji.yml`) pada setiap push dan PR. Wajib lulus sebelum digabung.
   Satu uji saja: `npm test -- uji_angka_kunci`. `tools/uji/uji_angka_kunci.js` mencocokkan 58 besaran × 4 kondisi data contoh Way Apu dengan
   `tools/uji/acuan/angka-kunci.json` (toleransi relatif 1e-9); acuan hanya diperbarui (`--perbarui`) bila rumus sengaja diubah dengan persetujuan pengguna.
@@ -210,7 +211,9 @@ tabel + interpretasi, akhiri dengan kesimpulan kualitas analisa yang mengikuti h
 - Desktop ≥1100 px: `desktop.css`; jangan menambah kotak KPI besar di dalam kartu (pengguna menolak), pakai satu baris ringkasan di kepala tab (`indikator.js`, ≤3 butir). Nilai dari kartu lain cukup menyebut nomor kartunya, tanpa tombol lompat antar tab.
 - Tab 1–3 berisi 3, 3, dan 6 kartu. Tiap kartu: satu kalimat `.sub.kk`, lalu isian, lipatan `details.lip`, dan paling banyak tiga butir Rincian lewat `rinci(...)` (dijaga `uji_susunan_awal`). Tab 3: 3.1 batas dan sungai (tombol Kirim, `#rvdasar`), 3.2 CN, 3.3 Parameter DAS (tabel per sub-DAS, penelusuran, DAS utuh sebagai pembanding), 3.4 hujan wilayah, 3.5 bobot, 3.6 Ct/Cp; **jangan usulkan subtab lagi** (sudah dicoba dan dibatalkan pengguna).
 - Tab 4–5 berisi 7 dan 5 kartu (dijaga `uji_susunan_tab_4_5`). Rincian lama ada di lipatan kartunya (`lip(id,judul,isi)`, digambar ulang lewat `isiUlang` agar tidak menutup); `#out` = 5.3 `#hgbox` + 5.4 `#qabox`, `#hyout` di 5.1, `#tcout` di 5.2 (ditulis `tab5Isi`). HSS dipilih di bilah atas tab 5. Kartu pembanding ada di tab 6, keruntuhan di tab 8, isian HEC-HMS di tab 11 tetapi tetap dilaporkan di bagian hidrograf.
-- Tab 6, 7, 8, 9, 11 berisi 11/3/3/3/4 kartu (dijaga `uji_susunan_tab_6_11`). Isi lama yang digabung tetap memakai id semula di dalam lipatan: `#snbox` di `#kppbox`, `#rsbox` dan `#snibox` di `#rsgbox`, `#ksbox`/`#mlebox`/`#stlbox` di `#ujlbox`. Laporan 11.2 mencari kartu lewat id, bukan judul; nama dan kalimat formalnya di `RCK` (laporan-perhitungan.js).
+- Tab 6, 7, 8, 9, 11 berisi 12/3/3/3/4 kartu (dijaga `uji_susunan_tab_6_11`). Isi lama yang digabung tetap memakai id semula di dalam lipatan: `#snbox` di `#kppbox`, `#rsbox` dan `#snibox` di `#rsgbox`, `#ksbox`/`#mlebox`/`#stlbox` di `#ujlbox`. Laporan 11.2 mencari kartu lewat id, bukan judul; nama dan kalimat formalnya di `RCK` (laporan-perhitungan.js).
+- Proses yang perlu ditunggu (ambil data, hitungan panjang, AI) memakai satu bentuk kemajuan: ikon berputar, nama tahap, persen tebal di kanan, garis biru di bawahnya; persen dari pekerjaan yang benar-benar selesai, dan sebelum diketahui tampil waktu tunggu. Contoh: `narasi.js` (`.nrjl`) dan `banjir-kejadian-kartu.js` (`.bkmj`).
+- Kartu 6.3 Banjir kejadian nyata: mesin `banjir-kejadian.js` (tanpa DOM, memakai `kvPe` dan `sdRun` dengan `o.P`, jadi tidak ada rumus baru) dan `banjir-kejadian-kartu.js`. Kejadian dan hujannya tersimpan di `#bkdata`; waktu setempat disimpan sebagai tanggal + `z`, GPM memakai UTC. Hujan otomatis lewat `hujan-imerg.js` → `server/hujan-worker` (alamat di `hujan-config.js`; `alir` = kemajuan per titik, `segar` = lewati simpanan server untuk tombol Ambil ulang; kosong = hanya berkas). Batas Final/Late diatur di `wrangler.toml`, bukan di aplikasi. Kolom tanggal yang sama dipakai untuk mencari: rentang > 10 hari atau kosong = daftar hujan langka (`langka`, `kalaUlang` = letak di antara hujan rencana tab 4 tanpa interpolasi). Kelas `norc`: tidak masuk laporan. Dijaga `uji_banjir_kejadian` dan `uji_hujan_server.mjs`.
 - Tab 10 berisi 3 kartu (`plotHtml`, dijaga `uji_peta_cetak`). Lembar cetak disusun dalam mm A4 (`plGeom`); semua teksnya wajib lewat `hurufAman`, karena WebView Android memaksa font-size di bawah 8 menjadi 8 sehingga baris legenda bertumpuk. Teks lembar diterjemahkan (`plTr`) sebelum lebarnya diukur. Peta dasar gratis dan bayangan relief (Horn 1981) ada di `peta-dasar.js`, dipakai juga peta tab 3; citra Esri tidak dipakai untuk cetak.
 - Warna teks peringatan memakai `--warn`, galat `--err`, baik `--c3`; `--c2` hanya untuk garis dan bidang karena kontrasnya di bawah 4,5:1 sebagai teks. Contoh isian (placeholder) beberapa baris di TSV ditulis dengan `\n` dan `\t`. Teks di dalam SVG yang memuat nama data diterjemahkan lewat `plTr`. Dijaga `uji_kontras_label`.
 - Daftar cek analisa (`daftar-cek.js`, dijaga `uji_daftar_cek`): butir ditambah lewat `add(status, judul, hasil, kunci kartu di K, id bagian, nama bagian, langkah)`. Kunci `K` = awal judul kartu, jadi mengganti nama kartu harus ikut mengubah `K`. Patokan tanpa rujukan baku = `info`, bukan `periksa`. `butir()` hanya membaca hasil dan tidak boleh memicu hitungan; bentuk `s`, `t`, `v` dipakai Excel dan kedua laporan.

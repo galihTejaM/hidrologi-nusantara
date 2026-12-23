@@ -41,8 +41,10 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-23q',items:[
+ baru:[{id:'2026-12-23r',items:[
   {i:'lock',t:'Izin membuat pekerjaan baru',p:'Tombol + Pekerjaan baru dibuka oleh admin; ketuk Chat admin untuk meminta izin. Pekerjaan lama tetap bisa dibuka.'}]},
+  {id:'2026-12-23q',items:[
+  {i:'wave',t:'Banjir kejadian nyata',p:'Hidrograf dari hujan yang benar-benar terjadi, diambil otomatis dari GPM IMERG, di tab 6.'}]},
   {id:'2026-12-23p',items:[
   {i:'doc',t:'Narasi laporan dengan AI',p:'Satu tombol di tab 11 menyusun draf abstrak, pendahuluan, pembahasan, dan kesimpulan; angkanya tetap dari hasil hitungan.'}]},
   {id:'2026-12-23o',items:[
