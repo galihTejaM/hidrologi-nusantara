@@ -28,7 +28,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  console.log('2. Uji metode hujan wilayah');
  await buka(6);
  const h0=await pg.evaluate(()=>{const b=document.getElementById('hwbox'),h=[...document.querySelectorAll('#p6 h2')].map(x=>(x.querySelector('.stn')||{}).textContent+' '+(x.dataset.k||''));return{ada:!!b,h}});
- cek('kartu 3.9 setelah Bobot dan hujan wilayah (3.8)',h0.ada&&h0.h.some(x=>/^3\.9 Uji metode hujan wilayah/.test(x))&&h0.h.some(x=>/^3\.8 Bobot dan hujan wilayah/.test(x)),h0.h);
+ cek('uji metode hujan wilayah ada di lipatan kartu Hujan wilayah (3.4)',h0.ada&&await pg.evaluate(()=>document.getElementById('hwbox').closest('.card').querySelector('h2 .stn').textContent==='3.4'),h0.h);
  await pg.evaluate(()=>{const s=document.getElementById('pgm');s.value='aritmetik';s.dispatchEvent(new Event('change',{bubbles:true}))});await sleep(1500);
  await pg.evaluate(()=>document.querySelector('[data-hwuji]').click());await sleep(3500);
  const h1=await pg.evaluate(()=>{const U=HidroHW.get();return{U:U&&{pilih:U.pilih,cov:U.covMin,A:U.A.map(r=>r.m),B:U.B.map(r=>[r.m,r.sc]),ref:U.A[0]},btn:(document.querySelector('[data-hwpakai]')||{}).dataset,meth:PG.method}});
@@ -72,7 +72,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  const E=await buat('en');await E.buka(3);await sleep(700);
  const en=await E.pg.evaluate(()=>{const b=document.getElementById('dcbox');return b?b.innerText:''});
  cek('Daftar cek dalam bahasa Inggris',/Analysis checklist/.test(en)&&/Length of the annual maximum rainfall record/.test(en)&&!/Panjang data|belum dipakai|Lihat/.test(en),en.slice(0,300));
- await E.buka(6);await E.pg.evaluate(()=>{const b=document.getElementById('hwbox');if(b.classList.contains('min'))b.querySelector('h2').click();document.querySelector('[data-hwuji]').click()});await sleep(3500);
+ await E.buka(6);await E.pg.evaluate(()=>{const b=document.getElementById('hwbox');const k=b.closest('.card');if(k.classList.contains('min'))k.querySelector('h2').click();b.open=true;document.querySelector('[data-hwuji]').click()});await sleep(3500);
  const hen=await E.pg.evaluate(()=>document.getElementById('hwbox').innerText);
  cek('Uji metode hujan wilayah dalam bahasa Inggris',/Areal rainfall method test/.test(hen)&&/Leave-one-out test/.test(hen)&&!/tinggalkan|Alasan|cakupan/.test(hen),hen.slice(0,300));
  cek('tanpa galat halaman (EN)',E.err.length===0,E.err);

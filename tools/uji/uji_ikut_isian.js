@@ -78,7 +78,7 @@ const dekat=(a,b,t=0.05)=>Math.abs(a-b)<=t,HP={viewport:{width:360,height:780},i
   cek('ringkasan tab 5 menyebut debit Snyder yang dipakai',/Qp Snyder 516,2 m³\/s$/.test(kd),kd);
   await pg.evaluate(()=>HidroProyek.save());await pg.ulang();const c=await t();cek('dibuka lagi: pilihan HSS dan inflow waduk sama',c.p==='N'&&c.k===b.k&&c.rv===b.rv&&c.kabar==='',c);
   await pg.evaluate(async()=>{const p=await HidroProyek.get(HidroProyek.current().id);delete p.fields['#hssp'];Object.assign(p.fields,{'#sbh':'K','#snh':'S','#kphss':'S','#kvh':'S','#rvh':'N'});HidroProyek.current().fields=p.fields;await HidroProyek.put(p)});await pg.ulang();const d=await t();
-  cek('pekerjaan lama dengan HSS berbeda: inflow waduk tetap Snyder, bedanya ditampilkan',d.p==='S'&&d.k==='K,S,S,S,N'&&d.s===d.k&&d.rv===b.rv&&d.kabar==='rvbox,sbbox',d);
+  cek('pekerjaan lama dengan HSS berbeda: inflow waduk tetap Snyder, bedanya ditampilkan',d.p==='S'&&d.k==='K,S,S,S,N'&&d.s===d.k&&d.rv===b.rv&&d.kabar==='dasbox,rvbox',d);
   await pg.evaluate(()=>HidroProyek.save());await pg.ulang();const e=await t();cek('disimpan dan dibuka lagi: HSS lama tetap',e.k===d.k&&e.rv===d.rv&&e.kabar===d.kabar,e);
   await samakan(pg,'hss-rv');await samakan(pg,'hss-sb');await sleep(600);const g=await t();cek('Samakan: waduk dan sub-DAS memakai HSS kartu sumber',g.k==='S,S,S,S,S'&&g.rv===a.rv&&g.kabar==='',g)})();
 

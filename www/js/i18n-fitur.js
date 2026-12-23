@@ -1,5 +1,9 @@
 // Terjemahan: Setelan > Fitur yang tersedia (HidroFitur.modul di fitur.js). Kunci = teks Indonesia asli.
 (function(){if(!window.HidroI18n||!HidroI18n.add)return;HidroI18n.add({
+'Parameter DAS terisi sendiri':['Catchment parameters fill in automatically','流域参数自动填写','流域パラメータを自動入力'],
+'Impor batas DAS dan sungai (KML/KMZ); luas, panjang, dan kemiringan sungai langsung terisi dan tetap bisa Anda ubah.':['Import the catchment boundary and rivers (KML/KMZ); area, river length and slope are filled in at once and you can still change them.','导入流域边界和河流（KML/KMZ）；面积、河长和坡度立即填入，您仍可修改。','流域界と河川（KML/KMZ）を取り込むと、面積・河川長・勾配がすぐに入り、後から変更もできます。'],
+'Tab 1 sampai 3 lebih ringkas':['Tabs 1 to 3 are simpler','第 1 至 3 页更简洁','タブ 1〜3 をより簡潔に'],
+'Kartu lebih sedikit, satu kalimat per kartu, dan penjelasan lain ada di Rincian.':['Fewer cards, one sentence per card, and other explanations are under Details.','卡片更少，每张卡片一句话，其他说明在“详情”中。','カードを減らし、1 枚につき 1 文に。ほかの説明は「詳細」にあります。'],
 'Kepala halaman lebih ringkas':['Shorter page header','页首更简洁','ページ上部を簡潔に'],
 'Tiap tab dibuka dengan satu kalimat dan satu baris angka penting.':['Each tab opens with one sentence and one line of key figures.','每个标签页以一句说明和一行关键数字开头。','各タブは一文の説明と一行の主要数値から始まります。'],
 'Tombol Lanjut ada di akhir tab':['The Next button is at the end of the tab','“下一步”按钮位于标签页末尾','「次へ」ボタンはタブの最後に'],

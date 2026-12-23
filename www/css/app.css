@@ -753,3 +753,17 @@ details.fwr>div{margin-top:4px}
  .fcc>span{display:none}.fcc:not(:has(.frb)){display:none}.fcc{margin-top:2px}
  #fakhir{flex-direction:column-reverse}#fakhir .btn{width:100%;margin:0;text-align:center;justify-content:center}
 }
+/* ===== Kartu tab 1–3: satu kalimat (.kk), lipatan (.lip), Rincian (.rin) (Des 2026) ===== */
+main section .sub.kk,html.rapi main section .sub.kk{font-size:14px;line-height:1.5;color:var(--tx);margin:0 0 12px}
+main section h3{font-size:15px;margin:16px 0 6px}
+details.lip{margin-top:10px;border-top:1px solid var(--bd);padding-top:2px}
+details.lip>summary{cursor:pointer;font-weight:600;font-size:14.5px;color:var(--c1);min-height:44px;display:flex;align-items:center}
+details.lip>div{padding:2px 0 8px}
+details.rin{margin-top:10px}details.rin ul{margin:0;padding-left:18px}details.rin li{margin:4px 0;font-size:13px;line-height:1.55}
+.hubo{margin-top:12px}.hubo>summary{font-size:14px!important;min-height:44px;display:flex!important;align-items:center;flex-wrap:wrap;gap:0 8px}.hubo-n{font-weight:400;color:var(--mu)}
+.card.tunggu>h2{cursor:default}.card.tunggu>h2 .ccb{visibility:hidden}
+/* tabel sub-DAS di kartu Parameter DAS: A, L, S, dan CN muat di layar HP */
+.sbk{color:#b45309}
+#sbbox .sc.tcut{max-height:420px!important}
+@media (prefers-color-scheme:dark){.sbk{color:#ffc46b}}
+@media (max-width:760px){#sbbox td,#sbbox th{padding:6px 4px}#sbbox td input[type=number]{width:58px!important;padding:6px 5px;font-size:13px;min-height:40px}#sbbox td input[data-k=S]{width:72px!important}#sbbox td .sm{font-size:10.5px!important;white-space:normal!important;line-height:1.25}}

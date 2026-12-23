@@ -15,7 +15,7 @@ const andal=(Q,p)=>{const s=[...Q].sort((a,b)=>b-a),m=p*(s.length+1),i=Math.floo
     while(performance.now()-t0<15000&&(performance.now()-akhir<700||performance.now()-t0<min))await jeda(100);m.disconnect()};
    // isi kartu: teks tanpa tombol dan keterangan ringkas, ditambah nilai isian
    window.isi=(p,nm)=>{const b=rpCardEl(p,nm);if(!b)return null;const c=b.cloneNode(true);c.querySelectorAll('.leaflet-container,.cch,.stn,button').forEach(e=>e.remove());return c.textContent.replace(/\s+/g,' ')+'|'+[...b.querySelectorAll('input,select')].map(e=>e.type==='checkbox'?e.checked:e.value).join(',')};
-   window.KARTU=[[6,'Tabel bobot titik GPM'],[6,'Bobot dan hujan wilayah'],[7,'Plotting'],[10,'Evapotranspirasi'],[10,'Debit bulanan'],[1,'Uji kecocokan distribusi'],[1,'Faktor reduksi luas'],[1,'MLE untuk GEV']];
+   window.KARTU=[[6,'Bobot titik GPM'],[6,'Hujan wilayah'],[7,'Plotting'],[10,'Evapotranspirasi'],[10,'Debit bulanan'],[1,'Uji kecocokan distribusi'],[1,'Faktor reduksi luas'],[1,'MLE untuk GEV']];
    window.segar=async()=>{const a=KARTU.map(k=>isi(...k));refreshAll();pgRender();daRender();arfIkut();ujiIkut();await diam(900);const b=KARTU.map(k=>isi(...k));return KARTU.map((k,i)=>{if(a[i]===b[i]&&a[i])return'';const x=a[i]||'',y=b[i]||'';let j=0;while(j<x.length&&x[j]===y[j])j++;return k[1]+': '+x.slice(Math.max(0,j-40),j+40)+' → '+y.slice(Math.max(0,j-10),j+40)}).filter(Boolean)};
    window.tab9=()=>{const t=[...rpCardEl(10,'Debit bulanan').querySelectorAll('tr')].find(r=>/Debit andalan Q/.test(r.textContent));return{q80:t.lastElementChild.textContent,Q:daQ().map(r=>r.Q),sub:rpCardEl(10,'Debit bulanan').querySelector('.sub').textContent,A:LAST&&LAST.A}}},contoh);
   const pg=await c.newPage();pg.on('pageerror',e=>err.push(e.message));
@@ -34,10 +34,10 @@ const andal=(Q,p)=>{const s=[...Q].sort((a,b)=>b-a),m=p*(s.length+1),i=Math.floo
   await pg.context().close()})();
 
  const koreksi=(async()=>{const pg=await buka(true);await pg.siap(true);
-  const a=await pg.evaluate(async()=>{document.querySelector('#nv button[data-i="4"]').click();await jeda(900);await ubah({bcuse:true});return{t:isi(6,'Tabel bobot titik GPM'),d:tab9().sub,qp:LAST.mS,basi:await segar()}});
+  const a=await pg.evaluate(async()=>{document.querySelector('#nv button[data-i="4"]').click();await jeda(900);await ubah({bcuse:true});return{t:isi(6,'Bobot titik GPM'),d:tab9().sub,qp:LAST.mS,basi:await segar()}});
   cek('koreksi bias dipakai: tab 3, tab 9, dan peta memakai hujan terkoreksi',/GPM terkoreksi/.test(a.t)&&/terkoreksi/.test(a.d)&&!a.basi.length,[a.basi,a.d]);
-  const b=await pg.evaluate(async()=>{await ubah({bcuse:false});return{t:isi(6,'Tabel bobot titik GPM'),q:tab9().q80,qp:LAST.mS,basi:await segar()}});
-  cek('koreksi bias dilepas: semua kembali, Qp 518,9 m³/s',/GPM belum terkoreksi/.test(b.t)&&b.q==='1,65'&&Math.abs(b.qp-518.94)<.05&&!b.basi.length,b);await pg.context().close()})();
+  const b=await pg.evaluate(async()=>{await ubah({bcuse:false});return{t:isi(6,'Bobot titik GPM'),q:tab9().q80,qp:LAST.mS,basi:await segar()}});
+  cek('koreksi bias dilepas: semua kembali, Qp 518,9 m³/s',/belum terkoreksi/.test(b.t)&&b.q==='1,65'&&Math.abs(b.qp-518.94)<.05&&!b.basi.length,b);await pg.context().close()})();
 
  const distribusi=(async()=>{const pg=await buka(true);await pg.siap(true);
   const a=await pg.evaluate(async()=>{const d=()=>rpCardEl(1,'Uji kecocokan distribusi'),o={};d().querySelector('details').open=true;await ubah({mrM:'gumbel'});o.gum=d().querySelector('.gsel').textContent;o.buka=d().querySelector('details').open;o.cc=d().className;o.arf=isi(1,'Faktor reduksi luas');o.basi=await segar();
@@ -48,7 +48,7 @@ const andal=(Q,p)=>{const s=[...Q].sort((a,b)=>b-a),m=p*(s.length+1),i=Math.floo
 
  const batas=(async()=>{const pg=await buka(true,360);await pg.siap(true);
   const a=await pg.evaluate(async()=>{const s=()=>document.querySelector('.sdmod').textContent,o={a:s()};await ubah({iA:'430'});o.b=s();o.sd=!!LAST.sd;await ubah({iA:'451.26'});o.c=s();return o});
-  cek('3.3: luas DAS beda lebih dari 2% dari jumlah sub-DAS dijelaskan dengan kedua luasnya',/model sub-DAS/.test(a.a)&&!a.sd&&/430,00 km²/.test(a.b)&&/451,26 km²/.test(a.b)&&!/belum dibagi/.test(a.b)&&/model sub-DAS/.test(a.c)&&!/berbeda/.test(a.c),a);
+  cek('3.3: luas DAS beda lebih dari 2% dari jumlah sub-DAS dijelaskan dengan kedua luasnya',a.a===''&&!a.sd&&/430,00 km²/.test(a.b)&&/451,26 km²/.test(a.b)&&!/belum dibagi/.test(a.b)&&a.c==='',a);
   const t=await pg.evaluate(async()=>{const s=()=>document.querySelector('#iTd~small').textContent,o={a:s()};await ubah({iTd:'24'});o.q24=LAST.mS;o.s24=s();await ubah({iTd:'72'});o.q72=LAST.mS;o.s72=s();o.isian=$('#iTd').value;o.bilah=document.getElementById('qbi').textContent;document.querySelector('#nv button[data-i="2"]').click();await jeda(900);const c=$('#iTd').closest('.cc');if(c&&c.classList.contains('min'))c.querySelector('h2').click();await jeda(300);$('#iTd').scrollIntoView({block:'center'});await jeda(300);o.w=document.documentElement.scrollWidth;o.h=document.querySelector('#iTd~small').getBoundingClientRect().height;return o});
   await pg.screenshot({path:TMP+'/uji-segar-hp.png'});
   const u=await pg.evaluate(async()=>{const s=()=>document.querySelector('#iTd~small').textContent,o={};await ubah({iHy:'psa72'});o.tetap=s();await ubah({iHy:'td',iTd:'6'});o.akhir=s();o.q=LAST.mS;return o});

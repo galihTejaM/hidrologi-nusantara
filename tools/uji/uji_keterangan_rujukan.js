@@ -11,11 +11,11 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
   await pg.waitForFunction(()=>typeof LAST!=='undefined'&&LAST&&LAST.sd,null,{timeout:90000});await sleep(2500);return pg};
  const baca=pg=>pg.evaluate(()=>{const tx=e=>e?e.textContent.replace(/\s+/g,' '):'',kartu=j=>{const h=[...document.querySelectorAll('main section[id^=p] h2')].find(h=>(h.dataset.k||h.textContent.replace(/^\d+\.\d+\s*/,'')).startsWith(j));return h&&h.closest('.card')};
   const stn=j=>{const k=kartu(j),s=k&&k.querySelector('h2 .stn');return s?s.textContent:''};
-  return{no:{met:stn('Pemilihan metode'),sel:stn('Persentase luas sub-DAS'),kal:stn('Kalibrasi dan validasi'),lap:stn('Laporan hasil perhitungan'),das:stn('Parameter DAS untuk')},
+  return{no:{met:stn('Pemilihan metode'),sel:stn('Bobot titik GPM'),kal:stn('Kalibrasi dan validasi'),lap:stn('Laporan hasil perhitungan'),das:stn('Parameter DAS')},
    arf:tx(document.getElementById('arfbox')),a:document.getElementById('iA').value,ci:tx(document.querySelector('#cim').closest('.fld').querySelector('small')),rv:tx(document.querySelector('#rvh').closest('.fld').querySelector('small')),
    da:tx(document.querySelector('#darep').closest('label')),pgm:tx(document.querySelector('#pgm').closest('.fld').querySelector('small')),rc:tx(kartu('Laporan hasil perhitungan').querySelector('.sub')),
-   gama:tx(document.getElementById('gOut')),grid:tx(document.getElementById('p6')).split('persentase luas sub-DAS terhadap sel GPM').length-1,
-   sub:['Persentase luas sub-DAS','Tabel bobot','Bobot dan hujan wilayah'].map(j=>tx(kartu(j).querySelector('.sub'))),
+   gama:tx(document.getElementById('gOut')),
+   sub:['Bobot titik GPM','Hujan wilayah'].map(j=>tx(kartu(j).querySelector('.sub'))),rin:['bobot = luas irisan sub-DAS dengan sel GPM','bobot Wᵢ = Aᵢ ÷ A'].map(t=>tx(document.getElementById('p6')).split(t).length-1),
    tag:['Kepekaan hidrograf','Pembanding software','Skenario otomatis','Pembanding hujan efektif'].map(j=>[...kartu(j).querySelectorAll('.tgb')].map(e=>e.textContent).join()),
    ulang:['p2','p11'].map(i=>(tx(document.getElementById(i)).match(/(hasil utama|tab 5|angka aplikasi|banjir rencana) tidak berubah/gi)||[]).length),
    // rujukan "tab N" di luar tab yang ada
@@ -26,11 +26,11 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  cek('ARF: luas DAS tampil sesuai isian sejak dibuka, rujukan tab 3',a.arf.includes('luas DAS A = '+(+a.a).toFixed(2).replace('.',',')+' km² (tab 3)'),a.arf.match(/luas DAS A.{30}/));
  cek('pilihan distribusi dirujuk ke '+a.no.met+' (ARF dan selang kepercayaan)',a.no.met.startsWith('4.')&&a.arf.includes('mengikuti kartu Pemilihan metode hujan rencana.')&&a.ci==='Diisi di '+a.no.met,[a.ci,a.no]);
  cek('kalibrasi dirujuk ke tab 7, laporan ke tab 11, laporan lengkap mencakup tab 1–9',a.no.kal.startsWith('7.')&&/di tab 7\. Diisi di 5\.5$/.test(a.rv)&&a.no.lap.startsWith('11.')&&/\(tab 11\)/.test(a.da)&&/tab 1 sampai 9/.test(a.rc),[a.rv,a.da,a.no]);
- cek('Gama I merujuk kartu Parameter DAS untuk hidrograf',!/A, L, dan S diambil/.test(a.gama)||a.gama.includes('dari kartu Parameter DAS untuk hidrograf (tab 3)'),a.gama.slice(0,200));
- cek('cara sel grid hanya dijelaskan di '+a.no.sel,/ada di kartu Persentase luas sub-DAS terhadap sel GPM\.$/.test(a.pgm)&&/^Tiap sub-DAS dipotong/.test(a.sub[0])&&a.sub.slice(1).every(s=>/^Metode: sel grid\. /.test(s))&&a.grid<=2,[a.pgm,a.sub,a.grid]);
+ cek('Gama I merujuk kartu Parameter DAS',!/A, L, dan S diambil/.test(a.gama)||a.gama.includes('dari kartu Parameter DAS (tab 3)'),a.gama.slice(0,200));
+ cek('3.4 dan 3.5: satu kalimat di kartu, cara menghitung bobot hanya di Rincian',/^Titik GPM berupa grid teratur/.test(a.pgm)&&a.sub.every(t=>(t.match(/\./g)||[]).length===1)&&a.rin.every(n=>n===1),[a.pgm,a.sub,a.rin]);
  cek('empat kartu pembanding bertanda, kalimat berulang hilang',a.tag.every(t=>t==='Pembanding')&&a.ulang.every(n=>n===0),[a.tag,a.ulang]);
  cek('tidak ada rujukan ke tab yang tidak ada',a.tab.length===0,a.tab);
- const sisa=/Metode: sel|Tiap sub-DAS|Titik GPM berupa|Bawaan mengikuti|Distribusi mengikuti|Pembanding|Kala ulang dan pola|Sertakan hasil/;
+ const sisa=/Pilih cara|Bobot menunjukkan|Titik GPM berupa|Bawaan mengikuti|Distribusi mengikuti|Pembanding|Kala ulang dan pola|Sertakan hasil/;
  [['EN',en],['ZH',zh],['JA',ja]].forEach(([n,x])=>{const t=[x.pgm,x.ci,x.rv,x.da,...x.sub,...x.tag,x.arf];cek(n+': keterangan baru diterjemahkan',!t.some(s=>sisa.test(s)),t.filter(s=>sisa.test(s)).map(s=>s.match(sisa)[0]+' | '+s.slice(0,120)))});
  cek('HP 360 px: halaman tidak melebar; kontras tanda ≥ 4,5:1 terang dan gelap',[2,6,11].every(i=>hp[i][0]<=hp[i][1])&&hp.k.every(v=>v>=4.5),hp);
  cek('tanpa galat halaman',err.length===0,err);

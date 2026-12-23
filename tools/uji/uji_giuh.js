@@ -54,7 +54,7 @@ const verif=async(pg,email)=>{await pg.waitForSelector('[data-g="vcek"]',{timeou
  await pg.click('#bnav button:has-text("DAS")');// kartu dipasang ulang 60 ms sesudah tab DAS digambar ulang (menyusul impor DEM): tunggu gambar ulang selesai
  await sleep(2500);await pg.waitForSelector('#giuhbox table',{state:'attached',timeout:20000});
  const kt=await pg.$eval('#giuhbox',e=>e.textContent);
- cek('kartu GIUH ada di tab DAS, tepat setelah Parameter DAS untuk hidrograf (sesuai diagram alur)',await pg.evaluate(()=>{const g=document.getElementById('giuhbox');return !!g&&g.closest('#p6')&&g.previousElementSibling&&g.previousElementSibling.id==='dasbox'}),await pg.evaluate(()=>[...document.getElementById('p6').children].map(e=>e.id||e.className+':'+(e.querySelector('h2')||{}).textContent)));
+ cek('kartu GIUH ada di tab DAS, sebagai kartu pilihan terakhir (3.6)',await pg.evaluate(()=>{const g=document.getElementById('giuhbox');return !!g&&!!g.closest('#p6')&&g.querySelector('h2 .stn').textContent==='3.6'&&document.querySelector('#p6 .card:last-of-type')===g}),await pg.evaluate(()=>[...document.getElementById('p6').children].map(e=>e.id||e.className+':'+(e.querySelector('h2')||{}).textContent)));
  cek('kartu menyebut sumber DEM, jumlah ruas, dan Sub-DAS (ikut data impor)',/Luas tiap sungai dari DEM/.test(kt)&&/16 ruas sungai/.test(kt)&&/17 Sub-DAS/.test(kt),kt.slice(0,400));
  await pg.$eval('#giuhbox',e=>e.scrollIntoView());await sleep(300);await pg.screenshot({path:(require('./folder').TMP+'/pt/giuh_dem.png')});
  await dem(0.4);await sleep(500);
@@ -75,11 +75,11 @@ const verif=async(pg,email)=>{await pg.waitForSelector('[data-g="vcek"]',{timeou
  const v=await pg.evaluate(()=>[+document.getElementById('iCt').value,+document.getElementById('iCp').value]);const Rp=await pg.evaluate(p=>{const H=HidroGiuh.horton(rivNet());return [1,1.5,2.5].map(v=>HidroGiuh.hitung(H,v,p))},await pg.evaluate(()=>({A:+document.getElementById('iA').value,L:+document.getElementById('iL').value,Lc:+document.getElementById('iLc').value,F:+document.getElementById('iF').value,n:+document.getElementById('iN').value})));
  cek('tombol Pakai (sedang) mengisi Ct dan Cp',Math.abs(v[0]-+Rp[1].Ct.toFixed(2))<1e-9&&Math.abs(v[1]-+Rp[1].Cp.toFixed(2))<1e-9,{v,aw:ctAw,Rp});
  cek('hidrograf dihitung ulang dengan Ct baru (LAST.Ct)',await pg.evaluate(c=>typeof LAST!=='undefined'&&Math.abs(LAST.Ct-c)<1e-9,v[0]));
- cek('pesan konfirmasi Pakai tampil',/dipakai di Parameter DAS/.test(await pg.$eval('#giuhmsg',e=>e.textContent)));
+ cek('pesan konfirmasi Pakai tampil',/^Ct [\d.,]+ dan Cp [\d.,]+ dipakai di tab 5\.$/.test(await pg.$eval('#giuhmsg',e=>e.textContent)));
  await pg.evaluate(()=>{const a=document.getElementById('iA');a.value=(+a.value*1.2).toFixed(2);a.dispatchEvent(new Event('change',{bubbles:true}))});await sleep(400);
  cek('A di Parameter DAS diubah: kartu dihitung ulang dan memberi peringatan beda',/Parameter DAS berbeda dengan hasil peta/.test(await pg.$eval('#giuhbox',e=>e.textContent)));
  cek('tanpa galat JS',!pg.err.length,pg.err);
  console.log('3. English');const en=await buka('en');await en.click('#bnav button[data-tab="'+(await pg.$eval('#bnav button:has-text("DAS")',b=>b.dataset.tab))+'"]');await sleep(800);await en.waitForSelector('#giuhbox table',{timeout:5000,state:'attached'});await sleep(800);
- const tx=await en.evaluate(()=>[...document.querySelectorAll('#giuhbox')].map(e=>e.textContent).join(' '));const nbox=await en.evaluate(()=>document.querySelectorAll('#giuhbox').length);cek('kartu GIUH diterjemahkan (tanpa sisa kata Indonesia)',/GIUH from the river network/.test(tx)&&/How to read/.test(tx)&&!/(sungai|kecepatan|Cara membaca|Catatan|lambat|sedang|cepat|Luas|dipakai|Tombol|Pakai)/i.test(tx),{nbox,tx:tx.slice(0,600)});
+ const tx=await en.evaluate(()=>[...document.querySelectorAll('#giuhbox')].map(e=>e.textContent).join(' '));const nbox=await en.evaluate(()=>document.querySelectorAll('#giuhbox').length);cek('kartu GIUH diterjemahkan (tanpa sisa kata Indonesia)',/Ct and Cp without discharge data/.test(tx)&&/How to read/.test(tx)&&!/(sungai|kecepatan|Cara membaca|Catatan|lambat|sedang|cepat|Luas|dipakai|Tombol|Pakai)/i.test(tx),{nbox,tx:tx.slice(0,600)});
  await en.$eval('#giuhbox',e=>e.scrollIntoView());await sleep(300);await en.screenshot({path:(require('./folder').TMP+'/pt/giuh_kartu_en.png')});
  console.log(`${ok} lulus, ${gagal} gagal`);await br.close();process.exit(gagal?1:0)})();

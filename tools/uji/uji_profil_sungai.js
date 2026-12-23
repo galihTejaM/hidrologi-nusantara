@@ -24,7 +24,7 @@ let kos=null,ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',
  let pg=await buka();await tab(pg);const q0=await angka(pg),a=await baca(pg);
  cek('kartu Analisis DAS terpisah sudah tidak ada; bagian sungai di dalam 3.1',await pg.evaluate(()=>!!document.querySelector('#sdb #rivcard')&&![...document.querySelectorAll('#p6 h2')].some(h=>/Analisis DAS dari KMZ/.test(h.textContent))));
  cek('elevasi 96 m ditandai perkiraan',a.zo===96&&a.src==='kmz'&&/96 m \(perkiraan\)/.test(a.t),a);
- cek('urutan: batas otomatis → sungai utama → Keterangan',await pg.evaluate(()=>{const k=[...document.querySelectorAll('#sdb>*')],i=s=>k.findIndex(e=>e.matches(s));return i('.sddel')>=0&&i('.sddel')<i('#rivcard')&&i('#rivcard')<i('.sdket')}));
+ cek('urutan: batas otomatis → sungai utama → Rincian',await pg.evaluate(()=>{const k=[...document.querySelectorAll('#sdb>*')],i=s=>k.findIndex(e=>e.matches(s));return i('.sddel')>=0&&i('.sddel')<i('#rivcard')&&i('#rivcard')<i('.rin')}));
 
  console.log('2. Setelah batas otomatis dibuat');
  await tiru(pg);cek('pilihan bawaan: Garis halus',await pg.evaluate(()=>document.getElementById('rvdasar').value==='halus'));await mode(pg,'asli');const b=await baca(pg);
