@@ -1,0 +1,28 @@
+name: Coba ambil IMERG 30 menit
+# Sementara: menguji kode server hujan dengan layanan NASA yang asli. Dihapus sebelum digabung.
+on:
+  push:
+    paths: [".github/workflows/coba-imerg.yml"]
+permissions:
+  contents: read
+jobs:
+  coba:
+    runs-on: ubuntu-latest
+    env:
+      TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "MULAI UJI"
+          cat > /tmp/u.mjs <<'P'
+          import {urai} from "file:///home/runner/work/hidrologi-nusantara/hidrologi-nusantara/server/hujan-worker/src/index.js";
+          const D={"hari":"2024-07-04T00:00:00.000Z","titik":[[-3.45,126.65],[-3.45,126.75],[-3.55,126.65],[-3.55,126.75],[-3.55,126.85],[-3.6500000000000004,126.65],[-3.6500000000000004,126.75],[-3.6500000000000004,126.85]],"harian":[[0.39,103.97,5.75,2.935,36.4,173.105,69.2,16.225,8.99,0.015],[0.32,92.925,6.455,4.275,44.885,177.385,73.14,21.865,6.33,0.125],[0.49,98.125,3.475,4.765,64.11,185.825,69.06,32.49,20.985,0.115],[0.5,94.835,4.375,5.31,81.695,175.595,64.845,38.6,19.335,0.335],[1.445,83.99,5.89,6.73,88.905,168.9,50.135,35.55,14.15,2.87],[0.695,107.39,3.05,10.485,83.45,191.675,69.98,43.915,40.035,0.745],[0.565,99.4,4.26,11.575,116.47,166.675,62.99,40.36,35.65,2.6],[0.62,82.825,2.625,11.5,143.4,155.08,49.505,39.125,23.43,6.745]]};
+          const T=process.env.TOKEN.trim(),iso=t=>new Date(t).toISOString().slice(0,19);
+          const ambil=async(prod,[la,lo],a,n)=>{const u=new URL("https://api.giovanni.earthdata.nasa.gov/timeseries");u.searchParams.set("data",prod);u.searchParams.set("location",`[${+la.toFixed(4)},${+lo.toFixed(4)}]`);u.searchParams.set("time",`${iso(a)}/${iso(a+n*18e5-1000)}`);const t0=Date.now(),r=await fetch(u,{headers:{Authorization:"Bearer "+T}}),x=await r.text();return{st:r.status,dt:(Date.now()-t0)/1000,x,v:r.ok?urai(x,a,n):null}};
+          const a0=Date.parse(D.hari)-5*864e5,n=480,t0=Date.now();
+          const R=await Promise.all(D.titik.map(p=>ambil("GPM_3IMERGHH_07_precipitation",p,a0,n)));
+          console.log("Final 10 hari x",R.length,"titik:",(Date.now()-t0)/1000,"dtk; status",R.map(r=>r.st).join());
+          R.forEach((r,i)=>{if(!r.v){console.log(i,"kosong",r.x.slice(0,300));return}const h=[];for(let d=0;d<10;d++)h.push(+r.v.slice(d*48,d*48+48).reduce((s,x)=>s+(x||0)/2,0).toFixed(2));console.log("titik",i+1,"hilang",r.v.filter(x=>x===null).length,"baris",(r.x.match(/^\d{4}-/gm)||[]).length,"| 30 menit:",h.join(" "),"| harian:",D.harian[i].map(x=>x.toFixed(2)).join(" "))});
+          for(const p of ["GPM_3IMERGHHL_07_precipitation","GPM_3IMERGHHL_07_precipitationCal"]){const a=Date.UTC(2026,11,10),r=await ambil(p,D.titik[0],a,96);console.log("Late",p,r.st,r.dt,"dtk; terisi",r.v&&r.v.filter(x=>x!==null).length,"dari 96; jumlah",r.v&&(r.v.reduce((s,x)=>s+(x||0)/2,0)).toFixed(2),r.x.slice(0,420).split(T).join("***"))}
+          P
+          node /tmp/u.mjs
