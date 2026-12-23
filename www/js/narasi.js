@@ -45,7 +45,8 @@ function fakta(){const F=[],bab=['pendahuluan'],pus=new Set(['huff19','sni2415',
   // durasi kritis tidak dikirim: nilainya mengikuti kala ulang yang sedang ditampilkan, sehingga draf dianggap basi padahal hasil tetap
   K('Kehilangan air','metode SCS-CN');[['S','TpS'],['N','TpN'],['I','TpI'],['K','TpK']].forEach(([k,t])=>A('tp_'+nama(k),`waktu puncak HSS ${lab(k)}`,L[t],1,'jam'));
   Q.filter(q=>[2,25,100,1000,'PMF'].includes(q.T)).forEach(q=>HSS.forEach(([k])=>A((q.T==='PMF'?'pmf_':'q'+q.T+'_')+nama(k),q.T==='PMF'?`debit banjir maksimum boleh jadi (PMF) HSS ${lab(k)}`:`debit puncak kala ulang ${n(q.T)} tahun HSS ${lab(k)}`,q[k],q[k]<10?1:0,'m³/s')));
-  const s=Q.find(q=>q.T===100);if(s){const u=HSS.map(([k])=>[k,s[k]]).filter(x=>isFinite(x[1])).sort((a,b)=>b[1]-a[1]);if(u.length>1)K('Urutan debit puncak antar-HSS dari terbesar ke terkecil',u.map(x=>lab(x[0])).join(', '))}
+  const s=Q.find(q=>q.T===100);if(s){const u=HSS.map(([k])=>[k,s[k]]).filter(x=>isFinite(x[1])).sort((a,b)=>b[1]-a[1]);if(u.length>1){K('Urutan debit puncak antar-HSS dari terbesar ke terkecil',u.map(x=>lab(x[0])).join(', '));
+   const t=u.map(x=>L[{S:'TpS',N:'TpN',I:'TpI',K:'TpK'}[x[0]]]);if(t.every(isFinite))K('Penyebab beda debit antar-HSS',t.every((v,i)=>!i||v>=t[i-1])?'HSS dengan waktu puncak lebih pendek memberi debit puncak lebih tinggi':'BUKAN waktu puncak (HSS yang lebih cepat memuncak tidak memberi debit lebih tinggi); perbedaan juga dipengaruhi bentuk kurva masing-masing HSS')}}
   K('Perhitungan hidrograf',L.sd?'per sub-DAS, lalu ditelusuri ke titik tinjau dengan metode Muskingum':'DAS utuh')});
  const e1=acara(),kal=!!(e1&&!e1.err&&e1.Q&&L&&L.uhS);
  if(kal)coba(()=>{const m=kvEval(e1,KV.cn??L.CN,KV.kt).mq;if(!m)return;bab.push('kalibrasi');R_('nash','moriasi');A('nse','NSE kejadian kalibrasi (satu berarti sempurna)',m.nse,3);A('pbias','PBIAS kejadian kalibrasi',m.pb,1,'%');K('HSS yang dikalibrasi',KVN[KV.hss]);K('Parameter',KV.cn!=null?'hasil kalibrasi':'masih parameter awal')});
@@ -55,9 +56,9 @@ function fakta(){const F=[],bab=['pendahuluan'],pus=new Set(['huff19','sni2415',
   const q=BLN.map((_,i)=>daPct(M.filter(r=>r.mo===i).map(r=>r.Q),DA.q/100)),j=q.indexOf(Math.min(...q));A('andalan_terkecil',`debit andalan bulan terkecil, yaitu bulan ${BLN[j]}`,q[j],2,'m³/s')});
  bab.push('kesimpulan','abstrak','abstract');
  // butir daftar cek hanya konteks untuk AI; tidak ikut sidik karena bergantung pada kala ulang yang sedang ditampilkan
- const cek=coba(()=>window.HidroDaftarCek?HidroDaftarCek.butir().filter(b=>b.s==='periksa'||b.s==='salah').map(b=>b.t):[])||[];
+ const cek=coba(()=>window.HidroDaftarCek?HidroDaftarCek.butir().filter(b=>(b.s==='periksa'||b.s==='salah')&&!/^Statistik lanjutan/.test(b.t)).map(b=>b.t):[])||[];
  // hasil uji lanjutan ditulis lengkap agar tidak terlewat di pembahasan; tersedia bila sudah dihitung (jalan() menghitungnya dulu)
- coba(()=>{const U=window.HidroSL&&HidroSL.get(),mp=U&&!U.err&&HidroSL.IMAP[met],r=mp&&U.rows.find(x=>x.d===mp[0]&&x.e===mp[1]);if(r&&!r.ok)cek.unshift('distribusi terpilih TIDAK lolos uji lanjutan Anderson-Darling atau PPCC (kecocokan ekor sebaran), sehingga pilihan distribusi perlu ditinjau; wajib disebut di bab hujan, kesimpulan, dan abstrak')});
+ coba(()=>{const U=window.HidroSL&&HidroSL.get(),mp=U&&!U.err&&HidroSL.IMAP[met],r=mp&&U.rows.find(x=>x.d===mp[0]&&x.e===mp[1]);if(U&&!U.err&&U.mg&&U.mg.m)cek.push('uji pencilan bawah berganda (MGBT) menandai beberapa hujan maksimum tahunan yang rendah; datanya tetap dipakai');if(r&&!r.ok)cek.unshift('distribusi terpilih TIDAK lolos uji lanjutan Anderson-Darling atau PPCC (kecocokan ekor sebaran), sehingga pilihan distribusi perlu ditinjau; wajib disebut di bab hujan, kesimpulan, dan abstrak')});
  return{F,bab:URUT.filter(k=>bab.includes(k)),pus:[...pus].filter(k=>RPREF[k]),cek}}
 const lab=k=>k==='I'&&LAST?'ITB-'+LAST.itV:Object.fromEntries(HSS)[k],nama=k=>Object.fromEntries(HSS)[k].toLowerCase();
 const das=()=>(PG.pl&&PG.pl.das)||'';

@@ -323,7 +323,7 @@ ANGKA (wajib):
 - Untuk menyebut hasil hitungan, tulis penandanya persis seperti di <fakta>, mis. {luas}. Aplikasi mengganti penanda dengan angka dan satuannya, jadi jangan menulis satuan sesudah penanda.
 - Jangan menulis angka lain, hasil hitungan sendiri, persentase, perbandingan "sekian kali", atau bilangan dengan huruf seperti "seratus". Bandingkan dengan kata: lebih besar, lebih kecil, mendekati.
 - Bila data tidak ada di <fakta>, jangan menebak; boleh tulis [data perlu dilengkapi].
-RUJUKAN: hanya kunci dari <pustaka>, ditulis [[kunci]] di akhir kalimat yang didukungnya, paling banyak 2 per bab. Jangan menulis nama penulis atau tahun sendiri.
+RUJUKAN: hanya untuk kalimat tentang metode atau pengertian umum, tidak untuk kalimat berisi angka hasil; hanya kunci dari <pustaka>, ditulis [[kunci]] di akhir kalimat yang didukungnya, paling banyak 2 per bab. Jangan menulis nama penulis atau tahun sendiri.
 LOKASI: sebut lokasi hanya dengan {das}. Jangan menulis nama kabupaten, provinsi, pulau, sungai, atau bangunan.
 JUJUR: hasil yang tidak lolos uji, bersyarat, atau belum dikalibrasi harus disebut apa adanya. Butir pemeriksaan mutu yang perlu perhatian wajib disebut di bab kesimpulan; jangan menyimpulkan data atau distribusi sepenuhnya lolos bila ada butir yang tidak lolos. Jangan menambah sebab atau fakta yang tidak ada di <fakta>, kecuali pengertian hidrologi umum.
 GAYA: sebut pekerjaan ini "analisis ini". Kalimat pendek, tanpa judul tambahan, tanpa butir, tanpa huruf tebal, tanpa rumus. Tidak menyebut aplikasi, AI, tab, tabel, atau gambar.

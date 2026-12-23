@@ -68,12 +68,14 @@ function bagi(teks,kunci){const o={};let k=null;String(teks||'').replace(/\r/g,'
   if(m){const j=m[1].toLowerCase().replace(/[*:_]/g,'').trim();k=kunci.find(x=>j===x||j.split(/\W+/).includes(x))||null;if(k&&o[k]==null)o[k]='';return}
   if(k)o[k]+=b+'\n'});
  return o}
+// kalimat berisi hujan rencana, PMP, debit, atau durasi hasil hitungan sendiri tidak diberi rujukan: pustaka mendukung metode, bukan angka DAS ini
+const tanpaRujukHasil=k=>/\{\s*(?:hujan_|pmp|pmf_|q\d|tp_|andalan|durasi)/i.test(k)?k.replace(/\s*\[\[[^\]]*\]\]/g,''):k;
 // "kalimat. [[chow]]" → "kalimat [[chow]]." supaya rujukan tidak menempel pada kalimat berikutnya
 const rujukDalam=p=>p.replace(/([.!?])\s*(\[\[[^\]]+\]\](?:\s*\[\[[^\]]+\]\])*)(?=\s|$)/g,' $2$1');
 // hasil: {bab:{kunci:'paragraf\n\nparagraf'}, tolak:[{bab,kal,sebab}]}
 function susun(teks,kunci,o){const B=bagi(teks,kunci),bab={},tolak=[];
  kunci.forEach(k=>{if(B[k]==null)return;const ab=/^abstra/.test(k);if(ab){o={...o,en:k==='abstract'};B[k]=B[k].replace(/\s*\[\[[^\]]*\]\]/g,'')} // abstrak tanpa rujukan
-  const par=bersih(B[k]).split(/\n\s*\n|\n/).map(rapi).filter(Boolean).map(p=>pecah(rujukDalam(p)).map(kal=>isi(kal,o)).filter(kal=>{
+  const par=bersih(B[k]).split(/\n\s*\n|\n/).map(rapi).filter(Boolean).map(p=>pecah(rujukDalam(p)).map(kal=>isi(tanpaRujukHasil(kal),o)).filter(kal=>{
    let A=periksa(kal,o);if(!A.length&&!/[.!?\]]["”)]?$/.test(kal))A=[['terpotong',kal.slice(-20)]];
    if(A.length){tolak.push({bab:k,kal,sebab:A});return false}return true}).join(' ')).filter(Boolean);
   if(par.length)bab[k]=par.join(ab?' ':'\n\n')});
