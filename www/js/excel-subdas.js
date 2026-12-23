@@ -106,8 +106,11 @@ function isi(c,D){const M=D.sd;if(!M)return null;const{wb,set,head,title,sec,col
  KH.forEach((k,h)=>M.T.forEach((t,j)=>{wb0.getColumn(1+h*(nT+1)+nT+1).width=h<3?Math.max(3,12):12}));
  head(wl,9,1,['t (jam)'],32);['Debit puncak (m³/s)','Jam puncak','Ambang (m³/s)','Jam mulai surut'].forEach((t,i)=>set(wl,'A'+(5+i),t,{b:1}));set(wb0,'A'+(B0-2),'Hidrograf tiap jam (m³/s)',{bold:1});head(wb0,B0,1,['t (jam)'],32);
  for(let t=0;t<NT;t++){set(wl,'A'+(L0+t),t,{b:1,ctr:1});set(wb0,'A'+(b0+t),t,{b:1,ctr:1})}
+ const adaARF=!!(D.hj&&D.hj.arf),adaPMP=adaARF&&!!(D.hj.pmp&&D.hj.pmp.app);
  M.T.forEach((t,j)=>{const z=6+j,pmf=t.T==='PMF';set(wb0,'A'+z,t.T,{b:1,bold:1,ctr:1});
-  if(pmf){set(wb0,'B'+z,t.P,{ap:1,nf:'0.0'});set(wb0,'C'+z,1,{ap:1,nf:'0.000'})}else{set(wb0,'B'+z,`=INDEX(Frek_tabel,MATCH(A${z},Frek_T,0),MATCH(Metode_hujan,Frek_judul,0))`,{b:1,nf:'0.0'});set(wb0,'C'+z,t.arf,{ap:1,nf:'0.000'})}
+  // hujan dan ARF dari lembar PMP Hershfield dan ARF; tanpa lembar itu dipakai angka aplikasi
+  if(pmf){set(wb0,'B'+z,adaPMP?'=PMP_mm':t.P,{[adaPMP?'b':'ap']:1,nf:'0.0'});set(wb0,'C'+z,adaPMP?'=ARF_PMP':1,{[adaPMP?'b':'ap']:1,nf:'0.000'})}else{set(wb0,'B'+z,`=INDEX(Frek_tabel,MATCH(A${z},Frek_T,0),MATCH(Metode_hujan,Frek_judul,0))`,{b:1,nf:'0.0'});set(wb0,'C'+z,adaARF?`=INDEX(ARF_faktor,MATCH(A${z},ARF_kala_ulang,0))`:t.arf,{[adaARF?'b':'ap']:1,nf:'0.000'})}
+  uji('Hujan rencana','Hujan rencana sesudah ARF, '+(pmf?'PMF':'T = '+t.T+' tahun'),wb0,'D'+z,t.P);
   set(wb0,'D'+z,`=B${z}*C${z}`,{ok:1,nf:'0.0'});const s=E0(j)+nh;set(wb0,'E'+z,`=SUMPRODUCT('Pe kala ulang'!$${eA}$${s}:$${eZ}$${s},'Pe kala ulang'!$${eA}$6:$${eZ}$6)/SUM('Pe kala ulang'!$${eA}$6:$${eZ}$6)`,{b:1,nf:'0.00'});
   const nmT=pmf?'PMF':'T = '+t.T+' tahun';uji('Hujan efektif dan HSS','Hujan efektif rerata, '+nmT,wb0,'E'+z,t.Pe);
   KH.forEach(([k,nm],h)=>{const c0=kq(h,j),w=W[k],a=col(w.g4),b=col(w.g4+n-1),Q=`${c0}${b0}:${c0}${b0+NT-1}`,lq=`${c0}$${L0}:${c0}$${L0+NT-1}`;head(wb0,B0,2+h*(nT+1)+j,[nm+' '+(pmf?'PMF':'T'+t.T)]);head(wl,9,2+h*(nT+1)+j,[nm+' '+(pmf?'PMF':'T'+t.T)]);
@@ -118,7 +121,7 @@ function isi(c,D){const M=D.sd;if(!M)return null;const{wb,set,head,title,sec,col
     set(wl,c0+zl,`=SUMPRODUCT('${w.nm}'!$${a}$${t0+lo}:$${b}$${t0+x},'Pe kala ulang'!$${eA}$${pz-(x-lo)}:$${eZ}$${pz})+IF(Qb_metode="Recession",Qb_dasar*Qb_k^($A${zl}/24),Qb_dasar)`,{nf:'0.00'});
     set(wb0,c0+zb,`=IF($A${zb}<'Q sebelum ambang'!${c0}$8,'Q sebelum ambang'!${c0}${zl},MAX('Q sebelum ambang'!${c0}${zl},'Q sebelum ambang'!${c0}$7*Qb_k^(($A${zb}-'Q sebelum ambang'!${c0}$8)/24)))`,{nf:'0.00'})}});
   set(wb0,'R'+z,'=MAX('+[['F','N'],['G','O'],['H','P'],['I','Q']].map(([a,b])=>`ABS(${a}${z}-${b}${z})/MAX(${b}${z},0.000001)`).join(',')+')',{b:1,nf:'0.00%'})});
- set(wb0,'A'+(TB+1),(M.mc?'Muskingum-Cunge: K dan X berubah menurut debit, jadi hanya kala ulang terpilih yang berumus; kala ulang lain angka dari aplikasi. ':'')+'Hujan PMF = PMP Hershfield × ARF dari aplikasi. ARF tiap kala ulang dari aplikasi.',{mu:1});
+ set(wb0,'A'+(TB+1),(M.mc?'Muskingum-Cunge: K dan X berubah menurut debit, jadi hanya kala ulang terpilih yang berumus; kala ulang lain angka dari aplikasi. ':'')+'Hujan PMF dari lembar PMP Hershfield; ARF tiap kala ulang dari lembar ARF.',{mu:1});
  NM(wb0,`A6:A${TB}`,'Banjir_T');NM(wb0,`F6:I${TB}`,'Banjir_Qp');NM(wb0,`J6:M${TB}`,'Banjir_jam');
  // warna kala ulang: terang ke gelap menurut besar banjir; PMF digambar sendiri karena skalanya jauh berbeda
  const WT=['8CCFC2','5DB9AE','359F9F','26859A','286B94','2F5D9B','434A98','5B3D93','732F87','881F72','8C1650','6B0F2E'],JT=M.T.map((t,j)=>j).filter(j=>M.T[j].T!=='PMF'),jp=M.T.findIndex(t=>t.T==='PMF'),X=`A${b0}:A${b0+NT-1}`;
