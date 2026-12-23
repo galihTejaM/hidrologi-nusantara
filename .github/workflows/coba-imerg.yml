@@ -1,0 +1,25 @@
+name: Coba ambil IMERG 30 menit
+# Sementara: menguji layanan NASA dengan rahasia EARTHDATA_TOKEN (disetujui pemilik 23 Des 2026). Dihapus sebelum PR.
+on:
+  push:
+    paths: [".github/workflows/coba-imerg.yml"]
+permissions:
+  contents: read
+jobs:
+  coba:
+    runs-on: ubuntu-latest
+    env:
+      TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
+    steps:
+      - run: |
+          [ -n "$TOKEN" ] || { echo "TOKEN KOSONG"; exit 0; }
+          echo "MULAI UJI"
+          G=https://api.giovanni.earthdata.nasa.gov/timeseries
+          ambil(){ echo "=== $1 $2 $3"; curl -sS -m 90 -g -G "$G" -H "Authorization: Bearer $TOKEN" --data-urlencode "data=$1" --data-urlencode "location=$2" --data-urlencode "time=$3" -D h.txt -o b.txt -w '%{http_code} %{time_total}s %{size_download}B\n' || true; grep -i '^content-type' h.txt; head -c 900 b.txt; echo; echo ...; tail -n 2 b.txt | head -c 300; echo; wc -l < b.txt; }
+          L="[-3.45,126.65]"
+          ambil GPM_3IMERGHH_07_precipitation "$L" "2012-07-26T15:00:00/2012-07-29T14:59:59"
+          ambil GPM_3IMERGHHL_07_precipitation "$L" "2026-06-01T00:00:00/2026-06-03T23:59:59"
+          ambil GPM_3IMERGHHL_07_precipitation "$L" "2026-12-18T00:00:00/2026-12-22T23:59:59"
+          ambil GPM_3IMERGHH_07_precipitation "$L" "2025-09-28T00:00:00/2025-10-04T23:59:59"
+          ambil GPM_3IMERGHH_08_precipitation "$L" "2012-07-27T00:00:00/2012-07-27T23:59:59"
+          ambil GPM_3IMERGDF_07_precipitation "$L" "2012-07-25T00:00:00/2012-07-30T00:00:00"
