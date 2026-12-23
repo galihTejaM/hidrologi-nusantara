@@ -119,7 +119,7 @@ async function plDasar(halus){const P=PG.pl,bb=PG.plBB,G=PG.plG,im=document.getE
  catch(_){if(n!==PLD.n)return;plKet('Peta dasar tidak dapat dimuat. Periksa sambungan internet; peta tetap bisa diunduh tanpa peta dasar.');pasang('',null)}}
 function plMinta(ms=500){clearTimeout(PLD.t);PLD.t=setTimeout(()=>{const e=document.getElementById('plsvg');if(e&&e.getClientRects().length)PLD.p=plDasar()},ms)}
 // dipanggil sebelum lembar diubah menjadi gambar; paling lama 15 detik, setelah itu peta dipakai tanpa peta dasar
-async function plSiap(){clearTimeout(PLD.t);await Promise.race([plDasar(true),new Promise(r=>setTimeout(r,15000))]).catch(()=>{})}
+async function plSiap(){clearTimeout(PLD.t);await Promise.race([Promise.all([plDasar(true),HidroPetaLahan.siap()]),new Promise(r=>setTimeout(r,15000))]).catch(()=>{})}
 function plSetDasar(k,v){if(k==='base')PG.pl.base=v;else PG.luar=v;const e=document.getElementById('plset');if(e)e.dataset.nilai=plNilai();document.querySelectorAll('#plluar,#lfluar').forEach(s=>{s.value=PG.luar});plMinta(0)}
 const plNilai=()=>HidroPetaDasar.JENIS[PG.pl.base||'polos'].t;
 const plLuar=id=>`<div class="fld"><label for="${id}">Di luar batas DAS</label><select id="${id}">${Object.entries(HidroPetaDasar.LUAR).map(([k,t])=>`<option value="${k}"${PG.luar===k?' selected':''}>${t}</option>`).join('')}</select></div>`;
@@ -147,7 +147,7 @@ function plotHtml(C,M){const p2=HidroTemaPeta.tema()==='hujan'?hurufAman(plPage2
  <div class="fld"><label for="plnm">Nama DAS (untuk nama berkas)</label><input id="plnm" value="${esc(P.das||'')}"></div>
  <div class="fld"><label for="pldpi">Resolusi unduhan</label><select id="pldpi">${[150,200,300].map(v=>`<option value="${v}"${P.dpi==v?' selected':''}>${v} dpi${v==300?' (cetak tajam)':''}</option>`).join('')}</select></div></div></div>`}
 function plBind(){const sv=document.getElementById('plhit');if(!sv)return;PG.plBase=null;PLD.n++;plDyn();plMinta();const P=PG.pl;let drag=null,geser=[0,0];
- if('IntersectionObserver' in window){PLD.io&&PLD.io.disconnect();PLD.io=new IntersectionObserver(e=>{if(e.some(q=>q.isIntersecting)&&!PG.plBase&&(P.base||'polos')!=='polos')plMinta(100)});PLD.io.observe(document.getElementById('plsvg'))}
+ if('IntersectionObserver' in window){PLD.io&&PLD.io.disconnect();PLD.io=new IntersectionObserver(e=>{if(e.some(q=>q.isIntersecting))HidroPetaLahan.siap();if(e.some(q=>q.isIntersecting)&&!PG.plBase&&(P.base||'polos')!=='polos')plMinta(100)});PLD.io.observe(document.getElementById('plsvg'))}
  const scl=()=>{const r=sv.getBoundingClientRect();return[P.lv[2]/r.width,P.lv[3]/r.height,r]};
  const lepas=()=>{if(!drag)return;drag=null;geser=[0,0];sv.style.cursor='grab';plDyn();plMinta()};
  sv.onpointerdown=e=>{drag=[e.clientX,e.clientY];sv.setPointerCapture(e.pointerId);sv.style.cursor='grabbing'};sv.onpointerup=lepas;sv.onpointercancel=lepas;
@@ -161,7 +161,7 @@ function plZoom(k){const P=PG.pl;if(!P.lv)return;const cx=P.lv[0]+P.lv[2]/2,cy=P
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pllebar]');if(!b)return;const s=document.getElementById('plsc'),l=s.classList.toggle('lebar');b.setAttribute('aria-pressed',l);b.textContent=l?'Kecilkan pratinjau':'Perbesar pratinjau'});
 document.addEventListener('toggle',e=>{if(e.target.id==='plhal2')PG.pl2=e.target.open},true);
 async function plSave(name,data){const st=document.getElementById('plst'),say=t=>{if(st)st.textContent=t};try{const d=typeof claude!=='undefined'?await claude.use('downloads'):null;if(!d){say('Unduhan tidak tersedia di tampilan ini. Buka halaman di browser atau komputer.');return}await d.save({filename:name,data});say('Tersimpan: '+name)}catch(e){say(e&&e.code=='declined'?'Penyimpanan dibatalkan.':'Gagal menyimpan'+(e&&e.message?': '+e.message:'.'))}}
-function plSvgText(id){const el=document.getElementById(id||'plsvg');if(!el)return null;const c=el.cloneNode(true);c.removeAttribute('style');c.setAttribute('style','background:#fff');const m=c.querySelector('#plmap');if(m)m.removeAttribute('style');return '<?xml version="1.0" encoding="UTF-8"?>\n'+new XMLSerializer().serializeToString(c)}
+function plSvgText(id){const el=document.getElementById(id||'plsvg');if(!el)return null;const c=el.cloneNode(true);HidroPetaLahan.isiData(c);c.removeAttribute('style');c.setAttribute('style','background:#fff');const m=c.querySelector('#plmap');if(m)m.removeAttribute('style');return '<?xml version="1.0" encoding="UTF-8"?>\n'+new XMLSerializer().serializeToString(c)}
 async function plRaster(dpi,type,id){if(!id||id==='plsvg')await plSiap();const t=plSvgText(id),{W,H}=plDims(),w=Math.round(W/25.4*dpi),h=Math.round(H/25.4*dpi);const img=new Image();const url=URL.createObjectURL(new Blob([t],{type:'image/svg+xml'}));
  await new Promise((ok,no)=>{img.onload=ok;img.onerror=()=>no(new Error('Gagal merender peta.'));img.src=url});const cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(img,0,0,w,h);URL.revokeObjectURL(url);
  return await new Promise(ok=>cv.toBlob(b=>ok({blob:b,w,h}),type,.92))}
