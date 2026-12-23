@@ -25,13 +25,13 @@ const U='http://127.0.0.1:8790/index.html';
 
  console.log('2. U2 subbab inti');
  pg=await ctx(true);await pg.waitForFunction(()=>typeof LAST!=='undefined'&&LAST,null,{timeout:60000});await sleep(2500);
- const INTI={4:['2.1'],6:['3.3'],1:['4.6'],2:['5.5']};
+ const INTI={4:['2.1'],6:['3.3'],1:['4.4'],2:['5.3']};
  for(const p of [4,6,1,2]){await tab(pg,p);const s=await pg.evaluate(p=>[...document.querySelectorAll(`#p${p} .cc`)].filter(b=>b.querySelector('.stn')).map(b=>[b.querySelector('.stn').textContent,!b.classList.contains('min')]),p);
   const buka=s.filter(x=>x[1]).map(x=>x[0]);cek(`p${p}: yang terbuka hanya ${INTI[p].join(', ')}`,JSON.stringify(buka)===JSON.stringify(INTI[p]),buka)}
  await tab(pg,2);const bw=await pg.evaluate(()=>[...document.querySelectorAll('#p2 .cc.min')].filter(b=>b.querySelector('.cchw')).map(b=>b.querySelector('h2').dataset.k));
- cek('subbab diringkas yang berisi peringatan diberi tanda (5.3 durasi)',bw.some(k=>/^Durasi hujan/.test(k)),bw);
- await pg.evaluate(()=>{const h=[...document.querySelectorAll('#p2 h2')].find(h=>/^Hidrograf banjir/.test(h.dataset.k));if(!h.closest('.cc').classList.contains('min'))h.click();document.querySelector('#flow [data-flowgo]').click()});await sleep(1500);
- cek('tautan "Lihat grafik hidrograf" membuka subbab yang diringkas dan menampilkannya',await pg.evaluate(()=>{const h=[...document.querySelectorAll('#p2 h2')].find(h=>/^Hidrograf banjir/.test(h.dataset.k)),y=h.getBoundingClientRect().top;return !h.closest('.cc').classList.contains('min')&&y>=0&&y<400}));
+ cek('subbab diringkas yang berisi peringatan diberi tanda (5.1 durasi)',bw.some(k=>/^Hujan jam-jaman/.test(k)),bw);
+ await pg.evaluate(()=>{const h=[...document.querySelectorAll('#p2 h2')].find(h=>/^Hasil hidrograf/.test(h.dataset.k));if(!h.closest('.cc').classList.contains('min'))h.click();document.querySelector('#flow [data-flowgo]').click()});await sleep(1500);
+ cek('tautan "Lihat grafik hidrograf" membuka subbab yang diringkas dan menampilkannya',await pg.evaluate(()=>{const h=[...document.querySelectorAll('#p2 h2')].find(h=>/^Hasil hidrograf/.test(h.dataset.k)),y=h.getBoundingClientRect().top;return !h.closest('.cc').classList.contains('min')&&y>=0&&y<400}));
  const tinggi={};for(const p of [4,6,1,2]){await tab(pg,p);await pg.evaluate(()=>scrollTo(0,0));tinggi[p]=await pg.evaluate(p=>+(document.getElementById('p'+p).getBoundingClientRect().height/800).toFixed(1),p)}
  console.log('    panjang gulir (layar 800 px):',JSON.stringify(tinggi));
 

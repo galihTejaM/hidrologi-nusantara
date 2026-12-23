@@ -18,7 +18,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  await buka();await tunggu();
  console.log('1. Letak dan skenario bawaan');
  const d=await pg.evaluate(()=>{const b=document.getElementById('skbox'),p=b&&b.parentNode,k=p?[...p.children].filter(x=>x.querySelector&&x.querySelector('h2')):[];return{ada:!!b&&p.id==='p11',idx:k.indexOf(b),sn:k.indexOf(document.getElementById('snbox')),h:b?b.querySelector('h2').textContent:''}});
- cek('kartu ada di tab 6 tepat sesudah Uji sensitivitas',d.ada&&d.idx===d.sn+1,d);
+ cek('kartu ada di tab 6 sesudah Uji sensitivitas dan Kepekaan hidrograf',d.ada&&d.idx===d.sn+2,d);
  const b5=await pg.evaluate(()=>HidroSkenario.state().res.filter(r=>r.base).map(r=>({k:r.k,qp:r.qp,tp:r.tp})));
  const map={S:awal.mS,N:awal.mN,I:awal.mI,K:awal.mK};
  cek('ada 4 baris ★ (SCS, Snyder, ITB, Nakayasu) sama dengan tab 5',b5.length===4,b5);

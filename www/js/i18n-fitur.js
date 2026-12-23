@@ -1,5 +1,9 @@
 // Terjemahan: Setelan > Fitur yang tersedia (HidroFitur.modul di fitur.js). Kunci = teks Indonesia asli.
 (function(){if(!window.HidroI18n||!HidroI18n.add)return;HidroI18n.add({
+'Tab 4 dan 5 lebih ringkas':['Tabs 4 and 5 are more compact','第 4、5 页更简洁','タブ 4 と 5 がより簡潔に'],
+'Hujan rencana kini 7 kartu dan hidrograf 5 kartu; hasil hitungan tidak berubah.':['Design rainfall now has 7 cards and the hydrograph 5 cards; the results are unchanged.','设计暴雨现为 7 张卡片，过程线为 5 张卡片；计算结果不变。','計画雨量は 7 枚、ハイドログラフは 5 枚のカードになりました。計算結果は変わりません。'],
+'Kartu pembanding dikumpulkan':['Comparison cards in one place','对比卡片集中显示','比較カードを集約'],
+'Kartu pembanding ada di tab 6, keruntuhan bendungan di tab 8, dan isian HEC-HMS di tab 11.':['Comparison cards are in tab 6, dam break in tab 8, and HEC-HMS inputs in tab 11.','对比卡片在第 6 页，溃坝在第 8 页，HEC-HMS 输入在第 11 页。','比較カードはタブ 6、ダム決壊はタブ 8、HEC-HMS の入力はタブ 11 にあります。'],
 'Satu kartu terbuka di HP':['One open card on phones','手机上只展开一张卡片','スマホではカードを 1 枚だけ表示'],
 'Membuka kartu lain langsung menutup kartu sebelumnya. Isian tetap tersimpan.':['Opening another card closes the previous one. Your entries are kept.','打开另一张卡片时，上一张会自动收起。填写的内容会保留。','別のカードを開くと前のカードは自動で閉じます。入力内容は保持されます。'],
 'Parameter DAS terisi sendiri':['Catchment parameters fill in automatically','流域参数自动填写','流域パラメータを自動入力'],

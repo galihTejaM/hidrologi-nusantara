@@ -33,7 +33,7 @@ const dekat=(n,a,b,tol)=>cek(`${n}: ${(+a).toPrecision(5)} vs acuan ${b}`,Math.a
   const pg=await c.newPage();pg.err=[];pg.on('pageerror',e=>pg.err.push(e.message));return pg};
  // siap = halaman tidak sedang dibuka atau dipulihkan selama 2 detik berturut-turut
  const siap=async pg=>{await pg.waitForFunction(()=>{const k=document.documentElement.classList,s=typeof R==='undefined'||!R.am||typeof LAST==='undefined'||!LAST||!document.getElementById('krbox')||k.contains('booting')||k.contains('restoring')||document.getElementById('skel');if(s){window.tenang=0;return false}window.tenang=window.tenang||performance.now();return performance.now()-window.tenang>2000},null,{timeout:90000});await sleep(2000)};
- const ke5=async pg=>{await pg.evaluate(()=>document.querySelector('#nv button[data-i="2"]').click());await sleep(900);await pg.evaluate(()=>{const h=document.querySelector('#krbox.min>h2');if(h)h.click()});await sleep(200)};
+ const ke5=async pg=>{await pg.evaluate(()=>document.querySelector('#nv button[data-i="9"]').click());await sleep(900);await pg.evaluate(()=>{const h=document.querySelector('#krbox.min>h2');if(h)h.click()});await sleep(200)};
  const isiSemua=async pg=>{await pg.fill('#krbhw','20');await pg.fill('#krbv','5');for(let i=0;i<2;i++)await pg.click('#krbadd');
   const T=[['Desa Hulu','4','0.004','30','2','0.04','85'],['Kota Hilir','15','0.002','50','2','0.035','']];for(let i=0;i<2;i++){const k=['nm','x','S0','B','z','n','el'];for(let j=0;j<7;j++)await pg.fill(`#krbox [name="krb_${i}_${k[j]}"]`,T[i][j])}await sleep(500)};
  const pg=await buat('id',360,'light');await pg.goto('http://127.0.0.1:8790/index.html');await siap(pg);
@@ -55,8 +55,8 @@ const dekat=(n,a,b,tol)=>cek(`${n}: ${(+a).toPrecision(5)} vs acuan ${b}`,Math.a
  console.log('5. Kartu, kosong, dan angka banjir rencana tetap');
  await ke5(pg);const kunci=()=>pg.evaluate(()=>JSON.stringify([LAST.mS,LAST.mN,LAST.mI,LAST.mK,LAST.lump&&LAST.lump.mS,qAll(LAST)])),K0=await kunci();
  const qk=await pg.evaluate(()=>[LAST.mS,LAST.lump.mS]);cek(`Qp Way Apu 518,9 dan 636,7 m³/s (${qk.map(v=>v.toFixed(2))})`,Math.abs(qk[0]-518.9)<.05&&Math.abs(qk[1]-636.7)<.05,qk);
- const L=await pg.evaluate(()=>{const b=document.getElementById('krbox');return{h:b.querySelector('h2').textContent,t:document.getElementById('krbres').textContent,n:b.classList.contains('norc'),p:b.previousElementSibling.className,p2:!!b.closest('#p2')}});
- cek('kartu 5.11 di tab 5, kosong ditandai, tidak masuk laporan',/^5\.11/.test(L.h)&&/\[data perlu dilengkapi\]/.test(L.t)&&L.n&&L.p2,L);
+ const L=await pg.evaluate(()=>{const b=document.getElementById('krbox');return{h:b.querySelector('h2').textContent,t:document.getElementById('krbres').textContent,n:b.classList.contains('norc'),p:b.previousElementSibling.className,p2:!!b.closest('#p9')}});
+ cek('kartu 8.3 di tab 8, kosong ditandai, tidak masuk laporan',/^8\.3/.test(L.h)&&/\[data perlu dilengkapi\]/.test(L.t)&&L.n&&L.p2,L);
  const lapor=()=>pg.evaluate(async()=>{const I=await rcIR();return{h:I.filter(b=>b.t==='h2c'&&/Keruntuhan/.test(b.x)).length,tb:I.filter(b=>b.t==='tbl'&&/Perbandingan rumus|Debit dan muka air di hilir|Data masukan .*Keruntuhan/.test(b.cap)).map(b=>({c:b.cap,n:b.rows.length,r:JSON.stringify(b.rows)})),im:I.filter(b=>b.t==='img'&&/keruntuhan/i.test(b.cap)).length}});
  cek('laporan tanpa data bendungan tidak memuat bab ini',(await lapor()).h===0);
  await isiSemua(pg);

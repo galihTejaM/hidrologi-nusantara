@@ -9,8 +9,8 @@ const aman=v=>typeof esc==='function'?esc(String(v)):String(v);
 function ikut(sumber){return{sendiri:null,
  nilai(){const s=sumber();if(this.sendiri!==null&&this.sendiri===s)this.sendiri=null;return this.sendiri===null?s:this.sendiri},
  isi(v){this.sendiri=v===sumber()?null:v},beda(){return this.sendiri!==null&&this.sendiri!==sumber()}}}
-// no = [tab, awal judul kartu, nomor cadangan]; kelas sdnj membuat nomornya dibetulkan sesudah kartu diberi nomor (subtab-das.js)
-const rujuk=no=>`<span>Diisi di</span> <span class="notr sdnj" data-j="${no[0]}|${aman(no[1])}">${aman(noJ(...no))}</span>`;
+// no = [tab, awal judul kartu, nomor cadangan]; kelas sdnj membuat nomornya dibetulkan sesudah kartu diberi nomor (subtab-das.js); teks biasa untuk isian di luar kartu
+const rujuk=no=>typeof no==='string'?`<span>${no}</span>`:`<span>Diisi di</span> <span class="notr sdnj" data-j="${no[0]}|${aman(no[1])}">${aman(noJ(...no))}</span>`;
 // tampilan nilai (bukan isian) + isian tersembunyi ber-id lama
 const fld=(id,label,teks,nilai,no,ket)=>`<div class="fld"><span class="cnlb">${label}</span><b class="cnv" data-ikut="${id}">${teks}</b><small>${ket?`<span>${ket}</span>${/[.!?]$/.test(ket)?' ':'. '}`:''}${rujuk(no)}</small><input type="hidden" id="${id}" value="${aman(nilai)}"></div>`;
 // pemberitahuan nilai lama yang berbeda. b = [[label, nilai di sini, nilai di sumber], …]

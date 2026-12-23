@@ -1,6 +1,6 @@
 // Uji isian yang mengikuti kartu lain: kedap air dan Cp pasangan 2 mengikuti 3.3 dan 5.1, tanah dan Se kartu pembanding hujan
 // efektif mengikuti pasangan 2. Pekerjaan lama yang nilainya berbeda tetap memakai nilai lamanya sampai tombol Samakan ditekan.
-// Metode distribusi dan kappa hanya diisi di kartu Pemilihan metode (4.5); selang kepercayaan dan kurva GPM vs stasiun mengikuti.
+// Metode distribusi dan kappa hanya diisi di kartu Pilihan distribusi (4.3); selang kepercayaan dan kurva GPM vs stasiun mengikuti.
 // Angka pasangan 2 dihitung per sub-DAS sejak 22 Des 2026 (dulu DAS utuh 882,7); acuan terpisahnya di uji_debit_sama.
 // Siapkan: npx http-server www -p 8790 -s   lalu: node tools/uji/uji_ikut_isian.js
 const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -50,27 +50,27 @@ const dekat=(a,b,t=0.05)=>Math.abs(a-b)<=t,HP={viewport:{width:360,height:780},i
 
  const hujan=(async()=>{const pg=await buka();const t=()=>pg.evaluate(()=>({m:document.getElementById('mrM').value,iM:document.getElementById('iM').value,c:[CDF.meth,document.getElementById('cdfm').value],i:[CI.dist,document.getElementById('cim').value],
    judul:[...document.querySelectorAll('#cdfbox [data-ikut],#cibox [data-ikut]')].map(e=>e.textContent).join('|'),q:cdfData().find(s=>s.id==='areal1'||s.id==='areal0').q,ci:document.querySelector('#cibox table').textContent.length,kabar:[...document.querySelectorAll('.ikbeda')].map(e=>e.closest('.card').id).join(),
-   n:document.querySelectorAll('#kap').length+','+document.querySelectorAll('#p1 select#cim,#p11 select#cdfm').length,di:!!document.querySelector('#mrbox #kap'),kap:document.getElementById('kap').value,iK:document.getElementById('iK').value,kv:document.getElementById('kapv').textContent,qs:LAST.mS,no:['cdfm','cim'].map(i=>document.querySelector(`[data-ikut="${i}"]`).closest('.fld').querySelector('.sdnj').textContent).join(),mr:document.querySelector('#mrbox h2 .stn').textContent}));
+   n:document.querySelectorAll('#kap').length+','+document.querySelectorAll('#p11 select#cim,#p11 select#cdfm').length,di:!!document.querySelector('#mrbox #kap'),kap:document.getElementById('kap').value,iK:document.getElementById('iK').value,kv:document.getElementById('kapv').textContent,qs:LAST.mS,no:['cdfm','cim'].map(i=>document.querySelector(`[data-ikut="${i}"]`).closest('.fld').querySelector('.sdnj').textContent).join(),mr:document.querySelector('#mrbox h2 .stn').textContent}));
   const a=await t();cek('distribusi dan kappa hanya diisi di '+a.mr+'; nomor rujukan benar',a.n==='1,0'&&a.di&&a.m==='gev'&&a.c.join()==='gev,gev'&&a.i.join()==='gev,gev'&&a.no.split(',').every(x=>x===a.mr)&&dekat(a.qs,518.94)&&a.kabar==='',a);
   await pg.evaluate(async()=>{await ubah('mrM','ln3')});const b=await t();
   cek('metode diganti: hidrograf, selang kepercayaan, dan kurva GPM vs stasiun ikut',b.iM==='ln3'&&b.c.join()==='ln3,ln3'&&b.i.join()==='ln3,ln3'&&b.judul==='Log Normal 3 parameter|Log Normal 3 parameter'&&b.q.every(isFinite)&&b.q[7]!==a.q[7]&&b.qs!==a.qs,b);
   await pg.evaluate(async()=>{await ubah('mrM','gevK');document.querySelector('#nv button[data-i="1"]').click();await jeda();const x=document.getElementById('mrbox');if(x.classList.contains('min'))x.querySelector('h2').click();await jeda(400);const e=document.getElementById('kap');e.scrollIntoView();e.focus();e.select()});await pg.keyboard.type('0.25',{delay:120});await sleep(900);
   const c=await t(),fk=await pg.evaluate(()=>document.activeElement.id);
-  cek('kappa diketik di 4.5 tanpa terputus, dipakai di semua tempat',c.kap==='0.25'&&c.iK==='0.25'&&c.kv==='0,25'&&fk==='kap'&&c.qs!==b.qs,[c.kap,c.iK,c.kv,fk]);
+  cek('kappa diketik di 4.3 tanpa terputus, dipakai di semua tempat',c.kap==='0.25'&&c.iK==='0.25'&&c.kv==='0,25'&&fk==='kap'&&c.qs!==b.qs,[c.kap,c.iK,c.kv,fk]);
   await pg.evaluate(()=>HidroProyek.save());await pg.ulang();const d=await t();cek('dibuka lagi: metode, kappa, dan Qp sama',d.m==='gevK'&&d.kap==='0.25'&&d.qs===c.qs&&d.kabar==='',d);
   await pg.evaluate(()=>render());await sleep(900);const g=await t();cek('tab 4 digambar ulang: kappa tetap satu isian',g.n==='1,0'&&g.kap==='0.25'&&g.m==='gevK',g);
   await pg.lama({'#iM':'lp3','#mrM':'lp3','#cdfm':'gumbel','#cim':'gevL'});const e=await t();
   cek('pekerjaan lama dengan distribusi berbeda: pilihan lama tetap dan ditampilkan bedanya',e.iM==='lp3'&&e.c.join()==='gumbel,gumbel'&&e.i.join()==='gevL,gevL'&&e.kabar.split(',').sort().join()==='cdfbox,cibox',e);
   await samakan(pg,'cdf');await samakan(pg,'ci');const h=await t();cek('Samakan pada kedua kartu',h.c.join()==='lp3,lp3'&&h.i.join()==='lp3,lp3'&&h.kabar==='',h)})();
 
- // HSS dipilih sekali di kartu Hidrograf banjir (#hssp)
+ // HSS dipilih sekali di bilah atas tab 5 (#hssp)
  const hss=(async()=>{const pg=await buka();
   await pg.evaluate(async()=>{await ubah('rvtab','100\t0\n110\t5\n120\t20\n130\t60');await ubah('rvc','120');await ubah('rvb','50')});
   const t=()=>pg.evaluate(()=>{const v=i=>document.getElementById(i).value,q=k=>LAST['q'+k];return{p:v('hssp'),n:document.querySelectorAll('#hssp').length+','+document.querySelectorAll('select#sbh,select#snh,select#kphss,select#kvh,select#rvh').length,
    k:[v('sbh'),v('snh'),v('kphss'),v('kvh'),v('rvh')].join(),s:[SB.hss,SN.hss,HidroHss.ikut.kp.nilai(),KV.hss,KV.rh].join(),qp:[LAST.mS,LAST.mN,LAST.mI,LAST.mK],
    rv:document.querySelector('#rvres .k b').textContent,mx:f(Math.max(...q(KV.rh)),1)+' m³/s',kabar:[...document.querySelectorAll('.ikbeda')].map(e=>e.closest('.card').id).sort().join(),kal:[KV.cn,KV.kt].join(),
-   no:[...new Set([...document.querySelectorAll('[data-ikut="sbh"],[data-ikut="snh"],[data-ikut="kphss"],[data-ikut="kvh"],[data-ikut="rvh"]')].map(e=>e.closest('.fld').querySelector('.sdnj')).map(e=>e.textContent))].join(),hb:document.getElementById('hssp').closest('.card').querySelector('h2 .stn').textContent}});
-  const a=await t();cek('HSS hanya dipilih di '+a.hb+'; bawaan SCS, Qp 518,9, lima kartu mengikuti',a.n==='1,0'&&a.p==='S'&&a.k==='S,S,S,S,S'&&a.s===a.k&&a.no===a.hb&&dekat(a.qp[0],518.94)&&a.rv===a.mx&&a.kabar==='',a);
+   no:[...new Set([...document.querySelectorAll('[data-ikut="sbh"],[data-ikut="snh"],[data-ikut="kphss"],[data-ikut="kvh"],[data-ikut="rvh"]')].map(e=>e.closest('.fld').querySelector('small').textContent.replace(/.*Dipilih/,'Dipilih')))].join('|'),hb:'Dipilih di bilah atas tab 5.'}});
+  const a=await t();cek('HSS hanya dipilih di bilah atas tab 5; bawaan SCS, Qp 518,9, lima kartu mengikuti',a.n==='1,0'&&a.p==='S'&&a.k==='S,S,S,S,S'&&a.s===a.k&&a.no===a.hb&&dekat(a.qp[0],518.94)&&a.rv===a.mx&&a.kabar==='',a);
   await pg.evaluate(async()=>{KV.cn=80;KV.kt=1.2;await ubah('hssp','N')});const b=await t();
   cek('pilih Snyder: lima kartu ikut, inflow waduk = hidrograf Snyder, kalibrasi SCS dilepas',b.p==='N'&&b.k==='N,N,N,N,N'&&b.s===b.k&&b.rv===b.mx&&b.rv!==a.rv&&b.kal===',1'&&b.kabar==='',b);
   cek('keempat hidrograf tidak berubah oleh pilihan HSS',b.qp.join()===a.qp.join(),[a.qp,b.qp]);
@@ -114,7 +114,7 @@ const dekat=(a,b,t=0.05)=>Math.abs(a-b)<=t,HP={viewport:{width:360,height:780},i
   await samakan(pg,'lap');const e=await t();cek('Samakan identitas laporan',e.pakai==='Budi,150'&&e.sampul==='Budi'&&!e.kabar,e)})();
 
  const layar=(async()=>{const pg=await buka('id',HP);await pg.evaluate(async()=>{await ubah('khm','ga')});await pg.lama({'#iImp':'20','#pmimp':'0','#khm':'ga','#khsoil':'liat'});const w={};
-  for(const [i,k] of [[2,'pmbox'],[11,'khbox']]){w[k]=await pg.evaluate(async([i,k])=>{document.querySelector(`#nv button[data-i="${i}"]`).click();await jeda();const e=document.getElementById(k);if(e.classList.contains('min'))e.querySelector('h2').click();await jeda(400);
+  for(const [i,k] of [[11,'pmbox'],[11,'khbox']]){w[k]=await pg.evaluate(async([i,k])=>{document.querySelector(`#nv button[data-i="${i}"]`).click();await jeda();const e=document.getElementById(k);if(e.classList.contains('min'))e.querySelector('h2').click();await jeda(400);
    const rgb=s=>s.match(/[\d.]+/g).slice(0,3).map(v=>/^color\(srgb/.test(s)?v*255:+v),lum=c=>{const a=c.map(v=>{v/=255;return v<=0.03928?v/12.92:((v+0.055)/1.055)**2.4});return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2]},bg=x=>{for(;x;x=x.parentElement){const c=getComputedStyle(x).backgroundColor;if(!/rgba\(.*,\s*0(\.\d+)?\)|transparent/.test(c))return c}return 'rgb(255,255,255)'};
    const kon=[];for(const t of ['cerah','gelap']){HidroTema.set(t);await jeda(500);kon.push(Math.min(...[...e.querySelectorAll('.cnlb,.cnv,.ikbeda,.ikbeda span,.ikbeda b,.ikbeda .btn')].map(x=>{const a=lum(rgb(getComputedStyle(x).color)),b=lum(rgb(bg(x)));return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)})))}
    const b=e.querySelector('.ikbeda .btn').getBoundingClientRect();return{w:document.documentElement.scrollWidth,L:innerWidth,r:b.right,h:b.height,kon}},[i,k])}

@@ -29,7 +29,7 @@ const now=()=>new Date().toISOString();
 
 // ---------- kunci isian ----------
 function skip(el){return !el||el.type==='file'||el.type==='button'||el.type==='submit'||el.closest('#pjbar,#pjdlg')||!el.closest('main')}
-function keyOf(el){if(el.id)return '#'+el.id;const d=el.dataset||{},ks=Object.keys(d).sort();if(!ks.length)return null;const sec='sb' in d?'p11':(el.closest('section')||{}).id||'';/* tabel sub-DAS pindah dari tab 6 ke tab 3 (Des 2026): kunci simpan tetap p11 agar pekerjaan lama cocok */return sec+'|'+ks.map(k=>k+'='+d[k]).join('&')}
+function keyOf(el){if(el.id)return '#'+el.id;const d=el.dataset||{},ks=Object.keys(d).sort();if(!ks.length)return null;const pd=el.closest('#cibox,#sjthn,#ksbox,#mlebox,#stlbox,#pmbox,#kpbox,#pbbox,#krbox,#hmsbox'),sec='sb' in d?'p11':pd?(/^(cibox|sjthn|ksbox|mlebox|stlbox)$/.test(pd.id)?'p1':'p2'):(el.closest('section')||{}).id||'';/* kartu yang pindah tab (Des 2026): kunci simpan tetap memakai tab asal agar pekerjaan lama cocok */return sec+'|'+ks.map(k=>k+'='+d[k]).join('&')}
 function fields(){const seen={},out=[];document.querySelectorAll('main input,main select,main textarea').forEach(el=>{if(skip(el))return;let k=keyOf(el);if(!k)return;seen[k]=(seen[k]||0)+1;if(seen[k]>1)k+='~'+seen[k];out.push([k,el])});return out}
 function valOf(el){return el.type==='checkbox'||el.type==='radio'?!!el.checked:el.value}
 function snapshot(){const o={};fields().forEach(([k,el])=>o[k]=valOf(el));return o}

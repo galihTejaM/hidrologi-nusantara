@@ -1,4 +1,4 @@
-// ===== Isian HEC-HMS (tab 5, grup C) =====
+// ===== Isian HEC-HMS (tab 11) =====
 // Menyiapkan nilai yang diketik/ditempel ke HEC-HMS 4.x (satuan Metric) agar hidrograf aplikasi dapat dijalankan ulang
 // dan dibandingkan. Nama isian mengikuti label HEC-HMS 4.14: SCS Curve Number (Initial Abstraction MM, Curve Number,
 // Impervious %), SCS Unit Hydrograph (Graph Type Standard, Lag Time MIN), Snyder (Standard, Standard Lag HR, Peaking
@@ -76,7 +76,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
   await d.save({filename:name,data:new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})])});say('Tersimpan: '+name)}catch(err){say(err&&err.code==='declined'?'Penyimpanan dibatalkan.':'Gagal menyimpan'+(err&&err.message?': '+err.message:'.'))}});
 document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#sbbox,#sbhasil'))re()});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#sbreset'))re()});
-(function mount(){const o=document.getElementById('out');if(!o)return;if(!document.getElementById('hmsbox')){(o.parentNode||o).insertAdjacentHTML('beforeend','<div class="card" id="hmsbox"></div>')/* di akhir tab 5; kartu analisis lanjutan pindah ke tab 6 (tata.js) */}re();
+(function mount(){const o=document.getElementById('out');if(!o)return;if(!document.getElementById('hmsbox')){(document.getElementById('p3')||o.parentNode).insertAdjacentHTML('beforeend','<div class="card" id="hmsbox"></div>')/* di tab 11 bersama berkas unduhan (Des 2026) */}re();
  new MutationObserver(()=>re()).observe(o,{childList:true})})();
 window.HidroHms={data:hmsData,book:hmsBook,nama:namaHms};
 })();

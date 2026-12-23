@@ -1,9 +1,13 @@
 // Pecahan dari inti.js (perapian tahap E, isi tidak diubah): nomor subbab (noJ), pola hujan/hyetograf (tpPat, hyCalc), pembungkus grafik.
 // Dimuat berurutan sebelum inti.js; semua nama tetap global seperti sebelumnya.
 // Nomor subbab terkini menurut judul kartu (dipakai teks rujukan seperti "Diisi di 4.5" agar tidak usang saat urutan berubah)
-function noJ(p,judul,cad){try{const sec=document.getElementById('p'+p);if(sec)for(const h of sec.querySelectorAll('h2')){const s=h.querySelector('.stn');if(!s)continue;const t=(h.dataset.k||h.textContent.slice(s.textContent.length)).trim();if(t.startsWith(judul))return s.textContent}}catch(_){}return cad}
+function noJ(p,judul,cad){try{const sec=document.getElementById('p'+p);if(sec)for(const h of sec.querySelectorAll('h2')){const d=h.closest('details'),s=(d&&d.id!=='advd'?((d.parentElement.closest('.card')||h).querySelector('h2')||h):h).querySelector('.stn');if(!s)continue;const t=(h.dataset.k||h.textContent.replace(/^\d+\.\d+/,'')).trim();if(t.startsWith(judul))return s.textContent}}catch(_){}return cad}
 // Lipatan "Rincian" tiap kartu: paling banyak tiga butir (rumus, rujukan, catatan); butir kosong dilewati
 const rinci=(...b)=>{b=b.filter(Boolean);return b.length?`<details class="nrc rin"><summary>Rincian</summary><div><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul></div></details>`:''};
+// Lipatan pilihan di dalam kartu (.lip); isiUlang menggambar ulang isi tanpa menutup lipatan yang sedang dibuka
+const lip=(id,judul,isi,buka)=>`<details class="lip" id="${id}"${buka?' open':''}><summary>${judul}</summary><div>${isi}</div></details>`;
+const lipBuka=el=>{const b=[...el.querySelectorAll('details[id][open]')].map(d=>d.id);return()=>b.forEach(k=>{const d=document.getElementById(k);if(d)d.open=true})};
+const isiUlang=(el,html)=>{const p=lipBuka(el);el.innerHTML=html;p()};
 // Pola hujan (tpPat) dan hyetograf (hyCalc) satu-satunya, dipakai semua kartu (dulu ada salinan lama di sini dan versi baru di hujan-jam-jaman.js).
 // ===== Distribusi temporal hujan: pola baku dan pola empiris dari data jam-jaman =====
 const TANI=[26,24,17,13,7,5.5,4,3.5],SCS2=[0,.011,.022,.034,.048,.063,.080,.098,.120,.147,.181,.235,.663,.772,.820,.854,.880,.902,.921,.937,.952,.965,.977,.989,1];
@@ -170,8 +174,7 @@ document.addEventListener('pointermove',chHover);document.addEventListener('poin
 document.addEventListener('scroll',hide,true);
 const MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 function gbCard(){const g=grubbs(R.years.map((y,i)=>[y,R.am[i]]));if(!g)return '';const o=[...g.up.map(p=>p[0]+': '+f(p[1],1)+' mm (atas)'),...g.dn.map(p=>p[0]+': '+f(p[1],1)+' mm (bawah)')],ok=!o.length;
- return `<div class="card"><h2>Uji pencilan (outlier) Grubbs-Beck deret hujan maksimum tahunan</h2><div class="sub">Grubbs-Beck (Bulletin 17B, taraf 10%) pada logaritma hujan harian maksimum tahunan wilayah (n = ${g.n} tahun, ${YR[0]}–${YR[1]}): batas = 10^(ȳ ± Kn·s), Kn = ${f(g.Kn,3)}.</div>
- <div class="k"><div><b style="color:${ok?'var(--c3)':'var(--c2)'}">${ok?'LOLOS':'ADA PENCILAN'}</b><span>${ok?'tidak ada pencilan, lanjut ke uji distribusi':'periksa kejadiannya sebelum lanjut'}</span></div><div><b>${f(g.lo,1)} – ${f(g.hi,1)} mm</b><span>rentang wajar (batas bawah – atas)</span></div></div>
+ return `<div class="card"><h2>Uji pencilan (outlier) Grubbs-Beck deret hujan maksimum tahunan</h2><div class="sm">${ok?'Tidak ada tahun yang menyimpang jauh.':'Periksa tahun pencilan sebelum lanjut.'} <span>Rentang wajar</span> ${f(g.lo,1)} – ${f(g.hi,1)} mm.</div>
  ${(()=>{const yv=R.years.map((y,i)=>[y,R.am[i]]).filter(p=>p[1]>0),L=yv.map(p=>Math.log10(p[1])),ym=HM.mean(L),sy=HM.sd(L),gs=HM.skew?HM.skew(L):NaN,st=v=>v>g.hi?['Pencilan atas','c2']:v<g.lo?['Pencilan bawah','c2']:['Lolos','c3'];
  return `<div class="sc mt"><table><tr><th style="text-align:left">Parameter</th><th>Nilai</th><th style="text-align:left">Keterangan</th></tr>
  <tr><td style="text-align:left">Jumlah data n</td><td>${g.n}</td><td style="text-align:left">tahun</td></tr>
@@ -183,7 +186,7 @@ function gbCard(){const g=grubbs(R.years.map((y,i)=>[y,R.am[i]]));if(!g)return '
  <tr><td style="text-align:left">Batas bawah X<sub>L</sub></td><td><b>${f(g.lo,2)}</b></td><td style="text-align:left">10^(ȳ − Kn·s) mm</td></tr>
  <tr><td style="text-align:left">Data terbesar / terkecil</td><td>${f(Math.max(...R.am),2)} / ${f(Math.min(...R.am.filter(v=>v>0)),2)}</td><td style="text-align:left">${f(Math.max(...R.am),2)} ${Math.max(...R.am)>g.hi?'&gt;':'≤'} X<sub>H</sub>; ${f(Math.min(...R.am.filter(v=>v>0)),2)} ${Math.min(...R.am.filter(v=>v>0))<g.lo?'&lt;':'≥'} X<sub>L</sub></td></tr></table></div>
  ${chart({t:'Uji pencilan',xl:'Tahun',yl:'Hujan harian maks. (mm)',x:R.years,xp:'Tahun ',u:' mm',td:1,y1:Math.max(g.hi,...R.am)*1.1,ref:[{y:g.hi,label:'Batas atas X_H = '+f(g.hi,1)+' mm',c:'c2'},{y:g.lo,label:'Batas bawah X_L = '+f(g.lo,1)+' mm',c:'c2'}],s:[{type:'bar',c:'c1',n:'Hujan harian maksimum tahunan wilayah',y:R.am,td:1}],cap:'Batang di luar kedua garis putus-putus adalah pencilan.'})}
- <details class="mt" open><summary style="cursor:pointer;font-weight:600">Tabel uji pencilan (outlier) per tahun (${yv.length} data)</summary><div class="sc"><table><tr><th>No</th><th>Tahun</th><th>X (mm)</th><th>log X</th><th>X<sub>L</sub> (mm)</th><th>X<sub>H</sub> (mm)</th><th>Hasil</th></tr>
+ <details class="mt"><summary style="cursor:pointer;font-weight:600">Tabel uji pencilan (outlier) per tahun (${yv.length} data)</summary><div class="sc"><table><tr><th>No</th><th>Tahun</th><th>X (mm)</th><th>log X</th><th>X<sub>L</sub> (mm)</th><th>X<sub>H</sub> (mm)</th><th>Hasil</th></tr>
  ${yv.map((p,i)=>{const t=st(p[1]);return `<tr><td>${i+1}</td><td>${p[0]}</td><td>${f(p[1],2)}</td><td>${f(L[i],4)}</td><td>${f(g.lo,2)}</td><td>${f(g.hi,2)}</td><td style="color:var(--${t[1]})"><b>${t[0]}</b></td></tr>`}).join('')}</table></div></details>`})()}
- ${ok?'':`<div class="w">Pencilan: <b>${o.join('; ')}</b>. ${g.up.length?'Pencilan atas: periksa kebenarannya (cocokkan dengan stasiun atau titik GPM lain); buang hanya bila tidak terbukti benar. ':''}${g.dn.length?'Pencilan bawah boleh dibuang (Modul 1 BTB 2022, 3.1). ':''}Perbaiki data di tab 1.</div>`}
- ${g.n<10?'<div class="sm">Rumus Kn disusun untuk n 10–149; untuk n &lt; 10 hasilnya hanya indikatif.</div>':''}</div>`}
+ ${ok?'':`<div class="w">Pencilan: <b>${o.join('; ')}</b>. ${g.up.length?'Pencilan atas dibuang hanya bila terbukti salah. ':''}${g.dn.length?'Pencilan bawah boleh dibuang (Modul 1 BTB 2022). ':''}Perbaiki data di tab 1.</div>`}
+ ${rinci('<b>Rumus:</b> batas = 10^(ȳ ± Kn·s) dari logaritma hujan maksimum tahunan.','<b>Rujukan:</b> Grubbs-Beck, Bulletin 17B, taraf 10%.',g.n<10?'<b>Catatan:</b> rumus Kn disusun untuk 10–149 tahun data; di bawah 10 tahun hasilnya hanya indikatif.':'')}</div>`}

@@ -11,7 +11,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
   await pg.waitForFunction(()=>typeof LAST!=='undefined'&&LAST&&LAST.sd,null,{timeout:90000});await sleep(2500);return pg};
  const baca=pg=>pg.evaluate(()=>{const tx=e=>e?e.textContent.replace(/\s+/g,' '):'',kartu=j=>{const h=[...document.querySelectorAll('main section[id^=p] h2')].find(h=>(h.dataset.k||h.textContent.replace(/^\d+\.\d+\s*/,'')).startsWith(j));return h&&h.closest('.card')};
   const stn=j=>{const k=kartu(j),s=k&&k.querySelector('h2 .stn');return s?s.textContent:''};
-  return{no:{met:stn('Pemilihan metode'),sel:stn('Bobot titik GPM'),kal:stn('Kalibrasi dan validasi'),lap:stn('Laporan hasil perhitungan'),das:stn('Parameter DAS')},
+  return{no:{met:stn('Pilihan distribusi'),sel:stn('Bobot titik GPM'),kal:stn('Kalibrasi dan validasi'),lap:stn('Laporan hasil perhitungan'),das:stn('Parameter DAS')},
    arf:tx(document.getElementById('arfbox')),a:document.getElementById('iA').value,ci:tx(document.querySelector('#cim').closest('.fld').querySelector('small')),rv:tx(document.querySelector('#rvh').closest('.fld').querySelector('small')),
    da:tx(document.querySelector('#darep').closest('label')),pgm:tx(document.querySelector('#pgm').closest('.fld').querySelector('small')),rc:tx(kartu('Laporan hasil perhitungan').querySelector('.sub')),
    gama:tx(document.getElementById('gOut')),
@@ -24,8 +24,9 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
   buka('id',{viewport:{width:360,height:780},isMobile:true,hasTouch:true}).then(async pg=>{const r={};for(const i of [2,6,11]){await pg.evaluate(i=>document.querySelector(`#nv button[data-i="${i}"]`).click(),i);await sleep(500);r[i]=await pg.evaluate(()=>[document.documentElement.scrollWidth,innerWidth])}
    r.k=await pg.evaluate(()=>['cerah','gelap'].map(t=>{HidroTema.set(t);const rgb=s=>s.match(/[\d.]+/g).slice(0,3).map(Number),L=c=>{const x=c.map(v=>{v/=255;return v<=0.03928?v/12.92:((v+0.055)/1.055)**2.4});return .2126*x[0]+.7152*x[1]+.0722*x[2]},g=getComputedStyle(document.querySelector('.tgb')),p=L(rgb(g.color)),q=L(rgb(g.backgroundColor));return (Math.max(p,q)+.05)/(Math.min(p,q)+.05)}));return r})]);
  cek('ARF: luas DAS tampil sesuai isian sejak dibuka, rujukan tab 3',a.arf.includes('luas DAS A = '+(+a.a).toFixed(2).replace('.',',')+' km² (tab 3)'),a.arf.match(/luas DAS A.{30}/));
- cek('pilihan distribusi dirujuk ke '+a.no.met+' (ARF dan selang kepercayaan)',a.no.met.startsWith('4.')&&a.arf.includes('mengikuti kartu Pemilihan metode hujan rencana.')&&a.ci==='Diisi di '+a.no.met,[a.ci,a.no]);
- cek('kalibrasi dirujuk ke tab 7, laporan ke tab 11, laporan lengkap mencakup tab 1–9',a.no.kal.startsWith('7.')&&/di tab 7\. Diisi di 5\.5$/.test(a.rv)&&a.no.lap.startsWith('11.')&&/\(tab 11\)/.test(a.da)&&/tab 1 sampai 9/.test(a.rc),[a.rv,a.da,a.no]);
+ cek('pilihan distribusi dirujuk ke '+a.no.met+' (selang kepercayaan)',a.no.met==='4.3'&&a.ci==='Diisi di '+a.no.met,[a.ci,a.no]);
+ cek('nama kartu lama tidak disebut lagi, juga sesudah kappa diganti',await(await buka('id')).evaluate(async()=>{const k=KAP;setKap(k-.01);setKap(k);await new Promise(r=>setTimeout(r,1500));const t=document.querySelector('main').textContent;return /kappa specified” memakai κ = [-−]?\d,\d+\./.test(t)&&!/Pemilihan metode hujan rencana|Kurva frekuensi dan selang/.test(t)}));
+ cek('kalibrasi dirujuk ke tab 7, laporan ke tab 11, laporan lengkap mencakup tab 1–9',a.no.kal.startsWith('7.')&&/di tab 7\. Dipilih di bilah atas tab 5\.$/.test(a.rv)&&a.no.lap.startsWith('11.')&&/\(tab 11\)/.test(a.da)&&/tab 1 sampai 9/.test(a.rc),[a.rv,a.da,a.no]);
  cek('Gama I merujuk kartu Parameter DAS',!/A, L, dan S diambil/.test(a.gama)||a.gama.includes('dari kartu Parameter DAS (tab 3)'),a.gama.slice(0,200));
  cek('3.4 dan 3.5: satu kalimat di kartu, cara menghitung bobot hanya di Rincian',/^Titik GPM berupa grid teratur/.test(a.pgm)&&a.sub.every(t=>(t.match(/\./g)||[]).length===1)&&a.rin.every(n=>n===1),[a.pgm,a.sub,a.rin]);
  cek('empat kartu pembanding bertanda, kalimat berulang hilang',a.tag.every(t=>t==='Pembanding')&&a.ulang.every(n=>n===0),[a.tag,a.ulang]);

@@ -1,4 +1,4 @@
-// Uji kartu 4.15 Statistik lanjutan (AD, PPCC, L-moment, ML, MGBT), Des 2026.
+// Uji kartu 6.14 Statistik lanjutan (AD, PPCC, L-moment, ML, MGBT), Des 2026.
 // Angka acuan dihitung terpisah dengan Python: lmoments3 1.0.8 (L-moment Hosking), scipy 1.18 (ML: gumbel_r, genextreme,
 // pearson3, lognorm), A² dan PPCC dari rumus langsung, kuantil ω MGBT dari 400.000 sampel normal numpy. Data: contoh Way Apu.
 // Siapkan: python3 -m http.server 8790 -d www   lalu: node tools/uji/uji_statistik_lanjutan.js
@@ -20,14 +20,14 @@ const dekat=(a,b,t)=>Math.abs(a-b)<=t;
  const a0=await angka();
 
  console.log('1. Letak kartu dan hasil lama');
- await buka(1);await kartu();
- const L=await pg.evaluate(()=>({h:[...document.querySelectorAll('#p1 h2')].map(h=>[(h.querySelector('.stn')||{}).textContent,(h.dataset.k||'').slice(0,30)]),grp:(document.getElementById('stlbox').closest('.grp')||{}).id}));
+ await buka(11);await kartu();
+ const L=await pg.evaluate(()=>({h:[...document.querySelectorAll('#p11 h2')].map(h=>[(h.querySelector('.stn')||{}).textContent,(h.dataset.k||'').slice(0,30)]),grp:(document.getElementById('stlbox').closest('.grp')||{}).id}));
  const i15=L.h.findIndex(x=>/^Statistik lanjutan/.test(x[1]));
- cek('kartu 4.15 sesudah 4.14 MLE untuk GEV (4.1–4.14 tidak bergeser)',i15>0&&L.h[i15][0]==='4.15'&&/^MLE untuk GEV/.test(L.h[i15-1][1])&&L.h[i15-1][0]==='4.14'&&/^Uji kecocokan/.test(L.h[3][1])&&L.h[3][0]==='4.4',L.h);
+ cek('kartu 6.14 sesudah 6.13 MLE untuk GEV di tab 6',i15>0&&L.h[i15][0]==='6.14'&&/^MLE untuk GEV/.test(L.h[i15-1][1])&&L.h[i15-1][0]==='6.13',L.h);
  const M=await pg.evaluate(()=>{const U=HidroSL.get(),j=R.T.indexOf(100),q=(d,e)=>U.rows.find(r=>r.d===d&&r.e===e).q[j];
   return{gum:[q('gum','mom'),R.gumbel[j]],gev:[q('gev','mom'),pq('gev',j)],p3:[q('p3','mom'),R.p3[j]],lp3:[q('lp3','mom'),R.lp3[j]],ln:[q('ln','mom'),R.logn[j]],ln3:[q('ln3','mom'),R.ln3[j]]}});
- cek('baris Momen = kolom tabel hujan rencana 4.6 (selisih < 0,06 mm, pembulatan tabel)',Object.values(M).every(([a,b])=>dekat(a,b,0.06)),M);
- cek('nilai tabel 4.6 Way Apu tetap: Gumbel 205,1; P3 190,7; LP3 206,2; LN 207,8; LN3 191,0; GEV 190,8',dekat(M.gum[1],205.1,1e-9)&&dekat(M.p3[1],190.7,1e-9)&&dekat(M.lp3[1],206.2,1e-9)&&dekat(M.ln[1],207.8,1e-9)&&dekat(M.ln3[1],191.0,1e-9)&&dekat(M.gev[1],190.81,0.01),M);
+ cek('baris Momen = kolom tabel hujan rencana 4.4 (selisih < 0,06 mm, pembulatan tabel)',Object.values(M).every(([a,b])=>dekat(a,b,0.06)),M);
+ cek('nilai tabel 4.4 Way Apu tetap: Gumbel 205,1; P3 190,7; LP3 206,2; LN 207,8; LN3 191,0; GEV 190,8',dekat(M.gum[1],205.1,1e-9)&&dekat(M.p3[1],190.7,1e-9)&&dekat(M.lp3[1],206.2,1e-9)&&dekat(M.ln[1],207.8,1e-9)&&dekat(M.ln3[1],191.0,1e-9)&&dekat(M.gev[1],190.81,0.01),M);
 
  console.log('2. Penaksiran L-moment dan ML dibanding pustaka acuan (Python)');
  const P=await pg.evaluate(()=>{const x=R.am,o={};for(const d of ['gum','gev','p3','lp3','ln','ln3'])for(const e of ['lm','ml']){const p=HidroSL.fit(d,e,x);o[d+e]={P:p,q:HidroSL.QF[d](p,0.99)}}o.lm=HidroSL.lmom(x);return o});
@@ -85,7 +85,7 @@ const dekat=(a,b,t)=>Math.abs(a-b)<=t;
  cek('jurnal: tabel 18 kombinasi × 8 kolom',J.t&&J.t[0]===18&&J.t[1]===8,J.t);
  cek('jurnal: paragraf AD/PPCC dan MGBT',/diuji dengan Anderson-Darling/.test(J.p)&&/MGBT .*tidak menemukan pencilan bawah/.test(J.p),J.p.slice(-600));
  cek('jurnal: rujukan Stephens, Filliben, Vogel, Stute, Cohn, England (Bulletin 17C)',['Stephens','Filliben','Vogel','Stute','Cohn','Bulletin 17C'].every(k=>J.refs.includes(k)));
- cek('laporan lengkap: tabel kartu 4.15 ikut (kombinasi dan MGBT)',J.capL.length>=2,J.capL);
+ cek('laporan lengkap: tabel kartu 6.14 ikut (kombinasi dan MGBT)',J.capL.length>=2,J.capL);
  cek('menyusun laporan tidak mengubah angka hasil',a0===await angka());
 
  console.log('8. Excel: lembar Pemeriksaan bagian F');
@@ -113,11 +113,11 @@ print(json.dumps({'d':d,'ly':ly,'m':ws.cell(m,2).value,'w1':ws.cell(w,5).value})
   cek('Excel: 18 layak, MGBT 0 pencilan, ω₁ = −2,016',E.ly===18&&E.m===0&&dekat(E.w1,-2.0155,1e-3),E)}
 
  console.log('9. Terjemahan EN/ZH/JA');
- for(const lang of ['en','zh','ja']){const T=await buat(lang);await T.buka(1);await T.kartu();
+ for(const lang of ['en','zh','ja']){const T=await buat(lang);await T.buka(11);await T.kartu();
   const s=await T.pg.evaluate(()=>{const b=document.getElementById('stlbox');if(b.classList.contains('min'))b.querySelector('.ccb').click();b.querySelectorAll('details').forEach(d=>d.open=true);
    const ID=/\b(dan|yang|tidak|dengan|pencilan|metode|sebaran|taksiran|layak|bawah|lolos|kombinasi|dipakai|sampel|rumus|Rincian|Distribusi|Penaksiran|Tahun|Hasil|dipilih|Bukan|Momen)\b/i,o=[];
    const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement.closest('.notr'))continue;const t=n.nodeValue.trim();if(ID.test(t))o.push(t)}return{o,num:(b.querySelector('h2 .stn')||{}).textContent}});
-  cek(lang.toUpperCase()+': kartu 4.15 tanpa sisa teks Indonesia',s.o.length===0&&s.num==='4.15',s);await T.c.close();if(T.err.length)err.push(...T.err)}
+  cek(lang.toUpperCase()+': kartu 6.14 tanpa sisa teks Indonesia',s.o.length===0&&s.num==='6.14',s);await T.c.close();if(T.err.length)err.push(...T.err)}
 
  cek('tidak ada galat halaman',err.length===0,err);
  console.log(`\nHasil: ${ok} lolos, ${gagal} gagal${lewat?', '+lewat+' dilewati':''}`);await br.close();process.exit(gagal?1:0)})();

@@ -21,9 +21,9 @@ const med=a=>{const s=[...a].sort((p,q)=>p-q),n=s.length;return n%2?s[(n-1)/2]:(
  cek('|Z| Mann-Kendall sama dengan kartu uji konsistensi',d.mk!=null&&dekat(Math.abs(d.T.Z),d.mk,1e-6),[d.T.Z,d.mk]);
  cek('histogram: jumlah semua kelas = n',d.H.c.reduce((a,b)=>a+b,0)===d.x.length,d.H.c);
  const kartu=await pg.evaluate(()=>[...document.querySelectorAll('#p1 > .card h2')].map(h=>h.textContent));
- cek('kartu data menjadi 4.1 dan Pemilihan metode 4.5 (urutan tata letak PR 40)',/^4\.1Data hujan harian/.test(kartu[0])&&kartu.some(t=>/^4\.5Pemilihan metode/.test(t)),kartu.slice(0,9));
+ cek('kartu data 4.1 dan Pilihan distribusi 4.3',/^4\.1Hujan maksimum tahunan/.test(kartu[0])&&kartu.some(t=>/^4\.3Pilihan distribusi/.test(t)),kartu.slice(0,9));
 
- console.log('2. Kertas probabilitas');
+ console.log('2. Kertas probabilitas');await bukaSemua();await pg.evaluate(()=>{document.getElementById('hrfq').open=true});
  for(const v of ['gum','nor']){await bukaSemua();await pg.selectOption('#fqx',v);await sleep(400);
   const t=await pg.evaluate(()=>[...document.querySelectorAll('#fqbox svg.ch text')].map(e=>e.textContent));
   cek(`sumbu ${v}: label kala ulang 1,01 sampai 1.000 tampil`,t.includes('1,01')&&t.includes('1.000'),t.slice(0,14))}
@@ -32,7 +32,7 @@ const med=a=>{const s=[...a].sort((p,q)=>p-q),n=s.length;return n%2?s[(n-1)/2]:(
  cek('Gumbel lurus terhadap variat tereduksi (selisih ≤ 0,2 mm karena pembulatan)',lurus<=0.2,lurus);
  await bukaSemua();await pg.selectOption('#fqx','log');
 
- console.log('3. Kepekaan tahun');
+ console.log('3. Pengaruh tahun tertentu (tab 6)');await pg.evaluate(()=>document.querySelector('#nv button[data-i="11"]').click());await sleep(1200);await bukaSemua();
  cek('tanpa pilihan: petunjuk tampil',await pg.evaluate(()=>/Ketuk satu/.test(document.getElementById('sjthnout').textContent)));
  const y0=await pg.evaluate(()=>String(R.years[R.am.indexOf(Math.max(...R.am))]));await pg.click(`#sjthn [data-thn="${y0}"]`);await sleep(400);
  const k=await pg.evaluate(y=>{const m=document.getElementById('iM').value,keep=R.am.filter((_,i)=>R.years[i]!==+y),q0=qFor(R.am,m),q1=qFor(keep,m),i=R.T.indexOf(100);
@@ -46,7 +46,7 @@ const med=a=>{const s=[...a].sort((p,q)=>p-q),n=s.length;return n%2?s[(n-1)/2]:(
 
  console.log('4. Asal angka PMP');
  const p=await pg.evaluate(()=>{const P=pmpFull(R.am);let t=PMPTB[0];PMPTB.forEach(r=>{if(P.N>=r[0])t=r});const fN1=Math.pow(10,Math.pow(Math.max(0,-.00762*P.N+.38887),1/.3));
-  return{P,k1:t[1]*P.r1+t[2],fN1,dots:document.querySelectorAll('#sjpmp circle').length,sub:document.querySelector('#sjpmp .sub').textContent}});
+  return{P,k1:t[1]*P.r1+t[2],fN1,dots:document.querySelectorAll('#sjpmp circle').length,sub:document.querySelector('#sjpmp .k').textContent}});
  cek('k1 × fN rata-rata pada titik bacaan = Xn terkoreksi / Xn',dekat(p.k1*p.fN1,p.P.Xc/p.P.Xn,1e-9),[p.k1*p.fN1,p.P.Xc/p.P.Xn]);
  cek('5 titik bacaan pada 4 grafik',p.dots===5,p.dots);
  cek('PMP di kartu sama dengan pmpFull',p.sub.includes(p.P.pmp.toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1})),p.sub);
@@ -56,7 +56,7 @@ const med=a=>{const s=[...a].sort((p,q)=>p-q),n=s.length;return n%2?s[(n-1)/2]:(
  const v=await pg.evaluate(()=>{const tr=[...document.querySelectorAll('#out tr')].find(r=>/Cek volume HSS/.test(r.textContent));const A=LAST.A,vo=u=>u.reduce((a,q)=>a+q,0)*3.6/A;
   return{sel:tr?[...tr.cells].slice(1).map(c=>c.textContent):null,ref:[LAST.uhS,LAST.uhN,LAST.uhI,LAST.uhK].map(vo),kmx:document.querySelectorAll('#out .k .kmx').length,qmx:document.querySelectorAll('#out td.qmx').length,nq:[...document.querySelectorAll('#out table')].find(t=>/Qp Nakayasu \(m³\/s\)/.test(t.textContent)).rows.length-1,mx:Math.max(LAST.mS,LAST.mN,LAST.mI,LAST.mK),kb:(document.querySelector('#out .k .kmx b')||{}).textContent}});
  cek('baris cek volume: 4 HSS ≈ 1,000 mm ✓',v.sel&&v.sel.length===4&&v.ref.every(x=>Math.abs(x-1)<=0.02)&&v.sel.every(s=>/✓/.test(s)),v);
- cek('satu kotak Qp tertinggi ditandai dan nilainya = maks',v.kmx===1&&dekat(num(v.kb.split(' ')[0]),v.mx,0.001),v);
+ cek('satu kotak Qp ditandai, yaitu HSS yang dipakai (SCS)',v.kmx===1&&dekat(num(v.kb.split(' ')[0]),518.94,0.001),v);
  cek('tiap baris kala ulang punya satu sel Qp tertinggi',v.qmx>=v.nq,v);
 
  console.log('6. Durasi kritis');
@@ -69,9 +69,9 @@ const med=a=>{const s=[...a].sort((p,q)=>p-q),n=s.length;return n%2?s[(n-1)/2]:(
  // kartu Saran durasi dan Durasi kritis kini satu (#tdbox); saran = durasi ≥ tc dengan Qp selubung terbesar
  const td=await pg.evaluate(()=>{const D=tdData(),H=D.H,Dm=Math.max(1,Math.ceil(D.tc-1e-9));let b=null;H.out.forEach(r=>{if(r.D>=Dm&&(!b||r.env>b.env+1e-9))b=r});return{rec:D.rec,acuan:b?b.D:24,sjdk:!!document.getElementById('sjdk'),kartu:document.querySelectorAll('#tdbox h2').length}});
  cek('satu kartu durasi (kartu Durasi kritis terpisah sudah tidak ada) dan saran = durasi ≥ tc dengan Qp terbesar',!td.sjdk&&td.kartu===1&&td.rec===td.acuan,td);
- const b=await pg.$('#tdbox [data-tduse]');cek('tombol Pakai durasi tampil',!!b);
+ const b=await pg.$('#tdinfo [data-tduse]');cek('tombol Pakai durasi tampil',!!b);
  if(b){const dd=await b.getAttribute("data-tduse");await bukaSemua();await b.click();await sleep(1500);
-  const s=await pg.evaluate(()=>({td:document.getElementById('iTd').value,L:LAST.Td,t:document.getElementById('tdbox').textContent}));
+  const s=await pg.evaluate(()=>({td:document.getElementById('iTd').value,L:LAST.Td,t:document.getElementById('tdinfo').textContent}));
   cek('setelah Pakai: durasi terpasang, hidrograf dihitung ulang, pesan "sudah durasi kritis"',s.td===dd&&s.L===+dd&&/sudah durasi kritis/.test(s.t),s)}
  cek('pola R24 penuh: Qp tidak naik bila durasi diperpanjang (makin singkat makin deras)',await pg.evaluate(()=>HidroSajian.dkHitung(LAST,'td').out.every((r,i,a)=>!i||r.S<=a[0].S+1e-9)));
 
@@ -121,6 +121,6 @@ const med=a=>{const s=[...a].sort((p,q)=>p-q),n=s.length;return n%2?s[(n-1)/2]:(
  await pg.evaluate(()=>localStorage.setItem('hidro-bahasa','en'));await c.addInitScript(()=>localStorage.setItem('hidro-bahasa','en'));await pg.reload();
  await pg.waitForFunction(()=>window.HidroSajian&&document.getElementById('sjdata'),null,{timeout:60000});await sleep(2500);
  const en=await pg.evaluate(()=>[document.querySelector('#sjdata h2').textContent,document.querySelector('#sjthn h2').textContent,document.querySelector('#sjpmp h2').textContent,(document.querySelector('#tdbox h2')||{}).textContent]);
- cek('judul kartu baru diterjemahkan',/Annual maximum daily rainfall/.test(en[0])&&/Sensitivity/.test(en[1])&&/PMP/.test(en[2])&&/critical/i.test(en[3]),en);
+ cek('judul kartu baru diterjemahkan',/Annual maximum rainfall/.test(en[0])&&/Effect of a particular year/.test(en[1])&&/PMP/.test(en[2])&&/critical/i.test(en[3]),en);
  cek('tanpa galat halaman',err.length===0,err);
  console.log(`\n${ok} lulus, ${gagal} gagal`);await br.close();process.exit(gagal?1:0)})().catch(e=>{console.error(e);process.exit(1)});

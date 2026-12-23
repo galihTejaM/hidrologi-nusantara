@@ -1,4 +1,4 @@
-// ===== Kartu Keruntuhan bendungan (tab 5, kelompok D) =====
+// ===== Kartu Keruntuhan bendungan (tab 8) =====
 // Tampilan untuk mesin keruntuhan.js: isian bendungan, titik hilir, hasil, grafik, tabel, dan penilaian.
 // Berdiri sendiri: tidak membaca atau mengubah hidrograf banjir rencana tab 5.
 // Kartu tanpa isian lengkap diberi kelas norc sehingga tidak masuk laporan Word/PDF.
@@ -60,7 +60,7 @@ function hasil(D){if(!D)return `<div class="nt mt"><span>Isi tinggi air dan volu
  <p>Penelusuran memakai Muskingum-Cunge parameter tetap dengan penampang trapesium. Kedalaman dihitung dengan Manning pada debit puncak; bantaran, jembatan, dan aliran balik tidak dihitung.</p>
  <p class="notr">Froehlich (1995a, 1995b); MacDonald & Langridge-Monopolis (1984); Von Thun & Gillette (1990); Wetmore & Fread (1984); Wahl (1998, 2004); Cunge (1969); Hayami (1951); Ponce (1989); HEC TD-39 (2014).</p></div></details>`}
 function segarkan(){const b=$('krbox'),e=$('krbres');if(!b||!e)return;let D=null;try{D=hitung();const h=hasil(D);if(e.__h!==h){e.__h=h;e.innerHTML=h}}catch(err){console.error(err);e.__h='';e.innerHTML='<div class="er mt">Hitungan gagal. Periksa isian.</div>'}
- b.classList.toggle('norc',!D);try{ccApply(2)}catch(_){}}
+ b.classList.toggle('norc',!D);try{ccApply(9)}catch(_){}}
 let TM=0;const nanti=()=>{clearTimeout(TM);TM=setTimeout(segarkan,180)};
 function simpan(){const h=$('krbdata');if(h){h.value=JSON.stringify(TK);h.dispatchEvent(new Event('input',{bubbles:true}))}}
 function baca(t){let a=[];try{a=JSON.parse(t.value||'[]')}catch(_){}TK=(Array.isArray(a)?a:[]).slice(0,MAKS).map(bersih);gambarTitik();nanti()}
@@ -71,5 +71,5 @@ document.addEventListener('input',ubah);document.addEventListener('change',ubah)
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#krbox button');if(!b)return;
  if(b.id==='krbadd'){const a=TK[TK.length-1]||{};TK.push(bersih({S0:a.S0,B:a.B,z:a.z,n:a.n}));simpan();gambarTitik();nanti();const i=document.querySelector(`#krbox [name="krb_${TK.length-1}_nm"]`);if(i)i.focus()}
  else if(b.name==='krbdel'){TK.splice(+b.value,1);simpan();gambarTitik();nanti()}});
-(function pasang(){const p2=$('p2');if(!p2||$('krbox'))return;const c=document.createElement('div');c.className='card norc';c.id='krbox';c.innerHTML=kerangka();const a=$('pbbox');if(a&&a.parentNode)a.after(c);else p2.appendChild(c);gambarTitik();segarkan()})();
+(function pasang(){const p2=$('p2');if(!p2||$('krbox'))return;const c=document.createElement('div');c.className='card norc';c.id='krbox';c.innerHTML=kerangka();($('p9')||p2).appendChild(c);gambarTitik();segarkan()})();
 })();
