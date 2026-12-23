@@ -22,6 +22,10 @@ async function keTab3(pg){await pg.evaluate(()=>{tab(3);const c=document.getElem
   cek('alasan beda antar-HSS sesuai angkanya (Way Apu: Nakayasu tercepat, bukan tertinggi)',/Waktu puncak HSS dari yang terpendek adalah Nakayasu/.test(J.txt)&&/tidak mengikuti urutan waktu puncak/.test(J.txt)&&!/terutama disebabkan oleh waktu puncak/.test(J.txt));
   const EN=await pg.evaluate(async()=>{const I=await rpBuild();return{t:I.find(b=>b.t==='meta').titleEn,a:I.find(b=>b.t==='abs').en,it:'ITB-'+LAST.itV}});
   cek('judul dan abstract Inggris: tanpa "DAS … Watershed" ganda, nama ITB lengkap',/of the Way Apu Watershed/.test(EN.t)&&/in the Way Apu watershed/.test(EN.a)&&EN.a.includes('Snyder, '+EN.it+', and Nakayasu'),JSON.stringify(EN));
+  const SB=await pg.evaluate(async()=>{const m=DA.mod,r=DA.rep;DA.rep=true;DA.mod='nreca';const I=await rpBuild();DA.mod='mock';const K=await rpBuild();DA.mod=m;DA.rep=r;const t=x=>x.filter(b=>b.t==='p').map(b=>b.x).join(' ');
+   return{n:t(I).match(/Debit bulanan dihitung dengan metode[^.]*/)[0],k:t(K).match(/Debit bulanan dihitung dengan metode[^.]*\.J\. \w+/)[0],eq:I.some(b=>b.t==='eq'&&/GWF/.test(b.x)),ref:I.some(b=>b.t==='ref'&&/Thurin/.test(b.x))&&!K.some(b=>b.t==='ref'&&/Thurin/.test(b.x)),s:rpBedaSub(LAST),w:rpBedaSub({mS:1314.3,sd:{},lump:{mS:1173.6}})}});
+  cek('metode debit bulanan di landasan teori mengikuti pilihan (NRECA atau F.J. Mock), rumus dan rujukannya ikut',/NRECA/.test(SB.n)&&/F\.J\. Mock/.test(SB.k)&&SB.eq&&SB.ref,SB);
+  cek('gabungan sub-DAS lawan DAS utuh ditulis menurut angkanya',/518,9 m³\/dt, lebih rendah \d+% dari DAS utuh 636,7/.test(SB.s)&&/lebih tinggi 12% dari/.test(SB.w),[SB.s,SB.w]);
   cek('Creager: rumus + tabel + gambar',/Q = 1,303·C/.test(J.txt)&&J.cap.some(x=>/Koefisien Creager/.test(x))&&J.cap.some(x=>/kurva Creager/.test(x)));
   cek('tabel parameter tiap sub-DAS (L, Lc, S terukur)',J.cap.some(x=>/tiap sub-DAS/.test(x)));
   cek('tabel Ct/Cp GIUH',J.cap.some(x=>/GIUH/.test(x)));
