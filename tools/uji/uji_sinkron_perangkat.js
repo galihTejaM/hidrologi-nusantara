@@ -27,6 +27,7 @@ async function tunggu(fn,ms=20000){const t0=Date.now();while(Date.now()-t0<ms){i
  const A='http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/',H={'content-type':'application/json'};
  const su=await (await fetch(A+'accounts:signUp?key=demo',{method:'POST',headers:H,body:JSON.stringify({email:EM,password:PW,returnSecureToken:true})})).json();
  await fetch(A+'projects/demo-hidro/accounts:update',{method:'POST',headers:{...H,authorization:'Bearer owner'},body:JSON.stringify({localId:su.localId,emailVerified:true})});
+ await require('./beri_izin').beriIzin(EM);
  const br=await chromium.launch();
  const hp=await perangkat(br,390,10),lap=await perangkat(br,1440,5);
  console.log('1. HP membuat pekerjaan dan mengubah CN');

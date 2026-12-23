@@ -41,7 +41,8 @@ function fakta(){const F=[],bab=['pendahuluan'],pus=new Set(['huff19','sni2415',
   [2,10,25,50,100,1000].forEach(t=>{const i=R.T.indexOf(t);if(i>=0)A('hujan_'+t,`hujan harian rencana kala ulang ${n(t)} tahun`,pq(met,i),1,'mm')});
   if(pm)A('pmp','hujan maksimum boleh jadi (PMP) cara Hershfield',pm.pmp,1,'mm')});
  if(L&&L.uhS)coba(()=>{const Q=qAll(L)||[];if(!Q.length)return;bab.push('banjir');R_('nrcs04','nrcs07','snyder','nata','soemarto');if(document.querySelector('#crbox table'))R_('creager','btb22');
-  K('Pola hujan jam-jaman',(typeof tpPat==='function'&&tpPat(L.hy,L.Td)||{}).nm||'Mononobe dengan susunan Alternating Block');A('durasi','durasi hujan rencana yang dipakai',L.Td,0,'jam');
+  // nama pola PSA-007 memuat kala ulang yang sedang ditampilkan ("T 100", "PMP"): dibuang agar draf tidak dianggap basi
+  K('Pola hujan jam-jaman',((typeof tpPat==='function'&&tpPat(L.hy,L.Td)||{}).nm||'Mononobe dengan susunan Alternating Block').replace(/\((?:T [\d.,]+|PMP), /,'('));A('durasi','durasi hujan rencana yang dipakai',L.Td,0,'jam');
   // durasi kritis tidak dikirim: nilainya mengikuti kala ulang yang sedang ditampilkan, sehingga draf dianggap basi padahal hasil tetap
   K('Kehilangan air','metode SCS-CN');[['S','TpS'],['N','TpN'],['I','TpI'],['K','TpK']].forEach(([k,t])=>A('tp_'+nama(k),`waktu puncak HSS ${lab(k)}`,L[t],1,'jam'));
   Q.filter(q=>[2,25,100,1000,'PMF'].includes(q.T)).forEach(q=>HSS.forEach(([k])=>A((q.T==='PMF'?'pmf_':'q'+q.T+'_')+nama(k),q.T==='PMF'?`debit banjir maksimum boleh jadi (PMF) HSS ${lab(k)}`:`debit puncak kala ulang ${n(q.T)} tahun HSS ${lab(k)}`,q[k],q[k]<10?1:0,'m³/s')));
@@ -87,6 +88,12 @@ const daftarBab=a=>a.map(k=>`<span>${JUDUL[k]}</span>`).join(', ');
 function keterangan(T){if(!D)return T('Naskah ini belum memakai narasi AI.');if(D.pakai===0)return T('Narasi AI tidak dipakai di laporan.');if(!siap())return T('Narasi AI belum ikut karena hasil analisa berubah. Ketuk Susun ulang di kartu Naskah artikel.');
  const X=fakta(),n=kurang(X).length;return T('Narasi AI dipakai di {n} dari {m} bab.',{n:X.bab.length-n,m:X.bab.length})}
 
+// ---------- pilihan model ----------
+// '' = otomatis (urutan server, pindah ke cadangan bila gagal); selain itu hanya model tersebut yang dipakai
+const MODEL={'':'Otomatis',gemini:'Gemini',hostlinku:'DeepSeek','workers-ai':'Gemma'},KUNCI_MODEL='hn-narasi-model';
+let pilih='';try{const x=localStorage.getItem(KUNCI_MODEL);if(x&&MODEL[x])pilih=x}catch(_){}
+function sebabGagal(p,r){const m=MODEL[p];return/\b(402|429)\b|quota|neuron|3036/i.test(r)?`Jatah gratis ${m} sedang habis. Coba lagi nanti atau pilih model lain.`:/\b5\d\d\b|batas tunggu/.test(r)?`${m} sedang sibuk atau tidak menjawab. Coba lagi sebentar atau pilih model lain.`:`${m} tidak bisa dipakai saat ini. Pilih model lain.`}
+
 // ---------- panggilan server ----------
 async function minta(X,sesudah,saatTeks,saatPindah){const A=window.HidroAsisten,C=window.HidroCloud,u=C&&C.user&&C.user();
  if(!A||!A.aktif())throw new Error('AI belum tersedia. Laporan tetap memakai kalimat yang ada.');if(!u)throw new Error('Masuk ke akun dulu untuk memakai AI.');
@@ -96,15 +103,16 @@ async function minta(X,sesudah,saatTeks,saatPindah){const A=window.HidroAsisten,
  try{const tok=await u.getIdToken();
   const pustaka=X.pus.map(k=>k+': '+P.sitasi(RPREF[k])+', '+(String(RPREF[k]).split(/\(\d{4}[a-z]?\)\.\s*/)[1]||'').replace(/\*/g,'').split('. ')[0].slice(0,90)).join('\n');
   const f=P.teksFakta(X.F)+(X.cek.length?'\n- Butir pemeriksaan mutu yang masih perlu perhatian: '+X.cek.join('; '):'\n- Pemeriksaan mutu: tidak ada butir yang perlu perhatian');
-  const res=await fetch(A.server()+'/narasi',{method:'POST',signal:henti.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({bab:X.bab,fakta:f,pustaka,sesudah})});
+  const res=await fetch(A.server()+'/narasi',{method:'POST',signal:henti.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({bab:X.bab,fakta:f,pustaka,...(pilih?{penyedia:pilih}:{sesudah})})});
   if(res.status===429)throw new Error('Kuota harian Anda sudah habis. Coba lagi besok.');
   if(!res.ok||!res.body||!/event-stream/.test(res.headers.get('Content-Type')||''))throw new Error('AI sedang tidak bisa dihubungi. Laporan tetap memakai kalimat yang ada.');
   const rd=res.body.getReader(),dek=new TextDecoder();let sisa='',teks='',akhir=null;
   for(;;){const {value,done}=await rd.read();jaga(30000);sisa+=done?dek.decode():dek.decode(value,{stream:true});const blok=sisa.split('\n\n');sisa=done?'':blok.pop();
    for(const b of blok){const m=b.match(/^data:\s?(.*)$/m);let d=null;if(m)try{d=JSON.parse(m[1])}catch(_){}if(!d)continue;
-    if(d.ulang)teks='';if(d.proses&&ke++)saatPindah();if(d.t)teks+=d.t;if(d.galat)throw Object.assign(new Error(d.galat),{rinci:Array.isArray(d.rinci)?d.rinci.join('; ').slice(0,300):''});if(d.selesai)akhir=d;if(d.t||d.ulang)saatTeks(teks)}
+    if(d.ulang)teks='';if(d.proses&&ke++)saatPindah();if(d.t)teks+=d.t;if(d.galat){const r=Array.isArray(d.rinci)?d.rinci.join('; ').slice(0,300):'';throw Object.assign(new Error(pilih?sebabGagal(pilih,r):d.galat),{rinci:r})};if(d.selesai)akhir=d;if(d.t||d.ulang)saatTeks(teks)}
    if(done||akhir)break}
   if(!akhir)throw new Error('AI berhenti sebelum selesai. Coba lagi.');
+  if(pilih&&akhir.penyedia!==pilih)throw new Error(sebabGagal(pilih,''));
   return{teks,model:akhir.model||'AI',penyedia:akhir.penyedia||''}}
  catch(e){if(e&&e.name==='AbortError')throw new Error(putus?'Sambungan internet terputus saat AI bekerja. Coba lagi, dan biarkan aplikasi tetap terbuka.':'AI terlalu lama menjawab. Coba lagi sebentar.');if(e instanceof TypeError)throw new Error('AI sedang tidak bisa dihubungi. Laporan tetap memakai kalimat yang ada.');throw e}
  finally{clearTimeout(t);clearTimeout(habis);henti=null}}
@@ -146,13 +154,15 @@ function putar(){const b=$i('nrpr');if(!b||!maju)return;const p=maju.p,d=Math.fl
  if(p==null)g.removeAttribute('aria-valuenow');else g.setAttribute('aria-valuenow',p)}
 function kabar(t,g,r){kabarTeks=t;galat=!!g;rinci=r||'';const s=$i('nrst');if(s){s.textContent=t;s.className='sm mt'+(g?' nrg':'')}}
 const TOMBOL=(k,t,p)=>`<button type="button" class="btn${p?' pri':''}" data-nr="${k}"${sibuk?' disabled':''}>${t}</button>`;
+const pilihan=()=>`<div class="nrm" role="group" aria-label="Model AI"><span class="sm">Model AI</span>${Object.keys(MODEL).map(k=>`<button type="button" class="btn${k?' notr':''}" data-nrm="${k}" aria-pressed="${k===pilih}"${sibuk?' disabled':''}>${MODEL[k]}</button>`).join('')}</div>`;
 function isiBox(){const nB=D?Object.keys(D.bab).length:0;
- return `<div class="nrh">${D?'':TOMBOL('susun','Susun narasi dengan AI')}</div><div id="nrpr"${sibuk?' class="nrjl"':''}>${sibuk?'<i class="nrsp" aria-hidden="true"></i>':''}<div class="sm mt${galat?' nrg':''}" id="nrst" aria-live="polite">${esc(kabarTeks)}</div>${sibuk?'<b class="nrpc notr"></b><div class="nrbar nrtg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Kemajuan penulisan AI"><i></i></div><div class="sm nrbk">Biarkan aplikasi tetap terbuka sampai selesai.</div>':''}</div>${rinci?`<div class="sm notr">${esc(rinci)}</div>`:''}
+ return `${D?'':pilihan()}<div class="nrh">${D?'':TOMBOL('susun','Susun narasi dengan AI')}</div><div id="nrpr"${sibuk?' class="nrjl"':''}>${sibuk?'<i class="nrsp" aria-hidden="true"></i>':''}<div class="sm mt${galat?' nrg':''}" id="nrst" aria-live="polite">${esc(kabarTeks)}</div>${sibuk?'<b class="nrpc notr"></b><div class="nrbar nrtg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Kemajuan penulisan AI"><i></i></div><div class="sm nrbk">Biarkan aplikasi tetap terbuka sampai selesai.</div>':''}</div>${rinci?`<div class="sm notr">${esc(rinci)}</div>`:''}
  ${D?`<div id="nrbasi"></div>
  ${lip('nrdraf','Baca atau ubah narasi',`${URUT.filter(k=>D.bab[k]!=null).map(k=>`<div class="fld nrf"><label>${JUDUL[k]}</label><textarea class="nrt notr" aria-label="${JUDUL[k]}" name="nr-${k}" rows="7">${esc(D.bab[k])}</textarea><div class="w nrw" hidden></div></div>`).join('')}
  ${D.tolak.length?`<details class="nrc nrtol"><summary>Kalimat yang ditolak: ${D.tolak.length}</summary><div><ul>${D.tolak.map(x=>`<li><span class="notr">${esc(x.kal)}</span><br><small>${sebab(x.sebab)}</small></li>`).join('')}</ul></div></details>`:''}
  <label class="ck mt"><input type="checkbox" class="nrpakai"${D.pakai===0?'':' checked'}> <span>Pakai narasi AI di naskah artikel dan laporan</span></label>
- <div class="nrh mt">${TOMBOL('susun','Tulis ulang dengan model lain')}${LAMA?TOMBOL('lama','Kembalikan draf sebelumnya'):''}${TOMBOL('hapus','Hapus draf')}</div><div class="sm mt"><span>Ditulis oleh</span> <span class="notr">${esc(D.model)}</span></div>`)}`
+ <div class="nrh mt">${LAMA?TOMBOL('lama','Kembalikan draf sebelumnya'):''}${TOMBOL('hapus','Hapus draf')}</div><div class="sm mt"><span>Ditulis oleh</span> <span class="notr">${esc(D.model)}</span></div>`)}
+ <div class="mt">${pilihan()}<div class="nrh">${TOMBOL('susun',pilih?'Tulis ulang':'Tulis ulang dengan model lain')}</div></div>`
  :'<div class="sm">Yang dikirim ke AI hanya ringkasan angka hasil, tanpa nama Pekerjaan, nama DAS, dan data harian.</div>'}`}
 // tab 11 digambar ulang tiap hasil berubah (renderExp), jadi kotak ini bagian dari rpCard() dan isinya diambil dari D
 function kartu(){setTimeout(segar,0);return `<div id="nrbox"><input type="hidden" id="nrdata" value="${esc(D?JSON.stringify(D):'')}"><div id="nrisi">${isiBox()}</div></div>`}
@@ -163,6 +173,9 @@ function segar(){const X=D&&!kosong()?coba(fakta):null,basi=!!(D&&(!X||sidik(X)!
   :D.pakai===0?`<p class="sm">Narasi AI tidak dipakai di laporan.</p><div class="nrh">${TOMBOL('lihat','Terapkan narasi AI ke pratinjau',1)}</div>`:`<p class="nrok">${kr.length?`Narasi AI dipakai di ${X.bab.length-kr.length} dari ${X.bab.length} bab.`:'Narasi AI sudah masuk ke naskah artikel dan laporan.'}</p>${kr.length?`<p class="sm"><span>Masih kalimat bawaan:</span> ${daftarBab(kr)}</p>`:''}<p class="sm">Baca dan ubah seperlunya; AI bisa keliru menafsirkan hasil.</p><div class="nrh">${TOMBOL('lihat','Terapkan narasi AI ke pratinjau',1)}${kr.length?TOMBOL('lengkapi','Lengkapi dengan AI'):''}</div>`;
  if(X)URUT.forEach(k=>{if(D.bab[k]!=null)tandai(k,X)});
  const l=$i('nrlap');if(l)l.textContent=D&&D.pakai!==0&&!basi?'Narasi AI dari Naskah artikel ikut dipakai di laporan ini.':''}
+document.addEventListener('click',e=>{const m=e.target.closest&&e.target.closest('[data-nrm]');if(!m||sibuk)return;pilih=m.dataset.nrm;try{localStorage.setItem(KUNCI_MODEL,pilih)}catch(_){}
+ // draf yang sedang dibuka tetap terbuka: hanya tombolnya yang diperbarui
+ document.querySelectorAll('[data-nrm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.nrm===pilih));const u=document.querySelector('.nrm+.nrh [data-nr="susun"]');if(D&&u)u.textContent=pilih?'Tulis ulang':'Tulis ulang dengan model lain'});
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-nr]');if(!t||sibuk)return;const k=t.dataset.nr;
  if(k==='susun')jalan();else if(k==='lengkapi')jalan(true);else if(k==='lama'){const x=D;D=LAMA;LAMA=x;simpan();gambar()}else if(k==='hapus'){LAMA=D;D=null;simpan();kabar('');gambar()}
  else if(k==='lihat'){if(D&&D.pakai===0){D.pakai=1;simpan();const c=document.querySelector('.nrpakai');if(c)c.checked=true;segar()}const b=document.querySelector('#rpcard [data-rp="prev"]');if(b)b.click()}
@@ -172,6 +185,7 @@ document.addEventListener('input',e=>{const t=e.target;if(!t.classList||!t.class
 document.addEventListener('change',e=>{const t=e.target;if(t.classList&&t.classList.contains('nrpakai')&&D){D.pakai=t.checked?1:0;simpan();segar()}
  else if(t.id==='nrdata'){D=baca(t.value);LAMA=null;gambar()}});
 (function(){const st=document.createElement('style');st.textContent=`#nrbox{margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)}.nrh{display:flex;gap:8px;flex-wrap:wrap}.nrh .btn{min-height:44px}
+.nrm{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.nrm>span{flex:0 0 100%}.nrm .btn{min-height:44px}.nrm .btn[aria-pressed="true"]{border-color:var(--c1);box-shadow:inset 0 0 0 1px var(--c1);color:var(--c1);font-weight:700}
 #nrst:empty,#nrlap:empty{display:none}.nrg{color:var(--err)}.nrok{margin:12px 0 8px;font-weight:600}.nrf{margin-top:10px}.nrf textarea{width:100%;box-sizing:border-box;font:inherit;line-height:1.5;padding:9px 12px;resize:vertical}.nrw{margin-top:6px}.nrtol li{margin-bottom:8px}#nrbox .ck{min-height:44px;display:flex;align-items:center;gap:8px}
 .nrjl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:12px 0}.nrjl #nrst{flex:1;min-width:0;margin:0;color:var(--tx)}.nrbk{flex:0 0 100%}.nrpc{font-variant-numeric:tabular-nums}
 .nrsp{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--bd);border-top-color:var(--c1);animation:hsp 1s linear infinite}

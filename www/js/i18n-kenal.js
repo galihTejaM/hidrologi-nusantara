@@ -102,5 +102,7 @@
 ,'Readme diperbarui':['Updated Readme','Readme 已更新','Readme を更新']
 ,'Langkah, rumus, dan istilah sesuai fitur terbaru.':['Steps, formulas and terms match the latest features.','步骤、公式和术语与最新功能一致。','手順・数式・用語を最新機能に合わせました。']
 ,'Narasi laporan dengan AI':['Report narrative with AI','AI 撰写报告文字','AI による報告書の文章作成']
-,'Satu tombol di tab 11 menyusun draf abstrak, pendahuluan, pembahasan, dan kesimpulan; angkanya tetap dari hasil hitungan.':['One button in tab 11 drafts the abstract, introduction, discussion and conclusions; all figures still come from the calculations.','第 11 页的一个按钮即可起草摘要、引言、讨论和结论；所有数字仍来自计算结果。','タブ 11 のボタン一つで要旨・序論・考察・結論の下書きを作成します。数値はすべて計算結果のままです。']
+,'Satu tombol di tab 11 menyusun draf abstrak, pendahuluan, pembahasan, dan kesimpulan; angkanya tetap dari hasil hitungan.':['One button in tab 11 drafts the abstract, introduction, discussion and conclusions; all figures still come from the calculations.','第 11 页的一个按钮即可起草摘要、引言、讨论和结论；所有数字仍来自计算结果。','タブ 11 のボタン一つで要旨・序論・考察・結論の下書きを作成します。数値はすべて計算結果のままです。'],
+"Izin membuat pekerjaan baru":["Permission to create new projects", "新建项目的权限", "新しいプロジェクトの作成許可"],
+"Tombol + Pekerjaan baru dibuka oleh admin; ketuk Chat admin untuk meminta izin. Pekerjaan lama tetap bisa dibuka.":["The admin unlocks the + New project button; tap Chat admin to ask for access. Existing projects can still be opened.", "“新建项目”按钮由管理员开启；点击“联系管理员”申请权限。原有项目仍可打开。", "「＋新しいプロジェクト」は管理者が解除します。「管理者にチャット」で許可を依頼してください。既存のプロジェクトは引き続き開けます。"],
 })})();

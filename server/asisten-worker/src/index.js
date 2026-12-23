@@ -339,7 +339,9 @@ async function narasi(env, data, uid, ctx) {
   if (!(await pakaiKuota(env, uid))) return json({ galat: "Kuota harian habis" }, 429);
   const dasar = urutan(env, env.PENYEDIA_NARASI || "gemini,hostlinku,workers-ai");
   // "Tulis ulang dengan model lain": mulai dari penyedia sesudah penyedia draf terakhir
-  const n = dasar.indexOf(data.sesudah) + 1, daftar = [...dasar.slice(n), ...dasar.slice(0, n)];
+  const n = dasar.indexOf(data.sesudah) + 1;
+  // model dipilih sendiri oleh pengguna: hanya model itu, tanpa pindah ke cadangan
+  const daftar = dasar.includes(data.penyedia) ? [data.penyedia] : [...dasar.slice(n), ...dasar.slice(0, n)];
   const system = [{ type: "text", text: SISTEM_NARASI }];
   const pesan = [{ role: "user", content: `<fakta>\n${fakta}\n</fakta>\n<pustaka>\n${potong(typeof data.pustaka === "string" ? data.pustaka : "", BATAS_PUSTAKA)}\n</pustaka>\nTulis bab berikut:\n` +
     bab.map((k) => `### ${k}\n(${BAB_NARASI[k]})`).join("\n") }];

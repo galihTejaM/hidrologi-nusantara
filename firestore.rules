@@ -45,7 +45,37 @@ service cloud.firestore {
             && (!('namaAt' in resource.data) || request.time > resource.data.namaAt + duration.value(30, 'd'))));
       allow delete: if masuk() && (saya() == uid || admin());
     }
-    match /users/{uid}/{document=**} {
+    // izin/{uid} {hari, oleh, at}: masa pakai + Pekerjaan baru yang diberikan superadmin, dihitung dari waktu server (at)
+    // selama hari x 24 jam. Tanpa dokumen ini, atau setelah habis, akun tidak bisa membuat pekerjaan baru di cloud.
+    match /izin/{uid} {
+      allow get: if masuk() && (saya() == uid || admin());
+      allow list: if admin();
+      allow create, update: if admin() && baru().keys().hasOnly(['hari','oleh','at'])
+        && baru().hari is int && baru().hari in [1, 3, 7, 30, 90] && baru().oleh == saya() && baru().at == request.time;
+      allow delete: if admin();
+    }
+    function izinSaya() { return /databases/$(database)/documents/izin/$(saya()); }
+    function izinAktif() {
+      return (exists(izinSaya()) && get(izinSaya()).data.at + duration.value(get(izinSaya()).data.hari, 'd') > request.time) || admin();
+    }
+    function adaProyek(id) { return exists(/databases/$(database)/documents/users/$(saya())/projects/$(id)); }
+    // pemilik pekerjaan bersama boleh mengembalikannya menjadi pekerjaan pribadi (Tutup sesi grup) walau izinnya habis
+    function timSaya(id) {
+      let t = /databases/$(database)/documents/tim/$(id);
+      return exists(t) && get(t).data.pemilik == saya();
+    }
+    match /users/{uid}/projects/{id} {
+      allow read, update, delete: if masuk() && saya() == uid;
+      allow create: if masuk() && saya() == uid && (izinAktif() || timSaya(id));
+      match /chunks/{c} {
+        allow read, delete: if masuk() && saya() == uid;
+        allow create, update: if masuk() && saya() == uid && (adaProyek(id) || izinAktif() || timSaya(id));
+      }
+    }
+    match /users/{uid}/dihapus/{id} {
+      allow read, write: if masuk() && saya() == uid;
+    }
+    match /users/{uid} {
       allow read, write: if masuk() && saya() == uid;
     }
     // Data akun (nama, email, nomor WA): pemilik + superadmin. Isi pekerjaan tetap hanya pemilik.
@@ -139,7 +169,8 @@ service cloud.firestore {
           && u.tim == tid && u.sampai > request.time;
       }
       allow read: if masuk() && saya() in resource.data.anggota;
-      allow create: if masuk() && baru().pemilik == saya() && baru().anggota == [saya()]
+      // pekerjaan bersama dibuat dari pekerjaan sendiri yang sudah ada di cloud, atau dengan izin + Pekerjaan baru yang masih aktif
+      allow create: if masuk() && baru().pemilik == saya() && baru().anggota == [saya()] && (adaProyek(tid) || izinAktif())
         && baru().keys().hasOnly(['pemilik','anggota','nama','minta','judul','dibuat','kunci','kode','pesanAkhir'])
         && baru().minta == {} && teks(baru().judul, 100) && baru().dibuat == request.time;
       allow update: if masuk() && (

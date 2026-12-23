@@ -9,7 +9,7 @@ const val=v=>v===null?{nullValue:null}:Array.isArray(v)?{arrayValue:{values:v.ma
 const tulis=(p,o)=>fetch(`${FS}/${p}`,{method:'PATCH',headers:OWN,body:JSON.stringify({fields:Object.fromEntries(Object.entries(o).map(([k,x])=>[k,val(x)]))})}).then(r=>r.json());
 const baca=p=>fetch(`${FS}/${p}`,{headers:OWN}).then(r=>r.status===404?null:r.json());
 const daftar=p=>fetch(`${FS}/${p}?pageSize=300`,{headers:OWN}).then(r=>r.json()).then(j=>j.documents||[]);
-const verif=async(pg,email)=>{await pg.waitForSelector('[data-g="vcek"]',{timeout:20000});const r=await (await fetch('http://127.0.0.1:9099/emulator/v1/projects/demo-hidro/oobCodes')).json();const c=r.oobCodes.filter(x=>x.email===email&&x.requestType==='VERIFY_EMAIL').pop();await fetch(c.oobLink.replace('localhost','127.0.0.1'));await pg.click('[data-g="vcek"]')};
+const verif=async(pg,email)=>{await pg.waitForSelector('[data-g="vcek"]',{timeout:20000});const r=await (await fetch('http://127.0.0.1:9099/emulator/v1/projects/demo-hidro/oobCodes')).json();const c=r.oobCodes.filter(x=>x.email===email&&x.requestType==='VERIFY_EMAIL').pop();await fetch(c.oobLink.replace('localhost','127.0.0.1'));await pg.click('[data-g="vcek"]');await require('./beri_izin').beriIzin(email)};
 (async()=>{await fetch('http://127.0.0.1:9099/emulator/v1/projects/demo-hidro/accounts',{method:'DELETE'});await fetch('http://127.0.0.1:8080/emulator/v1/projects/demo-hidro/databases/(default)/documents',{method:'DELETE'});
  const br=await chromium.launch();
  const buka=async(nama,email)=>{const c=await br.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});await c.route('**/js/firebase-config.js',r=>r.fulfill({contentType:'application/javascript',body:CFG}));
