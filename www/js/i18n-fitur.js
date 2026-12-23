@@ -11,6 +11,8 @@
 'Teks lebih mudah dibaca':['Text is easier to read','文字更易阅读','文字が読みやすく'],
 'Warna tulisan peringatan dan tombol lebih jelas di tema cerah dan gelap.':['Warning text and button colours are clearer in light and dark themes.','浅色和深色主题下，警告文字和按钮颜色更清晰。','ライト・ダーク両テーマで警告文字とボタンの色が見やすくなりました。'],
 'Pilih model AI untuk narasi':['Choose the AI model for the narrative','选择撰写文字的 AI 模型','文章作成の AI モデルを選択'],
+'Pilihan model baru: Haiku':['New model option: Haiku','新增模型选项：Haiku','新しいモデルの選択肢：Haiku'],
+'Narasi AI di kartu Naskah artikel kini bisa ditulis dengan Claude Haiku.':['The AI narrative in the article draft card can now be written with Claude Haiku.','文章稿卡片中的 AI 文字现在可以由 Claude Haiku 撰写。','論文原稿カードの AI 文章を Claude Haiku で書けるようになりました。'],
 'Otomatis, Gemini, DeepSeek, atau Gemma dipilih langsung di kartu Naskah artikel, tab 11.':['Automatic, Gemini, DeepSeek, or Gemma is chosen directly in the article draft card, tab 11.','可在第 11 页的文章稿卡片中直接选择自动、Gemini、DeepSeek 或 Gemma。','タブ 11 の論文原稿カードで、自動・Gemini・DeepSeek・Gemma を直接選べます。'],
 'Kemajuan pembuatan Excel':['Excel creation progress','Excel 生成进度','Excel 作成の進み具合'],
 'Ikon proses, tahap, dan persentase tampil selama Excel dibuat.':['A process icon, stage, and percentage show while the Excel file is built.','生成 Excel 时显示进度图标、阶段和百分比。','Excel の作成中に、処理アイコン、段階、割合を表示します。'],

@@ -198,19 +198,39 @@ async function tanyaWorkersAI(env, system, pesan, alir, maks) {
   return { teks: String(teks || "").trim(), model: namaModel(env.MODEL_GRATIS || "@cf/google/gemma-4-26b-a4b-it") };
 }
 
-// ---------- Claude (setelah ada dana) ----------
+// ---------- Claude (Anthropic) ----------
 async function tanyaClaude(env, system, pesan, alir, maks) {
-  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
-  const model = env.MODEL || "claude-haiku-5-5";
+  if (!env.ANTHROPIC_API_KEY) throw Object.assign(new Error("Claude kunci kosong"), { lewati: true });
+  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1 });
+  const model = env.MODEL || "claude-haiku-5-5", haiku = model.startsWith("claude-haiku");
   const dasar = { model, max_tokens: maks || 1200, output_config: { effort: "low" }, system, messages: pesan }; // tanya jawab singkat: hemat token
+  if (maks && haiku) dasar.thinking = { type: "disabled" }; // narasi: jatah token untuk tulisan, bukan berpikir
   // Haiku tidak punya cadangan otomatis di server; Opus/Sonnet memakai fallbacks bila permintaan ditolak
-  const res = model.startsWith("claude-haiku")
-    ? await client.messages.create(dasar)
-    : await client.beta.messages.create({ ...dasar, betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" });
-  if (res.stop_reason === "refusal") throw Object.assign(new Error("refusal"), { tolak: true });
-  const teks = res.content.filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
-  if (alir && teks) alir(teks); // Claude belum dialirkan: dikirim sekaligus, aplikasi tetap menampilkannya bertahap
-  return { teks, model: namaModel(model) };
+  const lain = haiku ? {} : { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" };
+  const api = haiku ? client.messages : client.beta.messages;
+  const selesai = (res, teks) => {
+    if (res.stop_reason === "refusal") throw Object.assign(new Error("refusal"), { tolak: true });
+    return { teks, model: namaModel(model) };
+  };
+  try {
+    if (maks && alir) {
+      const aliranClaude = api.stream({ ...dasar, ...lain });
+      let teks = "";
+      try {
+        for await (const e of berdetak(aliranClaude[Symbol.asyncIterator](), diam(env)))
+          if (e.type === "content_block_delta" && e.delta.type === "text_delta") { teks += e.delta.text; alir(e.delta.text); }
+        return selesai(await aliranClaude.finalMessage(), teks.trim());
+      } finally { aliranClaude.abort(); } // macet atau putus: hentikan permintaan agar tidak terus ditagih
+    }
+    const res = await api.create({ ...dasar, ...lain });
+    const j = selesai(res, res.content.filter((b) => b.type === "text").map((b) => b.text).join("\n").trim());
+    if (alir && j.teks) alir(j.teks); // tanya jawab: dikirim sekaligus, aplikasi tetap menampilkannya bertahap
+    return j;
+  } catch (e) {
+    // saldo habis datang sebagai galat 400; aplikasi mengenalinya dari angka 402
+    if (e instanceof Anthropic.APIError && /credit balance/i.test(e.message)) throw new Error("Claude 402 saldo habis");
+    throw e;
+  }
 }
 
 // ---------- layanan berformat OpenAI (HostLinku) ----------
@@ -345,8 +365,10 @@ async function narasi(env, data, uid, ctx) {
   const dasar = urutan(env, env.PENYEDIA_NARASI || "hostlinku,gemini,workers-ai");
   // "Tulis ulang dengan model lain": mulai dari penyedia sesudah penyedia draf terakhir
   const n = dasar.indexOf(data.sesudah) + 1;
-  // model dipilih sendiri oleh pengguna: hanya model itu, tanpa pindah ke cadangan
-  const daftar = dasar.includes(data.penyedia) ? [data.penyedia] : [...dasar.slice(n), ...dasar.slice(0, n)];
+  // model dipilih sendiri oleh pengguna: hanya model itu, tanpa pindah ke cadangan.
+  // PILIHAN_NARASI = model berbayar yang hanya jalan bila dipilih sendiri, tidak pernah lewat Otomatis
+  const boleh = [...dasar, ...String(env.PILIHAN_NARASI || "").split(",").map((x) => x.trim().toLowerCase()).filter((x) => PANGGIL[x])];
+  const daftar = boleh.includes(data.penyedia) ? [data.penyedia] : [...dasar.slice(n), ...dasar.slice(0, n)];
   const system = [{ type: "text", text: SISTEM_NARASI }];
   const pesan = [{ role: "user", content: `<fakta>\n${fakta}\n</fakta>\n<pustaka>\n${potong(typeof data.pustaka === "string" ? data.pustaka : "", BATAS_PUSTAKA)}\n</pustaka>\nTulis bab berikut:\n` +
     bab.map((k) => `### ${k}\n(${BAB_NARASI[k]})`).join("\n") }];

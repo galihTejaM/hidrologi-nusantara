@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-23v',items:[
+ baru:[{id:'2026-12-23w',items:[
+   {i:'doc',t:'Pilihan model baru: Haiku',p:'Narasi AI di kartu Naskah artikel kini bisa ditulis dengan Claude Haiku.'}]},
+  {id:'2026-12-23v',items:[
    {i:'chart',t:'Ekspor cukup Excel berumus',p:'Tombol CSV dan Excel tanpa rumus dihapus; isi tabel tetap bisa disalin lewat tombol Data.'}]},
   {id:'2026-12-23u',items:[
    {i:'doc',t:'Pilih model AI untuk narasi',p:'Otomatis, Gemini, DeepSeek, atau Gemma dipilih langsung di kartu Naskah artikel, tab 11.'}]},
