@@ -45,13 +45,19 @@ function periksa(kal,o){const A=[],boleh=o._a||(o._a=daftarAngka(o.fakta));let s
  [...new Set((s.match(ANGKA)||[]).filter(n=>!boleh.has(baku(n))).map(n=>n.replace(/[.,]+$/,'')))].forEach(n=>A.push(['angka',n]));
  const k=s.match(o.en?KATA_EN:KATA);if(k)A.push(['angka',k[0]]);
  const t=s.match(o.en?TEMPAT_EN:TEMPAT);if(t)A.push(['tempat',t[0]]);
- const b=s.match(/\{[^}]*\}|\[\[[^\]]*\]\]/);if(b)A.push(['penanda',b[0]]);
+ const b=s.match(/\{[^}]*\}|\[\[[^\]]*\]*|\]\]/);if(b)A.push(['penanda',b[0]]);
  return A}
 
 // ---------- isi penanda ----------
+// "[[a], [b]]" atau "[[a, b]]" ditulis sebagian model: disamakan menjadi [[a]][[b]]
+const rujukRapi=t=>String(t).replace(/\[\[[^\[\]]+(?:\]\s*[,;]?\s*\[[^\[\]]+)+\]\]/g,m=>m.slice(2,-2).split(/\]\s*[,;]?\s*\[/).map(x=>`[[${x.trim()}]]`).join(''));
+// penanda jumlah tanpa satuan (fakta.b): bendanya ditambahkan bila model lupa menulisnya ("tersedia 2" menjadi "tersedia 2 stasiun")
+const BENDA={titik:['titik',/^\s*(?:titik|grid|sel|lokasi)/i],stasiun:['stasiun',/^\s*(?:stasiun|pos|lokasi)/i],subdas:['sub-DAS',/^\s*(?:sub|bagian)/i]},
+ BENDA_EN={titik:['grid points',/^\s*(?:[\w-]+ ){0,3}(?:points?|cells?|grids?|locations?)\b/i],stasiun:['stations',/^\s*(?:[\w-]+ ){0,3}(?:stations?|gauges?|gages?|locations?)\b/i],subdas:['sub-watersheds',/^\s*(?:[\w-]+ ){0,2}sub/i]};
 // {hujan_100} → "201,3 mm"; satuan yang ditulis lagi oleh AI sesudah penanda dibuang
 function isi(kal,o){const P=Object.fromEntries(o.fakta.filter(x=>x.k).map(x=>[x.k.toLowerCase(),x]));
- let s=kal.replace(/\{\s*([^{}]+?)\s*\}(?:\s*(mm|km²|km2|km|m³\/s|m3\/s|m³\/dt|m3\/dt|m\/m|jam|tahun|hours?|years?|%)(?![\p{L}\d²³/]))?/gu,(m,k,u)=>{k=k.toLowerCase();if(k==='das'&&o.en)return (namaEn(o.das)?namaEn(o.das)+' watershed':'study watershed')+(u?' '+u:'');if(k==='das')return (o.das||'DAS ini')+(u?' '+u:'');const x=P[k];if(!x)return '{'+k+'}';
+ let s=kal.replace(/\{\s*([^{}]+?)\s*\}(?:\s*(mm|km²|km2|km|m³\/s|m3\/s|m³\/dt|m3\/dt|m\/m|jam|tahun|hours?|years?|%)(?![\p{L}\d²³/]))?/gu,(m,k,u,di,utuh)=>{k=k.toLowerCase();if(k==='das'&&o.en)return (namaEn(o.das)?namaEn(o.das)+' watershed':'study watershed')+(u?' '+u:'');if(k==='das')return (o.das||'DAS ini')+(u?' '+u:'');const x=P[k];if(!x)return '{'+k+'}';
+  const bd=x.b&&(o.en?BENDA_EN:BENDA)[x.b];if(bd)return x.v+(u?' '+u:bd[1].test(utuh.slice(di+m.length))?'':' '+bd[0]);
   if(o.en){const w={jam:'hours',tahun:'years'}[x.u]||x.u;return tukar(x.v)+(w?(w==='%'?'%':' '+w):u?' '+u:'')}
   return x.v+(x.u?(x.u==='%'?'%':' '+x.u):u?' '+u:'')});
  s=s.replace(/\bDAS (?=DAS\b)/g,'').replace(/±\s*(?=±)/g,'').replace(/\b(watershed)(?: watershed\b)+/gi,'$1');
@@ -72,12 +78,14 @@ function bagi(teks,kunci){const o={};let k=null;String(teks||'').replace(/\r/g,'
 const tanpaRujukHasil=k=>/\{\s*(?:hujan_|pmp|pmf_|q\d|tp_|andalan|durasi)/i.test(k)?k.replace(/\s*\[\[[^\]]*\]\]/g,''):k;
 // "kalimat. [[chow]]" → "kalimat [[chow]]." supaya rujukan tidak menempel pada kalimat berikutnya
 const rujukDalam=p=>p.replace(/([.!?])\s*(\[\[[^\]]+\]\](?:\s*\[\[[^\]]+\]\])*)(?=\s|$)/g,' $2$1');
+// penanda yang sama dua kali dalam satu kalimat: model memakai penanda sebagai nama besaran ("nilai 546,0 mm sebesar 546,0 mm")
+const penandaGanda=k=>{const a=(k.match(/\{[^{}]+\}/g)||[]).map(x=>x.slice(1,-1).trim().toLowerCase()).filter(x=>x!=='das');return a.find((x,i)=>a.indexOf(x)!==i)};
 // hasil: {bab:{kunci:'paragraf\n\nparagraf'}, tolak:[{bab,kal,sebab}]}
 function susun(teks,kunci,o){const B=bagi(teks,kunci),bab={},tolak=[];
  kunci.forEach(k=>{if(B[k]==null)return;const ab=/^abstra/.test(k);if(ab){o={...o,en:k==='abstract'};B[k]=B[k].replace(/\s*\[\[[^\]]*\]\]/g,'')} // abstrak tanpa rujukan
-  const par=bersih(B[k]).split(/\n\s*\n|\n/).map(rapi).filter(Boolean).map(p=>pecah(rujukDalam(p)).map(kal=>isi(tanpaRujukHasil(kal),o)).filter(kal=>{
-   let A=periksa(kal,o);if(!A.length&&!/[.!?\]]["”)]?$/.test(kal))A=[['terpotong',kal.slice(-20)]];
-   if(A.length){tolak.push({bab:k,kal,sebab:A});return false}return true}).join(' ')).filter(Boolean);
+  const par=bersih(B[k]).split(/\n\s*\n|\n/).map(rapi).filter(Boolean).map(p=>pecah(rujukDalam(rujukRapi(p))).map(kal=>[isi(tanpaRujukHasil(kal),o),penandaGanda(kal)]).filter(([kal,g])=>{
+   let A=periksa(kal,o);if(!A.length&&g)A=[['ganda',isi('{'+g+'}',o)]];if(!A.length&&!/[.!?\]]["”)]?$/.test(kal))A=[['terpotong',kal.slice(-20)]];
+   if(A.length){tolak.push({bab:k,kal,sebab:A});return false}return true}).map(x=>x[0]).join(' ')).filter(Boolean);
   if(par.length)bab[k]=par.join(ab?' ':'\n\n')});
  return{bab,tolak}}
 // periksa ulang tulisan yang sudah diubah pengguna: hanya ditandai, tidak dihapus
