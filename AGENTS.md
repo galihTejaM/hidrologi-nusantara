@@ -96,7 +96,7 @@ giliran edit 5 menit) + `data/isi`, `berkas/*`, `pesan/*`; `undangan/{KODE}`; `p
 npm ci                                   # dependensi Capacitor
 npx http-server www -p 8790 -s           # server lokal (atau: python3 -m http.server 8790 -d www)
 node tools/uji/uji_<nama>.js             # satu uji (Playwright, butuh server di 8790)
-npm test                                 # pagar uji: 39 uji angka/rumus (wajib lulus)
+npm test                                 # pagar uji: 40 uji angka/rumus (wajib lulus)
 npm run audit:1                          # audit 4 tingkat: audit:1 Cepat … audit:4 Penuh (lihat di bawah)
 npm run audit:pasang                     # sekali per mesin: alat audit tambahan (axe-core, emulator Firebase) di luar repositori
 node tools/uji/uji_rumus_lanjut.js       # rumus vs acuan independen (334 cek)
@@ -107,7 +107,7 @@ npx -y firebase-tools@latest emulators:start --only firestore,auth --project dem
 npm run bangun:cek                       # kelengkapan komputer untuk build dan uji lokal
 npm run bangun:apk                       # APK release lokal tanpa GitHub Actions → bangun-lokal/ (lihat di bawah)
 ```
-- **Pagar uji `npm test`** (`tools/uji/jalankan_uji.js`): menyalakan server `www/` sendiri lalu menjalankan 39 uji angka dan rumus tanpa akun
+- **Pagar uji `npm test`** (`tools/uji/jalankan_uji.js`): menyalakan server `www/` sendiri lalu menjalankan 40 uji angka dan rumus tanpa akun
   dan internet (±7 menit); juga otomatis di GitHub Actions (`.github/workflows/uji.yml`) pada setiap push dan PR. Wajib lulus sebelum digabung.
   Satu uji saja: `npm test -- uji_angka_kunci`. `tools/uji/uji_angka_kunci.js` mencocokkan 58 besaran × 4 kondisi data contoh Way Apu dengan
   `tools/uji/acuan/angka-kunci.json` (toleransi relatif 1e-9); acuan hanya diperbarui (`--perbarui`) bila rumus sengaja diubah dengan persetujuan pengguna.
@@ -215,6 +215,7 @@ tabel + interpretasi, akhiri dengan kesimpulan kualitas analisa yang mengikuti h
 - Daftar cek analisa (`daftar-cek.js`, dijaga `uji_daftar_cek`): butir ditambah lewat `add(status, judul, hasil, kunci kartu di K, id bagian, nama bagian, langkah)`. Kunci `K` = awal judul kartu, jadi mengganti nama kartu harus ikut mengubah `K`. Patokan tanpa rujukan baku = `info`, bukan `periksa`. `butir()` hanya membaca hasil dan tidak boleh memicu hitungan; bentuk `s`, `t`, `v` dipakai Excel dan kedua laporan.
 - Lapisan raster (CN otomatis) di tab 10 digambar sebagai citra, bukan persegi SVG. Tutupan lahan WorldCover diganti gambar 10 m + relief oleh `peta-lahan.js` (`HidroPetaLahan`, WMS publik Terrascope, dijaga `uji_peta_lahan`): hanya tampilan, luas kelas dan CN tetap dari raster `PG.lc`; kelas 10 m yang tidak ada di legenda memakai kelas raster dasar; layanan mati = raster dasar.
 - Tema peta tab 10 (empat tombol `[data-pltema]` di kartu 10.1; nilainya disimpan di select tersembunyi `#pltema`: hujan, dem, soil, lc) dan opacity lapisan (`#plo-<lapisan>`) ada di `tema-peta.js` (`HidroTemaPeta`, dijaga `uji_tema_peta`). Tema hanya mengubah tampilan: lapisan menyala, legenda, judul, subjudul, sumber, nama berkas. Judul berganti hanya bila masih "awalan tema + nama DAS". Lapisan baru di peta wajib dibungkus `bungkus`/`atr` agar penggesernya berlaku, dan opacity awalnya sama dengan tampilan lama. Opacity DEM = `PG.demAlpha`, sama dengan `#dema` di tab 3; peta tab 3 tidak ikut tema.
+- Lajur jam HP (`env(safe-area-inset-top)`) ditutup satu bidang biru tetap, `body::before` di app.css. Elemen `position:sticky` di tepi atas wajib memakai `top:env(safe-area-inset-top,0px)`, bukan `top:0`, supaya tidak naik ke belakang jam. Website tidak berubah karena nilainya 0. Dijaga `uji_kop_status`.
 - Di HP hanya satu kartu terbuka per tab (`ccSatu`, `CCHP` di kartu-ringkas.js): kartu yang dibuka pengguna menutup kartu lain; laptop dan tombol "Buka semua" tidak dibatasi (dijaga `uji_satu_kartu`).
 - Parameter DAS terisi sendiri dari KML/DEM (`das-otomatis.js`, catatan di `#dasauto`): hanya isian kosong, masih bawaan, atau masih sama dengan isian otomatis terakhir. Ketikan pengguna dan pekerjaan tersimpan tidak ditimpa. `foto()`/`kembali()` dipakai "Kembalikan batas sebelumnya".
 - Nama sub-DAS mengikuti data impor: `namaAtribut` (peta-das.js) mengambil kolom nama dari atribut KML bila `<name>` kosong atau semuanya sama; `namai` (delineasi.js) memberi hasil "Pakai dan bagi jadi sub-DAS" nama sub-DAS impor yang paling banyak ditumpanginya. SD-n hanya bila tidak ada sub-DAS impor. Uji: `uji_nama_subdas`.
