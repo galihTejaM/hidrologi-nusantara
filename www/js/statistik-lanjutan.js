@@ -148,8 +148,10 @@ function hitung(){const C=awal();if(C.err)return C;for(let i=0;i<C.job.length;i+
 // versi bertahap untuk tampilan: satu kombinasi per putaran agar layar HP tidak beku
 let JALAN=null;function hitungBertahap(cb){const k=keyOf();if(JALAN&&JALAN.k===k)return;const C=awal();if(C.err){ST={k,res:C};cb();return}JALAN={k};let i=0;
  const go=()=>{if(!JALAN||JALAN.k!==k||keyOf()!==k){JALAN=null;return}try{satu(C,i++)}catch(er){console.error(er);JALAN=null;ST={k,res:{err:String(er.message||er)}};cb();return}
-  if(i<C.job.length){const w=document.querySelector('#stlbox [data-slwait]');if(w)w.textContent=w.dataset.slwait+' '+Math.round(i/C.job.length*100)+'%';setTimeout(go,0)}else{JALAN=null;ST={k,res:akhir(C)};cb()}};setTimeout(go,0)}
+  if(i<C.job.length){JALAN.x=i/C.job.length;const w=document.querySelector('#stlbox [data-slwait]');if(w)w.textContent=w.dataset.slwait+' '+Math.round(i/C.job.length*100)+'%';setTimeout(go,0)}else{JALAN=null;ST={k,res:akhir(C)};cb()}};setTimeout(go,0)}
 function get(){return ST.k===keyOf()?ST.res:null}
+// bagian yang sudah selesai (0..1) dari hitungan bertahap; null bila tidak sedang berjalan
+const kemajuan=()=>JALAN?JALAN.x||0:null;
 // siap(): hitung bila belum ada hasil untuk data sekarang (dipakai laporan, Excel); kartu ikut diperbarui. Tidak mengubah hasil lain.
 function siap(){if(typeof R==='undefined'||!R.am)return null;const k=keyOf();if(ST.k===k&&ST.res)return ST.res;try{ST={k,res:hitung()}}catch(er){console.error(er);ST={k,res:{err:String(er.message||er)}}}try{tulis()}catch(_){}return ST.res}
 // siap() tanpa membekukan layar; ikut menunggu hitungan kartu yang sedang berjalan
@@ -194,5 +196,5 @@ const amati=()=>{if(IO){IO.disconnect();IO=null}setTimeout(isi,0)};
 function pantau(){const p=document.getElementById('p1');if(!p)return;new MutationObserver(amati).observe(p,{childList:true});amati()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pantau);else pantau();
 document.addEventListener('change',e=>{if(e.target&&(e.target.id==='iM'||e.target.id==='mrM')&&get())setTimeout(tulis,50)});
-window.slCard=card;window.HidroSL={siapTahap,amati,siap,get,hitung,hitungBertahap,fit,stat,boot,mgbt,mgNull,lmom,QF,CDF,DN,EN,IMAP,SLB,MCN,_ad:ad,_ppcc:ppcc,rng};
+window.slCard=card;window.HidroSL={siapTahap,amati,siap,get,hitung,hitungBertahap,kemajuan,fit,stat,boot,mgbt,mgNull,lmom,QF,CDF,DN,EN,IMAP,SLB,MCN,_ad:ad,_ppcc:ppcc,rng};
 })();

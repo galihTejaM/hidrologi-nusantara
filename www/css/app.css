@@ -801,3 +801,9 @@ details.rin{margin-top:10px}details.rin ul{margin:0;padding-left:18px}details.ri
 #bkbox .bk2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 16px}#bkbox .bktb .btn{min-height:40px}
 #bkbox .bkmj{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:12px 0}#bkbox .bkth{flex:1;min-width:0}#bkbox .bkpc{font-variant-numeric:tabular-nums}#bkbox .bkbk{flex:0 0 100%}#bkbox .bkptr{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--bd);border-top-color:var(--c1);animation:hsp 1s linear infinite}
 #bkbox .bkbar{flex:0 0 100%;height:8px;border-radius:4px;background:var(--bd);overflow:hidden}#bkbox .bkbar i{display:block;height:100%;width:0;border-radius:4px;background:var(--c1);transition:width .4s}#bkbox .bkbar.jalan i{width:30%;animation:bkjln 1.6s ease-in-out infinite alternate}@keyframes bkjln{to{margin-left:70%}}@media (prefers-reduced-motion:reduce){#bkbox .bkptr{animation-duration:2.4s}#bkbox .bkbar.jalan i{animation:none}}
+
+/* kemajuan pembuatan Excel: ikon berputar, tahap, persentase, garis isi */
+.mjbox{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:12px 0}.mjt{flex:1;min-width:0;font-size:14px;color:var(--tx)}.mjp{font-variant-numeric:tabular-nums}.mjbox .sm{flex:0 0 100%}
+.mjsp{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--bd);border-top-color:var(--c1);animation:mjputar 1s linear infinite;will-change:transform}
+.mjbar{flex:0 0 100%;height:8px;border-radius:4px;background:var(--bd);overflow:hidden}.mjbar i{display:block;height:100%;width:0;border-radius:4px;background:var(--c1);transition:width .3s}
+@keyframes mjputar{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.mjsp{animation-duration:2.4s}.mjbar i{transition:none}}
