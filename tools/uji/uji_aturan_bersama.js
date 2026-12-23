@@ -13,6 +13,7 @@ async function cek(nama,p){try{await p;ok++;console.log('  ✓',nama)}catch(e){g
   D=env.authenticatedContext('dedi',{email:'dedi@x.id'}).firestore(),E=env.authenticatedContext('eka',{email:'eka@x.id'}).firestore(),X=env.unauthenticatedContext().firestore();
  const ts=serverTimestamp(),kunci=(uid,nama)=>({uid,nama,at:ts});
 
+ await env.withSecurityRulesDisabled(async c=>{for(const u of ['ani','budi','citra','dedi','eka'])await setDoc(doc(c.firestore(),'izin/'+u),{hari:90,oleh:'uji',at:Timestamp.now()})});
  console.log('Pekerjaan pribadi');
  await cek('pemilik menulis users/ani',assertSucceeds(setDoc(doc(A,'users/ani/projects/p1'),{name:'x'})));
  await cek('orang lain tidak bisa membaca users/ani',assertFails(getDoc(doc(B,'users/ani/projects/p1'))));

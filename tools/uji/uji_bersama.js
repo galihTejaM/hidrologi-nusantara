@@ -13,7 +13,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
   const pg=await ctx.newPage();pg.on('pageerror',e=>console.log('  [ERR '+nama+']',e.message));pg.on('dialog',d=>d.accept());
   await pg.goto(U);await pg.waitForSelector('#gform',{timeout:20000});await pg.click('[data-g="up"]');
   await pg.fill('#gnm',nama);await pg.fill('#gem',email);await pg.fill('#gwa','081234567890');await pg.fill('#gpw','rahasia123');await pg.fill('#gpw2','rahasia123');await pg.click('#gsub');
-  await pg.waitForSelector('[data-g="vcek"]',{timeout:20000});{let c=null;for(let i=0;i<20&&!c;i++){const r=await (await fetch('http://127.0.0.1:9099/emulator/v1/projects/demo-hidro/oobCodes')).json();c=(r.oobCodes||[]).filter(x=>x.email===email&&x.requestType==='VERIFY_EMAIL').pop();if(!c)await sleep(300)}await fetch(c.oobLink.replace('localhost','127.0.0.1'))}await pg.click('[data-g="vcek"]');
+  await pg.waitForSelector('[data-g="vcek"]',{timeout:20000});{let c=null;for(let i=0;i<20&&!c;i++){const r=await (await fetch('http://127.0.0.1:9099/emulator/v1/projects/demo-hidro/oobCodes')).json();c=(r.oobCodes||[]).filter(x=>x.email===email&&x.requestType==='VERIFY_EMAIL').pop();if(!c)await sleep(300)}await fetch(c.oobLink.replace('localhost','127.0.0.1'))}await pg.click('[data-g="vcek"]');await require('./beri_izin').beriIzin(email);
   await pg.waitForFunction(()=>!document.documentElement.classList.contains('locked'),null,{timeout:20000});await sleep(1500);return pg}
  const shot=(pg,n)=>pg.screenshot({path:`${require('./folder').TMP}/pt/bersama_${n}.png`});
  const nilai=(pg,id)=>pg.evaluate(i=>document.getElementById(i).value,id);
