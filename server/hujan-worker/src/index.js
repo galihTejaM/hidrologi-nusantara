@@ -2,6 +2,7 @@
 // Alur: aplikasi -> POST /hujan (token login Firebase) -> periksa token dan kuota -> layanan deret waktu NASA Giovanni -> laju hujan tiap 30 menit.
 // Token NASA Earthdata hanya ada di rahasia Worker EARTHDATA_TOKEN, tidak pernah ke HP dan tidak ditulis di log.
 // Permintaan: {titik:[[lintang,bujur],…] (≤ 10), mulai, selesai} (ISO UTC, ≤ 11 hari).
+// Dengan alir:true jawabannya berbaris: {selesai,jumlah} tiap titik terbaca, lalu satu baris jawaban atau {galat}.
 // Jawaban: {versi:"final"|"late", titik:[[mm/jam atau null tiap 30 menit],…]}; indeks 0 = mulai.
 const CORS = {
   "Access-Control-Allow-Origin": "*", // aman: tidak memakai cookie, setiap permintaan wajib membawa token login
@@ -55,7 +56,7 @@ export function baca(d) {
   if (!T.every((t) => Array.isArray(t) && Number.isFinite(t[0]) && Number.isFinite(t[1]) && t[0] >= -12 && t[0] <= 7 && t[1] >= 94 && t[1] <= 142)) return null;
   const n = (b - a) / LANGKAH;
   if (!Number.isInteger(n) || n < 1 || n > MAKS_LANGKAH || a % LANGKAH || a < Date.UTC(1998, 0, 1) || b > Date.now()) return null;
-  return { titik: T.map((t) => [+t[0].toFixed(4), +t[1].toFixed(4)]), a, b, n };
+  return { titik: T.map((t) => [+t[0].toFixed(4), +t[1].toFixed(4)]), a, b, n, alir: d.alir === true };
 }
 
 // Teks Giovanni: baris metadata "kunci,nilai", lalu baris "waktu,nilai". Nilai kosong (undef) atau negatif = null.
@@ -104,7 +105,19 @@ export default {
     if (!(await pakaiKuota(env, uid))) return json({ galat: "Kuota harian habis" }, 429);
     // satu kejadian memakai satu versi: Final bila seluruhnya sudah terbit, selain itu Late
     const versi = q.b <= Date.parse(env.AKHIR_FINAL) ? "final" : "late", produk = versi === "final" ? env.PRODUK_FINAL : env.PRODUK_LATE;
-    try { return json({ versi, titik: await Promise.all(q.titik.map((t) => ambilTitik(env, ctx, produk, t, q))) }); }
-    catch (e) { console.error("hujan:", e.message); return json({ galat: "Hujan GPM belum bisa diambil" }, 502); }
+    const ambil = async (maju) => {
+      let i = 0;
+      return { versi, titik: await Promise.all(q.titik.map(async (t) => { const v = await ambilTitik(env, ctx, produk, t, q); maju(++i); return v; })) };
+    };
+    const gagal = (e) => { console.error("hujan:", e.message); return { galat: "Hujan GPM belum bisa diambil" }; };
+    if (!q.alir) return ambil(() => {}).then((o) => json(o), (e) => json(gagal(e), 502));
+    const { readable, writable } = new TransformStream(), w = writable.getWriter(), teks = new TextEncoder();
+    const baris = (o) => w.write(teks.encode(JSON.stringify(o) + "\n")).catch(() => {}); // pemakai menutup kartu: tulisan diabaikan
+    ctx.waitUntil((async () => {
+      baris({ selesai: 0, jumlah: q.titik.length });
+      await baris(await ambil((i) => baris({ selesai: i, jumlah: q.titik.length })).catch(gagal));
+      await w.close().catch(() => {});
+    })());
+    return new Response(readable, { headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store", ...CORS } });
   },
 };

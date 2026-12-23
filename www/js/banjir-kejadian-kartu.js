@@ -23,6 +23,11 @@ const kerangka=()=>`<h2>Banjir kejadian nyata</h2><div class="sub kk">Hitung hid
  <label class="ck"><input type="checkbox" id="bkbias"><span>Pakai koreksi bias tab 2 (hanya untuk hujan GPM)</span></label></div>
  <input type="hidden" id="bkdata" value=""><div id="bkres"></div>`;
 const kabar=(t,k)=>{const e=$('bkst');if(e)e.innerHTML=t?`<div class="${k||'nt'} mt">${t}</div>`:''};
+// kemajuan pengambilan: ikon berputar, tahap, persen titik yang sudah terbaca; sebelum titik pertama terbaca tampil waktu tunggu
+let jam=0;const henti=()=>{clearInterval(jam);jam=0};
+function mulai(){const e=$('bkst'),t0=Date.now();henti();e.innerHTML='<div class="bkmj"><i class="bkptr" aria-hidden="true"></i><span class="bkth">Menghubungi server hujan GPM…</span><b class="bkpc notr">0:00</b><div class="bkbar jalan" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Kemajuan pengambilan hujan"><i></i></div><div class="sm bkbk">Biarkan aplikasi tetap terbuka sampai selesai.</div></div>';
+ jam=setInterval(()=>{const b=e.querySelector('.bkbar.jalan'),d=Math.floor((Date.now()-t0)/1000);if(b)e.querySelector('.bkpc').textContent=Math.floor(d/60)+':'+String(d%60).padStart(2,'0')},1000)}
+function maju(i,n){const e=$('bkst'),b=e&&e.querySelector('.bkbar');if(!b||!i)return;const p=Math.round(100*i/n);b.classList.remove('jalan');b.firstChild.style.width=p+'%';b.setAttribute('aria-valuenow',p);e.querySelector('.bkpc').textContent=p+'%';e.querySelector('.bkth').textContent=i<n?`Mengambil hujan titik ${i} dari ${n}…`:'Menghitung hidrograf…'}
 const tulis=(id,h)=>{const e=$(id);if(e.__h!==h){e.__h=h;e.innerHTML=h}};// tidak menulis ulang isi yang sama agar pengamat halaman tidak berputar
 function isian(){const s=$('bksrc');if(!s)return;const berkas=s.value==='berkas',ada=berkas?berkasAda():HidroImerg.aktif();$('bkjf').hidden=!berkas;
  tulis('bksk',berkas?(ada?`<span class="notr">${esc(HR.file)}: ${waktu(HR.t0)} – ${waktu(HR.t1)}</span>`:'Impor dulu berkas hujan jam-jaman di kartu 1.1.'):ada?'Tersedia sejak 1998 untuk seluruh Indonesia.':'Pengambilan otomatis belum aktif. Pakai berkas hujan jam-jaman.');
@@ -32,16 +37,16 @@ function dariBerkas(m,s){const z=zona(),e={m,s,z,src:'berkas'},n=K.banyakJam(e),
  return e.p['*'].every(v=>v==null)?null:e}
 async function dariGpm(m,s){const z=zona(),e={m,s,z},n=K.banyakJam(e),T=GPMALL.filter(x=>wOf(x.name)>0&&PG.coords[x.name]).map(x=>({nm:x.name,lat:+PG.coords[x.name].lat.toFixed(4),lon:+PG.coords[x.name].lon.toFixed(4)}));
  if(!T.length)throw new Error('Koordinat titik GPM belum ada. Impor berkas GPM yang memuat koordinat di kartu 1.1.');
- const a=K.utc(e,0),r=await HidroImerg.ambil(T,a,a+n*36e5,(i,j)=>kabar(`<span>Mengambil hujan GPM:</span> <span class="notr">${i}/${j}</span>`));e.src=r.versi;e.p={};T.forEach(t=>e.p[t.nm]=K.perJam(r.p[t.nm]||[],n));
+ const a=K.utc(e,0),r=await HidroImerg.ambil(T,a,a+n*36e5,maju);e.src=r.versi;e.p={};T.forEach(t=>e.p[t.nm]=K.perJam(r.p[t.nm]||[],n));
  if(Object.values(e.p).every(v=>v.every(x=>x==null)))throw new Error('Data hujan GPM untuk tanggal ini belum tersedia.');return e}
 async function tambah(){if(sibuk||D.e.length>=K.MAKS)return;const m=$('bkm').value,s=$('bks').value,salah=K.periksa(m,s),berkas=$('bksrc').value==='berkas';if(salah)return kabar(salah,'er');
  if(!berkas&&K.tgl(s)>=Math.floor(Date.now()/HARI)*HARI)return kabar('Data GPM tersedia sekitar sehari sesudah hujan. Pilih tanggal sebelum hari ini.','er');
- const p0=window.HidroProyek&&HidroProyek.current&&HidroProyek.current();sibuk=true;isian();kabar(berkas?'':'Mengambil hujan GPM…');
+ const p0=window.HidroProyek&&HidroProyek.current&&HidroProyek.current();sibuk=true;isian();if(berkas)kabar('');else mulai();
  try{const e=berkas?dariBerkas(m,s):await dariGpm(m,s);if(!e)throw new Error('Berkas tidak memuat hujan pada tanggal ini.');
   const p1=window.HidroProyek&&HidroProyek.current&&HidroProyek.current();if((p0&&p0.id)!==(p1&&p1.id))return;// pekerjaan sudah berganti saat menunggu
   D.e.push(e);D.pil=D.e.length-1;simpan();$('bkdata').dispatchEvent(new Event('change',{bubbles:true}));kabar('');digambar=null}
- catch(err){kabar(esc(err.message),'er')}
- finally{sibuk=false;isian();segarkan()}}
+ catch(err){henti();kabar(esc(err.message),'er')}
+ finally{henti();sibuk=false;isian();segarkan()}}
 // ---------- hasil ----------
 const kBias=(t,v)=>{if(getA().has(t)||!/^(bin|qm)$/.test(BC.meth))return coefAt(t);return BC.meth==='bin'?kBin(v):qmK(v)};
 const biasSiap=()=>typeof CF!=='undefined'&&!!CF&&!CF.err;

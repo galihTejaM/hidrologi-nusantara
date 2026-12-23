@@ -3,14 +3,18 @@
 (function(){
 'use strict';
 const server=()=>String((window.HIDRO_HUJAN||{}).server||'').replace(/\/+$/,''),KELOMPOK=10,GAGAL='Hujan GPM belum bisa diambil. Coba lagi nanti atau pakai berkas.';
-async function minta(tok,isi){const h=new AbortController(),tm=setTimeout(()=>h.abort(),90000);
- try{const r=await fetch(server()+'/hujan',{method:'POST',signal:h.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify(isi)}),d=await r.json().catch(()=>({}));
+// jawaban mengalir per baris: {selesai,jumlah} tiap titik terbaca, baris terakhir = hujannya
+async function baca(r,maju){if(!r.body||!r.body.getReader)return r.text().then(t=>JSON.parse(t.trim().split('\n').pop()));
+ const R=r.body.getReader(),D=new TextDecoder();let s='',akhir={};const olah=b=>{if(!b.trim())return;const d=JSON.parse(b);if(d.jumlah)maju(d.selesai);else akhir=d};
+ for(;;){const {value,done}=await R.read();s+=done?D.decode():D.decode(value,{stream:true});const L=s.split('\n');s=L.pop();L.forEach(olah);if(done){olah(s);return akhir}}}
+async function minta(tok,isi,maju){const h=new AbortController(),tm=setTimeout(()=>h.abort(),90000);
+ try{const r=await fetch(server()+'/hujan',{method:'POST',signal:h.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({...isi,alir:true})}),d=r.ok?await baca(r,maju):{};
   if(!r.ok||!Array.isArray(d.titik)){const e=new Error(r.status===429?'Batas pengambilan hari ini sudah habis. Coba lagi besok.':r.status===401?'Masuk ke akun dulu.':GAGAL);e.jelas=1;throw e}return d}
  finally{clearTimeout(tm)}}
-// titik = [{nm,lat,lon}], a dan b = waktu UTC (ms); hasil {versi:'final'|'late', p:{nama:[mm/jam tiap 30 menit]}}
+// maju(selesai, jumlah) dipanggil setiap titik terbaca. titik = [{nm,lat,lon}], a dan b = waktu UTC (ms); hasil {versi:'final'|'late', p:{nama:[mm/jam tiap 30 menit]}}
 async function ambil(titik,a,b,maju){const u=window.HidroCloud&&HidroCloud.user&&HidroCloud.user();if(!u)throw new Error('Masuk ke akun dulu.');
- try{const tok=await u.getIdToken(),p={},versi=new Set();for(let i=0;i<titik.length;i+=KELOMPOK){const G=titik.slice(i,i+KELOMPOK),d=await minta(tok,{titik:G.map(t=>[t.lat,t.lon]),mulai:new Date(a).toISOString(),selesai:new Date(b).toISOString()});
-   if(d.titik.length!==G.length)throw new Error(GAGAL);G.forEach((t,j)=>p[t.nm]=d.titik[j]);versi.add(d.versi);if(maju)maju(Math.min(i+KELOMPOK,titik.length),titik.length)}
+ try{const tok=await u.getIdToken(),p={},versi=new Set();for(let i=0;i<titik.length;i+=KELOMPOK){const G=titik.slice(i,i+KELOMPOK),d=await minta(tok,{titik:G.map(t=>[t.lat,t.lon]),mulai:new Date(a).toISOString(),selesai:new Date(b).toISOString()},n=>{if(maju)maju(i+n,titik.length)});
+   if(d.titik.length!==G.length)throw new Error(GAGAL);G.forEach((t,j)=>p[t.nm]=d.titik[j]);versi.add(d.versi)}
   return{versi:versi.has('late')?'late':'final',p}}
  catch(e){if(e.jelas||e.message==='Masuk ke akun dulu.')throw e;throw new Error(GAGAL)}}
 window.HidroImerg={aktif:()=>!!server(),ambil};

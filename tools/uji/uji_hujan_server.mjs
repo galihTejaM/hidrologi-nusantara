@@ -44,6 +44,8 @@ cek("tanda tangan diubah 401", (await kirim(env(), isi, tok.slice(0, -6) + "AAAA
 const N = minta.length;
 for (const [n, x] of [["11 titik", { titik: Array(11).fill([-3, 126]) }], ["di luar Indonesia", { titik: [[40, 10]] }], ["teks sebagai titik", { titik: [["-3", "126"]] }], ["lebih dari 11 hari", { selesai: "2012-08-20T15:00:00Z" }], ["terbalik", { selesai: "2012-07-01T00:00:00Z" }], ["sebelum 1998", { mulai: "1997-12-30T00:00:00Z", selesai: "1997-12-31T00:00:00Z" }], ["masa depan", { mulai: "2099-01-01T00:00:00Z", selesai: "2099-01-02T00:00:00Z" }], ["bukan kelipatan 30 menit", { mulai: "2012-07-26T15:10:00Z", selesai: "2012-07-27T15:10:00Z" }]]) cek(`ditolak 400: ${n}`, (await kirim(env(), { ...isi, ...x }, tok)).s === 400);
 cek("permintaan salah tidak sampai ke NASA", minta.length === N);
+r = await kirim(env(), { ...isi, alir: true }, tok); { const B = r.d.trim().split("\n").map((x) => JSON.parse(x)); cek("alir: kemajuan 0, 1, 2 dari 2 titik, lalu hujan yang sama", B.slice(0, 3).map((x) => x.selesai + "/" + x.jumlah).join() === "0/2,1/2,2/2" && JSON.stringify(B[3]) === JSON.stringify(d), B.slice(0, 3)); }
+nasa = "401"; r = await kirim(env(), { ...isi, alir: true }, tok); cek("alir: NASA menolak = baris galat tanpa rincian", /"galat"/.test(r.d) && !/titik|NASA|RAHASIA/.test(r.d.split("\n").slice(-2)[0]), r.d);
 nasa = "401"; r = await kirim(env(), isi, tok); cek("NASA menolak: 502 tanpa rincian", r.s === 502 && !/NASA|RAHASIA/.test(r.d), r);
 nasa = "teks"; r = await kirim(env(), isi, tok); cek("jawaban NASA bukan data: 502, bukan hujan nol", r.s === 502, r); nasa = "ok";
 r = await kirim({ ...env(), EARTHDATA_TOKEN: "" }, isi, tok); cek("token NASA belum dipasang: 503", r.s === 503, r);
