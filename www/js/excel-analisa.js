@@ -190,8 +190,8 @@ function build(ExcelJS,D){
  ST('n_data','Jumlah data n','=COUNT(R_maks)','0');ST('X_rerata','Rata-rata','=AVERAGE(R_maks)','0.00');ST('X_sd','Simpangan baku (sampel)','=STDEV(R_maks)','0.00');ST('X_cs','Koefisien kemencengan Cs','=SKEW(R_maks)');ST('X_ck','Koefisien kurtosis Ck','=KURT(R_maks)');ST('X_cv','Koefisien variasi Cv','=X_sd/X_rerata');
  ST('LnX_rerata','Rata-rata ln R','=AVERAGE(Ln_R)');ST('LnX_sd','Simpangan baku ln R','=STDEV(Ln_R)');ST('LnX_cs','Kemencengan ln R','=SKEW(Ln_R)');
  ST('LogX_rerata','Rata-rata log R','=AVERAGE(Log_R)');ST('LogX_sd','Simpangan baku log R','=STDEV(Log_R)');
- ST('bL0','b0 (rata-rata)','=AVERAGE(R_maks)','0.000');ST('bL1','b1 = Σ suku b1 / n',`=SUM(${RG('H')})/n_data`,'0.000');ST('bL2','b2 = Σ suku b2 / n',`=SUM(${RG('I')})/n_data`,'0.000');
- ST('Lm1','L-moment λ1 = b0','=bL0','0.000');ST('Lm2','λ2 = 2b1 − b0','=2*bL1-bL0','0.000');ST('Lm3','λ3 = 6b2 − 6b1 + b0','=6*bL2-6*bL1+bL0','0.000');ST('tau3','τ3 = λ3/λ2','=Lm3/Lm2');
+ ST('b0_L','b0 (rata-rata)','=AVERAGE(R_maks)','0.000');ST('b1_L','b1 = Σ suku b1 / n',`=SUM(${RG('H')})/n_data`,'0.000');ST('b2_L','b2 = Σ suku b2 / n',`=SUM(${RG('I')})/n_data`,'0.000');
+ ST('Lambda_1','L-moment λ1 = b0','=b0_L','0.000');ST('Lambda_2','λ2 = 2b1 − b0','=2*b1_L-b0_L','0.000');ST('Lambda_3','λ3 = 6b2 − 6b1 + b0','=6*b2_L-6*b1_L+b0_L','0.000');ST('Tau_3','τ3 = λ3/λ2','=Lambda_3/Lambda_2');
  ST('Yn_SNI','Yn rata-rata variat tereduksi (SNI 2415)',`=AVERAGE(Y_red)`);ST('Sn_SNI','Sn simpangan baku variat tereduksi',`=STDEVP(Y_red)`);
  head(wd,5,15,['m','y = −ln(−ln(m/(n+1)))'],42);const y0=6;for(let i=0;i<nY;i++){set(wd,'O'+(y0+i),i+1,{b:1});set(wd,'P'+(y0+i),`=-LN(-LN(O${y0+i}/(n_data+1)))`,{b:1,nf:'0.0000'})}NM(wd,`P${y0}:P${y0+nY-1}`,'Y_red');
  graf(wd,10,28,600,300,'Hujan harian maksimum tahunan',{jenis:'batang',sbX:'B5',sbY:'C5',nfY:'0',seri:[['C5',`B${r0}:B${r1}`,`C${r0}:C${r1}`,W4[0]]]});
@@ -208,11 +208,11 @@ function build(ExcelJS,D){
  FP('GEVm_cek','kemencengan teoretis dari k',`=SIGN(GEVm_k)*(${G('1-3*GEVm_k')}-3*${G('1-2*GEVm_k')}*${G('1-GEVm_k')}+2*${G('1-GEVm_k')}^3)/(${G('1-2*GEVm_k')}-${G('1-GEVm_k')}^2)^1.5`);
  FP('GEVm_selisih','selisih (harus mendekati 0)','=GEVm_cek-X_cs');
  FP('GEVm_l','α',`=IF(ABS(GEVm_k)>=0.001,ABS(GEVm_k)*X_sd/SQRT(${G('1-2*GEVm_k')}-${G('1-GEVm_k')}^2),0.78*X_sd)`);FP('GEVm_p','p',`=IF(ABS(GEVm_k)>=0.001,X_rerata/GEVm_l-(${G('1-GEVm_k')}-1)/GEVm_k,X_rerata/GEVm_l-0.5772)`);
- sec(wf,q++,'GEV (L-moment, Hosking)',12);FP('GEVl_c','c = ln2/ln3 − 2/(3 + τ3)','=LN(2)/LN(3)-2/(3+tau3)');FP('GEVl_k','k = 7,8c − 1,43c²','=7.8*GEVl_c-1.43*GEVl_c^2');
- FP('GEVl_l','α',`=IF(ABS(GEVl_k)>=0.001,GEVl_k*Lm2/(${G('1-GEVl_k')}*(2^GEVl_k-1)),Lm2/LN(2))`);FP('GEVl_p','p',`=IF(ABS(GEVl_k)>=0.001,Lm1/GEVl_l-(${G('1-GEVl_k')}-1)/GEVl_k,Lm1/GEVl_l-0.5772)`);
+ sec(wf,q++,'GEV (L-moment, Hosking)',12);FP('GEVl_c','c = ln2/ln3 − 2/(3 + τ3)','=LN(2)/LN(3)-2/(3+Tau_3)');FP('GEVl_k','k = 7,8c − 1,43c²','=7.8*GEVl_c-1.43*GEVl_c^2');
+ FP('GEVl_l','α',`=IF(ABS(GEVl_k)>=0.001,GEVl_k*Lambda_2/(${G('1-GEVl_k')}*(2^GEVl_k-1)),Lambda_2/LN(2))`);FP('GEVl_p','p',`=IF(ABS(GEVl_k)>=0.001,Lambda_1/GEVl_l-(${G('1-GEVl_k')}-1)/GEVl_k,Lambda_1/GEVl_l-0.5772)`);
  sec(wf,q++,'GEV kappa specified (k = κ di lembar Datum)',12);const kok='AND(Kappa>=0.001,Kappa<=0.5)';
  FP('GEVkm_l','α (momen)',`=IF(${kok},Kappa*X_sd/SQRT(${G('1-2*Kappa')}-${G('1-Kappa')}^2),NA())`);FP('GEVkm_p','p (momen)',`=IF(${kok},X_rerata/GEVkm_l-(${G('1-Kappa')}-1)/Kappa,NA())`);
- FP('GEVkl_l','α (L-moment)',`=IF(${kok},Kappa*Lm2/(${G('1-Kappa')}*(2^Kappa-1)),NA())`);FP('GEVkl_p','p (L-moment)',`=IF(${kok},Lm1/GEVkl_l-(${G('1-Kappa')}-1)/Kappa,NA())`);
+ FP('GEVkl_l','α (L-moment)',`=IF(${kok},Kappa*Lambda_2/(${G('1-Kappa')}*(2^Kappa-1)),NA())`);FP('GEVkl_p','p (L-moment)',`=IF(${kok},Lambda_1/GEVkl_l-(${G('1-Kappa')}-1)/Kappa,NA())`);
  q++;const fh=q;head(wf,fh,1,['Kala ulang T (tahun)','F = 1 − 1/T','z = Φ⁻¹(F)','y_T = −ln(−ln F)',...MET.map(m=>m[1])],44);
  const ginv=(l,p,k,F)=>`IF(ABS(${k})>=0.001,${l}*${p}+(${l}/${k})*((-LN(${F}))^(-${k})-1),${l}*${p}-${l}*LN(-LN(${F})))`;
  D.T.forEach((T,i)=>{const z=fh+1+i,F='B'+z;set(wf,'A'+z,T,{b:1,nf:'General',bold:1});set(wf,F,`=1-1/A${z}`,{b:1,nf:'0.0000'});set(wf,'C'+z,`=NORMSINV(${F})`,{b:1,nf:'0.0000'});set(wf,'D'+z,`=-LN(-LN(${F}))`,{b:1,nf:'0.0000'});
@@ -246,7 +246,7 @@ function build(ExcelJS,D){
  UP('GB_atas','Batas atas 10^(ȳ + Kn·s) (mm)','=10^(GB_m+GB_Kn*GB_s)','0.0');UP('GB_bawah','Batas bawah 10^(ȳ − Kn·s) (mm)','=10^(GB_m-GB_Kn*GB_s)','0.0');
  UP('GB_jml','Jumlah pencilan (atas + bawah)',`=COUNTIF(${RD},">"&GB_atas)+COUNTIF(${RD},"<"&GB_bawah)`,'0');
  sec(wu,q++,'RAPS (Buishand, 1982)',4);UP('RAPS_Dy','Dy = √(Σ(Y − Ȳ)²/n)',`=STDEVP(${RD})`);
- UP('RAPS_Q','Q = maks |Sk**|','=MAX(MAX(Sk2),-MIN(Sk2),0)');UP('RAPS_R','R = maks Sk** − min Sk**','=MAX(MAX(Sk2),0)-MIN(MIN(Sk2),0)');
+ UP('RAPS_Q','Q = maks |Sk**|','=MAX(MAX(RAPS_Sk2),-MIN(RAPS_Sk2),0)');UP('RAPS_R','R = maks Sk** − min Sk**','=MAX(MAX(RAPS_Sk2),0)-MIN(MIN(RAPS_Sk2),0)');
  const crit=(v)=>`IF(n_data<=10,INDEX(${v},1),IF(n_data>100,INDEX(${v},7)+(INDEX(${v},6)-INDEX(${v},7))*SQRT(100/n_data),INDEX(${v},MATCH(n_data,RAPS_n,1))+(INDEX(${v},MATCH(n_data,RAPS_n,1)+1)-INDEX(${v},MATCH(n_data,RAPS_n,1)))*(n_data-INDEX(RAPS_n,MATCH(n_data,RAPS_n,1)))/(INDEX(RAPS_n,MATCH(n_data,RAPS_n,1)+1)-INDEX(RAPS_n,MATCH(n_data,RAPS_n,1)))))`;
  UP('RAPS_Qkr','Q/√n kritis 95% (interpolasi tabel)','='+crit('RAPS_Q95'));UP('RAPS_Rkr','R/√n kritis 95%','='+crit('RAPS_R95'));
  sec(wu,q++,'Mann-Kendall',4);UP('MK_S','S = ΣΣ sgn(xj − xi)','=SUM(MK_si)','0');UP('MK_tv','Koreksi data kembar Σt(t−1)(2t+5)','=SUM(MK_tie)','0');
@@ -260,10 +260,10 @@ function build(ExcelJS,D){
  UP('ST_va','Varian paruh 1',`=VAR(${RA})`,'0.00');UP('ST_vb','Varian paruh 2',`=VAR(${RB})`,'0.00');UP('ST_F','F = varian besar / varian kecil','=MAX(ST_va,ST_vb)/MIN(ST_va,ST_vb)');
  UP('ST_Fc','F kritis (2,5% ekor kanan)','=FINV(0.025,IF(ST_va>=ST_vb,ST_h,n_data-ST_h)-1,IF(ST_va>=ST_vb,n_data-ST_h,ST_h)-1)');
  UP('ST_sp','Simpangan baku gabungan','=SQRT(((ST_h-1)*ST_va+(n_data-ST_h-1)*ST_vb)/(n_data-2))');UP('ST_t','t = (x̄1 − x̄2)/(sp·√(1/n1 + 1/n2))',`=(AVERAGE(${RA})-AVERAGE(${RB}))/(ST_sp*SQRT(1/ST_h+1/(n_data-ST_h)))`);UP('ST_tc','t kritis (5%, n − 2)','=TINV(0.05,n_data-2)');
- sec(wu,q++,'Korelasi serial r1 (Box-Jenkins; Modul 1 BTB 2022 subbab 3.4)',4);UP('R1','r1 = Σ(xᵢ − x̄)(xᵢ₊₁ − x̄)/Σ(xᵢ − x̄)²',`=SUMPRODUCT('Data hujan'!$C$${r0}:$C$${r1-1}-AVERAGE(${RD}),'Data hujan'!$C$${r0+1}:$C$${r1}-AVERAGE(${RD}))/DEVSQ(${RD})`);UP('R1_lo','Batas bawah (−1 − 1,96√(n − 2))/(n − 1)','=(-1-1.96*SQRT(n_data-2))/(n_data-1)');UP('R1_hi','Batas atas (−1 + 1,96√(n − 2))/(n − 1)','=(-1+1.96*SQRT(n_data-2))/(n_data-1)');
+ sec(wu,q++,'Korelasi serial r1 (Box-Jenkins; Modul 1 BTB 2022 subbab 3.4)',4);UP('R1_serial','r1 = Σ(xᵢ − x̄)(xᵢ₊₁ − x̄)/Σ(xᵢ − x̄)²',`=SUMPRODUCT('Data hujan'!$C$${r0}:$C$${r1-1}-AVERAGE(${RD}),'Data hujan'!$C$${r0+1}:$C$${r1}-AVERAGE(${RD}))/DEVSQ(${RD})`);UP('R1_lo','Batas bawah (−1 − 1,96√(n − 2))/(n − 1)','=(-1-1.96*SQRT(n_data-2))/(n_data-1)');UP('R1_hi','Batas atas (−1 + 1,96√(n − 2))/(n − 1)','=(-1+1.96*SQRT(n_data-2))/(n_data-1)');
  q++;const uh=q;head(wu,uh,1,['Uji','Nilai hitung','Nilai kritis','Kesimpulan'],30);
  [['RAPS: Q/√n','=RAPS_Q/SQRT(n_data)','=RAPS_Qkr','Konsisten','Tidak konsisten',0],['RAPS: R/√n','=RAPS_R/SQRT(n_data)','=RAPS_Rkr','Konsisten','Tidak konsisten',1],['Mann-Kendall: |Z|','=ABS(MK_Z)',1.96,'Tidak ada trend','Ada trend',2],['Spearman: |t|','=ABS(SP_t)','=SP_tc','Tidak ada trend','Ada trend',3],
-  ['Uji F varian','=ST_F','=ST_Fc','Stasioner','Tidak stasioner',4],['Uji t rata-rata','=ABS(ST_t)','=ST_tc','Stasioner','Tidak stasioner',5],['Korelasi serial Spearman: |t|','=ABS(KS_t)','=KS_tc','Acak (independen)','Tidak acak',6],['Korelasi serial r1 (batas bawah R1_lo)','=R1','=R1_hi','Acak (independen)','Tidak acak',7]]
+  ['Uji F varian','=ST_F','=ST_Fc','Stasioner','Tidak stasioner',4],['Uji t rata-rata','=ABS(ST_t)','=ST_tc','Stasioner','Tidak stasioner',5],['Korelasi serial Spearman: |t|','=ABS(KS_t)','=KS_tc','Acak (independen)','Tidak acak',6],['Korelasi serial r1 (batas bawah R1_lo)','=R1_serial','=R1_hi','Acak (independen)','Tidak acak',7]]
   .forEach((x,i)=>{const z=uh+1+i;set(wu,'A'+z,x[0],{b:1});set(wu,'B'+z,x[1],{ok:1,nf:'0.000'});set(wu,'C'+z,x[2],{b:1,nf:'0.000'});set(wu,'D'+z,i===7?`=IF(AND(B${z}>R1_lo,B${z}<C${z}),"${x[3]}","${x[4]}")`:`=IF(B${z}<C${z},"${x[3]}","${x[4]}")`,{b:1,bold:1});NM(wu,'B'+z,'UJ_'+i)});
  set(wu,'A'+(uh+9),'Pembanding aplikasi (nilai hitung)',{mu:1});AP.forEach((r,i)=>set(wu,'A'+(uh+10+i),`=A${uh+1+i}`,{b:1})&&set(wu,'B'+(uh+10+i),r.v,{nf:'0.000',ap:1}));
  // tabel per tahun
@@ -276,7 +276,7 @@ function build(ExcelJS,D){
   set(wu,'L'+z,`=COUNTIF(${RD},${F})`,{b:1,nf:'0'});set(wu,'M'+z,`=(L${z}-1)*(2*L${z}+5)`,{b:1,nf:'0'});
   set(wu,'N'+z,`=RANK(${F},${RD},1)+(COUNTIF(${RD},${F})-1)/2`,{b:1,nf:'0.0'});set(wu,'O'+z,`=(N${z}-F${z})^2`,{b:1,nf:'0.0'});
   if(i<nY-1){set(wu,'P'+z,`=RANK(${F},${X1},1)+(COUNTIF(${X1},${F})-1)/2`,{b:1,nf:'0.0'});set(wu,'Q'+z,`=RANK(H${z+1},${X2},1)+(COUNTIF(${X2},H${z+1})-1)/2`,{b:1,nf:'0.0'});set(wu,'R'+z,`=(P${z}-Q${z})^2`,{b:1,nf:'0.0'})}}
- const ue=3+nY;NM(wu,`J4:J${ue}`,'Sk2');NM(wu,`K4:K${ue}`,'MK_si');NM(wu,`M4:M${ue}`,'MK_tie');NM(wu,`O4:O${ue}`,'SP_d2');NM(wu,`R4:R${ue-1}`,'KS_d2');
+ const ue=3+nY;NM(wu,`J4:J${ue}`,'RAPS_Sk2');NM(wu,`K4:K${ue}`,'MK_si');NM(wu,`M4:M${ue}`,'MK_tie');NM(wu,`O4:O${ue}`,'SP_d2');NM(wu,`R4:R${ue-1}`,'KS_d2');
  graf(wu,5,ue+3,640,300,'RAPS: jumlah kumulatif simpangan hujan maksimum tahunan',{jenis:'batang',sbX:'G3',sbY:'J3',nfY:'0.0',seri:[['J3',`G4:G${ue}`,`J4:J${ue}`,W4[0]]]});
  wu.views=[{state:'frozen',ySplit:3}];
 

@@ -22,6 +22,9 @@ async function periksa(nm,buf,minGrafik){const wb=new ExcelJS.Workbook();await w
  const putus=[],kembali=[];W.forEach(w=>{let ada=false;w.eachRow((r,n)=>{if(w.name!=='Datum'&&n>3)return;r.eachCell(c=>{const m=c.formula&&/HYPERLINK\("#'([^']+)'!/.exec(c.formula);if(m){if(!wb.getWorksheet(m[1]))putus.push(m[1]);if(m[1]==='Datum')ada=true}})});if(!ada)kembali.push(w.name)});
  cek(`${nm}: semua tautan menuju lembar yang ada, tiap lembar punya tautan ke Datum`,!putus.length&&!kembali.length,[putus,kembali]);
  const isiD=[];W[0].eachRow(r=>{const v=nilai(r.getCell(8));if(r.getCell(8).formula)isiD.push(v)});cek(`${nm}: daftar isi memuat semua lembar`,isiD.length===W.length-1,[isiD.length,W.length]);
+ // nama sel yang mirip alamat (Lm1, tau3, R1) ditolak Excel: berkas diminta diperbaiki dan rumusnya membaca sel kosong
+ const kol=t=>[...t.toUpperCase()].reduce((n,c)=>n*26+c.charCodeAt(0)-64,0),mirip=wb.definedNames.model.map(d=>d.name).filter(n=>{const m=/^([A-Z]{1,3})(\d+)$/i.exec(n);return m?kol(m[1])<=16384&&+m[2]>0&&+m[2]<=1048576:/^(R\d*)?(C\d*)?$/i.test(n)});
+ cek(`${nm}: tidak ada nama sel yang mirip alamat sel`,!mirip.length,mirip);
  cek(`${nm}: tidak ada "PMF tahun"`,!/PMF tahun/.test(JSON.stringify(wb.getWorksheet('Ringkasan').getCell('A2').value)));return wb}
 (async()=>{const br=await chromium.launch(),err=[],c=await br.newContext({viewport:{width:360,height:780}});
  await c.route('**/js/firebase-config.js',r=>r.fulfill({contentType:'application/javascript',body:'window.HIDRO_FIREBASE=null;'}));await c.route(/^https?:\/\/(?!127)/,r=>r.abort());
