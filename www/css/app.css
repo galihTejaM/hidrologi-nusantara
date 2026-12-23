@@ -790,3 +790,6 @@ details.rin{margin-top:10px}details.rin ul{margin:0;padding-left:18px}details.ri
 /* tombol dan nomor bertulisan putih di atas biru muda tema gelap: tulisan digelapkan agar kontras ≥ 4,5:1 */
 :root[data-theme="dark"] :is(.btn.pri,.dn,.tbb.pri,.tbs.pri){color:#0d1420}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.btn.pri,.dn,.tbb.pri,.tbs.pri){color:#0d1420}}
+#bkbox .bkh{font-size:15px;margin:16px 0 6px}#bkbox .bkaksi{margin:12px 0}#bkbox .bkinti{margin:14px 0 4px}#bkbox .g .ck{align-self:center}
+#bkbox .bkpil{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}#bkbox .bkpil .btn{min-height:44px}#bkbox .bkpil .btn[aria-pressed="true"]{background:var(--ac);border-color:var(--c1);font-weight:700}
+#bkbox .bk2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 16px}#bkbox .bktb .btn{min-height:40px}

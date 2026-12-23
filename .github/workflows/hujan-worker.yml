@@ -1,0 +1,91 @@
+name: Pasang server hujan GPM IMERG (Cloudflare Workers)
+
+# Memasang server/hujan-worker ke akun Cloudflare gratis milik pemilik aplikasi, lalu menitipkan token NASA sebagai rahasia Worker.
+# Rahasia GitHub (Settings > Secrets and variables > Actions): EARTHDATA_TOKEN, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
+# Bila salah satu belum diisi, pemasangan dilewati. Token baru: ganti rahasianya lalu jalankan ulang workflow ini.
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "server/hujan-worker/**"
+      - ".github/workflows/hujan-worker.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hujan-worker
+  cancel-in-progress: false
+
+jobs:
+  pasang:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server/hujan-worker
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Periksa rahasia
+        id: cek
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$EARTHDATA_TOKEN" ]; then
+            echo "::warning::Rahasia EARTHDATA_TOKEN / CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID belum lengkap. Server tidak dipasang."
+            echo "ada=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "ada=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.cek.outputs.ada == '1'
+        with:
+          node-version: 22
+
+      - name: Pasang dependensi
+        if: steps.cek.outputs.ada == '1'
+        run: npm install --no-audit --no-fund
+
+      - name: Pakai KV KUOTA yang sudah ada (dibuat sekali bila belum)
+        if: steps.cek.outputs.ada == '1'
+        run: |
+          cari() { npx wrangler kv namespace list 2>/dev/null | node -e '
+            let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{
+              const a=JSON.parse(s.slice(s.search(/^\[/m)));
+              const k=a.find(n=>/(^|-)KUOTA$/.test(n.title));
+              process.stdout.write(k?k.id:"");});'; }
+          ID=$(cari || true)
+          if [ -z "$ID" ]; then
+            npx wrangler kv namespace create KUOTA
+            ID=$(cari)
+          fi
+          [ -n "$ID" ] || { echo "::error::KV KUOTA gagal dibuat"; exit 1; }
+          sed -i "s/GANTI_DENGAN_ID_KV/$ID/" wrangler.toml
+
+      - name: Pasang Worker dan rahasianya
+        if: steps.cek.outputs.ada == '1'
+        run: |
+          set -o pipefail
+          npx wrangler deploy 2>&1 | tee /tmp/pasang.txt
+          printf '%s' "$EARTHDATA_TOKEN" | npx wrangler secret put EARTHDATA_TOKEN
+
+      - name: Alamat server
+        if: steps.cek.outputs.ada == '1'
+        run: |
+          URL=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' /tmp/pasang.txt | head -1)
+          [ -n "$URL" ] || { echo "::error::Alamat server tidak ditemukan"; exit 1; }
+          echo "ALAMAT SERVER: $URL"
+          echo "### Alamat server hujan: $URL" >> "$GITHUB_STEP_SUMMARY"
+          # alamat workers.dev yang baru dibuat butuh beberapa detik sampai aktif
+          for i in $(seq 1 12); do
+            KODE=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$URL/hujan" -H 'Content-Type: application/json' -d '{}')
+            echo "Uji tanpa login (harus 401), percobaan $i: $KODE"
+            [ "$KODE" = "401" ] && break
+            sleep 10
+          done
+          [ "$KODE" = "401" ] || { echo "::error::Server tidak menjawab 401"; exit 1; }
