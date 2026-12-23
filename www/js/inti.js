@@ -157,10 +157,10 @@ document.addEventListener('input',e=>{const id=e.target.id;if(id==='rpt')RP.titl
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-rp]');if(!b||RP.busy)return;const k=b.dataset.rp,say=t=>{RP.msg=t;const s=document.getElementById('rpst');if(s)s.innerHTML=t};
  RP.busy=true;document.querySelectorAll('[data-rp]').forEach(x=>x.disabled=true);try{say('Menyusun laporan… (mengambil tabel dan gambar)');const IR=await rpBuild(),nm=fnSafe(((PG.pl&&PG.pl.das)||'DAS')+'_Laporan_'+YR[0]+'-'+YR[1]);
   if(k==='prev'&&window.HidroPratinjau){const T_=(x,v)=>window.T?T(x,v):x;say(T_('Menyusun pratinjau…'));const Lo=rpLayout(IR,{});
-   HidroPratinjau.buka({judul:T_('Pratinjau jurnal'),sub:(RP.title||rpDefTitle()),svgs:Lo.svgs,catatan:T_('Isi naskah tetap berbahasa Indonesia. Word berisi teks yang sama dan dapat diedit.'),unduh:[
+   HidroPratinjau.buka({judul:T_('Pratinjau jurnal'),sub:(RP.title||rpDefTitle()),svgs:Lo.svgs,catatan:T_('Isi naskah tetap berbahasa Indonesia. Word berisi teks yang sama dan dapat diedit.')+(window.HidroNarasi?' '+HidroNarasi.keterangan(T_):''),unduh:[
     {label:T_('Unduh Word'),fn:async s=>{await rpSave(nm+'.docx',rpDocx(IR),s)}},
     {label:T_('Unduh PDF'),fn:async s=>{const b=await rpRaster(Lo.svgs,{dpi:+RP.dpi||150,q:DPIQ(RP.dpi),prog:(i,n)=>s(`Membuat PDF… halaman ${i+1} dari ${n}`)});await rpSave(nm+'.pdf',b,s)}}]});
-   say(T_('Pratinjau siap: {n} halaman.',{n:Lo.n}))}
+   say(T_('Pratinjau siap: {n} halaman.',{n:Lo.n}));if(window.HidroNarasi)HidroNarasi.segar()}
   else{let blob;if(k==='docx'){say('Membuat berkas Word…');blob=rpDocx(IR)}else{say('Membuat halaman PDF…');blob=await rpPdf(IR)}
   await rpSave(nm+(k==='docx'?'.docx':'.pdf'),blob,say)}}catch(er){say('Gagal membuat laporan: '+esc(er&&er.message||er))}RP.busy=false;document.querySelectorAll('[data-rp]').forEach(x=>x.disabled=false)});
 
