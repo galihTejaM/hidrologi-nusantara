@@ -82,7 +82,7 @@ const dekat=(a,b,t=0.05)=>Math.abs(a-b)<=t,HP={viewport:{width:360,height:780},i
   await pg.evaluate(()=>HidroProyek.save());await pg.ulang();const e=await t();cek('disimpan dan dibuka lagi: HSS lama tetap',e.k===d.k&&e.rv===d.rv&&e.kabar===d.kabar,e);
   await samakan(pg,'hss-rv');await samakan(pg,'hss-sb');await sleep(600);const g=await t();cek('Samakan: waduk dan sub-DAS memakai HSS kartu sumber',g.k==='S,S,S,S,S'&&g.rv===a.rv&&g.kabar==='',g)})();
 
- // data waduk diisi di 8.1; kartu 5.11 dan 8.2 menawarkan turunannya. Kerapatan jaringan D 5.1 mengikuti 6.3
+ // data waduk diisi di 8.1; kartu 5.11 dan 8.2 menawarkan turunannya. Kerapatan jaringan D 5.1 mengikuti kartu HSS Gama I
  const waduk=(async()=>{const pg=await buka();
   const t=()=>pg.evaluate(()=>{const v=i=>document.getElementById(i).value,x=i=>document.getElementById(i).textContent;return{k:[v('krbhw'),v('krbv'),v('krbas')].join(),h:v('sjh'),kw:x('krbwd'),sw:x('sjwd'),qp:x('krbres').slice(0,60),D:v('iQbD'),Dt:document.querySelector('[data-ikut="iQbD"]').textContent,qb:v('iQb'),q:LAST.mS,kabar:[...document.querySelectorAll('.ikbeda [data-samakan]')].map(e=>e.dataset.samakan).join()}});
   const klik=async s=>{await pg.evaluate(s=>document.querySelector(s).click(),s);await sleep(700)};
@@ -97,7 +97,7 @@ const dekat=(a,b,t=0.05)=>Math.abs(a-b)<=t,HP={viewport:{width:360,height:780},i
   await pg.evaluate(async()=>{await ubah('krbmode','piping')});const e=await t();cek('piping memakai muka air awal (mercu 120 m): hw 20 m, Vw 20 juta m³',/muka air awal 120,00 m/.test(e.kw)&&/hw 20,00 m, Vw 20,000/.test(e.kw),e.kw);
   await pg.evaluate(()=>HidroProyek.save());await pg.ulang();const g=await t();cek('dibuka lagi: isian sama',g.k===d.k&&g.h===d.h&&g.kw===e.kw&&g.q===a.q,g);
   await pg.evaluate(async()=>{await ubah('gD','0.8');document.getElementById('qbgama').click();await jeda()});const h=await t(),A=await pg.evaluate(()=>+document.getElementById('iA').value),qb=0.4751*A**0.6444*0.8**0.943;
-  cek('D diisi di 6.3: dipakai rumus Qb di 5.1',a.Dt==='belum diisi'&&h.D==='0.8'&&h.Dt==='0,8'&&dekat(+h.qb,qb,0.006)&&h.kabar==='',[h,qb]);
+  cek('D diisi di kartu HSS Gama I: dipakai rumus Qb di 5.1',a.Dt==='belum diisi'&&h.D==='0.8'&&h.Dt==='0,8'&&dekat(+h.qb,qb,0.006)&&h.kabar==='',[h,qb]);
   await pg.lama({'#iQbD':'0.5','#gD':'0.8'});const i=await t();cek('pekerjaan lama dengan D berbeda: nilai lama tetap, bedanya ditampilkan',i.D==='0.5'&&i.Dt==='0,5'&&i.kabar==='qbd'&&i.qb===h.qb,i);
   await samakan(pg,'qbd');const j=await t();cek('Samakan D',j.D==='0.8'&&j.kabar==='',j)})();
 

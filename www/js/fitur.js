@@ -46,6 +46,8 @@ window.HidroFitur={
    {i:'chart',t:'Kemajuan pembuatan Excel',p:'Ikon proses, tahap, dan persentase tampil selama Excel dibuat.'}]},
   {id:'2026-12-23r',items:[
    {i:'chart',t:'Excel berumus dengan grafik',p:'Grafik, legenda, dan judulnya mengikuti isi sel; isian utama ada di lembar pertama, Datum.'}]},
+  {id:'2026-12-23q',items:[
+  {i:'wave',t:'Banjir kejadian nyata',p:'Hidrograf dari hujan yang benar-benar terjadi, diambil otomatis dari GPM IMERG, di tab 6.'}]},
   {id:'2026-12-23p',items:[
   {i:'doc',t:'Narasi laporan dengan AI',p:'Satu tombol di tab 11 menyusun draf abstrak, pendahuluan, pembahasan, dan kesimpulan; angkanya tetap dari hasil hitungan.'}]},
   {id:'2026-12-23o',items:[
