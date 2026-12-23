@@ -115,6 +115,7 @@ const RPREF={worldcover:'Zanaga, D., Van De Kerchove, R., Daems, D., De Keersmae
  nrcs07:'USDA-NRCS. (2007). *National engineering handbook, Part 630 hydrology, Chapter 16: Hydrographs*. Washington, DC: United States Department of Agriculture.',
  nrcs10:'USDA-NRCS. (2010). *National engineering handbook, Part 630 hydrology, Chapter 15: Time of concentration*. Washington, DC: United States Department of Agriculture.',
  allen:'Allen, R. G., Pereira, L. S., Raes, D., & Smith, M. (1998). *Crop evapotranspiration: Guidelines for computing crop water requirements* (FAO Irrigation and Drainage Paper 56). Rome: FAO.',
+ nreca:'Crawford, N. H., & Thurin, S. M. (1981). *Hydrologic estimates for small hydroelectric projects*. Washington, DC: National Rural Electric Cooperative Association (NRECA).',
  mock:'Mock, F. J. (1973). *Land capability appraisal Indonesia: Water availability appraisal*. Bogor: FAO/UNDP.',
  gud:'Gudmundsson, L., Bremnes, J. B., Haugen, J. E., & Engen-Skaugen, T. (2012). Technical note: Downscaling RCM precipitation to the station scale using statistical transformations. *Hydrology and Earth System Sciences, 16*(9), 3383–3390.',
  soemarto:'Soemarto, C. D. (1987). *Hidrologi teknik*. Surabaya: Usaha Nasional.',
