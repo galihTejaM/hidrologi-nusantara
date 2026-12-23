@@ -73,7 +73,7 @@ Teks tampilan bab analisa ditulis dalam bahasa Indonesia lalu diterjemahkan saat
 
 ## Uji
 
-**Pagar uji (wajib lolos sebelum digabung):** `npm test` menyalakan server `www/` sendiri lalu menjalankan 38 uji angka
+**Pagar uji (wajib lolos sebelum digabung):** `npm test` menyalakan server `www/` sendiri lalu menjalankan 39 uji angka
 dan rumus tanpa akun dan tanpa internet (±7 menit), juga otomatis di GitHub Actions (`.github/workflows/uji.yml`).
 Salah satunya `tools/uji/uji_angka_kunci.js`: 58 besaran hasil data contoh Way Apu × 4 kondisi harus sama persis dengan
 `tools/uji/acuan/angka-kunci.json`. Bila angka berubah karena perbaikan rumus yang disengaja, jalankan
@@ -85,5 +85,5 @@ Uji lain: jalankan `npx http-server www -p 8790`, lalu misalnya `node tools/uji/
 
 ## Catatan
 
-- Peta dasar (Sentinel-2, Esri, OpenStreetMap, OpenTopoMap) butuh internet. Sentinel-2 cloudless (EOX) hanya untuk pemakaian non-komersial.
+- Peta dasar (Sentinel-2, Esri, OpenStreetMap, OpenTopoMap) butuh internet. Sentinel-2 cloudless (EOX) hanya untuk pemakaian non-komersial. Gambar tutupan lahan 10 m di tab 10 diambil dari layanan publik Terrascope (ESA WorldCover, CC BY 4.0).
 - Hasil aplikasi adalah alat bantu analisis; verifikasi dengan data resmi dan penilaian ahli sebelum dipakai untuk desain.
