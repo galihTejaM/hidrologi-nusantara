@@ -102,7 +102,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
   // sel acak: nilai at() = nilai grid
   let cocok=0,uji=0;for(let t=0;t<200;t++){const i=Math.floor(Math.random()*G.v.length);if(!G.v[i])continue;const r=Math.floor(i/G.nx),c=i%G.nx,ll=G.inv([G.x0+(c+.5)*G.d,G.y0+(r+.5)*G.d]);uji++;if(Math.abs(Q.at(ll[0],ll[1])-G.v[i]/10)<1e-9)cocok++}
   const img=[...document.querySelectorAll('#plmap image,#pgsvg image')].some(e=>/CN AMC II/.test(e.textContent)),cb=document.querySelector('input[data-ly="cn"]');
-  return{hide:PG.hide.cn,img,cb:cb&&cb.checked,mean:s/n,cnc:CNC.slope?CNC.tot.cns:CNC.tot.cn,mn:Q.mn,mx:Q.mx,cocok,uji,leg:plLegend(pgCompute()).some(q=>q.k==='cnr')}});
+  return{hide:PG.hide.cn,img,cb:cb&&cb.checked,mean:s/n,cnc:CNC.slope?CNC.tot.cns:CNC.tot.cn,mn:Q.mn,mx:Q.mx,cocok,uji,leg:plLegend(pgCompute()).some(q=>q.y==='cn'&&/^CN AMC II/.test(q.t))}});
  cek('setelah Pakai lapisan CN tampil di peta tab 3 (gambar + centang + legenda)',pm.hide===false&&pm.img&&pm.cb&&pm.leg,pm);
  cek('rata-rata sel peta CN = CN tertimbang (|Δ| < 0,05)',Math.abs(pm.mean-pm.cnc)<0.05,pm);
  cek('nilai CN di titik = nilai sel grid',pm.uji>0&&pm.cocok===pm.uji,pm);

@@ -41,7 +41,10 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-23j',items:[
+ baru:[{id:'2026-12-23k',items:[
+  {i:'map',t:'Tema peta di tab 10',p:'Pilih peta hujan dan DAS, elevasi, jenis tanah, atau tutupan lahan; judul, legenda, dan sumbernya ikut menyesuaikan.'},
+  {i:'map',t:'Opacity tiap lapisan peta',p:'Geser 0 sampai 100% pada setiap lapisan; hasil unduhan sama dengan yang tampil.'}]},
+  {id:'2026-12-23j',items:[
   {i:'chart',t:'Tab 6 sampai 11 lebih ringkas',p:'Satu kalimat per kartu, hasil di atas, dan pilihan tambahan di lipatan; hasil hitungan tidak berubah.'},
   {i:'check',t:'Judul kartu lebih mudah dipahami',p:'Misalnya Saran HSS, Debit andalan, dan Naskah artikel; laporan ikut memakai nama dan nomor yang sama.'}]},
   {id:'2026-12-23i',items:[
