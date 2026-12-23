@@ -683,7 +683,7 @@ const TAHAP={susun:[0,.2],hitung:[.2,.55],tulis:[.55,.8],padat:[.8,1]};
 async function ekspor(simpan,lapor){const maju=(t,x)=>{if(lapor)lapor(t,TAHAP[t][0]+(TAHAP[t][1]-TAHAP[t][0])*x)},jeda=()=>new Promise(r=>setTimeout(r,30));
  maju('susun',0);const X=await lib();await jeda();
  // uji statistik lanjutan dan uji hujan wilayah dihitung di sini bila kartunya belum pernah dibuka: bagian terlama di HP, jadi bertahap
- const SL=root.HidroSL,HW=root.HidroHW;if(SL&&!SL.get()){SL.hitungBertahap(()=>SL.amati());for(let x;(x=SL.kemajuan())!=null;){maju('susun',x*.6);await jeda()}}
+ const SL=root.HidroSL,HW=root.HidroHW;if(SL&&!SL.get()){SL.siapTahap();for(let x;(x=SL.kemajuan())!=null;){maju('susun',x*.6);await jeda()}}
  maju('susun',.6);await jeda();if(HW)HW.siap();maju('susun',.85);await jeda();const D=data();const wb=build(X,D);maju('hitung',0);await jeda();
  const uji=await ujiExcel(wb,x=>maju('hitung',x));if(!uji.lolos)return{nama:null,uji};
  const buf=await root.HidroGrafikExcel.tulis(wb,wb.grafik,maju);await simpan(namaBerkas(D),new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));return{nama:namaBerkas(D),uji}}
