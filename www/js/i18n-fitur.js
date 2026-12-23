@@ -4,6 +4,8 @@
 'Legenda dua kolom, titik GPM bernomor, dan nama yang tidak saling menimpa di tab 10.':['Two-column legend, numbered GPM points and names that no longer overlap in tab 10.','第 10 页采用双列图例、带编号的 GPM 点，名称不再重叠。','タブ 10 は 2 列の凡例、番号付きの GPM 点、重ならない名称になりました。'],
 'Nama sub-DAS mengikuti data impor':['Sub-basin names follow the imported data','子流域名称沿用导入数据','サブ流域名はインポートしたデータに従います'],
 'Nama dari berkas KML/KMZ (misalnya W1010) tetap dipakai saat DAS dibagi otomatis dari DEM.':['Names from the KML/KMZ file (for example W1010) are kept when the basin is divided automatically from the DEM.','从 DEM 自动划分流域时，仍沿用 KML/KMZ 文件中的名称（例如 W1010）。','DEM から流域を自動分割しても、KML/KMZ ファイルの名称（例：W1010）を引き続き使います。'],
+'Empat tombol peta di tab 10':['Four map buttons in tab 10','第 10 页的四个地图按钮','タブ 10 の 4 つの地図ボタン'],
+'Peta hujan, elevasi, jenis tanah, dan tutupan lahan dipilih langsung di atas gambar peta.':['Choose the rainfall, elevation, soil type or land cover map right above the map.','可直接在地图上方选择降雨、高程、土壤类型或土地覆盖图。','降雨・標高・土壌種別・土地被覆の地図を、地図のすぐ上で選べます。'],
 'Teks lebih mudah dibaca':['Text is easier to read','文字更易阅读','文字が読みやすく'],
 'Warna tulisan peringatan dan tombol lebih jelas di tema cerah dan gelap.':['Warning text and button colours are clearer in light and dark themes.','浅色和深色主题下，警告文字和按钮颜色更清晰。','ライト・ダーク両テーマで警告文字とボタンの色が見やすくなりました。'],
 'Terjemahan lebih lengkap':['More complete translations','翻译更完整','翻訳を拡充'],
