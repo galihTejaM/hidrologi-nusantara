@@ -265,6 +265,10 @@ hlPutus = false; geminiMode = "ok"; nn = await nrs(envN(), ok, { ...NB, sesudah:
 cek("tulis ulang mulai dari penyedia berikutnya", nn.akhir.penyedia === "hostlinku" && !/cadangan/.test(nn.akhir.model), JSON.stringify(nn.akhir));
 nn = await nrs(envN(), ok, { ...NB, sesudah: "workers-ai" });
 cek("sesudah penyedia terakhir kembali ke pertama", nn.akhir.penyedia === "gemini");
+for (const p of ["gemini", "hostlinku", "workers-ai"]) { nn = await nrs(envN(), ok, { ...NB, penyedia: p }); cek(`model dipilih sendiri: ${p}`, nn.akhir.penyedia === p, JSON.stringify(nn.akhir)); }
+geminiMode = "429"; hlBody = null; nn = await nrs(envN(), ok, { ...NB, penyedia: "gemini" });
+cek("model pilihan gagal -> tidak pindah, sebabnya dikirim", !!nn.akhir.galat && nn.akhir.rinci.length === 1 && /Gemini 429/.test(nn.akhir.rinci[0]) && hlBody === null, JSON.stringify(nn.ev)); geminiMode = "ok";
+nn = await nrs(envN(), ok, { ...NB, penyedia: "asing" }); cek("model tidak dikenal -> urutan biasa", nn.akhir.penyedia === "gemini");
 geminiMode = "429"; hlMode = "402"; aiMode = "habis"; nn = await nrs(envN(), ok, NB);
 cek("semua habis -> pesan galat", !!nn.akhir.galat, JSON.stringify(nn.ev)); geminiMode = "ok"; hlMode = "ok"; aiMode = "ok";
 cek("semua gagal -> sebab tiap model ikut dikirim", nn.akhir.rinci?.length === 3 && /gemini: Gemini 429/.test(nn.akhir.rinci[0]) && /hostlinku: HostLinku 402/.test(nn.akhir.rinci[1]) && /3036/.test(nn.akhir.rinci[2]), JSON.stringify(nn.akhir));
