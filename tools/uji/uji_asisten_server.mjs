@@ -29,7 +29,7 @@ const sse = (potongan, putusSetelah = -1) => { let i = 0; const e = new TextEnco
   if (putusSetelah >= 0 && i > putusSetelah) return c.error(new Error("putus"));
   if (i < potongan.length) return c.enqueue(e.encode(`data: ${JSON.stringify(potongan[i++])}\n\n`));
   c.enqueue(e.encode("data: [DONE]\n\n")); c.close(); } }); };
-let hlPutus = false, dsMode = "ok", dsBody = null, dsUrl = "", dsKali = 0;
+let hlPutus = false;
 let geminiMode = "ok", geminiBody = null, hlMode = "ok", hlBody = null, hlUrl = "", hlAuth = "";
 globalThis.fetch = async (url, opt = {}) => {
   url = String(url);
@@ -47,12 +47,6 @@ globalThis.fetch = async (url, opt = {}) => {
     if (geminiMode === "429") return new Response("{}", { status: 429 });
     if (url.includes(":streamGenerateContent?alt=sse")) return new Response(sse([{ candidates: [{ content: { parts: [{ text: "mikir", thought: true }] } }] }, { candidates: [{ content: { parts: [{ text: "Jawaban " }] } }] }, { candidates: [{ content: { parts: [{ text: "Gemini" }] } }] }]), { headers: { "Content-Type": "text/event-stream" } });
     return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: "Jawaban Gemini" }] } }] }));
-  }
-  if (url.startsWith("https://api.deepseek.com/")) {
-    dsKali++; dsUrl = url; dsBody = JSON.parse(opt.body);
-    if (opt.headers.Authorization !== "Bearer KUNCI-DS") return new Response("{}", { status: 401 });
-    if (dsMode === "402") return new Response("{}", { status: 402 });
-    return new Response(sse([{ choices: [{ delta: { content: "Jawaban " } }] }, { choices: [{ delta: { content: "resmi" } }] }], dsMode === "putus" ? 0 : -1), { headers: { "Content-Type": "text/event-stream" } });
   }
   throw new Error("jaringan tak terduga: " + url);
 };
@@ -294,17 +288,6 @@ await nrs(envN(), ok, { ...NB, sesudah: "gemini" }); cek("DeepSeek menulis naras
   globalThis.fetch = asli; let ob = null; const run = e.AI.run; e.AI.run = async (m, o) => { ob = o; return run(m, o); };
   nn = await nrs(e, ok, { ...NB, sesudah: "hostlinku" }); cek("Gemma menulis narasi tanpa mode berpikir", nn.akhir.penyedia === "workers-ai" && ob.chat_template_kwargs?.enable_thinking === false);
   e.AI.run = () => new Promise(() => {}); nn = await nrs(e, ok, { ...NB, sesudah: "hostlinku" }); cek("Gemma macet -> pindah ke Gemini", nn.akhir.penyedia === "gemini", JSON.stringify(nn.ev));
-}
-{ // DeepSeek resmi: hanya narasi, didahulukan dari HostLinku
-  const e = (l = {}) => envN({ PENYEDIA_NARASI: "hostlinku,gemini,workers-ai", DEEPSEEK_API_KEY: "KUNCI-DS", KUOTA_HARIAN: "99", ...l });
-  hlBody = null; nn = await nrs(e(), ok, NB); cek("kunci DeepSeek resmi ada -> narasi memakainya", nn.gabung === "Jawaban resmi" && nn.akhir.penyedia === "hostlinku" && /^DeepSeek flash$/i.test(nn.akhir.model) && hlBody === null, JSON.stringify(nn.akhir));
-  cek("DeepSeek resmi: alamat, model, tanpa berpikir", dsUrl === "https://api.deepseek.com/chat/completions" && dsBody.model === "deepseek-flash" && dsBody.max_tokens === 5000 && dsBody.thinking?.type === "disabled", dsUrl + JSON.stringify(dsBody).slice(0, 80));
-  nn = await nrs(e(), ok, { ...NB, penyedia: "hostlinku" }); cek("tombol DeepSeek memakai yang resmi", nn.gabung === "Jawaban resmi" && nn.akhir.penyedia === "hostlinku");
-  dsMode = "402"; nn = await nrs(e(), ok, NB); cek("saldo DeepSeek resmi habis -> HostLinku", nn.gabung === "Jawaban DeepSeek" && /HostLinku$/.test(nn.akhir.model), JSON.stringify(nn.akhir));
-  nn = await nrs(e({ HOSTLINKU_API_KEY: "" }), ok, NB); cek("tanpa kunci HostLinku -> Gemini", nn.akhir.penyedia === "gemini" && /DeepSeek 402/.test(nn.akhir.model), JSON.stringify(nn.akhir));
-  hlMode = "402"; nn = await nrs(e(), ok, { ...NB, penyedia: "hostlinku" }); cek("keduanya habis -> kedua sebab dikirim", /DeepSeek 402, HostLinku 402/.test(nn.akhir.rinci?.[0]), JSON.stringify(nn.akhir)); hlMode = "ok";
-  dsMode = "putus"; nn = await nrs(e(), ok, NB); cek("DeepSeek resmi putus di tengah -> potongan lama dibuang", nn.ev.some((x) => x.ulang) && nn.gabung === "Jawaban Gemini", JSON.stringify(nn.ev)); dsMode = "ok";
-  dsKali = 0; hlBody = null; await tanya(e(), ok); cek("tanya jawab tidak memakai saldo DeepSeek resmi", dsKali === 0 && hlBody !== null);
 }
 kv.clear(); await nrs(envN({ KUOTA_HARIAN: "1" }), ok, NB);
 cek("narasi memakai kuota harian akun", (await nrs(envN({ KUOTA_HARIAN: "1" }), ok, NB)).status === 429);

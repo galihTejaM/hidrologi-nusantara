@@ -17,12 +17,6 @@ Server punya empat penyedia (atur `PENYEDIA` di `wrangler.toml`, tanpa membuat A
 bila gagal (saldo/kuota habis, kunci salah, macet) pindah ke berikutnya, dan label jawaban menulis
 "· cadangan (alasan)". Selama `HOSTLINKU_API_KEY` belum diisi, HostLinku dilewati tanpa catatan.
 
-### DeepSeek resmi untuk narasi
-
-Isi rahasia `DEEPSEEK_API_KEY` (kunci dari platform.deepseek.com) dengan langkah yang sama seperti HostLinku di bawah.
-Begitu terisi, narasi laporan (`/narasi`) memakai DeepSeek resmi (`MODEL_DEEPSEEK`), lalu HostLinku bila gagal, lalu model
-berikutnya. Tanya jawab tetap lewat HostLinku agar saldo resmi hanya dipakai untuk narasi.
-
 ### Mengisi kunci HostLinku (dari HP)
 
 Kunci ditempel langsung di Cloudflare, jangan di GitHub atau chat:
