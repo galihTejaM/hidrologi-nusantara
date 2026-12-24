@@ -497,7 +497,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .ikw{width:1.05em;height:1.05em;vertical-align:-.17em;margin-right:5px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .ikc{margin-right:6px}
 /* UI 6: angka tabular agar kolom angka rata lurus */
-table,td,th,input[type=number],.hnum,.stat,.kv,#tip,#sub,svg.ch text{font-variant-numeric:tabular-nums lining-nums}
+table,td,th,:is(input[type=number],input.angka),.hnum,.stat,.kv,#tip,#sub,svg.ch text{font-variant-numeric:tabular-nums lining-nums}
 /* UI 7: kerangka abu (skeleton) saat memuat */
 .skl{display:flex;flex-direction:column;gap:14px;padding:16px}
 html.home #skel,html.locked #skel{display:none}
@@ -791,7 +791,7 @@ details.rin{margin-top:10px}details.rin ul{margin:0;padding-left:18px}details.ri
 .sbk{color:var(--warn)}
 #sbbox .sc.tcut{max-height:420px!important}
 @media (prefers-color-scheme:dark){.sbk{color:#ffc46b}}
-@media (max-width:760px){#sbbox td,#sbbox th{padding:6px 4px}#sbbox td input[type=number]{width:58px!important;padding:6px 5px;font-size:13px;min-height:40px}#sbbox td input[data-k=S]{width:82px!important}#sbbox td .sm{font-size:10.5px!important;white-space:normal!important;line-height:1.25}}
+@media (max-width:760px){#sbbox td,#sbbox th{padding:6px 4px}#sbbox td :is(input[type=number],input.angka){width:58px!important;padding:6px 5px;font-size:13px;min-height:40px}#sbbox td input[data-k=S]{width:82px!important}#sbbox td .sm{font-size:10.5px!important;white-space:normal!important;line-height:1.25}}
 /* Daftar cek analisa (tab 11) dan tanda bagian yang dituju tombol Lihat */
 .dcu{list-style:none;margin:10px 0 0;padding:0}.dcr{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:12px 0;border-top:1px solid var(--glb)}.dci{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}.dcr .btn{align-self:center}
 @media(max-width:600px){.dcr{display:block;position:relative}.dcr .btn{position:absolute;top:12px;right:0}.dcs{line-height:1.5}.dci>div:first-child{padding-right:88px}}
@@ -834,5 +834,7 @@ main :is(a,label).btn:not([hidden]):not(.hid){display:inline-flex;align-items:ce
 @media (pointer:coarse){:where(main) .btn:where(:not(table .btn)){min-height:44px}}
 @media (max-width:560px){main table.tkv:not(.ntt) td{text-align:left!important}main table.tkv:not(.ntt) td[data-l]{text-align:right!important}main table.tkv:not(.ntt) td.tpj{text-align:left!important}}
 /* angka di kotak isian tabel tampil utuh: tanpa panah naik/turun, tepi dalam sempit */
-main table td input[type=number]{appearance:textfield;-moz-appearance:textfield;padding-left:5px!important;padding-right:5px!important}
+main table td :is(input[type=number],input.angka){appearance:textfield;-moz-appearance:textfield;padding-left:5px!important;padding-right:5px!important}
 main table td input[type=number]::-webkit-inner-spin-button,main table td input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+
+input.angka-salah{border-color:var(--err)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--err) 30%,transparent)}

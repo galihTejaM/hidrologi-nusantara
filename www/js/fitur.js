@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-24m',items:[
+ baru:[{id:'2026-12-24n',items:[
+   {i:'star',t:'Koma untuk desimal, titik untuk ribuan',p:'Ketik 0,95 atau 1.250,5 di kotak isian mana pun; angka yang sudah tersimpan tidak berubah.'}]},
+  {id:'2026-12-24m',items:[
    {i:'star',t:'Mengisi angka tanpa layar melompat',p:'Kotak yang diketuk tetap di tempatnya dan langsung bisa diisi, misalnya ARF per kala ulang dan Parameter DAS.'}]},
   {id:'2026-12-24l',items:[
    {i:'star',t:'Tabel dan tombol lebih rapi',p:'Angka tabel kini di tengah, tinggi tombol sama, dan angka di tabel Parameter DAS tampil utuh di HP.'}]},

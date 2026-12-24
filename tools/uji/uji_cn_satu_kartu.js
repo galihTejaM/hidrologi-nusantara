@@ -42,7 +42,7 @@ const HP={viewport:{width:360,height:780},isMobile:true,hasTouch:true};
   cek('kembali ke CN-sub-DAS: nilai yang diketik tidak hilang',e.b.q===b.b.q&&e.b.cn[2]===88&&e.b.cn[5]===60,e.b);
   const g=await pg.evaluate(async()=>{const x=+document.querySelectorAll('.cnin')[1].value;await isiCN(1,'140');const v=+document.querySelectorAll('.cnin')[1].value;document.querySelector('[data-cnlepas]').click();await jeda();return{x,v,s:st()}});
   cek('CN di luar 1–100 ditolak; Hapus CN yang diketik mengembalikan CN DAS',g.v===g.x&&g.s.q===a.q,g);
-  const r=await pg.evaluate(async()=>{pgRender();await jeda();const n=s=>document.querySelectorAll(s).length;return{n:[n('#iCN'),n('#cnsrc'),n('#cnlkh1'),n('#sdcn'),n('#lcf'),n('#cnaget')],d:!!document.querySelector('#p6 #sdcn #iCN'),das:document.querySelectorAll('#dasbox input#iCN,#sbbox input[type=number][data-k="CN"]').length,l:document.getElementById('cnlihat').textContent}});
+  const r=await pg.evaluate(async()=>{pgRender();await jeda();const n=s=>document.querySelectorAll(s).length;return{n:[n('#iCN'),n('#cnsrc'),n('#cnlkh1'),n('#sdcn'),n('#lcf'),n('#cnaget')],d:!!document.querySelector('#p6 #sdcn #iCN'),das:document.querySelectorAll('#dasbox input#iCN,#sbbox :is(input[type=number],input.angka)[data-k="CN"]').length,l:document.getElementById('cnlihat').textContent}});
   cek('sesudah tab 3 digambar ulang tiap isian tetap satu; kartu 3.3 dan Model sub-DAS hanya menampilkan CN',r.n.every(x=>x===1)&&r.d&&r.das===0&&r.l==='75,0',r)})();
 
  const impor=(async()=>{const pg=await buka();const a=await pg.evaluate(async()=>{const t=await petaTiruan();CNA.st='idle';const s0=st();await pilih('cnsrc|imp');return{t,s0,s:st()}});

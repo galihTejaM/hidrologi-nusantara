@@ -177,8 +177,8 @@ function html(){const R=DL.res,adaDem=!!PG.dem,src=DL.src||(adaDem?'dem':'web'),
  const fv=v=>isFinite(v)?String(+(+v).toFixed(5)):'';
  let h=`<div id="delbox" style="margin-top:16px;padding-top:12px;border-top:1px solid var(--bd,#e5e7eb)"><h3 style="font-size:15px;margin:0 0 4px">Batas DAS otomatis dari titik outlet</h3>
  <div class="sm"><span>Batas DAS dibuat dari DEM dengan arah aliran D8.</span> <span>Hasil hanya pratinjau sampai Anda menekan "Pakai".</span></div>
- <div class="g mt"><div class="fld"><label for="dlLat">Lintang outlet</label><input id="dlLat" type="number" step="0.0001" value="${fv(DL.lat)}" placeholder="mis. -3.2"></div>
- <div class="fld"><label for="dlLon">Bujur outlet</label><input id="dlLon" type="number" step="0.0001" value="${fv(DL.lon)}" placeholder="mis. 126.9"></div>
+ <div class="g mt"><div class="fld"><label for="dlLat">Lintang outlet</label><input data-koordinat id="dlLat" type="number" step="0.0001" value="${fv(DL.lat)}" placeholder="mis. -3.2"></div>
+ <div class="fld"><label for="dlLon">Bujur outlet</label><input data-koordinat id="dlLon" type="number" step="0.0001" value="${fv(DL.lon)}" placeholder="mis. 126.9"></div>
  <div class="fld"><label for="dlSrc">Sumber DEM</label><select id="dlSrc"><option value="web"${src==='web'?' selected':''}>DEM global (SRTM, unduh otomatis)</option><option value="dem"${src==='dem'?' selected':''}${adaDem?'':' disabled'}>DEM pekerjaan${adaDem?'':' (belum ada)'}</option></select></div>
  <div class="fld"><label for="dlAmb">Ukuran sub-DAS</label><select id="dlAmb">${[[0.02,'Kecil (alur dari 2% luas DAS)'],[0.05,'Sedang (5%)'],[0.1,'Besar (10%)']].map(([v,t])=>`<option value="${v}"${+DL.amb===v?' selected':''}>${t}</option>`).join('')}</select><small>Wajib sub-DAS agar CN dan tc tiap bagian terwakili</small></div>
  ${src==='web'?`<div class="fld"><label for="dlJar">Jangkauan dari outlet</label><select id="dlJar">${JAR.map(v=>`<option value="${v}"${+DL.jar===v?' selected':''}>${v} km</option>`).join('')}</select><small>Perbesar bila DAS terpotong</small></div>`:''}</div>

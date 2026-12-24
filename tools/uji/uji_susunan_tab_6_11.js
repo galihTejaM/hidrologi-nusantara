@@ -52,7 +52,7 @@ const LIPAT=[['snbox','p11','kppbox'],['rsbox','p11','rsgbox'],['snibox','p11','
   await pg.context().close()})();
 
  const simpan=(async()=>{const pg=await buka('id',{},{awal:'contoh'});
-  const ID=await pg.evaluate(async T=>{const o={};for(const p of T){await ke(p);for(const e of document.querySelectorAll(`#p${p} input[type=number][id]`)){if(o[e.id]||Object.keys(o).filter(k=>e.closest('.cc')&&document.getElementById(k)&&document.getElementById(k).closest('.cc')===e.closest('.cc')).length>1||e.disabled||e.readOnly)continue;const v=+e.value,b=String(e.max&&v*1.1>+e.max?+(v*.9).toFixed(3):v?+(v*1.1).toFixed(3):e.min>0?e.min:1);if(e.step==='1'&&b%1)continue;o[e.id]=b}}
+  const ID=await pg.evaluate(async T=>{const o={};for(const p of T){await ke(p);for(const e of document.querySelectorAll(`#p${p} :is(input[type=number],input.angka)[id]`)){if(o[e.id]||Object.keys(o).filter(k=>e.closest('.cc')&&document.getElementById(k)&&document.getElementById(k).closest('.cc')===e.closest('.cc')).length>1||e.disabled||e.readOnly)continue;const v=+e.value,b=String(e.max&&v*1.1>+e.max?+(v*.9).toFixed(3):v?+(v*1.1).toFixed(3):e.min>0?e.min:1);if(e.step==='1'&&b%1)continue;o[e.id]=b}}
     for(const [k,v] of Object.entries(o)){const e=document.getElementById(k);if(!e){delete o[k];continue}await ubah(k,v)}for(const k in o){const e=document.getElementById(k);if(!e)delete o[k];else o[k]=e.value}await HidroProyek.save();return o},TAB);
   await pg.reload();await sleep(1000);await pg.siap();
   const b=await pg.evaluate(async([T,ID])=>{for(const p of T)await ke(p);return Object.keys(ID).filter(k=>!document.getElementById(k)||document.getElementById(k).value!==ID[k]).map(k=>[k,ID[k],(document.getElementById(k)||{}).value])},[TAB,ID]);

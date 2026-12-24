@@ -78,7 +78,7 @@ const ID=['iA','iL','iLc','iS','eH','eM','eD'];
      (document.querySelector('[data-flow="open"]')||{click(){}}).click();document.querySelectorAll(`#p${p} details.rin,#p${p} details.lip,#p${p} details.hubo`).forEach(d=>{d.open=true});await jeda(900);
      r.lebar.push(document.documentElement.scrollWidth-innerWidth);
      document.querySelectorAll(`#p${p} .kk,#p${p} .rin li,#p${p} .rin>summary,#p${p} .lip>summary,#p${p} .hubo>summary,#p${p} section>h3,#p${p} .hubf,#p${p} .fwr,#p${p} .sbk`).forEach(e=>{if(!e.getClientRects().length)return;const a=lum(rgb(getComputedStyle(e).color)),b=lum(bg(e)),v=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);if(v<4.5)r.k.push([t,p,e.className||e.tagName,+v.toFixed(2),e.textContent.slice(0,30)])});
-     if(semua)document.querySelectorAll(`#p${p} .lip>summary,#p${p} .rin>summary,#p${p} .hubo>summary,#sbbox input[type=number]`).forEach(e=>{const b=e.getBoundingClientRect();if(b.height&&b.height<40)r.kecil.push([p,e.textContent.slice(0,20)||e.id,Math.round(b.height)])})}}
+     if(semua)document.querySelectorAll(`#p${p} .lip>summary,#p${p} .rin>summary,#p${p} .hubo>summary,#sbbox :is(input[type=number],input.angka)`).forEach(e=>{const b=e.getBoundingClientRect();if(b.height&&b.height<40)r.kecil.push([p,e.textContent.slice(0,20)||e.id,Math.round(b.height)])})}}
    return r},semua);
   const hp=await buka('id',HP),a=await ukur(hp,true);
   cek('HP 360 px: tidak melebar dengan semua kartu dan lipatan terbuka',a.lebar.every(v=>v<=0),a.lebar);cek('HP 360 px: lipatan dan isian tabel mudah disentuh (≥ 40 px)',!a.kecil.length,a.kecil.slice(0,8));
