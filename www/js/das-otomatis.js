@@ -30,10 +30,11 @@ function terap(kml){const F=KB;KB=null;const M=F?F.v:ukur(),c=baca(),ubah=[];
  ubah.forEach(k=>$(k).dispatchEvent(new Event('change',{bubbles:true})))}
 // peristiwa dicatat dulu, lalu dijalankan sesudah peta selesai digambar ulang dengan data barunya
 let T=null;const tanda=()=>[PG.polys,PG.rivers,PG.dem,PG.outlet];
-document.addEventListener('change',e=>{const t=e.target,d=t.dataset||{};if(pulih())return;const k=t.id==='kml'?'kml':t.id==='dem'||t.id==='rivout'||t.id==='rvdasar'||'pp' in d?'peta':'';if(!k)return;
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset||{};if(pulih())return;const k=/^kml(das|riv)?$/.test(t.id)?'kml':t.id==='dem'||t.id==='rivout'||t.id==='rvdasar'||'pp' in d?'peta':'';if(!k)return;
  if((k==='kml'||t.id==='dem')&&!t.files.length)return;T={k,dulu:tanda(),tunggu:k==='kml'||t.id==='dem'}},true);
 const asli=window.pgRender;
 if(typeof asli==='function')window.pgRender=function(){const r=asli.apply(this,arguments);
  if(T&&!pulih()&&(!T.tunggu||tanda().some((v,i)=>v!==T.dulu[i]))){const k=T.k;T=null;setTimeout(()=>{if(!pulih())terap(k==='kml')},0)}return r};
-window.HidroDasOto={ukur,terap,foto,kembali,sungaiCocok};
+// batas DAS diimpor tetapi sub-DAS tetap: tidak ada nilai peta yang berubah, jadi isian tidak disentuh
+window.HidroDasOto={lewati:()=>{T=null},ukur,terap,foto,kembali,sungaiCocok};
 })();

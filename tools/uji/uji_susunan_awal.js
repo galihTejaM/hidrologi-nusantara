@@ -49,7 +49,7 @@ const ID=['iA','iL','iLc','iS','eH','eM','eD'];
 
  const kosong=(async()=>{const pg=await buka('id',HP,{awal:'kosong'});
   const a=await pg.evaluate(()=>({w:[...document.querySelectorAll('#hub>.hub>.hubr')].map(e=>e.dataset.hub),o:document.querySelectorAll('#hub .hubo .hubr').length,b:document.querySelector('#hub .hubo').open,t:document.querySelector('#hub .hubo summary').textContent}));
-  cek('pekerjaan kosong: dua berkas wajib tampil, lima berkas opsional dilipat',a.w.join()==='gpm,kml'&&a.o===5&&!a.b&&/0 dari 5/.test(a.t),a);
+  cek('pekerjaan kosong: hujan GPM dan tiga kolom peta tampil, lima berkas opsional dilipat',a.w.join()==='gpm,kml,kmldas,kmlriv'&&a.o===5&&!a.b&&/0 dari 5/.test(a.t),a);
   const n=await pg.evaluate(()=>{const c=document.getElementById('dasbox'),d=document.getElementById('dasutuh');return{b:d.open,j:d.querySelector('summary').textContent,k:c.querySelector('.kk').textContent,w:!!c.querySelector('.sdmod .w'),g:document.getElementById('sbhasil').hidden,n:document.getElementById('sdb')?document.getElementById('sdb').dataset.nilai:document.querySelector('#p6 .card').dataset.nilai}});
   cek('belum ada sub-DAS: isian DAS utuh terbuka dan tidak disebut pembanding, 3.1 menyebut belum ada batas DAS',n.b&&n.j==='Nilai DAS utuh'&&/^Isi ukuran DAS/.test(n.k)&&n.w&&n.g&&n.n==='Belum ada batas DAS',n);
   await pg.kml();const b=await pg.evaluate(()=>({p:par(),u:HidroDasOto.ukur()}));
