@@ -50,7 +50,14 @@ function susun(o,lapor=()=>{}){const{nx,ny,k,bb}=o,g=D.derajat((bb[1]+bb[3])/2),
  // sungai utama: dari titik keluar ke hulu mengikuti anak sungai dengan luas tampungan terbesar
  const anak=new Int32Array(N).fill(-1);for(const i of u)if(ind[i]>=0&&(anak[ind[i]]<0||ac[i]>ac[anak[ind[i]]]))anak[ind[i]]=i;const jl=[keluar];for(let i=anak[keluar];i>=0&&ac[i]>=ambang;i=anak[i])jl.push(i);
  const laut=new Uint8Array(N);laut[keluar]=1;const basah=[];for(let i=0;i<N;i++)if(m[i]){if(i!==keluar)basah.push(i)}else z[i]=LUAR;
- lapor(1);return{nx:mx,ny:my,dx,dy,bb,z,n,laut,das:m,hujan:Int32Array.from(basah),ac:Float32Array.from(ac),tani,bangun,lh,luas,ambang,awal:keluar,keluar,jalur:jl,jarak:D.panjang(jl,mx,dx,dy),tajuk:0}}
+ lapor(1);return{nx:mx,ny:my,dx,dy,bb,z,n,laut,das:m,hujan:Int32Array.from(basah),ac:Float32Array.from(ac),tani,bangun,lh,luas,ambang,awal:keluar,keluar,jalur:jl,jarak:D.panjang(jl,mx,dx,dy),alur:garisAlur(u,ind,ac,mx,Math.min(ambang,Math.max(ambang/4,4*A1))),tajuk:0}}
+// ---------- garis alur untuk peta ----------
+// Sel dengan tampungan ≥ min km² menjadi garis yang dihaluskan; hanya untuk menggambar, hitungan tetap per sel.
+// Hasil: i = nomor sel (anak sungai kecil lebih dulu), h = urutan sel hilirnya (−1 di titik keluar), a = urutan sel hulu utamanya, x dan y = letak halus (satuan sel), b = besar relatif 0–1
+function garisAlur(u,ind,ac,nx,min){const L=u.filter(i=>ac[i]>=min).sort((a,b)=>ac[a]-ac[b]),n=L.length,ke=new Map(L.map((i,k)=>[i,k])),h=Int32Array.from(L,i=>ind[i]>=0?ke.get(ind[i]):-1),a=new Int32Array(n).fill(-1);
+ for(let k=0;k<n;k++)if(h[k]>=0)a[h[k]]=k;// urut menaik, jadi yang tersisa adalah anak sungai terbesar
+ let x=Float32Array.from(L,i=>i%nx+.5),y=Float32Array.from(L,i=>((i/nx)|0)+.5);for(let p=0;p<8;p++){const X=x.slice(),Y=y.slice();for(let k=0;k<n;k++)if(h[k]>=0&&a[k]>=0){X[k]=x[k]/2+(x[h[k]]+x[a[k]])/4;Y[k]=y[k]/2+(y[h[k]]+y[a[k]])/4}x=X;y=Y}
+ return{i:Int32Array.from(L),h,a,x,y,b:Float32Array.from(L,i=>Math.sqrt(ac[i]/ac[L[n-1]]))}}
 // ---------- hujan di seluruh DAS ----------
 // S = mesin HidroGenangan, pe = hujan efektif (mm) tiap jam. Tiap menit hujan ditambahkan merata ke semua sel DAS, lalu air dialirkan.
 // maju(t) menjalankan sampai t detik (kelipatan 60); q = debit di titik keluar tiap menit (m³/s)
