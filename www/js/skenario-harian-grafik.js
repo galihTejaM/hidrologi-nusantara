@@ -3,7 +3,7 @@
 // berkelas ch, jadi tombol salin gambar dan gambar laporan bekerja seperti grafik lain.
 (function(){
 'use strict';
-const g=(v,d=1)=>isFinite(v)?f(v,d):'-',Tt=T=>f(T,T%1?2:0),JAM=n=>n*24,NW=12;
+const g=(v,d=1)=>isFinite(v)?f(v,d):'-',Tt=T=>T==='PMF'?T:f(T,T%1?2:0),nmT=T=>T==='PMF'?T:`kala ulang ${Tt(T)} tahun`,JAM=n=>n*24,NW=12;
 const warnaT=(i,n)=>`var(--kt${n>1?Math.round(i*(NW-1)/(n-1)):0})`;// terang ke gelap menurut besar banjir (app.css)
 const tx=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||11}"${o.a?` text-anchor="${o.a}"`:''}${o.b?` font-weight="${o.b}"`:''} style="fill:var(--${o.c||'mu'})">${t}</text>`;
 const gr=(x1,y1,x2,y2,o={})=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="${o.w||1}"${o.d?` stroke-dasharray="${o.d}"`:''} style="stroke:var(--${o.c||'bd'})"/>`;
@@ -16,6 +16,11 @@ const garis=(o,L,S)=>{const n=panjang(S.map(s=>s.q),L.Qb||0);return chart(Object
 
 // ---------- semua kala ulang ----------
 const kala=(A,j,L)=>garis({t:`Hidrograf hujan ${JAM(j+1)} jam, semua kala ulang`,k:'skenario-harian-kala-'+(j+1)},L,A.map((a,i)=>({q:a.r[j].q,n:Tt(a.T)+' tahun',col:warnaT(i,A.length),smooth:1,sw:2})));
+// PMF digambar sendiri karena skalanya jauh di atas kala ulang lain
+const pmf=(M,L)=>garis({t:'Hidrograf PMF hujan 24, 48, dan 72 jam',k:'skenario-harian-pmf'},L,M.r.map((x,i)=>({q:x.q,c:'c'+(i+1),n:JAM(x.n)+' jam',smooth:1,sw:2.4,dash:x.n===2?'7 5':'',z:x.n===2?1:0})));
+// Satu kalimat perlakuan ARF PMP: tidak dipakai, sama untuk ketiga lama hujan, atau mengikuti lama hujan (hanya ARR 2019)
+const arfPmp=B=>{const k=[1,2,3].map(n=>B.arf(n,'PMF')),v=k.map(x=>g(x,3));return ARF.m==='none'||!ARF.pmp?'PMP 24, 48, dan 72 jam tidak dikalikan ARF.':k.every(x=>x===k[0])?`<span>ARF PMP dari tab 4 dipakai sama untuk 24, 48, dan 72 jam:</span> <span class="notr">${v[0]}</span>`:`<span>ARF PMP mengikuti lama hujan 24, 48, dan 72 jam (ARR 2019):</span> <span class="notr">${v.join('; ')}</span>`};
+const pmpTabel=(B,M)=>{const P=B.pmp,b=(nm,fn)=>`<tr><td>${nm}</td>${[1,2,3].map(n=>`<td>${fn(P[n],n)}</td>`).join('')}</tr>`;return`<div class="sc" data-tc="1"><table><tr><th>Besaran</th>${[1,2,3].map(n=>`<th>${JAM(n)} jam</th>`).join('')}</tr>${b('Jumlah data (tahun)',p=>p.N)}${b('Hujan terbesar tercatat (mm)',p=>g(p.rmax))}${b('Rata-rata terkoreksi (mm)',p=>g(p.Xc))}${b('Simpangan baku terkoreksi (mm)',p=>g(p.Sc))}${b('Faktor Km',p=>g(p.Km,2))}${b('Faktor jam tetap',(p,n)=>g(HidroBerurutan.JAM_TETAP[n],2))}${b('ARF',(p,n)=>g(B.arf(n,'PMF'),3))}${b('PMP yang dipakai (mm)',(p,n)=>`<b>${g(M.r[n-1].R)}</b>`)}</table></div>`};
 const kalaTabel=(A,j,Tk)=>`<div class="sc" data-tc="1"><table><tr><th>Kala ulang (tahun)</th><th>Hujan (mm)</th><th>Meresap (mm)</th><th>Hujan efektif (mm)</th><th>Debit puncak (m³/s)</th><th>Jam puncak</th><th>Volume banjir (juta m³)</th>${j?'<th>Tahun kejadian</th>':''}</tr>${A.map(a=>{const x=a.r[j];return`<tr${a.T===Tk?' class="hdq"':''}><td>${Tt(a.T)}</td><td>${g(x.P)}</td><td>${g(x.P-x.Pe)}</td><td>${g(x.Pe)}</td><td><b>${g(x.qp)}</b></td><td>${x.tp}</td><td>${g(x.vol,2)}</td>${j?`<td>${x.thn}</td>`:''}</tr>`}).join('')}</table></div>`;
 const kalaRingkas=(A,Tk)=>`<div class="sc mt" data-tc="1"><table class="hdqt"><tr><th>Kala ulang (tahun)</th>${[1,2,3].map(n=>`<th>Debit puncak ${JAM(n)} jam (m³/s)</th>`).join('')}</tr>${A.map(a=>`<tr${a.T===Tk?' class="hdq"':''}><td>${Tt(a.T)}</td>${a.r.map(x=>`<td>${g(x.qp)}</td>`).join('')}</tr>`).join('')}</table></div>`;
 
@@ -58,5 +63,5 @@ function peka(K){const W=CW(),N=PRM(K),RH=36,MT=34,mg=46,q0=K.dasar.qp,V=K.baris
 const pekaTabel=K=>{const N=PRM(K),q0=K.dasar.qp,p=v=>(v>=q0?'+':'−')+g(Math.abs(v/q0-1)*100)+'%';return`<div class="sc" data-tc="1"><table><tr><th>Parameter</th><th>Nilai pertama</th><th>Debit puncak (m³/s)</th><th>Selisih</th><th>Nilai kedua</th><th>Debit puncak (m³/s)</th><th>Selisih</th></tr>${K.baris.map(b=>{const[n,x,y,s]=N[b.id],u=s?' '+s:'';return`<tr><td>${n}</td><td>${x}${u}</td><td>${g(b.a.qp)}</td><td>${p(b.a.qp)}</td><td>${y}${u}</td><td>${g(b.b.qp)}</td><td>${p(b.b.qp)}</td></tr>`}).join('')}</table></div>`};
 // isi tabel kepekaan sebagai teks dan angka untuk Excel
 const kepekaanTeks=K=>{const N=PRM(K);return{dasar:K.dasar.qp,baris:K.baris.map(b=>{const[nm,p,q,s]=N[b.id],u=s?' '+s:'';return{nm,a:p+u,b:q+u,qa:b.a.qp,qb:b.b.qp}})}};
-window.HidroGrafikHarian={kepekaanTeks,kala,kalaTabel,kalaRingkas,simulasi,resapan,kejadian,kejadianTabel,urut,urutTabel,peka,pekaTabel,garis,Tt};
+window.HidroGrafikHarian={nmT,pmf,pmpTabel,arfPmp,kepekaanTeks,kala,kalaTabel,kalaRingkas,simulasi,resapan,kejadian,kejadianTabel,urut,urutTabel,peka,pekaTabel,garis,Tt};
 })();

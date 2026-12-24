@@ -31,7 +31,6 @@ Dari jenis tanah:	From the soil type:	根据土壤类型：	土壌の種類か�
 Jenis tanah belum diimpor di tab #, jadi laju dianggap # mm/jam bila kotak ini kosong.	The soil type has not been imported in tab #, so the rate is taken as # mm/h when this box is empty.	第 # 页尚未导入土壤类型，此框为空时下渗率按 # mm/h 计。	タブ # で土壌の種類が取り込まれていないため、この欄が空の場合は # mm/h とします。
 hujan terbesar # dan # hari berturut-turut tiap tahun dihitung dengan distribusi tab #; tanah makin jenuh dari hari ke hari, tetapi air tetap meresap sebesar laju minimum.	the largest rainfall of # and # consecutive days in each year is analysed with the distribution of tab #; the soil becomes wetter day by day, but water keeps infiltrating at the minimum rate.	每年连续 # 日和 # 日最大降雨按第 # 页的分布计算；土壤逐日趋于饱和，但水仍以最小下渗率下渗。	毎年の連続 # 日・# 日最大雨量をタブ # の分布で計算します。土壌は日ごとに飽和に近づきますが、水は最小浸透能で浸透し続けます。
 kartu ini pembanding; debit desain di kartu lain tetap memakai hujan # hari.	this card is a comparison; the design discharge in the other cards still uses #-day rainfall.	本卡片仅供比较；其他卡片的设计流量仍采用 # 日降雨。	このカードは比較用です。他のカードの計画流量は引き続き # 日降雨を使います。
-PMP # dan # jam belum ada [data perlu dilengkapi], jadi rincian memakai kala ulang # tahun.	The #- and #-hour PMP is not available [data to be completed], so the details use the #-year return period.	尚无 # 和 # 小时 PMP [数据待补充]，因此详细结果采用 # 年重现期。	# 時間・# 時間の PMP はまだないため [データ要補完]、詳細は # 年の再現期間を使用します。
 [data perlu dilengkapi] Hujan # dan # hari memerlukan data hujan harian dari tab #.	[data to be completed] #- and #-day rainfall needs daily rainfall data from tab #.	[数据待补充] # 日和 # 日降雨需要第 # 页的逐日降雨数据。	[データ要補完] # 日・# 日降雨にはタブ # の日雨量データが必要です。
 [data perlu dilengkapi] Hujan # dan # hari memerlukan data hujan harian sedikitnya # tahun.	[data to be completed] #- and #-day rainfall needs at least # years of daily rainfall data.	[数据待补充] # 日和 # 日降雨至少需要 # 年的逐日降雨数据。	[データ要補完] # 日・# 日降雨には少なくとも # 年分の日雨量データが必要です。
 [data perlu dilengkapi] Distribusi yang dipilih tidak dapat dihitung untuk hujan # atau # hari. Pilih distribusi lain di tab #.	[data to be completed] The chosen distribution cannot be computed for #- or #-day rainfall. Choose another distribution in tab #.	[数据待补充] 所选分布无法用于 # 日或 # 日降雨。请在第 # 页选择其他分布。	[データ要補完] 選択した分布は # 日または # 日降雨では計算できません。タブ # で別の分布を選んでください。
@@ -82,4 +81,19 @@ Debit naik	Discharge increases	流量增大	流量増加
 Nilai pertama	First value	第一值	1 番目の値
 Nilai kedua	Second value	第二值	2 番目の値
 Satu parameter diubah tiap kali, yang lain tetap.	One parameter is changed at a time; the others stay the same.	每次只改变一个参数，其余保持不变。	一度に 1 つのパラメータだけを変え、他は固定します。
-SCS-CN NEH-630 bab #; laju resapan Musgrave (#) dalam TR-55; rentang #%: Efron & Tibshirani (#).	SCS-CN NEH-630 chapter #; infiltration rate Musgrave (#) in TR-55; #% range: Efron & Tibshirani (#).	SCS-CN NEH-630 第 # 章；入渗率 Musgrave (#)，见 TR-55；#% 区间：Efron & Tibshirani (#)。	SCS-CN NEH-630 第 # 章；浸透速度 Musgrave (#)（TR-55）；#% 範囲：Efron & Tibshirani (#)。
+SCS-CN NEH-630 bab #; laju resapan Musgrave (#) dalam TR-55; PMP: Hershfield (#); rentang #%: Efron & Tibshirani (#).	SCS-CN NEH-630 chapter #; infiltration rate Musgrave (#) in TR-55; PMP: Hershfield (#); #% range: Efron & Tibshirani (#).	SCS-CN NEH-630 第 # 章；入渗率 Musgrave (#)，见 TR-55；PMP：Hershfield (#)；#% 区间：Efron & Tibshirani (#)。	SCS-CN NEH-630 第 # 章；浸透速度 Musgrave (#)（TR-55）；PMP：Hershfield (#)；#% 範囲：Efron & Tibshirani (#)。
+PMF,	PMF,	PMF，	PMF、
+Rincian PMF	PMF details	PMF 详情	PMF の詳細
+Hidrograf PMF hujan #, #, dan # jam	PMF hydrographs for #-, #- and #-hour rainfall	#、# 和 # 小时降雨的 PMF 过程线	#・#・# 時間降雨の PMF ハイドログラフ
+PMP # dan # jam adalah taksiran karena faktor Km dibuat untuk hujan # jam. Desain akhir memerlukan PMP resmi [data perlu dilengkapi].	The #- and #-hour PMP is an estimate because the Km factor was derived for #-hour rainfall. Final design needs an official PMP [data to be completed].	# 和 # 小时 PMP 为估算值，因为 Km 系数是针对 # 小时降雨建立的。最终设计需要官方 PMP [数据待补充]。	# 時間・# 時間の PMP は推定値です。Km 係数が # 時間降雨用に作られているためです。最終設計には公式の PMP が必要です [データ要補完]。
+Perhitungan PMP #, #, dan # jam	PMP calculation for #, # and # hours	#、# 和 # 小时 PMP 计算	#・#・# 時間 PMP の計算
+Jumlah data (tahun)	Number of data (years)	数据数量（年）	データ数（年）
+Hujan terbesar tercatat (mm)	Largest recorded rainfall (mm)	最大实测降雨 (mm)	観測最大降雨 (mm)
+Rata-rata terkoreksi (mm)	Adjusted mean (mm)	修正后均值 (mm)	補正後の平均 (mm)
+Simpangan baku terkoreksi (mm)	Adjusted standard deviation (mm)	修正后标准差 (mm)	補正後の標準偏差 (mm)
+Faktor jam tetap	Fixed-interval factor	固定时段系数	固定時間間隔係数
+PMP yang dipakai (mm)	PMP used (mm)	采用的 PMP (mm)	使用する PMP (mm)
+[data perlu dilengkapi] PMP tidak dapat dihitung dari data hujan ini. Pilih kala ulang lain di bilah atas.	[data to be completed] PMP cannot be calculated from this rainfall data. Choose another return period in the top bar.	[数据待补充] 无法根据此降雨数据计算 PMP。请在顶部栏选择其他重现期。	[データ要補完] この降雨データから PMP を計算できません。上部バーで別の再現期間を選んでください。
+PMP #, #, dan # jam tidak dikalikan ARF.	No ARF is applied to the #-, #- and #-hour PMP.	#、# 和 # 小时 PMP 未乘以 ARF。	#・#・# 時間の PMP に ARF は掛けていません。
+ARF PMP dari tab # dipakai sama untuk #, #, dan # jam:	The PMP ARF from tab # is applied equally to #, # and # hours:	标签 # 中的 PMP ARF 同样用于 #、# 和 # 小时：	タブ # の PMP 用 ARF を #・#・# 時間に同じ値で適用：
+ARF PMP mengikuti lama hujan #, #, dan # jam (ARR #):	The PMP ARF follows the rainfall duration of #, # and # hours (ARR #):	PMP ARF 随降雨历时 #、# 和 # 小时变化（ARR #）：	PMP の ARF は降雨継続時間 #・#・# 時間に応じて変化（ARR #）：

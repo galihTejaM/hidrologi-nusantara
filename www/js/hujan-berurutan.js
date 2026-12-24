@@ -7,6 +7,9 @@
 //    jenuh dari hari ke hari. Laju resapan minimum fc (mm/jam) menjaga air tetap meresap walaupun tanah jenuh: pe ≤ p − min(p, fc).
 //    fc menurut kelompok tanah HSG: Musgrave (1955), dikutip TR-55 Lampiran A: A 7,6–11,4; B 3,8–7,6; C 1,3–3,8; D 0–1,3 mm/jam (dipakai nilai tengah).
 // 4. HSS, sub-DAS, Muskingum, dan aliran dasar sama dengan tab 5 (sdRun, qbTot). Skenario 1 hari = hidrograf tab 5.
+// 5. PMF: PMP n hari = Xn' + Km·Sn' (Hershfield, pmpFull) dari seri maksimum tahunan n hari × faktor jam tetap n hari. Km berasal dari kurva hujan 24 jam,
+//    jadi PMP 48 dan 72 jam hanya taksiran (pemakaian cara ini untuk hujan 2 hari: Rakhecha & Soman, 1994, doi:10.1007/BF00868192). CN untuk PMF
+//    sama dengan tab 5 (sbCnPmf), ARF sesuai pilihan "ARF juga untuk PMP".
 (function(){
 'use strict';
 const FC={A:9.5,B:5.7,C:2.55,D:0.65},MIN_TAHUN=10,HARI=864e5;
@@ -43,40 +46,43 @@ const bulat2=E=>E.map(e=>Math.round(e.tot*100)/100);
 function bahan(L,k,fc){if(!L||!L['q'+k])return{kurang:'hss'};
  const A=GPMALL.length?harian():[];if(!A.length)return{kurang:'harian'};const E=[0,1,2,3].map(n=>n?kejadian(A,n):[]);if(E[1].length<MIN_TAHUN||E[3].length<MIN_TAHUN)return{kurang:'tahun',n:Math.min(E[1].length,E[3].length)};
  const tetap=/^psa(48|72)$/.test(L.hy),RT=[0,1,2,3].map(n=>n>1?arfQ(L.met,bulat2(E[n])):null);
- return{L,k,fc,E,tetap,RT,jalan:penghitung(L,k,fc),
+ const cnF=T=>T==='PMF'?sbCnPmf:c=>c,P=[0,1,2,3].map(n=>n?pmpFull(n>1?bulat2(E[n]):R.am):null),J=new Map(),jalan=T=>{const m=T==='PMF';if(!J.has(m))J.set(m,penghitung(L,k,fc,{cnF:cnF(T)}));return J.get(m)};
+ return{L,k,fc,E,tetap,RT,cnF,jalan,pmp:P,
+  // hujan n hari sebelum ARF: PMP atau hujan rencana
+  hujan:(n,T)=>T!=='PMF'?(n>1?RT[n]:R.T.map((_,i)=>pq(L.met,i)))[R.T.indexOf(T)]:P[n]?P[n].Xm*JAM_TETAP[n]:NaN,
   jam:T=>{const a=hyCalc(1,tetap?24:L.Td,tetap?'psa':L.hy,75,T).H.map(h=>h.P);while(a.length<24)a.push(0);return a},
-  arf:(n,T)=>(ARF.m==='arr'?arfARR(L.A,T,ARF.reg,1440*n):arfF(T))*(ARF.f113?JAM_TETAP[n]:1)}}
-// skenario 1, 2, 3 hari untuk satu kala ulang R.T[iT]; null bila distribusi tidak dapat dihitung
-function skenario(B,iT){const{L,k,E}=B,T=R.T[iT],pilih=!L.isPMF&&T===L.Tk,jam=B.jam(T),r=[1,2,3].map(n=>{
-  if(n===1&&pilih&&!B.tetap){const qd=L.sd?L.sd.q[k].qd:konvolusi(L.pe,L['uh'+k]),P=L.ord.slice(),pe=L.sd?penghitung(L,k,0)(P,T).pe:L.pe;return Object.assign({n,R:L.P24},ringkas(L.QB,qd,P,pe),{q:L['q'+k],qp:L['m'+k],tp:L['t'+k]})}
-  const Rn=n===1?pq(L.met,iT)*arfK(0,T):B.RT[n][iT]*B.arf(n,T);if(!isFinite(Rn))return null;
-  if(n===1){const P=B.tetap?jam.map(f=>f*Rn):hyCalc(Rn,L.Td,L.hy,75,T).H.map(h=>h.P),h=penghitung(L,k,0)(P,T);return Object.assign({n,R:Rn},ringkas(L.QB,h.qd,P,h.pe))}
-  const uji=E[n].filter(e=>e.tot>0).map(e=>{const P=susun(e.mm,Rn,jam),h=B.jalan(P,T);return Object.assign({thn:e.thn,data:e.mm},ringkas(L.QB,h.qd,P,h.pe))}).sort((a,b)=>a.qp-b.qp);
+  arf:(n,T)=>T==='PMF'?(!ARF.pmp?1:ARF.m==='arr'?arfARR(L.A,'pmp',ARF.reg,1440*n):arfF('pmp')):(ARF.m==='arr'?arfARR(L.A,T,ARF.reg,1440*n):arfF(T))*(ARF.f113?JAM_TETAP[n]:1)}}
+// skenario 1, 2, 3 hari untuk satu kala ulang (anggota R.T atau 'PMF'); null bila distribusi tidak dapat dihitung
+function skenario(B,T){const{L,k,E}=B,h1={cnF:B.cnF(T)},pilih=T===L.Tk,jam=B.jam(T),r=[1,2,3].map(n=>{
+  if(n===1&&pilih&&!B.tetap){const qd=L.sd?L.sd.q[k].qd:konvolusi(L.pe,L['uh'+k]),P=L.ord.slice(),pe=L.sd?penghitung(L,k,0,h1)(P,T).pe:L.pe;return Object.assign({n,R:L.P24},ringkas(L.QB,qd,P,pe),{q:L['q'+k],qp:L['m'+k],tp:L['t'+k]})}
+  const Rn=B.hujan(n,T)*B.arf(n,T);if(!isFinite(Rn))return null;
+  if(n===1){const P=B.tetap?jam.map(f=>f*Rn):hyCalc(Rn,L.Td,L.hy,75,T).H.map(h=>h.P),h=penghitung(L,k,0,h1)(P,T);return Object.assign({n,R:Rn},ringkas(L.QB,h.qd,P,h.pe))}
+  const uji=E[n].filter(e=>e.tot>0).map(e=>{const P=susun(e.mm,Rn,jam),h=B.jalan(T)(P,T);return Object.assign({thn:e.thn,data:e.mm},ringkas(L.QB,h.qd,P,h.pe))}).sort((a,b)=>a.qp-b.qp);
   return Object.assign({n,R:Rn,semua:uji.map(u=>({thn:u.thn,qp:u.qp,vol:u.vol,q:u.q}))},uji[Math.floor(uji.length/2)])});
  return r.some(x=>!x)?null:{T,r}}
-// kala ulang yang dirinci: pilihan di bilah atas; bila PMF dipilih, 100 tahun, karena PMP 48 dan 72 jam belum ada
-const kalaRinci=(L,ada=R.T)=>!L.isPMF&&ada.includes(L.Tk)?L.Tk:ada.includes(100)?100:ada[ada.length-1];
+// kala ulang yang dirinci: pilihan di bilah atas ('PMF' bila PMF dipilih)
+const kalaRinci=(L,ada=[...R.T,'PMF'])=>ada.includes(L.Tk)?L.Tk:ada.includes(100)?100:ada[ada.length-1];
 // L = LAST (hasil tab 5), k = S/N/I/K, fc = laju resapan minimum (mm/jam).
-// Hasil: {r:[1 hari, 2 hari, 3 hari]} atau {kurang: 'hss'|'harian'|'tahun'|'distribusi'}
-function hitung(L,k,fc){const B=bahan(L,k,fc);if(B.kurang)return B;const T=kalaRinci(L),S=skenario(B,R.T.indexOf(T));if(!S)return{kurang:'distribusi'};const r=S.r;
+// Hasil: {r:[1 hari, 2 hari, 3 hari]} atau {kurang: 'hss'|'harian'|'tahun'|'distribusi'|'pmp'}
+function hitung(L,k,fc){const B=bahan(L,k,fc);if(B.kurang)return B;const T=kalaRinci(L),S=skenario(B,T);if(!S)return{kurang:T==='PMF'?'pmp':'distribusi'};const r=S.r;
  return{r,T,k,fc,B,tahun:B.E[1].length,tetap:B.tetap,naik:r[1].R>=r[0].R&&r[2].R>=r[1].R,am:B.E.map(e=>e.map(x=>x.tot))}}
 // semua kala ulang yang hujan rencananya dapat dihitung: [{T, r:[1, 2, 3 hari]}]
-const semuaKala=B=>R.T.map((_,i)=>skenario(B,i)).filter(Boolean);
+const semuaKala=B=>R.T.map(T=>skenario(B,T)).filter(Boolean),pmf=B=>skenario(B,'PMF');
 // urutan hari: pecahan hari kejadian yang dipakai (x), diurutkan kecil ke besar dan besar ke kecil
-function urutan(B,x,T){const jam=B.jam(T),h=mm=>{const P=susun(mm,x.R,jam),q=B.jalan(P,T);return ringkas(B.L.QB,q.qd,P,q.pe)},a=[...x.data].sort((p,q)=>p-q);return{kecil:h(a),besar:h([...a].reverse())}}
+function urutan(B,x,T){const jam=B.jam(T),h=mm=>{const P=susun(mm,x.R,jam),q=B.jalan(T)(P,T);return ringkas(B.L.QB,q.qd,P,q.pe)},a=[...x.data].sort((p,q)=>p-q);return{kecil:h(a),besar:h([...a].reverse())}}
 // pembanding: SCS-CN dimulai lagi dari tanah kering setiap hari (hujan efektif rata-rata DAS per hari, mm)
-function keringLagi(B,x){const L=B.L,rows=L.sd?sbRows().filter(r=>r.on&&r.A>0):[{CN:L.CN,A:1}],A=jumlah(rows.map(r=>r.A));return x.hari.map((d,i)=>({P:d.P,Pe:jumlah(rows.map(r=>r.A/A*jumlah(hujanEfektif(x.jamP.slice(i*24,i*24+24),r.CN,B.fc))))}))}
+function keringLagi(B,x,T){const L=B.L,cnF=B.cnF(T),rows=L.sd?sbRows().filter(r=>r.on&&r.A>0):[{CN:L.CN,A:1}],A=jumlah(rows.map(r=>r.A));return x.hari.map((d,i)=>({P:d.P,Pe:jumlah(rows.map(r=>r.A/A*jumlah(hujanEfektif(x.jamP.slice(i*24,i*24+24),cnF(r.CN),B.fc))))}))}
 // Kepekaan debit puncak hujan 2 hari: satu parameter diubah tiap kali, yang lain tetap (x = hasil 2 hari, r1 = hasil 1 hari).
 // Rentang 90% hujan: bootstrap non-parametrik (Efron & Tibshirani, 1993), tahun diambil ulang bersama untuk seri 1 dan 2 hari.
-function kepekaan(B,x,r1,T,ulang){const{L,k,fc}=B,iT=R.T.indexOf(T),K0=lossK(),j0=B.jam(T);
- const jalan=o=>{const P=susun(o.mm||x.data,o.R||x.R,o.jam||j0),h=(o.ubah?penghitung(L,k,o.fc==null?fc:o.fc,o):B.jalan)(P,T),z=ringkas(o.Qb==null?L.QB:Object.assign({},L.QB,{Q0:o.Qb}),h.qd,P,h.pe);return{qp:z.qp,loss:z.hari[1].P-z.hari[1].Pe}};
+function kepekaan(B,x,r1,T,ulang){const{L,k,fc}=B,iT=R.T.indexOf(T),cnT=B.cnF(T),rencana=(x,n)=>{if(T!=='PMF')return arfQ(L.met,x)[iT];const p=pmpFull(x);return p?p.Xm*JAM_TETAP[n]:NaN},K0=lossK(),j0=B.jam(T);
+ const jalan=o=>{const P=susun(o.mm||x.data,o.R||x.R,o.jam||j0),h=(o.ubah?penghitung(L,k,o.fc==null?fc:o.fc,Object.assign({},o,{cnF:o.amc||(c=>cnT(o.cnF?o.cnF(c):c))})):B.jalan(T))(P,T),z=ringkas(o.Qb==null?L.QB:Object.assign({},L.QB,{Q0:o.Qb}),h.qd,P,h.pe);return{qp:z.qp,loss:z.hari[1].P-z.hari[1].Pe}};
  const x1=bulat2(B.E[1]),x2=bulat2(B.E[2]),thn=B.E[1].map(e=>e.thn),ada=new Map(B.E[2].map((e,i)=>[e.thn,x2[i]])),pas=thn.map((y,i)=>[x1[i],ada.get(y)]).filter(p=>p[1]!=null),rnd=ciRng(20261224),a=[],c=[];
- for(let b=0;b<ulang;b++){const s=pas.map(()=>pas[Math.floor(rnd()*pas.length)]);if(new Set(s).size<3)continue;let p,q;try{p=arfQ(L.met,s.map(v=>v[0]))[iT];q=arfQ(L.met,s.map(v=>v[1]))[iT]}catch(_){continue}if(p>0&&q>0&&isFinite(p+q)){a.push(q);c.push(q/p)}}
+ for(let b=0;b<ulang;b++){const s=pas.map(()=>pas[Math.floor(rnd()*pas.length)]);if(new Set(s).size<3)continue;let p,q;try{p=rencana(s.map(v=>v[0]),1);q=rencana(s.map(v=>v[1]),2)}catch(_){continue}if(p>0&&q>0&&isFinite(p+q)){a.push(q);c.push(q/p)}}
  a.sort((p,q)=>p-q);c.sort((p,q)=>p-q);const arf=B.arf(2,T),naik=[...x.data].sort((p,q)=>p-q),r24=r1.R/B.arf(1,T),pola=(h,Td)=>{const v=hyCalc(1,Td,h,75,T).H.map(z=>z.P);while(v.length<24)v.push(0);return v.slice(0,24)},cn=m=>c=>Math.min(99,c*m),fcAtas=fc>2.55?11.4:3.8,Qb=Math.max(.05*L.A,2*(L.QB.Q0||0));
- const D=[['amc',{ubah:1,cnF:cn1},{ubah:1,cnF:cn3}],['urut',{mm:[...naik].reverse()},{mm:naik}],['pola',{jam:pola('psa',24)},{jam:pola('td',6)}],['cn',{ubah:1,cnF:cn(.9)},{ubah:1,cnF:cn(1.1)}],
+ const D=[['amc',{ubah:1,amc:cn1},{ubah:1,amc:cn3}],['urut',{mm:[...naik].reverse()},{mm:naik}],['pola',{jam:pola('psa',24)},{jam:pola('td',6)}],['cn',{ubah:1,cnF:cn(.9)},{ubah:1,cnF:cn(1.1)}],
   ['fc',{ubah:1,fc:fcAtas},{ubah:1,fc:0}],['lam',{ubah:1,K:Object.assign({},K0,{lam:.3})},{ubah:1,K:Object.assign({},K0,{lam:.1})}],['lag',{ubah:1,tMul:1.2},{ubah:1,tMul:.8}],['qb',{Qb:0},{Qb}]];
  if(a.length>50)D.push(['hujan',{R:ciPct(a,.05)*arf},{R:ciPct(a,.95)*arf}],['rasio',{R:ciPct(c,.05)*r24*arf},{R:ciPct(c,.95)*r24*arf}]);
  if(/^(td|m24)$/.test(L.hy)&&!B.tetap)D.push(['durasi',{jam:pola(L.hy,12)},{jam:pola(L.hy,4)}]);
  return{dasar:jalan({}),fcAtas,Qb,n:a.length,rentang:{hujan:[ciPct(a,.05)*arf,ciPct(a,.95)*arf],rasio:[ciPct(c,.05),ciPct(c,.95)]},baris:D.map(([id,p,q])=>({id,a:jalan(p),b:jalan(q)})).sort((p,q)=>Math.abs(q.b.qp-q.a.qp)-Math.abs(p.b.qp-p.a.qp))}}
-window.HidroBerurutan={hitung,kalaRinci,semuaKala,urutan,keringLagi,kepekaan,bahan,harian,kejadian,fcTanah,hujanEfektif,FC,MIN_TAHUN};
+window.HidroBerurutan={hitung,kalaRinci,semuaKala,pmf,JAM_TETAP,urutan,keringLagi,kepekaan,bahan,harian,kejadian,fcTanah,hujanEfektif,FC,MIN_TAHUN};
 })();
