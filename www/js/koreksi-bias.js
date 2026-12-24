@@ -233,7 +233,6 @@ function genRun(){const sel=GSALL.filter(s=>!BC.off[s.name]);if(!sel.length||!GP
  BC.adv=true;bcCompute();const v=CF&&!CF.err?validity():null;g.st=v?v.st:null;
  if(CF&&CF.bins&&CF.bins.ks.some(k=>k>=2.38))g.warn.push('Ada faktor yang menempel di batas atas pencarian (2,4). Bias GPM mungkin lebih besar dari rentang pencarian.');
  if(g.st=='TIDAK VALID')g.warn.push('Status validitas setelah koreksi: TIDAK VALID. Periksa kriterianya sebelum dipakai.')}
-function genSum(){if(!GEN||GEN.key!=genKey()||GEN.err)return '';return `<div class="sm mt">Generator: metode terpilih <b>${GEN.none?'tanpa koreksi':GEN.best.nm}</b>${GEN.none?'':'. Jumlah peringkat '+GEN.best.sc+' (terbaik dari '+GEN.rows.length+' kandidat); galat sebaran pada data uji turun '+f(GEN.imp*100,0)+'% dibanding tanpa koreksi.'}</div>`}
 function genHtml(){const ok=GSALL.some(s=>!BC.off[s.name])&&GPMALL.length,g=GEN&&GEN.key==genKey()?GEN:null;if(!GEN)return '';
  return `<div class="bcp"><div class="bct">Hasil generator koreksi otomatis</div>
  ${GEN&&!g?'<div class="w mt">Data atau pengaturan berubah sejak generator dijalankan. Jalankan ulang.</div>':''}
@@ -268,16 +267,6 @@ function hhSvg(d,cor){const W=440,H=330,L=50,Rr=12,Tt=10,Bb=46,pw=W-L-Rr,ph=H-Tt
  d.st.forEach((q,i)=>g+=pl(q.e,HHC[i%HHC.length],3.2,'9 6',`${q.nm} (${plTr('stasiun')})`));
  g+=`<text x="${L+pw/2}" y="${H-6}" text-anchor="middle" font-size="13" style="fill:var(--tx)">Hujan harian maksimum tahunan (mm)</text><text transform="translate(13,${Tt+ph/2}) rotate(-90)" text-anchor="middle" font-size="13" style="fill:var(--tx)">Probabilitas terlampaui</text>`;
  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Probabilitas terlampaui hujan harian maksimum tahunan, stasiun dan titik GPM ${cor?'setelah':'sebelum'} koreksi" style="width:100%;height:auto;display:block">${g}</svg>`}
-function hhAdvice(d){const w=d.st.filter(s=>s.ma>s.mb);if(!w.length)return '';const ok=d.st.filter(s=>s.ma<=s.mb),av=k=>d.st.reduce((t,s)=>t+s[k],0)/d.st.length,aC=av('ma'),aN=av('mb'),aK=d.kA&&d.st.every(s=>isFinite(s.mk))?av('mk'):NaN;
- const up=w.filter(s=>s.ga>s.om&&Math.abs(s.ga-s.om)>Math.abs(s.gb-s.om)),dn=w.filter(s=>s.ga<s.om&&Math.abs(s.ga-s.om)>Math.abs(s.gb-s.om)),nm=a=>a.map(s=>esc(s.nm)).join(', '),mm=s=>`${esc(s.nm)}: GPM ${f(s.ga,0)}, stasiun ${f(s.om,0)} mm`;
- const why=up.length?`hujan ekstrem GPM jadi terlalu tinggi (${up.map(mm).join('; ')})`:dn.length?`hujan ekstrem GPM jadi terlalu rendah (${dn.map(mm).join('; ')})`:'bentuk sebaran GPM menjauh dari stasiun';
- const best=Math.min(aC,aN,isFinite(aK)?aK:Infinity),S=[];
- if(isFinite(aK)&&aK===best&&aK<aC)S.push(`Untuk hujan rencana, pakai satu koefisien dari maksimum tahunan (k = ${f(d.kA,2)}; MAE ${f(aK,4)} vs ${f(aC,4)}). <button class="btn sg" type="button" data-hhfix="amax">Terapkan</button>`);
- else if(aN===best&&aN<aC)S.push(`Untuk hujan rencana, pakai GPM <b>tanpa koreksi</b> (hapus centang di ${noJ(4,'Keputusan','2.3')}); MAE ${f(aN,4)} vs ${f(aC,4)}.`);
- else S.push(`Koreksi sekarang tetap terbaik rata-rata (MAE ${f(aC,4)} vs tanpa koreksi ${f(aN,4)}); kenaikan ini bisa diterima.`);
- if(ok.length)S.push(`${nm(ok)} membaik, jadi pilih stasiun acuan yang paling mewakili DAS.`);
- const sh=w.filter(s=>s.x.length<10);if(sh.length)S.push(`${sh.map(s=>esc(s.nm)+' hanya '+s.x.length+' tahun').join(', ')}; jangan jadi acuan tunggal.`);
- return `<div class="w" style="border-left-color:var(--c2)"><b>Kenapa oranye?</b> Koreksi memperburuk kecocokan HHMT di ${nm(w)}: ${why}. Sebabnya, faktor dicari dari hujan harian, bukan maksimum tahunan.<div style="margin-top:6px"><b>Saran</b><ul style="margin:4px 0 0 18px;padding:0">${S.map(x=>'<li>'+x+'</li>').join('')}</ul></div></div>`}
 function hhHtml(){const d=hhData();if(!d)return '';const g=v=>f(v,4),sw=(c,da)=>`<svg width="30" height="10"><line x1="1" y1="5" x2="29" y2="5" stroke="${c}" stroke-width="${da?3:2}" ${da?'stroke-dasharray="7 4"':''}/></svg>`;
  return `<div class="mt"><h2 style="font-size:16px;margin:14px 0 6px">Probabilitas terlampaui HHMT: stasiun dan GPM, sebelum dan sesudah koreksi</h2>
  <div class="sub">HHMT = hujan harian maksimum tahunan (tahun dengan data minimal 300 hari, ${YR[0]}–${YR[1]}). Probabilitas terlampaui dihitung pada batas hujan tiap ${d.step} mm. Garis putus tebal: stasiun. Garis tipis: titik GPM. Koreksi yang dipakai: ${methLbl()}.</div>

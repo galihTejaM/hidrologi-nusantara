@@ -40,7 +40,7 @@ const RATE=+(process.argv[2]||4),OUT=process.argv[3]||D+'/hasil.json';const WWW=
   const tabs=[...document.querySelectorAll('#nv button')];
   const ganti=(id,fn)=>{const e=document.getElementById(id);if(!e)return log.push(id+':-');const v0=e.value;fn(e);if(e.value===v0)return log.push(id+':=');e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));log.push(id+':'+v0+'→'+e.value)};
   const opsi=k=>e=>{const o=[...e.options].map(x=>x.value);e.value=o[Math.min(k,o.length-1)]};
-  for(const [t,id,fn] of [[2,'iA',e=>e.value='250'],[2,'iL',e=>e.value='25'],[2,'iS',e=>e.value='0.012'],[2,'iLc',e=>e.value='11'],[1,'bcmeth',opsi(1)],[1,'bcmode',opsi(1)],[3,'iCN',e=>e.value='78'],[3,'iK',e=>e.value='0.85'],[2,'pgm',opsi(1)],[3,'mrM',opsi(1)],[3,'cdfm',opsi(1)],[3,'pmpm',opsi(1)],[3,'arfm',opsi(1)],[4,'iQbM',opsi(1)],[4,'sbm',opsi(1)],[0,'yr0',opsi(2)]]){
+  for(const [t,id,fn] of [[2,'iA',e=>e.value='250'],[2,'iL',e=>e.value='25'],[2,'iS',e=>e.value='0.012'],[2,'iLc',e=>e.value='11'],[1,'bcmeth',opsi(1)],[1,'bcmode',opsi(1)],[3,'iCN',e=>e.value='78'],[3,'iK',e=>e.value='0.85'],[2,'pgm',opsi(1)],[3,'mrM',opsi(1)],[3,'pmpm',opsi(1)],[3,'arfm',opsi(1)],[4,'iQbM',opsi(1)],[4,'sbm',opsi(1)],[0,'yr0',opsi(2)]]){
    tabs[t]&&tabs[t].click();await sl(300);ganti(id,fn);await sl(1500)}
   tabs[0].click();await sl(1500);await HidroProyek.save();return log});
  console.log('isian diubah:',ub.join(' | '));

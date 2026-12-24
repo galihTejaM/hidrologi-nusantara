@@ -232,14 +232,13 @@ function readmeHtml(){const tb=(h,rows)=>`<div class="sc"><table><tr>${h.map(x=>
  <li>Snyder, F.F. (1938). Synthetic unit-graphs. <i>Transactions, American Geophysical Union</i>, 19(1), 447–454.</li>
  <li>Kirpich, Z.P. (1940). Time of concentration of small agricultural watersheds. <i>Civil Engineering</i>, 10(6), 362.</li>
  <li>Hershfield, D.M. (1961). Estimating the probable maximum precipitation. <i>Journal of the Hydraulics Division, ASCE</i>, 87(HY5), 99–116.</li>
- <li>Moriasi, D.N. dkk. (2007). Model evaluation guidelines for systematic quantification of accuracy in watershed simulations. <i>Transactions of the ASABE</i>, 50(3), 885–900.</li>
  <li>Gupta, H.V. dkk. (2009). Decomposition of the mean squared error and NSE performance criteria. <i>Journal of Hydrology</i>, 377, 80–91.</li>
  <li>US Army Corps of Engineers, Hydrologic Engineering Center. <i>HEC-HMS Technical Reference Manual</i> dan <i>User's Manual</i> (versi 4.x). Davis, California.</li>
  <li>Badan Standardisasi Nasional (2016). <i>SNI 2415:2016 Tata cara perhitungan debit banjir rencana</i>.</li>
  <li>Badan Standardisasi Nasional (2020). <i>SNI 3432:2020 Tata cara penetapan banjir desain dan kapasitas pelimpah untuk bendungan</i>.</li>
  <li>Balai Teknik Bendungan (2022). <i>Modul 1 Analisis Curah Hujan</i> dan <i>Modul 2 Analisis Debit Banjir</i>. Direktorat Jenderal Sumber Daya Air.</li>
  <li>Sri Harto, Br. (1993). <i>Analisis Hidrologi</i>. Gramedia Pustaka Utama.</li>
- <li>Natakusumah, D.K., Hatmoko, W., dan Harlan, D. (2011). Prosedur umum perhitungan hidrograf satuan sintetis dengan cara ITB dan beberapa contoh penerapannya. <i>Jurnal Teknik Sipil</i>, 18(3), 251–291.</li>
+ <li>Natakusumah, D.K., Hatmoko, W., dan Harlan, D. (2011). <cite lang="id" style="font-style:normal">Prosedur umum perhitungan hidrograf satuan sintetis dengan cara ITB dan beberapa contoh penerapannya.</cite> <i>Jurnal Teknik Sipil</i>, 18(3), 251–291.</li>
  <li>Green, W.H. dan Ampt, G.A. (1911). Studies on soil physics. <i>Journal of Agricultural Science</i>, 4(1), 1–24.</li>
  <li>Rawls, W.J., Brakensiek, D.L., dan Miller, N. (1983). Green-Ampt infiltration parameters from soils data. <i>Journal of Hydraulic Engineering</i>, 109(1), 62–70.</li>
  <li>Creager, W.P., Justin, J.D., dan Hinds, J. (1945). <i>Engineering for Dams</i>. Wiley.</li>

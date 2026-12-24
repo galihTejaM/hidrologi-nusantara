@@ -2,7 +2,7 @@
 // Jalankan emulator dulu (lihat uji_aturan_bersama.js), lalu: node tools/uji/uji_aturan_keamanan.js
 const fs=require('fs'),path=require('path');
 const {initializeTestEnvironment,assertSucceeds,assertFails}=require('@firebase/rules-unit-testing');
-const {doc,getDoc,getDocs,setDoc,updateDoc,deleteDoc,collection,serverTimestamp,Timestamp,arrayUnion}=require('firebase/firestore');
+const {doc,getDoc,getDocs,setDoc,updateDoc,deleteDoc,collection,writeBatch,serverTimestamp,Timestamp,arrayUnion}=require('firebase/firestore');
 let ok=0,gagal=0;
 async function cek(nama,p){try{await p;ok++;console.log('  ✓',nama)}catch(e){gagal++;console.log('  ✗',nama,'\n     ',e.message.split('\n')[0])}}
 (async()=>{
@@ -61,4 +61,10 @@ async function cek(nama,p){try{await p;ok++;console.log('  ✓',nama)}catch(e){g
   await izin('dono',h,h*hari+1e3);await cek(h+' hari: setelah habis ditolak',assertFails(setDoc(doc(D,'users/dono/projects/b'+h),{name:'x'})))}
  await izin('dono',7,0);await cek('admin menekan Off',assertSucceeds(deleteDoc(doc(S,'izin/dono'))));await cek('setelah Off: pekerjaan baru ditolak',assertFails(setDoc(doc(D,'users/dono/projects/n3'),{name:'x'})));
  await cek('admin tidak ikut terkunci',assertSucceeds(setDoc(doc(S,'users/super/projects/p'),{name:'x'})));
+ // arsip Ruang chat: tanda Admin hanya dari superadmin, sama dengan pesan aslinya
+ let nr=0,nk={};await env.withSecurityRulesDisabled(async c=>{const d=await getDoc(doc(c.firestore(),'ruangInfo/hitung'));nr=d.exists()?d.data().n:0});
+ const kirim=(F,uid,arsip)=>{const b=writeBatch(F);b.set(doc(F,'ruang/'+nr%350),{uid,teks:'halo',at:ts});b.set(doc(F,'ruangInfo/hitung'),{n:nr+1});b.set(doc(F,'skor/'+uid),{n:(nk[uid]||0)+1});b.set(doc(F,'arsip/'+uid+nr),{uid,nama:uid,teks:'halo',at:ts,...arsip});return b.commit().then(()=>{nr++;nk[uid]=(nk[uid]||0)+1})};
+ await cek('arsip pesan pengguna biasa bertanda admin ditolak',assertFails(kirim(M,'maling',{admin:true})));
+ await cek('arsip pesan pengguna biasa tanpa tanda diterima',assertSucceeds(kirim(M,'maling',{})));
+ await cek('arsip pesan superadmin bertanda admin diterima',assertSucceeds(kirim(S,'super',{admin:true})));
  console.log(`${ok} lulus, ${gagal} gagal`);await env.cleanup();process.exit(gagal?1:0)})();

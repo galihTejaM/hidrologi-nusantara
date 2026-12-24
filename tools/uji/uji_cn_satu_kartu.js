@@ -15,7 +15,9 @@ const HP={viewport:{width:360,height:780},isMobile:true,hasTouch:true};
    window.jeda=(t=900)=>new Promise(r=>setTimeout(r,t));
    window.ubah=async(id,v)=>{const e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));await jeda()};
    window.pilih=async k=>{document.querySelector(`[data-cnpilih="${k}"]`).click();await jeda()};
-   window.isiCN=async(k,v)=>{const e=document.querySelectorAll('#sdcn .cnin')[k];e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}));await jeda()};
+   window.isiCN=async(k,v)=>{const e=document.querySelectorAll('#sdcn .cnin')[k];e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}));await jeda();
+    // kartu digambar ulang sesudah hitungan selesai; di mesin sibuk bisa lebih lama dari jeda, jadi ditunggu sampai memuat Qp terbaru (paling lama 15 dtk)
+    const q=()=>LAST.mS.toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1}).replace(/\D/g,'');for(let i=0;i<60&&!document.querySelector('.cnhasil').textContent.replace(/\D/g,'').includes(q());i++)await new Promise(r=>setTimeout(r,250))};
    // CN peta tiruan (sub-DAS 60–92) agar uji tidak bergantung pada unduhan ubin
    window.petaTiruan=async()=>{const s=PG.polys.map((p,i)=>({name:p.name,area:p.area,cov:100,cn:60+2*i})),A=s.reduce((a,x)=>a+x.area,0),C={slope:false,both:true,tot:{cn:s.reduce((a,x)=>a+x.area*x.cn,0)/A,cov:100,area:A},cmb:[],subs:s,aL:[],aS:[],d:0.1};CNC=C;window.cnCompute=()=>CNC=C;pgRender();calc();await jeda();return C.tot.cn};
    window.st=()=>({q:LAST.mS,u:LAST.lump&&LAST.lump.mS,P:LAST.P24,Pe:LAST.sd&&LAST.sd.Pe,r:SB.rows.map(r=>({A:r.A,CN:r.CN})),cn:SB.rows.map(r=>r.CN),i:document.getElementById('iCN').value,on:[...document.querySelectorAll('[data-cnpilih][aria-pressed="true"]')].map(b=>b.dataset.cnpilih).join(),h:document.querySelector('.cnhasil').textContent,t:document.querySelector('#cnlkh2 .sdcnt').textContent})},bhs);
