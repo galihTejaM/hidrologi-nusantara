@@ -4,6 +4,7 @@
 // Dipakai di browser (window.HidroExcel) dan di Node untuk uji (module.exports).
 (function(root){'use strict';
 const SD=root.HidroExcelSubdas||(typeof require==='function'?require('./excel-subdas.js'):null);// lembar banjir semua kala ulang
+const HJ=root.HidroExcelHujan||(typeof require==='function'?require('./excel-hujan.js'):null);// lembar PMP, ARF, IDF, Rasional, bobot hujan wilayah, homogenitas
 const MET=[['gumbel','Gumbel'],['gumbelS','Gumbel SNI (Yn, Sn)'],['logn','Log Normal'],['lp3','Log Pearson III'],['gev','GEV (momen)'],['gevL','GEV (L-momen)'],['gevK','GEV kappa (momen)'],['gevKL','GEV kappa (L-momen)'],['p3','Pearson III'],['ln3','Log Normal 3 parameter']];
 const POLA=[['td','Mononobe + ABM (durasi Td)'],['m24','Mononobe kurva 24 jam + ABM'],['tani','Tanimoto (8 jam)'],['scs2','SCS Tipe II (24 jam)'],['unif','Seragam'],['emp','Empiris / pola lain (dari aplikasi)']];
 const TCL=[['kir','Kirpich'],['bw','Bransby-Williams'],['nrcs','NRCS lag'],['man','Isi manual'],['kerby','Kerby–Kirpich'],['vel','NRCS kecepatan']];
@@ -24,7 +25,7 @@ function data(){/* global R,LAST,KAP,HM,gevMaxP,arfK,tpPat,pq,$ */
   A:n('iA'),L:n('iL'),S:n('iS'),Lc:n('iLc'),CN:n('iCN'),LK:typeof lossK==='function'?lossK():{lam:.2,imp:0,awc:Infinity},Ct:n('iCt'),tpN:v('iTpN')==='tc'?'tc':'ct',Cp:n('iCp'),N:n('iN')||0.3,F:n('iF')||1,X:n('iX')||2.5,Td,Qb:Math.max(0,n('iQb')||0),QB:typeof qbPar==='function'?qbPar():{m:'k',k:0.5,r:0.1},
   hy,emp,empPot,zaNm:ZA?(/^psa/.test(hy0)?((tpPat(hy0,Td0)||{}).nm||'PSA-007'):'dengan reduksi durasi WMO'):'',shS:(document.getElementById('iSH')||{}).checked?'hms':v('iSS'),shN:(document.getElementById('iNH')||{}).checked?'hms':v('iSN'),clk:(()=>{try{const c=snyHms(n('iA'),LAST.tp,n('iCp'));return{Tc:c.Tc,R:c.R,n:c.n,ok:c.ok}}catch(_){return null}})(),tcm:v('iTc')||'kir',TQ:typeof tcPar==='function'?tcPar():null,tcman:n('iTcm')||0,TcY:n('iTcY')||0,
   itV:v('iIv')||'1',iCt:n('iIct')||1,iCp:n('iIcp')||1,iA:n('iIa')||(v('iIv')==='2'?2.5:1.5),iB:n('iIb')||1,kA:n('iKa')||2,ktr:n('iKtr')||1,
-  app,L_:LAST,sd:SD?SD.data(LAST):null,hssUtama:window.HidroHss?HidroHss.utama():'S',versi:(window.HIDRO_VERSI||''),
+  app,L_:LAST,sd:SD?SD.data(LAST):null,hj:HJ?HJ.data(LAST):null,hssUtama:window.HidroHss?HidroHss.utama():'S',versi:(window.HIDRO_VERSI||''),
   harian:(()=>{try{const G=getA(),[y0,y1]=YR,t=[],v=[],k=[];[...G.keys()].sort((x,y)=>x-y).forEach(d=>{const y=new Date(d).getUTCFullYear();if(y<y0||y>y1)return;t.push(d);v.push(G.get(d));k.push(okCF()?coefAt(d):1)});return{t,v,k}}catch(_){return null}})(),
   bias:(()=>{try{if(!CF||CF.err)return{cara:1};const sel=GSALL.filter(s=>!BC.off[s.name]),p=pairs(sel);const cara=!okCF()?1:BC.meth=='bin'&&CF.bins?4:BC.meth=='qm'&&CF.qm?5:monthlyOn()?3:2;
    return{cara,meth:BC.meth,glob:CF.glob,month:CF.month,bins:CF.bins?{edges:CF.bins.edges.slice(),ks:CF.bins.ks.slice()}:null,p:{t:p.t,o:p.o,g:p.g},sel:sel.map(x=>x.name)}}catch(_){return null}})(),
@@ -113,8 +114,9 @@ function build(ExcelJS,D){
  P('T_desain','Kala ulang banjir desain (dipakai lembar Ringkasan)',D.isPMF?'PMF':'=T_ulang','tahun',{nf:'General'});
  P('Metode_hujan','Distribusi frekuensi',lbl(MET,D.met),'',{nf:'@',list:'Daftar_metode'});
  P('Kappa','κ untuk GEV kappa specified (0,001–0,5)',D.KAP,'-',{nf:'0.000'});
- P('Faktor_ARF','Faktor reduksi luas (ARF) × faktor 1,13 bila dipakai',D.isPMF?1:D.arf,'-',{nf:'0.000',cat:(typeof ARFT!=='undefined'&&ARFT.has(ARF.m)&&!D.isPMF)?'Dari aplikasi untuk kala ulang terpilih; ARF berubah per kala ulang, jadi ambil ulang dari aplikasi bila T_ulang diganti':'Dari aplikasi. 1 = tanpa reduksi'});
- P('P24_manual','Hujan rencana isian (0 = pakai hasil frekuensi)',D.isPMF?D.P24:0,'mm',{nf:'0.0',cat:D.isPMF?'Diisi PMP Hershfield × ARF dari aplikasi':'Isi bila ingin memakai angka sendiri, misalnya PMP'});
+ const adaARF=!!(D.hj&&D.hj.arf),adaPMP=adaARF&&!!(D.hj.pmp&&D.hj.pmp.app);
+ P('Faktor_ARF','Faktor reduksi luas (ARF) × faktor 1,13 bila dipakai',adaARF?'=INDEX(ARF_faktor,MATCH(T_ulang,ARF_kala_ulang,0))':D.isPMF?1:D.arf,'-',{nf:'0.000',cat:'Dari aplikasi. 1 = tanpa reduksi'});
+ P('P24_manual','Hujan rencana isian (0 = pakai hasil frekuensi)',D.isPMF?(adaPMP?'=PMP_mm*ARF_PMP':D.P24):0,'mm',{nf:'0.0',cat:D.isPMF?'Diisi PMP Hershfield × ARF dari aplikasi':'Isi bila ingin memakai angka sendiri, misalnya PMP'});
  P('P24_rencana','Hujan harian rencana R24',`=IF(P24_manual>0,P24_manual,INDEX(Frek_tabel,MATCH(T_ulang,Frek_T,0),MATCH(Metode_hujan,Frek_judul,0))*Faktor_ARF)`,'mm',{nf:'0.0',ok:1});
  S_('Distribusi hujan jam-jaman');
  P('Pola_hujan','Pola distribusi',lbl(POLA,D.hy),'',{nf:'@',list:'Daftar_pola'});P('Td_jam','Durasi hujan Td (1–24)',D.Td,'jam',{nf:'0'});
@@ -442,6 +444,8 @@ function build(ExcelJS,D){
  // ===== 7a. Semua kala ulang dari model sub-DAS =====
  const BK=SD?SD.isi({wb,set,head,title,sec,col,NM,graf,uji,ft,W4},D):null;
 
+ if(HJ)HJ.isi({wb,set,head,title,sec,col,NM,graf,uji,ft,W4},D);
+
  // ===== 7b. Debit andalan (F.J. Mock) =====
  const DA_=D.da;
  if(DA_&&HH&&HH.t.length&&DA_.rows.length){
@@ -643,8 +647,8 @@ function build(ExcelJS,D){
  {const w=wb.getWorksheet('Pemeriksaan');if(w)w.eachRow(r=>r.eachCell((c,k)=>{if(k>1&&typeof c.value==='number'&&!(c.fill&&c.fill.fgColor)&&c.border){c.fill=fill(C.ap)}}))}
  // lembar menurut langkah analisa; warna tab = kelompok langkah
  const KEL=[['Data dasar','2F5D9B',[['Datum','']]],
-  ['Hujan','5B8DB8',[['Hujan harian','Hujan wilayah GPM harian, faktor koreksi, dan hujan terkoreksi.'],['Koreksi bias','Pasangan hujan stasiun dan GPM, rasio, koefisien bulanan, faktor per interval.'],['Data hujan','Hujan harian maksimum tahunan, statistik, dan L-moment.'],['Uji data','Pencilan Grubbs-Beck, RAPS, Mann-Kendall, Spearman, uji F, uji t, korelasi serial.']]],
-  ['Hujan rencana','2A8C82',[['Frekuensi','Hujan rencana tiap kala ulang untuk 10 distribusi, dengan kurva frekuensi.'],['Uji kecocokan','Smirnov-Kolmogorov dan Chi-kuadrat untuk tiap distribusi.'],['Hujan jam-jaman','Hujan rencana per jam (Mononobe + ABM atau pola) dan hujan efektif SCS-CN.']]],
+  ['Hujan','5B8DB8',[['Hujan wilayah','Bobot tiap titik hujan dan hujan wilayah terbesar tiap tahun.'],['Hujan harian','Hujan wilayah GPM harian, faktor koreksi, dan hujan terkoreksi.'],['Koreksi bias','Pasangan hujan stasiun dan GPM, rasio, koefisien bulanan, faktor per interval.'],['Data hujan','Hujan harian maksimum tahunan, statistik, dan L-moment.'],['Uji data','Pencilan Grubbs-Beck, RAPS, Mann-Kendall, Spearman, uji F, uji t, korelasi serial.'],['Uji homogenitas','Titik perubahan rata-rata menurut Pettitt dan SNHT.']]],
+  ['Hujan rencana','2A8C82',[['Frekuensi','Hujan rencana tiap kala ulang untuk 10 distribusi, dengan kurva frekuensi.'],['Uji kecocokan','Smirnov-Kolmogorov dan Chi-kuadrat untuk tiap distribusi.'],['PMP Hershfield','PMP hujan wilayah, titik GPM, dan stasiun, lengkap dengan koreksi pencilan dan panjang data.'],['ARF','Faktor reduksi luas tiap kala ulang menurut tujuh cara.'],['IDF','Intensitas hujan tiap durasi dan kala ulang, dengan rumus Talbot, Sherman, dan Ishiguro.'],['Rasional','Debit puncak metode Rasional tiap kala ulang.'],['Hujan jam-jaman','Hujan rencana per jam (Mononobe + ABM atau pola) dan hujan efektif SCS-CN.']]],
   ['Banjir','7C6BB0',[['HSS','Hidrograf satuan sintetis 1 jam: SCS, Snyder, ITB, Nakayasu.'],['Konv SCS','Konvolusi: hujan efektif jam ke-i × ordinat HSS SCS, dijumlah per jam.'],['Konv Snyder','Konvolusi HSS Snyder.'],['Konv ITB','Konvolusi HSS ITB.'],['Konv Nakayasu','Konvolusi HSS Nakayasu.'],['Hidrograf','Debit banjir rencana per jam untuk keempat HSS, dengan grafik.']]],
   ['Semua kala ulang','B0713A',[['Banjir kala ulang','Debit puncak dan hidrograf semua kala ulang sampai PMF untuk keempat HSS, dengan grafik.'],['Rincian sub-DAS','Sumbangan debit tiap sub-DAS untuk HSS dan kala ulang yang dipilih.'],['Sub-DAS','Parameter tiap sub-DAS: luas, panjang, kemiringan, CN, tc, dan jarak alur.'],['Pe kala ulang','Hujan efektif tiap jam untuk semua kala ulang.'],['Sub SCS','HSS SCS tiap sub-DAS dan penelusuran Muskingum ke titik tinjau.'],['Sub Snyder','HSS Snyder tiap sub-DAS dan penelusuran Muskingum.'],['Sub ITB','HSS ITB tiap sub-DAS dan penelusuran Muskingum.'],['Sub Nakayasu','HSS Nakayasu tiap sub-DAS dan penelusuran Muskingum.'],['Q sebelum ambang','Debit sebelum batas surut aliran dasar.']]],
   ['Ketersediaan air','4A7F96',[['Debit andalan','ET0, neraca air F.J. Mock, dan debit andalan per bulan.'],['NRECA','Neraca air NRECA, pembanding F.J. Mock.']]],
@@ -672,7 +676,7 @@ function build(ExcelJS,D){
 // ---------- uji sebelum terbit ----------
 // Semua rumus dihitung oleh excel-hitung.js, lalu dibandingkan dengan aplikasi. Batas 0,1% sama dengan tools/audit/cek_excel.js:
 // di atasnya beda bisa mengubah keputusan. #N/A yang memang ditulis rumus (distribusi tidak berlaku) bukan galat.
-const UJI_BARIS=11,BATAS=1e-3,KELOMPOK=['Hujan maksimum tahunan','Hujan rencana','Hujan efektif dan HSS','Debit puncak','Volume hidrograf','Debit andalan'];
+const UJI_BARIS=15,BATAS=1e-3,KELOMPOK=['Hujan wilayah','Hujan maksimum tahunan','Uji homogenitas','Hujan rencana','PMP dan ARF','IDF dan Rasional','Hujan efektif dan HSS','Debit puncak','Volume hidrograf','Debit andalan'];
 async function ujiExcel(wb,lapor){const h=await root.HidroExcelHitung.hitung(wb,lapor),{daftar,baris}=wb.uji,{set,head}=wb.gaya,wc=wb.getWorksheet('Pemeriksaan');
  const kel=KELOMPOK.map(nama=>{const L=daftar.filter(u=>u.kel===nama).map(u=>{const e=wb.getWorksheet(u.lembar).getCell(u.sel).result;return Object.assign({e},u,{beda:typeof e!=='number'?Infinity:Math.abs(e-u.v)<1e-9?0:Math.abs(e-u.v)/Math.max(Math.abs(u.v),1e-6)})});
   return{nama,n:L.length,maks:L.reduce((a,x)=>Math.max(a,x.beda),0),buruk:L.filter(x=>!(x.beda<=BATAS))}}).filter(k=>k.n);
