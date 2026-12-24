@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-24j',items:[
+ baru:[{id:'2026-12-24k',items:[
+   {i:'map',t:'Peta tab 10 dan diagram alur masuk laporan',p:'Laporan 11.2 memuat peta hujan, elevasi, jenis tanah, dan tutupan lahan yang datanya ada, juga banjir kejadian nyata.'}]},
+  {id:'2026-12-24j',items:[
    {i:'star',t:'Berkas diperiksa sekali saja',p:'Pemindaian hanya berjalan sekali tiap versi baru, lengkap dengan nama berkas dan persennya.'}]},
   {id:'2026-12-24i',items:[
    {i:'map',t:'Peta jenis tanah lebih bersih',p:'Satu warna untuk satu kelompok tanah, luas bermuka air tanah dangkal ditulis di legenda (tab 10).'}]},

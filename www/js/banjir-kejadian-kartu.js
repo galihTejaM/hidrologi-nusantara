@@ -1,11 +1,11 @@
 // ===== Kartu Banjir kejadian nyata (tab 6, sesudah Skenario otomatis; urutan di FORD, kartu-ringkas.js) =====
 // Tampilan untuk mesin banjir-kejadian.js. Hanya membaca hasil tab 5 (LAST); isian dan hasil banjir rencana tidak diubah.
 // Kejadian (paling banyak 4) beserta hujannya disimpan di #bkdata (JSON) sehingga tetap terbuka tanpa internet.
-// Dihitung saat kartu dibuka. Kelas norc: tidak masuk laporan Word/PDF.
+// Dihitung saat kartu dibuka. Kelas norc: tidak masuk laporan, kecuali saat laporan disusun dan kejadiannya ada (kartu.lapor).
 (function(){
 'use strict';
 const K=HidroKejadian,$=id=>document.getElementById(id),g=(v,d=1)=>isFinite(v)?f(v,d):'-',NZ={7:'WIB',8:'WITA',9:'WIT'},HURUF='ABCD',HARI=864e5;
-let D={v:1,pil:0,e:[]},sibuk=false,digambar=null;
+let D={v:1,pil:0,e:[]},sibuk=false,digambar=null,lapor=false;
 const L5=()=>typeof LAST!=='undefined'?LAST:null,simpan=()=>{const e=$('bkdata');if(e)e.value=JSON.stringify(D)};
 // zona waktu: dari pekerjaan; bila belum dicatat, dari bujur titik GPM
 function zona(){const p=window.HidroProyek&&HidroProyek.current&&HidroProyek.current(),z={WIB:7,WITA:8,WIT:9}[p&&p.meta&&p.meta.tz];if(z)return z;const c=Object.values(PG.coords),b=c.length?c.reduce((a,x)=>a+x.lon,0)/c.length:110;return b<114.5?7:b<125?8:9}
@@ -20,7 +20,7 @@ function saran(){if(window.HidroKosong&&HidroKosong.blok())return{S:[]};const A=
  let q=null,T=null;try{const r=computeR(false),j=GM.indexOf(m);if(!r.err){T=r.T;q=j<0?r[m]:gevQs(r.am,KAP)[j]}}catch(_){}
  return SR={A,k,a,b,S:K.langka([...A],r0,r1,6).map(([t,v])=>[t,v,q&&T?K.kalaUlang(v,q,T):''])}}
 const kerangka=()=>`<h2>Banjir kejadian nyata</h2><div class="sub kk">Hitung hidrograf banjir dari hujan yang benar-benar terjadi.</div>
- <div class="g"><div class="fld"><label for="bksrc">Sumber hujan</label><select id="bksrc"><option value="gpm">GPM IMERG 30 menit, otomatis</option><option value="berkas">Berkas hujan jam-jaman dari 1.1</option></select><small id="bksk"></small></div>
+ <div class="g norc"><div class="fld"><label for="bksrc">Sumber hujan</label><select id="bksrc"><option value="gpm">GPM IMERG 30 menit, otomatis</option><option value="berkas">Berkas hujan jam-jaman dari 1.1</option></select><small id="bksk"></small></div>
  <div class="fld" id="bkjf"><label for="bkjam">Jam di berkas</label><select id="bkjam"><option value="lokal">Waktu setempat</option><option value="utc">UTC (bawaan GPM)</option></select></div>
  <div class="fld"><label for="bkm">Tanggal mulai</label><input id="bkm" type="date" min="1998-01-01"></div><div class="fld"><label for="bks">Tanggal selesai</label><input id="bks" type="date" min="1998-01-01"></div></div>
  <div id="bksr"></div><p class="bkaksi"><button type="button" class="btn" id="bkadd">Ambil hujan dan hitung</button></p><div id="bkst" role="status" aria-live="polite"></div>
@@ -95,7 +95,7 @@ function hasil(L,k){if(!D.e.length)return '<div class="nt mt">Belum ada kejadian
  ${$('bkbias').checked&&!biasSiap()?'<div class="w mt">Koreksi bias tab 2 belum tersedia, jadi hujan asli yang dipakai.</div>':''}
  ${KV.pakai?'<div class="nt mt">Parameter memakai hasil kalibrasi tab 7.</div>':'<div class="nt mt"><span>Hasil ini simulasi yang belum dicocokkan dengan debit terukur.</span> <b>[data perlu dilengkapi]</b></div>'}
  ${rinci('<b>Cara:</b> hujan per jam dikurangi resapan (SCS-CN), lalu diubah menjadi debit dengan HSS, model sub-DAS, dan aliran dasar yang sama dengan hidrograf banjir rencana.','<b>Batas:</b> hujan 30 menit dijumlahkan per jam; metode SCS-CN tidak memulihkan daya resap tanah selama jeda kering, jadi pisahkan hujan yang berjarak beberapa hari.','<b>Rujukan:</b> NRCS NEH-630 bab 10 dan 16; Huffman dkk. (2023), IMERG V07. Hujan IMERG per jam di Indonesia berkorelasi rendah dengan pos hujan (0,03–0,28; Ramadhan dkk., 2022), jadi jam puncaknya adalah perkiraan.')}`}
-const tampak=()=>{const b=$('bkbox'),p=b&&b.closest('section');return !!(p&&!p.classList.contains('hid')&&!b.closest('.min'))};
+const tampak=()=>{if(lapor)return true;const b=$('bkbox'),p=b&&b.closest('section');return !!(p&&!p.classList.contains('hid')&&!b.closest('.min'))};
 const kunci=L=>JSON.stringify([HidroHss.utama(),$('bkah').value,$('bkbias').checked,D.pil,BC.meth,AWm]);
 function segarkan(){const b=$('bkbox'),e=$('bkres');if(!b||!e)return;const nl=D.e.length?D.e.length+' kejadian':'belum ada kejadian';if(b.dataset.nilai!==nl){b.dataset.nilai=nl;if(b.classList.contains('min')&&typeof ccApply==='function')ccApply(11)}
  if(!tampak()){if(digambar){digambar=null;e.innerHTML=''}return}
@@ -107,6 +107,7 @@ function baca(){let o=null;try{o=JSON.parse($('bkdata').value||'null')}catch(_){
  const e=(o&&Array.isArray(o.e)?o.e:[]).filter(x=>x&&!K.periksa(x.m,x.s)&&NZ[x.z]&&x.p&&typeof x.p==='object'&&Object.values(x.p).length&&Object.values(x.p).every(Array.isArray)).slice(0,K.MAKS);
  D={v:1,pil:o&&o.pil>=0&&o.pil<e.length?o.pil|0:0,e};digambar=null;nanti()}
 (function pasang(){const p=$('p11'),o=$('out');if(!p||!o||$('bkbox'))return;const c=document.createElement('div');c.className='card norc';c.id='bkbox';c.innerHTML=kerangka();p.appendChild(c);if(typeof flowFix==='function')flowFix(11);
+ c.lapor=ya=>{lapor=ya&&D.e.length>0;c.classList.toggle('norc',!lapor);segarkan()};
  c.addEventListener('input',e=>e.stopPropagation());// isian kartu ini tidak perlu menghitung ulang banjir rencana
  c.addEventListener('change',e=>{const id=e.target.id;if(id==='bkdata'){if(e.isTrusted||e.target.value!==JSON.stringify(D))baca()}else{if(id==='bkm'&&$('bkm').value&&(!$('bks').value||$('bks').value<$('bkm').value))$('bks').value=$('bkm').value;if(/^bk(src|m|s)$/.test(id))kabar('');isian();nanti()}});
  c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;

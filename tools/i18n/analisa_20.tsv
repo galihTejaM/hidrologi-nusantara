@@ -21,7 +21,7 @@ Durasi kritis, disarankan	Critical duration, suggested	临界历时，建议	臨
 Aturan: durasi ≥ tc agar seluruh DAS ikut menyumbang aliran; dari durasi itu dipilih debit puncak terbesar dari keempat HSS supaya aman untuk desain. Pola hujan diubah di kartu Distribusi hujan jam-jaman.	Rule: duration ≥ tc so the whole catchment contributes; among those, the largest peak of the four unit hydrographs is chosen to be safe for design. Change the rainfall pattern in the Hourly rainfall distribution card.	规则：历时 ≥ tc，使整个流域都产生汇流；在这些历时中取四种单位线的最大洪峰，以保证设计安全。雨型在“逐时降雨分配”卡片中修改。	ルール：流域全体が流出に寄与するよう継続時間 ≥ tc とし、その中で 4 つの単位図の最大ピークを選んで設計上安全側にします。降雨パターンは時間雨量分布カードで変更します。
 pada taraf #% (|Z| > #). Data mungkin tidak stasioner; periksa kartu uji konsistensi #.	at the #% level (|Z| > #). The data may not be stationary; check the consistency test card #.	（#% 显著性水平，|Z| > #）。数据可能不平稳；请查看一致性检验卡片 #。	（有意水準 #%、|Z| > #）。データは定常でない可能性があります。一貫性検定カード # を確認してください。
 Uji homogenitas Pettitt, SNHT	Pettitt, SNHT homogeneity tests	Pettitt、SNHT 均一性检验	Pettitt・SNHT 均質性検定
-Pola: Mononobe-ABM, Tanimoto, SCS I–III, Huff, empiris	Patterns: Mononobe-ABM, Tanimoto, SCS I–III, Huff, empirical	雨型：Mononobe-ABM、Tanimoto、SCS I–III、Huff、经验	パターン：Mononobe-ABM、Tanimoto、SCS I–III、Huff、経験
+Pola: Mononobe-ABM, Tanimoto, SCS I–III, Huff, empiris	Mononobe-ABM, Tanimoto, SCS I–III, Huff, empirical	雨型：Mononobe-ABM、Tanimoto、SCS I–III、Huff、经验	Mononobe-ABM、Tanimoto、SCS I–III、Huff、経験
 Durasi kritis: ≥ tc, Qp terbesar	Critical duration: ≥ tc, largest Qp	临界历时：≥ tc，Qp 最大	臨界継続時間：≥ tc、Qp 最大
 Mononobe-ABM, Tanimoto, SCS I–III,	Mononobe-ABM, Tanimoto, SCS I–III,	Mononobe-ABM、Tanimoto、SCS I–III、	Mononobe-ABM、Tanimoto、SCS I–III、
 Huff, empiris	Huff, empirical	Huff、经验雨型	Huff、経験パターン

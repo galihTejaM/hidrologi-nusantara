@@ -1,0 +1,21 @@
+Template hujan otomatis dari batas DAS	Automatic rainfall template from the catchment boundary	按流域边界自动生成雨量模板	流域界から雨量テンプレートを自動作成
+Batas DAS otomatis dari titik outlet (pilihan)	Automatic boundary from the outlet (optional)	由出口点自动划定流域边界（可选）	流出点から流域界を自動作成（任意）
+CN otomatis: WorldCover dan HYSOGs250m	Automatic CN: WorldCover and HYSOGs250m	自动 CN：WorldCover 与 HYSOGs250m	CN 自動：WorldCover と HYSOGs250m
+A, L, Lc, S, CN mengikuti tab 3, per sub-DAS	A, L, Lc, S, CN follow tab 3, per sub-basin	A、L、Lc、S、CN 按标签 3 的各子流域	A, L, Lc, S, CN はタブ 3 の小流域ごと
+Per sub-DAS + Muskingum, atau DAS utuh	Per sub-basin + Muskingum, or lumped	分子流域 + Muskingum，或整体流域	小流域ごと + Muskingum、または一括
+Cek kewajaran dan kurva Creager	Plausibility check and Creager curve	合理性检查与 Creager 曲线	妥当性確認と Creager 曲線
+Banjir kejadian nyata (IMERG 30 menit)	Real flood events (30-minute IMERG)	实际洪水事件（IMERG 30 分钟）	実際の洪水事例（IMERG 30 分）
+Pasangan kedua: Green-Ampt + HSS Snyder	Second pair: Green-Ampt + Snyder UH	第二组合：Green-Ampt + Snyder 单位线	第 2 の組合せ：Green-Ampt + Snyder
+HSS Gama I, Rasional, rumus lama, program lain	Gama I, Rational, older formulas, other software	Gama I、推理法、旧公式、其他软件	Gama I、合理式、旧公式、他ソフト
+HSS Gama I, Rasional, rumus lama,	Gama I, Rational, older formulas,	Gama I、推理法、旧公式、	Gama I、合理式、旧公式、
+program lain	other software	其他软件	他ソフト
+Uji Anderson-Darling, PPCC, L-moment, MGBT	Anderson-Darling, PPCC, L-moment, MGBT tests	Anderson-Darling、PPCC、L 矩、MGBT 检验	Anderson-Darling、PPCC、L 積率、MGBT 検定
+Selang kepercayaan; hujan rencana per titik	Confidence interval; design rainfall per point	置信区间；各点设计雨量	信頼区間；地点別の計画雨量
+Keruntuhan bendungan (pilihan)	Dam breach (optional)	溃坝（可选）	ダム決壊（任意）
+Hujan, elevasi, tanah, tutupan lahan	Rainfall, elevation, soil, land cover	降雨、高程、土壤、土地覆盖	降雨、標高、土壌、土地被覆
+Hujan, elevasi,	Rainfall, elevation,	降雨、高程、	降雨、標高、
+tanah, lahan	soil, land cover	土壤、土地覆盖	土壌、土地被覆
+A4/A3, legenda	A4/A3, legend	A4/A3、图例	A4/A3、凡例
+Excel berumus, Word, PDF, HEC-HMS	Excel with formulas, Word, PDF, HEC-HMS	含公式 Excel、Word、PDF、HEC-HMS	数式入り Excel、Word、PDF、HEC-HMS
+Narasi AI dan daftar cek analisa	AI narrative and analysis checklist	AI 文字说明与分析检查表	AI 文章と解析チェックリスト
+Narasi AI	AI narrative	AI 文字说明	AI 文章
