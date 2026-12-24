@@ -791,7 +791,7 @@ details.rin{margin-top:10px}details.rin ul{margin:0;padding-left:18px}details.ri
 .sbk{color:var(--warn)}
 #sbbox .sc.tcut{max-height:420px!important}
 @media (prefers-color-scheme:dark){.sbk{color:#ffc46b}}
-@media (max-width:760px){#sbbox td,#sbbox th{padding:6px 4px}#sbbox td input[type=number]{width:58px!important;padding:6px 5px;font-size:13px;min-height:40px}#sbbox td input[data-k=S]{width:72px!important}#sbbox td .sm{font-size:10.5px!important;white-space:normal!important;line-height:1.25}}
+@media (max-width:760px){#sbbox td,#sbbox th{padding:6px 4px}#sbbox td input[type=number]{width:58px!important;padding:6px 5px;font-size:13px;min-height:40px}#sbbox td input[data-k=S]{width:82px!important}#sbbox td .sm{font-size:10.5px!important;white-space:normal!important;line-height:1.25}}
 /* Daftar cek analisa (tab 11) dan tanda bagian yang dituju tombol Lihat */
 .dcu{list-style:none;margin:10px 0 0;padding:0}.dcr{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:12px 0;border-top:1px solid var(--glb)}.dci{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}.dcr .btn{align-self:center}
 @media(max-width:600px){.dcr{display:block;position:relative}.dcr .btn{position:absolute;top:12px;right:0}.dcs{line-height:1.5}.dci>div:first-child{padding-right:88px}}
@@ -820,3 +820,17 @@ details.rin{margin-top:10px}details.rin ul{margin:0;padding-left:18px}details.ri
 #tpdlg #tpls{display:grid;gap:8px;margin:0 0 14px}#tpdlg #tpls[hidden]{display:none}#tpdlg .tpbr{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;align-items:center;margin:0;font-size:14px;color:var(--tx)}#tpdlg .fld+#tpket:empty{display:none}
 /* daftar stasiun selalu setinggi 4 baris sehingga ukuran jendela tetap; titik GPM paling tinggi 5 baris; selebihnya bergulir dengan batang yang selalu terlihat */
 #tpdlg #tpls{align-content:start;box-sizing:border-box;border:1px solid var(--bd);border-radius:12px;padding:8px 6px 8px 10px}#tpdlg #tpls.st{height:218px}#tpdlg #tpls.gpm{max-height:270px}#tpdlg #tpls.gulir{overflow-y:scroll;overscroll-behavior:contain}#tpls.gulir::-webkit-scrollbar{width:10px}#tpls.gulir::-webkit-scrollbar-track{background:var(--bd);border-radius:5px}#tpls.gulir::-webkit-scrollbar-thumb{background:var(--c1);border-radius:5px}
+/* ===== Tabel rata tengah dan tombol seragam di semua tab (audit gabungan 0.6.39) =====
+   Kolom nama (pertama) dan kalimat panjang tetap rata kiri supaya mudah dibaca; judul kolom, angka, dan isian di tengah. */
+main table:not(.ntt) :is(th,td):not(:first-child),main table:not(.ntt) :is(th,td):first-child:has(>input,>select),main table:not(.ntt) :is(th,td)[colspan]:not(:first-child){text-align:center!important}
+main table:not(.ntt) :is(th,td):not(:first-child)[style*="white-space:normal"][style*="text-align:left"]{text-align:left!important}
+main table :is(td,th) :is(input:not([type=checkbox]):not([type=radio]),select){text-align:center;text-align-last:center}
+main table td input:not([type=checkbox]):not([type=radio]){margin-inline:auto}
+main table:has(>tbody>tr>td:first-child>input[type=checkbox]) th:first-child{text-align:center!important}
+main .btn:not(table .btn){min-height:40px;box-sizing:border-box;vertical-align:middle;font-size:14px;line-height:1.25}
+main :is(a,label).btn:not([hidden]):not(.hid){display:inline-flex;align-items:center;justify-content:center}
+@media (pointer:coarse){main .btn:not(table .btn){min-height:44px}}
+@media (max-width:560px){main table.tkv:not(.ntt) td{text-align:left!important}main table.tkv:not(.ntt) td[data-l]{text-align:right!important}main table.tkv:not(.ntt) td.tpj{text-align:left!important}}
+/* angka di kotak isian tabel tampil utuh: tanpa panah naik/turun, tepi dalam sempit */
+main table td input[type=number]{appearance:textfield;-moz-appearance:textfield;padding-left:5px!important;padding-right:5px!important}
+main table td input[type=number]::-webkit-inner-spin-button,main table td input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}

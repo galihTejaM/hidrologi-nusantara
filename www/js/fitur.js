@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-24k',items:[
+ baru:[{id:'2026-12-24l',items:[
+   {i:'star',t:'Tabel dan tombol lebih rapi',p:'Angka tabel kini di tengah, tinggi tombol sama, dan angka di tabel Parameter DAS tampil utuh di HP.'}]},
+  {id:'2026-12-24k',items:[
    {i:'map',t:'Peta tab 10 dan diagram alur masuk laporan',p:'Laporan 11.2 memuat peta hujan, elevasi, jenis tanah, dan tutupan lahan yang datanya ada, juga banjir kejadian nyata.'}]},
   {id:'2026-12-24j',items:[
    {i:'star',t:'Berkas diperiksa sekali saja',p:'Pemindaian hanya berjalan sekali tiap versi baru, lengkap dengan nama berkas dan persennya.'}]},
