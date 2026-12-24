@@ -1,0 +1,40 @@
+// Template Excel data GPM dan stasiun hujan (template-hujan.js)
+Unduh template	Download template	下载模板	テンプレートをダウンロード
+Template data hujan GPM	GPM rainfall data template	GPM 降雨数据模板	GPM 降雨データのテンプレート
+Template data stasiun hujan	Rain station data template	雨量站数据模板	雨量観測所データのテンプレート
+titik GPM menyentuh batas DAS. Nama dan koordinatnya sudah terisi.	GPM points touch the catchment boundary. Their names and coordinates are already filled in.	个 GPM 点与流域边界相交，名称和坐标已填好。	個の GPM 点が流域境界にかかっています。名前と座標は入力済みです。
+Batas yang dipakai masih data contoh. Impor batas DAS Anda dulu agar titiknya sesuai.	The boundary in use is still the sample data. Import your catchment boundary first so the points match.	当前使用的仍是示例边界。请先导入您的流域边界，使点位相符。	使用中の境界はサンプルデータです。点が合うように、先に流域境界を読み込んでください。
+Batas DAS belum diimpor. Isi jumlah titik GPM, lalu lengkapi koordinatnya di sheet Grid.	No catchment boundary imported yet. Enter the number of GPM points, then complete their coordinates in the Grid sheet.	尚未导入流域边界。请填写 GPM 点数，然后在 Grid 工作表中补全坐标。	流域境界が未読み込みです。GPM 点数を入力し、Grid シートで座標を記入してください。
+Tiap stasiun mendapat satu kolom.	Each station gets one column.	每个雨量站占一列。	観測所ごとに 1 列を用意します。
+Jumlah titik GPM	Number of GPM points	GPM 点数	GPM 点数
+Jumlah stasiun	Number of stations	雨量站数量	観測所数
+Nama stasiun, satu per baris (boleh dikosongkan)	Station names, one per line (optional)	雨量站名称，每行一个（可留空）	観測所名（1 行に 1 つ、空欄可）
+Tahun awal	Start year	起始年份	開始年
+Tahun akhir	End year	结束年份	終了年
+Unduh Excel	Download Excel	下载 Excel	Excel をダウンロード
+Menyusun…	Preparing…	正在生成…	作成中…
+Jumlah kolom harus antara # dan #.	The number of columns must be between # and #.	列数必须在 # 到 # 之间。	列数は # から # の範囲で入力してください。
+Batas DAS terlalu luas untuk satu template (lebih dari # titik).	The catchment is too large for one template (more than # points).	流域过大，无法放入一个模板（超过 # 个点）。	流域が広すぎて 1 つのテンプレートに収まりません（# 点を超えます）。
+Tahun akhir harus sama dengan atau sesudah tahun awal.	The end year must be the same as or after the start year.	结束年份不得早于起始年份。	終了年は開始年以降にしてください。
+Rentang paling panjang # tahun.	The longest range is # years.	最长范围为 # 年。	期間は最長 # 年です。
+Periksa template GPM	Check the GPM template	请检查 GPM 模板	GPM テンプレートを確認
+Periksa template stasiun	Check the station template	请检查雨量站模板	観測所テンプレートを確認
+# kolom kosong tidak dibaca:	# empty columns were not read:	# 个空列未读取：	空の列 # 件は読み込まれませんでした：
+# kolom berisi kurang dari # hari dan tidak dibaca:	# columns hold fewer than # days and were not read:	# 列数据少于 # 天，未读取：	# 列はデータが # 日未満のため読み込まれませんでした：
+Isi yang bukan angka dianggap tidak ada data (jumlah, tanggal pertama):	Non-numeric entries are treated as no data (count, first date):	非数字内容按无数据处理（数量、首个日期）：	数値でない入力は欠測として扱います（件数、最初の日付）：
+Angka negatif, #, atau # dianggap tidak ada data (jumlah hari):	Negative values, #, or # are treated as no data (number of days):	负数、# 或 # 按无数据处理（天数）：	負の値、#、# は欠測として扱います（日数）：
+# tanggal ganda; hanya baris pertama yang dipakai:	# duplicate dates; only the first row is used:	# 个重复日期；仅使用第一行：	重複した日付 # 件。最初の行だけを使用します：
+# baris tanpa tanggal yang benar tidak dibaca:	# rows without a valid date were not read:	# 行日期无效，未读取：	日付が正しくない # 行は読み込まれませんでした：
+Nama kolom yang sama diberi nomor:	Columns with the same name were numbered:	同名列已加编号：	同じ名前の列に番号を付けました：
+Kolom bernama GPM di template stasiun diabaikan:	Columns named GPM in the station template are ignored:	雨量站模板中名为 GPM 的列已忽略：	観測所テンプレート内の GPM という名前の列は無視します：
+dan # lainnya	and # more	及其他 # 个	ほか # 件
+Ini template GPM. Impor di baris Data hujan GPM.	This is a GPM template. Import it in the GPM rainfall data row.	这是 GPM 模板，请在“GPM 降雨数据”行导入。	これは GPM テンプレートです。GPM 降雨データの行で読み込んでください。
+Ini template stasiun hujan. Impor di baris Data stasiun hujan.	This is a rain station template. Import it in the rain station data row.	这是雨量站模板，请在“雨量站数据”行导入。	これは観測所テンプレートです。雨量観測所データの行で読み込んでください。
+Template belum berisi data hujan. Isi sheet GPM minimal # hari, lalu impor lagi.	The template has no rainfall data yet. Fill at least # days in the GPM sheet, then import again.	模板中还没有降雨数据。请在 GPM 工作表中至少填写 # 天后重新导入。	テンプレートに降雨データがありません。GPM シートに # 日以上入力して再度読み込んでください。
+Template belum berisi data hujan. Isi sheet Stasiun minimal # hari, lalu impor lagi.	The template has no rainfall data yet. Fill at least # days in the Stasiun sheet, then import again.	模板中还没有降雨数据。请在 Stasiun 工作表中至少填写 # 天后重新导入。	テンプレートに降雨データがありません。Stasiun シートに # 日以上入力して再度読み込んでください。
+Kolom Tanggal tidak ditemukan di sheet GPM.	The Tanggal column was not found in the GPM sheet.	GPM 工作表中未找到 Tanggal 列。	GPM シートに Tanggal 列が見つかりません。
+Kolom Tanggal tidak ditemukan di sheet Stasiun.	The Tanggal column was not found in the Stasiun sheet.	Stasiun 工作表中未找到 Tanggal 列。	Stasiun シートに Tanggal 列が見つかりません。
+Sheet GPM tidak ditemukan di template.	The GPM sheet was not found in the template.	模板中未找到 GPM 工作表。	テンプレートに GPM シートがありません。
+Sheet Stasiun tidak ditemukan di template.	The Stasiun sheet was not found in the template.	模板中未找到 Stasiun 工作表。	テンプレートに Stasiun シートがありません。
+Template hujan	Rainfall template	降雨模板	降雨テンプレート
+Tombol Unduh template di # menyiapkan Excel untuk GPM (semua sel #° yang menyentuh batas DAS, lengkap dengan koordinat) atau stasiun hujan. Satu berkas berlaku untuk semua sub-DAS. Tanggal hh/bb/tttt dan desimal koma dikenali khusus pada berkas template.	The Download template button in # prepares an Excel file for GPM (all #° cells touching the catchment boundary, with coordinates) or rain stations. One file covers all sub-basins. Dates as dd/mm/yyyy and decimal commas are recognised in template files only.	# 中的“下载模板”按钮可生成 GPM（与流域边界相交的所有 #° 网格，含坐标）或雨量站的 Excel。一个文件适用于所有子流域。dd/mm/yyyy 日期和逗号小数仅在模板文件中识别。	# の「テンプレートをダウンロード」で、GPM（流域境界にかかる全 #° セル、座標付き）または雨量観測所の Excel を用意します。1 ファイルで全サブ流域に対応します。dd/mm/yyyy の日付と小数点のカンマはテンプレートのみで認識します。
