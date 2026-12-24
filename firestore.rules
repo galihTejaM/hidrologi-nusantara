@@ -263,7 +263,7 @@ service cloud.firestore {
       allow list: if admin() || (masuk() && resource.data.uid == saya());
       allow create: if masuk() && baru().keys().hasOnly(['uid','nama','teks','at','admin'])
         && baru().uid == saya() && baru().at == request.time && teks(baru().nama, 80) && teks(baru().teks, 1000)
-        && (!('admin' in baru()) || baru().admin == true)
+        && (!('admin' in baru()) || (baru().admin == true && admin()))
         && rgNaik() && getAfter(/databases/$(database)/documents/ruang/$(rgSlot())).data.teks == baru().teks;
       // isi arsip tetap utuh; admin hanya menandai pesan yang dihapusnya
       allow update: if admin() && !('dihapus' in resource.data)

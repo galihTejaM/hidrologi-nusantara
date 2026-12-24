@@ -8,7 +8,7 @@ const KATA='yang|dan|dengan|untuk|tidak|dari|adalah|belum|sudah|pada|atau|dihitu
  const periksa=async b=>{const {c,pg,galat}=await buka(br,{bahasa:b}),n=await jumlahTab(pg),sisa=new Map();
   for(let i=0;i<n;i++){await tab(pg,i);if(!KAMUS||b==='id')continue;
    (await pg.evaluate(K=>{const re=new RegExp('(^|[^\\p{L}])('+K+')(?![\\p{L}])','iu'),lewat='script,style,textarea,[contenteditable],.notr,#pjbar .pjn,option,cite,i,em',a=[];
-    const w=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode()){const p=x.parentElement;if(!p||p.closest(lewat)||!p.getClientRects().length)continue;const t=x.nodeValue.replace(/\s+/g,' ').trim();if(re.test(t))a.push(t)}return a},KATA)).forEach(t=>sisa.has(t)||sisa.set(t,i+1))}
+    const w=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode()){const p=x.parentElement;if(!p||p.closest(lewat)||!p.getClientRects().length)continue;const t=x.nodeValue.replace(/\S+\.xlsx/g,' ').replace(/\s+/g,' ').trim();if(re.test(t))a.push(t)}return a},KATA)).forEach(t=>sisa.has(t)||sisa.set(t,i+1))}
   const B=await pg.evaluate(()=>benchRun().map(x=>({n:x.grp+' / '+x.nm,ok:x.ok,v:x.v}))),q=await pg.evaluate(()=>[LAST.mS,LAST.mN,LAST.mI,LAST.mK]);patokan[b]={B:B.map(x=>x.v),q};
   cek(`${b}: ${n} tab tanpa galat halaman atau konsol`,!galat.length,[...new Set(galat)],'Tinggi');
   cek(`${b}: Validasi rumus ${B.filter(x=>x.ok).length}/${B.length}`,B.length>0&&B.every(x=>x.ok),B.filter(x=>!x.ok).map(x=>x.n+' = '+x.v),'Kritis');

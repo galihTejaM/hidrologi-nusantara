@@ -154,7 +154,6 @@ function grubbs(yv){const x=yv.filter(p=>p[1]>0),n=x.length;if(n<5)return null;c
 const CDM={gev:'GEV-Max',gevL:'GEV-Max (L-Moments)',gevK:'GEV-Max (kappa specified)',gevKL:'GEV-Max (kappa specified, L-Moments)',gumbel:'Gumbel',gumbelS:'Gumbel SNI 2415 (Yn, Sn)',lp3:'Log Pearson III',logn:'Log Normal',p3:'Pearson III',ln3:'Log Normal 3 parameter'};
 const qFor=(x,m)=>{if(x.length<5)return null;if(m.startsWith('gev'))return gevQs(x,KAP)[{gev:0,gevL:1,gevK:2,gevKL:3}[m]];return fillQ({am:x,T:R.T},m)[m]};
 function annMaxY(pts){const [y0,y1]=YR,by={},cnt={};pts.forEach(([t,v])=>{const y=yrOf(t);if(y<y0||y>y1||isNaN(v))return;cnt[y]=(cnt[y]||0)+1;if(!(y in by)||v>by[y])by[y]=v});return Object.keys(by).filter(y=>cnt[y]>=300).sort().map(y=>[+y,by[y]])}
-function annMax(pts){return annMaxY(pts).map(p=>p[1])}
 function cdfData(){const ser=[],rw=computeR(false),okc=CF&&!CF.err,cr=okc?computeR(true):null;
  const add=(id,name,yv,st)=>{const gb=grubbs(yv),drop=new Set(gb?(CDF.gb=='semua'?[...gb.up,...gb.dn]:CDF.gb=='bawah'?gb.dn:[]).map(p=>p[0]):[]),use=yv.filter(p=>!drop.has(p[0])),x=use.map(p=>p[1]);let q=null;try{q=qFor(x,CDF.meth)}catch(e){}if(CDF.short&&x.length<10)q=null;ser.push({id,name,n:x.length,n0:yv.length,gb,drop:[...drop],q,...st})};
  if(!rw.err)add('areal0','GPM areal sebelum terkoreksi',rw.years.map((y,i)=>[y,rw.am[i]]),{col:CDP[0],w:3.2,dash:'7 4',def:1});
@@ -333,8 +332,3 @@ const gevMo=(S,kf)=>{const p=gevParMo(S,kf);return p&&gevF(p.xi,p.a,p.k)},gevLm=
 const nrm=(m,s)=>s>0?v=>Phi((v-m)/s):null,gum=(u,a)=>a>0?v=>Math.exp(-Math.exp(-(v-u)/a)):null,gumn=(u,a)=>a>0?v=>1-Math.exp(-Math.exp((v-u)/a)):null,expd=(a,b)=>b>0?v=>v<=a?0:1-Math.exp(-(v-a)/b):null,neg=f=>f&&(v=>1-f(-v)),lgf=f=>f&&(v=>v<=0?0:f(Math.log(v)));
 function p3(S){if(!(S.s>0))return null;if(Math.abs(S.g)<1e-4)return nrm(S.m,S.s);const al=4/(S.g*S.g),be=S.s*Math.abs(S.g)/2,xi=S.m-2*S.s/S.g;return S.g>0?v=>gP(al,(v-xi)/be):v=>1-gP(al,(xi-v)/be)}
 function gal(S){if(!(S.g>1e-4))return null;const w=solve(o=>(o+2)*Math.sqrt(o-1)-S.g,1+1e-9,1e7),sy=Math.sqrt(Math.log(w)),my=.5*Math.log(S.s*S.s/(w*(w-1))),a=S.m-Math.exp(my+sy*sy/2);return v=>v<=a?0:Phi((Math.log(v-a)-my)/sy)}
-function wbMo(S){if(!(S.m>0&&S.s>0))return null;const cv2=(S.s/S.m)**2,k=solve(q=>gam(1+2/q)/gam(1+1/q)**2-1-cv2,0.2,60),be=S.m/gam(1+1/k);return v=>v<=0?0:1-Math.exp(-Math.pow(v/be,k))}
-function wbLm(Lm){if(!(Lm.l1>0&&Lm.l2>0&&Lm.l2<Lm.l1))return null;const k=-Math.LN2/Math.log(1-Lm.l2/Lm.l1),be=Lm.l1/gam(1+1/k);return v=>v<=0?0:1-Math.exp(-Math.pow(v/be,k))}
-const gpdF=(xi,a,k)=>a>0?v=>{if(v<=xi)return 0;if(Math.abs(k)<1e-6)return 1-Math.exp(-(v-xi)/a);const y=1-k*(v-xi)/a;return y<=0?1:1-Math.pow(y,1/k)}:null;
-function gpdMo(S){const k=solve(q=>2*(1-q)*Math.sqrt(1+2*q)/(1+3*q)-S.g,-0.32,2),a=S.s*(1+k)*Math.sqrt(1+2*k);return gpdF(S.m-a/(1+k),a,k)}
-function gpdLm(Lm){const k=(1-3*Lm.t3)/(1+Lm.t3);return gpdF(Lm.l1-(2+k)*Lm.l2,(1+k)*(2+k)*Lm.l2,k)}
