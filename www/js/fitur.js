@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-24g',items:[
+ baru:[{id:'2026-12-24h',items:[
+   {i:'doc',t:'Jumlah titik dan nama stasiun di template hujan',p:'Isi jumlahnya, lalu kotak nama muncul menyesuaikan; koordinat titik GPM ada di sheet Koordinat pada Excel (tab 1).'}]},
+  {id:'2026-12-24g',items:[
    {i:'doc',t:'Template data GPM dan stasiun hujan',p:'Excel siap isi dengan jumlah kolom dan koordinat titik GPM mengikuti batas DAS Anda (tab 1).'}]},
   {id:'2026-12-24f',items:[
    {i:'map',t:'Kemiringan sub-DAS dari DEM lebih stabil',p:'Diukur antara 10% dan 85% panjang alur, dan tidak lagi berubah karena urutan impor (tab 3).'}]},
