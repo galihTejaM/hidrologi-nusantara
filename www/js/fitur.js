@@ -42,7 +42,7 @@ window.HidroFitur={
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
  baru:[{id:'2026-12-24h',items:[
-   {i:'doc',t:'Jumlah titik dan nama stasiun di template hujan',p:'Isi jumlahnya, lalu koordinat tiap titik GPM atau kotak nama tiap stasiun muncul menyesuaikan (tab 1).'}]},
+   {i:'doc',t:'Jumlah titik dan nama stasiun di template hujan',p:'Isi jumlahnya, lalu kotak nama muncul menyesuaikan; koordinat titik GPM ada di sheet Koordinat pada Excel (tab 1).'}]},
   {id:'2026-12-24g',items:[
    {i:'doc',t:'Template data GPM dan stasiun hujan',p:'Excel siap isi dengan jumlah kolom dan koordinat titik GPM mengikuti batas DAS Anda (tab 1).'}]},
   {id:'2026-12-24f',items:[
