@@ -217,7 +217,7 @@ async function tanyaClaude(env, system, pesan, alir, maks) {
 async function tanyaHostlinku(env, system, pesan, alir, maks) {
   if (!env.HOSTLINKU_API_KEY) throw Object.assign(new Error("HostLinku kunci kosong"), { lewati: true });
   const dasar = String(env.HOSTLINKU_BASE_URL || "https://api.hostlinku.com/v1").replace(/\/+$/, "");
-  const model = env.MODEL_HOSTLINKU || "deepseek-v4-1-flash-hyper";
+  const model = env.MODEL_HOSTLINKU || "deepseek-v4-1-flash";
   const bts = batasAwal(maks ? diam(env) : 25000); // macet > 25 detik: pindah ke cadangan
   const minta = (lain) => fetch(`${dasar}/chat/completions`, {
     method: "POST",

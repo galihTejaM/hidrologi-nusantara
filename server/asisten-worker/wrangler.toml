@@ -17,8 +17,9 @@ PENYEDIA = "hostlinku,gemini,workers-ai"
 # Urutan untuk narasi laporan (POST /narasi), dari perbandingan naskah Way Apu 24 Des 2026: DeepSeek (HostLinku, memakai saldo), Gemini gratis, Gemma.
 PENYEDIA_NARASI = "hostlinku,gemini,workers-ai"
 # HostLinku (format OpenAI). Ganti di sini bila reseller mengubah alamat atau nama model.
+# Pilihan (Des 2026, USD per 1 juta token masuk/keluar): deepseek-v4-1-flash 0,18/0,72; -fast 0,30/1,20; -hyper 0,42/1,68 (versi sama, beda kecepatan).
 HOSTLINKU_BASE_URL = "https://api.hostlinku.com/v1"
-MODEL_HOSTLINKU = "deepseek-v4-1-flash-hyper"
+MODEL_HOSTLINKU = "deepseek-v4-1-flash"
 # Model Gemini paket gratis. Batas harian paket gratis dilihat di Google AI Studio.
 MODEL_GEMINI = "gemini-3.8-flash"
 # Model gratis Workers AI (cadangan). Gemma 4 26B: kira-kira 27 Neuron per pertanyaan pendek, jadi jatah 10.000 Neuron/hari cukup untuk kira-kira 300 pertanyaan (semua pengguna).
