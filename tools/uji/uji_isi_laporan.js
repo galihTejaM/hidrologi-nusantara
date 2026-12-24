@@ -17,13 +17,15 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  const P0=await p.evaluate(()=>pilihan()),A=await lapor(p);
  cek('satu peta, tema tanpa data ditandai',A.peta.length===1&&A.peta[0].k==='hujan'&&/Peta elevasi DEM, jenis tanah dan tutupan lahan belum dapat ditampilkan.*\[data perlu dilengkapi\]/.test(A.x),A.peta.map(q=>q.cap));
  cek('sembilan skenario CN dan lag masuk laporan',A.rows.some(r=>/Sembilan skenario CN dan lag$/.test(r[0])&&r[2].length===9),A.cap.filter(c=>/kenario/.test(c)));
+ const SK=(X,awal)=>[24,48,72].every(n=>X.cap.some(c=>c.includes(`Hidrograf hujan ${n} jam, semua kala ulang`))&&X.rows.some(r=>awal(n).test(r[0]||'')&&r[2].length>=8));
+ cek('skenario 24, 48, 72 jam: grafik dan tabel semua kala ulang, resapan, kejadian tercatat, urutan hari, dan parameter',SK(A,n=>new RegExp(`Rincian hujan ${n} jam`))&&[/Hujan tiap jam dan hidrograf/,/Hujan yang meresap/,/27 kejadian tercatat, hujan 2/,/27 kejadian tercatat, hujan 3/,/urutan hari, hujan 2/,/urutan hari, hujan 3/,/Parameter yang memengaruhi debit puncak/].every(r=>A.cap.some(c=>r.test(c))),A.cap.filter(c=>/hujan/i.test(c)));
  cek('kejadian nyata belum ada: bagiannya tidak muncul',!A.bab.some(b=>/kejadian nyata/i.test(b)));
  cek('sub-DAS + Muskingum disebut hitungan utama, bukan pembanding',/17 sub-DAS: hidrograf setiap sub-DAS ditelusuri/.test(A.x)&&!/cara lain[^.]*Muskingum/.test(A.x));
  cek('versi produk GPM tidak ditulis tetap',!/V06|versi 06/.test(A.x+JSON.stringify(A.rows))&&/versi produk: data perlu dilengkapi/.test(A.x));
  const langkah=(A.x.match(/.*⟪P:\d⟫.*/g)||[]),ke=q=>{const l=langkah.find(t=>q.test(t));return l&&A.id[l.match(/P:(\d)/)[1]]};
  cek('tahapan merujuk bagian yang benar',ke(/kepekaan/)==='Analisis lanjutan'&&ke(/alibrasi/)==='Kalibrasi dan validasi'&&ke(/debit andalan/)==='Debit andalan',langkah);
  cek('pilihan peta, kala ulang, dan debit tetap (518,9 dan 636,7)',await p.evaluate(()=>pilihan())===P0&&Math.abs(JSON.parse(P0)[5]-518.9)<.05&&Math.abs(JSON.parse(P0)[6]-636.7)<.05,P0);
- cek('kartu 6.1 dan 6.3 kembali tidak ikut laporan sesudah selesai',await p.evaluate(()=>['kpbox','bkbox'].every(i=>document.getElementById(i).classList.contains('norc'))));
+ cek('kartu 5.5, 6.1, dan 6.3 kembali tidak ikut laporan sesudah selesai',await p.evaluate(()=>['hdbox','kpbox','bkbox'].every(i=>document.getElementById(i).classList.contains('norc'))));
 
  console.log('Semua peta dan satu kejadian nyata');
  await p.evaluate(async()=>{document.querySelector('#nv button[data-i="6"]').click();await jeda(600);document.getElementById('cnaget').click()});await p.waitForFunction(()=>CNA.st==='siap'||CNA.st==='gagal',null,{timeout:60000});
@@ -44,6 +46,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  console.log('Jurnal 11.1');
  const J=await p.evaluate(async()=>isi(await rpBuild()));
  cek('kejadian nyata, tanpa versi GPM tetap, rujukan V07 bila tak diketahui versinya',J.bab.some(b=>/Banjir Kejadian Nyata/.test(b))&&J.cap.some(c=>/hujan kejadian nyata/.test(c))&&!/V06|versi 06/.test(J.x)&&/perlu dilengkapi\]/.test(J.x),J.bab);
+ cek('jurnal: skenario 24, 48, 72 jam dengan grafik dan tabel semua kala ulang',J.bab.some(b=>/Skenario Hujan Ekstrem 1, 2, dan 3 Hari/.test(b))&&SK(J,n=>new RegExp(`Hasil skenario hujan ${n} jam`)),[J.bab,J.cap]);
  cek('Muskingum dijelaskan sekali, sebagai cara utama',(J.x.match(/O₂ = C₀·I₂/g)||[]).length===1&&!/Model sub-DAS menghitung hidrograf tiap sub-DAS/.test(J.x));
  cek('tanpa undefined atau NaN',!/undefined|NaN/.test(A.x+B.x+J.x+JSON.stringify([A.rows,B.rows,J.rows])));
  // tata letak: peta tidak keluar halaman

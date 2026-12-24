@@ -19,7 +19,7 @@ const creagerSI=(C,Akm)=>{const mi=Akm/2.589988,cfs=46*C*Math.pow(mi,0.894*Math.
  cek('rumus SI = rumus asli 46·C·A^(0,894A^−0,048) ft³/s, mi² (A 1–5000 km²)',[1,10,100,1000,5000].every((A,i)=>rel(cr.q[i],creagerSI(100,A))<1e-5),cr.q);
  cek('bentuk ringkas 1,303·C·(0,386A)^(0,936A^−0,048) selisih < 0,2%',[1,10,100,1000,5000].every((A,i)=>rel(cr.q[i],1.303*100*Math.pow(0.386*A,0.936*Math.pow(A,-0.048)))<2e-3));
  cek('C balik dari Q: crQ(crC(Q)) = Q',rel(creagerSI(cr.c,451.26),1000)<1e-5,cr.c);
- cek('kurva Creager ada di kartu Cek kewajaran (5.5)',cr.pos);
+ cek('kurva Creager ada di kartu Cek kewajaran (5.6)',cr.pos);
  const cS=cr.pm.S/creagerSI(1,cr.A);
  cek('C PMF SCS di tabel sama dengan acuan',cr.t.includes(String(Math.round(cS))),cS);
  cek('PMF SCS Way Apu di atas C150 ditandai terlalu besar',cS>150&&/di atas C150: terlalu besar/.test(cr.t),cS);

@@ -68,7 +68,7 @@ function sjHasil(){const el=$('sjres');if(!el)return;const L=typeof LAST!=='unde
  ${rowF('H2 banjir Q1000 atau 0,5 PMF'+(HX&&HX.pil?' ('+HX.pil+')':''),HX,H2)}${rowF('H3 banjir PMF (pelimpah '+(gated?'berpintu':'tanpa pintu')+')',PM,H3)}${kap}</table></div>
  ${rv?(isFinite(top)?'':'<div class="nt mt">Isi elevasi puncak bendungan di kartu penelusuran untuk menilai tinggi jagaan.</div>'):'<div class="nt mt">Isi lengkung kapasitas dan pelimpah di kartu penelusuran waduk di atas agar outflow, TMA, dan tinggi jagaan dapat dinilai.</div>'}
  ${rinci(`<b>Rumus:</b> H1 = 0,75·Hw + Hs + Hr + He + hu + hc = ${g(H1,2)} m; H2 = 0,75·Hw + Hs + Hr + hu + hc = ${g(H2,2)} m; H3 &gt; ${gated?'1,25':'0,75'} m.`,'<b>Rujukan:</b> SNI 3432:2020; Modul 2 BTB 2022 bab 8, tabel 8.1 dan 8.2 (batas 80 m menurut tabel; teks Modul menulis 75 m).',`<b>Catatan:</b> hidrograf memakai HSS ${hn} dengan pola hujan, ARF, dan aliran dasar yang sama dengan tab 5; 0,5 PMF dan 0,75 PMF dari hujan 0,5 dan 0,75 PMP.`)}`}
-// kurva Creager digambar di lipatan kartu Cek kewajaran (5.5); peringatannya tampil di luar lipatan
+// kurva Creager digambar di lipatan kartu Cek kewajaran (5.6); peringatannya tampil di luar lipatan
 function crRe(){const o=$('crisi');if(!o)return;o.innerHTML=crKartu();const w=o.querySelector('#crbox>.w'),i=$('crinfo');if(i)i.innerHTML=w?`<div class="w mt">${w.innerHTML}</div>`:''}
 function sjMount(){const p9=$('p9');if(!p9)return;if(!$('sjbox')){const h=sjKartu();if(h){const rb=$('rvbox');if(rb)rb.insertAdjacentHTML('afterend',h);else p9.insertAdjacentHTML('beforeend',h)}}sjHasil()}
 let TT=0;const re=()=>{clearTimeout(TT);TT=setTimeout(()=>{try{crRe()}catch(e){console.error(e)}try{sjMount()}catch(e){console.error(e)}},60)};

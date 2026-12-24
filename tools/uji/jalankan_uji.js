@@ -26,6 +26,7 @@ const PAGAR=[
  'uji_musim',              // perkiraan debit musim BMKG
  'uji_keruntuhan',         // keruntuhan bendungan vs HEC TD-39, Wahl (2004), dan solusi analitik
  'uji_kepekaan',           // kepekaan CN dan lag: dasar = Qp tab 5, skenario = tab 5 dengan isian diubah, hitungan terpisah
+ 'uji_skenario_harian',    // hujan ekstrem 1, 2, 3 hari (5.5): 1 hari = tab 5, frekuensi dan hidrograf vs hitungan terpisah, resapan minimum, simpan-pulihkan, HP 360 px, 4 bahasa
  'uji_banjir_kejadian',    // banjir kejadian nyata: hujan rencana sebagai kejadian = tab 5, hitungan terpisah, server tiruan, simpan-pulihkan
  'uji_pembanding',         // mesin cara HEC-HMS vs HEC-HMS asli
  'uji_keterangan_rujukan', // rujukan tab/kartu benar, penjelasan tidak berulang, tanda Pembanding, 4 bahasa
@@ -38,7 +39,7 @@ const PAGAR=[
  'uji_simpanan_hitung',    // hitungan yang disimpan supaya cepat = hitungan segar sesudah tiap isian berubah; menu bawah tidak membebani saat diam
  'uji_kepala_halaman',     // kepala tiap tab satu kalimat dan satu baris ringkasan, tanpa tombol lompat, Lanjut ke di akhir tab; HP 360 px, 4 bahasa, kontras
  'uji_susunan_awal',       // tab 1–3: 3/3/6 kartu, satu kalimat per kartu, Rincian ≤ 3 butir, parameter DAS terisi dari KML, kunci simpan tetap; HP 360 px, 4 bahasa, kontras
- 'uji_susunan_tab_4_5',    // tab 4–5: 7/5 kartu, satu kalimat per kartu, kartu pembanding pindah, laporan lengkap, simpan-pulihkan, kosong, HP 360 px, 4 bahasa, kontras
+ 'uji_susunan_tab_4_5',    // tab 4–5: 7/6 kartu, satu kalimat per kartu, kartu pembanding pindah, laporan lengkap, simpan-pulihkan, kosong, HP 360 px, 4 bahasa, kontras
  'uji_susunan_tab_6_11',   // tab 6, 7, 8, 9, 11: 12/3/3/3/4 kartu, satu kalimat per kartu, lipatan tetap terbuka, laporan, simpan-pulihkan, kosong, HP 360 px, 4 bahasa, kontras
  'uji_kontras_label',      // kontras ≥ 4,5:1 dan label isian di 12 tab (cerah/gelap, laptop/HP), sisa teks Indonesia di EN/ZH/JA
  'uji_peta_lahan',         // gambar tutupan lahan 10 m + relief di tab 10, cadangan tanpa internet, unduhan
@@ -55,6 +56,7 @@ const PAGAR=[
  'uji_excel_grafik',       // Excel berumus: lembar Datum pertama, tautan daftar isi, grafik asli berisi acuan sel dan tidak menutupi tabel, PMF, tanpa hujan harian
  'uji_excel_hitung',       // penghitung rumus Excel vs SciPy, uji sebelum terbit untuk enam pilihan metode, berkas ditahan bila rumus rusak, 4 bahasa
  'uji_excel_banjir',       // Excel: Gama I, Creager, Green-Ampt, kehilangan hujan, waduk, banjir desain, kalibrasi, Kode VB; isian diubah di Excel = di aplikasi
+ 'uji_excel_harian',       // Excel: hujan 24, 48, 72 jam semua kala ulang; isian diubah di Excel = di aplikasi, empat pilihan metode
  'uji_excel_rumus',        // AI penjelas rumus Excel: uraian sel, data terkirim tanpa nama, angka asing, Terapkan AI ke Excel, simpan-pulihkan, HP 360 px, 4 bahasa
  'uji_narasi',             // narasi AI laporan: angka/rujukan karangan ditolak, data pribadi tidak dikirim, tabel dan Qp tetap, simpan-pulihkan, HP 360 px, 4 bahasa
  'uji_laporan_kala_ulang', // laporan 11.2: tabel kehilangan hujan dan HEC-HMS memakai kala ulang pilihan, juga saat gambar lambat atau sesudah artikel 11.1

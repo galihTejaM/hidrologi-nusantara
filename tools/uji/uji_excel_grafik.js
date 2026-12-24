@@ -13,7 +13,7 @@ async function periksa(nm,buf,minGrafik){const wb=new ExcelJS.Workbook();await w
   for(let r=+m[3];r<=+(m[5]||m[3]);r++)if(w.getCell(m[2]+r).value==null){salah.push(f+' baris '+r);break}}));
  cek(`${nm}: semua titik data grafik menunjuk sel yang berisi`,!salah.length,salah.slice(0,4));
  // letak grafik terhadap tabel di lembar yang sama
- const D=bagian(t,/<xdr:wsDr[\s\S]*?<\/xdr:wsDr>/g),L=W.filter(w=>w.getImages!==undefined&&G.some(g=>g.includes(`'${w.name}'!`)));cek(`${nm}: tiap lembar bergrafik punya satu gambar kerja`,D.length===L.length,[D.length,L.length]);
+ const D=bagian(t,/<xdr:wsDr[\s\S]*?<\/xdr:wsDr>/g),L=W.filter(w=>G.some(g=>g.includes(`<c:chart><c:title><c:tx><c:strRef><c:f>'${w.name}'!`)))/* lembar tempat grafik = lembar sel judulnya; datanya boleh dari lembar lain */;cek(`${nm}: tiap lembar bergrafik punya satu gambar kerja`,D.length===L.length,[D.length,L.length]);
  const tutup=[];D.forEach((d,i)=>{const w=L[i],lebar=k=>{const x=w.getColumn(k).width;return x?x*7+5:64},tinggi=r=>(w.getRow(r).height||15)*4/3,kotak=[];
   for(const m of d.matchAll(/<xdr:col>(\d+)<\/xdr:col>[\s\S]*?<xdr:row>(\d+)<\/xdr:row>[\s\S]*?cx="(\d+)" cy="(\d+)"/g)){let[k,r,x,y]=[+m[1]+1,+m[2]+1,m[3]/9525,m[4]/9525],k1=k,r1=r;while(x>0)x-=lebar(k1++);while(y>0)y-=tinggi(r1++);
    for(let a=r;a<r1;a++)for(let b=k;b<k1;b++){const c=w.getRow(a).getCell(b);if(c.border&&c.border.top&&c.value!=null)tutup.push(w.name+'!'+c.address)}
