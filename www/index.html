@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="versi-aplikasi" content="" data-build="0">
 <title>Hidrologi Nusantara: Analisa Hujan dan Banjir</title>
+<script>/* berkas yang gagal dimuat, dibaca boot.js */window.HIDRO_GAGAL=[];addEventListener("error",function(e){var u=e.target&&(e.target.src||e.target.href);if(/^(SCRIPT|LINK)$/.test(e.target.tagName||"")&&u&&u.indexOf(location.origin+"/")===0)HIDRO_GAGAL.push(u.slice(location.origin.length+1).split("?")[0])},true)</script>
 <script src="js/firebase-config.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/i18n-bersama.js"></script>
@@ -16,7 +17,7 @@
 <script src="js/platform.js"></script>
 <link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/bersama.css"><link rel="stylesheet" href="css/asisten.css"><link rel="stylesheet" href="css/desktop.css" media="(min-width:1100px)"><link rel="stylesheet" href="css/rapi.css"></head><body>
 <div id="boot" role="status" aria-live="polite"><div class="bwrap"><div class="glogo"><svg viewBox="0 1.5 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 6.5a3.5 3.5 0 0 1 .5 7"/><path d="M8.6 16.6l-.6 1.4M12.3 16.2l-.6 1.8M16 16.6l-.6 1.4"/><path d="M4 21.8c1.3-1 2.7-1 4 0s2.7 1 4 0 2.7-1 4 0 2.7 1 4 0"/></svg></div><h1 data-i18n>Hidrologi Nusantara</h1><p class="gtag" data-i18n>Analisa Hujan dan Banjir</p>
-<div class="btrack"><div id="bbar"></div></div><p id="bstep" data-i18n>Menyiapkan aplikasi…</p><p id="bsum" class="bsum"></p><div id="bres"></div><p id="bver" class="bver"></p></div></div>
+<div class="btrack"><div id="bbar"></div></div><div class="bst"><p id="bstep" data-i18n>Menyiapkan aplikasi…</p><b id="bpersen" aria-hidden="true"></b></div><div id="bfile" class="notr" aria-hidden="true" hidden></div><p id="bsum" class="bsum"></p><div id="bres"></div><p id="bver" class="bver"></p></div></div>
 <script>(function(){var v=document.querySelector('meta[name="versi-aplikasi"]').content;if(v)document.getElementById("bver").textContent=window.T?T("Versi {v}",{v:v}):"Versi "+v})()</script>
 <script>document.documentElement.classList.add("booting")</script>
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gtitle"><div class="gcard"><div class="glang" id="glang"></div>

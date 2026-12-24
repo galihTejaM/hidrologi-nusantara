@@ -19,6 +19,8 @@
 'Diukur antara 10% dan 85% panjang alur, dan tidak lagi berubah karena urutan impor (tab 3).':['Measured between 10% and 85% of the flow path length, and no longer changed by import order (tab 3).','在流程长度的 10% 与 85% 之间量测，不再随导入顺序变化（第 3 页）。','流路長の 10% と 85% の間で測定し、読み込み順序によって変わらなくなりました（タブ 3）。'],
 'AI menjelaskan rumus Excel':['AI explains Excel formulas','AI 讲解 Excel 公式','AI が Excel の数式を解説'],
 'Pilih sel di kartu Excel berumus, ketuk Jelaskan dengan AI, lalu Terapkan AI ke Excel; rumus dan angkanya tidak berubah (tab 11).':['Choose a cell in the Excel card, tap Explain with AI, then Apply AI to Excel; the formula and its numbers do not change (tab 11).','在 Excel 卡片中选择单元格，点按“用 AI 讲解”，再点按“将 AI 应用到 Excel”；公式和数值不变（第 11 页）。','Excel のカードでセルを選び、「AI で解説」、続いて「AI を Excel に適用」をタップします。数式と数値は変わりません（タブ 11）。'],
+'Berkas diperiksa sekali saja':['Files are checked only once','文件只检查一次','ファイルの検査は一度だけ'],
+'Pemindaian hanya berjalan sekali tiap versi baru, lengkap dengan nama berkas dan persennya.':['Scanning runs once per new version and shows each file name with its percentage.','每个新版本只扫描一次，并显示文件名和百分比。','検査は新バージョンごとに一度だけ行い、ファイル名と進捗率を表示します。'],
 'Jumlah titik dan nama stasiun di template hujan':['Point count and station names in rainfall templates','降雨模板可设点数和雨量站名称','降雨テンプレートの点数と観測所名'],
 'Isi jumlahnya, lalu kotak nama muncul menyesuaikan; koordinat titik GPM ada di sheet Koordinat pada Excel (tab 1).':['Enter the number and matching name boxes appear; GPM point coordinates are in the Koordinat sheet of the Excel file (tab 1).','填写数量后会显示相应的名称框；GPM 点坐标在 Excel 的 Koordinat 工作表中（第 1 页）。','数を入力すると名前欄が合わせて表示されます。GPM 点の座標は Excel の Koordinat シートにあります（タブ 1）。'],
 'Template data GPM dan stasiun hujan':['Templates for GPM and rain station data','GPM 与雨量站数据模板','GPM・雨量観測所データのテンプレート'],
