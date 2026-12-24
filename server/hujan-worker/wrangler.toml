@@ -10,6 +10,8 @@ PRODUK_LATE = "GPM_3IMERGHHL_07_precipitation"
 AKHIR_FINAL = "2025-10-01T00:00:00Z"
 # Batas permintaan per akun per hari (1 permintaan = paling banyak 10 titik)
 KUOTA_HARIAN = "40"
+# Batas potongan elevasi per akun per hari (satu simulasi genangan 2D memakai sekitar 5–30 potongan)
+KUOTA_MEDAN = "400"
 
 # Penghitung kuota (Durable Object SQLite, paket gratis): tidak tertembus permintaan serentak. Kelasnya di server/bersama/pengaman.js.
 [[durable_objects.bindings]]
