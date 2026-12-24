@@ -1,0 +1,30 @@
+// Impor sub-DAS, batas DAS, dan sungai di isian terpisah (impor-batas.js)
+wajib, atau isi Batas DAS	required, or fill in Catchment boundary	必需，或填写流域边界	必須（または流域境界を入力）
+wajib bila tanpa sub-DAS	required without sub-basins	无子流域时必需	サブ流域がない場合は必須
+untuk L, Lc, dan S	for L, Lc and S	用于 L、Lc 和 S	L、Lc、S 用
+KML/KMZ · dipakai di tab #, #, #, #	KML/KMZ · used in tabs #, #, #, #	KML/KMZ · 用于第 #、#、#、# 页	KML/KMZ · タブ #、#、#、# で使用
+KML/KMZ · dipakai di tab #, #	KML/KMZ · used in tabs #, #	KML/KMZ · 用于第 #、# 页	KML/KMZ · タブ #、# で使用
+Data contoh (bawaan) · # sub-DAS	Sample data (built-in) · # sub-basins	示例数据（内置）· # 个子流域	サンプルデータ（組み込み）· サブ流域 # 個
+Data contoh (bawaan) · # ruas sungai	Sample data (built-in) · # river reaches	示例数据（内置）· # 段河道	サンプルデータ（組み込み）· 河道 # 区間
+Dibentuk dari gabungan sub-DAS	Formed from the combined sub-basins	由子流域合并而成	サブ流域を結合して作成
+Dari berkas sub-DAS	From the sub-basin file	来自子流域文件	サブ流域ファイルから
+Hapus batas DAS	Remove catchment boundary	删除流域边界	流域境界を削除
+Hapus sungai	Remove rivers	删除河流	河川を削除
+Berkas sub-DAS	Sub-basin file	子流域文件	サブ流域ファイル
+Berkas batas DAS	Catchment boundary file	流域边界文件	流域境界ファイル
+Berkas sungai	River file	河流文件	河川ファイル
+Gagal membaca KML/KMZ: Berkas ini tidak memuat garis sungai.	Could not read KML/KMZ: this file contains no river lines.	无法读取 KML/KMZ：该文件不含河流线。	KML/KMZ を読み込めません：河川の線が含まれていません。
+Gagal membaca KML/KMZ: Berkas ini tidak memuat poligon batas DAS.	Could not read KML/KMZ: this file contains no catchment boundary polygon.	无法读取 KML/KMZ：该文件不含流域边界多边形。	KML/KMZ を読み込めません：流域境界の多角形が含まれていません。
+Gagal membaca KML/KMZ: Tidak ada poligon, garis, atau titik (Placemark) pada berkas.	Could not read KML/KMZ: the file has no polygons, lines or points (Placemark).	无法读取 KML/KMZ：文件中没有多边形、线或点（Placemark）。	KML/KMZ を読み込めません：多角形、線、点（Placemark）がありません。
+Satu poligon memuat semua sub-DAS lain, jadi luas terhitung ganda:	One polygon contains all the other sub-basins, so the area is counted twice:	有一个多边形包含了所有其他子流域，面积被重复计算：	1 つの多角形が他のすべてのサブ流域を含むため、面積が二重に計算されています：
+Hilangkan centangnya di tabel sub-DAS (tab #).	Untick it in the sub-basin table (tab #).	请在子流域表（第 # 页）中取消勾选。	サブ流域の表（タブ #）でチェックを外してください。
+Luas batas DAS # km², jumlah sub-DAS # km² (selisih #%).	Catchment boundary area # km², sub-basin total # km² (difference #%).	流域边界面积 # km²，子流域合计 # km²（相差 #%）。	流域境界の面積 # km²、サブ流域の合計 # km²（差 #%）。
+Debit tetap dihitung dari sub-DAS; periksa kedua berkas.	Discharge is still computed from the sub-basins; check both files.	流量仍按子流域计算；请检查两个文件。	流量は引き続きサブ流域から計算されます。両方のファイルを確認してください。
+Berkas batas DAS berisi # poligon dan digabung menjadi satu DAS.	The catchment boundary file has # polygons, merged into one catchment.	流域边界文件含 # 个多边形，已合并为一个流域。	流域境界ファイルの # 個の多角形を 1 つの流域に結合しました。
+Bila isinya sub-DAS, impor di kolom Sub-DAS.	If these are sub-basins, import the file under Sub-basins.	如果内容是子流域，请在“子流域”栏导入。	サブ流域の場合は「サブ流域」欄で読み込んでください。
+Garis sungai berada di luar batas DAS; periksa berkasnya.	The river lines are outside the catchment boundary; check the file.	河流线位于流域边界之外；请检查文件。	河川の線が流域境界の外にあります。ファイルを確認してください。
+Batas DAS dan sub-DAS	Catchment boundary and sub-basins	流域边界与子流域	流域境界とサブ流域
+Batas DAS # km², jumlah sub-DAS # km², selisih #%	Catchment boundary # km², sub-basin total # km², difference #%	流域边界 # km²，子流域合计 # km²，相差 #%	流域境界 # km²、サブ流域の合計 # km²、差 #%
+Periksa berkas batas DAS dan sub-DAS; debit dihitung dari sub-DAS.	Check the catchment boundary and sub-basin files; discharge is computed from the sub-basins.	请检查流域边界和子流域文件；流量按子流域计算。	流域境界とサブ流域のファイルを確認してください。流量はサブ流域から計算されます。
+Sub-DAS, batas DAS, dan sungai	Sub-basins, catchment boundary and rivers	子流域、流域边界与河流	サブ流域、流域境界、河川
+Tiap data punya kolom impor sendiri di #. Isi Sub-DAS atau Batas DAS, lalu Sungai. Debit dan CN dihitung dari sub-DAS; batas DAS dipakai untuk peta, pemotongan DEM, dan pemeriksaan luas. Berkas gabungan tetap bisa diimpor di kolom Sub-DAS.	Each dataset has its own import field in #. Fill in Sub-basins or Catchment boundary, then Rivers. Discharge and CN are computed from the sub-basins; the catchment boundary is used for maps, DEM clipping and the area check. Combined files can still be imported under Sub-basins.	每类数据在 # 中都有各自的导入栏。填写子流域或流域边界，然后填写河流。流量和 CN 按子流域计算；流域边界用于地图、DEM 裁剪和面积检查。合并文件仍可在“子流域”栏导入。	各データには # に専用の読み込み欄があります。サブ流域または流域境界、続いて河川を入力します。流量と CN はサブ流域から計算し、流域境界は地図、DEM の切り出し、面積の確認に使います。結合ファイルは引き続き「サブ流域」欄で読み込めます。

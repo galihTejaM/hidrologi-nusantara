@@ -15,6 +15,8 @@
 'Kemajuan pembuatan Excel':['Excel creation progress','Excel 生成进度','Excel 作成の進み具合'],
 'Ikon proses, tahap, dan persentase tampil selama Excel dibuat.':['A process icon, stage, and percentage show while the Excel file is built.','生成 Excel 时显示进度图标、阶段和百分比。','Excel の作成中に、処理アイコン、段階、割合を表示します。'],
 'PMP, ARF, IDF, dan Rasional di Excel':['PMP, ARF, IDF, and Rational method in Excel','Excel 新增 PMP、ARF、IDF 和推理公式法','Excel に PMP、ARF、IDF、合理式を追加'],
+'Impor sub-DAS, batas DAS, dan sungai terpisah':['Separate imports for sub-basins, boundary and rivers','子流域、流域边界、河流分开导入','サブ流域・流域境界・河川を個別に読み込み'],
+'Tiga kolom impor yang tidak saling menimpa, dengan peringatan bila luasnya tidak cocok (tab 1).':['Three import fields that do not overwrite each other, with a warning if the areas do not match (tab 1).','三个互不覆盖的导入栏，面积不符时会提示（第 1 页）。','互いに上書きしない 3 つの読み込み欄。面積が合わない場合は警告します（タブ 1）。'],
 'Waduk, kalibrasi, dan pembanding banjir di Excel':['Reservoir, calibration and flood comparisons in Excel','Excel 中的水库、率定与洪水对比','貯水池・キャリブレーション・洪水比較を Excel に'],
 'Penelusuran waduk, banjir desain, kalibrasi, Gama I, Creager, dan Green-Ampt kini berupa rumus; angka hasil iterasi disertai kode VB.':['Reservoir routing, design flood, calibration, Gama I, Creager and Green-Ampt are now formulas; values found by iteration come with VB code.','水库调洪、设计洪水、率定、Gama I、Creager 和 Green-Ampt 现均为公式；迭代得到的数值附有 VB 代码。','貯水池追跡、設計洪水、キャリブレーション、Gama I、Creager、Green-Ampt が数式になりました。反復計算の値には VB コードが付きます。'],
 'Sub-DAS impor tidak terganti tanpa sengaja':['Imported sub-basins are not replaced by accident','导入的子流域不会被误替换','インポートしたサブ流域が誤って置き換わらない'],

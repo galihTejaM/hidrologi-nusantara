@@ -115,7 +115,7 @@ async function plDasar(halus){const P=PG.pl,bb=PG.plBB,G=PG.plG,im=document.getE
  const pasang=(url,o)=>{const e=document.getElementById('pldasar');if(!e||n!==PLD.n)return;if(url){e.setAttribute('href',url);e.setAttribute('display','inline')}else{e.removeAttribute('href');e.setAttribute('display','none')}PG.plBase=o;const s=document.getElementById('plstat');if(s&&JSON.stringify(lama||0)!==JSON.stringify(o||0))s.innerHTML=hurufAman(plStatic(PG.plC,G));plDyn()};
  if(jenis==='polos'){plKet('');pasang('',null);return}
  plKet('Memuat peta dasar…');const w=halus||innerWidth>=700?1600:1000,h=Math.round(w*G.fh/G.fw);
- try{const r=await HidroPetaDasar.susun({bb,w,h,jenis,luar:PG.luar,cincin:PG.polys.flatMap(p=>p.rings),kunci:PG.polys.map(p=>p.name+p.rings.map(q=>q.length)).join()});if(n!==PLD.n)return;plKet('');pasang(r.url,{jenis,zmn:r.zmn,zmx:r.zmx,a:r.a})}
+ try{const r=await HidroPetaDasar.susun({bb,w,h,jenis,luar:PG.luar,cincin:HidroBatas.poligon().flatMap(p=>p.rings),kunci:HidroBatas.poligon().map(p=>p.name+p.rings.map(q=>q.length)).join()});if(n!==PLD.n)return;plKet('');pasang(r.url,{jenis,zmn:r.zmn,zmx:r.zmx,a:r.a})}
  catch(_){if(n!==PLD.n)return;plKet('Peta dasar tidak dapat dimuat. Periksa sambungan internet; peta tetap bisa diunduh tanpa peta dasar.');pasang('',null)}}
 function plMinta(ms=500){clearTimeout(PLD.t);PLD.t=setTimeout(()=>{const e=document.getElementById('plsvg');if(e&&e.getClientRects().length)PLD.p=plDasar()},ms)}
 // dipanggil sebelum lembar diubah menjadi gambar; paling lama 15 detik, setelah itu peta dipakai tanpa peta dasar

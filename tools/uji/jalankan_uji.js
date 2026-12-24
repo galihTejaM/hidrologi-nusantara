@@ -48,6 +48,7 @@ const PAGAR=[
  'uji_peta_cetak',         // tab 10: bayangan relief vs acuan, legenda dan nama tidak bertumpuk, peta dasar, unduhan, simpan-pulihkan
  'uji_nama_subdas',        // nama sub-DAS dari KML (name, atribut QGIS, tabel ArcGIS) tetap dipakai saat dibagi otomatis; peringatan sebelum diganti; 4 bahasa
  'uji_ganti_nama_subdas',  // SD-n diganti nama sub-DAS impor menurut letaknya: hanya nama berubah, Qp dan isian tetap, Excel, simpan-pulihkan, 4 bahasa
+ 'uji_impor_terpisah',     // impor sub-DAS, batas DAS, sungai terpisah: tidak saling menimpa, Qp tetap, simpan-pulihkan, berkas gabungan lama, HP 360 px, 4 bahasa
  'uji_excel_grafik',       // Excel berumus: lembar Datum pertama, tautan daftar isi, grafik asli berisi acuan sel dan tidak menutupi tabel, PMF, tanpa hujan harian
  'uji_excel_hitung',       // penghitung rumus Excel vs SciPy, uji sebelum terbit untuk enam pilihan metode, berkas ditahan bila rumus rusak, 4 bahasa
  'uji_excel_banjir',       // Excel: Gama I, Creager, Green-Ampt, kehilangan hujan, waduk, banjir desain, kalibrasi, Kode VB; isian diubah di Excel = di aplikasi
