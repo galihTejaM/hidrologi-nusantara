@@ -61,6 +61,7 @@ const PAGAR=[
  'uji_isi_laporan',        // laporan 11.1 dan 11.2: peta tiap tema, kejadian nyata, sembilan skenario, rujukan bagian, pilihan peta tetap
  'uji_kerapian',           // 12 tab: isi tabel di tengah, angka isian utuh, tinggi tombol sama; laptop dan HP 360 px
  'uji_jaga_isian',         // mengisi angka berurutan: kursor pindah, ketikan tersimpan, kotak tidak bergeser walau kartu digambar ulang; laptop dan HP 360 px
+ 'uji_angka_lokal',        // kotak angka: koma desimal dan titik ribuan (ID), sebaliknya di EN/ZH/JA; nilai tersimpan dan hitungan tetap
  'uji_versi_capacitor',    // core, android, cli satu versi dan tidak di bawah versi yang menutup CVE-2026-103922
 ];
 const MIME={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.mjs':'application/javascript; charset=utf-8',
