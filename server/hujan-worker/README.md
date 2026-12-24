@@ -2,6 +2,8 @@
 
 Perantara antara aplikasi dan layanan deret waktu NASA Giovanni, dipakai kartu Banjir kejadian nyata (tab 6).
 
+`GET /medan` meneruskan potongan berkas elevasi Copernicus DEM GLO-30 dan tutupan lahan ESA WorldCover (data terbuka, tanpa kunci) untuk kartu 2D keruntuhan bendungan (tab 10), hanya untuk ubin di Indonesia, dengan kuota `KUOTA_MEDAN`.
+
 Pemasangan lewat `.github/workflows/hujan-worker.yml`. Rahasia GitHub yang diperlukan:
 
 | Nama | Isi |

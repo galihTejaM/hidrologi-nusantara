@@ -76,5 +76,5 @@ function keLeaflet(L,m,jenis,gagal){const pane=(n,z,css)=>{const p=m.getPane(n)|
 // bidang di luar batas DAS: dunia dikurangi semua sub-DAS (aturan ganjil-genap)
 function tirai(L,m,cincin,luar){if(luar==='warna'||!cincin.length)return;const p=m.getPane('hntirai')||m.createPane('hntirai');p.style.zIndex=350;p.style.pointerEvents='none';
  L.polygon([[[-85,-180],[85,-180],[85,180],[-85,180]],...cincin.map(r=>r.map(v=>[v[1],v[0]]))],{pane:'hntirai',stroke:false,fillColor:luar==='putih'?'#fff':'#b4b8be',fillOpacity:luar==='putih'?.85:.72,interactive:false}).addTo(m)}
-window.HidroPetaDasar={JENIS,LUAR,WARNA,susun,bayangan,relief,gambar,tinggi,keLeaflet,tirai};
+window.HidroPetaDasar={JENIS,LUAR,WARNA,susun,kisi,bayangan,relief,gambar,tinggi,keLeaflet,tirai};
 })();
