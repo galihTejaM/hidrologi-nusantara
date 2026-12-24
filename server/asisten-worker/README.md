@@ -11,7 +11,7 @@ Server punya empat penyedia (atur `PENYEDIA` di `wrangler.toml`, tanpa membuat A
 | `gemini` (bawaan) | Gemini Flash (`MODEL_GEMINI`) | Paket gratis Gemini API; batas harian dilihat di Google AI Studio | `GEMINI_API_KEY` |
 | `workers-ai` | Gemma 4 26B di Cloudflare Workers AI | Gratis 10.000 Neuron/hari (kira-kira 300 pertanyaan), direset 07.00 WIB | Tidak perlu |
 | `claude` | Claude Haiku 5.5 (`MODEL`) | Bayar per pemakaian (perlu donatur) | `ANTHROPIC_API_KEY` |
-| `hostlinku` | DeepSeek V4.1 Flash Hyper (`MODEL_HOSTLINKU`) lewat HostLinku, format OpenAI (`HOSTLINKU_BASE_URL`) | Saldo dari reseller | `HOSTLINKU_API_KEY` |
+| `hostlinku` | DeepSeek V4.1 Flash (`MODEL_HOSTLINKU`) lewat HostLinku, format OpenAI (`HOSTLINKU_BASE_URL`) | Saldo dari reseller | `HOSTLINKU_API_KEY` |
 
 `PENYEDIA` boleh berupa urutan berkoma. Bawaan sekarang `hostlinku,gemini,workers-ai`: dicoba dari kiri,
 bila gagal (saldo/kuota habis, kunci salah, macet) pindah ke berikutnya, dan label jawaban menulis

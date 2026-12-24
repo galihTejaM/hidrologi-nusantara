@@ -102,14 +102,14 @@ aiMode = "ok"; geminiMode = "ok";
 
 console.log("HostLinku (format OpenAI)");
 const envHL = (lain = {}) => env({ PENYEDIA: "hostlinku,gemini,workers-ai", HOSTLINKU_BASE_URL: "https://api.hostlinku.com/v1/",
-  MODEL_HOSTLINKU: "deepseek-v4-1-flash-hyper", HOSTLINKU_API_KEY: "KUNCI-HL", KUOTA_HARIAN: "99", ...lain });
+  MODEL_HOSTLINKU: "deepseek-v4-1-flash", HOSTLINKU_API_KEY: "KUNCI-HL", KUOTA_HARIAN: "99", ...lain });
 kv.clear();
 r = await tanya(envHL(), ok);
 cek("HostLinku menjawab", r.status === 200 && r.data.jawaban === "Jawaban DeepSeek", JSON.stringify(r));
 cek("alamat /v1/chat/completions", hlUrl === "https://api.hostlinku.com/v1/chat/completions", hlUrl);
-cek("model dari variabel", hlBody.model === "deepseek-v4-1-flash-hyper");
+cek("model dari variabel", hlBody.model === "deepseek-v4-1-flash");
 cek("pesan sistem + pertanyaan", hlBody.messages[0].role === "system" && /Jawab dalam Bahasa Indonesia/.test(hlBody.messages[0].content) && hlBody.messages.at(-1).content === "Apa itu CN?");
-cek("label menyebut penyedia", r.data.model === "DeepSeek V4.1 Flash Hyper · HostLinku", r.data.model);
+cek("label menyebut penyedia", r.data.model === "DeepSeek V4.1 Flash · HostLinku", r.data.model);
 hlBody = null;
 r = await tanya(envHL({ HOSTLINKU_API_KEY: "" }), ok);
 cek("kunci HostLinku kosong -> Gemini tanpa label cadangan", r.data.jawaban === "Jawaban Gemini" && r.data.model === "Gemini 3.8 Flash" && hlBody === null, JSON.stringify(r));
