@@ -29,5 +29,11 @@ const VARIAN=[['Snyder, Log Pearson III, aliran dasar surut',{hssp:'N',iM:'lp3',
   cek('tanpa galat halaman',!pg.err.length,pg.err);await pg.context().close()})();
  const lain=VARIAN.map(async([nm,o,x,min])=>{const pg=await buka();const r=await pg.evaluate(async([o,x])=>{await isian(o,x);const{uji}=await HidroExcel.siapkan(),k=uji.kel.find(x=>x.nama==='Skenario 48 dan 72 jam');return{l:uji.lolos,n:k&&k.n,m:k&&k.maks,b:k&&k.buruk.slice(0,3).map(b=>[b.nama,b.e,b.v]),g:uji.galat.slice(0,3)}},[o,x]);
   cek(`${nm}: lolos, ${r.n} angka, selisih terbesar ${Number(r.m).toExponential(1)}`,r.l&&r.n>=min&&r.m<1e-6&&!pg.err.length,[r,pg.err]);await pg.context().close()});
- await Promise.all([utama,...lain].map(p=>p.catch(e=>cek('uji berjalan sampai selesai',false,e.message))));
+ // pola PSA 48 dan 72 jam (kartu 5.1): lembar hujan dan konvolusi memuat semua jam; mengganti CN di Excel dan di aplikasi memberi debit yang sama
+ const panjang=[['psa48',48],['psa72',72]].map(async([hy,nJ])=>{const pg=await buka();const r=await pg.evaluate(async([hy,nJ])=>{await isian({iHy:hy});const{wb,uji}=await HidroExcel.siapkan(),h=wb.getWorksheet('Hujan jam-jaman'),k=wb.getWorksheet('Konv SCS'),R=x=>wb.getWorksheet('Ringkasan').getCell(x).result,z=16+nJ;
+   const o={l:uji.lolos,m:Math.max(...uji.kel.map(x=>x.maks)),g:uji.galat.slice(0,3),jam:[h.getCell('A'+z).value,h.getCell('A'+(z+1)).value],P:h.getCell('H'+z).result/LAST.ord.reduce((a,b)=>a+b,0)-1,i:k.getRow(5).getCell(2+nJ).value,n:LAST.ord.length,beda:[],q0:LAST.lump.mS};
+   const[lb,sl]=wb.definedNames.getRanges('CN_II').ranges[0].split('!');wb.getWorksheet(lb.replace(/'/g,'')).getCell(sl.replace(/\$/g,'')).value=85;await HidroExcelHitung.hitung(wb);await isian({iCN:85});o.q1=LAST.lump.mS;o.beda=Math.abs(wb.getWorksheet('Hidrograf').getCell('H6').result/LAST.lump.mS-1);return o},[hy,nJ]);
+  cek(`pola ${nJ} jam: lolos uji, ${r.n} jam hujan lengkap di lembar hujan dan konvolusi`,r.l&&r.m<1e-5&&!r.g.length&&r.n===nJ&&r.jam[0]===nJ&&r.jam[1]==null&&Math.abs(r.P)<1e-9&&r.i==='i = '+nJ&&!pg.err.length,[r,pg.err]);
+  cek(`pola ${nJ} jam: CN diganti di Excel, debit DAS utuh sama dengan aplikasi (${Number(r.q0).toFixed(1)} menjadi ${Number(r.q1).toFixed(1)} m³/s)`,r.beda<1e-6&&Math.abs(r.q1/r.q0-1)>.01,r);await pg.context().close()});
+ await Promise.all([utama,...lain,...panjang].map(p=>p.catch(e=>cek('uji berjalan sampai selesai',false,e.message))));
  console.log(`${ok} lulus, ${gagal} gagal`);await br.close();process.exit(gagal?1:0)})();
