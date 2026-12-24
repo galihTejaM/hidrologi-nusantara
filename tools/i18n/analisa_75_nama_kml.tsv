@@ -1,0 +1,17 @@
+Nama sekarang	Current name	当前名称	現在の名称
+Nama baru	New name	新名称	新しい名称
+Letak cocok (%)	Location match (%)	位置匹配 (%)	位置の一致 (%)
+Hanya nama yang diganti. Batas, luas, CN, dan debit tetap.	Only the names change. Boundaries, areas, CN, and discharge stay the same.	仅更改名称。边界、面积、CN 和流量保持不变。	名称のみ変更します。境界、面積、CN、流量は変わりません。
+Akhiran -2, -3 berarti beberapa bagian berada di sub-DAS impor yang sama.	The suffixes -2, -3 mean several parts lie in the same imported sub-basin.	后缀 -2、-3 表示多个部分位于同一导入子流域内。	末尾の -2、-3 は、複数の部分が同じインポート済みサブ流域内にあることを示します。
+Pakai nama ini	Use these names	使用这些名称	この名称を使う
+Samakan dengan sub-DAS Way Apu	Match the Way Apu sub-basins	与 Way Apu 子流域一致	Way Apu のサブ流域に合わせる
+Ambil nama dari KML/KMZ	Take names from KML/KMZ	从 KML/KMZ 获取名称	KML/KMZ から名称を取得
+Kembalikan nama semula	Restore original names	恢复原名称	元の名称に戻す
+Nama sub-DAS	Sub-basin names	子流域名称	サブ流域の名称
+SD-1, SD-2, … adalah nama dari pembagian otomatis.	SD-1, SD-2, … are names from the automatic division.	SD-1、SD-2……是自动划分生成的名称。	SD-1、SD-2……は自動分割で付けられた名称です。
+Nama sub-DAS sudah sama.	The sub-basin names already match.	子流域名称已一致。	サブ流域の名称はすでに一致しています。
+Letak sub-DAS di berkas ini tidak cocok dengan sub-DAS pekerjaan.	The sub-basins in this file do not match the location of the project sub-basins.	此文件中的子流域位置与项目子流域不匹配。	このファイルのサブ流域の位置は、プロジェクトのサブ流域と一致しません。
+Berkas tidak dapat dibaca.	The file could not be read.	无法读取该文件。	ファイルを読み込めません。
+Tidak ada poligon sub-DAS di berkas ini.	There are no sub-basin polygons in this file.	此文件中没有子流域多边形。	このファイルにサブ流域のポリゴンがありません。
+Nama sub-DAS dikembalikan.	The sub-basin names were restored.	子流域名称已恢复。	サブ流域の名称を元に戻しました。
+Nama sub-DAS sudah diganti.	The sub-basin names were changed.	子流域名称已更改。	サブ流域の名称を変更しました。

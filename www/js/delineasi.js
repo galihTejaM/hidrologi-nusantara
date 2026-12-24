@@ -117,8 +117,10 @@ const impor=()=>{const P=(PG.polys||[]).filter(p=>p.rings&&p.rings.length&&!/^SD
 // Nama yang sama untuk beberapa bagian: bagian terluas memakai nama aslinya, sisanya diberi akhiran -2, -3, …
 function namai(P,G){const lama=impor();if(!lama.length)return 0;const {nx,ny}=G,dx=(G.e-G.w)/nx,dy=(G.n-G.s)/ny,ke=new Map(P.subs.map((s,i)=>[s.l,i])),jarak=P.subs.map(s=>Math.max(1,Math.floor(s.n/300))),k=P.subs.map(()=>0),kena=P.subs.map(()=>lama.map(()=>0));
  for(let i=0;i<nx*ny;i++){const s=ke.get(P.lab[i]);if(s===undefined||k[s]++%jarak[s])continue;const r=(i/nx)|0,x=G.w+(i-r*nx+.5)*dx,y=G.n-(r+.5)*dy,j=lama.findIndex(p=>p.rings.some(q=>pip(x,y,q)));if(j>=0)kena[s][j]++}
- const pasang=P.subs.map((s,i)=>{const m=Math.max(...kena[i]);return{s,j:m>0?kena[i].indexOf(m):-1,n:m*jarak[i]}}).filter(q=>q.j>=0).sort((a,b)=>b.n-a.n),pakai=new Set(lama.map(p=>p.name)),sudah=new Set();
- pasang.forEach(q=>{const a=lama[q.j].name;let nm=a;if(sudah.has(a)){let u=2;while(pakai.has(nm=a+'-'+u))u++;pakai.add(nm)}sudah.add(a);q.s.nama=nm});return pasang.length}
+ const pasang=P.subs.map((s,i)=>{const m=Math.max(...kena[i]);return{s,j:m>0?kena[i].indexOf(m):-1,n:m*jarak[i]}}).filter(q=>q.j>=0).map(q=>({s:q.s,a:lama[q.j].name,n:q.n}));
+ beri(pasang,new Set(lama.map(p=>p.name)),(s,nm)=>s.nama=nm);return pasang.length}
+// daftar [{s, a: nama impor, n: luas tumpang tindih}], pakai = nama yang sudah terpakai, isi(s, nama)
+function beri(daftar,pakai,isi){const sudah=new Set();daftar.sort((a,b)=>b.n-a.n).forEach(({s,a})=>{let nm=a;if(sudah.has(a)){let u=2;while(pakai.has(nm=a+'-'+u))u++;pakai.add(nm)}sudah.add(a);isi(s,nm)})}
 function kmlBagi(P,rivers){const X=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),co=r=>r.map(v=>v[0]+','+v[1]+(v.length>2&&isFinite(v[2])?','+v[2]:'')).join(' ');
  return `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${X((PG.pl&&PG.pl.das)||'Sub-DAS otomatis')}</name>\n`+
   P.subs.map(s=>`<Placemark><name>${X(s.nama)}</name><Polygon><outerBoundaryIs><LinearRing><coordinates>${co(s.ring.concat([s.ring[0]]))}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`).join('\n')+'\n'+
@@ -246,6 +248,6 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  else if(k==='peta'){DL.pick=!DL.pick;pasang();if(DL.pick){const m=$('lfmap'),n=$('lfnote');if(n)n.textContent='Ketuk lokasi outlet di peta ini.';if(m)m.scrollIntoView({block:'center',behavior:'smooth'})}}});
 let TJ=0;const nanti=()=>{clearTimeout(TJ);TJ=setTimeout(()=>{try{if(!$('delbox'))pasang()}catch(er){console.warn('delineasi',er)}},80)};
 const p6=$('p6');if(p6)new MutationObserver(()=>{if(!$('delbox'))nanti()}).observe(p6,{childList:true,subtree:false});
-window.HidroDelineasi={deliniasi,batas,pecah,namai,bagi,kmlBagi,mutu,gridWeb,gridDem,buat,pakai,balik,kml,asc,pasang,state:DL};
+window.HidroDelineasi={deliniasi,batas,pecah,namai,beri,bagi,kmlBagi,mutu,gridWeb,gridDem,buat,pakai,balik,kml,asc,pasang,state:DL};
 nanti();
 })();

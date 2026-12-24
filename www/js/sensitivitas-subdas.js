@@ -128,7 +128,8 @@ function muskingum(I,K,X,dt){if(!(K>0))return I.slice();const n=Math.max(1,Math.
  for(let s=0,N=q.length;s<n;s++){let a=q[0],b=a;for(let t=1;t<N;t++){const c=q[t],v=c0*c+c1*a+c2*b;b=v<=0?0:v;a=c;q[t]=b}}return q}
 // baris sub-DAS (dipakai tabel 6.x, hidrograf desain tab 5, HEC-HMS). Dibuat ulang bila batas/sungai/DEM/outlet berubah.
 // CN baris yang belum diubah pengguna selalu mengikuti CN sub-DAS terbaru dari analisis tutupan lahan.
-function sbRows(){const sig=PG.polys.map(p=>p.name+p.on).join('|')+'#'+(PG.rivers?PG.rivers.length:0)+(PG.dem?'d':'')+(PG.outlet||'');if(!SB.rows||SB.sig!==sig){SB.rows=sbDefault();SB.sig=sig}
+const sbSig=()=>PG.polys.map(p=>p.name+p.on).join('|')+'#'+(PG.rivers?PG.rivers.length:0)+(PG.dem?'d':'')+(PG.outlet||'');
+function sbRows(){const sig=sbSig();if(!SB.rows||SB.sig!==sig){SB.rows=sbDefault();SB.sig=sig}
  const c0=+(($('#iCN')||{}).value),pulih=HidroCnSub.pulih();SB.rows.forEach((r,i)=>{if(r.cnDas){r.CN=r.cnSub;r.cnDas=false}const v=sbCnOf(r.nm),w=v!=null?v:c0,ot=isFinite(w)&&w>0?+w.toFixed(1):NaN,m=HidroCnSub.muat[i];r.cnSrc=v!=null?'peta':'DAS';
   if(pulih&&m&&!r.cnEd){r.cnEd=true;r.cnLama=m==='l'}if(r.cnEd&&r.cnLama&&r.CN===ot)r.cnEd=r.cnLama=false;if(!r.cnEd&&ot>0)r.CN=ot;
   if(HidroCnSub.pakai()==='das'&&c0>0){r.cnSub=r.CN;r.cnDas=true;r.CN=+c0.toFixed(1);r.cnSrc='DAS'}});HidroCnSub.catat();sbIkutDas();return SB.rows}
