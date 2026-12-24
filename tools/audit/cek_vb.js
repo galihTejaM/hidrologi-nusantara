@@ -1,0 +1,23 @@
+// Kode VBA di lembar "Kode VB" (www/js/excel-vb.js) dijalankan di LibreOffice Basic, lalu hasilnya dibandingkan dengan fungsi yang sama di aplikasi.
+// k GEV dan parameter Clark harus sama; batas SNHT dan selang bootstrap acak, jadi dibandingkan dengan toleransi simulasi.
+const fs=require('fs'),os=require('os'),path=require('path'),{execFileSync,spawnSync}=require('child_process');
+const {chromium,pencatat,buka}=require('./bantu'),{cek,selesai}=pencatat(),V=require('../../www/js/excel-vb.js');
+const CS=[-.5,.3,.9,1.1396,1.8,3.2],CK=[[446.25,5.3,.6],[12,1.1,.7]],DT=[67.6,124,162.5,149.1,111.9,61.1,70,95,101,88];
+const xml=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+(async()=>{if(spawnSync('soffice',['--version']).status!==0){cek('LibreOffice (soffice) terpasang untuk menjalankan kode VBA',false);process.exit(selesai())}
+ const dir=fs.mkdtempSync(path.join(os.tmpdir(),'vb-')),prof=path.join(dir,'profil'),out=path.join(dir,'hasil.txt'),ENV=`-env:UserInstallation=file://${prof}`;
+ const uji=['Sub Uji','Dim f As Integer','f = FreeFile',`Open "${out}" For Output As #f`,...CS.map(x=>`Print #f, "gev " & KGEV_MOMEN(${x})`),...CK.map(a=>`Print #f, "clark " & CLARK_PARAMETER(${a},1) & " " & CLARK_PARAMETER(${a},2) & " " & HSS_CLARK(${a[0]}, CLARK_PARAMETER(${a},1), CLARK_PARAMETER(${a},2), 6)`),
+  'Print #f, "snht " & SNHT_KRITIS(27, 2000)',`Print #f, "selang " & SELANG_GUMBEL(Array(${DT}), 100, 0.05, 1000) & " " & SELANG_GUMBEL(Array(${DT}), 100, 0.95, 1000)`,'Close #f','End Sub'].join('\n');
+ // profil LibreOffice dibuat dulu oleh satu konversi kecil, lalu modul makro ditaruh di pustaka Standard
+ fs.writeFileSync(path.join(dir,'a.txt'),'1');execFileSync('soffice',['--headless',ENV,'--convert-to','csv','--outdir',dir,path.join(dir,'a.txt')],{stdio:'ignore',timeout:90000});
+ const B=path.join(prof,'user/basic/Standard'),dtd=(a,b)=>`<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE ${a} PUBLIC "-//OpenOffice.org//DTD OfficeDocument 1.0//EN" "${b}.dtd">\n`;fs.mkdirSync(B,{recursive:true});
+ fs.writeFileSync(path.join(B,'Uji.xba'),dtd('script:module','module')+`<script:module xmlns:script="http://openoffice.org/2000/script" script:name="Uji" script:language="StarBasic">${xml('Option VBASupport 1\n'+V.KODE.map(k=>k[5]).join('\n\n')+'\n\n'+uji)}</script:module>`);
+ fs.writeFileSync(path.join(B,'script.xlb'),dtd('library:library','library')+'<library:library xmlns:library="http://openoffice.org/2000/library" library:name="Standard" library:readonly="false" library:passwordprotected="false">\n <library:element library:name="Uji"/>\n</library:library>');
+ fs.writeFileSync(path.join(prof,'user/basic/script.xlc'),dtd('library:libraries','libraries')+'<library:libraries xmlns:library="http://openoffice.org/2000/library" xmlns:xlink="http://www.w3.org/1999/xlink">\n <library:library library:name="Standard" xlink:href="$(USER)/basic/Standard/script.xlb/" xlink:type="simple" library:link="false"/>\n</library:libraries>');
+ spawnSync('soffice',['--headless',ENV,'macro:///Standard.Uji.Uji'],{stdio:'ignore',timeout:90000});
+ const H={};(fs.existsSync(out)?fs.readFileSync(out,'utf8'):'').trim().split('\n').forEach(b=>{const[k,...v]=b.trim().split(/\s+/);(H[k]=H[k]||[]).push(v.map(Number))});cek('kode VBA jalan sampai selesai',H.gev&&H.gev.length===CS.length&&H.clark&&H.snht&&H.selang,H);
+ const br=await chromium.launch(),{pg,galat}=await buka(br),A=await pg.evaluate(([CS,CK])=>({gev:CS.map(x=>gevMaxP(100,30,x).k),clark:CK.map(([A,t,c])=>{const f=snyHms(A,t,c);return[f.Tc,f.R,f.u[6]||0]}),snht:HidroSajian.snhtKrit(27)}),[CS,CK]);await br.close();
+ const dekat=(a,b,t)=>Math.abs(a-b)<=t*Math.max(1e-6,Math.abs(b));if(H.gev&&H.clark&&H.snht&&H.selang){
+  cek('k GEV sama dengan aplikasi untuk enam nilai Cs',CS.every((_,i)=>Math.abs(H.gev[i][0]-A.gev[i])<1e-9),[H.gev,A.gev]);cek('Tc, R, dan ordinat Clark sama dengan aplikasi',CK.every((_,i)=>A.clark[i].every((v,j)=>dekat(H.clark[i][j],v,1e-6))),[H.clark,A.clark]);
+  cek(`T0 kritis SNHT ${H.snht[0][0].toFixed(2)} mendekati aplikasi ${A.snht.toFixed(2)} (acak, batas 10%)`,dekat(H.snht[0][0],A.snht,.1));const n=DT.length,m=DT.reduce((a,b)=>a+b)/n,al=Math.sqrt(DT.reduce((a,b)=>a+(b-m)**2,0)/(n-1))*Math.sqrt(6)/Math.PI,q=m-.5772*al-al*Math.log(-Math.log(.99)),[lo,hi]=H.selang[0];cek('selang kepercayaan mengapit hujan rencana T 100 cara Gumbel',lo<q&&q<hi,[lo,q,hi])}
+ cek('tidak ada galat halaman',!galat.length,galat);fs.rmSync(dir,{recursive:true,force:true});process.exit(selesai())})().catch(e=>{console.log('  ✗ '+e.message.slice(0,300));process.exit(1)});

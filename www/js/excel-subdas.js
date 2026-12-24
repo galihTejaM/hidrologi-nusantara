@@ -144,6 +144,7 @@ function isi(c,D){const M=D.sd;if(!M)return null;const{wb,set,head,title,sec,col
   M.rows.forEach((r,i)=>{const z=8+i,a=`${k1(i)}$${q0}:${k1(i)}$${q0+NT-1}`,b=`${k2(i)}$${q0}:${k2(i)}$${q0+NT-1}`;set(wr,'A'+z,r.nm,{b:1,bold:1});set(wr,'B'+z,'='+q('B',i),{b:1,nf:'0.00'});set(wr,'C'+z,`=MAX(${a})`,{ok:1,nf:'0.00'});set(wr,'D'+z,`=MATCH(C${z},${a},0)-1`,{b:1,nf:'0'});set(wr,'E'+z,`=MAX(${b})`,{ok:1,nf:'0.00'});set(wr,'F'+z,`=MATCH(E${z},${b},0)-1`,{b:1,nf:'0'});set(wr,'G'+z,`=IF(C${z}>0,1-E${z}/C${z},0)`,{b:1,nf:'0.0%'});
    uji('Debit puncak',`Qp outlet ${r.nm}`,wr,'C'+z,M.det[hu][i][0]);uji('Debit puncak',`Qp di titik tinjau ${r.nm}`,wr,'E'+z,M.det[hu][i][1])});
   graf(wr,0,8+n+1,Math.max(700,n*52),440,'Debit puncak tiap sub-DAS',{jenis:'batang',sbX:'A7',sbY:'H7',nfY:'#,##0',seri:[['C7',`A8:A${7+n}`,`C8:C${7+n}`,W4[0]],['E7',`A8:A${7+n}`,`E8:E${7+n}`,W4[1]]]});set(wr,'H7','Debit puncak (m³/s)',{mu:1})}
- return{Qp:h=>`=INDEX(Banjir_Qp,MATCH(T_desain,Banjir_T,0),${h+1})`,jam:h=>`=INDEX(Banjir_jam,MATCH(T_desain,Banjir_T,0),${h+1})`}}
+ // letak tabel untuk lembar lain (excel-banjir.js, excel-waduk.js)
+ return{M,W,n,nT,nh,NT,t0,b0,L0,kq,q,ek,E0,hidup,Qp:h=>`=INDEX(Banjir_Qp,MATCH(T_desain,Banjir_T,0),${h+1})`,jam:h=>`=INDEX(Banjir_jam,MATCH(T_desain,Banjir_T,0),${h+1})`}}
 const api={data,isi};root.HidroExcelSubdas=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

@@ -30,6 +30,7 @@ const TINGKAT={
  {n:'uji_mesin (HEC-HMS 4.14 asli)',p:'hec-hms/uji_mesin.js',k:'Angka dan rumus',parah:'Kritis',perlu:'hms'},
  ...uji('Angka dan rumus','Kritis',['uji_p1','uji_p2','uji_p3','uji_p4','uji_p5','uji_p6','uji_p7','uji_p8','uji_paket_a','uji_r100r2','uji_batas_ekor','uji_cn_otomatis','uji_batas_das']),
  {n:'cek_excel',p:'audit/cek_excel.js',k:'Ekspor dan laporan',parah:'Tinggi',perlu:'soffice'},
+ {n:'cek_vb',p:'audit/cek_vb.js',k:'Ekspor dan laporan',parah:'Tinggi',perlu:'soffice'},
  ...uji('Ekspor dan laporan','Tinggi',['uji_pratinjau','uji_sajian','uji_alat_grafik']),
  ...uji('Tampilan','Sedang',['uji_diagram_alur','uji_fitur_setelan','uji_kartu_impor','uji_peta_distribusi','uji_peta_das','uji_globe','uji_u5_u8','uji_saran_tab4','uji_pemandu','uji_ai_melayang','uji_asisten','uji_asisten_hemat']),
  ...uji('Tampilan','Sedang',['uji_batas_subdas_peta'],{buruk:/✗/}),

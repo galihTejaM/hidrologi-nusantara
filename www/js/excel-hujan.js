@@ -32,12 +32,17 @@ function data(L){/* global R,GPMALL,GSALL,PG,PGM,AW,YR,BC,ARF,ARRK,IDF,IDFT,RS,p
  o.hom=coba(()=>{const x=R.am,n=x.length,J=root.HidroSajian;if(n<10||!J)return null;return{P:J.pettitt(x),S:J.snhtT(x),kr:J.snhtKrit(n)}});
  return o}
 
-// ---------- lembar ----------
-// c = alat bantu dari build() di excel-analisa.js
-function isi(c,D){const H=D.hj;if(!H)return;const{wb,set,head,title,sec,col,NM,graf,uji,ft,W4}=c,bulat=v=>typeof v==='number'&&isFinite(v)?v:null;
+// ---------- alat bantu bersama (juga dipakai excel-banjir.js dan excel-waduk.js) ----------
+function alat({set,NM,ft}){
  const lebar=(ws,L)=>L.forEach(([a,b,w])=>{for(let i=a;i<=b;i++)ws.getColumn(i+1).width=w});
  // baris parameter: A keterangan, B nilai, C rumus atau catatan
  const par=(ws,z,nm,ket,f,nf,o={})=>{const F=typeof f==='string'&&f.startsWith('=');set(ws,'A'+z,ket,{b:1});set(ws,'B'+z,f,Object.assign({nf:nf||'0.000'},F?(o.ok?{ok:1}:{b:1}):o.ap?{ap:1}:{in:1}));set(ws,'C'+z,F?ft('B'+z):o.cat||'',{mu:1});if(nm)NM(ws,'B'+z,nm);if(o.list)ws.getCell('B'+z).dataValidation={type:'list',allowBlank:false,formulae:[o.list]}};
+ return{lebar,par}}
+
+// ---------- lembar ----------
+// c = alat bantu dari build() di excel-analisa.js
+function isi(c,D){const H=D.hj;if(!H)return;const{wb,set,head,title,sec,col,NM,graf,uji,ft,vb,W4}=c,bulat=v=>typeof v==='number'&&isFinite(v)?v:null;
+ const{lebar,par}=alat(c);
  const RT=z=>`INDEX(Frek_tabel,MATCH(${z},Frek_T,0),MATCH(Metode_hujan,Frek_judul,0))`,nmT=t=>'T = '+t+' tahun';
 
  // --- Hujan wilayah ---
@@ -70,7 +75,7 @@ function isi(c,D){const H=D.hj;if(!H)return;const{wb,set,head,title,sec,col,NM,g
   p('Pettitt_p','p ≈ 2·exp(−6K²/(n³ + n²))','=MIN(1,2*EXP(0-6*Pettitt_K^2/(n_data^3+n_data^2)))','0.0000',{ok:1});const rata=t=>{set(ws,'A'+z,'Rata-rata sebelum (mm)',{b:1});set(ws,'B'+z,`=SUMPRODUCT(($E$${z0}:$E$${z1}<=${t})*$G$${z0}:$G$${z1})/${t}`,{b:1,nf:'0.0'});set(ws,'C'+z,ft('B'+z),{mu:1});z++;set(ws,'A'+z,'Rata-rata sesudah (mm)',{b:1});set(ws,'B'+z,`=SUMPRODUCT(($E$${z0}:$E$${z1}>${t})*$G$${z0}:$G$${z1})/(n_data-${t})`,{b:1,nf:'0.0'});set(ws,'C'+z,ft('B'+z),{mu:1});z++};rata('Pettitt_t');
   p('','Kesimpulan Pettitt','=IF(Pettitt_p>0.05,"Homogen","Ada perubahan")','@',{ok:1});z++;
   sec(ws,z++,'SNHT (Alexandersson, 1986)',3);p('SNHT_T0','T0 = maks Tk; Tk = k·z̄₁² + (n − k)·z̄₂²',`=MAX(${M})`,'0.00',{ok:1});p('SNHT_k','Data terakhir sebelum perubahan (urutan ke-)',`=MATCH(SNHT_T0,${M},0)`,'0');p('','Tahun terakhir sebelum perubahan',`=INDEX($F$${z0}:$F$${z1},SNHT_k)`,'0');
-  p('SNHT_kr','T0 kritis 5%',H.hom.kr,'0.00',{ap:1,cat:'Dari aplikasi: 2.000 deret normal acak sepanjang data ini'});rata('SNHT_k');p('','Kesimpulan SNHT','=IF(SNHT_T0<=SNHT_kr,"Homogen","Ada perubahan")','@',{ok:1});
+  p('SNHT_kr','T0 kritis 5%',H.hom.kr,'0.00',{ap:1});vb(ws,'C'+(z-1),'snht');rata('SNHT_k');p('','Kesimpulan SNHT','=IF(SNHT_T0<=SNHT_kr,"Homogen","Ada perubahan")','@',{ok:1});
   [['K Pettitt',5,H.hom.P.K],['Letak perubahan Pettitt',6,H.hom.P.k],['p Pettitt',8,H.hom.P.p],['T0 SNHT',14,H.hom.S.T],['Letak perubahan SNHT',15,H.hom.S.k]].forEach(([k,b,v])=>uji('Uji homogenitas',k,ws,'B'+b,v));
   graf(ws,0,z+2,640,300,'Pettitt: Ut tiap tahun',{jenis:'batang',sbX:'F4',sbY:'I4',nfY:'0',seri:[['I4',`F${z0}:F${z1}`,`I${z0}:I${z1}`,W4[0]]]});graf(ws,0,z+20,640,300,'SNHT: Tk tiap tahun',{jenis:'batang',sbX:'F4',sbY:'M4',nfY:'0.0',seri:[['M4',`F${z0}:F${z1-1}`,`M${z0}:M${z1-1}`,W4[2]]]})}
 
@@ -152,6 +157,6 @@ function isi(c,D){const H=D.hj;if(!H)return;const{wb,set,head,title,sec,col,NM,g
    if(D.sd)for(let h=0;h<4;h++)set(ws,col(6+h)+z,`=INDEX(Banjir_Qp,MATCH($A${z},Banjir_T,0),${h+1})`,{b:1,nf:'#,##0.0'});
    uji('IDF dan Rasional','Intensitas pada tc, '+nmT(r.T),ws,'D'+z,r.I);uji('IDF dan Rasional','Q Rasional, '+nmT(r.T),ws,'F'+z,r.Q)});
   set(ws,'A'+(z1+2),'Debit puncak (m³/s)',{mu:1});const X=`A${z0}:A${z1}`;graf(ws,0,z1+4,680,340,'Q Rasional terhadap empat HSS',{jenis:'garis',log:1,minX:1,sbX:'A12',sbY:'A'+(z1+2),nfY:'#,##0',seri:[['F12',X,`F${z0}:F${z1}`,'14213D',{titik:1,besar:6}],...(D.sd?W4.map((w,h)=>[col(6+h)+'12',X,`${col(6+h)}${z0}:${col(6+h)}${z1}`,w]):[])]})}}
-const API={data,isi};
+const API={data,isi,alat};
 root.HidroExcelHujan=API;if(typeof module!=='undefined'&&module.exports)module.exports=API;
 })(typeof window!=='undefined'?window:globalThis);
