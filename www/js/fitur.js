@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-24c',items:[
+ baru:[{id:'2026-12-24d',items:[
+   {i:'doc',t:'AI menjelaskan rumus Excel',p:'Pilih sel di kartu Excel berumus, ketuk Jelaskan dengan AI, lalu Terapkan AI ke Excel; rumus dan angkanya tidak berubah (tab 11).'}]},
+  {id:'2026-12-24c',items:[
    {i:'chart',t:'Waduk, kalibrasi, dan pembanding banjir di Excel',p:'Penelusuran waduk, banjir desain, kalibrasi, Gama I, Creager, dan Green-Ampt kini berupa rumus; angka hasil iterasi disertai kode VB.'}]},
   {id:'2026-12-24b',items:[
    {i:'map',t:'Sub-DAS impor tidak terganti tanpa sengaja',p:'Ada konfirmasi sebelum sub-DAS impor diganti hasil pembagian otomatis dari DEM (tab 3).'}]},

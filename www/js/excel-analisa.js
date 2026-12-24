@@ -28,7 +28,7 @@ function data(){/* global R,LAST,KAP,HM,gevMaxP,arfK,tpPat,pq,$ */
   A:n('iA'),L:n('iL'),S:n('iS'),Lc:n('iLc'),CN:n('iCN'),LK:typeof lossK==='function'?lossK():{lam:.2,imp:0,awc:Infinity},Ct:n('iCt'),tpN:v('iTpN')==='tc'?'tc':'ct',Cp:n('iCp'),N:n('iN')||0.3,F:n('iF')||1,X:n('iX')||2.5,Td,Qb:Math.max(0,n('iQb')||0),QB:typeof qbPar==='function'?qbPar():{m:'k',k:0.5,r:0.1},
   hy,emp,empPot,zaNm:ZA?(/^psa/.test(hy0)?((tpPat(hy0,Td0)||{}).nm||'PSA-007'):'dengan reduksi durasi WMO'):'',shS:(document.getElementById('iSH')||{}).checked?'hms':v('iSS'),shN:(document.getElementById('iNH')||{}).checked?'hms':v('iSN'),clk:(()=>{try{const c=snyHms(n('iA'),LAST.tp,n('iCp'));return{Tc:c.Tc,R:c.R,n:c.n,ok:c.ok}}catch(_){return null}})(),tcm:v('iTc')||'kir',TQ:typeof tcPar==='function'?tcPar():null,tcman:n('iTcm')||0,TcY:n('iTcY')||0,
   itV:v('iIv')||'1',iCt:n('iIct')||1,iCp:n('iIcp')||1,iA:n('iIa')||(v('iIv')==='2'?2.5:1.5),iB:n('iIb')||1,kA:n('iKa')||2,ktr:n('iKtr')||1,
-  app,L_:LAST,sd:SD?SD.data(LAST):null,hj:HJ?HJ.data(LAST):null,bj:BJ?BJ.data(LAST):null,bw:BW?BW.data(LAST):null,hssUtama:window.HidroHss?HidroHss.utama():'S',versi:(window.HIDRO_VERSI||''),
+  app,L_:LAST,sd:SD?SD.data(LAST):null,hj:HJ?HJ.data(LAST):null,bj:BJ?BJ.data(LAST):null,bw:BW?BW.data(LAST):null,pj:root.HidroExcelRumus?root.HidroExcelRumus.daftar():[],hssUtama:window.HidroHss?HidroHss.utama():'S',versi:(window.HIDRO_VERSI||''),
   harian:(()=>{try{const G=getA(),[y0,y1]=YR,t=[],v=[],k=[];[...G.keys()].sort((x,y)=>x-y).forEach(d=>{const y=new Date(d).getUTCFullYear();if(y<y0||y>y1)return;t.push(d);v.push(G.get(d));k.push(okCF()?coefAt(d):1)});return{t,v,k}}catch(_){return null}})(),
   bias:(()=>{try{if(!CF||CF.err)return{cara:1};const sel=GSALL.filter(s=>!BC.off[s.name]),p=pairs(sel);const cara=!okCF()?1:BC.meth=='bin'&&CF.bins?4:BC.meth=='qm'&&CF.qm?5:monthlyOn()?3:2;
    return{cara,meth:BC.meth,glob:CF.glob,month:CF.month,bins:CF.bins?{edges:CF.bins.edges.slice(),ks:CF.bins.ks.slice()}:null,p:{t:p.t,o:p.o,g:p.g},sel:sel.map(x=>x.name)}}catch(_){return null}})(),
@@ -659,8 +659,8 @@ function build(ExcelJS,D){
   ['Waduk','2F7F79',[['Waduk','Data waduk, debit masuk dan keluar, muka air, dan tinggi jagaan tiap kala ulang.'],['Banjir desain','Banjir desain dan tinggi jagaan menurut SNI 3432:2020.'],['Telusur waduk','Penelusuran waduk tiap jam untuk semua kala ulang.'],['Banjir fraksi PMP','Banjir dari 0,5 dan 0,75 hujan PMP.']]],
   ['Ketersediaan air','4A7F96',[['Debit andalan','ET0, neraca air F.J. Mock, dan debit andalan per bulan.'],['NRECA','Neraca air NRECA, pembanding F.J. Mock.']]],
   ['Hasil','3B8255',[['Pemeriksaan','Pemilihan koreksi dan hujan wilayah, selang kepercayaan, statistik lanjutan, pembanding, daftar cek.'],['Ringkasan','Hasil utama, hujan rencana final, pembanding dengan aplikasi, dan kesimpulan.']]],
-  ['Lampiran','8A94A6',[['ITB luas','Integrasi numerik luas HSS ITB.'],['Tabel waduk','Tabel bantu muka air, tampungan, dan debit keluar waduk.'],['Tabel','Tabel bantu: kurva tak berdimensi SCS, pola hujan, dan nilai kritis.'],['Kode VB','Kode untuk angka hasil iterasi dan simulasi acak.']]]];
- VB.isi(alat,vb);
+  ['Lampiran','8A94A6',[['ITB luas','Integrasi numerik luas HSS ITB.'],['Tabel waduk','Tabel bantu muka air, tampungan, dan debit keluar waduk.'],['Tabel','Tabel bantu: kurva tak berdimensi SCS, pola hujan, dan nilai kritis.'],['Kode VB','Kode untuk angka hasil iterasi dan simulasi acak.'],['Penjelasan rumus','Penjelasan AI untuk rumus yang dipilih di aplikasi.']]]];
+ VB.isi(alat,vb);if(root.HidroExcelRumus)root.HidroExcelRumus.isi({wb,set,head,title,ft},D.pj);// lembar Penjelasan rumus
  const kosong=[['Gama I','Gama I (SF, SN, JN, D, WF, RUA)'],['GIUH','GIUH (jaringan sungai)'],['Waduk','Waduk (lengkung kapasitas dan pelimpah)'],['Banjir desain','Banjir desain (tinggi bendungan)'],['Kalibrasi','Kalibrasi (kejadian tercatat)']].filter(x=>!wb.getWorksheet(x[0])).map(x=>x[1]);
  // sisi kanan Datum: daftar isi bertautan, arti warna, catatan
  const tautan=(ws,a,tuju,teks)=>{const c=ws.getCell(a);c.value={formula:`HYPERLINK("#'${tuju}'!A1","${teks}")`,result:teks};c.font={name:'Calibri',underline:true,color:{argb:C.hd}}},judulKanan=(r,t)=>{for(const k of ['G','H','I'])wp.getCell(k+r).fill=fill(C.sub);wp.getCell('G'+r).value=t;wp.getCell('G'+r).font={name:'Calibri',bold:true,color:{argb:C.hd},size:12}};
@@ -701,12 +701,14 @@ let muat=null;const lib=()=>muat||(muat=new Promise((ok,no)=>{if(root.ExcelJS)re
 // lapor(tahap, 0..1): tahap 'susun', 'hitung', 'tulis', 'padat'; bagian tiap tahap menurut waktu terukur di HP lambat (CPU 6x).
 // Berkas yang tidak lolos uji tidak diserahkan ke simpan().
 const TAHAP={susun:[0,.2],hitung:[.2,.55],tulis:[.55,.8],padat:[.8,1]};
-async function ekspor(simpan,lapor){const maju=(t,x)=>{if(lapor)lapor(t,TAHAP[t][0]+(TAHAP[t][1]-TAHAP[t][0])*x)},jeda=()=>new Promise(r=>setTimeout(r,30));
+// menyusun dan menguji buku kerja tanpa menulis berkas; dipakai ekspor() dan penjelasan rumus (excel-rumus.js)
+async function siapkan(lapor){const maju=(t,x)=>{if(lapor)lapor(t,TAHAP[t][0]+(TAHAP[t][1]-TAHAP[t][0])*x)},jeda=()=>new Promise(r=>setTimeout(r,30));
  maju('susun',0);const X=await lib();await jeda();
  // uji statistik lanjutan dan uji hujan wilayah dihitung di sini bila kartunya belum pernah dibuka: bagian terlama di HP, jadi bertahap
  const SL=root.HidroSL,HW=root.HidroHW;if(SL&&!SL.get()){SL.siapTahap();for(let x;(x=SL.kemajuan())!=null;){maju('susun',x*.6);await jeda()}}
  maju('susun',.6);await jeda();if(HW)HW.siap();maju('susun',.85);await jeda();const D=data();const wb=build(X,D);maju('hitung',0);await jeda();
- const uji=await ujiExcel(wb,x=>maju('hitung',x));if(!uji.lolos)return{nama:null,uji};
- const buf=await root.HidroGrafikExcel.tulis(wb,wb.grafik,maju);await simpan(namaBerkas(D),new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));return{nama:namaBerkas(D),uji}}
-const api={data,build,ujiExcel,namaBerkas,ekspor,MET,POLA};root.HidroExcel=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
+ const uji=await ujiExcel(wb,x=>maju('hitung',x));return{D,wb,uji}}
+async function ekspor(simpan,lapor){const maju=(t,x)=>{if(lapor)lapor(t,TAHAP[t][0]+(TAHAP[t][1]-TAHAP[t][0])*x)},{D,wb,uji}=await siapkan(lapor);if(!uji.lolos)return{nama:null,uji};
+ const buf=await root.HidroGrafikExcel.tulis(wb,wb.grafik,maju);await simpan(namaBerkas(D),new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));return{nama:namaBerkas(D),uji,lewat:wb.penjelasanLewat||0}}
+const api={data,build,ujiExcel,namaBerkas,siapkan,TAHAP,ekspor,MET,POLA};root.HidroExcel=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
