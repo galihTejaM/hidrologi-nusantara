@@ -43,9 +43,9 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  const mk=await pg.evaluate(()=>{const U=udTests(R.am,R.years),r=U.rows.find(r=>/Mann-Kendall/.test(r.u)),T=HidroSajian.senMK(R.years,R.am);return{a:Math.abs(T.Z),b:r.v}});
  cek('Z Mann-Kendall di 4.1 diambil dari uji konsistensi (satu rumus)',Math.abs(mk.a-mk.b)<1e-12,mk);
 
- console.log('4. Tab 5: lima kartu; tab 6 Analisis lanjutan');
+ console.log('4. Tab 5: enam kartu; tab 6 Analisis lanjutan');
  await buka(2);const J5=await judul(2);
- cek('tab 5: lima kartu, hujan jam-jaman → parameter → hasil → semua kala ulang → cek kewajaran',J5.length===5&&urut(J5,['Hujan jam-jaman','Parameter hidrograf','Hasil hidrograf','Debit semua kala ulang dan PMF','Cek kewajaran']),J5);
+ cek('tab 5: enam kartu, hujan jam-jaman → parameter → hasil → semua kala ulang → skenario 1, 2, 3 harian → cek kewajaran',J5.length===6&&urut(J5,['Hujan jam-jaman','Parameter hidrograf','Hasil hidrograf','Debit semua kala ulang dan PMF','Skenario HSS 1, 2, 3 harian hujan ekstrem','Cek kewajaran']),J5);
  const lip=await pg.evaluate(()=>['jjbox tdbox','jjbox tpbox','jjbox hyout','parbox tcout','parbox ctbox','cwbox ckbox','cwbox crbox','p11 pmbox','p11 kpbox','p11 pbbox','p11 cibox','p11 ksbox','p9 krbox','p3 hmsbox'].filter(x=>{const [a,b]=x.split(' ');return !document.querySelector(`#${a} #${b}`)}));cek('rincian ada di lipatan kartunya; kartu pembanding di tab 6, keruntuhan di tab 8, HEC-HMS di tab 11',!lip.length,lip);
  const nav=await pg.evaluate(()=>[...document.querySelectorAll('#nv button')].map(b=>b.textContent.trim()));
  cek('menu: 6. Analisis lanjutan sesudah 5. Hidrograf, langkah sesudahnya bergeser (7 Kalibrasi … 12 Readme)',nav[4]==='5. Hidrograf banjir'&&nav[5]==='6. Analisis lanjutan'&&nav[6]==='7. Kalibrasi & validasi'&&nav[11]==='12. Readme',nav);

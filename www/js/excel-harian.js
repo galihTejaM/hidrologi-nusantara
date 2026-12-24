@@ -9,7 +9,7 @@ const KH=[['S','SCS'],['N','Snyder'],['I','ITB'],['K','Nakayasu']],KEL='Skenario
 // ---------- data dari aplikasi (browser) ----------
 function data(L,MET){/* global R,HidroBerurutan,arfQ,gevMaxP,HM,SB */
  const B0=root.HidroBerurutan,kartu=root.HidroSkenarioHarian;if(!B0||!kartu||!L)return null;const k=root.HidroHss.utama(),F=kartu.laju(),B=B0.bahan(L,k,F.v);if(B.kurang)return null;
- const A=B0.semuaKala(B);if(!A.length)return null;const Tk=!L.isPMF&&A.some(a=>a.T===L.Tk)?L.Tk:(A.find(a=>a.T===100)||A[A.length-1]).T,H=A.find(a=>a.T===Tk),seri=[0,1,2,3].map(n=>n>1?B.E[n].map(e=>({thn:e.thn,x:Math.round(e.tot*100)/100,mm:e.mm,turun:Math.abs(e.tot*100%1-.5)<1e-6&&Math.round(e.tot*100)<e.tot*100})):null);
+ const A=B0.semuaKala(B);if(!A.length)return null;const Tk=B0.kalaRinci(L,A.map(a=>a.T)),H=A.find(a=>a.T===Tk),seri=[0,1,2,3].map(n=>n>1?B.E[n].map(e=>({thn:e.thn,x:Math.round(e.tot*100)/100,mm:e.mm,turun:Math.abs(e.tot*100%1-.5)<1e-6&&Math.round(e.tot*100)<e.tot*100})):null);
  const ks=root.HidroGrafikHarian.kepekaanTeks(B0.kepekaan(B,H.r[1],H.r[0],Tk,1000)),kosong=x=>x.map(v=>isFinite(v)?v:null);
  return{k,fc:F.v,sumber:F.isi?'Diisi pengguna di aplikasi':F.t?'Dari kelompok tanah hidrologi':'[data perlu dilengkapi] Jenis tanah belum diimpor',Tk,tetap:B.tetap,mc:!!L.sd&&SB.m==='mc',seri,T:R.T.slice(),
   app:[0,1,2,3].map(n=>n>1?MET.map(([m])=>{try{return kosong(arfQ(m,seri[n].map(e=>e.x)))}catch(_){return[]}}):null),gevK:[0,1,2,3].map(n=>{if(n<2)return 0;const x=seri[n].map(e=>e.x);try{return gevMaxP(HM.mean(x),HM.sd(x),HM.skew(x)).k}catch(_){return 0}}),

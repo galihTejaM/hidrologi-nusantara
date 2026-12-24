@@ -7,24 +7,25 @@ const $=id=>document.getElementById(id),g=(v,d=1)=>isFinite(v)?f(v,d):'-',hasilT
 const tanah=()=>HidroBerurutan.fcTanah(typeof CNC!=='undefined'&&CNC?CNC.cmb:null);
 // laju resapan minimum: isian pengguna, selain itu dari jenis tanah, selain itu 0
 function laju(){const e=$('hdfc'),v=e&&e.value.trim()!==''?+e.value.replace(',','.'):NaN,t=tanah();return{v:isFinite(v)&&v>=0?v:t?t.fc:0,isi:isFinite(v)&&v>=0,t}}
-const KURANG={hss:'Hidrograf tab 5 belum dapat dihitung.',pmf:'[data perlu dilengkapi] PMP 48 dan 72 jam belum ada, jadi pilih kala ulang selain PMF di bilah atas.',harian:'[data perlu dilengkapi] Hujan 2 dan 3 hari memerlukan data hujan harian dari tab 1.',
+const KURANG={hss:'Hidrograf tab 5 belum dapat dihitung.',harian:'[data perlu dilengkapi] Hujan 2 dan 3 hari memerlukan data hujan harian dari tab 1.',
  tahun:'[data perlu dilengkapi] Hujan 2 dan 3 hari memerlukan data hujan harian sedikitnya 10 tahun.',distribusi:'[data perlu dilengkapi] Distribusi yang dipilih tidak dapat dihitung untuk hujan 2 atau 3 hari. Pilih distribusi lain di tab 4.'};
 const GH=HidroGrafikHarian,ULANG=1000;// banyaknya pengambilan ulang untuk rentang 90%, sama dengan kartu Selang kepercayaan
 const grafik=(H,L)=>GH.garis({t:'Hidrograf hujan 1, 2, dan 3 hari',k:'skenario-harian'},L,H.r.map((x,i)=>({q:x.q,c:WARNA[i],n:x.n+' hari',smooth:1,sw:2.4,dash:x.n===2?'7 5':'',z:x.n===2?1:0})));
 const baris=(nm,H,fn)=>`<tr><td>${nm}</td>${H.r.map(x=>`<td>${fn(x)}</td>`).join('')}</tr>`;
 function hasil(L,k,F){const H=HidroBerurutan.hitung(L,k,F.v);if(H.kurang)return{h:`<div class="nt mt">${KURANG[H.kurang]}</div>`,n:''};
- const [a,b,c]=H.r,A=HidroBerurutan.semuaKala(H.B),kering=HidroBerurutan.keringLagi(H.B,b),U=[b,c].map(x=>[x,HidroBerurutan.urutan(H.B,x,L.Tk)]),K=HidroBerurutan.kepekaan(H.B,b,a,L.Tk,ULANG),m=H.r.reduce((x,y)=>y.qp>x.qp?y:x),T=f(L.Tk,L.Tk%1?2:0),kali=(x,y)=>y>0?g(x/y,2):'-';
+ const [a,b,c]=H.r,A=HidroBerurutan.semuaKala(H.B),kering=HidroBerurutan.keringLagi(H.B,b),U=[b,c].map(x=>[x,HidroBerurutan.urutan(H.B,x,H.T)]),K=HidroBerurutan.kepekaan(H.B,b,a,H.T,ULANG),m=H.r.reduce((x,y)=>y.qp>x.qp?y:x),T=GH.Tt(H.T),kali=(x,y)=>y>0?g(x/y,2):'-';
  const inti=m===a?'<b>Hujan 1 hari memberi debit puncak terbesar.</b>':`<b>Hujan ${m.n} hari memberi debit puncak terbesar,</b> <span>${kali(m.qp,a.qp)} kali hujan 1 hari.</span>`;
  const h=`<p class="hdinti">${inti} <span>Volume banjir 3 hari ${kali(c.vol,a.vol)} kali volume 1 hari.</span></p>
  ${H.naik?'':'<div class="w mt">Hujan rencana 2 atau 3 hari lebih kecil dari hujan yang lebih pendek. Periksa distribusi di tab 4.</div>'}
- ${L.Tk>2*H.tahun?`<div class="sm ingat mt">Kala ulang ${T} tahun jauh di luar ${H.tahun} tahun data, jadi angka ini perkiraan.</div>`:''}
+ ${H.T>2*H.tahun?`<div class="sm ingat mt">Kala ulang ${T} tahun jauh di luar ${H.tahun} tahun data, jadi angka ini perkiraan.</div>`:''}
  ${L.A<LUAS_BESAR?`<div class="sm ingat mt">Kartu ini untuk DAS lebih dari 5000 ha; luas DAS ini ${f(L.A*100,0)} ha.</div>`:''}
+ ${L.isPMF?`<div class="nt open mt">PMP 48 dan 72 jam belum ada [data perlu dilengkapi], jadi rincian memakai kala ulang ${T} tahun.</div>`:''}
  ${grafik(H,L)}
  <div class="sc mt" data-tc="1"><table class="hdtb"><tr><th><span>Kala ulang ${T} tahun,</span> <span class="notr">${HidroHss.nama(k)}</span></th>${H.r.map(x=>`<th>${x.n} hari</th>`).join('')}</tr>
  ${baris('Hujan (mm)',H,x=>g(x.P))}${baris('Meresap (mm)',H,x=>g(x.P-x.Pe))}${baris('Hujan efektif (mm)',H,x=>g(x.Pe))}<tr class="hdq"><td>Debit puncak (m³/s)</td>${H.r.map(x=>`<td>${g(x.qp)}</td>`).join('')}</tr>${baris('Jam puncak',H,x=>x.tp)}${baris('Volume banjir (juta m³)',H,x=>g(x.vol,2))}</table></div>
  <h3 class="hdh">Debit puncak hujan 24, 48, dan 72 jam, semua kala ulang</h3>
- ${GH.kalaRingkas(A,L.Tk)}
- ${[0,1,2].map(j=>`<h3 class="hdh">Hidrograf hujan ${(j+1)*24} jam, semua kala ulang</h3>${GH.kala(A,j,L)}${lip('hdkala'+(j+1),`Rincian hujan ${(j+1)*24} jam, semua kala ulang`,GH.kalaTabel(A,j,L.Tk))}`).join('')}
+ ${GH.kalaRingkas(A,H.T)}
+ ${[0,1,2].map(j=>`<h3 class="hdh">Hidrograf hujan ${(j+1)*24} jam, semua kala ulang</h3>${GH.kala(A,j,L)}${lip('hdkala'+(j+1),`Rincian hujan ${(j+1)*24} jam, semua kala ulang`,GH.kalaTabel(A,j,H.T))}`).join('')}
  <div class="sm open mt">Bentuk kurva 48 dan 72 jam dapat berbeda antar kala ulang karena kejadian tengahnya berbeda; tahunnya ada di tabel.</div>
  <h3 class="hdh"><span>Rincian kala ulang ${T} tahun</span></h3>
  ${lip('hdjam','Hujan tiap jam dan hidrograf',GH.simulasi(H,L))}
