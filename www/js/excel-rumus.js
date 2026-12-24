@@ -45,7 +45,8 @@ function katalog(wb){const o=[];wb.worksheets.forEach(ws=>{if(LEWATI.includes(ws
 
 // angka di tulisan AI yang tidak ada di rumus, label, atau nilai selnya. Pembulatan diterima sebanyak desimal yang ditulis;
 // bilangan bulat sampai 12, tahun, dan nomor SNI bukan angka hasil.
-function angkaAsing(teks,u){const boleh=[...u.nilai];[u.nama,...u.bagian.map(b=>b.arti+' '+b.nilai)].forEach(t=>(t.match(/\d+(?:[.,]\d+)*/g)||[]).forEach(x=>boleh.push(...tafsir(x).map(y=>y[0]))));
+function angkaAsing(teks,u){const boleh=[...u.nilai];u.bagian.forEach(b=>{if(b.n)boleh.push(b.n);if(/\d/.test(b.t))(b.t.match(/\d+/g)||[]).forEach(x=>boleh.push(+x))});// banyak sel dan nomor baris acuan
+ [u.nama,...u.bagian.map(b=>b.arti+' '+b.nilai)].forEach(t=>(t.match(/\d+(?:[.,]\d+)*/g)||[]).forEach(x=>boleh.push(...tafsir(x).map(y=>y[0]))));
  const s=String(teks).replace(/\b(?:SNI|PSA|FAO)[\s-]*[\d:.\-]+/gi,' '),o=new Set();
  for(const m of s.matchAll(/(?<![\p{L}\d_$.,])\d+(?:[.,]\d+)*(?![\p{L}\d_])/gu)){const x=m[0];if(/^(19|20)\d\d$/.test(x))continue;if(!tafsir(x).some(([v,d])=>Number.isInteger(v)&&v<=12||boleh.some(b=>[Math.abs(b),Math.abs(b)*100].some(z=>Math.abs(z-v)<=.5*10**-d*(1+1e-9)))))o.add(x)}
  return[...o]}

@@ -8,8 +8,9 @@ const cek=(n,v,i)=>{v?ok++:gagal++;console.log(' ',v?'✓':'✗',n,v||i===undefi
 
 console.log('1. Pembaca rumus dan angka');
 cek('salinan rumus yang sama dikenali, acuan tetap dan nama sel dibedakan',R.pola('A5*$B$2+tc_jam',5,3)===R.pola('A9*$B$2+tc_jam',9,3)&&R.pola('A5*$B$2',5,3)!==R.pola('A5*$B$3',5,3)&&R.pola('SUM(A1:A3)',5,3)===R.pola('SUM(A2:A4)',6,3)&&R.pola('A1',5,3)!==R.pola('A1',6,3));
-{const u={nama:'Qp (m³/s) · Kala ulang (tahun) 100',nilai:[518.93,.4286,1031.2],bagian:[{arti:'CN',nilai:'75'}]},a=t=>R.angkaAsing(t,u).join('|');
+{const u={nama:'Qp (m³/s) · Kala ulang (tahun) 100',nilai:[518.93,.4286,1031.2],bagian:[{t:'CN_DAS',arti:'CN',nilai:'75'}]},a=t=>R.angkaAsing(t,u).join('|');
  cek('angka yang cocok, dibulatkan, persen, tahun, SNI, dan bilangan kecil diterima',a('Hasil 518,9 dari CN 75, 42,9%, 1.031 dan 1,031.2, kala ulang 100 tahun, SNI 2415:2016, tahun 1986, 3 bagian.')==='',a('Hasil 518,9 dari CN 75, 42,9%, 1.031 dan 1,031.2, kala ulang 100 tahun, SNI 2415:2016, tahun 1986, 3 bagian.'));
+ cek('banyak sel dan nomor baris acuan bukan angka asing',R.angkaAsing('Terbesar dari 92 sel, baris 94 sampai 185, bukan 93.',{nama:'Qp',nilai:[43.49],bagian:[{t:'B94:B185',arti:'SCS',nilai:'',n:92}]}).join()==='93');
  cek('angka karangan ditandai',a('Debit 777,7 lalu 519,4 dan 88.')==='777,7|519,4|88',a('Debit 777,7 lalu 519,4 dan 88.'))}
 
 const JAWAB=['### Kegunaan rumus\nRumus ini mengambil **debit puncak** <img src=x onerror="window.JEBOL=1">.','\n### Arti tiap bagian\n- `MAX` = nilai terbesar\n','### Cara angka diperoleh\nNilai terbesar dipakai, bukan 777,7.'];
