@@ -105,4 +105,6 @@
 ,'Satu tombol di tab 11 menyusun draf abstrak, pendahuluan, pembahasan, dan kesimpulan; angkanya tetap dari hasil hitungan.':['One button in tab 11 drafts the abstract, introduction, discussion and conclusions; all figures still come from the calculations.','第 11 页的一个按钮即可起草摘要、引言、讨论和结论；所有数字仍来自计算结果。','タブ 11 のボタン一つで要旨・序論・考察・結論の下書きを作成します。数値はすべて計算結果のままです。'],
 "Izin membuat pekerjaan baru":["Permission to create new projects", "新建项目的权限", "新しいプロジェクトの作成許可"],
 "Tombol + Pekerjaan baru dibuka oleh admin; ketuk Chat admin untuk meminta izin. Pekerjaan lama tetap bisa dibuka.":["The admin unlocks the + New project button; tap Chat admin to ask for access. Existing projects can still be opened.", "“新建项目”按钮由管理员开启；点击“联系管理员”申请权限。原有项目仍可打开。", "「＋新しいプロジェクト」は管理者が解除します。「管理者にチャット」で許可を依頼してください。既存のプロジェクトは引き続き開けます。"],
+"Skenario hujan ekstrem 1, 2, dan 3 hari":["Extreme rainfall scenarios for 1, 2 and 3 days", "连续 1、2、3 日极端降雨情景", "1・2・3 日連続の極端降雨シナリオ"],
+"Kartu 5.5 membandingkan debit puncak dan volume banjir untuk hujan 24, 48, dan 72 jam berturut-turut.":["Card 5.5 compares the peak discharge and flood volume for 24, 48 and 72 consecutive hours of rainfall.", "卡片 5.5 比较连续 24、48、72 小时降雨的洪峰流量和洪量。", "カード 5.5 で 24・48・72 時間連続の降雨によるピーク流量と洪水量を比較できます。"],
 })})();

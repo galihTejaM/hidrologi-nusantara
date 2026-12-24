@@ -743,6 +743,7 @@ details.dadv>.dg{margin-top:8px}
 #krbox .krbp .btn{margin-top:10px}#krbox tr.krbd td{background:var(--ac)}#krbox .sc td:first-child{white-space:normal;min-width:110px}
 @media (max-width:599px){#krbox .krbp .g{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}}
 /* Kepekaan hidrograf (kepekaan-kartu.js) */
+#hdbox .hdinti{margin:4px 0 8px}#hdbox .hdtb td:first-child,#hdbox .hdtb th:first-child{white-space:normal;text-align:left}#hdbox .hdtb tr.hdq td{background:var(--ac);font-weight:700}
 #kpbox .kpinti{margin:12px 0 4px}#kpbox .kptb td:first-child{white-space:normal;min-width:118px}#kpbox .kptb tr.kpd td{background:var(--ac);font-weight:700}
 /* ===== Kepala tiap tab: nomor, judul, satu kalimat, satu baris ringkasan, peringatan satu baris (kartu-ringkas.js) ===== */
 #flow{margin:0 0 14px}
