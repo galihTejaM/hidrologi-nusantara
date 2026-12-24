@@ -43,7 +43,7 @@ async function geser(pg,dx,dy){const r=await pg.$eval('#aifab',e=>{const q=e.get
   await pg.screenshot({path:OUT+'/hp-lanjut.png'});
   // isian: sembunyi saat mengetik
   await pg.evaluate(()=>scrollTo(0,0));await keTab(pg,2);
-  const ada=await pg.evaluate(()=>{const x=[...document.querySelectorAll('#p2 input[type="number"],#p2 input:not([type])')].find(e=>{if(!e.offsetParent||e.disabled)return false;e.focus();return document.activeElement===e});return !!x});await sleep(300);
+  const ada=await pg.evaluate(()=>{for(const b of document.querySelectorAll('#p2 .ccb[aria-expanded=false]')){if([...document.querySelectorAll('#p2 input[type="number"]')].some(e=>e.offsetParent&&!e.disabled))break;b.click()}const x=[...document.querySelectorAll('#p2 input[type="number"],#p2 input:not([type])')].find(e=>{if(!e.offsetParent||e.disabled)return false;e.focus();return document.activeElement===e});return !!x});await sleep(300);
   i=await info(pg);cek('sembunyi saat mengisi isian',ada&&i&&!i.tampil,{ada,i});
   await pg.evaluate(()=>document.activeElement.blur());await sleep(400);i=await info(pg);cek('muncul lagi setelah selesai mengisi',i&&i.tampil,i);
   // ringkasan langkah (pemandu.js) dan hilangnya kartu Pemandu lama diuji di tools/uji/uji_pemandu.js

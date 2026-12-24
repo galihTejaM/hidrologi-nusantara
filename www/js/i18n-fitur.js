@@ -19,6 +19,8 @@
 'Diukur antara 10% dan 85% panjang alur, dan tidak lagi berubah karena urutan impor (tab 3).':['Measured between 10% and 85% of the flow path length, and no longer changed by import order (tab 3).','在流程长度的 10% 与 85% 之间量测，不再随导入顺序变化（第 3 页）。','流路長の 10% と 85% の間で測定し、読み込み順序によって変わらなくなりました（タブ 3）。'],
 'AI menjelaskan rumus Excel':['AI explains Excel formulas','AI 讲解 Excel 公式','AI が Excel の数式を解説'],
 'Pilih sel di kartu Excel berumus, ketuk Jelaskan dengan AI, lalu Terapkan AI ke Excel; rumus dan angkanya tidak berubah (tab 11).':['Choose a cell in the Excel card, tap Explain with AI, then Apply AI to Excel; the formula and its numbers do not change (tab 11).','在 Excel 卡片中选择单元格，点按“用 AI 讲解”，再点按“将 AI 应用到 Excel”；公式和数值不变（第 11 页）。','Excel のカードでセルを選び、「AI で解説」、続いて「AI を Excel に適用」をタップします。数式と数値は変わりません（タブ 11）。'],
+'Tabel dan tombol lebih rapi':["Tidier tables and buttons", "表格和按钮更整齐", "表とボタンを整えました"],
+'Angka tabel kini di tengah, tinggi tombol sama, dan angka di tabel Parameter DAS tampil utuh di HP.':["Table numbers are now centred, buttons share one height, and numbers in the watershed parameter table show in full on phones.", "表格数字居中，按钮高度一致，流域参数表中的数字在手机上完整显示。", "表の数値を中央に揃え、ボタンの高さを統一し、流域パラメータ表の数値をスマホでも全桁表示します。"],
 'Peta tab 10 dan diagram alur masuk laporan':["Tab 10 maps and flowchart in the report", "标签 10 地图与流程图纳入报告", "タブ 10 の地図とフロー図を報告書に"],
 'Laporan 11.2 memuat peta hujan, elevasi, jenis tanah, dan tutupan lahan yang datanya ada, juga banjir kejadian nyata.':["Report 11.2 includes the rainfall, elevation, soil and land-cover maps that have data, plus real flood events.", "报告 11.2 收录有数据的降雨、高程、土壤和土地覆盖地图，以及实际洪水事件。", "報告書 11.2 に、データのある降雨・標高・土壌・土地被覆の地図と実際の洪水事例を収録します。"],
 'Berkas diperiksa sekali saja':['Files are checked only once','文件只检查一次','ファイルの検査は一度だけ'],
