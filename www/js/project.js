@@ -95,6 +95,8 @@ async function restore(p){restoring=true;if(window.HidroTahan)HidroTahan.pasang(
  // point 7 Data awal: pekerjaan "Mulai kosong" tidak memakai data contoh Way Apu (kosong.js)
  if(window.HidroKosong&&HidroKosong.isKosong(p))try{HidroKosong.mulai()}catch(e){console.error(e)}
  try{
+  // Ukuran maksimum DEM dipasang sebelum berkasnya dibaca ulang; bila sesudahnya, DEM tersimpan dengan ukuran bawaan
+  if(typeof PG!=='undefined'&&p.fields&&+p.fields['#demmax']>0)PG.demMax=+p.fields['#demmax'];
   for(const id of (p.order||[])){const el=document.getElementById(id),rec=await fGet(p.id+'|'+id);if(!el||!rec)continue;const dt=new DataTransfer();rec.files.forEach(f=>dt.items.add(new File([f.blob],f.name,{type:f.type,lastModified:f.last})));el.files=dt.files;el.dispatchEvent(new Event('change',{bubbles:true}));await idle(600)}
   tabs.forEach(b=>b.click());goal();await idle(200);gambar();await idle(200);
   const want=pindahan(window.HidroKosong?HidroKosong.bersih(p.fields||{}):p.fields||{});

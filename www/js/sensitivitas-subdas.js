@@ -77,17 +77,23 @@ function sbPar(base,r){const p=Object.assign({},base,{A:r.A,L:r.L,Lc:r.Lc,S:r.S,
 const sbKecil=(r,At)=>r.A<0.1||(At>0&&r.A<0.001*At);
 // Ukur L, Lc, S tiap sub-DAS. Urutan sumber:
 // 1. DEM: arah aliran D8 (HidroGiuh.akumulasi, priority-flood); L = jalur aliran terpanjang di dalam sub-DAS sampai sel keluarnya
-//    (sel yang menampung sel sub-DAS terbanyak), Lc = jarak menyusuri jalur itu ke titik terdekat pusat luasan, S = Taylor–Schwarz dua ruas dari elevasi jalur.
+//    (sel yang menampung sel sub-DAS terbanyak), Lc = jarak menyusuri jalur itu ke titik terdekat pusat luasan, S = kemiringan jalur cara 10–85%.
 // 2. Sungai KML/KMZ: titik keluar = titik sungai di dalam poligon yang paling dekat ke outlet DAS (menyusuri sungai); L = panjang menyusuri
 //    sungai ditambah garis lurus dari sungai ke titik batas sub-DAS terjauh (ruas sungai KMZ biasanya berhenti sebelum batas), Lc pada jalur yang sama.
 //    S dari DEM bila ada, atau dari nilai Z ruas KMZ (titik tengah ruas paling hulu dan ruas pertama di hilir titik keluar), perkiraan.
 // 3. Tidak terukur: L, Lc skala √(Ai/A) dari DAS dan S = S DAS (diputuskan di sbDefault). Sumber tiap nilai ditandai.
 function sbLc(pts,cum,p,kx,ky){let sa=0,sx=0,sy=0;p.rings.forEach(r=>{let a=0,cx=0,cy=0;for(let i=0;i<r.length;i++){const p1=[r[i][0]*kx,r[i][1]*ky],p2=[r[(i+1)%r.length][0]*kx,r[(i+1)%r.length][1]*ky],c=p1[0]*p2[1]-p2[0]*p1[1];a+=c;cx+=(p1[0]+p2[0])*c;cy+=(p1[1]+p2[1])*c}a/=2;if(Math.abs(a)>1e-12){sa+=Math.abs(a);sx+=cx/(6*a)*Math.abs(a);sy+=cy/(6*a)*Math.abs(a)}});
  if(!(sa>0))return NaN;const c=[sx/sa/kx,sy/sa/ky];let bd=Infinity,Lc=NaN;for(let j=1;j<pts.length;j++){const A=pts[j-1],B=pts[j],ax=(B[0]-A[0])*kx,ay=(B[1]-A[1])*ky,px=(c[0]-A[0])*kx,py=(c[1]-A[1])*ky,l2=ax*ax+ay*ay,t=l2?Math.max(0,Math.min(1,(px*ax+py*ay)/l2)):0,dd=Math.hypot(px-t*ax,py-t*ay);if(dd<bd){bd=dd;Lc=cum[j-1]+t*Math.sqrt(l2)}}return Lc}
-// S Taylor–Schwarz dua ruas (sama seperti S DAS): elevasi di titik keluar, tengah, dan hulu jalur
-function sbTS(zo,zm,zh,L){if(!(isFinite(zo)&&isFinite(zm)&&isFinite(zh)&&L>0))return NaN;const S1=(zm-zo)/(L*500),S2=(zh-zm)/(L*500);return S1>0&&S2>0?Math.pow(L*1000/(L*500/Math.sqrt(S1)+L*500/Math.sqrt(S2)),2):(zh-zo)/(L*1000)}
+// S jalur aliran cara 10–85% (USGS; "10-85 flowpath slope" di HEC-HMS): beda elevasi pada 10% dan 85% panjang jalur dari sel keluar, dibagi 0,75·L.
+// at(x) = elevasi (m) pada jarak x km dari sel keluar. Bila tidak positif: beda elevasi kedua ujung ÷ L. Tidak memakai Taylor–Schwarz dua ruas,
+// karena di alur landai satu titik tengah yang bergeser satu sel dapat mengubah S beberapa kali lipat.
+function sb1085(at,L){if(!(L>0))return NaN;const S=(at(.85*L)-at(.1*L))/(L*750);if(S>0)return S;const u=(at(L)-at(0))/(L*1000);return u>0?u:NaN}
+// nilai z pada jarak x sepanjang jalur (cum = jarak tiap titik, naik), interpolasi linier
+function sbDiJalur(cum,z,x){let j=1;while(j<cum.length-1&&cum[j]<x)j++;const t=(x-cum[j-1])/((cum[j]-cum[j-1])||1);return z(j-1)+t*(z(j)-z(j-1))}
 function sbGeoDem(polys){const D=PG.dem,HG=window.HidroGiuh;if(!D||!HG||!HG.akumulasi)return null;if(!D.mask&&typeof demMask==='function')demMask();const R=HG.akumulasi(D);if(!R)return null;
- const nx=D.nx,ny=D.ny,n=nx*ny,la=(D.s+D.n)/2,kx=111.32*Math.cos(la*Math.PI/180),ky=110.57,cw=(D.e-D.w)/nx*kx,ch=(D.n-D.s)/ny*ky,ll=i=>{const r=(i/nx)|0,c=i-r*nx;return[D.w+(c+.5)/nx*(D.e-D.w),D.n-(r+.5)/ny*(D.n-D.s)]};
+ // lintang acuan jarak dari sub-DAS, bukan dari kotak DEM, supaya panjang tidak bergantung pada pemotongan DEM
+ let l0=90,l1=-90;polys.forEach(p=>p.rings.forEach(r=>r.forEach(v=>{l0=Math.min(l0,v[1]);l1=Math.max(l1,v[1])})));
+ const nx=D.nx,ny=D.ny,n=nx*ny,la=(l0+l1)/2,kx=111.32*Math.cos(la*Math.PI/180),ky=110.57,cw=(D.e-D.w)/nx*kx,ch=(D.n-D.s)/ny*ky,ll=i=>{const r=(i/nx)|0,c=i-r*nx;return[D.w+(c+.5)/nx*(D.e-D.w),D.n-(r+.5)/ny*(D.n-D.s)]};
  const sub=new Int16Array(n).fill(-1),cv=document.createElement('canvas');cv.width=nx;cv.height=ny;const g=cv.getContext('2d',{willReadFrequently:true});
  polys.forEach((p,s)=>{g.clearRect(0,0,nx,ny);g.fillStyle='#000';g.beginPath();p.rings.forEach(r=>{r.forEach((v,i)=>{const x=(v[0]-D.w)/(D.e-D.w)*nx,y=(D.n-v[1])/(D.n-D.s)*ny;i?g.lineTo(x,y):g.moveTo(x,y)});g.closePath()});g.fill('evenodd');
   const a=g.getImageData(0,0,nx,ny).data;for(let i=0;i<n;i++)if(a[i*4+3]>127&&R.ok[i]&&sub[i]<0)sub[i]=s});
@@ -97,8 +103,8 @@ function sbGeoDem(polys){const D=PG.dem,HG=window.HidroGiuh;if(!D||!HG||!HG.akum
  const cnt=new Map();for(let i=0;i<n;i++)if(rt[i]>=0)cnt.set(rt[i],(cnt.get(rt[i])||0)+1);const ou=polys.map(()=>-1),hd=polys.map(()=>-1);cnt.forEach((m,i)=>{const s=sub[i];if(ou[s]<0||m>cnt.get(ou[s]))ou[s]=i})
  for(let i=0;i<n;i++){const s=sub[i];if(s<0||rt[i]!==ou[s])continue;if(hd[s]<0||dist[i]>dist[hd[s]])hd[s]=i}
  return polys.map((p,s)=>{const o=ou[s],h=hd[s];if(o<0||h<0)return null;const L=dist[h];if(!(L>=0.05))return null;const ix=[];for(let i=h;;i=R.dir[i]){ix.push(i);if(i===o||R.dir[i]<0)break}ix.reverse();
-  const pts=ix.map(ll),cum=ix.map(i=>dist[i]),z=i=>D.z[i];let im=ix[0];ix.forEach(i=>{if(Math.abs(dist[i]-L/2)<Math.abs(dist[im]-L/2))im=i});
-  const S=sbTS(z(o),z(im),z(h),L);return{L,Lc:sbLc(pts,cum,p,kx,ky),S:S>0?S:NaN,sL:'DEM',sS:'DEM'}})}
+  const pts=ix.map(ll),cum=ix.map(i=>dist[i]);
+  const S=sb1085(x=>sbDiJalur(cum,j=>D.z[ix[j]],x),L);return{L,Lc:sbLc(pts,cum,p,kx,ky),S:S>0?S:NaN,sL:'DEM',sS:'DEM'}})}
 function sbGeo(polys){if(!polys.length)return null;if(PG.dem){try{const G=sbGeoDem(polys);if(G&&G.some(x=>x))return G}catch(err){console.error(err)}}
  const RV=PG.rivers;if(!RV||!RV.length)return null;let N0;try{N0=RIV||rivNet()}catch(_){N0=null}if(!N0||!N0.out)return null;
  const la=N0.path[0][1],kx=111.32*Math.cos(la*Math.PI/180),ky=110.57,ds=(a,b)=>Math.hypot((a[0]-b[0])*kx,(a[1]-b[1])*ky);
@@ -120,7 +126,7 @@ function sbGeo(polys){if(!polys.length)return null;if(PG.dem){try{const G=sbGeoD
   let L=0,hv=o,hb=null;B.forEach(b=>{let m=Infinity,mv=-1;mem.forEach(v=>{const t=d[v]-d[o]+ds(V[v],b);if(t<m){m=t;mv=v}});if(m>L){L=m;hv=mv;hb=b}});
   mem.forEach(v=>{if(d[v]-d[o]>L){L=d[v]-d[o];hv=v;hb=null}});if(!(L>=0.05))return null;
   const ch=[];for(let i=hv;;i=pv[i]){ch.push(i);if(i===o||pv[i]<0)break}ch.reverse();const pts=ch.map(i=>V[i]),cum=ch.map(i=>d[i]-d[o]);if(hb){pts.push(hb);cum.push(L)}
-  let S=NaN,sS='';if(PG.dem&&typeof demAt==='function'){const at=x=>{let j=1;while(j<cum.length-1&&cum[j]<x)j++;const t=(x-cum[j-1])/((cum[j]-cum[j-1])||1),a=pts[j-1],b=pts[j];return demAt(a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]))};S=sbTS(at(0),at(L/2),at(L),L);if(S>0)sS='DEM'}
+  let S=NaN,sS='';if(PG.dem&&typeof demAt==='function'){const at=x=>{let j=1;while(j<cum.length-1&&cum[j]<x)j++;const t=(x-cum[j-1])/((cum[j]-cum[j-1])||1),a=pts[j-1],b=pts[j];return demAt(a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]))};S=sb1085(at,L);if(S>0)sS='DEM'}
   if(!(S>0)){S=NaN;let hr=o;mem.forEach(v=>{if(d[v]>d[hr])hr=v});const rs=[];for(let i=hr;i!==o&&pv[i]>=0;i=pv[i]){const r=pr[i];if(r>=0&&!rs.includes(r))rs.push(r)}let q=o;while(pv[q]>=0&&(pr[q]<0||rs.includes(pr[q])))q=pv[q];if(pr[q]>=0&&!rs.includes(pr[q]))rs.push(pr[q]);
    const pt=rs.filter(r=>isFinite(RV[r].z)&&RV[r].z!==null&&RV[r].z>0&&rmid.has(r)).map(r=>[rmid.get(r),+RV[r].z]);if(pt.length>=2){pt.sort((a,b)=>b[0]-a[0]);const a=pt[0],b=pt[pt.length-1],dd=(a[0]-b[0])*1000;if(dd>100&&a[1]>b[1]){S=(a[1]-b[1])/dd;sS='KMZ'}}}
   return{L,Lc:sbLc(pts,cum,p,kx,ky),S:S>0?S:NaN,sL:'sungai',sS}})}
