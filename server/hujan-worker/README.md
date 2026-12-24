@@ -12,4 +12,6 @@ Pemasangan lewat `.github/workflows/hujan-worker.yml`. Rahasia GitHub yang diper
 
 Sesudah terpasang, isi alamatnya di `www/js/hujan-config.js`. Token baru: ganti rahasianya, lalu jalankan ulang workflow.
 
+Akun terblokir ditolak dan kuota dihitung dengan `server/bersama/pengaman.js`, sama dengan server Asisten AI.
+
 Uji dengan layanan tiruan: `node tools/uji/uji_hujan_server.mjs`.

@@ -28,12 +28,17 @@ MODEL_GRATIS = "@cf/google/gemma-4-26b-a4b-it"
 MODEL = "claude-haiku-5-5"
 # Batas pertanyaan per akun per hari (menjaga biaya dari donatur)
 KUOTA_HARIAN = "20"
+# Batas panggilan penyedia berbayar (HostLinku, Claude) untuk semua akun per hari. Sesudah itu dipakai penyedia gratis.
+KUOTA_BERBAYAR = "200"
 
-# Penyimpanan hitungan kuota harian. Buat dulu: npx wrangler kv namespace create KUOTA
-# lalu ganti id di bawah dengan id yang muncul.
-[[kv_namespaces]]
-binding = "KUOTA"
-id = "GANTI_DENGAN_ID_KV"
+# Penghitung kuota (Durable Object SQLite, paket gratis): tidak tertembus permintaan serentak. Kelasnya di server/bersama/pengaman.js.
+[[durable_objects.bindings]]
+name = "PENGHITUNG"
+class_name = "PenghitungKuota"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["PenghitungKuota"]
 
 # Workers AI (gratis 10.000 Neuron/hari, tanpa kunci API)
 [ai]

@@ -1,5 +1,5 @@
 // Server perantara Asisten AI (Cloudflare Workers).
-// Alur: aplikasi -> POST /tanya (token login Firebase) -> server memeriksa token dan kuota -> model AI -> jawaban.
+// Alur: aplikasi -> POST /tanya (token login Firebase) -> server memeriksa token, blokir, dan kuota -> model AI -> jawaban.
 // PENYEDIA (wrangler.toml):
 //   "gemini"     = uji coba gratis, Gemini Flash (paket gratis Gemini API, kunci di rahasia GEMINI_API_KEY).
 //                  Bila kuota Gemini habis atau galat, otomatis pindah ke Workers AI.
@@ -13,6 +13,8 @@
 // Kunci API apa pun hanya disimpan di server ini, tidak pernah ke HP.
 import Anthropic from "@anthropic-ai/sdk";
 import KB from "../../../www/js/asisten-pengetahuan.js";
+import { pakaiJatah, terblokir } from "../../bersama/pengaman.js";
+export { PenghitungKuota } from "../../bersama/pengaman.js";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*", // aman: tidak memakai cookie, setiap permintaan wajib membawa token login
@@ -84,13 +86,11 @@ async function periksaToken(token, projectId) {
 }
 
 // ---------- kuota harian per akun ----------
-async function pakaiKuota(env, uid) {
-  if (!env.KUOTA) return true;
-  const kunci = `${new Date().toISOString().slice(0, 10)}:${uid}`;
-  const n = parseInt((await env.KUOTA.get(kunci)) || "0", 10);
-  if (n >= parseInt(env.KUOTA_HARIAN || "20", 10)) return false;
-  await env.KUOTA.put(kunci, String(n + 1), { expirationTtl: 2 * 86400 });
-  return true;
+// Penghitung mati: pertanyaan tetap dilayani, tetapi hanya oleh penyedia gratis (lihat jatahBerbayar).
+const pakaiKuota = (env, uid) => pakaiJatah(env, "akun:" + uid, parseInt(env.KUOTA_HARIAN || "20", 10), true);
+// Batas panggilan penyedia berbayar untuk SEMUA akun per hari, menjaga saldo. Lewat batas: pindah ke penyedia gratis.
+async function jatahBerbayar(env, nama) {
+  if (!(await pakaiJatah(env, "berbayar", parseInt(env.KUOTA_BERBAYAR || "200", 10), false))) throw new Error(`${nama} kuota harian semua akun habis`);
 }
 
 // ---------- aliran (streaming) ----------
@@ -200,6 +200,7 @@ async function tanyaWorkersAI(env, system, pesan, alir, maks) {
 
 // ---------- Claude (setelah ada dana) ----------
 async function tanyaClaude(env, system, pesan, alir, maks) {
+  await jatahBerbayar(env, "Claude");
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
   const model = env.MODEL || "claude-haiku-5-5";
   const dasar = { model, max_tokens: maks || 1200, output_config: { effort: "low" }, system, messages: pesan }; // tanya jawab singkat: hemat token
@@ -216,6 +217,7 @@ async function tanyaClaude(env, system, pesan, alir, maks) {
 // ---------- layanan berformat OpenAI (HostLinku) ----------
 async function tanyaHostlinku(env, system, pesan, alir, maks) {
   if (!env.HOSTLINKU_API_KEY) throw Object.assign(new Error("HostLinku kunci kosong"), { lewati: true });
+  await jatahBerbayar(env, "HostLinku");
   const dasar = String(env.HOSTLINKU_BASE_URL || "https://api.hostlinku.com/v1").replace(/\/+$/, "");
   const model = env.MODEL_HOSTLINKU || "deepseek-v4-1-flash";
   const bts = batasAwal(maks ? diam(env) : 25000); // macet > 25 detik: pindah ke cadangan
@@ -287,7 +289,7 @@ async function tanya(env, system, pesan, alir, o = {}) {
   }
 }
 
-// ---------- cache jawaban umum (Cache API Cloudflare: gratis, tanpa batas tulis seperti KV) ----------
+// ---------- cache jawaban umum (Cache API Cloudflare: gratis) ----------
 const adaCache = () => typeof caches !== "undefined" && caches.default;
 async function kunciTembolok(lang, q) {
   const n = KB.norm(q).replace(/[?.!]+$/, "");
@@ -376,9 +378,11 @@ export default {
     const url = new URL(req.url);
     if (req.method !== "POST" || (url.pathname !== "/tanya" && url.pathname !== "/narasi")) return json({ galat: "Tidak ditemukan" }, 404);
 
+    const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
     let uid = null;
-    try { uid = await periksaToken((req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, ""), env.FIREBASE_PROJECT_ID); } catch (_) {}
+    try { uid = await periksaToken(token, env.FIREBASE_PROJECT_ID); } catch (_) {}
     if (!uid) return json({ galat: "Masuk ke akun dulu." }, 401);
+    if (await terblokir(env, uid, token)) return json({ galat: "Akun Anda diblokir" }, 403);
 
     let data;
     try { data = await req.json(); } catch (_) { return json({ galat: "Permintaan tidak valid" }, 400); }

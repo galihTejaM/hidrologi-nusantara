@@ -56,6 +56,7 @@ assets/              sumber ikon dan splash (@capacitor/assets)
 cn-data/             ubin 1°×1° tutupan lahan (ESA WorldCover) + HSG (HYSOGs250m) untuk CN otomatis; hanya di Hosting, tidak masuk APK
 server/asisten-worker/  Cloudflare Worker perantara Asisten AI (kunci API hanya rahasia Worker)
 server/hujan-worker/    Cloudflare Worker perantara hujan GPM IMERG 30 menit (token NASA hanya rahasia Worker; pemasangan .github/workflows/hujan-worker.yml)
+server/bersama/         dipakai kedua Worker: penghitung kuota (Durable Object, tahan permintaan serentak) dan pemeriksaan akun terblokir. Worker hanya terpasang dari cabang apk-android
 tools/               uji dan pembangun:
   uji/               uji_*.js (147 uji Playwright/Node, lihat §3, §6), jalankan_uji.js (npm test), acuan/angka-kunci.json,
                      folder.js (folder kerja uji: UJI_TMP, bawaan /tmp), banding_hasil.js, lewati_pengenalan.js (prapemuat uji puppeteer lama)

@@ -5,9 +5,11 @@ name: Pasang server hujan GPM IMERG (Cloudflare Workers)
 # Bila salah satu belum diisi, pemasangan dilewati. Token baru: ganti rahasianya lalu jalankan ulang workflow ini.
 on:
   push:
-    branches: ["**"]
+    # hanya cabang utama: cabang kerja tidak boleh mengubah server yang sedang dipakai pengguna
+    branches: [apk-android]
     paths:
       - "server/hujan-worker/**"
+      - "server/bersama/**"
       - ".github/workflows/hujan-worker.yml"
   workflow_dispatch:
 
@@ -20,6 +22,7 @@ concurrency:
 
 jobs:
   pasang:
+    if: github.ref == 'refs/heads/apk-android' # berlaku juga untuk tombol Run workflow
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -50,22 +53,6 @@ jobs:
       - name: Pasang dependensi
         if: steps.cek.outputs.ada == '1'
         run: npm install --no-audit --no-fund
-
-      - name: Pakai KV KUOTA yang sudah ada (dibuat sekali bila belum)
-        if: steps.cek.outputs.ada == '1'
-        run: |
-          cari() { npx wrangler kv namespace list 2>/dev/null | node -e '
-            let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{
-              const a=JSON.parse(s.slice(s.search(/^\[/m)));
-              const k=a.find(n=>/(^|-)KUOTA$/.test(n.title));
-              process.stdout.write(k?k.id:"");});'; }
-          ID=$(cari || true)
-          if [ -z "$ID" ]; then
-            npx wrangler kv namespace create KUOTA
-            ID=$(cari)
-          fi
-          [ -n "$ID" ] || { echo "::error::KV KUOTA gagal dibuat"; exit 1; }
-          sed -i "s/GANTI_DENGAN_ID_KV/$ID/" wrangler.toml
 
       - name: Pasang Worker dan rahasianya
         if: steps.cek.outputs.ada == '1'

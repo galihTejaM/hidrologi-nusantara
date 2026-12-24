@@ -9,9 +9,11 @@ name: Pasang server Asisten AI (Cloudflare Workers)
 
 on:
   push:
-    branches: ["**"]
+    # hanya cabang utama: cabang kerja tidak boleh mengubah server yang sedang dipakai pengguna
+    branches: [apk-android]
     paths:
       - "server/asisten-worker/**"
+      - "server/bersama/**"
       - "www/js/asisten-pengetahuan.js"
       - ".github/workflows/asisten-worker.yml"
   workflow_dispatch:
@@ -25,6 +27,7 @@ concurrency:
 
 jobs:
   pasang:
+    if: github.ref == 'refs/heads/apk-android' # berlaku juga untuk tombol Run workflow
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -55,31 +58,17 @@ jobs:
         if: steps.cek.outputs.ada == '1'
         run: npm install --no-audit --no-fund
 
-      - name: Siapkan KV KUOTA (dibuat sekali, lalu dipakai ulang)
-        if: steps.cek.outputs.ada == '1'
-        run: |
-          cari() { npx wrangler kv namespace list 2>/dev/null | node -e '
-            let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{
-              const a=JSON.parse(s.slice(s.search(/^\[/m)));
-              const k=a.find(n=>/(^|-)KUOTA$/.test(n.title));
-              process.stdout.write(k?k.id:"");});'; }
-          ID=$(cari || true)
-          if [ -z "$ID" ]; then
-            npx wrangler kv namespace create KUOTA
-            ID=$(cari)
-          fi
-          [ -n "$ID" ] || { echo "::error::KV KUOTA gagal dibuat"; exit 1; }
-          sed -i "s/GANTI_DENGAN_ID_KV/$ID/" wrangler.toml
-          echo "KV KUOTA: $ID"
-
       - name: Pasang Worker
         if: steps.cek.outputs.ada == '1'
-        run: npx wrangler deploy 2>&1 | tee /tmp/pasang.txt
+        run: |
+          set -o pipefail
+          npx wrangler deploy 2>&1 | tee /tmp/pasang.txt
 
       - name: Alamat server
         if: steps.cek.outputs.ada == '1'
         run: |
           URL=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' /tmp/pasang.txt | head -1)
+          [ -n "$URL" ] || { echo "::error::Alamat server tidak ditemukan"; exit 1; }
           echo "ALAMAT SERVER: $URL"
           echo "### Alamat server Asisten AI: $URL" >> "$GITHUB_STEP_SUMMARY"
           if [ -n "$URL" ]; then

@@ -11,9 +11,13 @@ AKHIR_FINAL = "2025-10-01T00:00:00Z"
 # Batas permintaan per akun per hari (1 permintaan = paling banyak 10 titik)
 KUOTA_HARIAN = "40"
 
-# KV yang sama dengan Asisten AI (awalan kunci "hujan:"); id diisi workflow
-[[kv_namespaces]]
-binding = "KUOTA"
-id = "GANTI_DENGAN_ID_KV"
+# Penghitung kuota (Durable Object SQLite, paket gratis): tidak tertembus permintaan serentak. Kelasnya di server/bersama/pengaman.js.
+[[durable_objects.bindings]]
+name = "PENGHITUNG"
+class_name = "PenghitungKuota"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["PenghitungKuota"]
 
 # Rahasia EARTHDATA_TOKEN dipasang workflow .github/workflows/hujan-worker.yml, tidak ditulis di sini.
