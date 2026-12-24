@@ -25,7 +25,7 @@ const rel=(a,b)=>Math.abs(a/b-1),jml=a=>a.reduce((x,v)=>x+v,0);
    const K=()=>JSON.stringify([LAST.mS,LAST.mN,LAST.mI,LAST.mK,LAST.lump&&LAST.lump.mS,qAll(LAST)]),k0=K(),met=document.getElementById('iM').value;
    o.A=HidroBerurutan.harian();o.am=R.am;o.T=LAST.Tk;o.semua=['S','N','I','K'].map(k=>[hd(k).r[0].qp,LAST['m'+k],hd(k).r[0].tp,LAST['t'+k]]);o.bawaan=hd();o.A2=LAST.A;o.fc=hd('S',.65);o.fc2=hd('S',1.3);
    if([...document.getElementById('iM').options].some(x=>x.value==='gumbel')){S('iM','gumbel');S('iT',String(R.T.indexOf(100)));calc();o.gum=hd();S('iM',met)}
-   S('iT','pmf');calc();o.pmf=hd();S('iT',String(R.T.indexOf(2)));calc();
+   o.pmf=[true,false].map(sub=>{const on=PG.polys.map(p=>p.on);if(!sub)PG.polys.forEach(p=>p.on=false);const h=()=>['S','N','I','K'].map(k=>{const H=HidroBerurutan.hitung(LAST,k,.65);return H.kurang||[H.T,H.r.map(x=>[x.R,x.Pe,x.qp,x.tp,x.vol,x.thn]),HidroBerurutan.semuaKala(H.B).map(a=>a.r.map(x=>x.qp))]});S('iT','pmf');calc();const p=h(),pm=LAST.isPMF;S('iT',String(R.T.indexOf(100)));calc();const q=h();PG.polys.forEach((p,i)=>p.on=on[i]);return{pm,p,q}});S('iT',String(R.T.indexOf(2)));calc();
    S('iHy','psa48');calc();o.psa=hd();o.psa24=(()=>{S('iHy','psa');S('iTd',24);calc();return hd()})();S('iHy','td');S('iTd',6);calc();
    ARF.f113=true;calc();o.jt=hd().r.map(x=>x.R);ARF.f113=false;calc();
    const on=PG.polys.map(p=>p.on);PG.polys.forEach(p=>p.on=false);calc();o.utuh=hd('S',.65);o.L={CN:LAST.CN,tc:LAST.tc,A:LAST.A,Qb:LAST.Qb,sh:LAST.shS,lam:LAST.Ia/LAST.Sx,m:LAST.mS,P:LAST.ord,sd:!!LAST.sd};PG.polys.forEach((p,i)=>p.on=on[i]);calc();
@@ -56,7 +56,10 @@ const rel=(a,b)=>Math.abs(a/b-1),jml=a=>a.reduce((x,v)=>x+v,0);
   console.log('4. Batas pemakaian');
   cek('HSG: D dan ganda B/D = 0,65; A + C sama luas = 6,025; tanpa jenis tanah = kosong',Math.abs(a.hsg[0]-.65)<1e-12&&Math.abs(a.hsg[1]-6.025)<1e-12&&a.hsg[2]===null&&a.hsg[3]===null,a.hsg);
   cek('deret terputus tidak dijumlahkan',a.putus.tot===51&&a.putus.mm.join()==='50,1',a.putus);
-  cek('PMF dan data 7 tahun: tidak ada angka karangan',a.pmf.kurang==='pmf'&&a.kurang.kurang==='tahun',[a.pmf.kurang,a.kurang]);
+  // debit, hujan, dan jam puncak ≤ 1e-9; volume 1 hari ≤ 1e-7 karena ekor hidrograf dari tab 5 dipotong di jam yang sedikit berbeda (selisih nyata ±8e-9)
+  const dekat=(x,y,b=1e-9)=>typeof x==='number'?x===y||Math.abs(x-y)<=b*Math.abs(y):Array.isArray(x)?Array.isArray(y)&&x.length===y.length&&x.every((v,i)=>dekat(v,y[i],y.length===6&&i===4?1e-7:b)):x===y;
+  cek('PMF dipilih: hasil empat HSS sama dengan kala ulang 100 tahun (sub-DAS dan DAS utuh)',a.pmf.every(m=>m.pm&&m.p.every(h=>h[0]===100&&h[2].length>8)&&dekat(m.p,m.q)),a.pmf.map(m=>[m.pm,m.p.map(h=>h[1]),m.q.map(h=>h[1])]));
+  cek('data 7 tahun: tidak ada angka karangan',a.kurang.kurang==='tahun',a.kurang);
   cek('pola PSA 48 jam: tiap hari memakai PSA 24 jam, hujan tidak dihitung dua kali',a.psa.r.every((x,i)=>rel(x.qp,a.psa24.r[i].qp)<1e-9&&Math.abs(x.P-x.R)<1e-6),[a.psa.r.map(x=>x.qp),a.psa24.r.map(x=>x.qp)]);
   cek('angka tab 5 kembali sama persis',a.tetap);
   const bc=await pg.evaluate(()=>{const u=BC.use;BC.use=!u;const o={beda:0};try{bcCompute();const r=computeR();if(r.err||!okCF()===!u)o.lewat=1;const m=HidroBerurutan.kejadian(HidroBerurutan.harian(),1);o.beda=Math.max(...m.map((e,i)=>Math.abs(e.tot-r.am[i])));o.n=m.length}finally{BC.use=u;bcCompute()}return o});
@@ -84,7 +87,7 @@ const rel=(a,b)=>Math.abs(a/b-1),jml=a=>a.reduce((x,v)=>x+v,0);
   await pg.evaluate(()=>HidroProyek.save());await sleep(900);const F=await pg.evaluate(async()=>(await HidroProyek.get(HidroProyek.current().id)).fields);
   cek('hanya #hdfc yang tersimpan dari kartu ini',F['#hdfc']==='1.3'&&Object.keys(F).filter(k=>/hd(box|fc|res)/.test(k)).length===1,Object.keys(F).filter(k=>/hd/.test(k)));
   await pg.reload();await sleep(1000);await siap(pg);await ke5(pg);const Z=await baca(pg);cek('sesudah dibuka lagi hasil sama',JSON.stringify(Z)===JSON.stringify(N)&&(await pg.inputValue('#hdfc')).replace(',','.')==='1.3',[Z,N]);
-  await pg.evaluate(()=>{const e=document.getElementById('iT');e.value='pmf';calc()});await sleep(900);cek('PMF: diberi tanda data perlu dilengkapi, tanpa tabel',await pg.evaluate(()=>/data perlu dilengkapi/.test(document.getElementById('hdres').textContent)&&!document.querySelector('#hdres table')));
+  await pg.evaluate(()=>{const e=document.getElementById('iT');e.value='pmf';calc()});await sleep(900);cek('PMF: semua grafik dan tabel tetap tampil, rincian 100 tahun, PMP 48 dan 72 jam diberi tanda',await pg.evaluate(()=>{const b=document.getElementById('hdres');return/data perlu dilengkapi/.test(b.textContent)&&/Kala ulang 100 tahun/.test(b.querySelector('.hdtb').textContent)&&[24,48,72].every(n=>b.querySelector(`svg[aria-label^="Hidrograf hujan ${n} jam, semua kala ulang"]`))&&b.querySelectorAll('.hdqt tr').length>8&&!/NaN|undefined/.test(b.textContent)}));
   cek('kartu: tanpa galat halaman',!pg.err.length,pg.err);await pg.context().close()})();
 
  const kosong=(async()=>{const q=await buat('id',360,'terang');await q.goto('http://127.0.0.1:8790/index.html');await siap(q);await proyek(q,{awal:'kosong'});await ke5(q);

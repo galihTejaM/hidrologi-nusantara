@@ -54,10 +54,12 @@ function skenario(B,iT){const{L,k,E}=B,T=R.T[iT],pilih=!L.isPMF&&T===L.Tk,jam=B.
   const uji=E[n].filter(e=>e.tot>0).map(e=>{const P=susun(e.mm,Rn,jam),h=B.jalan(P,T);return Object.assign({thn:e.thn,data:e.mm},ringkas(L.QB,h.qd,P,h.pe))}).sort((a,b)=>a.qp-b.qp);
   return Object.assign({n,R:Rn,semua:uji.map(u=>({thn:u.thn,qp:u.qp,vol:u.vol,q:u.q}))},uji[Math.floor(uji.length/2)])});
  return r.some(x=>!x)?null:{T,r}}
+// kala ulang yang dirinci: pilihan di bilah atas; bila PMF dipilih, 100 tahun, karena PMP 48 dan 72 jam belum ada
+const kalaRinci=(L,ada=R.T)=>!L.isPMF&&ada.includes(L.Tk)?L.Tk:ada.includes(100)?100:ada[ada.length-1];
 // L = LAST (hasil tab 5), k = S/N/I/K, fc = laju resapan minimum (mm/jam).
-// Hasil: {r:[1 hari, 2 hari, 3 hari]} atau {kurang: 'hss'|'pmf'|'harian'|'tahun'|'distribusi'}
-function hitung(L,k,fc){if(L&&L['q'+k]&&L.isPMF)return{kurang:'pmf'};const B=bahan(L,k,fc);if(B.kurang)return B;const S=skenario(B,R.T.indexOf(L.Tk));if(!S)return{kurang:'distribusi'};const r=S.r;
- return{r,k,fc,B,tahun:B.E[1].length,tetap:B.tetap,naik:r[1].R>=r[0].R&&r[2].R>=r[1].R,am:B.E.map(e=>e.map(x=>x.tot))}}
+// Hasil: {r:[1 hari, 2 hari, 3 hari]} atau {kurang: 'hss'|'harian'|'tahun'|'distribusi'}
+function hitung(L,k,fc){const B=bahan(L,k,fc);if(B.kurang)return B;const T=kalaRinci(L),S=skenario(B,R.T.indexOf(T));if(!S)return{kurang:'distribusi'};const r=S.r;
+ return{r,T,k,fc,B,tahun:B.E[1].length,tetap:B.tetap,naik:r[1].R>=r[0].R&&r[2].R>=r[1].R,am:B.E.map(e=>e.map(x=>x.tot))}}
 // semua kala ulang yang hujan rencananya dapat dihitung: [{T, r:[1, 2, 3 hari]}]
 const semuaKala=B=>R.T.map((_,i)=>skenario(B,i)).filter(Boolean);
 // urutan hari: pecahan hari kejadian yang dipakai (x), diurutkan kecil ke besar dan besar ke kecil
@@ -76,5 +78,5 @@ function kepekaan(B,x,r1,T,ulang){const{L,k,fc}=B,iT=R.T.indexOf(T),K0=lossK(),j
  if(a.length>50)D.push(['hujan',{R:ciPct(a,.05)*arf},{R:ciPct(a,.95)*arf}],['rasio',{R:ciPct(c,.05)*r24*arf},{R:ciPct(c,.95)*r24*arf}]);
  if(/^(td|m24)$/.test(L.hy)&&!B.tetap)D.push(['durasi',{jam:pola(L.hy,12)},{jam:pola(L.hy,4)}]);
  return{dasar:jalan({}),fcAtas,Qb,n:a.length,rentang:{hujan:[ciPct(a,.05)*arf,ciPct(a,.95)*arf],rasio:[ciPct(c,.05),ciPct(c,.95)]},baris:D.map(([id,p,q])=>({id,a:jalan(p),b:jalan(q)})).sort((p,q)=>Math.abs(q.b.qp-q.a.qp)-Math.abs(p.b.qp-p.a.qp))}}
-window.HidroBerurutan={hitung,semuaKala,urutan,keringLagi,kepekaan,bahan,harian,kejadian,fcTanah,hujanEfektif,FC,MIN_TAHUN};
+window.HidroBerurutan={hitung,kalaRinci,semuaKala,urutan,keringLagi,kepekaan,bahan,harian,kejadian,fcTanah,hujanEfektif,FC,MIN_TAHUN};
 })();
