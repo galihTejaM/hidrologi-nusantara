@@ -44,8 +44,8 @@ const isian=()=>{const p=letak(),f0=$('gndem').files[0],Q=debit();return{Q,p,km:
  sig:JSON.stringify([Q.kurang?0:Q.q.map(v=>+v.toPrecision(5)),Q.kurang?0:Q.t.map(Math.round),p&&p.map(v=>+v.toFixed(5)),$('gnjar').value,$('gnsel').value,$('gnlama').value,$('gntaj').checked,f0?f0.name+f0.size:''])}};
 const sidik=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
 // ---------- kemajuan ----------
-const kabar=(t,k)=>{$('gnst').innerHTML=t?`<div class="${k||'nt'} mt">${t}</div>`:''};
-function maju(t,p){let b=$('gnst').querySelector('.gnmj');if(!b){$('gnst').innerHTML='<div class="gnmj"><i class="gnptr" aria-hidden="true"></i><span></span><b class="notr"></b><div class="gnbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Kemajuan hitungan genangan"><i></i></div></div>';b=$('gnst').firstChild}
+const kabar=(t,k,st=$('gnst'))=>{st.innerHTML=t?`<div class="${k||'nt'} mt">${t}</div>`:''};
+function maju(t,p,st=$('gnst')){let b=st.querySelector('.gnmj');if(!b){st.innerHTML='<div class="gnmj"><i class="gnptr" aria-hidden="true"></i><span></span><b class="notr"></b><div class="gnbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Kemajuan hitungan genangan"><i></i></div></div>';b=st.firstChild}
  const n=Math.floor(p*100)+'%',s=b.children[1];if(s.dataset.t!==t){s.dataset.t=t;s.textContent=t}b.children[2].textContent=n;b.querySelector('.gnbar').setAttribute('aria-valuenow',Math.floor(p*100));b.querySelector('.gnbar i').style.width=n}
 const tombol=v=>{const a=box.querySelector('[data-gn=hitung]'),b=box.querySelector('[data-gn=henti]');a.disabled=v;b.hidden=!v};
 function henti(){batal++;if(kerja){kerja.terminate();kerja=null}tombol(false);kabar('')}
@@ -63,19 +63,24 @@ async function hitung(){const o=isian(),n=++batal,sah=()=>n===batal;if(terbalik(
   R=HidroGenanganPeta.siap({...h,nx:h.G.nx,ny:h.G.ny,dx:h.G.dx,dy:h.G.dy,bb:h.G.bb,awal:h.G.awal,F,selang:s,Q:o.Q,k:E.k,sumber:E.sumber,isi:E.isi,bagian:E.bagian,lahan:!!L,L,sig:sidik(o.sig)});D=ringkas(R,o);const e=$('gndata');e.value=JSON.stringify(D);e.dispatchEvent(new Event('change',{bubbles:true}));kabar('');tombol(false);
   $('gnpt').hidden=false;if(!peta)peta=HidroGenanganPeta.buat($('gnpt'),t=>GR.forEach(q=>q.saat(t)));peta.dasar(null,null);peta.pasang(R,!matchMedia('(prefers-reduced-motion:reduce)').matches);segarkan();$('gnst').scrollIntoView({block:'start',behavior:'smooth'});ambilDasar(R)}
  catch(e){if(!sah())return;henti();if(!e.jelas)console.error(e);kabar(e.jelas?esc(e.message):'Hitungan belum berhasil. Periksa sambungan internet lalu coba lagi.','er')}}
-function ambilDasar(r){const m=1200/Math.max(r.nx,r.ny),w=Math.round(r.nx*m),h=Math.round(r.ny*m),o={bb:r.bb,w,h,luar:'warna'};dasarGbr=null;
- HidroPetaDasar.susun({...o,jenis:'satelit'}).catch(()=>HidroPetaDasar.susun({...o,jenis:'relief'})).then(async q=>{const i=new Image();i.src=q.url;await i.decode();if(R===r){dasarGbr=i;r.sumberPeta=q.a;peta.dasar(i,async(bb,w,h)=>{const x=await HidroPetaDasar.susun({bb,w,h,luar:'warna',jenis:/Sentinel/.test(q.a)?'satelit':'relief'}),y=new Image();y.src=x.url;await y.decode();return y});nanti()}}).catch(()=>{})}
+function ambilDasar(r){dasarGbr=null;dasarPeta(r,()=>peta,()=>R===r,i=>{dasarGbr=i;nanti()})}
+// citra di bawah genangan: dipasang ke peta bila hasil r masih yang terbaru; dipakai juga kartu hulu bendungan
+function dasarPeta(r,peta,sah,selesai){const m=1200/Math.max(r.nx,r.ny),w=Math.round(r.nx*m),h=Math.round(r.ny*m),o={bb:r.bb,w,h,luar:'warna'};
+ HidroPetaDasar.susun({...o,jenis:'satelit'}).catch(()=>HidroPetaDasar.susun({...o,jenis:'relief'})).then(async q=>{const i=new Image();i.src=q.url;await i.decode();if(sah()){r.sumberPeta=q.a;peta().dasar(i,async(bb,w,h)=>{const x=await HidroPetaDasar.susun({bb,w,h,luar:'warna',jenis:/Sentinel/.test(q.a)?'satelit':'relief'}),y=new Image();y.src=x.url;await y.decode();return y});selesai(i)}}).catch(()=>{})}
 // ringkasan angka untuk tabel, laporan, dan simpanan
-function ringkas(r,o){const s=r.dx*r.dy/1e6,G=r.G;let a=0,t=0,b=0,hm=0,vm=0,tepi=0,ba=0;const w=4e3/r.dx,ujung=G.jalur[G.jalur.length-1],ux=ujung%r.nx,uy=(ujung/r.nx)|0;
- for(const i of r.basah){if(r.hm[i]<10)continue;a++;t+=G.tani[i];b+=G.bangun[i];if(r.bh[i]>=4)ba++;hm=Math.max(hm,r.hm[i]);vm=Math.max(vm,r.vm[i]);const x=i%r.nx,y=(i/r.nx)|0;if((x<2||y<2||x>r.nx-3||y>r.ny-3)&&Math.hypot(x-ux,y-uy)>w)tepi++}
+function ringkas(r,o){const G=r.G;let tepi=0;const w=4e3/r.dx,ujung=G.jalur[G.jalur.length-1],ux=ujung%r.nx,uy=(ujung/r.nx)|0;
+ for(const i of r.basah){if(r.hm[i]<10)continue;const x=i%r.nx,y=(i/r.nx)|0;if((x<2||y<2||x>r.nx-3||y>r.ny-3)&&Math.hypot(x-ux,y-uy)>w)tepi++}
+ const n=Math.max(1,Math.floor(r.luas.length/60)),B=o.Q.B;return{...luasan(r),Qt:cuplik(o.Q),v:1,sig:r.sig,air:$('gnair').value,Qp:Math.round(Math.max(...o.Q.q)),r95:B?B.r95.map(Math.round):null,B:B?[+B.hw.toFixed(3),+(B.V/1e6).toFixed(3),+B.B.toFixed(1),+B.t.toFixed(3)]:null,T:o.Q.H?o.Q.H.T:'',mulai:o.Q.mulai,
+  masuk:+(r.masuk/1e6).toFixed(2),galat:(r.masuk-r.keluar-r.sisa)/r.masuk,k:r.k,sel:Math.round(Math.sqrt(r.dx*r.dy)),jam:o.jam,km:+(G.jarak[G.jarak.length-1]/1000).toFixed(1),z0:+G.z[G.awal].toFixed(1),taj:+G.tajuk.toFixed(1),sumber:r.sumber,isi:r.isi,bagian:+r.bagian.toFixed(3),lahan:r.lahan,tepi,
+  L:r.luas.filter((_,i)=>i%n===0||i===r.luas.length-1),Lt:r.luas.map((_,i)=>+(i*r.selang/3600).toFixed(3)).filter((_,i)=>i%n===0||i===r.luas.length-1)}}
+// luas tergenang ≥ 0,1 m, nilai terbesar, dan titik di sepanjang sungai utama; dipakai juga kartu hulu bendungan
+function luasan(r){const s=r.dx*r.dy/1e6,G=r.G;let a=0,t=0,b=0,hm=0,vm=0,ba=0;for(const i of r.basah){if(r.hm[i]<10)continue;a++;t+=G.tani[i];b+=G.bangun[i];if(r.bh[i]>=4)ba++;hm=Math.max(hm,r.hm[i]);vm=Math.max(vm,r.vm[i])}
  // titik km: sel terdalam di sekitar alur (±1 sel)
  const T=r.titik.map(p=>{let k=p.i;for(let y=-1;y<=1;y++)for(let x=-1;x<=1;x++){const i=p.i+y*r.nx+x;if(r.hm[i]>r.hm[k])k=i}return r.hm[k]>=10?[p.km,(r.tb[k]-1)/60,r.hm[k]/100,r.vm[k]/100,+(G.z[k]+r.hm[k]/100).toFixed(1),r.bh[k]]:[p.km]});
  // luas tiap kelas lahan = bagian kelas itu di sel yang tergenang × luas sel; kedalaman = rata-rata berbobot luas
  const J=HidroMedan.LAHAN.length,la=new Float64Array(J),ld=new Float64Array(J);let jl=0;if(r.lahan)for(const i of r.basah){if(r.hm[i]<10)continue;for(let q=0;q<J;q++){const v=G.lh[i*J+q];la[q]+=v;ld[q]+=v*r.hm[i]/100;jl+=v}}
  const lh=[...la.keys()].filter(q=>la[q]).map(q=>[HidroMedan.LAHAN[q],+(la[q]*s/9/r.k/r.k).toFixed(3),+(ld[q]/la[q]).toFixed(2)]);
- const n=Math.max(1,Math.floor(r.luas.length/60)),B=o.Q.B;return{lh,Qt:cuplik(o.Q),v:1,sig:r.sig,air:$('gnair').value,Qp:Math.round(Math.max(...o.Q.q)),r95:B?B.r95.map(Math.round):null,B:B?[+B.hw.toFixed(3),+(B.V/1e6).toFixed(3),+B.B.toFixed(1),+B.t.toFixed(3)]:null,T:o.Q.H?o.Q.H.T:'',mulai:o.Q.mulai,
-  luas:+(a*s).toFixed(2),bahaya:+(ba*s).toFixed(2),tani:+(t*s).toFixed(2),bangun:+(b*s).toFixed(2),hm:hm/100,vm:vm/100,masuk:+(r.masuk/1e6).toFixed(2),galat:(r.masuk-r.keluar-r.sisa)/r.masuk,titik:T,k:r.k,sel:Math.round(Math.sqrt(r.dx*r.dy)),jam:o.jam,km:+(G.jarak[G.jarak.length-1]/1000).toFixed(1),z0:+G.z[G.awal].toFixed(1),taj:+G.tajuk.toFixed(1),sumber:r.sumber,isi:r.isi,bagian:+r.bagian.toFixed(3),lahan:r.lahan,tepi,
-  L:r.luas.filter((_,i)=>i%n===0||i===r.luas.length-1),Lt:r.luas.map((_,i)=>+(i*r.selang/3600).toFixed(3)).filter((_,i)=>i%n===0||i===r.luas.length-1)}}
+ return{lh,luas:+(a*s).toFixed(2),bahaya:+(ba*s).toFixed(2),tani:+(t*s).toFixed(2),bangun:+(b*s).toFixed(2),hm:hm/100,vm:vm/100,titik:T}}
 // ---------- hasil ----------
 // hidrograf masuk paling banyak ±60 titik: semua titik patah hidrograf bobol tetap ikut
 function cuplik(Q){const n=Math.ceil(Q.t.length/60),p=Q.q.indexOf(Math.max(...Q.q));return Q.t.map((t,i)=>[+(t/3600).toFixed(3),+Q.q[i].toPrecision(5)]).filter((_,i)=>i%n===0||i===p||i===Q.t.length-1)}
@@ -94,10 +99,11 @@ function pesan(d){const z=num('gndas'),o=[];
  if(d.k>+$('gnsel').value)o.push(['nt',`<span>Daerahnya luas, jadi sel diperbesar menjadi ±${d.sel} m.</span>`]);
  if(d.tepi>3)o.push(['w','<span>Genangan mencapai tepi daerah hitungan. Pilih jarak sungai yang lebih panjang.</span>']);
  return o.map(([k,t])=>`<div class="${k} mt">${t}</div>`).join('')}
+const artiBahaya=id=>`${lip(id,'Arti tingkat bahaya H1 sampai H6','<div class="sc"><table><tr><th>Tingkat</th><th>Artinya</th></tr><tr><td>H1</td><td>Umumnya aman</td></tr><tr><td>H2</td><td>Tidak aman untuk mobil kecil</td></tr><tr><td>H3</td><td>Tidak aman untuk kendaraan, anak, dan lansia</td></tr><tr><td>H4</td><td>Tidak aman untuk orang dan kendaraan</td></tr><tr><td>H5</td><td>Bangunan biasa dapat rusak</td></tr><tr><td>H6</td><td>Semua jenis bangunan dapat runtuh</td></tr></table></div>')}`;
 function hasil(d){const basi=sidik(isian().sig)!==d.sig;return `${basi?'<div class="w mt"><b>Isian berubah.</b> <span>Hasil di bawah memakai isian sebelumnya; tekan Hitung genangan untuk memperbaruinya.</span></div>':''}${R?`<div class="sm gnsum">${esc([R.sumberPeta||'','elevasi '+SUMBER[R.sumber],R.lahan?'tutupan lahan © ESA WorldCover 2021':''].filter(Boolean).join('; '))}</div><p class="gnaksi"><button type="button" class="btn" data-gn="png">Unduh PNG</button><button type="button" class="btn" data-gn="tif">Unduh GeoTIFF kedalaman</button></p>`:'<div class="nt mt"><span>Ringkasan hitungan terakhir. Tekan Hitung genangan untuk menampilkan petanya lagi.</span></div>'}
  <div class="gnbig">${[[g(d.Qp,0),'m³/s','debit puncak masuk'],[g(d.luas,1),'km²','luas yang pernah tergenang'],[g(d.bangun*100,0),'ha','permukiman tergenang'],[g(d.tani*100,0),'ha','lahan pertanian tergenang'],[g(d.masuk,1),'juta m³','air masuk'],[g(d.bahaya,1),'km²','daerah berbahaya (H4 sampai H6)']].map(([v,u,t])=>`<div><b class="notr">${v}</b><span><span>${u}</span> <span>${t}</span></span></div>`).join('')}</div>
  ${pesan(d)}${d.Qt?grafik('Debit masuk (m³/s)','q'):''}${grafik('Luas tergenang (km²)','l')}<h3 class="gnh">Kapan air tiba</h3>${tabel(d)}${daftarLahan(d)}
- ${lip('gnbh','Arti tingkat bahaya H1 sampai H6','<div class="sc"><table><tr><th>Tingkat</th><th>Artinya</th></tr><tr><td>H1</td><td>Umumnya aman</td></tr><tr><td>H2</td><td>Tidak aman untuk mobil kecil</td></tr><tr><td>H3</td><td>Tidak aman untuk kendaraan, anak, dan lansia</td></tr><tr><td>H4</td><td>Tidak aman untuk orang dan kendaraan</td></tr><tr><td>H5</td><td>Bangunan biasa dapat rusak</td></tr><tr><td>H6</td><td>Semua jenis bangunan dapat runtuh</td></tr></table></div>')}
+ ${artiBahaya('gnbh')}
  ${rinci(`<b>Rumus:</b> <span>aliran 2D inersia lokal, sel ±${d.sel} m, ${d.jam} jam; kekasaran Manning menurut tutupan lahan.</span> <span>Selisih neraca air ${g(Math.abs(d.galat)*100,3)}%.</span>`,'<b>Rujukan:</b> <span class="notr">Bates dkk. (2010) J. Hydrol. 387; de Almeida dkk. (2012) WRR 48; Froehlich (1995); Barnes dkk. (2014); Ball dkk. (2019) ARR Buku 6.</span>',`<b>Batasan:</b> <span>untuk kajian awal; dasar sungai, tanggul, jembatan, anak sungai, dan pasang laut tidak ada di DEM, dan air di dekat bendungan bisa tiba lebih cepat dari hitungan.</span> <span>Penampang sungai ukur dan DEM rinci</span> <b>${KOSONG}</b>.`)}`}
 const terbalik=()=>$('gnair').value!=='banjir'&&num('gnatas')<=num('gndas');
 function keterangan(){const Q=debit(),B=Q.B,m=$('gnair').value;if(terbalik())return '<span class="gnsalah">Elevasi puncak harus lebih tinggi dari elevasi dasar. Tulis desimal dengan koma, misalnya 53,175.</span>';if(Q.kurang)return Q.kurang;return `${B?`<span>Debit puncak bobol</span> <b class="notr">${g(B.Qp,0)} m³/s</b> <span>(rentang 95%: ${g(B.r95[0],0)}–${g(B.r95[1],0)})</span>, <span>rumus dan bukaannya diatur di</span> ${nomor()}.`:''}${Q.H?` <span>Banjir rencana ${Q.H.T}</span>, <span class="notr">${Q.H.nama} ${g(Math.max(...Q.H.q),0)} m³/s</span>.`:''}`}
@@ -127,5 +133,5 @@ document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#kr
 new MutationObserver(()=>GR.forEach(q=>q.ulang())).observe(document.documentElement,{attributes:true,attributeFilter:['class','data-theme']});
 const p7=$('p7'),pasang=()=>{if(p7&&box.parentNode!==p7){p7.appendChild(box);nanti()}};if(p7){new MutationObserver(pasang).observe(p7,{childList:true});pasang()}
 const out=$('out');if(out)new MutationObserver(nanti).observe(out,{childList:true});
-window.HidroGenanganKartu={laporan,hasil:()=>R};
+window.HidroGenanganKartu={laporan,hasil:()=>R,alat:{SUMBER,outlet,sidik,maju,kabar,dasarPeta,luasan,daftarLahan,urutLahan,jumlah,NAMA,artiBahaya}};
 })();

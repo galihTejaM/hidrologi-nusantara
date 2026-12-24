@@ -78,7 +78,7 @@ Mengalirkan air, jam ke-# dari #…	Routing water, hour # of #…	正在演算�
 Letak bendungan belum diketahui. Impor batas DAS di tab # atau isi lintang dan bujurnya.	The dam location is unknown. Import the catchment boundary in tab # or enter its latitude and longitude.	坝址未知。请在第 # 页导入流域边界或输入经纬度。	ダムの位置が不明です。タブ # で流域界を取り込むか、緯度と経度を入力してください。
 Letak bendungan di luar wilayah Indonesia. Periksa lintang dan bujur.	The dam location is outside Indonesia. Check the latitude and longitude.	坝址不在印度尼西亚境内。请检查经纬度。	ダムの位置がインドネシア国外です。緯度と経度を確認してください。
 Letak bendungan berada di laut atau di luar daerah hitungan.	The dam location is in the sea or outside the area.	坝址位于海中或计算区域之外。	ダムの位置が海上または計算範囲外です。
-Berkas DEM tidak mencakup daerah hilir bendungan.	The DEM file does not cover the area downstream of the dam.	DEM 文件未覆盖大坝下游区域。	DEM ファイルがダム下流を覆っていません。
+Berkas DEM tidak mencakup daerah hitungan.	The DEM file does not cover the modelled area.	DEM 文件未覆盖计算区域。	DEM ファイルが計算範囲を含んでいません。
 Hitungan belum berhasil. Periksa sambungan internet lalu coba lagi.	The calculation did not finish. Check the internet connection and try again.	计算未完成。请检查网络连接后重试。	計算できませんでした。インターネット接続を確認して再試行してください。
 Berkas belum tersimpan. Coba lagi.	The file was not saved. Try again.	文件未保存。请重试。	ファイルを保存できませんでした。再試行してください。
 Unduh GeoTIFF kedalaman	Download depth GeoTIFF	下载水深 GeoTIFF	水深 GeoTIFF をダウンロード

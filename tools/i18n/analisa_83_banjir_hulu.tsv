@@ -1,0 +1,53 @@
+// Kartu 2D banjir di hulu bendungan (tab 10)
+2D banjir di hulu bendungan	2D flood upstream of the dam	大坝上游二维洪水	ダム上流の2D洪水
+Lihat hujan lebat mengalir dari seluruh DAS sampai ke bendungan.	Watch heavy rain flow from the whole watershed down to the dam.	查看暴雨从整个流域流向大坝的过程。	豪雨が流域全体からダムまで流れる様子を確認します。
+Lama hujan berturut-turut	Consecutive rain duration	连续降雨时长	連続降雨時間
+Ketelitian dan DEM sendiri	Precision and your own DEM	精度与自有 DEM	精度と独自の DEM
+Cepat	Fast	快速	高速
+Teliti, bisa beberapa menit di HP	Detailed, may take a few minutes on a phone	精细，手机上可能需要几分钟	高精度（スマホでは数分かかる場合あり）
+DEM DAS sendiri (GeoTIFF), opsional	Your own watershed DEM (GeoTIFF), optional	自有流域 DEM（GeoTIFF），可选	独自の流域 DEM（GeoTIFF、任意）
+Hitung banjir	Compute flood	计算洪水	洪水を計算
+Hidrograf tab 5 belum dapat dihitung.	The tab 5 hydrograph cannot be computed yet.	第 5 页的过程线尚无法计算。	タブ5のハイドログラフはまだ計算できません。
+Hujan harian dari tab 1 belum ada.	Daily rainfall from tab 1 is not available yet.	第 1 页尚无日降雨数据。	タブ1の日雨量がまだありません。
+Hujan harian belum sampai 10 tahun.	Daily rainfall covers less than 10 years.	日降雨数据不足 10 年。	日雨量が10年分に達していません。
+Hujan untuk kala ulang ini tidak dapat dihitung dari data yang ada.	Rainfall for this return period cannot be computed from the available data.	现有数据无法计算该重现期的降雨。	この再現期間の雨量は現在のデータから計算できません。
+Batas DAS belum diimpor di tab 1.	The watershed boundary has not been imported in tab 1.	第 1 页尚未导入流域边界。	タブ1で流域界がまだ取り込まれていません。
+Hujan # mm, yang mengalir # mm.	Rainfall # mm, of which # mm runs off.	降雨 # mm，其中产流 # mm。	雨量 # mm、うち流出 # mm。
+Debit puncak hidrograf tab 5	Tab 5 hydrograph peak discharge	第 5 页过程线洪峰流量	タブ5ハイドログラフのピーク流量
+Pembagian hujan per hari dari kejadian tahun #.	Daily rainfall split taken from the # event.	逐日降雨分配取自 # 年的事件。	日ごとの雨量配分は#年の事例によります。
+DAS ini terlalu luas untuk hitungan 2D di perangkat. Batasnya kira-kira # km × # km.	This watershed is too large for 2D computation on the device. The limit is about # km × # km.	该流域过大，无法在设备上进行二维计算。上限约为 # km × # km。	この流域は端末での2D計算には広すぎます。上限は約 # km × # km です。
+Batas DAS terlalu kecil atau tidak terbaca untuk hitungan 2D.	The watershed boundary is too small or unreadable for 2D computation.	流域边界过小或无法读取，不能进行二维计算。	流域界が小さすぎるか読み取れないため2D計算ができません。
+Mengambil elevasi DAS…	Fetching watershed elevation…	正在获取流域高程…	流域の標高を取得中…
+Menyiapkan alur sungai…	Preparing river channels…	正在准备河道…	河道を準備中…
+Mengalirkan hujan, jam ke-# dari #…	Routing rainfall, hour # of #…	正在演算降雨径流，第 # / # 小时…	雨水を流下計算中、#/#時間…
+Titik keluar	Outlet	流域出口	流域出口
+Peta banjir 2D di hulu bendungan	2D flood map upstream of the dam	大坝上游二维洪水图	ダム上流の2D洪水図
+Model 2D	2D model	二维模型	2Dモデル
+Hidrograf tab 5	Tab 5 hydrograph	第 5 页过程线	タブ5ハイドログラフ
+Hujan ini terlalu kecil untuk model 2D.	This rainfall is too small for the 2D model.	该降雨对二维模型而言过小。	この雨量は2Dモデルには小さすぎます。
+Baru #% air yang keluar dari DAS di akhir hitungan karena lapisan air tipis tertahan di lereng. Pakai debit hidrograf tab #.	Only #% of the water has left the watershed by the end because thin water layers are held on the slopes. Use the tab # hydrograph discharge.	计算结束时仅有 #% 的水流出流域，因为薄层水滞留在坡面上。请使用第 # 页过程线的流量。	薄い水層が斜面に留まるため、計算終了時に流域から出た水は#%だけです。タブ#の流量を使ってください。
+Debit 2D ini terlalu besar untuk dipakai.	This 2D discharge is too large to use.	该二维流量过大，不宜采用。	この2D流量は大きすぎて使えません。
+Nilainya di atas kurva Creager C150 (C = #), batas atas banjir yang wajar untuk luas DAS ini. Pakai animasinya untuk melihat pola aliran saja.	It is above the Creager C150 curve (C = #), the upper limit of a reasonable flood for this watershed area. Use the animation only to see the flow pattern.	其值高于 Creager C150 曲线（C = #），即该流域面积合理洪水的上限。动画仅用于查看水流形态。	Creager C150 曲線（C = #）を上回り、この流域面積で妥当な洪水の上限を超えています。アニメーションは流れの様子を見る目的だけに使ってください。
+Debit masih naik di akhir hitungan, jadi puncaknya belum tercapai.	Discharge is still rising at the end, so the peak has not been reached.	计算结束时流量仍在上升，尚未达到洪峰。	計算終了時も流量が増加中で、ピークに達していません。
+Server elevasi belum bisa dihubungi, jadi dipakai Terrain Tiles yang lebih kasar. Coba hitung lagi nanti.	The elevation server cannot be reached, so the coarser Terrain Tiles are used. Try again later.	无法连接高程服务器，因此使用较粗的 Terrain Tiles。请稍后重试。	標高サーバーに接続できないため、粗い Terrain Tiles を使用しました。後でもう一度計算してください。
+Tutupan lahan belum bisa diambil, jadi kekasaran lereng memakai satu nilai (n #). Coba hitung lagi.	Land cover could not be fetched, so slope roughness uses a single value (n #). Try again.	无法获取土地覆盖，坡面糙率使用单一值（n #）。请重新计算。	土地被覆を取得できないため、斜面の粗度は単一値（n #）です。もう一度計算してください。
+Luas DAS di peta # km², sedangkan luas di tab # # km²; debit kedua cara jadi kurang sebanding.	The mapped watershed area is # km² but tab # uses # km², so the two discharges are less comparable.	地图流域面积为 # km²，而第 # 页为 # km²，两种流量的可比性降低。	地図の流域面積は # km²、タブ#は # km² のため、両者の流量は比較しにくくなります。
+Hasil di bawah memakai isian sebelumnya; tekan Hitung banjir untuk memperbaruinya.	The results below use the previous inputs; press Compute flood to update them.	以下结果使用之前的输入；点击“计算洪水”更新。	以下の結果は以前の入力によるものです。「洪水を計算」を押して更新してください。
+Ringkasan hitungan terakhir. Tekan Hitung banjir untuk menampilkan petanya lagi.	Summary of the last computation. Press Compute flood to show the map again.	上次计算摘要。点击“计算洪水”重新显示地图。	前回の計算の要約です。「洪水を計算」を押すと地図が再表示されます。
+Hujan # jam,	Rainfall # hours,	降雨 # 小时，	降雨 # 時間、
+debit puncak model 2D	2D model peak discharge	二维模型洪峰流量	2Dモデルのピーク流量
+debit puncak hidrograf tab 5	tab 5 hydrograph peak discharge	第 5 页过程线洪峰流量	タブ5ハイドログラフのピーク流量
+puncak 2D sejak hujan mulai	2D peak since rain started	二维洪峰距降雨开始	降雨開始から2Dピークまで
+hujan efektif di DAS	effective rainfall in the watershed	流域有效降雨	流域の有効雨量
+Puncak model 2D #% lebih rendah dari hidrograf tab #.	The 2D model peak is #% lower than the tab # hydrograph.	二维模型洪峰比第 #2 页过程线低 #1%。	2Dモデルのピークはタブ#2より#1%低い値です。
+Puncak model 2D #% lebih tinggi dari hidrograf tab #.	The 2D model peak is #% higher than the tab # hydrograph.	二维模型洪峰比第 #2 页过程线高 #1%。	2Dモデルのピークはタブ#2より#1%高い値です。
+Debit desain tetap memakai hidrograf tab 5.	The design discharge still uses the tab 5 hydrograph.	设计流量仍采用第 5 页过程线。	設計流量は引き続きタブ5を使用します。
+Debit di titik keluar DAS (m³/s)	Discharge at the watershed outlet (m³/s)	流域出口流量 (m³/s)	流域出口の流量 (m³/s)
+Hujan efektif (mm/jam)	Effective rainfall (mm/h)	有效降雨 (mm/h)	有効雨量 (mm/h)
+Di sepanjang sungai utama	Along the main river	沿主河道	本川に沿って
+Jarak dari titik keluar	Distance from the outlet	距出口距离	出口からの距離
+aliran 2D inersia lokal, sel ±# m, # jam; hujan efektif dari tab # jatuh merata di seluruh DAS.	2D local-inertia flow, ±# m cells, # hours; effective rainfall from tab # falls evenly over the whole watershed.	二维局部惯性流，网格 ±# m，# 小时；第 # 页的有效降雨均匀降落在整个流域。	2D局所慣性流、セル ±# m、# 時間。タブ#の有効雨量が流域全体に一様に降るとします。
+untuk kajian awal; aliran dasar, genangan waduk, dan dasar sungai yang sebenarnya tidak dihitung, dan debit 2D ikut berubah bila ukuran sel diganti.	for preliminary study; baseflow, the reservoir pool, and the real river bed are not computed, and the 2D discharge changes with the cell size.	仅供初步研究；未计算基流、水库回水和真实河床，且二维流量随网格大小变化。	予備検討用。基底流、貯水池の湛水、実際の河床は計算せず、2D流量はセルの大きさによって変わります。
+Debit banjir terukur untuk kalibrasi	Measured flood discharge for calibration	用于率定的实测洪水流量	検定用の実測洪水流量
+0,5 PMF	0.5 PMF	0.5 PMF	0.5 PMF
+# jam (# hari)	# hours (# days)	# 小时（# 天）	# 時間（#日）

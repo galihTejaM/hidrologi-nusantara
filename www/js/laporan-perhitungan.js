@@ -1,4 +1,7 @@
 // ===== Laporan perhitungan: pendahuluan, diagram alur, dan lampiran =====
+// kalimat batasan tentang genangan 2D: menyebut hanya bagian yang benar-benar dihitung (kartu 2D di tab 10)
+function rcG2(){const d=[window.HidroHuluKartu&&HidroHuluKartu.laporan()&&'hulu',window.HidroGenanganKartu&&HidroGenanganKartu.laporan()&&'hilir'].filter(Boolean).join(' dan ');
+ return d?`Tinggi muka air dan luas genangan hanya dihitung di ${d} bendungan, dengan data elevasi satelit untuk kajian awal.`:'Kegiatan ini tidak menghitung tinggi muka air sungai, luas genangan, atau aliran di dataran banjir.'}
 function rcHyNm(){const e=document.getElementById('iHy');return e&&e.options[e.selectedIndex]?e.options[e.selectedIndex].text.trim():''}
 function rcBab(pid){const r=RCS.find(x=>x[0]===pid);return r?+r[1]+3:''}
 function rcBabK(){return +RCS[RCS.length-1][1]+4}
@@ -16,7 +19,7 @@ async function rcPre(IR,CX){const das=(PG.pl&&PG.pl.das)||'DAS',A=+(($('#iA')||{
   `Data hujan utama adalah hujan harian GPM IMERG Final Run [versi produk: data perlu dilengkapi] tahun ${YR[0]}–${YR[1]} pada ${GPMALL.length} titik grid 0,1° × 0,1°${nst?`, dengan ${nst} stasiun hujan sebagai pembanding`:''}. Mutu hasil sangat bergantung pada mutu data ini.`,
   'Hujan rencana dihitung dari seri hujan harian maksimum tahunan. Sebaran yang diuji adalah Gumbel, Log Pearson III, Log Normal, dan GEV. Kala ulang yang dihitung 1,01 sampai 1.000 tahun, ditambah PMP cara Hershfield. Hasil kala ulang besar merupakan perkiraan di luar rentang data, sehingga ketidakpastiannya besar.',
   `Hujan harian dibagi menjadi hujan per jam dengan pola ${hyN[L&&L.hy]||rcHyNm()||'yang dipilih'}${L&&!['tani','scs1','scs1a','scs2','scs3'].includes(L.hy)?` selama ${L.Td} jam`:''}. Kehilangan air dihitung dengan metode SCS-CN.`,
-  'Aliran banjir dihitung dengan hidrograf satuan sintetis (SCS, Snyder, ITB, dan Nakayasu). '+(window.HidroGenanganKartu&&HidroGenanganKartu.laporan()?'Tinggi muka air dan luas genangan hanya dihitung di hilir bendungan, dengan data elevasi satelit untuk kajian awal.':'Kegiatan ini tidak menghitung tinggi muka air sungai, luas genangan, atau aliran di dataran banjir.'),
+  'Aliran banjir dihitung dengan hidrograf satuan sintetis (SCS, Snyder, ITB, dan Nakayasu). '+rcG2(),
   cal?'Parameter hidrograf dicocokkan dengan kejadian banjir yang tercatat pada bagian '+rcBab('p8')+'.':'Belum ada data debit yang dipakai untuk kalibrasi, sehingga hasil hidrograf belum diuji terhadap banjir yang benar-benar terjadi.',
   'Kegiatan ini tidak membahas angkutan sedimen, kualitas air, serta perubahan iklim dan tata guna lahan di masa depan.'].map(x=>({t:'li',x})));
  rcLaw(IR,CX);rcTheory(IR,CX);rcMethod(IR,CX);IR.push({t:'h2c',n:'3.4',x:'Diagram alur kegiatan',id:CX.sid()});
@@ -236,8 +239,10 @@ async function rcSusun(){await rpSiap();const IR=[],F=(v,d=2)=>isFinite(v)?f(v,d
     else if(it.t==='kpi')TB('Ringkasan '+(it.cap||title),rcPair(it.rows,'Keterangan','Nilai'),'Hasil perhitungan');
     else if(it.t==='img'&&card.id==='hgbox'&&!card.__hg){card.__hg=1;await rcHgGrid(IR,fn)}else if(it.t==='img'){if(!it.el.isConnected&&/^(hgbox|qabox)$/.test(card.id)){const c2=document.getElementById(card.id),e2=c2&&c2.querySelectorAll('svg.ch')[it.ci];if(e2)it.el=e2}let lg=[];const isCdf=!!it.el.closest('#cdfbox');try{lg=isCdf?cdfLeg():rpLeg(rpLgOf(it.el));if(!lg.length&&card.querySelectorAll('svg.ch').length<=1)lg=rpLeg(card)}catch(_){}const n0=nf;await IM(isCdf?'Kurva hujan rencana dari data GPM dan stasiun hujan ('+(CDM[CDF.meth]||CDF.meth)+')':(it.cap||title),it.el,lg);if(nf>n0){const cp=IR[IR.length-1].cap,no=cp.match(/Gambar ([^:]+):/)[1];(isCdf?cdfExplain(no):rcFigEx(cp,card,title)).forEach(x=>IR.push({t:'p',x}))}}
     else if(it.t==='note'){const t=rcDeUI(it.x);if(t)IR.push({t:'note',x:t,k:it.k})}}}
-  if(pid==='p9'&&window.HidroGenanganKartu){const G=HidroGenanganKartu.laporan();if(G){IR.push({t:'h2c',n:'',x:G.judul,id:'s'+(++sid)});G.p.forEach(x=>IR.push({t:'p',x}));TB('Waktu tiba dan kedalaman air di hilir bendungan',G.tabel,'Hasil perhitungan');if(G.lahan)TB('Luas tergenang menurut tutupan lahan',G.lahan,'Hasil perhitungan; tutupan lahan ESA WorldCover 2021');
-   for(const q of G.gambar){const b=await new Promise(o=>q.c.toBlob(o,'image/jpeg',.9));nf++;IR.push({t:'img',cap:'Gambar '+fn()+': '+q.cap,src:await rpBlobUrl(b),w:q.c.width,h:q.c.height})}}}
+  // genangan 2D: hulu bendungan di bab hidrograf, hilir bendungan di bab bendungan
+  const G2=pid==='p2'?window.HidroHuluKartu&&HidroHuluKartu.laporan():pid==='p9'?window.HidroGenanganKartu&&HidroGenanganKartu.laporan():null;
+  if(G2){IR.push({t:'h2c',n:'',x:G2.judul,id:'s'+(++sid)});G2.p.forEach(x=>IR.push({t:'p',x}));TB(G2.capTabel||'Waktu tiba dan kedalaman air di hilir bendungan',G2.tabel,'Hasil perhitungan');if(G2.lahan)TB(pid==='p2'?'Luas tergenang di hulu bendungan menurut tutupan lahan':'Luas tergenang menurut tutupan lahan',G2.lahan,'Hasil perhitungan; tutupan lahan ESA WorldCover 2021');
+   for(const q of G2.gambar){const b=await new Promise(o=>q.c.toBlob(o,'image/jpeg',.9));nf++;IR.push({t:'img',cap:'Gambar '+fn()+': '+q.cap,src:await rpBlobUrl(b),w:q.c.width,h:q.c.height})}}
   const nr=IR.NR&&RCNR[pid]?IR.NR.laporan(RCNR[pid]):[];if(nr.length){IR.push({t:'h2c',n:'',x:'Pembahasan',id:'s'+(++sid)});nr.forEach(x=>IR.push({t:'p',x:rcClean(x)}))}}
  chap=String(rcBabK());IR.push({t:'sec',n:chap+'.',x:'Kesimpulan dan Saran',id:'s'+(++sid)});rcConc(IR,CX);rcSaran(IR,CX);rcCek(IR,CX);
  rcPost(IR,CX);

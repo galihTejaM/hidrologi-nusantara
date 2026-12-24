@@ -32,26 +32,31 @@ function piksel(R,k,j,x0,y0,s,w,h,p){p.fill(0);if(k==='lh'&&!R.L)return;const nx
 const kanvas=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
 function tulis(g,t,x,y,kanan,s=14){g.font=`600 ${s}px system-ui,sans-serif`;g.textAlign=kanan?'right':'left';g.lineJoin='round';g.lineWidth=s/3.5;g.strokeStyle='#06120dcc';g.strokeText(t,x,y);g.fillStyle='#fff';g.fillText(t,x,y)}
 const noktah=(g,x,y,w,r=5)=>{g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=w;g.fill();g.lineWidth=2;g.strokeStyle='#06120d';g.stroke()};
-// bendungan, titik km, dan skala batang; X, Y = fungsi letak sel → piksel, m = piksel per meter
-function tanda(g,R,X,Y,m,W,s=14){const nama=(t,x,y,w,r)=>{noktah(g,x,y,w,r);const ki=x>W-s*(t.length*.62+1.5);tulis(g,t,ki?x-r-4:x+r+4,y+5,ki,s)};for(const p of R.titik)nama(p.km+' km',X(p.i%R.nx+.5),Y((p.i/R.nx|0)+.5),'#fff',5);
- nama(T('Bendungan'),X(R.awal%R.nx+.5),Y((R.awal/R.nx|0)+.5),'#ffd21f',6);
+// batas DAS (R.garis, bila ada), bendungan atau titik keluar (R.tanda), titik km, dan skala batang; X, Y = fungsi letak sel → piksel, m = piksel per meter
+function tanda(g,R,X,Y,m,W,s=14){if(R.garis){g.lineJoin='round';for(const[w,l]of[['#06120db3',3.2],['#ffffffe6',1.3]]){g.strokeStyle=w;g.lineWidth=l*s/14;for(const q of R.garis){g.beginPath();q.forEach((p,i)=>g[i?'lineTo':'moveTo'](X(p[0]),Y(p[1])));g.closePath();g.stroke()}}}
+ const nama=(t,x,y,w,r)=>{noktah(g,x,y,w,r);const ki=x>W-s*(t.length*.62+1.5);tulis(g,t,ki?x-r-4:x+r+4,y+5,ki,s)};for(const p of R.titik)nama(p.km+' km',X(p.i%R.nx+.5),Y((p.i/R.nx|0)+.5),'#fff',5);
+ nama(T(R.tanda||'Bendungan'),X(R.awal%R.nx+.5),Y((R.awal/R.nx|0)+.5),'#ffd21f',6);
  const km=[.5,1,2,5,10,20].filter(v=>v*1000*m<=W*.35).pop()||.2,b=km*1000*m;g.fillStyle='#fff';g.strokeStyle='#06120d';g.lineWidth=1;g.fillRect(W-14-b,14,b,5);g.strokeRect(W-14-b,14,b,5);tulis(g,f(km,km%1?1:0)+' km',W-14,36,true,s)}
-// kotak sel yang pernah tergenang, diberi pinggiran 8%
-function bingkai(R){let a=R.nx,b=0,c=R.ny,d=0;for(const i of R.basah){if(R.hm[i]<10)continue;const x=i%R.nx,y=(i/R.nx)|0;a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,y);d=Math.max(d,y)}if(b<a){a=0;b=R.nx;c=0;d=R.ny}const p=Math.max(b-a,d-c)*.08+3;return[Math.max(0,a-p),Math.max(0,c-p),Math.min(R.nx,b+p),Math.min(R.ny,d+p)]}
+// bagian peta yang ditampilkan pertama kali: R.kotak bila ada, selain itu kotak sel yang pernah tergenang dengan pinggiran 8%
+function bingkai(R){if(R.kotak)return R.kotak;let a=R.nx,b=0,c=R.ny,d=0;for(const i of R.basah){if(R.hm[i]<10)continue;const x=i%R.nx,y=(i/R.nx)|0;a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,y);d=Math.max(d,y)}if(b<a){a=0;b=R.nx;c=0;d=R.ny}const p=Math.max(b-a,d-c)*.08+3;return[Math.max(0,a-p),Math.max(0,c-p),Math.min(R.nx,b+p),Math.min(R.ny,d+p)]}
 function siap(R){const L=[];for(let i=0;i<R.hm.length;i++)if(R.hm[i])L.push(i);R.basah=Int32Array.from(L);const n=HidroMedan.LAHAN.length;R.lhAda=new Float64Array(n);if(R.L){R.dom=new Int8Array(R.hm.length).fill(-1);for(let i=0;i<R.hm.length;i++){let m=0;for(let q=0;q<n;q++){const v=R.G.lh[i*n+q];if(v>m){m=v;R.dom[i]=q}if(R.hm[i]>=10)R.lhAda[q]+=v}}}return R}
 // ---------- peta di dalam kartu ----------
-function buat(el,saatUbah){el.innerHTML=`<div class="gnpeta" role="img" aria-label="Peta genangan 2D di hilir bendungan"><canvas></canvas><canvas></canvas><div class="gninf" hidden></div><div class="gnzum"><button type="button" aria-label="Perbesar peta">+</button><button type="button" aria-label="Perkecil peta">−</button></div></div>
+function buat(el,saatUbah,aria='Peta genangan 2D di hilir bendungan'){el.innerHTML=`<div class="gnpeta" role="img" aria-label="${aria}"><canvas></canvas><canvas></canvas><div class="gninf" hidden></div><div class="gnzum"><button type="button" aria-label="Perbesar peta">+</button><button type="button" aria-label="Perkecil peta">−</button></div></div>
  <div class="gnput"><button type="button" class="btn pri" data-gn="putar">Putar</button><input type="range" min="0" max="1" step="0.1" value="0" aria-label="Geser waktu"></div>
  <div class="gnleg"></div><div class="gnlap">${Object.entries(LAPIS).map(([k,t])=>`<button type="button" class="btn sg" data-gnlap="${k}" aria-pressed="false">${t}</button>`).join('')}</div>`;
  const Q=s=>el.querySelector(s),pt=Q('.gnpeta'),[c1,c2]=pt.querySelectorAll('canvas'),g1=c1.getContext('2d'),g2=c2.getContext('2d'),geser=Q('input'),main=Q('[data-gn=putar]');
- let R=null,dasar=null,rinciGbr=null,tr=0,saatRinci=null,k='d',j=0,jalan=false,W=0,H=0,dpr=1,m=0,m0=0,ox=0,oy=0,pilih=null,off=null,im=null,P=[],t0=0,tg=0,daf=null,rt=0,ringan=false;
+ let R=null,dasar=null,rinciGbr=null,tr=0,saatRinci=null,k='d',j=0,jalan=false,W=0,H=0,dpr=1,m=0,m0=0,ox=0,oy=0,pilih=null,off=null,im=null,P=[],t0=0,tg=0,daf=null,rt=0,ringan=false,bawah=null,atas=null,kunciDiam=null;
  const X=c=>ox+c*R.dx*m,Y=r=>oy+r*R.dy*m,LW=()=>R.nx*R.dx*m,LH=()=>R.ny*R.dy*m;
  const batasi=()=>{const w=LW(),h=LH();ox=w<=W?(W-w)/2:Math.min(0,Math.max(W-w,ox));oy=h<=H?(H-h)/2:Math.min(0,Math.max(H-h,oy))};
  function ukur(pas){const b=pt.getBoundingClientRect();if(!b.width||!R)return;const w0=W;dpr=ringan?1:Math.min(2,devicePixelRatio||1);W=b.width;H=b.height;for(const c of[c1,c2]){c.width=W*dpr;c.height=H*dpr}m0=Math.min(W/(R.nx*R.dx),H/(R.ny*R.dy));
   if(pas||!w0){const[a,c,b,d]=bingkai(R);m=Math.max(m0,Math.min(W/((b-a)*R.dx),H/((d-c)*R.dy)));ox=W/2-(a+b)/2*R.dx*m;oy=H/2-(c+d)/2*R.dy*m}m=Math.max(m0,m);batasi();gambar();pertajam()}
+ // citra (di bawah air) dan tanda (di atas air) hanya digambar ulang bila letak peta, ukuran, atau citranya berubah, bukan di tiap bingkai
+ function diam(){const n=[R,dasar,rinciGbr,m,ox,oy,W,H,dpr,LOC];if(kunciDiam&&n.every((v,i)=>v===kunciDiam[i]))return;kunciDiam=n;if(!bawah||bawah.width!==c1.width||bawah.height!==c1.height){bawah=kanvas(c1.width,c1.height);atas=kanvas(c1.width,c1.height)}
+  const a=bawah.getContext('2d'),b=atas.getContext('2d');a.setTransform(dpr,0,0,dpr,0,0);a.fillStyle='#24343a';a.fillRect(0,0,W,H);if(dasar)a.drawImage(dasar,ox,oy,LW(),LH());if(rinciGbr){const k=rinciGbr.k;a.drawImage(rinciGbr.i,X(k[0]),Y(k[1]),(k[2]-k[0])*R.dx*m,(k[3]-k[1])*R.dy*m)}
+  b.setTransform(dpr,0,0,dpr,0,0);b.clearRect(0,0,W,H);tanda(b,R,X,Y,m,W)}
  function gambar(){if(!R||!W)return;// saat diputar cukup satu titik per piksel CSS; saat diam memakai ketelitian penuh layar
   const q=jalan?1:dpr,w=Math.round(W*q),h=Math.round(H*q);if(!off||off.width!==w||off.height!==h){off=kanvas(w,h);im=off.getContext('2d').createImageData(w,h)}piksel(R,k,j,-ox/(m*R.dx),-oy/(m*R.dy),1/(m*R.dx*q),w,h,im.data);off.getContext('2d').putImageData(im,0,0);
-  g1.setTransform(dpr,0,0,dpr,0,0);g1.fillStyle='#24343a';g1.fillRect(0,0,W,H);if(dasar)g1.drawImage(dasar,ox,oy,LW(),LH());if(rinciGbr){const b=rinciGbr.k;g1.drawImage(rinciGbr.i,X(b[0]),Y(b[1]),(b[2]-b[0])*R.dx*m,(b[3]-b[1])*R.dy*m)}g1.drawImage(off,0,0,W,H);tanda(g1,R,X,Y,m,W);
+  diam();g1.setTransform(1,0,0,1,0,0);g1.drawImage(bawah,0,0);g1.setTransform(dpr,0,0,dpr,0,0);g1.drawImage(off,0,0,W,H);g1.setTransform(1,0,0,1,0,0);g1.drawImage(atas,0,0);g1.setTransform(dpr,0,0,dpr,0,0);
   if(pilih){noktah(g1,X(pilih[0]),Y(pilih[1]),'#ff4fa3');info()}
   const s=j*R.selang,J=Math.floor(s/3600+1e-6),jt=`${J} jam ${Math.round(s/60)-J*60} menit`,t=T(k==='d'?jt:LAPIS[k]);geser.value=j;if(saatUbah)saatUbah(s/3600);if(!jalan)geser.setAttribute('aria-valuetext',T(jt));
   // jam ditulis di kanvas: teks HTML yang berganti 12 kali per detik memicu pemeriksaan ulang seluruh halaman

@@ -6,7 +6,7 @@
 // 4. server elevasi mati, DEM pengguna, DAS di luar Maluku, tepi air saat diperbesar, pekerjaan kosong, 4 bahasa, HP 360 px, laptop, kontras, CPU 4x/6x
 // Semua layanan (elevasi, tutupan lahan, citra) ditiru di sini, tanpa internet.
 // Siapkan: python3 -m http.server 8790 -d www   lalu: node tools/uji/uji_genangan_2d.js
-const {chromium}=require('playwright'),zlib=require('zlib'),fs=require('fs');const {TMP}=require('./folder');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const {chromium}=require('playwright'),fs=require('fs');const {TMP}=require('./folder');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const M=require('../../www/js/genangan-mesin.js'),D=require('../../www/js/genangan-medan.js');
 let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{gagal++;console.log('  ✗',n,info===undefined?'':JSON.stringify(info).slice(0,900))}};
 const maks=a=>{let m=-Infinity;for(const v of a)if(v>m)m=v;return m},acak=(s=7)=>()=>(s=(s*16807)%2147483647)/2147483647;
@@ -45,14 +45,7 @@ function medan(){console.log('2. Medan');
 const BD={maluku:[126.9,-3.4],kalimantan:[110.3,1.15]},S=1/3600;
 const tanah=(lon,lat)=>{const[x0,y0]=lon<118?BD.kalimantan:BD.maluku,x=Math.abs(lon-x0)*111200,y=(lat-y0)*110600;return y>25000?0:Math.max(.6,50-y*.002+Math.max(0,x-300)*.008+Math.max(0,-y)*.02)};
 const lahan=(lon,lat)=>{const[x0,y0]=lon<118?BD.kalimantan:BD.maluku,x=(lon-x0)*111200,y=(lat-y0)*110600;return y>25000?80:x>0&&x<600&&y>9000&&y<11000?50:Math.abs(x)<2500?40:10};
-// GeoTIFF tanpa kompresi yang isinya dihitung saat dibaca, jadi ubin sebesar aslinya tidak perlu dibuat
-function tiff(W,H,lon,lat,sel,byte,isi){const U=1024,nu=Math.ceil(W/U),nv=Math.ceil(H/U),n=nu*nv,B=U*U*byte,E=[[256,4,[W]],[257,4,[H]],[258,3,[byte*8]],[259,3,[1]],[262,3,[1]],[277,3,[1]],[322,4,[U]],[323,4,[U]],[324,4,Array.from({length:n},(_,i)=>32768+i*B)],[325,4,Array(n).fill(B)],[339,3,[byte===4?3:1]],[33550,12,[sel,sel,0]],[33922,12,[0,0,0,lon,lat,0]],[34735,3,[1,1,0,3,1024,0,1,2,1025,0,1,1,2048,0,1,4326]]];
- const k=Buffer.alloc(32768),u={3:2,4:4,12:8},tl=(t,v,o)=>t===3?k.writeUInt16LE(v,o):t===4?k.writeUInt32LE(v,o):k.writeDoubleLE(v,o);k.write('II');k.writeUInt16LE(42,2);k.writeUInt32LE(8,4);k.writeUInt16LE(E.length,8);let x=10+E.length*12+4;
- E.forEach(([t,j,a],i)=>{const o=10+i*12;k.writeUInt16LE(t,o);k.writeUInt16LE(j,o+2);k.writeUInt32LE(a.length,o+4);if(a.length*u[j]<=4)a.forEach((v,q)=>tl(j,v,o+8+q*u[j]));else{k.writeUInt32LE(x,o+8);a.forEach(v=>{tl(j,v,x);x+=u[j]})}});
- return{besar:32768+n*B,baca(a,m){const o=Buffer.alloc(m);let i=0;for(;i<m&&a+i<32768;i++)o[i]=k[a+i];for(;i<m;i+=byte){const p=(a+i-32768)/byte,t=Math.floor(p/(U*U)),q=p%(U*U),c=(t%nu)*U+q%U,r=(t/nu|0)*U+(q/U|0),v=isi(lon+(c+.5)*sel,lat-(r+.5)*sel);if(byte===4)o.writeFloatLE(v,i);else o[i]=v}return o}}}
-const CRC=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0}),crc=b=>{let c=0xffffffff;for(const v of b)c=CRC[(c^v)&255]^(c>>>8);return(c^0xffffffff)>>>0};
-const png=(w,h,warna)=>{const d=Buffer.alloc((w*3+1)*h);for(let y=0,p=0;y<h;y++){d[p++]=0;for(let x=0;x<w;x++)for(const v of warna(x,y))d[p++]=v}const bag=(t,b)=>{const n=Buffer.alloc(4),k=Buffer.alloc(4),i=Buffer.concat([Buffer.from(t),b]);n.writeUInt32BE(b.length);k.writeUInt32BE(crc(i));return Buffer.concat([n,i,k])},H=Buffer.alloc(13);H.writeUInt32BE(w);H.writeUInt32BE(h,4);H.set([8,2,0,0,0],8);
- return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),bag('IHDR',H),bag('IDAT',zlib.deflateSync(d,{level:1})),bag('IEND',Buffer.alloc(0))])};
+const {tiff,png}=require('./medan_tiruan');
 const HIJAU=png(8,8,()=>[40,120,60]),UB=new Map(),ubin=(z,x,y)=>{const k=[z,x,y].join();if(!UB.has(k)){const n=2**z*256;UB.set(k,png(256,256,(i,j)=>{const lon=(x*256+i+.5)/n*360-180,lat=Math.atan(Math.sinh(Math.PI*(1-2*(y*256+j+.5)/n)))*180/Math.PI,v=Math.round((tanah(lon,lat)+32768)*256);return[v>>16,v>>8&255,v&255]}))}return UB.get(k)};
 
 (async()=>{mesin();medan();const br=await chromium.launch();

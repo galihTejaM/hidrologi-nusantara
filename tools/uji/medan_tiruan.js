@@ -1,0 +1,13 @@
+// Layanan elevasi dan tutupan lahan tiruan untuk uji genangan 2D (kartu 10.4 dan 10.5), tanpa internet.
+const zlib=require('zlib'),S=1/3600;
+// GeoTIFF tanpa kompresi yang isinya dihitung saat dibaca, jadi ubin sebesar aslinya tidak perlu dibuat
+function tiff(W,H,lon,lat,sel,byte,isi){const U=1024,nu=Math.ceil(W/U),nv=Math.ceil(H/U),n=nu*nv,B=U*U*byte,E=[[256,4,[W]],[257,4,[H]],[258,3,[byte*8]],[259,3,[1]],[262,3,[1]],[277,3,[1]],[322,4,[U]],[323,4,[U]],[324,4,Array.from({length:n},(_,i)=>32768+i*B)],[325,4,Array(n).fill(B)],[339,3,[byte===4?3:1]],[33550,12,[sel,sel,0]],[33922,12,[0,0,0,lon,lat,0]],[34735,3,[1,1,0,3,1024,0,1,2,1025,0,1,1,2048,0,1,4326]]];
+ const k=Buffer.alloc(32768),u={3:2,4:4,12:8},tl=(t,v,o)=>t===3?k.writeUInt16LE(v,o):t===4?k.writeUInt32LE(v,o):k.writeDoubleLE(v,o);k.write('II');k.writeUInt16LE(42,2);k.writeUInt32LE(8,4);k.writeUInt16LE(E.length,8);let x=10+E.length*12+4;
+ E.forEach(([t,j,a],i)=>{const o=10+i*12;k.writeUInt16LE(t,o);k.writeUInt16LE(j,o+2);k.writeUInt32LE(a.length,o+4);if(a.length*u[j]<=4)a.forEach((v,q)=>tl(j,v,o+8+q*u[j]));else{k.writeUInt32LE(x,o+8);a.forEach(v=>{tl(j,v,x);x+=u[j]})}});
+ return{besar:32768+n*B,baca(a,m){const o=Buffer.alloc(m);let i=0;for(;i<m&&a+i<32768;i++)o[i]=k[a+i];for(;i<m;i+=byte){const p=(a+i-32768)/byte,t=Math.floor(p/(U*U)),q=p%(U*U),c=(t%nu)*U+q%U,r=(t/nu|0)*U+(q/U|0),v=isi(lon+(c+.5)*sel,lat-(r+.5)*sel);if(byte===4)o.writeFloatLE(v,i);else o[i]=v}return o}}}
+const CRC=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0}),crc=b=>{let c=0xffffffff;for(const v of b)c=CRC[(c^v)&255]^(c>>>8);return(c^0xffffffff)>>>0};
+const png=(w,h,warna)=>{const d=Buffer.alloc((w*3+1)*h);for(let y=0,p=0;y<h;y++){d[p++]=0;for(let x=0;x<w;x++)for(const v of warna(x,y))d[p++]=v}const bag=(t,b)=>{const n=Buffer.alloc(4),k=Buffer.alloc(4),i=Buffer.concat([Buffer.from(t),b]);n.writeUInt32BE(b.length);k.writeUInt32BE(crc(i));return Buffer.concat([n,i,k])},H=Buffer.alloc(13);H.writeUInt32BE(w);H.writeUInt32BE(h,4);H.set([8,2,0,0,0],8);
+ return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),bag('IHDR',H),bag('IDAT',zlib.deflateSync(d,{level:1})),bag('IEND',Buffer.alloc(0))])};
+// jawaban GET /medan seperti server: potongan byte dari ubin GLO-30 (1°) atau WorldCover (3°) yang isinya dari fungsi tanah dan lahan (lon, lat)
+function ubinMedan(u,tanah,lahan){const q=u.searchParams,m=/^([NS])(\d\d)E(\d\d\d)$/.exec(q.get('ubin')),lat=(m[1]==='S'?-1:1)*m[2],lon=+m[3],T=q.get('isi')==='lahan'?tiff(36000,36000,lon,lat+3,1/12000,1,lahan):tiff(3600,3600,lon-S/2,lat+1+S/2,S,4,tanah),a=+q.get('a');return T.baca(a,Math.min(+q.get('n'),T.besar-a))}
+module.exports={tiff,png,ubinMedan};

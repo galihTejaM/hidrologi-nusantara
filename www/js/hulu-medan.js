@@ -1,0 +1,63 @@
+// ===== Penyiap medan banjir 2D di hulu bendungan (tanpa DOM; dipakai Web Worker hulu-kerja.js dan uji Node) =====
+// Dari elevasi 1 detik busur, kelas lahan 10 m, dan batas DAS menjadi kisi hitungan yang alur sungainya menerus sampai titik keluar.
+// 1. Titik keluar = sel tepi DAS terendah di sekitar outlet Pekerjaan.
+// 2. Arah alir: priority-flood 4 arah dari titik keluar, hanya di dalam DAS (Barnes dkk., 2014, Computers & Geosciences 62).
+// 3. Sel yang menampung ≥ ambang luas dianggap alur sungai dan memakai elevasi terendah di dalam selnya, bukan rata-ratanya.
+// 4. Punggungan semu di tengah alur (tajuk, jembatan, rata-rata sel) dipotong sampai setinggi alur di hulunya (breaching), jadi air tidak tertahan.
+// 5. Kekasaran lereng menurut tutupan lahan; kekasaran alur n = 0,32 S^0,38 R^−0,16 (Jarrett, 1984, J. Hydraul. Eng. 110), S 0,002–0,09
+//    (rentang datanya), R = 2 m, paling kecil 0,04 (sungai alam, Chow 1959).
+(function(akar){'use strict';
+const D=typeof module!=='undefined'&&module.exports?require('./genangan-medan.js'):akar.HidroMedan;
+// Bobot theta mesin = 1 (Bates dkk., 2010), bukan 0,9. Dengan 0,9 debit tiap sisi dirata-ratakan dengan sisi sebelahnya; di alur selebar satu sel yang
+// berbelok-belok sisi sebelahnya kering, jadi air tertahan semu dan debit ikut berubah menurut langkah waktu. Dengan 1, kedalaman di alur zigzag
+// = kedalaman normal Manning dan debit puncak tidak bergantung pada langkah waktu; kestabilannya dijaga gesekan lereng.
+const THETA=1,LUAR=9000,AMBANG=1,R_ALUR=2;// elevasi dinding di luar DAS (m); ambang alur sungai (km²); jari-jari hidraulik alur (m)
+const nAlur=S=>Math.max(.04,.32*Math.pow(Math.min(.09,Math.max(.002,S)),.38)*Math.pow(R_ALUR,-.16));
+// ---------- batas DAS → sel ----------
+// poligon = [[cincin, …], …]; pusat sel di dalam (aturan genap-ganjil tiap poligon), lubang di tengah ditutup, bagian terpisah yang kecil dibuang
+function daerah(P,bb,nx,ny){const m=new Uint8Array(nx*ny),sx=(bb[2]-bb[0])/nx,sy=(bb[3]-bb[1])/ny;
+ for(const C of P)for(let r=0;r<ny;r++){const y=bb[3]-(r+.5)*sy,X=[];for(const R of C)for(let i=0,j=R.length-1;i<R.length;j=i++){const a=R[j],b=R[i];if((a[1]>y)!==(b[1]>y))X.push(a[0]+(y-a[1])/(b[1]-a[1])*(b[0]-a[0]))}
+  X.sort((a,b)=>a-b);for(let k=0;k+1<X.length;k+=2){const a=Math.max(0,Math.ceil((X[k]-bb[0])/sx-.5)),b=Math.min(nx-1,Math.floor((X[k+1]-bb[0])/sx-.5));for(let c=a;c<=b;c++)m[r*nx+c]=1}}
+ const isi=(v,mulai)=>{const L=[],lihat=new Uint8Array(nx*ny);for(const s of mulai){if(lihat[s]||m[s]!==v)continue;const Q=[s];lihat[s]=1;for(let q=0;q<Q.length;q++){const i=Q[q],c=i%nx;for(const j of[c?i-1:-1,c<nx-1?i+1:-1,i-nx,i+nx<nx*ny?i+nx:-1])if(j>=0&&!lihat[j]&&m[j]===v){lihat[j]=1;Q.push(j)}}L.push(Q)}return{L,lihat}};
+ const tepi=[];for(let c=0;c<nx;c++)tepi.push(c,(ny-1)*nx+c);for(let r=0;r<ny;r++)tepi.push(r*nx,r*nx+nx-1);
+ const luar=isi(0,tepi).lihat;for(let i=0;i<m.length;i++)if(!m[i]&&!luar[i])m[i]=1;
+ const semua=isi(1,m.keys()).L,besar=semua.reduce((a,b)=>b.length>a.length?b:a,[]);m.fill(0);for(const i of besar)m[i]=1;return{m,sel:besar.length}}
+// ---------- priority-flood dari sel keluar ----------
+// Antrean menurut (tinggi banjir, elevasi terendah sel, nomor sel): di cekungan datar air mengikuti dasar lembah, bukan arah nomor sel.
+function alir(z,m,nx,ny,o){const N=nx*ny,F=new Float64Array(N),ind=new Int32Array(N).fill(-1),ada=new Uint8Array(N),H=[],u=[];
+ const kecil=(a,b)=>F[a]!==F[b]?F[a]<F[b]:z[a]!==z[b]?z[a]<z[b]:a<b,masuk=i=>{let k=H.length;H.push(i);while(k){const p=(k-1)>>1;if(!kecil(i,H[p]))break;H[k]=H[p];k=p}H[k]=i},ambil=()=>{const a=H[0],x=H.pop(),n=H.length;if(n){let k=0;for(;;){let c=2*k+1;if(c>=n)break;if(c+1<n&&kecil(H[c+1],H[c]))c++;if(!kecil(H[c],x))break;H[k]=H[c];k=c}H[k]=x}return a};
+ F[o]=z[o];ada[o]=1;masuk(o);while(H.length){const i=ambil(),c=i%nx;u.push(i);for(const j of[c?i-1:-1,c<nx-1?i+1:-1,i-nx,i+nx<N?i+nx:-1])if(j>=0&&m[j]&&!ada[j]){ada[j]=1;ind[j]=i;F[j]=Math.max(F[i],z[j]);masuk(j)}}
+ return{u,ind}}
+// luas yang ditampung tiap sel (km²)
+function tampung(A,nx,ny,sel){const{u,ind}=A,a=new Float64Array(nx*ny);for(const i of u)a[i]=sel;for(let k=u.length-1;k>=0;k--){const i=u[k];if(ind[i]>=0)a[ind[i]]+=a[i]}return a}
+// ---------- kisi hitungan ----------
+// o = {z (nx×ny, 1″), L (3nx×3ny kelas lahan), nx, ny, k (sel 1″ per sel hitungan), bb, batas: [[cincin [lon, lat]…]…], keluar: [lon, lat] atau null}
+function susun(o,lapor=()=>{}){const{nx,ny,k,bb}=o,g=D.derajat((bb[1]+bb[3])/2),dx=(bb[2]-bb[0])/nx*g.x*k,dy=(bb[3]-bb[1])/ny*g.y*k,mx=nx/k|0,my=ny/k|0,N=mx*my,W=3*nx,J=D.LAHAN.length;
+ const rata=new Float32Array(N),dasar=new Float32Array(N),n=new Float32Array(N),tani=new Float32Array(N),bangun=new Float32Array(N),lh=new Uint16Array(N*J);
+ const{m,sel}=daerah(o.batas,bb,mx,my);if(sel<50)throw new Error('Batas DAS terlalu kecil atau tidak terbaca untuk hitungan 2D.');lapor(.1);
+ for(let r=0;r<my;r++)for(let c=0;c<mx;c++){const i=r*mx+c;let s=0,b=Infinity;for(let y=0;y<k;y++)for(let x=0;x<k;x++){const v=o.z[(r*k+y)*nx+c*k+x];s+=v;if(v<b)b=v}rata[i]=s/k/k;dasar[i]=b;
+  let q=0,t=0,h=0;for(let y=0;y<3*k;y++)for(let x=0;x<3*k;x++){const v=o.L[(r*3*k+y)*W+c*3*k+x];q+=D.MANNING[v]||.04;if(D.KE[v]>=0)lh[i*J+D.KE[v]]++;if(v===40)t++;else if(v===50)h++}n[i]=q/9/k/k;tani[i]=t/9/k/k;bangun[i]=h/9/k/k}
+ lapor(.4);
+ // sel keluar: sel tepi DAS terendah dalam 500 m dari outlet; bila outlet tidak diketahui atau jauh dari batas, sel tepi terendah seluruh DAS
+ let keluar=-1,zk=Infinity;const X=o.keluar?(o.keluar[0]-bb[0])/(bb[2]-bb[0])*mx-.5:0,Y=o.keluar?(bb[3]-o.keluar[1])/(bb[3]-bb[1])*my-.5:0,tepi=i=>{const c=i%mx;return!c||c===mx-1||i<mx||i>=N-mx||!m[i-1]||!m[i+1]||!m[i-mx]||!m[i+mx]};
+ for(const jauh of o.keluar?[Math.max(500,2*Math.max(dx,dy)),2000,Infinity]:[Infinity]){for(let i=0;i<N;i++)if(m[i]&&dasar[i]<zk&&tepi(i)&&(jauh===Infinity||Math.hypot((i%mx-X)*dx,((i/mx|0)-Y)*dy)<=jauh)){zk=dasar[i];keluar=i}if(keluar>=0)break}
+ const A1=dx*dy/1e6,luas=sel*A1,ambang=Math.min(AMBANG,Math.max(luas/50,4*A1));
+ let A=alir(rata,m,mx,my,keluar),ac=tampung(A,mx,my,A1);const z=Float32Array.from(rata,(v,i)=>ac[i]>=ambang?dasar[i]:v);lapor(.6);
+ A=alir(z,m,mx,my,keluar);ac=tampung(A,mx,my,A1);const{u,ind}=A;
+ for(let q=u.length-1;q>=0;q--){const i=u[q],j=ind[i];if(j>=0&&z[j]>z[i])z[j]=z[i]}
+ // kemiringan alur diukur sepanjang ±600 m ke hilir; langkah 4 arah ±0,8 kali lebih pendek dari jumlah sisi selnya
+ const pan=Math.max(1,Math.round(1200/(dx+dy)));for(const i of u){if(ac[i]<ambang)continue;let j=i,q=0;while(q<pan&&ind[j]>=0){j=ind[j];q++}n[i]=q<Math.floor(pan/2)||!q?.04:nAlur((z[i]-z[j])/(q*(dx+dy)/2*.8))}
+ // sungai utama: dari titik keluar ke hulu mengikuti anak sungai dengan luas tampungan terbesar
+ const anak=new Int32Array(N).fill(-1);for(const i of u)if(ind[i]>=0&&(anak[ind[i]]<0||ac[i]>ac[anak[ind[i]]]))anak[ind[i]]=i;const jl=[keluar];for(let i=anak[keluar];i>=0&&ac[i]>=ambang;i=anak[i])jl.push(i);
+ const laut=new Uint8Array(N);laut[keluar]=1;const basah=[];for(let i=0;i<N;i++)if(m[i]){if(i!==keluar)basah.push(i)}else z[i]=LUAR;
+ lapor(1);return{nx:mx,ny:my,dx,dy,bb,z,n,laut,das:m,hujan:Int32Array.from(basah),ac:Float32Array.from(ac),tani,bangun,lh,luas,ambang,awal:keluar,keluar,jalur:jl,jarak:D.panjang(jl,mx,dx,dy),tajuk:0}}
+// ---------- hujan di seluruh DAS ----------
+// S = mesin HidroGenangan, pe = hujan efektif (mm) tiap jam. Tiap menit hujan ditambahkan merata ke semua sel DAS, lalu air dialirkan.
+// maju(t) menjalankan sampai t detik (kelipatan 60); q = debit di titik keluar tiap menit (m³/s)
+function hujan(S,G,pe){const LANGKAH=60,A=G.dx*G.dy,q=[],o={q,masuk:0,maju(akhir){while(S.t<akhir-1e-6){const p=(pe[Math.floor((S.t+1e-6)/3600)]||0)/1000*LANGKAH/3600,k0=S.keluar;
+   if(p>0){const h=S.h,B=G.hujan;for(let i=0;i<B.length;i++)h[B[i]]+=p;o.masuk+=p*B.length*A;S.periksaUlang()}
+   S.maju(S.t+LANGKAH);q.push((S.keluar-k0)/LANGKAH)}}};return o}
+// debit rata-rata 5 menit supaya riak antar langkah tidak dibaca sebagai puncak; hasil [[jam, m³/s], …]
+const lima=q=>{const o=[];for(let i=0;i+5<=q.length;i+=5)o.push([(i+2.5)/60,(q[i]+q[i+1]+q[i+2]+q[i+3]+q[i+4])/5]);return o};
+const API={THETA,susun,daerah,alir,tampung,hujan,lima,nAlur,LUAR};if(typeof module!=='undefined'&&module.exports)module.exports=API;else akar.HidroHuluMedan=API;
+})(typeof self!=='undefined'?self:this);
