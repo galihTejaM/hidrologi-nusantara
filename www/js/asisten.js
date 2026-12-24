@@ -185,5 +185,5 @@ document.addEventListener('submit',e=>{if(e.target.id!=='aisf')return;e.preventD
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-aisq]');if(!b||sibuk||!aktif())return;e.preventDefault();kirim(b.textContent.trim(),{kunci:b.dataset.aisq})});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-aisai]');if(!b||sibuk||!aktif())return;e.preventDefault();kirim(b.dataset.aisai,{ai:true})});
 document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='aist'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();e.target.form.requestSubmit()}});
-window.HidroAsisten={aktif,server,buka,pemandu,subJudul};
+window.HidroAsisten={aktif,server,buka,pemandu,subJudul,md};
 })();

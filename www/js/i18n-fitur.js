@@ -15,6 +15,8 @@
 'Kemajuan pembuatan Excel':['Excel creation progress','Excel 生成进度','Excel 作成の進み具合'],
 'Ikon proses, tahap, dan persentase tampil selama Excel dibuat.':['A process icon, stage, and percentage show while the Excel file is built.','生成 Excel 时显示进度图标、阶段和百分比。','Excel の作成中に、処理アイコン、段階、割合を表示します。'],
 'PMP, ARF, IDF, dan Rasional di Excel':['PMP, ARF, IDF, and Rational method in Excel','Excel 新增 PMP、ARF、IDF 和推理公式法','Excel に PMP、ARF、IDF、合理式を追加'],
+'AI menjelaskan rumus Excel':['AI explains Excel formulas','AI 讲解 Excel 公式','AI が Excel の数式を解説'],
+'Pilih sel di kartu Excel berumus, ketuk Jelaskan dengan AI, lalu Terapkan AI ke Excel; rumus dan angkanya tidak berubah (tab 11).':['Choose a cell in the Excel card, tap Explain with AI, then Apply AI to Excel; the formula and its numbers do not change (tab 11).','在 Excel 卡片中选择单元格，点按“用 AI 讲解”，再点按“将 AI 应用到 Excel”；公式和数值不变（第 11 页）。','Excel のカードでセルを選び、「AI で解説」、続いて「AI を Excel に適用」をタップします。数式と数値は変わりません（タブ 11）。'],
 'Impor sub-DAS, batas DAS, dan sungai terpisah':['Separate imports for sub-basins, boundary and rivers','子流域、流域边界、河流分开导入','サブ流域・流域境界・河川を個別に読み込み'],
 'Tiga kolom impor yang tidak saling menimpa, dengan peringatan bila luasnya tidak cocok (tab 1).':['Three import fields that do not overwrite each other, with a warning if the areas do not match (tab 1).','三个互不覆盖的导入栏，面积不符时会提示（第 1 页）。','互いに上書きしない 3 つの読み込み欄。面積が合わない場合は警告します（タブ 1）。'],
 'Waduk, kalibrasi, dan pembanding banjir di Excel':['Reservoir, calibration and flood comparisons in Excel','Excel 中的水库、率定与洪水对比','貯水池・キャリブレーション・洪水比較を Excel に'],
