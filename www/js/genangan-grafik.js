@@ -1,0 +1,23 @@
+// ===== Grafik waktu di bawah peta genangan 2D: debit masuk dan luas tergenang, dengan garis waktu yang mengikuti animasi =====
+// Digambar di kanvas: garis dan angkanya berganti sampai 12 kali per detik tanpa mengubah teks HTML (lihat genangan-peta.js).
+// Ketuk atau geser grafik untuk memindahkan waktu animasi.
+(function(){'use strict';
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+// jarak garis bantu yang bulat: 1, 2, 5 × 10ⁿ untuk nilai; kelipatan jam yang lazim untuk waktu
+const langkah=(m,n)=>{const p=10**Math.floor(Math.log10(m/n));return[1,2,5,10].map(v=>v*p).find(v=>m/v<=n)},langkahJam=m=>[1,2,3,6,12,24].find(v=>m/v<=4.5)||24;
+const nilai=(x,y,t)=>{if(t<=x[0])return y[0];for(let i=1;i<x.length;i++)if(t<=x[i])return x[i]===x[i-1]?y[i]:y[i-1]+(y[i]-y[i-1])*(t-x[i-1])/(x[i]-x[i-1]);return y[y.length-1]};
+// o = {x (jam), y, akhir (jam), des (angka di belakang koma), ubah(jam) saat grafik disentuh}
+function buat(c,o){const g=c.getContext('2d'),mx=Math.max(1e-9,...o.y),sy=langkah(mx,3.5),L=66,A=12,B=30,K=14;let diam=null,W=0,H=0,d=1,jam=null;
+ const X=t=>L+t/o.akhir*(W-L-K),Y=v=>H-B-v/(mx*1.06)*(H-A-B);
+ function dasar(){W=c.clientWidth;H=c.clientHeight;if(!W)return;d=Math.min(2,devicePixelRatio||1);c.width=W*d;c.height=H*d;diam=document.createElement('canvas');diam.width=c.width;diam.height=c.height;const q=diam.getContext('2d');q.scale(d,d);q.font='13px system-ui,sans-serif';q.lineWidth=1;q.strokeStyle=css('--bd');q.fillStyle=css('--mu');q.textAlign='right';q.textBaseline='middle';
+  for(let v=0;v<=mx*1.06;v+=sy){q.beginPath();q.moveTo(L,Y(v));q.lineTo(W-K,Y(v));q.stroke();q.fillText(f(v,sy<1?1:0),L-8,Y(v))}
+  q.textAlign='center';q.textBaseline='alphabetic';const s=langkahJam(o.akhir);for(let t=0;t<=o.akhir+1e-6;t+=s){const u=t+s>o.akhir+1e-6;q.textAlign=u?'right':'center';q.fillText(f(t,0)+(u?' '+plTr('jam'):''),u?Math.min(W-2,X(t)+12):X(t),H-8)}
+  const P=new Path2D();o.x.forEach((t,i)=>t<=o.akhir&&P[i?'lineTo':'moveTo'](X(t),Y(o.y[i])));const n=o.x.filter(t=>t<=o.akhir).length;if(n<o.x.length)P.lineTo(X(o.akhir),Y(nilai(o.x,o.y,o.akhir)));else P.lineTo(X(o.akhir),Y(o.y[n-1]));
+  q.lineWidth=2.5;q.lineJoin='round';q.strokeStyle=css('--c1');q.stroke(P);lukis()}
+ function lukis(){if(!diam)return;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);g.drawImage(diam,0,0);if(jam==null)return;g.setTransform(d,0,0,d,0,0);const v=nilai(o.x,o.y,jam),x=X(Math.min(o.akhir,jam)),y=Y(v),t=f(v,o.des),ki=x>W*.72;
+  g.strokeStyle=css('--tx');g.lineWidth=1.5;g.beginPath();g.moveTo(x,4);g.lineTo(x,H-B);g.stroke();g.beginPath();g.arc(x,y,5.5,0,7);g.fillStyle=css('--c1');g.fill();g.lineWidth=2;g.strokeStyle=css('--sf');g.stroke();
+  g.font='700 14px system-ui,sans-serif';g.textAlign=ki?'right':'left';g.lineWidth=4;g.lineJoin='round';g.strokeText(t,x+(ki?-9:9),16);g.fillStyle=css('--tx');g.fillText(t,x+(ki?-9:9),16)}
+ const sentuh=e=>{if(!o.ubah||(e.type==='pointermove'&&!e.buttons))return;o.ubah(Math.max(0,Math.min(o.akhir,(e.clientX-c.getBoundingClientRect().left-L)/(W-L-K)*o.akhir)))};c.addEventListener('pointerdown',sentuh);c.addEventListener('pointermove',sentuh);
+ new ResizeObserver(dasar).observe(c);dasar();return{saat(t){jam=t;lukis()},ulang:dasar}}
+window.HidroGenanganGrafik={buat,nilai};
+})();

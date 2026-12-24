@@ -30,5 +30,5 @@ function siap(){const L=PG.lc;if(!layak(L)||PG.hide.lc)return Promise.resolve();
 // salinan SVG untuk unduhan: alamat pendek diganti isi gambarnya
 const isiData=svg=>svg.querySelectorAll('image[data-lahan]').forEach(e=>{const r=HASIL.get(e.dataset.lahan);if(r)e.setAttribute('href',r.data)});
 const relief=()=>{const L=PG.lc,r=layak(L)&&!PG.hide.lc&&ambil(L,cnWarna('lc'));return!!(r&&r.relief)};
-window.HidroPetaLahan={WMS,kelasWarna,warna,kunci,layak,ambil,siap,relief,isiData};
+window.HidroPetaLahan={WMS,KELAS,kelasWarna,warna,kunci,layak,ambil,siap,relief,isiData};
 })();

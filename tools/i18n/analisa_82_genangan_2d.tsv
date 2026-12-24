@@ -34,7 +34,6 @@ Banjir rencana PMF	PMF design flood	PMF 设计洪水	PMF 計画洪水
 Isian berubah.	Inputs changed.	输入已更改。	入力が変わりました。
 Hasil di bawah memakai isian sebelumnya; tekan Hitung genangan untuk memperbaruinya.	The results below use the previous inputs; press Calculate flooding to update them.	以下结果基于先前的输入；点击“计算淹没”更新。	以下は以前の入力による結果です。「浸水を計算」で更新してください。
 Ringkasan hitungan terakhir. Tekan Hitung genangan untuk menampilkan petanya lagi.	Summary of the last run. Press Calculate flooding to show the map again.	上次计算的摘要。点击“计算淹没”再次显示地图。	前回の計算の要約です。「浸水を計算」で地図を再表示します。
-luas tergenang	flooded area	淹没面积	浸水面積
 debit puncak masuk	peak inflow	入流洪峰流量	流入ピーク流量
 permukiman tergenang	built-up area flooded	淹没居民地	浸水した市街地
 lahan pertanian tergenang	cropland flooded	淹没农田	浸水した農地
@@ -53,10 +52,8 @@ Muka air maks (m)	Max water level (m)	最高水位 (m)	最高水位 (m)
 Laju maks (m/s)	Max velocity (m/s)	最大流速 (m/s)	最大流速 (m/s)
 Bahaya	Hazard	危险	危険度
 belum tiba	not reached	未到达	未到達
-Waktu sejak simulasi mulai (jam)	Time since start (h)	自模拟开始时间 (h)	開始からの時間 (h)
 Luas tergenang (km²)	Flooded area (km²)	淹没面积 (km²)	浸水面積 (km²)
 Luas tergenang	Flooded area	淹没面积	浸水面積
-Luas tergenang di hilir bendungan	Flooded area downstream of the dam	大坝下游淹没面积	ダム下流の浸水面積
 Arti tingkat bahaya H1 sampai H6	Meaning of hazard levels H1 to H6	危险等级 H1 至 H6 的含义	危険度 H1～H6 の意味
 Tingkat	Level	等级	レベル
 Artinya	Meaning	含义	意味
@@ -113,3 +110,22 @@ bahaya H4	hazard H4	危险 H4	危険度 H4
 bahaya H5	hazard H5	危险 H5	危険度 H5
 bahaya H6	hazard H6	危险 H6	危険度 H6
 Titik ini tidak tergenang.	This point is not flooded.	该点未被淹没。	この地点は浸水しません。
+luas yang pernah tergenang	total area flooded	曾被淹没的面积	浸水した総面積
+juta m³	million m³	百万 m³	百万 m³
+air masuk	water inflow	流入水量	流入水量
+daerah berbahaya (H4 sampai H6)	dangerous area (H4 to H6)	危险区域（H4 至 H6）	危険区域（H4～H6）
+Debit masuk (m³/s)	Inflow (m³/s)	入流流量 (m³/s)	流入量 (m³/s)
+Lahan yang tergenang	Land flooded	被淹没的土地	浸水した土地
+Lahan tergenang	Flooded land	淹没土地	浸水土地
+Permukiman	Built-up	居民地	市街地
+Pertanian	Cropland	农田	農地
+Lahan terbuka	Bare land	裸地	裸地
+Hutan dan kebun	Forest and tree crops	森林和林园	森林・樹園地
+Bakau	Mangrove	红树林	マングローブ
+Semak belukar	Shrubland	灌丛	低木地
+Padang rumput	Grassland	草地	草地
+Rawa	Wetland	湿地	湿地
+Sungai dan danau	Rivers and lakes	河流和湖泊	河川・湖沼
+Lainnya	Other	其他	その他
+dalam rata-rata # m	mean depth # m	平均水深 # m	平均水深 # m
+Menurut citra satelit 2021; sawah yang sedang tidak ditanami bisa terbaca sebagai padang rumput.	From 2021 satellite imagery; fallow rice fields may be classed as grassland.	依据 2021 年卫星影像；休耕稻田可能被识别为草地。	2021 年の衛星画像による。休耕中の水田は草地と判定される場合があります。
