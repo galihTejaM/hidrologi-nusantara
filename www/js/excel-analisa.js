@@ -710,5 +710,5 @@ async function siapkan(lapor){const maju=(t,x)=>{if(lapor)lapor(t,TAHAP[t][0]+(T
  const uji=await ujiExcel(wb,x=>maju('hitung',x));return{D,wb,uji}}
 async function ekspor(simpan,lapor){const maju=(t,x)=>{if(lapor)lapor(t,TAHAP[t][0]+(TAHAP[t][1]-TAHAP[t][0])*x)},{D,wb,uji}=await siapkan(lapor);if(!uji.lolos)return{nama:null,uji};
  const buf=await root.HidroGrafikExcel.tulis(wb,wb.grafik,maju);await simpan(namaBerkas(D),new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));return{nama:namaBerkas(D),uji,lewat:wb.penjelasanLewat||0}}
-const api={data,build,ujiExcel,namaBerkas,siapkan,TAHAP,ekspor,MET,POLA};root.HidroExcel=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
+const api={lib,data,build,ujiExcel,namaBerkas,siapkan,TAHAP,ekspor,MET,POLA};root.HidroExcel=api;if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
