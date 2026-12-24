@@ -163,7 +163,7 @@ function kumpul(){const PG=G('PG')||{},GP=G('GPMALL')||[],CD=G('CDP')||PAL,CN=G(
  const cnSub=n=>{const s=CN&&CN.both&&CN.subs&&CN.subs.find(q=>q.name===n);return s&&isFinite(s.cn)?s.cn:NaN};
  o.sub=[];polys.forEach(x=>x.rings.forEach(r=>o.sub.push(ft({type:'Polygon',coordinates:[tutupCincin(r)]},{nama:x.p.name||'',warna:CD[x.i%CD.length],on:x.p.on===false?0:1,luas:isFinite(x.p.area)?x.p.area:NaN,cn:cnSub(x.p.name)}))));
  const aktif=polys.filter(x=>x.p.on!==false),pakai=aktif.length?aktif:polys;
- o.das=pakai.length?batasLuar(pakai.flatMap(x=>x.rings)).map(l=>ft({type:'LineString',coordinates:l},{nama:T_('Batas DAS'),luas:pakai.reduce((s,x)=>s+(isFinite(x.p.area)?x.p.area:0),0)})):[];
+ o.das=pakai.length?batasLuar(window.HidroBatas&&HidroBatas.poligon()!==PG.polys?HidroBatas.poligon().flatMap(p=>p.rings.map(r=>r.filter(ok))):pakai.flatMap(x=>x.rings)).map(l=>ft({type:'LineString',coordinates:l},{nama:T_('Batas DAS'),luas:pakai.reduce((s,x)=>s+(isFinite(x.p.area)?x.p.area:0),0)})):[];
  o.riv=(PG.rivers||[]).map(r=>{const c=(r.pts||[]).filter(ok).map(v=>[v[0],v[1]]);return ft({type:'LineString',coordinates:c},{nama:r.name||'',pj:panjang(c)})}).filter(x=>x.geometry.coordinates.length>1);
  let N=null;try{N=(PG.rivers&&PG.rivers.length)?(G('RIV')||G('NET')):null}catch(_){N=null}
  o.N=N;o.utama=N&&N.path&&N.path.length>1?[ft({type:'LineString',coordinates:N.path.filter(ok)},{nama:T_('Sungai utama'),utama:1})]:[];

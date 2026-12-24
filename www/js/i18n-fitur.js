@@ -15,6 +15,8 @@
 'Kemajuan pembuatan Excel':['Excel creation progress','Excel 生成进度','Excel 作成の進み具合'],
 'Ikon proses, tahap, dan persentase tampil selama Excel dibuat.':['A process icon, stage, and percentage show while the Excel file is built.','生成 Excel 时显示进度图标、阶段和百分比。','Excel の作成中に、処理アイコン、段階、割合を表示します。'],
 'PMP, ARF, IDF, dan Rasional di Excel':['PMP, ARF, IDF, and Rational method in Excel','Excel 新增 PMP、ARF、IDF 和推理公式法','Excel に PMP、ARF、IDF、合理式を追加'],
+'Impor sub-DAS, batas DAS, dan sungai terpisah':['Separate imports for sub-basins, boundary and rivers','子流域、流域边界、河流分开导入','サブ流域・流域境界・河川を個別に読み込み'],
+'Tiga kolom impor yang tidak saling menimpa, dengan peringatan bila luasnya tidak cocok (tab 1).':['Three import fields that do not overwrite each other, with a warning if the areas do not match (tab 1).','三个互不覆盖的导入栏，面积不符时会提示（第 1 页）。','互いに上書きしない 3 つの読み込み欄。面積が合わない場合は警告します（タブ 1）。'],
 'Sub-DAS impor tidak terganti tanpa sengaja':['Imported sub-basins are not replaced by accident','导入的子流域不会被误替换','インポートしたサブ流域が誤って置き換わらない'],
 'Ada konfirmasi sebelum sub-DAS impor diganti hasil pembagian otomatis dari DEM (tab 3).':['A confirmation appears before imported sub-basins are replaced by the automatic DEM division (tab 3).','用 DEM 自动划分结果替换导入子流域前会先确认（第 3 页）。','DEM による自動分割でインポート済みサブ流域を置き換える前に確認が表示されます（タブ 3）。'],
 'SD-1, SD-2 bisa diganti nama dari KML menurut letaknya, tanpa mengubah batas dan debit (tab 3).':['SD-1, SD-2 can take names from a KML by location, without changing boundaries or discharge (tab 3).','SD-1、SD-2 可按位置采用 KML 中的名称，边界和流量不变（第 3 页）。','SD-1、SD-2 を位置に基づいて KML の名称に変更でき、境界と流量は変わりません（タブ 3）。'],
