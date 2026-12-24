@@ -1,6 +1,7 @@
 // Uji server hujan GPM IMERG (server/hujan-worker) tanpa jaringan: token Firebase, KV, dan layanan NASA ditiru.
 // Bentuk jawaban NASA mengikuti pembaca pvlib (metadata "kunci,nilai", baris kosong, lalu waktu,Data).
 // Jalankan: node tools/uji/uji_hujan_server.mjs
+import { penghitung } from "./tiruan_penghitung.mjs";
 import { webcrypto as crypto } from "node:crypto";
 const { default: worker, baca, urai } = await import(new URL("../../server/hujan-worker/src/index.js", import.meta.url));
 let lulus = 0, gagal = 0;
@@ -13,10 +14,11 @@ async function token(isi = {}) {
   const p = b64(JSON.stringify({ aud: PROJ, iss: "https://securetoken.google.com/" + PROJ, sub: "u1", iat: now, exp: now + 3600, email_verified: true, ...isi }));
   return `${h}.${p}.${b64(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", kunci.privateKey, new TextEncoder().encode(h + "." + p)))}`;
 }
-let nasa = "ok", minta = [];
+let nasa = "ok", minta = [], blokir = 404;
 globalThis.fetch = async (url, o = {}) => {
   url = new URL(String(url));
   if (url.hostname === "www.googleapis.com") return Response.json({ keys: [jwk] });
+  if (url.hostname === "firestore.googleapis.com") return new Response("{}", { status: blokir });
   if (url.hostname !== "api.giovanni.earthdata.nasa.gov") throw new Error("alamat tak dikenal " + url);
   minta.push({ data: url.searchParams.get("data"), loc: url.searchParams.get("location"), time: url.searchParams.get("time"), auth: o.headers.Authorization });
   if (nasa !== "ok") return new Response(nasa === "teks" ? "<html>masuk</html>" : "x", { status: nasa === "teks" ? 200 : 401 });
@@ -24,8 +26,7 @@ globalThis.fetch = async (url, o = {}) => {
   for (let t = a, i = 0; t <= b; t += 18e5, i++) L.push(`${new Date(t).toISOString().slice(0, 19)},${i === 2 ? "-9999.9" : i * 0.5}`);
   return new Response(L.join("\n"));
 };
-const KV = () => { const m = new Map(); return { m, get: async (k) => m.get(k) ?? null, put: async (k, v) => void m.set(k, v) }; };
-const env = () => ({ FIREBASE_PROJECT_ID: PROJ, EARTHDATA_TOKEN: "RAHASIA", PRODUK_FINAL: "GPM_3IMERGHH_07_precipitation", PRODUK_LATE: "GPM_3IMERGHHL_07_precipitation", AKHIR_FINAL: "2025-10-01T00:00:00Z", KUOTA_HARIAN: "2", KUOTA: KV() });
+const env = () => ({ FIREBASE_PROJECT_ID: PROJ, EARTHDATA_TOKEN: "RAHASIA", PRODUK_FINAL: "GPM_3IMERGHH_07_precipitation", PRODUK_LATE: "GPM_3IMERGHHL_07_precipitation", AKHIR_FINAL: "2025-10-01T00:00:00Z", KUOTA_HARIAN: "2", PENGHITUNG: penghitung() });
 const kirim = async (e, isi, tok, jalur = "/hujan", method = "POST") => { const r = await worker.fetch(new Request("https://x" + jalur, { method, headers: tok ? { Authorization: "Bearer " + tok } : {}, body: method === "POST" ? JSON.stringify(isi) : undefined }), e, { waitUntil() {} }); return { s: r.status, d: await r.text(), h: r.headers }; };
 const isi = { titik: [[-3.45, 126.65], [-3.55, 126.75]], mulai: "2012-07-26T15:00:00.000Z", selesai: "2012-07-27T15:00:00.000Z" }, tok = await token();
 
@@ -36,6 +37,9 @@ cek("permintaan ke NASA: produk, lokasi, waktu UTC, token", minta[0].data === "G
 cek("token NASA tidak ada di jawaban", !r.d.includes("RAHASIA"));
 r = await kirim(e, isi, tok); r = await kirim(e, isi, tok);
 cek("kuota harian: permintaan ketiga ditolak 429", r.s === 429, r);
+{ const e = env(), n0 = minta.length, h = await Promise.all(Array.from({ length: 12 }, () => kirim(e, isi, tok)));
+  cek("12 permintaan serentak, kuota 2: hanya 2 sampai ke NASA", h.filter((x) => x.s === 200).length === 2 && h.filter((x) => x.s === 429).length === 10 && minta.length - n0 === 4, h.map((x) => x.s).join()); }
+{ blokir = 200; const n0 = minta.length; r = await kirim(env(), isi, tok); cek("akun terblokir 403, NASA tidak dihubungi", r.s === 403 && minta.length === n0, r); blokir = 404; }
 for (const [n, a, b, v] of [["melewati akhir Final", "2025-09-30T15:00:00Z", "2025-10-01T15:00:00Z", "late"], ["tepat di akhir Final", "2025-09-30T00:00:00Z", "2025-10-01T00:00:00Z", "final"]]) { r = await kirim(env(), { ...isi, mulai: a, selesai: b }, tok); cek(`${n}: ${v}`, JSON.parse(r.d).versi === v && minta.at(-1).data.includes(v === "late" ? "HHL" : "HH_"), r); }
 cek("tanpa token login 401", (await kirim(env(), isi)).s === 401);
 cek("email belum terverifikasi 401", (await kirim(env(), isi, await token({ email_verified: false }))).s === 401);

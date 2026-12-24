@@ -92,7 +92,7 @@ function keterangan(T){if(!D)return T('Naskah ini belum memakai narasi AI.');if(
 // '' = otomatis (urutan server, pindah ke cadangan bila gagal); selain itu hanya model tersebut yang dipakai
 const MODEL={'':'Otomatis',gemini:'Gemini',hostlinku:'DeepSeek','workers-ai':'Gemma'},KUNCI_MODEL='hn-narasi-model';
 let pilih='';try{const x=localStorage.getItem(KUNCI_MODEL);if(x&&MODEL[x])pilih=x}catch(_){}
-function sebabGagal(p,r){const m=MODEL[p];return/\b(402|429)\b|quota|neuron|3036/i.test(r)?`Jatah gratis ${m} sedang habis. Coba lagi nanti atau pilih model lain.`:/\b5\d\d\b|batas tunggu/.test(r)?`${m} sedang sibuk atau tidak menjawab. Coba lagi sebentar atau pilih model lain.`:`${m} tidak bisa dipakai saat ini. Pilih model lain.`}
+function sebabGagal(p,r){const m=MODEL[p];return/\b(402|429)\b|[qk]uota|neuron|3036/i.test(r)?`Jatah gratis ${m} sedang habis. Coba lagi nanti atau pilih model lain.`:/\b5\d\d\b|batas tunggu/.test(r)?`${m} sedang sibuk atau tidak menjawab. Coba lagi sebentar atau pilih model lain.`:`${m} tidak bisa dipakai saat ini. Pilih model lain.`}
 
 // ---------- panggilan server ----------
 async function minta(X,sesudah,saatTeks,saatPindah){const A=window.HidroAsisten,C=window.HidroCloud,u=C&&C.user&&C.user();
@@ -105,6 +105,7 @@ async function minta(X,sesudah,saatTeks,saatPindah){const A=window.HidroAsisten,
   const f=P.teksFakta(X.F)+(X.cek.length?'\n- Butir pemeriksaan mutu yang masih perlu perhatian: '+X.cek.join('; '):'\n- Pemeriksaan mutu: tidak ada butir yang perlu perhatian');
   const res=await fetch(A.server()+'/narasi',{method:'POST',signal:henti.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({bab:X.bab,fakta:f,pustaka,...(pilih?{penyedia:pilih}:{sesudah})})});
   if(res.status===429)throw new Error('Kuota harian Anda sudah habis. Coba lagi besok.');
+  if(res.status===403)throw new Error('Akun Anda diblokir');
   if(!res.ok||!res.body||!/event-stream/.test(res.headers.get('Content-Type')||''))throw new Error('AI sedang tidak bisa dihubungi. Laporan tetap memakai kalimat yang ada.');
   const rd=res.body.getReader(),dek=new TextDecoder();let sisa='',teks='',akhir=null;
   for(;;){const {value,done}=await rd.read();jaga(30000);sisa+=done?dek.decode():dek.decode(value,{stream:true});const blok=sisa.split('\n\n');sisa=done?'':blok.pop();

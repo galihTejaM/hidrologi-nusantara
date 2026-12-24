@@ -9,7 +9,7 @@ async function baca(r,maju){if(!r.body||!r.body.getReader)return r.text().then(t
  for(;;){const {value,done}=await R.read();s+=done?D.decode():D.decode(value,{stream:true});const L=s.split('\n');s=L.pop();L.forEach(olah);if(done){olah(s);return akhir}}}
 async function minta(tok,isi,maju){const h=new AbortController(),tm=setTimeout(()=>h.abort(),90000);
  try{const r=await fetch(server()+'/hujan',{method:'POST',signal:h.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({...isi,alir:true})}),d=r.ok?await baca(r,maju):{};
-  if(!r.ok||!Array.isArray(d.titik)){const e=new Error(r.status===429?'Batas pengambilan hari ini sudah habis. Coba lagi besok.':r.status===401?'Masuk ke akun dulu.':GAGAL);e.jelas=1;throw e}return d}
+  if(!r.ok||!Array.isArray(d.titik)){const e=new Error(r.status===429?'Batas pengambilan hari ini sudah habis. Coba lagi besok.':r.status===403?'Akun Anda diblokir':r.status===401?'Masuk ke akun dulu.':GAGAL);e.jelas=1;throw e}return d}
  finally{clearTimeout(tm)}}
 // segar = lewati simpanan server. maju(selesai, jumlah) dipanggil setiap titik terbaca. titik = [{nm,lat,lon}], a dan b = waktu UTC (ms); hasil {versi:'final'|'late', p:{nama:[mm/jam tiap 30 menit]}}
 async function ambil(titik,a,b,maju,segar){const u=window.HidroCloud&&HidroCloud.user&&HidroCloud.user();if(!u)throw new Error('Masuk ke akun dulu.');

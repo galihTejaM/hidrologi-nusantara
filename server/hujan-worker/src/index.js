@@ -1,9 +1,12 @@
 // Server perantara hujan GPM IMERG 30 menit (Cloudflare Workers).
-// Alur: aplikasi -> POST /hujan (token login Firebase) -> periksa token dan kuota -> layanan deret waktu NASA Giovanni -> laju hujan tiap 30 menit.
+// Alur: aplikasi -> POST /hujan (token login Firebase) -> periksa token, blokir, dan kuota -> layanan deret waktu NASA Giovanni -> laju hujan tiap 30 menit.
 // Token NASA Earthdata hanya ada di rahasia Worker EARTHDATA_TOKEN, tidak pernah ke HP dan tidak ditulis di log.
 // Permintaan: {titik:[[lintang,bujur],…] (≤ 10), mulai, selesai} (ISO UTC, ≤ 11 hari).
 // segar:true = ambil lagi dari NASA walau ada di simpanan sementara server. Dengan alir:true jawabannya berbaris: {selesai,jumlah} tiap titik terbaca, lalu satu baris jawaban atau {galat}.
 // Jawaban: {versi:"final"|"late", titik:[[mm/jam atau null tiap 30 menit],…]}; indeks 0 = mulai.
+import { pakaiJatah, terblokir } from "../../bersama/pengaman.js";
+export { PenghitungKuota } from "../../bersama/pengaman.js";
+
 const CORS = {
   "Access-Control-Allow-Origin": "*", // aman: tidak memakai cookie, setiap permintaan wajib membawa token login
   "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -40,13 +43,7 @@ async function periksaToken(token, projectId) {
 }
 
 // ---------- kuota harian per akun ----------
-async function pakaiKuota(env, uid) {
-  if (!env.KUOTA) return true;
-  const kunci = `hujan:${new Date().toISOString().slice(0, 10)}:${uid}`, n = parseInt((await env.KUOTA.get(kunci)) || "0", 10);
-  if (n >= parseInt(env.KUOTA_HARIAN || "40", 10)) return false;
-  await env.KUOTA.put(kunci, String(n + 1), { expirationTtl: 2 * 86400 });
-  return true;
-}
+const pakaiKuota = (env, uid) => pakaiJatah(env, "akun:" + uid, parseInt(env.KUOTA_HARIAN || "40", 10), true);
 
 // ---------- pemeriksaan permintaan ----------
 export function baca(d) {
@@ -95,9 +92,11 @@ export default {
   async fetch(req, env, ctx) {
     if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
     if (req.method !== "POST" || new URL(req.url).pathname !== "/hujan") return json({ galat: "Tidak ditemukan" }, 404);
+    const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
     let uid = null;
-    try { uid = await periksaToken((req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, ""), env.FIREBASE_PROJECT_ID); } catch (_) {}
+    try { uid = await periksaToken(token, env.FIREBASE_PROJECT_ID); } catch (_) {}
     if (!uid) return json({ galat: "Masuk ke akun dulu." }, 401);
+    if (await terblokir(env, uid, token)) return json({ galat: "Akun Anda diblokir" }, 403);
     let q = null;
     try { q = baca(await req.json()); } catch (_) {}
     if (!q) return json({ galat: "Permintaan tidak valid" }, 400);

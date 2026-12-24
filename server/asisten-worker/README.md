@@ -38,15 +38,15 @@ Server dipasang otomatis oleh GitHub Actions (`.github/workflows/asisten-worker.
    tambah izin **Account · Workers AI · Edit**, lalu Create Token dan salin tokennya.
 4. Di GitHub: repositori > **Settings > Secrets and variables > Actions > New repository secret**:
    `CLOUDFLARE_API_TOKEN` (token langkah 3) dan `CLOUDFLARE_ACCOUNT_ID` (langkah 2).
-5. Workflow **Pasang server Asisten AI** berjalan otomatis setiap ada perubahan di folder ini (tombol Run workflow di tab Actions hanya muncul bila berkas workflow sudah ada di branch main). Workflow membuat KV `KUOTA`,
-   memasang Worker, dan menulis **ALAMAT SERVER** di ringkasan hasil.
+5. Workflow **Pasang server Asisten AI** berjalan otomatis setiap perubahan di folder ini masuk ke cabang `apk-android`; cabang lain tidak memasang apa pun (tombol Run workflow di tab Actions hanya muncul bila berkas workflow sudah ada di branch main). Workflow memasang Worker
+   dan menulis **ALAMAT SERVER** di ringkasan hasil.
 6. Kunci Gemini (gratis, aistudio.google.com > Get API key) ditempel **langsung di Cloudflare**, bukan di GitHub:
    Workers & Pages > `asisten-hidrologi` > Settings > Variables and Secrets > Add > tipe **Secret**,
    nama `GEMINI_API_KEY`. Sebelum kunci diisi, server otomatis memakai Workers AI (Gemma).
 7. Isi alamat server di `www/js/asisten-config.js` (`server:'https://…workers.dev'`, biarkan `uji:true`), lalu buat APK baru.
 
-Cara komputer (pilihan lain): `npm install`, `npx wrangler login`, `npx wrangler kv namespace create KUOTA`
-(salin id ke wrangler.toml), `npx wrangler secret put GEMINI_API_KEY`, `npx wrangler deploy`.
+Cara komputer (pilihan lain): `npm install`, `npx wrangler login`,
+`npx wrangler secret put GEMINI_API_KEY`, `npx wrangler deploy`.
 
 Uji server tanpa jaringan: `node tools/uji_asisten_server.mjs` (setelah `npm install` di folder ini).
 
@@ -61,11 +61,13 @@ Uji server tanpa jaringan: `node tools/uji_asisten_server.mjs` (setelah `npm ins
 
 - Hanya akun aplikasi yang sudah masuk dan emailnya terverifikasi (token login Firebase diperiksa di server).
 - `POST /narasi` (draf kalimat laporan): urutan penyedia `PENYEDIA_NARASI`, instruksi tiap bab di `BAB_NARASI`; satu kali susun = satu kuota. `penyedia` di isi permintaan = hanya model itu yang dipakai, tanpa cadangan.
-- Kuota per akun per hari (`KUOTA_HARIAN`, bawaan 20 pertanyaan).
+- Akun yang diblokir superadmin (`blokir/{uid}` di Firestore) ditolak 403. Dibaca dengan token login akun itu sendiri; bila Firestore terganggu layanan tetap jalan.
+- Kuota per akun per hari (`KUOTA_HARIAN`, bawaan 20 pertanyaan), tepat walau permintaan dikirim serentak.
+- Batas panggilan penyedia berbayar untuk semua akun per hari (`KUOTA_BERBAYAR`, bawaan 200). Sesudah itu dipakai penyedia gratis, label jawaban menulis sebabnya.
 - Riwayat chat dibatasi 12 pesan × 2.000 karakter; ringkasan Pekerjaan maksimal 8.000 karakter.
 
-Catatan: KV gratis membatasi 1.000 penulisan per hari, artinya sekitar 1.000 pertanyaan per hari.
-Lebih dari itu perlu paket Workers berbayar (USD 5/bulan).
+Hitungan kuota disimpan di Durable Object SQLite `PenghitungKuota` (`server/bersama/pengaman.js`), dibuat otomatis saat pemasangan.
+Paket gratis: 100.000 permintaan dan 100.000 baris tertulis per hari. Hitungan mulai lagi pukul 00.00 UTC (07.00 WIB).
 
 ## Aliran jawaban dan batas topik (Des 2026)
 - Aplikasi mengirim `alir: true`: server membalas `text/event-stream` berisi `data: {"t":"potongan"}`, diakhiri
