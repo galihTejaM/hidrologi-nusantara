@@ -90,9 +90,9 @@ function keterangan(T){if(!D)return T('Naskah ini belum memakai narasi AI.');if(
 
 // ---------- pilihan model ----------
 // '' = otomatis (urutan server, pindah ke cadangan bila gagal); selain itu hanya model tersebut yang dipakai
-const MODEL={'':'Otomatis',gemini:'Gemini',hostlinku:'DeepSeek','workers-ai':'Gemma',claude:'Haiku'},KUNCI_MODEL='hn-narasi-model';
+const MODEL={'':'Otomatis',gemini:'Gemini',hostlinku:'DeepSeek','workers-ai':'Gemma'},KUNCI_MODEL='hn-narasi-model';
 let pilih='';try{const x=localStorage.getItem(KUNCI_MODEL);if(x&&MODEL[x])pilih=x}catch(_){}
-function sebabGagal(p,r){const m=MODEL[p];if(p==='claude'&&/kunci kosong|\b40[123]\b/.test(r))return/402/.test(r)?'Saldo Haiku sedang habis. Pilih model lain.':'Haiku belum diaktifkan. Pilih model lain.';return p!=='claude'&&/\b(402|429)\b|quota|neuron|3036/i.test(r)?`Jatah gratis ${m} sedang habis. Coba lagi nanti atau pilih model lain.`:/\b(429|5\d\d)\b|batas tunggu/.test(r)?`${m} sedang sibuk atau tidak menjawab. Coba lagi sebentar atau pilih model lain.`:`${m} tidak bisa dipakai saat ini. Pilih model lain.`}
+function sebabGagal(p,r){const m=MODEL[p];return/\b(402|429)\b|quota|neuron|3036/i.test(r)?`Jatah gratis ${m} sedang habis. Coba lagi nanti atau pilih model lain.`:/\b5\d\d\b|batas tunggu/.test(r)?`${m} sedang sibuk atau tidak menjawab. Coba lagi sebentar atau pilih model lain.`:`${m} tidak bisa dipakai saat ini. Pilih model lain.`}
 
 // ---------- panggilan server ----------
 async function minta(X,sesudah,saatTeks,saatPindah){const A=window.HidroAsisten,C=window.HidroCloud,u=C&&C.user&&C.user();

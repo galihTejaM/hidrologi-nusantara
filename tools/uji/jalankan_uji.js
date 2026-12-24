@@ -47,6 +47,7 @@ const PAGAR=[
  'uji_kop_status',         // kop, judul, dan menu tetap di bawah lajur jam HP saat digulir (beranda dan pekerjaan; HP, tablet, laptop); Qp tetap
  'uji_peta_cetak',         // tab 10: bayangan relief vs acuan, legenda dan nama tidak bertumpuk, peta dasar, unduhan, simpan-pulihkan
  'uji_nama_subdas',        // nama sub-DAS dari KML (name, atribut QGIS, tabel ArcGIS) tetap dipakai saat dibagi otomatis; peringatan sebelum diganti; 4 bahasa
+ 'uji_ganti_nama_subdas',  // SD-n diganti nama sub-DAS impor menurut letaknya: hanya nama berubah, Qp dan isian tetap, Excel, simpan-pulihkan, 4 bahasa
  'uji_excel_grafik',       // Excel berumus: lembar Datum pertama, tautan daftar isi, grafik asli berisi acuan sel dan tidak menutupi tabel, PMF, tanpa hujan harian
  'uji_excel_hitung',       // penghitung rumus Excel vs SciPy, uji sebelum terbit untuk enam pilihan metode, berkas ditahan bila rumus rusak, 4 bahasa
  'uji_narasi',             // narasi AI laporan: angka/rujukan karangan ditolak, data pribadi tidak dikirim, tabel dan Qp tetap, simpan-pulihkan, HP 360 px, 4 bahasa

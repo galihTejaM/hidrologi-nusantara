@@ -33,9 +33,9 @@ async function periksa(nm,buf,minGrafik){const wb=new ExcelJS.Workbook();await w
  await pg.waitForFunction(()=>typeof LAST!=='undefined'&&LAST&&LAST.sd&&!document.getElementById('boot'),null,{timeout:90000});await sleep(1500);
  const ekspor=ubah=>pg.evaluate(async u=>{const X=HidroExcel,b64=async b=>{const f=new FileReader();return new Promise(r=>{f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(new Blob([b]))})};
   if(!u){let b;await X.ekspor(async(_,x)=>{b=x});return b64(b)}const D=X.data();Object.assign(D,u);const wb=X.build(ExcelJS,D);return b64(await HidroGrafikExcel.tulis(wb,wb.grafik))},ubah||null).then(s=>Buffer.from(s,'base64'));
- const wb=await periksa('Contoh Way Apu',await ekspor(),12);
+ const wb=await periksa('Contoh Way Apu',await ekspor(),19);
  const warna=(l,a)=>{const x=wb.getWorksheet(l).getCell(a).fill;return x&&x.fgColor&&x.fgColor.argb};
- cek('debit desain dari aplikasi abu-abu, isian DAS kuning, debit rumus hijau',warna('Ringkasan','B5')==='FFECEFF3'&&warna('Datum','C13')==='FFFFF6D6'&&warna('Hidrograf','H6')==='FFE3F3E8',[warna('Ringkasan','B5'),warna('Datum','C13'),warna('Hidrograf','H6')]);
+ cek('debit desain dan debit rumus hijau, angka aplikasi abu-abu, isian DAS kuning',warna('Ringkasan','B5')==='FFE3F3E8'&&warna('Ringkasan','E5')==='FFECEFF3'&&warna('Datum','C13')==='FFFFF6D6'&&warna('Hidrograf','H6')==='FFE3F3E8',[warna('Ringkasan','B5'),warna('Datum','C13'),warna('Hidrograf','H6')]);
  await periksa('Tanpa hujan harian dan debit andalan',await ekspor({harian:null,da:null}),8);
  await pg.evaluate(()=>{const e=document.getElementById('iT');e.value='pmf';e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))});await sleep(1500);await periksa('PMF',await ekspor(),12);
  cek('tidak ada galat halaman',!err.length,err);await br.close();console.log(`${ok} lulus, ${gagal} gagal`);process.exit(gagal?1:0)})().catch(e=>{console.log('  ✗',e.message);process.exit(1)});

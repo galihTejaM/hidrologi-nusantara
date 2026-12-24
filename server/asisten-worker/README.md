@@ -50,15 +50,12 @@ Cara komputer (pilihan lain): `npm install`, `npx wrangler login`, `npx wrangler
 
 Uji server tanpa jaringan: `node tools/uji_asisten_server.mjs` (setelah `npm install` di folder ini).
 
-## Claude Haiku (berbayar, narasi 11.1)
+## Pindah ke Claude (setelah ada dana)
 
-`PILIHAN_NARASI = "claude"` di `wrangler.toml`: Haiku hanya jalan bila pengguna memilih tombolnya, tidak pernah lewat Otomatis.
-
-1. Buat organisasi di platform.claude.com dan isi saldo. Paket Claude Max/Ultra/Team mendapat kredit API bulanan
-   (claude.ai > Settings > Billing > API credits).
-2. Buat API key, tempel langsung di Cloudflare: `asisten-hidrologi` > **Settings** > **Variables and Secrets** > **Add** >
-   tipe **Secret**, nama `ANTHROPIC_API_KEY` > **Deploy**. Jangan ditulis di GitHub atau chat.
-3. Untuk memakai Claude juga di Tanya Asisten: tambahkan `claude` pada `PENYEDIA`.
+1. Buat akun di console.anthropic.com, isi saldo, buat API key.
+2. `npx wrangler secret put ANTHROPIC_API_KEY` (tempel API key).
+3. Ubah `PENYEDIA = "claude"` di `wrangler.toml`, lalu `npx wrangler deploy`.
+4. Di aplikasi ubah `uji:false` di `asisten-config.js` agar keterangan berubah menjadi "Didukung Claude dari Anthropic" dan peringatan Google hilang.
 
 ## Pengaman yang sudah ada
 

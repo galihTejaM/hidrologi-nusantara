@@ -9,15 +9,13 @@ FIREBASE_PROJECT_ID = "aplikasi-hidrologi"
 #   "gemini"     = uji coba gratis, Gemini Flash (perlu GEMINI_API_KEY gratis dari aistudio.google.com);
 #                  bila kuota Gemini habis, otomatis pindah ke Workers AI
 #   "workers-ai" = uji coba gratis, tanpa kunci API
-#   "claude"     = Claude (perlu ANTHROPIC_API_KEY, berbayar)
+#   "claude"     = Claude (perlu ANTHROPIC_API_KEY, berbayar, setelah ada donatur)
 #   "hostlinku"  = HostLinku, format OpenAI (perlu HOSTLINKU_API_KEY, berbayar dari reseller)
 # Boleh berupa urutan dipisah koma: dicoba dari kiri; bila gagal/saldo habis pindah ke berikutnya.
 # Selama HOSTLINKU_API_KEY belum diisi, hostlinku dilewati (server tetap memakai Gemini seperti sebelumnya).
 PENYEDIA = "hostlinku,gemini,workers-ai"
 # Urutan untuk narasi laporan (POST /narasi), dari perbandingan naskah Way Apu 24 Des 2026: DeepSeek (HostLinku, memakai saldo), Gemini gratis, Gemma.
 PENYEDIA_NARASI = "hostlinku,gemini,workers-ai"
-# Model narasi yang hanya dipakai bila dipilih sendiri di kartu 11.1 (tidak ikut Otomatis). "claude" = model MODEL di bawah, memakai saldo Claude Console.
-PILIHAN_NARASI = "claude"
 # HostLinku (format OpenAI). Ganti di sini bila reseller mengubah alamat atau nama model.
 HOSTLINKU_BASE_URL = "https://api.hostlinku.com/v1"
 MODEL_HOSTLINKU = "deepseek-v4-1-flash-hyper"
@@ -25,7 +23,7 @@ MODEL_HOSTLINKU = "deepseek-v4-1-flash-hyper"
 MODEL_GEMINI = "gemini-3.8-flash"
 # Model gratis Workers AI (cadangan). Gemma 4 26B: kira-kira 27 Neuron per pertanyaan pendek, jadi jatah 10.000 Neuron/hari cukup untuk kira-kira 300 pertanyaan (semua pengguna).
 MODEL_GRATIS = "@cf/google/gemma-4-26b-a4b-it"
-# Model Claude (dipakai oleh "claude"). Harga per 1 juta token (Des 2026): claude-opus-5-5 $4/$20, claude-sonnet-5-5 $2/$10, claude-haiku-5-5 $0,10/$0,50.
+# Model Claude (dipakai bila PENYEDIA = "claude"). Harga per 1 juta token (Des 2026): claude-opus-5-5 $4/$20, claude-sonnet-5-5 $2/$10, claude-haiku-5-5 $0,10/$0,50.
 MODEL = "claude-haiku-5-5"
 # Batas pertanyaan per akun per hari (menjaga biaya dari donatur)
 KUOTA_HARIAN = "20"
@@ -42,5 +40,5 @@ binding = "AI"
 
 # Kunci API TIDAK ditulis di berkas ini. Simpan sebagai rahasia:
 #   npx wrangler secret put GEMINI_API_KEY      (untuk "gemini")
-#   ANTHROPIC_API_KEY (untuk "claude"): ditempel di dasbor Cloudflare (Settings > Variables and Secrets), tipe Secret
+#   npx wrangler secret put ANTHROPIC_API_KEY   (untuk "claude")
 #   HOSTLINKU_API_KEY: ditempel di dasbor Cloudflare (Settings > Variables and Secrets), tipe Secret

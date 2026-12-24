@@ -29,7 +29,7 @@ const sse = (potongan, putusSetelah = -1) => { let i = 0; const e = new TextEnco
   if (putusSetelah >= 0 && i > putusSetelah) return c.error(new Error("putus"));
   if (i < potongan.length) return c.enqueue(e.encode(`data: ${JSON.stringify(potongan[i++])}\n\n`));
   c.enqueue(e.encode("data: [DONE]\n\n")); c.close(); } }); };
-let hlPutus = false, clMode = "ok", clBody = null, clKali = 0;
+let hlPutus = false;
 let geminiMode = "ok", geminiBody = null, hlMode = "ok", hlBody = null, hlUrl = "", hlAuth = "";
 globalThis.fetch = async (url, opt = {}) => {
   url = String(url);
@@ -47,18 +47,6 @@ globalThis.fetch = async (url, opt = {}) => {
     if (geminiMode === "429") return new Response("{}", { status: 429 });
     if (url.includes(":streamGenerateContent?alt=sse")) return new Response(sse([{ candidates: [{ content: { parts: [{ text: "mikir", thought: true }] } }] }, { candidates: [{ content: { parts: [{ text: "Jawaban " }] } }] }, { candidates: [{ content: { parts: [{ text: "Gemini" }] } }] }]), { headers: { "Content-Type": "text/event-stream" } });
     return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: "Jawaban Gemini" }] } }] }));
-  }
-  if (url.startsWith("https://api.anthropic.com/v1/messages")) {
-    clBody = JSON.parse(opt.body); clKali++;
-    if (clMode === "saldo") return new Response(JSON.stringify({ type: "error", error: { type: "invalid_request_error", message: "Your credit balance is too low to access the Anthropic API." } }), { status: 400, headers: { "Content-Type": "application/json" } });
-    const hd = new Headers(opt.headers); // SDK lama mengirim x-api-key, SDK baru Authorization
-    if ((hd.get("x-api-key") || (hd.get("authorization") || "").replace(/^Bearer /, "")) !== "KUNCI-CL") return new Response(JSON.stringify({ type: "error", error: { type: "authentication_error", message: "invalid x-api-key" } }), { status: 401, headers: { "Content-Type": "application/json" } });
-    const pesan = (l) => ({ id: "m1", type: "message", role: "assistant", model: clBody.model, content: [], stop_reason: null, stop_sequence: null, usage: { input_tokens: 1, output_tokens: 1 }, ...l });
-    if (!clBody.stream) return new Response(JSON.stringify(pesan({ content: [{ type: "text", text: "Jawaban Haiku" }], stop_reason: "end_turn" })), { headers: { "Content-Type": "application/json" } });
-    const ev = [{ type: "message_start", message: pesan() }, { type: "content_block_start", index: 0, content_block: { type: "text", text: "" } }, ...["Jawaban ", "Haiku"].map((text) => ({ type: "content_block_delta", index: 0, delta: { type: "text_delta", text } })), { type: "content_block_stop", index: 0 },
-      { type: "message_delta", delta: { stop_reason: clMode === "tolak" ? "refusal" : "end_turn", stop_sequence: null }, usage: { output_tokens: 2 } }, { type: "message_stop" }];
-    const enc = new TextEncoder();
-    return new Response(new ReadableStream({ start(c) { for (const e of clMode === "macet" ? ev.slice(0, 1) : ev) c.enqueue(enc.encode(`event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`)); if (clMode !== "macet") c.close(); } }), { headers: { "Content-Type": "text/event-stream" } });
   }
   throw new Error("jaringan tak terduga: " + url);
 };
@@ -300,18 +288,6 @@ await nrs(envN(), ok, { ...NB, sesudah: "gemini" }); cek("DeepSeek menulis naras
   globalThis.fetch = asli; let ob = null; const run = e.AI.run; e.AI.run = async (m, o) => { ob = o; return run(m, o); };
   nn = await nrs(e, ok, { ...NB, sesudah: "hostlinku" }); cek("Gemma menulis narasi tanpa mode berpikir", nn.akhir.penyedia === "workers-ai" && ob.chat_template_kwargs?.enable_thinking === false);
   e.AI.run = () => new Promise(() => {}); nn = await nrs(e, ok, { ...NB, sesudah: "hostlinku" }); cek("Gemma macet -> pindah ke Gemini", nn.akhir.penyedia === "gemini", JSON.stringify(nn.ev));
-}
-{ // Claude Haiku: hanya bila dipilih sendiri
-  const e = (l = {}) => envN({ PILIHAN_NARASI: "claude", MODEL: "claude-haiku-5-5", ANTHROPIC_API_KEY: "KUNCI-CL", KUOTA_HARIAN: "99", DIAM_NARASI: "150", ...l }), minta = (l) => nrs(e(l), ok, { ...NB, penyedia: "claude" });
-  nn = await minta(); cek("Haiku dipilih sendiri: ditulis bertahap", nn.akhir.penyedia === "claude" && nn.akhir.model === "Claude Haiku 5.5" && nn.gabung === "Jawaban Haiku" && nn.ev.filter((x) => x.t).length === 2, JSON.stringify(nn.ev));
-  cek("Haiku: model, jatah, dan tanpa mode berpikir", clBody.model === "claude-haiku-5-5" && clBody.max_tokens === 5000 && clBody.stream === true && clBody.thinking?.type === "disabled" && !("temperature" in clBody), JSON.stringify(clBody).slice(0, 200));
-  clKali = 0; geminiMode = "429"; hlMode = "402"; aiMode = "habis"; nn = await nrs(e(), ok, NB); cek("Otomatis tidak pernah memakai saldo Haiku", clKali === 0 && !!nn.akhir.galat); geminiMode = hlMode = aiMode = "ok";
-  nn = await minta({ ANTHROPIC_API_KEY: "" }); cek("Haiku tanpa kunci: sebabnya dikirim, tidak memanggil Anthropic", clKali === 0 && /claude: Claude kunci kosong/.test(nn.akhir.rinci?.[0]), JSON.stringify(nn.akhir));
-  nn = await minta({ ANTHROPIC_API_KEY: "SALAH" }); cek("kunci Haiku salah -> 401", /claude: 401/.test(nn.akhir.rinci?.[0]), JSON.stringify(nn.akhir));
-  clMode = "saldo"; nn = await minta(); cek("saldo Haiku habis -> 402", /Claude 402/.test(nn.akhir.rinci?.[0]), JSON.stringify(nn.akhir));
-  clMode = "tolak"; nn = await minta(); cek("Haiku menolak -> galat, bukan naskah", /claude: refusal/.test(nn.akhir.rinci?.[0]) && !nn.akhir.selesai, JSON.stringify(nn.akhir));
-  clMode = "macet"; nn = await minta(); cek("Haiku macet -> berhenti di batas diam", /batas tunggu/.test(nn.akhir.rinci?.[0]), JSON.stringify(nn.akhir)); clMode = "ok";
-  nn = await nrs(e({ PILIHAN_NARASI: "" }), ok, { ...NB, penyedia: "claude" }); cek("Haiku tidak diizinkan server -> urutan biasa", nn.akhir.penyedia === "gemini");
 }
 kv.clear(); await nrs(envN({ KUOTA_HARIAN: "1" }), ok, NB);
 cek("narasi memakai kuota harian akun", (await nrs(envN({ KUOTA_HARIAN: "1" }), ok, NB)).status === 429);

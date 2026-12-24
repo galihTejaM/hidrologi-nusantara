@@ -47,7 +47,7 @@ const HUJAN=[0,2,8,20,35,18,9,4,1,...Array(26).fill(0)];
   // Excel: debit desain paling atas
   await pg.addScriptTag({url:'js/excel-analisa.js'});const b64=await pg.evaluate(async()=>{let b;await HidroExcel.ekspor(async(_,x)=>{b=x});return new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(b)})});
   const wb=new ExcelJS.Workbook();await wb.xlsx.load(Buffer.from(b64,'base64'));const w=wb.getWorksheet('Ringkasan');
-  cek('Excel, lembar Ringkasan: debit desain tab 5 di paling atas, DAS utuh sebagai pembanding',/desain/.test(w.getCell('A4').value)&&Math.abs(w.getCell('B5').value-518.94)<.05&&/utuh/.test(w.getCell('A12').value)&&Math.abs(w.getCell('C25').value-636.7)<.05,[w.getCell('A4').value,w.getCell('B5').value,w.getCell('A12').value,w.getCell('A25').value,w.getCell('C25').value]);
+  cek('Excel, lembar Ringkasan: debit desain tab 5 di paling atas, DAS utuh sebagai pembanding',/desain/.test(w.getCell('A4').value)&&!!w.getCell('B5').formula&&Math.abs(w.getCell('B5').result-518.94)<.05&&Math.abs(w.getCell('E5').value-518.94)<.05&&/utuh/.test(w.getCell('A12').value)&&Math.abs(w.getCell('C25').value-636.7)<.05,[w.getCell('A4').value,w.getCell('B5').value,w.getCell('A12').value,w.getCell('A25').value,w.getCell('C25').value]);
   // DAS utuh: hanya satu sub-DAS yang ikut
   const u=await pg.evaluate(async()=>{const s=PG.polys.map(p=>p.on);PG.polys.forEach((p,i)=>{p.on=i===0});SB.rows=null;calc();await jeda();const o=Object.assign(empat(),{W:await waduk()});PG.polys.forEach((p,i)=>{p.on=s[i]});return o});
   cek('tanpa sub-DAS: model DAS utuh, 636,7 m³/s',u.sd===0&&Math.abs(u.m[0]-636.7)<.05,[u.sd,u.m]);samaTabel('DAS utuh',u,u.W)})();

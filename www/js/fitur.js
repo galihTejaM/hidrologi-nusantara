@@ -41,8 +41,12 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-23w',items:[
-   {i:'doc',t:'Pilihan model baru: Haiku',p:'Narasi AI di kartu Naskah artikel kini bisa ditulis dengan Claude Haiku.'}]},
+ baru:[{id:'2026-12-24a',items:[
+   {i:'map',t:'Nama sub-DAS mengikuti data impor',p:'SD-1, SD-2 bisa diganti nama dari KML menurut letaknya, tanpa mengubah batas dan debit (tab 3).'}]},
+  {id:'2026-12-23x',items:[
+   {i:'chart',t:'PMP, ARF, IDF, dan Rasional di Excel',p:'Bobot hujan wilayah, uji homogenitas, PMP Hershfield, ARF tiap kala ulang, kurva IDF, dan debit Rasional kini berupa rumus.'}]},
+  {id:'2026-12-23w',items:[
+   {i:'chart',t:'Excel memuat semua kala ulang',p:'Hidrograf tiap sub-DAS, penelusuran Muskingum, dan debit semua kala ulang sampai PMF kini berupa rumus.'}]},
   {id:'2026-12-23v',items:[
    {i:'chart',t:'Ekspor cukup Excel berumus',p:'Tombol CSV dan Excel tanpa rumus dihapus; isi tabel tetap bisa disalin lewat tombol Data.'}]},
   {id:'2026-12-23u',items:[
