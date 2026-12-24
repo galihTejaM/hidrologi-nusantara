@@ -456,7 +456,7 @@ const D={
 'SRGI2013 geografis':['SRGI2013 geographic','SRGI2013 地理坐标','SRGI2013 地理座標'],
 // --- layar muat ---
 'Menyiapkan aplikasi…':['Preparing the app…','正在准备应用…','アプリを準備中…'],
-'Memindai aset {i}/{n}: {f}':['Scanning asset {i}/{n}: {f}','正在扫描资源 {i}/{n}：{f}','アセットを検査中 {i}/{n}: {f}'],
+'Memindai aset {i}/{n}':['Scanning asset {i}/{n}','正在扫描资源 {i}/{n}','アセットを検査中 {i}/{n}'],
 'Memeriksa pustaka…':['Checking libraries…','正在检查程序库…','ライブラリを確認中…'],
 'Memeriksa proyek tersimpan…':['Checking saved projects…','正在检查已保存的项目…','保存済みプロジェクトを確認中…'],
 'Selesai':['Done','完成','完了'],
@@ -483,6 +483,7 @@ const D={
 '{n} proyek di perangkat bermasalah':['{n} projects on this device have problems','此设备上有 {n} 个项目存在问题','この端末の {n} 件のプロジェクトに問題があります'],
 'Hapus salinan lokal':['Delete local copy','删除本地副本','ローカルコピーを削除'],
 'Jika Anda masuk dengan akun, salinan dari cloud akan diunduh ulang setelah salinan lokal dihapus.':['If you are signed in, the cloud copy will be downloaded again after the local copy is deleted.','如果您已登录账户，删除本地副本后将重新下载云端副本。','ログインしている場合、ローカルコピー削除後にクラウドのコピーが再ダウンロードされます。'],
+'Muat ulang halaman ini agar hitungan tidak keliru.':['Reload this page so calculations are not wrong.','请重新加载此页面，以免计算出错。','計算の誤りを防ぐため、このページを再読み込みしてください。'],
 'Buka halaman rilis':['Open release page','打开发布页面','リリースページを開く'],
 'Lanjutkan':['Continue','继续','続ける'],
 'Aplikasi terkunci':['App locked','应用已锁定','アプリはロックされています'],
