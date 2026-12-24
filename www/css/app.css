@@ -807,3 +807,5 @@ details.rin{margin-top:10px}details.rin ul{margin:0;padding-left:18px}details.ri
 .mjsp{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--bd);border-top-color:var(--c1);animation:mjputar 1s linear infinite;will-change:transform}
 .mjbar{flex:0 0 100%;height:8px;border-radius:4px;background:var(--bd);overflow:hidden}.mjbar i{display:block;height:100%;width:0;border-radius:4px;background:var(--c1);transition:width .3s}
 @keyframes mjputar{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.mjsp{animation-duration:2.4s}.mjbar i{transition:none}}
+/* pilihan sub-DAS baru atau sub-DAS impor: dua tombol bersusun, sama lebar */
+.dlpil{display:grid;gap:8px;width:max-content;max-width:100%}.dlpil .btn{min-height:44px}

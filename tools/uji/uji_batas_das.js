@@ -67,7 +67,7 @@ const kartu31=async pg=>{await pg.evaluate(()=>document.querySelector('#nv butto
 
   console.log('3. Pakai, simpan sebagai KML, dan kembalikan');
   const npol=await pg.evaluate(()=>PG.polys.length);
-  await pg.click('[data-dl="pakai"]');await sleep(2500);
+  await pg.click('[data-dl="pakai"]');await pg.click('[data-dl="ganti"]');await sleep(2500);
   const P=await pg.evaluate(()=>({np:PG.polys.length,nr:PG.rivers.length,area:PG.polys[0]&&PG.polys[0].area,RA:HidroDelin.res.A,N:rivNet().A,box:!!document.getElementById('delbox'),balik:!!document.querySelector('[data-dl="balik"]'),f:PG.msg}));
   cek('batas otomatis menggantikan sub-DAS lewat isian KML (tersimpan di pekerjaan); sungai tetap',P.np===1&&P.nr===16&&/batas-otomatis/.test(P.f||''),P);
   cek('luas poligon terpakai = luas D8 (selisih < 0,5%)',Math.abs(P.area/P.RA-1)<0.005,P);
