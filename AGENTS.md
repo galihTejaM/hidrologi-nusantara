@@ -57,7 +57,7 @@ cn-data/             ubin 1°×1° tutupan lahan (ESA WorldCover) + HSG (HYSOGs2
 server/asisten-worker/  Cloudflare Worker perantara Asisten AI (kunci API hanya rahasia Worker)
 server/hujan-worker/    Cloudflare Worker perantara hujan GPM IMERG 30 menit (token NASA hanya rahasia Worker; pemasangan .github/workflows/hujan-worker.yml)
 tools/               uji dan pembangun:
-  uji/               uji_*.js (120 uji Playwright/Node, lihat §3, §6), jalankan_uji.js (npm test), acuan/angka-kunci.json,
+  uji/               uji_*.js (147 uji Playwright/Node, lihat §3, §6), jalankan_uji.js (npm test), acuan/angka-kunci.json,
                      folder.js (folder kerja uji: UJI_TMP, bawaan /tmp), banding_hasil.js, lewati_pengenalan.js (prapemuat uji puppeteer lama)
   audit/             audit 4 tingkat (§3): audit.js (perintah satu pintu + laporan), daftar.js (isi tiap tingkat), cek_*.js (pemeriksaan
                      yang belum ada di uji/), bantu.js dan pencatat.js (alat bersama)
@@ -98,7 +98,7 @@ giliran edit 5 menit) + `data/isi`, `berkas/*`, `pesan/*`; `undangan/{KODE}`; `p
 npm ci                                   # dependensi Capacitor
 npx http-server www -p 8790 -s           # server lokal (atau: python3 -m http.server 8790 -d www)
 node tools/uji/uji_<nama>.js             # satu uji (Playwright, butuh server di 8790)
-npm test                                 # pagar uji: 51 uji angka/rumus (wajib lulus)
+npm test                                 # pagar uji: 52 uji angka/rumus (wajib lulus)
 npm run audit:1                          # audit 4 tingkat: audit:1 Cepat … audit:4 Penuh (lihat di bawah)
 npm run audit:pasang                     # sekali per mesin: alat audit tambahan (axe-core, emulator Firebase) di luar repositori
 node tools/uji/uji_rumus_lanjut.js       # rumus vs acuan independen (334 cek)
@@ -109,7 +109,7 @@ npx -y firebase-tools@latest emulators:start --only firestore,auth --project dem
 npm run bangun:cek                       # kelengkapan komputer untuk build dan uji lokal
 npm run bangun:apk                       # APK release lokal tanpa GitHub Actions → bangun-lokal/ (lihat di bawah)
 ```
-- **Pagar uji `npm test`** (`tools/uji/jalankan_uji.js`): menyalakan server `www/` sendiri lalu menjalankan 51 uji angka dan rumus tanpa akun
+- **Pagar uji `npm test`** (`tools/uji/jalankan_uji.js`): menyalakan server `www/` sendiri lalu menjalankan 52 uji angka dan rumus tanpa akun
   dan internet (±7 menit); juga otomatis di GitHub Actions (`.github/workflows/uji.yml`, dibagi 3 bagian) pada setiap push dan PR. Wajib lulus sebelum digabung.
   Satu uji saja: `npm test -- uji_angka_kunci`. `tools/uji/uji_angka_kunci.js` mencocokkan 58 besaran × 4 kondisi data contoh Way Apu dengan
   `tools/uji/acuan/angka-kunci.json` (toleransi relatif 1e-9); acuan hanya diperbarui (`--perbarui`) bila rumus sengaja diubah dengan persetujuan pengguna.
@@ -220,6 +220,7 @@ tabel + interpretasi, akhiri dengan kesimpulan kualitas analisa yang mengikuti h
 - Narasi AI laporan (`narasi.js` tampilan dan fakta, `narasi-periksa.js` pemeriksa tanpa DOM, dijaga `uji_narasi`): AI menulis penanda `{kunci}` dan `[[rujukan]]`, aplikasi mengisi angka dan sitasinya; kalimat dengan angka, rujukan, atau nama tempat di luar hasil ditolak. Hasil hitungan baru yang perlu dinarasikan ditambah di `fakta()`; instruksi tiap bab ada di server (`BAB_NARASI`, `POST /narasi`, urutan `PENYEDIA_NARASI`; model yang dipilih sendiri di kartu 11.1 dikirim sebagai `penyedia` dan tidak pindah ke cadangan). Isi `fakta()` tidak boleh bergantung pada kala ulang yang sedang ditampilkan di tab 5, karena draf akan dianggap basi. Nama Pekerjaan, DAS, stasiun, dan koordinat tidak boleh masuk `fakta()`. Draf tersimpan di `#nrdata` dan tidak dipakai bila sidik faktanya berbeda.
 - Lapisan raster (CN otomatis) di tab 10 digambar sebagai citra, bukan persegi SVG. Tutupan lahan WorldCover diganti gambar 10 m + relief oleh `peta-lahan.js` (`HidroPetaLahan`, WMS publik Terrascope, dijaga `uji_peta_lahan`): hanya tampilan, luas kelas dan CN tetap dari raster `PG.lc`; kelas 10 m yang tidak ada di legenda memakai kelas raster dasar; layanan mati = raster dasar.
 - Tema peta tab 10 (empat tombol `[data-pltema]` di kartu 10.1; nilainya disimpan di select tersembunyi `#pltema`: hujan, dem, soil, lc) dan opacity lapisan (`#plo-<lapisan>`) ada di `tema-peta.js` (`HidroTemaPeta`, dijaga `uji_tema_peta`). Tema hanya mengubah tampilan: lapisan menyala, legenda, judul, subjudul, sumber, nama berkas. Judul berganti hanya bila masih "awalan tema + nama DAS". Lapisan baru di peta wajib dibungkus `bungkus`/`atr` agar penggesernya berlaku, dan opacity awalnya sama dengan tampilan lama. Opacity DEM = `PG.demAlpha`, sama dengan `#dema` di tab 3; peta tab 3 tidak ikut tema.
+- Peta jenis tanah: HSG ganda (A/D–D/D) memakai warna dan baris legenda kelompok pada padanan CN (`HidroTemaPeta.kelompok`, dijaga `uji_peta_tanah`), luas bermuka air tanah dangkal ditulis di bawahnya. Hanya tampilan; `PG.soil`, `CNC.aS`, dan kartu CN tetap memakai kelas asli.
 - Lajur jam HP (`env(safe-area-inset-top)`) ditutup satu bidang biru tetap, `body::before` di app.css. Elemen `position:sticky` di tepi atas wajib memakai `top:env(safe-area-inset-top,0px)`, bukan `top:0`, supaya tidak naik ke belakang jam. Website tidak berubah karena nilainya 0. Dijaga `uji_kop_status`.
 - Di HP hanya satu kartu terbuka per tab (`ccSatu`, `CCHP` di kartu-ringkas.js): kartu yang dibuka pengguna menutup kartu lain; laptop dan tombol "Buka semua" tidak dibatasi (dijaga `uji_satu_kartu`).
 - Parameter DAS terisi sendiri dari KML/DEM (`das-otomatis.js`, catatan di `#dasauto`): hanya isian kosong, masih bawaan, atau masih sama dengan isian otomatis terakhir. Ketikan pengguna dan pekerjaan tersimpan tidak ditimpa. `foto()`/`kembali()` dipakai "Kembalikan batas sebelumnya".

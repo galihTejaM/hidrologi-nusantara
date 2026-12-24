@@ -23,10 +23,14 @@ const ada=k=>k==='hujan'||!!(k==='dem'?PG.dem&&PG.dem.url:PG[k]);
 // judul dianggap otomatis bila masih "awalan tema + nama DAS"; judul yang diketik pengguna tidak diubah
 function judulOtomatis(){const P=PG.pl;return Object.values(TEMA).some(q=>P.title===q.j+' '+P.das||P.title===plTr(q.j)+' '+P.das)}
 function pilih(v){if(!TEMA[v])return;const oto=judulOtomatis();PG.pl.tema=v;LAPIS.forEach(k=>{PG.hide[k]=!TEMA[v].nyala.includes(k)});if(oto)PG.pl.title=plTr(TEMA[v].j)+' '+PG.pl.das}
+// HSG ganda (mis. D/D, muka air tanah < 60 cm; Ross dkk. 2018) ditampilkan menurut kelompok yang dipakai hitungan CN (map).
+// Kelas lain, dan kelas ganda yang padanannya belum dipilih, memakai namanya sendiri.
+const ganda=c=>/^HSG [A-D]\/D/.test(c),kelompok=c=>{const h=ganda(c)&&PG.soil&&PG.soil.map[c];return /^[A-D]$/.test(h||'')?'HSG '+h:c};
 // luas tiap kelas di dalam DAS (km²) dari hitungan CN yang sama; siap() menjamin hitungannya mutakhir sebelum peta digambar
 function siap(C){if(PG[tema()]&&/^(soil|lc)$/.test(tema()))cnCompute(C)}
 function kelas(kind){const L=PG[kind];if(!L)return[];const R=CNC,W=cnWarna(kind),A=R?(kind==='lc'?R.aL:R.aS):[],s=c=>(A.find(q=>q.c===c)||{}).a||0,no=R?(kind==='lc'?R.noL:R.noS):0;
- const a=cnClasses(kind).map(c=>({c:W.get(c),n:c+(kind==='soil'&&L.map[c]&&!c.includes('HSG')?` (${L.map[c]})`:''),a:s(c)})).filter(q=>!A.length||q.a>0).sort((p,q)=>q.a-p.a),tot=A.length?a.reduce((p,q)=>p+q.a,0)+no:0;
+ const G=new Map();cnClasses(kind).forEach(c=>{const k=kind==='soil'?kelompok(c):c,q=G.get(k)||{c:W.get(c),n:k+(kind==='soil'&&L.map[c]&&!c.includes('HSG')?` (${L.map[c]})`:''),a:0,dk:0};q.a+=s(c);if(k!==c)q.dk+=s(c);G.set(k,q)});
+ const a=[...G.values()].filter(q=>!A.length||q.a>0).sort((p,q)=>q.a-p.a),tot=A.length?a.reduce((p,q)=>p+q.a,0)+no:0;
  if(tot&&no/tot>=.005)a.push({c:'#ffffff',n:'Tanpa data',a:no});a.forEach(q=>{q.p=tot?q.a/tot*100:NaN});return a}
 function subjudul(){const t=tema();if(t==='hujan')return null;if(!ada(t))return plTr(TEMA[t].t)+' '+plTr('[data perlu dilengkapi]');
  if(t==='dem')return plTr(`Elevasi ${f(PG.dem.zmn,0)} sampai ${f(PG.dem.zmx,0)} m`);return plTr(`${kelas(t).filter(q=>q.n!=='Tanpa data').length} kelas di dalam DAS`)}
@@ -55,4 +59,4 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  s.value=b.dataset.pltema;s.dispatchEvent(new Event('change',{bubbles:true}));const n=document.querySelector(`[data-pltema="${s.value}"]`);if(n)n.focus({preventScroll:true})});
 document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.plop)atur(e.target)});
 document.addEventListener('change',e=>{const el=e.target;if(el.id==='pltema'){pilih(el.value);pgRender()}else if(el.dataset&&el.dataset.plop){atur(el);selesai(el.dataset.plop)}});
-return{tema,siap,nama:()=>TEMA[tema()].t,awalan:()=>TEMA[tema()].j,berkas:()=>TEMA[tema()].b,op:nilai,atr,bungkus,subjudul,legenda,data,sumber,hujanTampil,takarir,opsi,kurang,geser,segarkan}})();
+return{tema,siap,kelas,kelompok,nama:()=>TEMA[tema()].t,awalan:()=>TEMA[tema()].j,berkas:()=>TEMA[tema()].b,op:nilai,atr,bungkus,subjudul,legenda,data,sumber,hujanTampil,takarir,opsi,kurang,geser,segarkan}})();
