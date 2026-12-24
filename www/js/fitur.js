@@ -43,6 +43,8 @@ window.HidroFitur={
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
  baru:[{id:'2026-12-25a',items:[
    {i:'map',t:'Lahan yang tergenang banjir',p:'Luas permukiman, pertanian, hutan, dan lahan lain yang tergenang, lengkap dengan peta dan grafik yang mengikuti animasi (tab 10).'}]},
+  {id:'2026-12-24q',items:[
+   {i:'star',t:'Isi ARF khusus untuk PMP',p:'Pilih Isi manual per kala ulang di kartu ARF (tab 4), lalu isi kotak di baris PMP.'}]},
   {id:'2026-12-24p',items:[
    {i:'map',t:'Animasi genangan 2D keruntuhan bendungan',p:'Isi elevasi dan volume bendungan, lalu lihat air mengalir ke hilir beserta arah arus, waktu tiba, dan tingkat bahayanya (tab 10).'}]},
   {id:'2026-12-24o',items:[
