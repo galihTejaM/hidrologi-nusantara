@@ -10,12 +10,19 @@ const PENANDA=/^HN-TEMPLATE (GPM|STASIUN) 1$/;
 // ---------- sel GPM ----------
 // Kisi IMERG 0,1° × 0,1°, tepi sel di kelipatan 0,1° dan pusatnya di x,x5° (Huffman dkk., IMERG V07 Technical Documentation).
 // Sel dipakai bila luas irisannya dengan salah satu poligon > 0; urut dari utara ke selatan, barat ke timur.
-function sel(P){const M=new Map(),ix=v=>Math.floor(v/SEL+1e-9),tepi=i=>+(i*SEL).toFixed(1);
+const tepi=i=>+(i*SEL).toFixed(1);
+function sel(P){const M=new Map(),ix=v=>Math.floor(v/SEL+1e-9);
  P.forEach(p=>p.rings.forEach(r=>{const X=r.map(v=>v[0]),Y=r.map(v=>v[1]),mn=a=>a.reduce((s,v)=>Math.min(s,v),Infinity),mx=a=>a.reduce((s,v)=>Math.max(s,v),-Infinity);
   for(let i=ix(mn(X)),i1=ix(mx(X));i<=i1;i++){const lajur=clipHP(clipHP(r,-1,0,-i*SEL),1,0,(i+1)*SEL);if(lajur.length<3)continue;
    for(let j=ix(mn(Y)),j1=ix(mx(Y));j<=j1;j++){const c=clipHP(clipHP(lajur,0,-1,-j*SEL),0,1,(j+1)*SEL);
-    if(c.length<3||parea(c)<1e-6*SEL*SEL)continue;const k=i+','+j;if(!M.has(k))M.set(k,{i,j,w:tepi(i),s:tepi(j),e:tepi(i+1),n:tepi(j+1),sub:[]});const q=M.get(k);if(!q.sub.includes(p.name))q.sub.push(p.name)}}}));
- return[...M.values()].sort((a,b)=>b.j-a.j||a.i-b.i).map((c,n)=>({nama:'GPM '+(n+1),...c}))}
+    const luas=c.length<3?0:parea(c);if(luas<1e-6*SEL*SEL)continue;const k=i+','+j;if(!M.has(k))M.set(k,{i,j,w:tepi(i),s:tepi(j),e:tepi(i+1),n:tepi(j+1),luas:0,sub:[]});const q=M.get(k);q.luas+=luas;if(!q.sub.includes(p.name))q.sub.push(p.name)}}}));
+ return[...M.values()].sort(urut).map((c,n)=>({nama:'GPM '+(n+1),...c}))}
+const urut=(a,b)=>b.j-a.j||a.i-b.i;
+// Sel menurut kepentingannya: sel DAS dari irisan terluas, lalu sel tetangga di luar batas dari yang terdekat ke pusat DAS (bobotnya nol pada metode sel grid)
+function peringkat(C,n){const A=C.slice().sort((a,b)=>b.luas-a.luas||urut(a,b));if(n<=A.length||!A.length)return A;
+ const L=A.reduce((s,c)=>s+c.luas,0),x=A.reduce((s,c)=>s+c.i*c.luas,0)/L,y=A.reduce((s,c)=>s+c.j*c.luas,0)/L,ada=new Set(A.map(c=>c.i+','+c.j)),I=A.map(c=>c.i),J=A.map(c=>c.j),d=Math.ceil(Math.sqrt(n)),T=[];
+ for(let i=Math.min(...I)-d;i<=Math.max(...I)+d;i++)for(let j=Math.min(...J)-d;j<=Math.max(...J)+d;j++)if(!ada.has(i+','+j))T.push({i,j,w:tepi(i),s:tepi(j),e:tepi(i+1),n:tepi(j+1),luas:0,sub:[]});
+ return A.concat(T.sort((a,b)=>Math.hypot(a.i-x,a.j-y)-Math.hypot(b.i-x,b.j-y)||urut(a,b)).slice(0,n-A.length))}
 const poligon=()=>PG.polys.filter(p=>p.on!==false&&p.rings.length);
 
 // ---------- susun buku kerja ----------
@@ -35,7 +42,7 @@ function susun(ExcelJS,jenis,o){const J=JENIS[jenis],wb=new ExcelJS.Workbook();w
  kepala(d.addRow(['Tanggal',...o.kolom.map(k=>k.nama)]));o.kolom.forEach((k,i)=>d.getColumn(i+2).width=Math.min(24,Math.max(11,k.nama.length+3)));
  for(let t=Date.UTC(o.y0,0,1),t1=Date.UTC(o.y1,11,31);t<=t1;t+=864e5)d.addRow([new Date(t)]);
  if(jenis==='gpm'){const g=wb.addWorksheet('Grid',{views:[{state:'frozen',ySplit:1}]});kepala(g.addRow(['Nama','Bujur barat','Lintang selatan','Bujur timur','Lintang utara','Bujur pusat','Lintang pusat','Sub-DAS']));
-  o.kolom.forEach(k=>g.addRow(k.w===undefined?[k.nama]:[k.nama,k.w,k.s,k.e,k.n,+((k.w+k.e)/2).toFixed(2),+((k.s+k.n)/2).toFixed(2),k.sub.join(', ')]));[14,13,13,13,13,13,13,40].forEach((w,i)=>g.getColumn(i+1).width=w)}
+  o.kolom.forEach(k=>g.addRow(k.w===undefined?[k.nama]:[k.nama,k.w,k.s,k.e,k.n,+((k.w+k.e)/2).toFixed(2),+((k.s+k.n)/2).toFixed(2),k.sub.length?k.sub.join(', '):k.luas===0?'di luar batas DAS':'']));[14,13,13,13,13,13,13,40].forEach((w,i)=>g.getColumn(i+1).width=w)}
  return wb}
 async function buat(jenis,o){return(await susun(await HidroExcel.lib(),jenis,o).xlsx.writeBuffer())}
 
@@ -75,24 +82,42 @@ const pesan=()=>['gpm','st'].map(k=>CAT[k]?`<div class="w mt tpcek"><b>${k==='gp
 const tombol=k=>`<button type="button" class="btn sg" data-tpl="${k}">Unduh template</button>`;
 
 // ---------- jendela unduh ----------
-let D=null;const q=s=>D.querySelector(s);
-function buka(k){if(!D){D=document.createElement('dialog');D.id='tpdlg';document.body.appendChild(D);D.addEventListener('click',e=>{if(e.target===D||e.target.closest('[data-tptutup]'))D.close()});D.addEventListener('submit',e=>{e.preventDefault();unduh()})}
- const P=k==='gpm'?poligon():[],C=P.length?sel(P):[],y=new Date().getFullYear()-1,milik=GPMALL.length&&!/\(bawaan\)/.test(SRC),[a,b]=milik?YR:[y-19,y];D.jenis=k;D.sel=C;
- const contoh=C.length&&!PG.polyAsal,isian=(id,l,v,x)=>`<div class="fld"><label for="${id}">${l}</label><input id="${id}" type="number" inputmode="numeric" value="${v}" ${x}></div>`;
- const atas=k==='gpm'?(C.length?`<p><b class="notr">${C.length}</b> <span>titik GPM menyentuh batas DAS. Nama dan koordinatnya sudah terisi.</span></p>${contoh?'<div class="w">Batas yang dipakai masih data contoh. Impor batas DAS Anda dulu agar titiknya sesuai.</div>':''}`:
-   '<p>Batas DAS belum diimpor. Isi jumlah titik GPM, lalu lengkapi koordinatnya di sheet Grid.</p>'+isian('tpn','Jumlah titik GPM',4,`min="1" max="${MAKS.gpm}" required`)):
-  '<p>Tiap stasiun mendapat satu kolom.</p>'+isian('tpn','Jumlah stasiun',3,`min="1" max="${MAKS.st}"`)+'<div class="fld"><label for="tpnm">Nama stasiun, satu per baris (boleh dikosongkan)</label><textarea id="tpnm" rows="4"></textarea></div>';
- D.innerHTML=`<form><h2>${k==='gpm'?'Template data hujan GPM':'Template data stasiun hujan'}</h2>${atas}<div class="tp2">${isian('tpy0','Tahun awal',a,`min="${TAHUN0}" max="2100" required`)}${isian('tpy1','Tahun akhir',b,`min="${TAHUN0}" max="2100" required`)}</div><div class="er" id="tper" role="alert" hidden></div><div class="tpak"><button type="button" class="btn sg" data-tptutup>Tutup</button><button type="submit" class="btn pri" id="tpok">Unduh Excel</button></div></form>`;
- if(!D.open)D.showModal()}
-function kolom(){const k=D.jenis;if(D.sel.length)return D.sel;const L=k==='st'?[...new Set(q('#tpnm').value.split('\n').map(s=>s.trim()).filter(Boolean))]:[],n=L.length||Math.round(+q('#tpn').value);
- if(!(n>=1&&n<=MAKS[k]))throw new Error('Jumlah kolom harus antara 1 dan '+MAKS[k]+'.');return Array.from({length:n},(_,i)=>({nama:L[i]||JENIS[k].awal+(i+1)}))}
+// D.baris = isi daftar di jendela: titik GPM {lon,lat,sel} atau stasiun {nama}; panjangnya mengikuti isian jumlah
+let D=null;const q=s=>D.querySelector(s),JM=()=>{const n=Math.round(+q('#tpn').value);return n>=1&&n<=MAKS[D.jenis]?n:0};
+const dariSel=c=>({lon:((c.w+c.e)/2).toFixed(2),lat:((c.s+c.n)/2).toFixed(2),sel:c});
+function sesuaikan(n){const B=D.baris;if(D.jenis==='st'){while(B.length<n)B.push({nama:''});D.baris=B.slice(0,n);return}
+ const P=peringkat(D.sel,n);if(!D.ubah){D.baris=(P.length?P.slice(0,n).sort(urut).map(dariSel):Array.from({length:n},()=>({lon:'',lat:''})));return}
+ // koordinat yang sudah diketik dipertahankan; baris tambahan memakai sel yang belum ada di daftar
+ D.baris=B.slice(0,n);const K=new Set(D.baris.map(b=>angka(b.lon)+','+angka(b.lat))),S=P.map(dariSel).filter(b=>!K.has(+b.lon+','+ +b.lat));while(D.baris.length<n)D.baris.push(S.shift()||{lon:'',lat:''})}
+function gambar(){const n=JM(),k=D.jenis,el=q('#tpls');if(!n){el.innerHTML='';q('#tpket').innerHTML='';return}sesuaikan(n);
+ el.innerHTML=k==='st'?D.baris.map((b,i)=>`<label class="tpbr"><span>Stasiun ${i+1}</span><input data-tpi="${i}" data-tpk="nama" value="${esc(b.nama)}" maxlength="60" placeholder="Nama stasiun" autocomplete="off"></label>`).join(''):
+  `<div class="tpbr tpjd"><span>Titik</span><span>Bujur pusat (°)</span><span>Lintang pusat (°)</span></div>`+D.baris.map((b,i)=>`<div class="tpbr"><span class="notr">GPM ${i+1}</span>${['lon','lat'].map(x=>`<input data-tpi="${i}" data-tpk="${x}" value="${esc(b[x])}" autocomplete="off" aria-label="${x==='lon'?'Bujur':'Lintang'} GPM ${i+1}">`).join('')}</div>`).join('');
+ const c=D.sel.length;q('#tpket').innerHTML=k==='st'?'':!c?'<span>Batas DAS belum diimpor, jadi koordinat diisi sendiri atau dikosongkan dulu.</span>':
+  `<span>Batas DAS menyentuh ${c} titik GPM.</span> `+(n<c?`<span>${c-n} titik dengan luas terkecil tidak ikut.</span>`:n>c?`<span>${n-c} titik tambahan berada di luar batas DAS.</span>`:'')}
+function buka(k){if(!D){D=document.createElement('dialog');D.id='tpdlg';document.body.appendChild(D);D.addEventListener('click',e=>{if(e.target===D||e.target.closest('[data-tptutup]'))D.close()});D.addEventListener('submit',e=>{e.preventDefault();unduh()});
+  D.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.id==='tpn')gambar();else if(d.tpk){const b=D.baris[+d.tpi];b[d.tpk]=t.value;if(d.tpk!=='nama'){b.sel=null;D.ubah=true}}});
+  // daftar nama yang ditempel (satu nama per baris) dibagi ke kotak berikutnya
+  D.addEventListener('paste',e=>{const d=e.target.dataset;if(d.tpk!=='nama')return;const L=e.clipboardData.getData('text').split(/[\r\n\t]+/).map(s=>s.trim()).filter(Boolean),i=+d.tpi;if(L.length<2)return;e.preventDefault();
+   const n=Math.min(MAKS.st,Math.max(D.baris.length,i+L.length));sesuaikan(n);L.slice(0,n-i).forEach((v,j)=>D.baris[i+j].nama=v.slice(0,60));q('#tpn').value=n;gambar()})}
+ const P=k==='gpm'?poligon():[],C=P.length?sel(P):[],y=new Date().getFullYear()-1,milik=GPMALL.length&&!/\(bawaan\)/.test(SRC),[a,b]=milik?YR:[y-19,y];Object.assign(D,{jenis:k,sel:C,baris:[],ubah:false});
+ const isian=(id,l,v,x)=>`<div class="fld"><label for="${id}">${l}</label><input id="${id}" type="number" inputmode="numeric" value="${v}" ${x} required></div>`,contoh=C.length&&!PG.polyAsal;
+ D.innerHTML=`<form><h2>${k==='gpm'?'Template data hujan GPM':'Template data stasiun hujan'}</h2>${contoh?'<div class="w">Batas yang dipakai masih data contoh. Impor batas DAS Anda dulu agar titiknya sesuai.</div>':''}
+ ${isian('tpn',k==='gpm'?'Jumlah titik GPM':'Jumlah stasiun',k==='gpm'?Math.min(C.length,MAKS.gpm)||4:3,`min="1" max="${MAKS[k]}"`)}<p id="tpket" class="sm" aria-live="polite"></p><div id="tpls"></div>
+ <div class="tp2">${isian('tpy0','Tahun awal',a,`min="${TAHUN0}" max="2100"`)}${isian('tpy1','Tahun akhir',b,`min="${TAHUN0}" max="2100"`)}</div><div class="er" id="tper" role="alert" hidden></div><div class="tpak"><button type="button" class="btn sg" data-tptutup>Tutup</button><button type="submit" class="btn pri" id="tpok">Unduh Excel</button></div></form>`;
+ gambar();if(!D.open)D.showModal()}
+function kolom(){const k=D.jenis,ada=new Map();if(!JM())throw new Error('Jumlah kolom harus antara 1 dan '+MAKS[k]+'.');
+ const ganda=(x,i)=>{const s=String(x).toLowerCase();if(ada.has(s))return ada.get(s);ada.set(s,i);return-1};
+ if(k==='st')return D.baris.map((b,i)=>{const nama=b.nama.trim()||'Stasiun '+(i+1),j=ganda(nama,i);if(j>=0)throw new Error(`Nama stasiun ${j+1} dan ${i+1} sama.`);return{nama}});
+ return D.baris.map((b,i)=>{const nama='GPM '+(i+1);if(kosong(b.lon)&&kosong(b.lat))return{nama};const x=angka(b.lon),y=angka(b.lat);
+  if(!(Math.abs(x)<=180&&Math.abs(y)<=90))throw new Error(`Koordinat titik ${i+1} belum benar. Contoh: bujur 126,95 dan lintang -3,45.`);const j=ganda(x+','+y,i);if(j>=0)throw new Error(`Koordinat titik ${j+1} dan ${i+1} sama.`);
+  if(b.sel)return{...b.sel,nama};const t=v=>+v.toFixed(4),h=SEL/2;return{nama,w:t(x-h),s:t(y-h),e:t(x+h),n:t(y+h),sub:[]}})}
 async function unduh(){const k=D.jenis,er=q('#tper'),ok=q('#tpok');er.hidden=true;
- try{const K=kolom(),y0=Math.round(+q('#tpy0').value),y1=Math.round(+q('#tpy1').value);if(K.length>MAKS[k])throw new Error('Batas DAS terlalu luas untuk satu template (lebih dari '+MAKS[k]+' titik).');
+ try{const K=kolom(),y0=Math.round(+q('#tpy0').value),y1=Math.round(+q('#tpy1').value);
   if(!(y0>=TAHUN0&&y1<=2100&&y1>=y0))throw new Error('Tahun akhir harus sama dengan atau sesudah tahun awal.');if(y1-y0>=100)throw new Error('Rentang paling panjang 100 tahun.');
   ok.disabled=true;ok.textContent='Menyusun…';await new Promise(r=>setTimeout(r,30));const buf=await buat(k,{kolom:K,y0,y1}),pr=window.HidroProyek&&HidroProyek.current&&HidroProyek.current();
   const nm=String(pr&&pr.name||'').replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim().slice(0,60);
   await HidroSimpan.save({filename:['template',JENIS[k].kode,nm,y0+'-'+y1].filter(Boolean).join('_')+'.xlsx',data:buf});D.close()}
  catch(e){if(/cancel/i.test(e.message)){D.close();return}er.textContent=e.message;er.hidden=false}finally{ok.disabled=false;ok.textContent='Unduh Excel'}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tpl]');if(b)buka(b.dataset.tpl)});
-window.HidroTemplate={sel,buat,baca,catat,pesan,tombol};
+window.HidroTemplate={sel,peringkat,buat,baca,catat,pesan,tombol};
 })();
