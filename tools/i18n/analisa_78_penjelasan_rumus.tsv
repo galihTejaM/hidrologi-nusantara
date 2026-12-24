@@ -1,0 +1,26 @@
+Penjelasan rumus	Formula explanation	公式讲解	数式の解説
+Pilih satu sel, baca rumusnya, lalu minta AI menjelaskannya.	Choose a cell, read its formula, then ask AI to explain it.	选择一个单元格，查看公式，再让 AI 讲解。	セルを 1 つ選んで数式を確認し、AI に解説を依頼します。
+Pilih rumus	Choose a formula	选择公式	数式を選ぶ
+Lembar	Sheet	工作表	シート
+Sel berumus	Formula cell	公式单元格	数式セル
+Atau ketik alamat sel	Or type a cell address	或输入单元格地址	またはセル番地を入力
+Arti tiap bagian rumus	Meaning of each part	公式各部分的含义	数式の各部分の意味
+Bagian	Part	部分	部分
+# sel	# cells	# 个单元格	# セル
+Jelaskan dengan AI	Explain with AI	用 AI 讲解	AI で解説
+Tulis ulang dengan AI	Rewrite with AI	用 AI 重写	AI で書き直す
+Terapkan AI ke Excel	Apply AI to Excel	将 AI 应用到 Excel	AI を Excel に適用
+Sudah diterapkan ke Excel.	Applied to Excel.	已应用到 Excel。	Excel に適用済みです。
+Penjelasan akan ada di lembar Penjelasan rumus saat Excel diunduh.	The explanation will be in the “Penjelasan rumus” sheet when Excel is downloaded.	下载 Excel 时，讲解将出现在“Penjelasan rumus”工作表中。	Excel をダウンロードすると、解説は「Penjelasan rumus」シートに入ります。
+Yang dikirim ke AI hanya rumus dan angkanya, tanpa nama Pekerjaan dan DAS.	Only the formula and its numbers are sent to AI, without the project and catchment names.	仅向 AI 发送公式及其数值，不含项目和流域名称。	AI に送るのは数式と数値だけで、プロジェクト名と流域名は送りません。
+Periksa lagi, angka ini tidak ada di rumus atau nilainya:	Check again, these numbers are not in the formula or its values:	请再次核对，以下数字不在公式或其数值中：	次の数値は数式や値にありません。確認してください：
+Ikut ke Excel: # penjelasan	Included in Excel: # explanations	将写入 Excel：# 条讲解	Excel に含める解説：# 件
+Sel ini tidak berisi rumus.	This cell has no formula.	此单元格没有公式。	このセルには数式がありません。
+Paling banyak # penjelasan. Hapus salah satu dulu.	At most # explanations. Delete one first.	最多 # 条讲解，请先删除一条。	解説は最大 # 件です。先に 1 件削除してください。
+Hasil analisa berubah saat rumus disiapkan. Coba sekali lagi.	The results changed while the formulas were being prepared. Try again.	准备公式时分析结果已改变，请重试。	数式の準備中に結果が変わりました。もう一度お試しください。
+Excel tidak lolos uji. Tekan tombol Excel analisa untuk melihat sel yang bermasalah.	Excel did not pass the test. Tap the Excel analysis button to see the cells with problems.	Excel 未通过检验。点按 Excel 分析按钮可查看有问题的单元格。	Excel は検査に不合格でした。Excel 解析ボタンを押すと問題のあるセルを確認できます。
+AI sedang membaca rumus…	AI is reading the formula…	AI 正在读取公式…	AI が数式を読み取り中…
+AI sedang menulis penjelasan…	AI is writing the explanation…	AI 正在撰写讲解…	AI が解説を作成中…
+AI belum tersedia.	AI is not available yet.	AI 尚不可用。	AI はまだ利用できません。
+AI sedang tidak bisa dihubungi. Coba lagi sebentar.	AI cannot be reached right now. Try again shortly.	暂时无法连接 AI，请稍后再试。	現在 AI に接続できません。しばらくしてからお試しください。
+# penjelasan rumus tidak ikut karena rumusnya sudah berubah. Buka selnya lalu terapkan lagi.	# formula explanations were left out because the formulas have changed. Open the cell and apply again.	有 # 条公式讲解因公式已改变而未写入。请打开该单元格并重新应用。	数式が変わったため、# 件の解説は含まれませんでした。セルを開いて再度適用してください。
