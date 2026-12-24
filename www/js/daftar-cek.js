@@ -8,7 +8,7 @@ const ST={ok:['OK','var(--c3)'],periksa:['PERIKSA','var(--warn,#b45309)'],salah:
 // kartu tujuan: [data-i tab, awal judul kartu, nomor cadangan]
 const K={tahun:[0,'Rentang tahun','1.2'],koreksi:[4,'Metode koreksi','2.2'],putus:[4,'Keputusan','2.3'],batas:[6,'Batas DAS dan sungai','3.1'],cn:[6,'Nilai CN','3.2'],das:[6,'Parameter DAS','3.3'],wilayah:[6,'Hujan wilayah','3.4'],
  bobot:[6,'Bobot titik GPM','3.5'],ctcp:[6,'Ct dan Cp','3.6'],maks:[1,'Hujan maksimum tahunan','4.1'],data:[1,'Pemeriksaan data','4.2'],dist:[1,'Pilihan distribusi','4.3'],rencana:[1,'Hujan rencana','4.4'],pmp:[1,'Hujan maksimum boleh jadi','4.5'],arf:[1,'Faktor reduksi luas','4.6'],
- jam:[2,'Hujan jam-jaman','5.1'],par:[2,'Parameter hidrograf','5.2'],hasil:[2,'Hasil hidrograf','5.3'],debit:[2,'Debit semua kala ulang','5.4'],wajar:[2,'Cek kewajaran','5.5'],selang:[11,'Selang kepercayaan','6.10'],lanjut:[11,'Uji statistik lanjutan','6.11'],kalib:[8,'Kalibrasi','7.1']};
+ jam:[2,'Hujan jam-jaman','5.1'],par:[2,'Parameter hidrograf','5.2'],hasil:[2,'Hasil hidrograf','5.3'],debit:[2,'Debit semua kala ulang','5.4'],wajar:[2,'Cek kewajaran','5.6'],selang:[11,'Selang kepercayaan','6.10'],lanjut:[11,'Uji statistik lanjutan','6.11'],kalib:[8,'Kalibrasi','7.1']};
 const no=k=>{try{return noJ(...K[k])}catch(_){return K[k][2]}},kartu=k=>[...document.querySelectorAll(`#p${K[k][0]} .cc`)].find(c=>{const h=c.querySelector(':scope>h2');return h&&(h.dataset.k||'').startsWith(K[k][1])});
 // kalimat langkah diikuti nomor kartu yang dirujuk
 const lk=(t,...r)=>S(t)+(r.length?' '+S('Lihat juga')+' '+N(r.map(no).join(', ')+'.'):'');
