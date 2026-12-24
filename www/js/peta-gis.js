@@ -94,21 +94,29 @@ function ascParse(txt){const lines=txt.split(/\r?\n/),hd={};let i=0;for(;i<lines
 function gisBBox(){const L=[];PG.polys.filter(p=>p.on).forEach(p=>p.rings.forEach(r=>r.forEach(v=>L.push(v))));if(!L.length)PG.polys.forEach(p=>p.rings.forEach(r=>r.forEach(v=>L.push(v))));if(PG.das)PG.das.rings.forEach(r=>r.forEach(v=>L.push(v)));PG.rivers.forEach(r=>r.pts.forEach(v=>L.push(v)));
  if(!L.length)Object.values(PG.coords).forEach(c=>{if(isFinite(c.lon)&&isFinite(c.lat)){L.push([c.lon-(c.dx||.05),c.lat-(c.dy||.05)],[c.lon+(c.dx||.05),c.lat+(c.dy||.05)])}});
  if(!L.length)return null;let w=Infinity,s=Infinity,e=-Infinity,n=-Infinity;L.forEach(v=>{w=Math.min(w,v[0]);e=Math.max(e,v[0]);s=Math.min(s,v[1]);n=Math.max(n,v[1])});const b=Math.max(e-w,n-s)*.03+.002;return{w:w-b,s:s-b,e:e+b,n:n+b,src:PG.polys.length?'batas DAS':PG.rivers.length?'jaringan sungai':'sel GPM'}}
-async function demLoad(file){const B=gisBBox();if(!B)throw new Error('Unggah batas DAS (KML/KMZ) terlebih dahulu agar DEM dapat dipotong sesuai DAS.');
+// Kotak potong dirapatkan ke kisi tetap yang dihitung dari titik asal DEM, bukan dari batas DAS. Tanpa ini letak sel bergeser saat DEM
+// dibaca ulang dengan batas lain, lalu elevasi alur dan kemiringan sub-DAS ikut berubah. dx, dy = ukuran sel; cap = jumlah sel terbanyak.
+// DEM yang terlalu rapat diperbesar selnya menurut tangga tetap k (1; 1,25; 1,5; 2; 2,5; 3; 4; 5; 6; 8; 10; 12,5; …), supaya ukuran sel
+// tidak ikut berubah setiap kali kotak potong berubah sedikit.
+function demKisi(B,x0,y0,dx,dy,cap){const q=Math.max((B.e-B.w)/dx,(B.n-B.s)/dy)/cap-1e-6;let k=1;for(let p=1;k<q;p*=10)k=[1,1.25,1.5,2,2.5,3,4,5,6,8,10].map(v=>v*p).find(v=>v>=q)||10*p;const a=dx*k,b=dy*k,
+  c0=Math.floor((B.w-x0)/a+1e-6),c1=Math.ceil((B.e-x0)/a-1e-6),r0=Math.floor((y0-B.n)/b+1e-6),r1=Math.ceil((y0-B.s)/b-1e-6);
+ return{k,w:x0+c0*a,e:x0+c1*a,n:y0-r0*b,s:y0-r1*b,nx:Math.max(2,c1-c0),ny:Math.max(2,r1-r0)}}
+async function demLoad(file){let B=gisBBox();if(!B)throw new Error('Unggah batas DAS (KML/KMZ) terlebih dahulu agar DEM dapat dipotong sesuai DAS.');
  const isAsc=/\.(asc|txt)$/i.test(file.name);let G,T=null,A=null,note='';
  if(isAsc){A=ascParse(await file.text());G={sx:A.sx,sy:A.sy,x0:A.x0,y0:A.y0,crs:A.sx<0.5?{geo:true,name:'geografis (lintang/bujur)'}:null};if(!G.crs){G.crs=utmGuess((B.w+B.e)/2,(B.s+B.n)/2);note='Sistem koordinat ASC diasumsikan '+G.crs.name+' (menurut lokasi DAS).'}}
  else{T=await tiffOpen(file);G=tiffGeo(T);if(G.note==='utm?'){G.crs=utmGuess((B.w+B.e)/2,(B.s+B.n)/2);note='Kode sistem koordinat tidak dikenali; diasumsikan '+G.crs.name+' (menurut lokasi DAS). Periksa posisi DEM di peta.'}}
  const W=T?T.W:A.W,H=T?T.H:A.H,geo=!!G.crs.geo,fw=(lon,lat)=>geo?[lon,lat]:tmFwd(G.crs,lon,lat);
+ const latD=geo?0:tmInv(G.crs,G.x0+W*G.sx/2,G.y0-H*G.sy/2)[1],dlon=geo?G.sx:G.sx/(111320*Math.cos(latD*Math.PI/180)),dlat=geo?G.sy:G.sy/110570,Kd=demKisi(B,geo?G.x0:0,geo?G.y0:0,dlon,dlat,PG.demMax),nx=Kd.nx,ny=Kd.ny;B={w:Kd.w,s:Kd.s,e:Kd.e,n:Kd.n,src:B.src};
  let xs=[],ys=[];for(let i=0;i<=8;i++)for(let j=0;j<=8;j++){if(i>0&&i<8&&j>0&&j<8)continue;const q=fw(B.w+(B.e-B.w)*i/8,B.s+(B.n-B.s)*j/8);xs.push(q[0]);ys.push(q[1])}
- const c0=Math.max(0,Math.floor((Math.min(...xs)-G.x0)/G.sx)-1),c1=Math.min(W,Math.ceil((Math.max(...xs)-G.x0)/G.sx)+2),r0=Math.max(0,Math.floor((G.y0-Math.max(...ys))/G.sy)-1),r1=Math.min(H,Math.ceil((G.y0-Math.min(...ys))/G.sy)+2);
+ let c0=Math.max(0,Math.floor((Math.min(...xs)-G.x0)/G.sx)-1),r0=Math.max(0,Math.floor((G.y0-Math.max(...ys))/G.sy)-1);const c1=Math.min(W,Math.ceil((Math.max(...xs)-G.x0)/G.sx)+2),r1=Math.min(H,Math.ceil((G.y0-Math.min(...ys))/G.sy)+2);
  if(c1<=c0||r1<=r0)throw new Error('DEM tidak mencakup '+B.src+'. Periksa sistem koordinat atau wilayah DEM.');
- const full=(c1-c0)*(r1-r0)<W*H*0.98,cap=PG.demMax,step=Math.max(1,Math.floor(Math.max(c1-c0,r1-r0)/(cap*1.5)));
+ const full=(c1-c0)*(r1-r0)<W*H*0.98,step=Math.max(1,Math.floor(Kd.k/1.5+1e-9));c0-=c0%step;r0-=r0%step;
  let S;if(T)S=await tiffWindow(T,c0,r0,c1,r1,step);else{const ow=Math.ceil((c1-c0)/step),oh=Math.ceil((r1-r0)/step),z=new Float32Array(ow*oh);for(let r=0;r<oh;r++)for(let c=0;c<ow;c++)z[r*ow+c]=A.z[(r0+r*step)*W+c0+c*step];S={ow,oh,z}}
  const nod=T?T.nodata:A.nodata;for(let i=0;i<S.z.length;i++){const v=S.z[i];if(!isFinite(v)||(isFinite(nod)&&Math.abs(v-nod)<1e-6)||v<-1000||v>9000)S.z[i]=NaN}
  const sx=G.sx*step,sy=G.sy*step,X0=G.x0+c0*G.sx,Y0=G.y0-r0*G.sy;
  const smp=(x,y)=>{const fc=(x-X0)/sx-.5,fr=(Y0-y)/sy-.5,c=Math.floor(fc),r=Math.floor(fr);if(c<0||r<0||c>=S.ow-1||r>=S.oh-1){const cc=Math.round(fc),rr=Math.round(fr);return cc>=0&&rr>=0&&cc<S.ow&&rr<S.oh?S.z[rr*S.ow+cc]:NaN}const tx=fc-c,ty=fr-r,a=S.z[r*S.ow+c],b=S.z[r*S.ow+c+1],d=S.z[(r+1)*S.ow+c],e=S.z[(r+1)*S.ow+c+1];
   if([a,b,d,e].some(v=>!isFinite(v))){const cc=Math.round(fc),rr=Math.round(fr);return S.z[rr*S.ow+cc]}return a*(1-tx)*(1-ty)+b*tx*(1-ty)+d*(1-tx)*ty+e*tx*ty};
- const kx=111320*Math.cos((B.s+B.n)/2*Math.PI/180),resM=geo?Math.min(sx*kx,sy*110570):Math.min(sx,sy),dlon=geo?sx:sx/kx,dlat=geo?sy:sy/110570,nx0=Math.round((B.e-B.w)/dlon),ny0=Math.round((B.n-B.s)/dlat),kk=Math.min(1,cap/Math.max(nx0,ny0)),nx=Math.max(2,Math.round(nx0*kk)),ny=Math.max(2,Math.round(ny0*kk)),z=new Float32Array(nx*ny);
+ const kx=111320*Math.cos((B.s+B.n)/2*Math.PI/180),resM=geo?Math.min(sx*kx,sy*110570):Math.min(sx,sy),z=new Float32Array(nx*ny);
  const iv=geo?null:G.crs;for(let r=0;r<ny;r++){const lat=B.n-(r+.5)*(B.n-B.s)/ny;for(let c=0;c<nx;c++){const lon=B.w+(c+.5)*(B.e-B.w)/nx,q=fw(lon,lat);z[r*nx+c]=smp(q[0],q[1])}}
  let ok=0;for(const v of z)if(isFinite(v))ok++;if(ok<z.length*.02)throw new Error('DEM tidak memiliki nilai elevasi pada daerah '+B.src+' (semua kosong/nodata). Periksa sistem koordinat.');
  const cellM=Math.max((B.e-B.w)/nx*kx,(B.n-B.s)/ny*110570);

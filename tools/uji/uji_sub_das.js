@@ -47,5 +47,29 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  cek('S DEM positif dan tidak melebihi lereng DEM sintetis (0,03)',Db.every(r=>r.S>0.0005&&r.S<0.031),Db.map(r=>[r.nm,r.S]));
  cek('0 < Lc ≤ L (DEM)',D.rows.every(r=>r.Lc>0&&r.Lc<=r.L+1e-9));
  cek('tabel menandai "dari DEM"',/>DEM</.test(D.h));
+
+ console.log('4. Kemiringan 10–85% terhadap hitungan tangan, dan hasil ukur tidak bergantung pada urutan impor');
+ const T=await pg.evaluate(()=>{const x=[0,1,3,4,7,10],zg=x.map(v=>100+20*v),zp=x.map(v=>v*v);// jalur 10 km: lereng tetap 20 m/km; dan parabola di titik yang sama
+  return{garis:sb1085(v=>sbDiJalur(x,j=>zg[j],v),10),parabola:sb1085(v=>1.5*v*v,8),datar:sb1085(()=>5,3),
+   // hilir datar 5 km lalu naik 300 m: satu titik tengah tidak lagi menentukan
+   patah:sb1085(v=>v<5?340:340+60*(v-5),10),zp:sbDiJalur(x,j=>zp[j],5.5)}});
+ cek('lereng tetap 20 m/km = 0,02',Math.abs(T.garis-.02)<1e-12,T.garis);
+ // z = a·x² (m, km): S = a(0,85² − 0,1²)L²/(750 L) = 0,95·a·L/1000 → a=1,5, L=8 → 0,0114
+ cek('parabola: 0,95·a·L/1000 = 0,0114',Math.abs(T.parabola-.0114)<1e-12,T.parabola);
+ cek('hilir datar lalu naik: (550 − 340)/7.500 = 0,028',Math.abs(T.patah-.028)<1e-12,T.patah);
+ cek('interpolasi jalur: x = 5,5 km antara 16 dan 49 = 32,5; alur datar = tidak terukur',Math.abs(T.zp-32.5)<1e-12&&!isFinite(T.datar),T);
+ const K=await pg.evaluate(async()=>{const P=PG.polys,o=[],lebih={name:'luar',on:true,area:1,rings:[[[126.51237,-3.74118],[126.5133,-3.74118],[126.5133,-3.7402]]]},
+   ll=(x,y)=>300+220*Math.sin(x*37)*Math.cos(y*29)+25*Math.sin(x*610+y*430),m0=PG.demMax,d0=PG.dem;
+  for(const [nm,utm,cap] of [['geografis',0,600],['geografis, sel diperbesar 4 kali',0,95],['UTM',1,600]]){
+   let nc,nr,x0,y0,cs,isi=[];if(utm){const g=utmGuess(126.75,-3.5);cs=150;const a=tmFwd(g,126.35,-3.95);x0=Math.round(a[0]);y0=Math.round(a[1]);nc=600;nr=600;for(let r=0;r<nr;r++){const b=[];for(let c=0;c<nc;c++){const q=tmInv(g,x0+(c+.5)*cs,y0+(nr-r-.5)*cs);b.push(ll(q[0],q[1]).toFixed(3))}isi.push(b.join(' '))}}
+   else{cs=.0011;x0=126.35;y0=-3.95;nc=750;nr=750;for(let r=0;r<nr;r++){const b=[];for(let c=0;c<nc;c++)b.push(ll(x0+(c+.5)*cs,y0+(nr-r-.5)*cs).toFixed(3));isi.push(b.join(' '))}}
+   const F=new File([`ncols ${nc}\nnrows ${nr}\nxllcorner ${x0}\nyllcorner ${y0}\ncellsize ${cs}\nNODATA_value -9999\n`+isi.join('\n')],'uji.asc'),ukur=()=>sbGeoDem(PG.polys).map(g=>g&&[g.L,g.Lc,g.S].map(v=>+v.toPrecision(9)).join());
+   PG.demMax=cap;PG.polys=P;await demLoad(F);const A=PG.dem,a=ukur();PG.polys=[...P,lebih];await demLoad(F);const B=PG.dem;PG.polys=P;demMask();const b=ukur();
+   // sel yang sama letaknya harus berisi elevasi yang sama
+   const dx=(A.e-A.w)/A.nx,dy=(A.n-A.s)/A.ny,oc=(A.w-B.w)/((B.e-B.w)/B.nx),or=(B.n-A.n)/((B.n-B.s)/B.ny);let bd=0,n=0;const C=Math.round(oc),R=Math.round(or);
+   for(let r=0;r<A.ny;r++)for(let c=0;c<A.nx;c++){const rr=r+R,cc=c+C;if(rr<0||cc<0||rr>=B.ny||cc>=B.nx)continue;const u=A.z[r*A.nx+c],v=B.z[rr*B.nx+cc];if(isFinite(u)&&isFinite(v)){n++;bd=Math.max(bd,Math.abs(u-v))}}
+   o.push({nm,ukuran:[A.nx,A.ny,B.nx,B.ny],geser:[Math.abs(oc-C),Math.abs(or-R)],n,bd,sama:a.length===b.length&&a.every((g,i)=>g===b[i]||g&&b[i]&&g.split(',').every((v,j)=>Math.abs(v/b[i].split(',')[j]-1)<1e-6)),a:a.slice(0,3),b:b.slice(0,3),cakup:[A,B].every(D=>P.every(p=>p.rings.every(r=>r.every(v=>v[0]>=D.w&&v[0]<=D.e&&v[1]>=D.s&&v[1]<=D.n))))})}
+  PG.demMax=m0;PG.dem=d0;PG.polys=P;return o});
+ K.forEach(k=>{cek(`DEM ${k.nm}: kisi tetap walau kotak potong berbeda`,k.ukuran[0]!==k.ukuran[2]&&k.geser.every(v=>v<1e-4)&&k.n>1000&&k.bd<.01&&k.cakup,k);cek(`DEM ${k.nm}: L, Lc, S semua sub-DAS sama (selisih relatif < 1e-6)`,k.sama,k)});
  cek('tanpa galat halaman',!err.length,err);
  console.log(`\nLulus ${ok}, gagal ${gagal}`);await br.close();process.exit(gagal?1:0)})();

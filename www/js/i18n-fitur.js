@@ -15,6 +15,8 @@
 'Kemajuan pembuatan Excel':['Excel creation progress','Excel 生成进度','Excel 作成の進み具合'],
 'Ikon proses, tahap, dan persentase tampil selama Excel dibuat.':['A process icon, stage, and percentage show while the Excel file is built.','生成 Excel 时显示进度图标、阶段和百分比。','Excel の作成中に、処理アイコン、段階、割合を表示します。'],
 'PMP, ARF, IDF, dan Rasional di Excel':['PMP, ARF, IDF, and Rational method in Excel','Excel 新增 PMP、ARF、IDF 和推理公式法','Excel に PMP、ARF、IDF、合理式を追加'],
+'Kemiringan sub-DAS dari DEM lebih stabil':['More stable sub-basin slope from DEM','由 DEM 量测的子流域坡度更稳定','DEM によるサブ流域勾配がより安定'],
+'Diukur antara 10% dan 85% panjang alur, dan tidak lagi berubah karena urutan impor (tab 3).':['Measured between 10% and 85% of the flow path length, and no longer changed by import order (tab 3).','在流程长度的 10% 与 85% 之间量测，不再随导入顺序变化（第 3 页）。','流路長の 10% と 85% の間で測定し、読み込み順序によって変わらなくなりました（タブ 3）。'],
 'AI menjelaskan rumus Excel':['AI explains Excel formulas','AI 讲解 Excel 公式','AI が Excel の数式を解説'],
 'Pilih sel di kartu Excel berumus, ketuk Jelaskan dengan AI, lalu Terapkan AI ke Excel; rumus dan angkanya tidak berubah (tab 11).':['Choose a cell in the Excel card, tap Explain with AI, then Apply AI to Excel; the formula and its numbers do not change (tab 11).','在 Excel 卡片中选择单元格，点按“用 AI 讲解”，再点按“将 AI 应用到 Excel”；公式和数值不变（第 11 页）。','Excel のカードでセルを選び、「AI で解説」、続いて「AI を Excel に適用」をタップします。数式と数値は変わりません（タブ 11）。'],
 'Impor sub-DAS, batas DAS, dan sungai terpisah':['Separate imports for sub-basins, boundary and rivers','子流域、流域边界、河流分开导入','サブ流域・流域境界・河川を個別に読み込み'],
