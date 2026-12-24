@@ -213,16 +213,28 @@ async function tanyaClaude(env, system, pesan, alir, maks) {
   return { teks, model: namaModel(model) };
 }
 
-// ---------- layanan berformat OpenAI (HostLinku) ----------
+// ---------- DeepSeek (format OpenAI): layanan resmi dan HostLinku ----------
+// Narasi (maks terisi) memakai DeepSeek resmi bila kuncinya ada, lalu HostLinku; tanya jawab tetap lewat HostLinku.
 async function tanyaHostlinku(env, system, pesan, alir, maks) {
-  if (!env.HOSTLINKU_API_KEY) throw Object.assign(new Error("HostLinku kunci kosong"), { lewati: true });
-  const dasar = String(env.HOSTLINKU_BASE_URL || "https://api.hostlinku.com/v1").replace(/\/+$/, "");
-  const model = env.MODEL_HOSTLINKU || "deepseek-v4-1-flash-hyper";
+  const hl = { nama: "HostLinku", kunci: env.HOSTLINKU_API_KEY, url: env.HOSTLINKU_BASE_URL || "https://api.hostlinku.com/v1", model: env.MODEL_HOSTLINKU || "deepseek-v4-1-flash-hyper" };
+  const resmi = { nama: "DeepSeek", kunci: env.DEEPSEEK_API_KEY, url: env.DEEPSEEK_BASE_URL || "https://api.deepseek.com", model: env.MODEL_DEEPSEEK || "deepseek-flash" };
+  if (!maks || !resmi.kunci) return tanyaOpenAI(hl, env, system, pesan, alir, maks);
+  let terkirim = false;
+  try { return await tanyaOpenAI(resmi, env, system, pesan, alir && ((t) => { terkirim = true; alir(t); }), maks); } catch (e) {
+    if (terkirim || !hl.kunci) throw e; // sudah ada potongan terkirim: pemanggil yang mengulang dengan model berikutnya
+    console.log("DeepSeek resmi gagal, pindah ke HostLinku:", e && e.message);
+    try { return await tanyaOpenAI(hl, env, system, pesan, alir, maks); } catch (e2) { throw new Error(`${(e && e.message) || "galat"}, ${(e2 && e2.message) || "galat"}`); }
+  }
+}
+async function tanyaOpenAI(L, env, system, pesan, alir, maks) {
+  if (!L.kunci) throw Object.assign(new Error(`${L.nama} kunci kosong`), { lewati: true });
+  const dasar = String(L.url).replace(/\/+$/, ""), model = L.model;
+  const label = L.nama === "DeepSeek" ? namaModel(model) : `${namaModel(model)} · ${L.nama}`;
   const bts = batasAwal(maks ? diam(env) : 25000); // macet > 25 detik: pindah ke cadangan
   const minta = (lain) => fetch(`${dasar}/chat/completions`, {
     method: "POST",
     signal: bts.signal,
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.HOSTLINKU_API_KEY}` },
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${L.kunci}` },
     body: JSON.stringify({
       model,
       messages: [{ role: "system", content: system.map((b) => b.text).join("\n\n") }, ...pesan],
@@ -236,20 +248,20 @@ async function tanyaHostlinku(env, system, pesan, alir, maks) {
   if (maks && (r.status === 400 || r.status === 422)) r = await minta({}); // layanan yang tidak mengenal "thinking"
   if (!r.ok) {
     const isi = await r.text().catch(() => "");
-    console.log("HostLinku galat", r.status, isi.slice(0, 300));
-    throw new Error(`HostLinku ${r.status}`); // 401 = kunci salah, 402/429 = saldo/kuota habis
+    console.log(`${L.nama} galat`, r.status, isi.slice(0, 300));
+    throw new Error(`${L.nama} ${r.status}`); // 401 = kunci salah, 402/429 = saldo/kuota habis
   }
   if (alir && /event-stream/.test(r.headers.get("Content-Type") || "")) {
     const teks = await alirkan(bacaSSE(r.body), (j) => j.choices?.[0]?.delta?.content || "", alir, bts, maks && diam(env));
-    if (!teks) throw new Error("HostLinku kosong");
-    return { teks, model: `${namaModel(model)} · HostLinku` };
+    if (!teks) throw new Error(`${L.nama} kosong`);
+    return { teks, model: label };
   }
   bts.mulai();
   const d = await r.json().catch(() => null);
   const teks = String(d?.choices?.[0]?.message?.content || "").trim();
-  if (!teks) throw new Error("HostLinku kosong");
+  if (!teks) throw new Error(`${L.nama} kosong`);
   if (alir) alir(teks); // layanan mengabaikan stream:true: kirim sekaligus
-  return { teks, model: `${namaModel(model)} · HostLinku` };
+  return { teks, model: label };
 }
 
 const PANGGIL = { gemini: tanyaGemini, "workers-ai": tanyaWorkersAI, claude: tanyaClaude, hostlinku: tanyaHostlinku };

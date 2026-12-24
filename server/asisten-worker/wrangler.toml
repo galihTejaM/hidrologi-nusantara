@@ -16,6 +16,10 @@ FIREBASE_PROJECT_ID = "aplikasi-hidrologi"
 PENYEDIA = "hostlinku,gemini,workers-ai"
 # Urutan untuk narasi laporan (POST /narasi), dari perbandingan naskah Way Apu 24 Des 2026: DeepSeek (HostLinku, memakai saldo), Gemini gratis, Gemma.
 PENYEDIA_NARASI = "hostlinku,gemini,workers-ai"
+# DeepSeek resmi (format OpenAI), hanya untuk narasi: dipakai lebih dulu oleh "hostlinku" begitu DEEPSEEK_API_KEY diisi; bila gagal pindah ke HostLinku.
+# "deepseek-flash" selalu menunjuk versi Flash terbaru (Des 2026: DeepSeek-V4.1-Flash-1214).
+DEEPSEEK_BASE_URL = "https://api.deepseek.com"
+MODEL_DEEPSEEK = "deepseek-flash"
 # HostLinku (format OpenAI). Ganti di sini bila reseller mengubah alamat atau nama model.
 HOSTLINKU_BASE_URL = "https://api.hostlinku.com/v1"
 MODEL_HOSTLINKU = "deepseek-v4-1-flash-hyper"
@@ -41,4 +45,4 @@ binding = "AI"
 # Kunci API TIDAK ditulis di berkas ini. Simpan sebagai rahasia:
 #   npx wrangler secret put GEMINI_API_KEY      (untuk "gemini")
 #   npx wrangler secret put ANTHROPIC_API_KEY   (untuk "claude")
-#   HOSTLINKU_API_KEY: ditempel di dasbor Cloudflare (Settings > Variables and Secrets), tipe Secret
+#   DEEPSEEK_API_KEY dan HOSTLINKU_API_KEY: ditempel di dasbor Cloudflare (Settings > Variables and Secrets), tipe Secret
