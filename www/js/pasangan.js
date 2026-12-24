@@ -23,11 +23,15 @@ function gaPe(P,se){const K=window.HidroKehilangan,imp=Math.min(100,Math.max(0,S
 const puncak=q=>{let m=0,t=0;q.forEach((v,j)=>{if(v>m){m=v;t=j}});return{q,m,t}};
 // lag dan Cp Snyder: p = parameter DAS atau sub-DAS (uhPar/sbPar), tc = waktu konsentrasinya
 const lagSny=(p,tc)=>ST.lag==='tc'?0.6*tc:snyTp(p,tc),cpSny=L=>ST.lag==='tc'?ST.cp:L.Cp;
+// ordinat HSS Snyder pasangan 2 (Clark, setara HEC-HMS) tiap DAS atau sub-DAS
+const uhSny=L=>{const cp=cpSny(L);return(p,V)=>({N:snyHms(p.A,lagSny(p,V.tc),cp).u})};
+// limpasan langsung di titik tinjau dari hujan efektif 1 mm pada jam pertama; dipakai Excel
+const satuan=L=>sdBanjir(L,L.P24,undefined,['N'],{pe:()=>[1],uh:uhSny(L)}).qd.N;
 function hitung(L){const s=tanah();if(!s||typeof snyHms!=='function'||typeof hyCalc!=='function')return null;
  const tp=ST.lag==='tc'?0.6*L.tc:L.tp,cp=cpSny(L),U=snyHms(L.A,tp,cp),tpR=tp+0.25*(1-tp/5.5),QpU=0.278*cp*L.A/tpR;
  const PP=pmpArea()*arfK(1),list=R.T.map((t,i)=>({t,p:pq(L.met,i)*arfK(0,t),cn:L.CN})).filter(o=>isFinite(o.p));if(isFinite(PP))list.push({t:'PMF',p:PP,cn:L.CNp||L.CN});
  // kedua pasangan memakai model tab 5: sub-DAS dengan penelusuran sungai bila DAS dibagi, selain itu DAS utuh
- const uh=(p,V)=>({N:snyHms(p.A,lagSny(p,V.tc),cp).u});
+ const uh=uhSny(L);
  const amc3=(L.CNp||L.CN)!==L.CN,rows=list.map(o=>{const Z=hyCalc(o.p,L.Td,L.hy,o.cn,o.t),P=Z.H.map(h=>h.P),se=o.t==='PMF'&&amc3?ST.sep:ST.se,pe2=gaPe(P,se),D=sdBanjir(L,o.p,o.t,['S']),a=puncak(D.q.S),b=puncak(sdBanjir(L,o.p,o.t,['N'],{pe:()=>pe2,uh}).q.N),sP=P.reduce((x,y)=>x+y,0);
   return{T:o.t,P:sP,Pe1:D.Pe,Pe2:pe2.reduce((x,y)=>x+y,0),Q1:a.m,t1:a.t,Q2:b.m,t2:b.t,q1:a.q,q2:b.q,P0:P,se}});
  const sub=L.sd?L.sd.sub.map(x=>({nm:x.r.nm,A:x.r.A,tp:lagSny(x.p,x.U.tc)})):null;
@@ -66,6 +70,6 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[da
 // isian tersembunyi langsung ikut, sebelum kartu digambar ulang, agar simpanan selalu sama dengan yang dihitung
 const selaras=()=>[['pmimp','imp'],['pmcp','cp']].forEach(([i,k])=>{const e=$(i);if(e)e.value=ST[k]});
 const asli=window.calc;if(typeof asli==='function')window.calc=function(){const r=asli.apply(this,arguments);selaras();nanti();return r};
-window.HidroPasangan={tanah:()=>{const s=tanah();return{soil:s?s[0]:'lempung',se:ST.se}},hitung:()=>typeof LAST!=='undefined'&&LAST?hitung(LAST):null,gaPe,ST,ETA,HSGT};
+window.HidroPasangan={tanah:()=>{const s=tanah();return{soil:s?s[0]:'lempung',se:ST.se}},hitung:()=>typeof LAST!=='undefined'&&LAST?hitung(LAST):null,gaPe,satuan,ST,ETA,HSGT};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',nanti);else nanti();
 })();
