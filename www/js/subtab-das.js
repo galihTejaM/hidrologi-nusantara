@@ -12,7 +12,7 @@ function kartu(){const p=$('p6');if(!p)return null;const o=TAB.map(()=>null);
 function subDas(){try{const P=(PG.polys||[]).filter(p=>p.on!==false&&p.area>0);return{n:P.length,A:P.reduce((a,p)=>a+p.area,0)}}catch(_){return{n:0,A:0}}}
 // peringatan wajib sub-DAS di kartu 3.1 (kartu dibuka sekali bila DAS belum dibagi)
 function wajib(c){let el=c.querySelector(':scope>.sdwj');const S=subDas();
- const h=S.n<2?`<b>Wajib sub-DAS.</b> <span>${S.n===1?'Batas DAS masih satu poligon.':'Batas DAS belum ada.'}</span> <span>Hujan efektif, tc, dan debit dihitung per sub-DAS agar beda CN dan jarak tiap bagian DAS terwakili.</span> <span>Impor KML/KMZ sub-DAS di 1.1, atau bagi otomatis dari DEM.</span><div class="mt"><button type="button" class="btn pri" data-sdbagi="1">Bagi otomatis jadi sub-DAS</button></div>`:'';
+ const h=S.n<2?`<b>Wajib sub-DAS.</b> <span>${S.n===1?'Batas DAS masih satu poligon.':'Batas DAS belum ada.'}</span><div class="mt dlpil"><button type="button" class="btn pri" data-sdbagi="1">Bagi otomatis jadi sub-DAS baru</button><button type="button" class="btn" data-dl="impor">Tetap memakai sub-DAS impor 1.1</button></div>`:'';
  if(!h){if(el)el.remove();c.__wj=0;return}
  if(!el){el=document.createElement('div');el.className='er sdwj';c.querySelector(':scope>h2').insertAdjacentElement('afterend',el)}if(el.__h!==h){el.__h=h;el.innerHTML=h}
  if(!c.__wj&&c.classList.contains('min')){c.__wj=1;buka(c)}}
