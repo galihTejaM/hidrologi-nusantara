@@ -42,7 +42,7 @@ window.HidroFitur={
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
  baru:[{id:'2026-12-24o',items:[
-   {i:'star',t:'Skenario hujan ekstrem 1, 2, dan 3 hari',p:'Kartu 5.5 membandingkan debit puncak dan volume banjir untuk hujan 24, 48, dan 72 jam berturut-turut.'}]},
+   {i:'star',t:'Skenario hujan ekstrem 24, 48, dan 72 jam',p:'Kartu 5.5 menampilkan hidrograf dan tabel hujan 24, 48, dan 72 jam untuk semua kala ulang; ikut masuk jurnal, laporan, dan Excel.'}]},
   {id:'2026-12-24n',items:[
    {i:'star',t:'Koma untuk desimal, titik untuk ribuan',p:'Ketik 0,95 atau 1.250,5 di kotak isian mana pun; angka yang sudah tersimpan tidak berubah.'}]},
   {id:'2026-12-24m',items:[

@@ -19,7 +19,6 @@ Hari ke-	Day	第几天	日目
 Pembagian hujan per hari mengikuti kejadian nyata	The daily split of rainfall follows actual events:	逐日降雨分配取自实际事件：	日ごとの雨量配分は実際の事例に従います：
 tahun # (# hari)	year # (# days)	# 年（# 日）	# 年（# 日）
 dan tahun # (# hari).	and year # (# days).	和 # 年（# 日）。	と # 年（# 日）。
-Rentang dari semua kejadian di data	Range over all events in the data	数据中所有事件的范围	データ内の全事例の範囲
 Debit terkecil (m³/s)	Smallest discharge (m³/s)	最小流量（m³/s）	最小流量（m³/s）
 Debit tengah, dipakai (m³/s)	Median discharge, used (m³/s)	中位流量，采用（m³/s）	中央値の流量、採用（m³/s）
 Debit terbesar (m³/s)	Largest discharge (m³/s)	最大流量（m³/s）	最大流量（m³/s）
@@ -31,10 +30,56 @@ Dari jenis tanah:	From the soil type:	根据土壤类型：	土壌の種類か�
 , rata-rata # mm/jam. Ini taksiran, belum diuji di lapangan.	, average # mm/h. This is an estimate, not tested in the field.	，平均 # mm/h。此为估计值，未经现场试验。	、平均 # mm/h。これは推定値で、現地試験は行っていません。
 Jenis tanah belum diimpor di tab #, jadi laju dianggap # mm/jam bila kotak ini kosong.	The soil type has not been imported in tab #, so the rate is taken as # mm/h when this box is empty.	第 # 页尚未导入土壤类型，此框为空时下渗率按 # mm/h 计。	タブ # で土壌の種類が取り込まれていないため、この欄が空の場合は # mm/h とします。
 hujan terbesar # dan # hari berturut-turut tiap tahun dihitung dengan distribusi tab #; tanah makin jenuh dari hari ke hari, tetapi air tetap meresap sebesar laju minimum.	the largest rainfall of # and # consecutive days in each year is analysed with the distribution of tab #; the soil becomes wetter day by day, but water keeps infiltrating at the minimum rate.	每年连续 # 日和 # 日最大降雨按第 # 页的分布计算；土壤逐日趋于饱和，但水仍以最小下渗率下渗。	毎年の連続 # 日・# 日最大雨量をタブ # の分布で計算します。土壌は日ごとに飽和に近づきますが、水は最小浸透能で浸透し続けます。
-SCS-CN NEH-630 bab #; laju resapan Musgrave (#) dalam TR-55.	SCS-CN NEH-630 chapter #; infiltration rates of Musgrave (#) in TR-55.	SCS-CN NEH-630 第 # 章；Musgrave (#) 下渗率，见 TR-55。	SCS-CN NEH-630 第 # 章、Musgrave (#) の浸透能（TR-55）。
 kartu ini pembanding; debit desain di kartu lain tetap memakai hujan # hari.	this card is a comparison; the design discharge in the other cards still uses #-day rainfall.	本卡片仅供比较；其他卡片的设计流量仍采用 # 日降雨。	このカードは比較用です。他のカードの計画流量は引き続き # 日降雨を使います。
 [data perlu dilengkapi] PMP # dan # jam belum ada, jadi pilih kala ulang selain PMF di bilah atas.	[data to be completed] The #- and #-hour PMP is not available, so choose a return period other than PMF in the top bar.	[数据待补充] 尚无 # 和 # 小时 PMP，请在顶部栏选择 PMF 以外的重现期。	[データ要補完] # 時間・# 時間の PMP がないため、上部のバーで PMF 以外の再現期間を選んでください。
 [data perlu dilengkapi] Hujan # dan # hari memerlukan data hujan harian dari tab #.	[data to be completed] #- and #-day rainfall needs daily rainfall data from tab #.	[数据待补充] # 日和 # 日降雨需要第 # 页的逐日降雨数据。	[データ要補完] # 日・# 日降雨にはタブ # の日雨量データが必要です。
 [data perlu dilengkapi] Hujan # dan # hari memerlukan data hujan harian sedikitnya # tahun.	[data to be completed] #- and #-day rainfall needs at least # years of daily rainfall data.	[数据待补充] # 日和 # 日降雨至少需要 # 年的逐日降雨数据。	[データ要補完] # 日・# 日降雨には少なくとも # 年分の日雨量データが必要です。
 [data perlu dilengkapi] Distribusi yang dipilih tidak dapat dihitung untuk hujan # atau # hari. Pilih distribusi lain di tab #.	[data to be completed] The chosen distribution cannot be computed for #- or #-day rainfall. Choose another distribution in tab #.	[数据待补充] 所选分布无法用于 # 日或 # 日降雨。请在第 # 页选择其他分布。	[データ要補完] 選択した分布は # 日または # 日降雨では計算できません。タブ # で別の分布を選んでください。
 1 hari	1 day	1 日	1 日
+Debit puncak hujan #, #, dan # jam, semua kala ulang	Peak discharge of #-, #- and #-hour rainfall, all return periods	#、#、# 小时降雨的洪峰流量（所有重现期）	# 時間・# 時間・# 時間降雨のピーク流量（全再現期間）
+Debit puncak # jam (m³/s)	#-hour peak discharge (m³/s)	# 小时洪峰流量 (m³/s)	# 時間降雨のピーク流量 (m³/s)
+Rincian hujan # jam, semua kala ulang	#-hour rainfall details, all return periods	# 小时降雨明细（所有重现期）	# 時間降雨の詳細（全再現期間）
+Hidrograf hujan # jam, semua kala ulang	#-hour rainfall hydrographs, all return periods	# 小时降雨洪水过程线（所有重现期）	# 時間降雨のハイドログラフ（全再現期間）
+Tahun kejadian	Event year	事件年份	イベントの年
+Bentuk kurva # dan # jam dapat berbeda antar kala ulang karena kejadian tengahnya berbeda; tahunnya ada di tabel.	The #- and #-hour curves can differ in shape between return periods because their median events differ; the years are in the table.	# 小时和 # 小时曲线的形状可能因重现期而异，因为所用的中位事件不同；年份见表。	# 時間と # 時間の曲線は、中央値のイベントが異なるため再現期間によって形が変わることがあります。年は表にあります。
+Rincian kala ulang # tahun	Details for the #-year return period	# 年重现期明细	再現期間 # 年の詳細
+Hujan tiap jam dan hidrograf	Hourly rainfall and hydrograph	逐时降雨与过程线	時間雨量とハイドログラフ
+Hujan tiap jam dan hidrograf #, #, dan # hari	Hourly rainfall and hydrographs for #, # and # days	#、#、# 日逐时降雨与过程线	# 日・# 日・# 日の時間雨量とハイドログラフ
+Menjadi aliran	Becomes runoff	形成径流	流出になる
+Meresap ke tanah	Infiltrates into the soil	渗入土壤	土壌に浸透
+Meresap ke tanah (angka di atas batang, mm)	Infiltrates into the soil (figure above the bar, mm)	渗入土壤（柱顶数字，mm）	土壌に浸透（棒の上の数字、mm）
+Hujan yang meresap dan menjadi aliran tiap hari (mm)	Rainfall infiltrated and turned into runoff each day (mm)	每日入渗量与径流量 (mm)	日ごとの浸透量と流出量 (mm)
+tanah kering lagi	soil dry again	土壤重新变干	土壌が再び乾燥
+# hari, tanah kering lagi	# days, soil dry again	# 日，土壤重新变干	# 日、土壌が再び乾燥
+Kelompok "tanah kering lagi" hanya pembanding.	The "soil dry again" group is only for comparison.	“土壤重新变干”一组仅供比较。	「土壌が再び乾燥」は比較用です。
+Semua kejadian di data	All events in the data	数据中的所有事件	データ内のすべてのイベント
+Hidrograf # kejadian tercatat, hujan # hari	Hydrographs of # recorded events, #-day rainfall	# 次记录事件的过程线，# 日降雨	記録された # イベントのハイドログラフ、# 日降雨
+Tiap kejadian	Each event	每次事件	各イベント
+Kejadian tengah, dipakai	Median event, used	中位事件（采用）	中央値のイベント（採用）
+Debit puncak # hari (m³/s)	#-day peak discharge (m³/s)	# 日洪峰流量 (m³/s)	# 日降雨のピーク流量 (m³/s)
+Pengaruh urutan hari	Effect of the order of days	日序的影响	日の順序の影響
+Pengaruh urutan hari, hujan # hari	Effect of the order of days, #-day rainfall	日序的影响，# 日降雨	日の順序の影響、# 日降雨
+Hujan kecil dulu	Smaller rain first	小雨在前	少ない雨が先
+Hujan besar dulu	Larger rain first	大雨在前	多い雨が先
+Kecil dulu (m³/s)	Smaller first (m³/s)	小雨在前 (m³/s)	少ない雨が先 (m³/s)
+Besar dulu (m³/s)	Larger first (m³/s)	大雨在前 (m³/s)	多い雨が先 (m³/s)
+Dipakai (m³/s)	Used (m³/s)	采用 (m³/s)	採用 (m³/s)
+Hujan besar di hari terakhir jatuh pada tanah yang sudah jenuh, jadi debitnya paling besar.	Heavy rain on the last day falls on saturated soil, so its discharge is the largest.	最后一日的大雨落在已饱和的土壤上，因此流量最大。	最終日の大雨は飽和した土壌に降るため、流量が最大になります。
+Parameter yang memengaruhi hujan # hari	Parameters affecting #-day rainfall	影响 # 日降雨的参数	# 日降雨に影響するパラメータ
+Parameter yang memengaruhi debit puncak hujan # hari	Parameters affecting the #-day peak discharge	影响 # 日降雨洪峰流量的参数	# 日降雨のピーク流量に影響するパラメータ
+Meresap hari ke-# (mm)	Infiltrated on day # (mm)	第 # 日入渗 (mm)	# 日目の浸透 (mm)
+Kondisi awal tanah	Initial soil condition	土壤初始状态	土壌の初期状態
+Urutan hari	Order of days	日序	日の順序
+besar dulu	larger first	大雨在前	多い雨が先
+kecil dulu	smaller first	小雨在前	少ない雨が先
+Hujan # hari, rentang #%	#-day rainfall, #% range	# 日降雨，#% 区间	# 日降雨、#% 範囲
+Rasio hujan # hari/# hari	Ratio of #-day to #-day rainfall	# 日与 # 日降雨之比	# 日/# 日降雨比
+Lama hujan per hari	Rain duration per day	每日降雨历时	1 日の降雨時間
+Waktu tunda	Lag time	滞时	遅れ時間
+Abstraksi awal λ	Initial abstraction λ	初损系数 λ	初期損失 λ
+Debit turun	Discharge decreases	流量减小	流量減少
+Debit naik	Discharge increases	流量增大	流量増加
+Nilai pertama	First value	第一值	1 番目の値
+Nilai kedua	Second value	第二值	2 番目の値
+Satu parameter diubah tiap kali, yang lain tetap.	One parameter is changed at a time; the others stay the same.	每次只改变一个参数，其余保持不变。	一度に 1 つのパラメータだけを変え、他は固定します。
+SCS-CN NEH-630 bab #; laju resapan Musgrave (#) dalam TR-55; rentang #%: Efron & Tibshirani (#).	SCS-CN NEH-630 chapter #; infiltration rate Musgrave (#) in TR-55; #% range: Efron & Tibshirani (#).	SCS-CN NEH-630 第 # 章；入渗率 Musgrave (#)，见 TR-55；#% 区间：Efron & Tibshirani (#)。	SCS-CN NEH-630 第 # 章；浸透速度 Musgrave (#)（TR-55）；#% 範囲：Efron & Tibshirani (#)。

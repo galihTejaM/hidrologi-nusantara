@@ -839,3 +839,7 @@ main table td :is(input[type=number],input.angka){appearance:textfield;-moz-appe
 main table td input[type=number]::-webkit-inner-spin-button,main table td input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 
 input.angka-salah{border-color:var(--err)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--err) 30%,transparent)}
+/* kartu 5.5: garis tiap kala ulang (kecil ke besar) dan abu-abu untuk data pendukung */
+:root{--kt0:#2f9488;--kt1:#26859a;--kt2:#2b7596;--kt3:#2f669b;--kt4:#35579b;--kt5:#434a98;--kt6:#533f95;--kt7:#633890;--kt8:#732f87;--kt9:#821f72;--kt10:#8c1650;--kt11:#6b0f2e;--kr:#a3afc0}:root[data-theme="dark"]{--kt0:#3e9c92;--kt1:#3f9faf;--kt2:#4aa0c6;--kt3:#5c9fdd;--kt4:#7a9fef;--kt5:#949cf5;--kt6:#ab97f4;--kt7:#c192f2;--kt8:#d98fe6;--kt9:#ed92cd;--kt10:#f79db4;--kt11:#ffb8a8;--kr:#66758c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--kt0:#3e9c92;--kt1:#3f9faf;--kt2:#4aa0c6;--kt3:#5c9fdd;--kt4:#7a9fef;--kt5:#949cf5;--kt6:#ab97f4;--kt7:#c192f2;--kt8:#d98fe6;--kt9:#ed92cd;--kt10:#f79db4;--kt11:#ffb8a8;--kr:#66758c}}
+#hdbox .sc th{white-space:normal}#hdbox svg.tinggi{max-height:none;max-width:680px}#hdbox .hdh{margin:18px 0 6px;font-size:15px}#hdbox tr.hdq td{background:var(--ac)}#hdbox .lip svg.ch{margin-top:6px}#hdbox .lip .lg{margin:6px 0 10px}

@@ -56,6 +56,7 @@ const PAGAR=[
  'uji_excel_grafik',       // Excel berumus: lembar Datum pertama, tautan daftar isi, grafik asli berisi acuan sel dan tidak menutupi tabel, PMF, tanpa hujan harian
  'uji_excel_hitung',       // penghitung rumus Excel vs SciPy, uji sebelum terbit untuk enam pilihan metode, berkas ditahan bila rumus rusak, 4 bahasa
  'uji_excel_banjir',       // Excel: Gama I, Creager, Green-Ampt, kehilangan hujan, waduk, banjir desain, kalibrasi, Kode VB; isian diubah di Excel = di aplikasi
+ 'uji_excel_harian',       // Excel: hujan 24, 48, 72 jam semua kala ulang; isian diubah di Excel = di aplikasi, empat pilihan metode
  'uji_excel_rumus',        // AI penjelas rumus Excel: uraian sel, data terkirim tanpa nama, angka asing, Terapkan AI ke Excel, simpan-pulihkan, HP 360 px, 4 bahasa
  'uji_narasi',             // narasi AI laporan: angka/rujukan karangan ditolak, data pribadi tidak dikirim, tabel dan Qp tetap, simpan-pulihkan, HP 360 px, 4 bahasa
  'uji_laporan_kala_ulang', // laporan 11.2: tabel kehilangan hujan dan HEC-HMS memakai kala ulang pilihan, juga saat gambar lambat atau sesudah artikel 11.1

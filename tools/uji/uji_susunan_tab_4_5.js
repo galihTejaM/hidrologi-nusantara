@@ -47,7 +47,7 @@ const PINDAH=[['tpbox','p2','jjbox'],['tdbox','p2','jjbox'],['hyout','p2','jjbox
   const e=await pg.evaluate(async()=>{await ubah('iCp','0');const o={er:!!document.querySelector('#out .er'),sisa:['hgbox','qabox'].filter(i=>document.getElementById(i)),hy:document.getElementById('hyout').textContent,tc:document.getElementById('tcout').textContent};await ubah('iCp','0.6');o.q=LAST&&LAST.mS;return o});
   cek('isian salah: pesan galat tampil dan hasil lama dikosongkan, lalu pulih',e.er&&!e.sisa.length&&e.hy===''&&e.tc===''&&dekat(e.q,518.94),e);
   const r=await pg.evaluate(async()=>{const I=await rcIR(),c=I.filter(b=>b.t==='tbl').map(b=>b.cap);return{h:I.filter(b=>b.t==='h2c').map(b=>b.n+' '+b.x).filter(x=>/^[78]\./.test(x)),g:I.filter(b=>b.t==='img2').reduce((n,b)=>n+b.items.length,0),hms:c.some(x=>/Basin Model/.test(x)),hss:c.some(x=>/Parameter tiap HSS/.test(x)),q:c.some(x=>/Debit semua kala ulang/.test(x)),nT:document.getElementById('iT').options.length}});
-  cek('laporan lengkap: bab 7 dan 8 memuat 7 dan 6 subbab (termasuk isian HEC-HMS), hidrograf tiap kala ulang tetap ada',r.h.filter(x=>x[0]==='7').length===7&&r.h.filter(x=>x[0]==='8').length===6&&r.g===r.nT&&r.hms&&r.hss&&r.q,r);
+  cek('laporan lengkap: bab 7 dan 8 memuat 7 dan 7 subbab (termasuk isian HEC-HMS), hidrograf tiap kala ulang tetap ada',r.h.filter(x=>x[0]==='7').length===7&&r.h.filter(x=>x[0]==='8').length===7&&r.g>=r.nT&&r.hms&&r.hss&&r.q,r);
   await pg.context().close()})();
 
  // kunci simpan kartu yang pindah memakai awalan tab asalnya, agar pekerjaan lama cocok
