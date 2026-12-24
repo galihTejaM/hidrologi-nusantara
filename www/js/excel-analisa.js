@@ -5,6 +5,9 @@
 (function(root){'use strict';
 const SD=root.HidroExcelSubdas||(typeof require==='function'?require('./excel-subdas.js'):null);// lembar banjir semua kala ulang
 const HJ=root.HidroExcelHujan||(typeof require==='function'?require('./excel-hujan.js'):null);// lembar PMP, ARF, IDF, Rasional, bobot hujan wilayah, homogenitas
+const BJ=root.HidroExcelBanjir||(typeof require==='function'?require('./excel-banjir.js'):null);// lembar Gama I, GIUH, Creager, kehilangan hujan, pasangan metode
+const BW=root.HidroExcelWaduk||(typeof require==='function'?require('./excel-waduk.js'):null);// lembar waduk, banjir desain, kalibrasi
+const VB=root.HidroExcelVB||(typeof require==='function'?require('./excel-vb.js'):null);// lembar Kode VB
 const MET=[['gumbel','Gumbel'],['gumbelS','Gumbel SNI (Yn, Sn)'],['logn','Log Normal'],['lp3','Log Pearson III'],['gev','GEV (momen)'],['gevL','GEV (L-momen)'],['gevK','GEV kappa (momen)'],['gevKL','GEV kappa (L-momen)'],['p3','Pearson III'],['ln3','Log Normal 3 parameter']];
 const POLA=[['td','Mononobe + ABM (durasi Td)'],['m24','Mononobe kurva 24 jam + ABM'],['tani','Tanimoto (8 jam)'],['scs2','SCS Tipe II (24 jam)'],['unif','Seragam'],['emp','Empiris / pola lain (dari aplikasi)']];
 const TCL=[['kir','Kirpich'],['bw','Bransby-Williams'],['nrcs','NRCS lag'],['man','Isi manual'],['kerby','Kerby–Kirpich'],['vel','NRCS kecepatan']];
@@ -25,7 +28,7 @@ function data(){/* global R,LAST,KAP,HM,gevMaxP,arfK,tpPat,pq,$ */
   A:n('iA'),L:n('iL'),S:n('iS'),Lc:n('iLc'),CN:n('iCN'),LK:typeof lossK==='function'?lossK():{lam:.2,imp:0,awc:Infinity},Ct:n('iCt'),tpN:v('iTpN')==='tc'?'tc':'ct',Cp:n('iCp'),N:n('iN')||0.3,F:n('iF')||1,X:n('iX')||2.5,Td,Qb:Math.max(0,n('iQb')||0),QB:typeof qbPar==='function'?qbPar():{m:'k',k:0.5,r:0.1},
   hy,emp,empPot,zaNm:ZA?(/^psa/.test(hy0)?((tpPat(hy0,Td0)||{}).nm||'PSA-007'):'dengan reduksi durasi WMO'):'',shS:(document.getElementById('iSH')||{}).checked?'hms':v('iSS'),shN:(document.getElementById('iNH')||{}).checked?'hms':v('iSN'),clk:(()=>{try{const c=snyHms(n('iA'),LAST.tp,n('iCp'));return{Tc:c.Tc,R:c.R,n:c.n,ok:c.ok}}catch(_){return null}})(),tcm:v('iTc')||'kir',TQ:typeof tcPar==='function'?tcPar():null,tcman:n('iTcm')||0,TcY:n('iTcY')||0,
   itV:v('iIv')||'1',iCt:n('iIct')||1,iCp:n('iIcp')||1,iA:n('iIa')||(v('iIv')==='2'?2.5:1.5),iB:n('iIb')||1,kA:n('iKa')||2,ktr:n('iKtr')||1,
-  app,L_:LAST,sd:SD?SD.data(LAST):null,hj:HJ?HJ.data(LAST):null,hssUtama:window.HidroHss?HidroHss.utama():'S',versi:(window.HIDRO_VERSI||''),
+  app,L_:LAST,sd:SD?SD.data(LAST):null,hj:HJ?HJ.data(LAST):null,bj:BJ?BJ.data(LAST):null,bw:BW?BW.data(LAST):null,hssUtama:window.HidroHss?HidroHss.utama():'S',versi:(window.HIDRO_VERSI||''),
   harian:(()=>{try{const G=getA(),[y0,y1]=YR,t=[],v=[],k=[];[...G.keys()].sort((x,y)=>x-y).forEach(d=>{const y=new Date(d).getUTCFullYear();if(y<y0||y>y1)return;t.push(d);v.push(G.get(d));k.push(okCF()?coefAt(d):1)});return{t,v,k}}catch(_){return null}})(),
   bias:(()=>{try{if(!CF||CF.err)return{cara:1};const sel=GSALL.filter(s=>!BC.off[s.name]),p=pairs(sel);const cara=!okCF()?1:BC.meth=='bin'&&CF.bins?4:BC.meth=='qm'&&CF.qm?5:monthlyOn()?3:2;
    return{cara,meth:BC.meth,glob:CF.glob,month:CF.month,bins:CF.bins?{edges:CF.bins.edges.slice(),ks:CF.bins.ks.slice()}:null,p:{t:p.t,o:p.o,g:p.g},sel:sel.map(x=>x.name)}}catch(_){return null}})(),
@@ -67,6 +70,7 @@ function build(ExcelJS,D){
   GRAFIK.push(Object.assign({},o,{lembar:ws.name,kolom,baris,lebar,tinggi,alt:jdl,judul:RJ(ws,a),sbX:o.sbX&&RJ(ws,o.sbX),sbY:o.sbY&&RJ(ws,o.sbY),seri:o.seri.map(([nama,x,y,warna,l])=>Object.assign({nama:RJ(ws,nama),x:RJ(ws,x),y:RJ(ws,y),warna},l||{}))}))};
  const W4=['2563EB','EA580C','0D9488','7C3AED'],W6=[...W4,'F2A600','EE7FAC'];// SCS, Snyder, ITB, Nakayasu sama dengan warna di aplikasi
  const ft=a=>`=IFERROR(_xlfn.FORMULATEXT(${a}),"")`;
+ const vb=VB.penampung();// tautan ke lembar Kode VB
  const G=x=>`EXP(GAMMALN(${x}))`;
  const koma=x=>x.toFixed(1).replace('.',',');
  const nY=D.am.length,NT=Math.max(72,(D.L_.ts?D.L_.ts.length:60)+30),NK=Math.max(NT+2,D.clk&&isFinite(D.clk.n)?D.clk.n+2:0);
@@ -214,7 +218,7 @@ function build(ExcelJS,D){
  sec(wf,q++,'Pearson III (R, distribusi gamma; Modul 1 BTB 2022 subbab 5.2.5)',12);FP('P3_k','k = 4/Cs²','=IFERROR(4/X_cs^2,0)');FP('P3_la','λ = √k / S','=IFERROR(SQRT(P3_k)/X_sd,0)');FP('P3_xi','ξ = x̄ − 2S/Cs','=IFERROR(X_rerata-2*X_sd/X_cs,0)');
  // syarat sama dengan ln3Par di frekuensi.js: kemencengan data harus positif
  const LN3x='"tidak berlaku (Cs ≤ 0)"';sec(wf,q++,'Log Normal 3 parameter (momen; Modul 1 BTB 2022 subbab 5.2.3)',12);FP('LN3_q','q = √(Cs²/4 + 1)','=SQRT(X_cs^2/4+1)');FP('LN3_phi','φ dari Cs = 3φ + φ³ (Cardano)','=(X_cs/2+LN3_q)^(1/3)+SIGN(X_cs/2-LN3_q)*ABS(X_cs/2-LN3_q)^(1/3)');FP('LN3_sy','σy = √ln(1 + φ²)','=SQRT(LN(1+LN3_phi^2))');FP('LN3_a','a = x̄ − S/φ (batas bawah)',`=IF(X_cs>0,X_rerata-X_sd/LN3_phi,${LN3x})`,'0.00');FP('LN3_my','μy = ln(S/φ) − σy²/2',`=IF(X_cs>0,LN(X_sd/LN3_phi)-LN3_sy^2/2,${LN3x})`);
- sec(wf,q++,'GEV (metode momen)',12);FP('GEVm_k','k (hasil iterasi agar kemencengan teoretis = Cs)',isFinite(D.gevK)?D.gevK:0,'0.000000',{cat:'Isian dari aplikasi. Perbarui dengan Goal Seek bila data berubah.'});
+ sec(wf,q++,'GEV (metode momen)',12);FP('GEVm_k','k (hasil iterasi agar kemencengan teoretis = Cs)',isFinite(D.gevK)?D.gevK:0,'0.000000',{});vb(wf,'C'+(q-1),'gev');
  FP('GEVm_cek','kemencengan teoretis dari k',`=SIGN(GEVm_k)*(${G('1-3*GEVm_k')}-3*${G('1-2*GEVm_k')}*${G('1-GEVm_k')}+2*${G('1-GEVm_k')}^3)/(${G('1-2*GEVm_k')}-${G('1-GEVm_k')}^2)^1.5`);
  FP('GEVm_selisih','selisih (harus mendekati 0)','=GEVm_cek-X_cs');
  FP('GEVm_l','α',`=IF(ABS(GEVm_k)>=0.001,ABS(GEVm_k)*X_sd/SQRT(${G('1-2*GEVm_k')}-${G('1-GEVm_k')}^2),0.78*X_sd)`);FP('GEVm_p','p',`=IF(ABS(GEVm_k)>=0.001,X_rerata/GEVm_l-(${G('1-GEVm_k')}-1)/GEVm_k,X_rerata/GEVm_l-0.5772)`);
@@ -368,7 +372,7 @@ function build(ExcelJS,D){
  SP('tmax_SCS','Batas jam untuk normalisasi','=CEILING(Tb_SCS,1)+1','0');SP('kN_SCS','Faktor normalisasi = 1000A/(3600·Σq)',`=1000*A_DAS/(3600*SUMIFS(${RC('F')},${K},">=1",${K},"<="&tmax_SCS))`,'0.0000');
  SS('HSS Snyder');SP('tplag_Sny','tp = 0,6·tc atau F·Ct·(L·Lc)^n (jam)','=IF(Waktu_tunda_Snyder="Ct",F_Snyder*Ct_Snyder*(L_sungai*Lc_km)^n_Snyder,0.6*tc_jam)');SP('tr_Sny','tr = tp/5,5 (jam)','=tplag_Sny/5.5');SP('tpR_Sny','tpR = tp + 0,25(1 − tr) (D = 1 jam)','=tplag_Sny+0.25*(1-tr_Sny)');
  SP('Qp_Sny','Qp = 0,278·Cp·A/tpR (m³/s/mm)','=0.278*Cp_Snyder*A_DAS/tpR_Sny');SP('Tp_Sny','Tp = tpR + 0,5 (jam)','=tpR_Sny+0.5');SP('Tb_Sny_seg','Tb segitiga = 2000·A/(3600·Qp) (jam)','=2000*A_DAS/(3600*Qp_Sny)');
- SP('Tc_Clark','Clark Tc (jam), dari aplikasi agar sesuai tp dan Cp',D.clk&&isFinite(D.clk.Tc)?D.clk.Tc:'','0.0000',1);SP('R_Clark','Clark R (jam), dari aplikasi, minimum 0,5',D.clk&&isFinite(D.clk.R)?D.clk.R:'','0.0000',1);
+ SP('Tc_Clark','Clark Tc (jam), dari aplikasi agar sesuai tp dan Cp',D.clk&&isFinite(D.clk.Tc)?D.clk.Tc:'','0.0000',1);vb(ws,'C'+(q-1),'clark');SP('R_Clark','Clark R (jam), dari aplikasi, minimum 0,5',D.clk&&isFinite(D.clk.R)?D.clk.R:'','0.0000',1);
  SP('CA_Clark','Koefisien penelusuran CA = Δt/(R + 0,5Δt)','=1/(R_Clark+0.5)','0.0000');SP('n_Clark','Panjang HSS Clark = Tc + 12R + 10 (jam)','=CEILING(Tc_Clark+12*R_Clark,1)+10','0');
  SP('QpT_Clark','Target puncak Clark = Cp·A/(3,6·tpR) (m³/s/mm)','=Cp_Snyder*A_DAS/(3.6*tpR_Sny)');SP('dQ_Clark','Selisih puncak Clark (%); Ct/Cp diubah: isi ulang Tc, R','=IF(Bentuk_Snyder="HEC-HMS (Clark)",(MAX(HSS_Snyder)/QpT_Clark-1)*100,"")','0.00');
  SP('lam_Sny','λ Alexeyev = 3,6·Qp·Tp/A','=3.6*Qp_Sny*Tp_Sny/A_DAS');SP('a_Sny','a = 1,32λ² + 0,15λ + 0,045','=1.32*lam_Sny^2+0.15*lam_Sny+0.045');
@@ -444,7 +448,7 @@ function build(ExcelJS,D){
  // ===== 7a. Semua kala ulang dari model sub-DAS =====
  const BK=SD?SD.isi({wb,set,head,title,sec,col,NM,graf,uji,ft,W4},D):null;
 
- if(HJ)HJ.isi({wb,set,head,title,sec,col,NM,graf,uji,ft,W4},D);
+ const alat={wb,set,head,title,sec,col,NM,graf,uji,ft,vb,W4};if(HJ)HJ.isi(alat,D);if(BJ)BJ.isi(alat,D,BK);if(BW)BW.isi(alat,D,BK);
 
  // ===== 7b. Debit andalan (F.J. Mock) =====
  const DA_=D.da;
@@ -581,7 +585,7 @@ function build(ExcelJS,D){
    set(wc,'A'+(z+3),'Aturan: sel grid bila cakupan ≥ 95% di setiap sub-DAS aktif (rata-rata luas eksak untuk data grid); bila tidak, metode titik dengan jumlah peringkat terkecil.',{mu:1});r=z+5}
   if(CK.ci){const C=CK.ci;sec(wc,r,`C. Selang kepercayaan ${C.lv}% hujan rencana (bootstrap ${C.B||''} sampel), ${C.dist}`,18);head(wc,r+1,1,['Kala ulang (tahun)','Hujan rencana (mm)','Batas bawah (mm)','Batas atas (mm)','Lebar relatif'],30);
    C.T.forEach((t,i)=>{const z=r+2+i;set(wc,'A'+z,t,{b:1});set(wc,'B'+z,isFinite(C.est[i])?C.est[i]:null,{b:1,nf:'0.0'});set(wc,'C'+z,isFinite(C.lo[i])?C.lo[i]:null,{b:1,nf:'0.0'});set(wc,'D'+z,isFinite(C.hi[i])?C.hi[i]:null,{b:1,nf:'0.0'});set(wc,'E'+z,`=IF(AND(ISNUMBER(B${z}),B${z}>0),(D${z}-C${z})/B${z},"")`,{ok:1,nf:'0.0%'})});
-   set(wc,'A'+(r+2+C.T.length),'Batas dari persentil sampel bootstrap (nilai dari aplikasi, bukan rumus, karena pengambilan ulang acak). Pita yang sama tampil di Kurva frekuensi.',{mu:1});r=r+4+C.T.length}
+   set(wc,'A'+(r+2+C.T.length),'Batas dari persentil sampel bootstrap (nilai dari aplikasi, bukan rumus, karena pengambilan ulang acak). Pita yang sama tampil di Kurva frekuensi.',{mu:1});vb(wc,'A'+(r+3+C.T.length),'selang');r=r+5+C.T.length}
   if(CK.del){const L=CK.del;sec(wc,r,'D. Batas DAS otomatis dari titik outlet (tab 3)',18);
    [['Sumber DEM',L.src],['Outlet (lintang, bujur)',L.lat.toFixed(5)+', '+L.lon.toFixed(5)],['Ukuran sel (m)',L.sel],['Jumlah sel',L.n],['Luas DAS D8 (km²)',L.A],['Ketidakpastian luas akibat ukuran sel',L.uA],['Panjang aliran terpanjang (km)',L.L],['Elevasi outlet (m)',L.zo],['Elevasi tertinggi (m)',L.zmx],['Kemiringan aliran terpanjang (m/m)',L.S],['Luas batas DAS saat ini (km²)',L.Al],['Kesamaan bentuk (IoU)',L.iou]].forEach(([a,b],i)=>{const z=r+1+i;set(wc,'A'+z,a,{b:1});set(wc,'B'+z,b==null||(typeof b==='number'&&!isFinite(b))?'-':b,{b:1,nf:/Ketidakpastian/.test(a)?'0.0%':/IoU|Kemiringan/.test(a)?'0.0000':'0.00'})});
    const z=r+13;set(wc,'A'+z,'Selisih luas terhadap batas saat ini',{b:1});set(wc,'B'+z,`=IF(ISNUMBER(B${r+11}),B${r+5}/B${r+11}-1,"-")`,{ok:1,nf:'0.0%'});
@@ -651,9 +655,13 @@ function build(ExcelJS,D){
   ['Hujan rencana','2A8C82',[['Frekuensi','Hujan rencana tiap kala ulang untuk 10 distribusi, dengan kurva frekuensi.'],['Uji kecocokan','Smirnov-Kolmogorov dan Chi-kuadrat untuk tiap distribusi.'],['PMP Hershfield','PMP hujan wilayah, titik GPM, dan stasiun, lengkap dengan koreksi pencilan dan panjang data.'],['ARF','Faktor reduksi luas tiap kala ulang menurut tujuh cara.'],['IDF','Intensitas hujan tiap durasi dan kala ulang, dengan rumus Talbot, Sherman, dan Ishiguro.'],['Rasional','Debit puncak metode Rasional tiap kala ulang.'],['Hujan jam-jaman','Hujan rencana per jam (Mononobe + ABM atau pola) dan hujan efektif SCS-CN.']]],
   ['Banjir','7C6BB0',[['HSS','Hidrograf satuan sintetis 1 jam: SCS, Snyder, ITB, Nakayasu.'],['Konv SCS','Konvolusi: hujan efektif jam ke-i × ordinat HSS SCS, dijumlah per jam.'],['Konv Snyder','Konvolusi HSS Snyder.'],['Konv ITB','Konvolusi HSS ITB.'],['Konv Nakayasu','Konvolusi HSS Nakayasu.'],['Hidrograf','Debit banjir rencana per jam untuk keempat HSS, dengan grafik.']]],
   ['Semua kala ulang','B0713A',[['Banjir kala ulang','Debit puncak dan hidrograf semua kala ulang sampai PMF untuk keempat HSS, dengan grafik.'],['Rincian sub-DAS','Sumbangan debit tiap sub-DAS untuk HSS dan kala ulang yang dipilih.'],['Sub-DAS','Parameter tiap sub-DAS: luas, panjang, kemiringan, CN, tc, dan jarak alur.'],['Pe kala ulang','Hujan efektif tiap jam untuk semua kala ulang.'],['Sub SCS','HSS SCS tiap sub-DAS dan penelusuran Muskingum ke titik tinjau.'],['Sub Snyder','HSS Snyder tiap sub-DAS dan penelusuran Muskingum.'],['Sub ITB','HSS ITB tiap sub-DAS dan penelusuran Muskingum.'],['Sub Nakayasu','HSS Nakayasu tiap sub-DAS dan penelusuran Muskingum.'],['Q sebelum ambang','Debit sebelum batas surut aliran dasar.']]],
+  ['Pembanding banjir','9A5B87',[['Kehilangan hujan','Hujan efektif indeks φ, Horton, dan Green-Ampt terhadap SCS-CN, beserta debit puncaknya.'],['Pasangan metode','SCS-CN + HSS SCS terhadap Green-Ampt + HSS Snyder untuk semua kala ulang.'],['Green-Ampt','Infiltrasi Green-Ampt tiap menit untuk semua kala ulang.'],['Creager','Kewajaran debit puncak terhadap kurva Creager C20 sampai C150.'],['Gama I','HSS Gama I dan debit puncaknya untuk semua kala ulang.'],['GIUH','Ct dan Cp dari bentuk jaringan sungai.'],['Kalibrasi','Debit dan muka air hitungan terhadap kejadian tercatat, dengan NSE, RSR, KGE, dan PBIAS.'],['Validasi','Kejadian kedua diuji dengan parameter hasil kalibrasi.']]],
+  ['Waduk','2F7F79',[['Waduk','Data waduk, debit masuk dan keluar, muka air, dan tinggi jagaan tiap kala ulang.'],['Banjir desain','Banjir desain dan tinggi jagaan menurut SNI 3432:2020.'],['Telusur waduk','Penelusuran waduk tiap jam untuk semua kala ulang.'],['Banjir fraksi PMP','Banjir dari 0,5 dan 0,75 hujan PMP.']]],
   ['Ketersediaan air','4A7F96',[['Debit andalan','ET0, neraca air F.J. Mock, dan debit andalan per bulan.'],['NRECA','Neraca air NRECA, pembanding F.J. Mock.']]],
   ['Hasil','3B8255',[['Pemeriksaan','Pemilihan koreksi dan hujan wilayah, selang kepercayaan, statistik lanjutan, pembanding, daftar cek.'],['Ringkasan','Hasil utama, hujan rencana final, pembanding dengan aplikasi, dan kesimpulan.']]],
-  ['Lampiran','8A94A6',[['ITB luas','Integrasi numerik luas HSS ITB.'],['Tabel','Tabel bantu: kurva tak berdimensi SCS, pola hujan, dan nilai kritis.']]]];
+  ['Lampiran','8A94A6',[['ITB luas','Integrasi numerik luas HSS ITB.'],['Tabel waduk','Tabel bantu muka air, tampungan, dan debit keluar waduk.'],['Tabel','Tabel bantu: kurva tak berdimensi SCS, pola hujan, dan nilai kritis.'],['Kode VB','Kode untuk angka hasil iterasi dan simulasi acak.']]]];
+ VB.isi(alat,vb);
+ const kosong=[['Gama I','Gama I (SF, SN, JN, D, WF, RUA)'],['GIUH','GIUH (jaringan sungai)'],['Waduk','Waduk (lengkung kapasitas dan pelimpah)'],['Banjir desain','Banjir desain (tinggi bendungan)'],['Kalibrasi','Kalibrasi (kejadian tercatat)']].filter(x=>!wb.getWorksheet(x[0])).map(x=>x[1]);
  // sisi kanan Datum: daftar isi bertautan, arti warna, catatan
  const tautan=(ws,a,tuju,teks)=>{const c=ws.getCell(a);c.value={formula:`HYPERLINK("#'${tuju}'!A1","${teks}")`,result:teks};c.font={name:'Calibri',underline:true,color:{argb:C.hd}}},judulKanan=(r,t)=>{for(const k of ['G','H','I'])wp.getCell(k+r).fill=fill(C.sub);wp.getCell('G'+r).value=t;wp.getCell('G'+r).font={name:'Calibri',bold:true,color:{argb:C.hd},size:12}};
  {let z=4;judulKanan(z++,'Daftar isi');
@@ -662,7 +670,7 @@ function build(ExcelJS,D){
   [[C.hd,'Biru','Judul tabel dan judul bagian.'],[C.in,'Kuning','Isian dan data mentah. Boleh diubah.'],[null,'Putih','Rumus. Klik selnya untuk melihat rumus, atau baca kolom "Rumus di sel".'],[C.ok,'Hijau','Hasil utama (rumus).'],[C.ap,'Abu-abu','Angka dari aplikasi saat diekspor, sebagai pembanding atau hasil simulasi. Tidak ikut berubah.']]
    .forEach(([w,a,b])=>{const c=wp.getCell('G'+z);c.value=a;c.border=box;c.font={name:'Calibri',bold:true,color:{argb:w===C.hd?'FFFFFFFF':C.ink}};if(w)c.fill=fill(w);set(wp,'H'+z,b);z++});
   z++;judulKanan(z++,'Catatan');
-  ['Rumus memakai nama sel (misalnya A_DAS, CN_pakai, Tp_SCS) agar mudah dibaca. Daftarnya ada di menu Rumus > Pengelola Nama.','Bila angka masih kosong saat berkas dibuka, ketuk Aktifkan Pengeditan agar Excel menghitung.','Judul grafik, legenda, dan judul sumbu mengambil isi sel. Ubah selnya untuk mengganti teksnya.','Excel berbahasa Indonesia memakai titik koma (;) sebagai pemisah rumus; Excel menyesuaikannya sendiri.','Menambah tahun data: sisipkan baris di tengah tabel Data hujan (bukan di bawahnya) agar rentang rumus ikut melebar.','k GEV (momen) dicari dengan iterasi. Bila data berubah, pakai Data > Analisis Bagaimana-Jika > Pencarian Tujuan: buat sel "selisih" = 0 dengan mengubah k.','Langkah waktu 1 jam. HSS kurvilinier, Alexeyev, gamma, ITB, dan Nakayasu dinormalkan agar volumenya tepat 1 mm.']
+  ['Rumus memakai nama sel (misalnya A_DAS, CN_pakai, Tp_SCS) agar mudah dibaca. Daftarnya ada di menu Rumus > Pengelola Nama.','Bila angka masih kosong saat berkas dibuka, ketuk Aktifkan Pengeditan agar Excel menghitung.','Judul grafik, legenda, dan judul sumbu mengambil isi sel. Ubah selnya untuk mengganti teksnya.','Excel berbahasa Indonesia memakai titik koma (;) sebagai pemisah rumus; Excel menyesuaikannya sendiri.','Menambah tahun data: sisipkan baris di tengah tabel Data hujan (bukan di bawahnya) agar rentang rumus ikut melebar.','k GEV (momen) dicari dengan iterasi. Bila data berubah, pakai Data > Analisis Bagaimana-Jika > Pencarian Tujuan: buat sel "selisih" = 0 dengan mengubah k, atau pakai kode di lembar Kode VB.',...(kosong.length?['Tidak dibuat karena isiannya di aplikasi masih kosong: '+kosong.join(', ')+'.']:[]),'Langkah waktu 1 jam. HSS kurvilinier, Alexeyev, gamma, ITB, dan Nakayasu dinormalkan agar volumenya tepat 1 mm.']
    .forEach((t,i)=>{const a=wp.getCell('G'+z),b=wp.getCell('H'+z);a.value=i+1;a.alignment={horizontal:'right',vertical:'top'};b.value=t;z++});
   wp.getCell('A3').value={formula:`HYPERLINK("#'Datum'!G4","Daftar isi, arti warna, dan catatan →")`,result:'Daftar isi, arti warna, dan catatan →'};wp.getCell('A3').font={name:'Calibri',underline:true,color:{argb:C.hd}};wp.views=[{state:'frozen',ySplit:3}]}
  // tautan kembali, garis kisi, dan pengaturan cetak yang sama di semua lembar
@@ -676,7 +684,7 @@ function build(ExcelJS,D){
 // ---------- uji sebelum terbit ----------
 // Semua rumus dihitung oleh excel-hitung.js, lalu dibandingkan dengan aplikasi. Batas 0,1% sama dengan tools/audit/cek_excel.js:
 // di atasnya beda bisa mengubah keputusan. #N/A yang memang ditulis rumus (distribusi tidak berlaku) bukan galat.
-const UJI_BARIS=15,BATAS=1e-3,KELOMPOK=['Hujan wilayah','Hujan maksimum tahunan','Uji homogenitas','Hujan rencana','PMP dan ARF','IDF dan Rasional','Hujan efektif dan HSS','Debit puncak','Volume hidrograf','Debit andalan'];
+const UJI_BARIS=19,BATAS=1e-3,KELOMPOK=['Hujan wilayah','Hujan maksimum tahunan','Uji homogenitas','Hujan rencana','PMP dan ARF','IDF dan Rasional','Hujan efektif dan HSS','Debit puncak','Volume hidrograf','Kehilangan hujan','HSS pembanding','Waduk','Kalibrasi','Debit andalan'];
 async function ujiExcel(wb,lapor){const h=await root.HidroExcelHitung.hitung(wb,lapor),{daftar,baris}=wb.uji,{set,head}=wb.gaya,wc=wb.getWorksheet('Pemeriksaan');
  const kel=KELOMPOK.map(nama=>{const L=daftar.filter(u=>u.kel===nama).map(u=>{const e=wb.getWorksheet(u.lembar).getCell(u.sel).result;return Object.assign({e},u,{beda:typeof e!=='number'?Infinity:Math.abs(e-u.v)<1e-9?0:Math.abs(e-u.v)/Math.max(Math.abs(u.v),1e-6)})});
   return{nama,n:L.length,maks:L.reduce((a,x)=>Math.max(a,x.beda),0),buruk:L.filter(x=>!(x.beda<=BATAS))}}).filter(k=>k.n);

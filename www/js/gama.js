@@ -33,11 +33,12 @@ function mount(){const p2=$('p11')||$('p2');if(!p2)return null;// tab 6 Analisis
  <div class="sm" id="gMsg" role="status"></div><div id="gOut"></div>
  ${rinci('<b>Rujukan:</b> Sri Harto (1993), dari 30 DAS di Pulau Jawa.','<b>Catatan:</b> hujan efektif, durasi, pola hujan, CN, dan aliran dasar sama dengan HSS lain di tab 5; SIM = WF × RUA.')}`;
  p2.appendChild(el);return el}
+// debit puncak Gama I semua kala ulang dengan hujan efektif DAS utuh; dipakai kartu ini dan Excel
+function banjir(L,G){const QA=L&&typeof qAll==='function'?qAll(L):null;if(!QA||typeof hyCalc!=='function')return[];
+ return QA.map(q=>{const pe=hyCalc(q.P,L.Td,L.hy,q.cn,q.T).H.map(h=>h.Pe),n=pe.length+G.uh.length,Q0=new Array(n).fill(0);pe.forEach((x,i)=>{for(let k=1;k<G.uh.length&&i+k<n;k++)Q0[i+k]+=x*G.uh[k]});const Q=qbTot(Q0,L.QB);let m=0,tm=0;Q.forEach((x,j)=>{if(x>m){m=x;tm=j}});return{q,m,tm}})}
 function render(){const el=mount();if(!el)return;const o=$('gOut');if(!o)return;const v=par(),G=hitung(v);
  if(!G){const kur=['A','L','S'].filter(k=>!(v[k]>0)).concat(IN.map(r=>r[1]).filter(k=>!(v[k]>0)));o.innerHTML=`<div class="nt">Isi ${kur.join(', ')} untuk menghitung HSS Gama I.${kur.some(k=>['A','L','S'].includes(k))?' A, L, dan S diambil dari kartu Parameter DAS (tab 3).':''}</div>`;return}
- let rows='';try{const L=typeof LAST!=='undefined'?LAST:null,QA=L&&typeof qAll==='function'?qAll(L):null;
-  if(QA&&typeof hyCalc==='function'){rows=QA.map(q=>{const Z=hyCalc(q.P,L.Td,L.hy,q.cn,q.T),pe=Z.H.map(h=>h.Pe),n=pe.length+G.uh.length,Q0=new Array(n).fill(0);pe.forEach((x,i)=>{for(let k=1;k<G.uh.length&&i+k<n;k++)Q0[i+k]+=x*G.uh[k]});const Q=qbTot(Q0,L.QB);let m=0,tm=0;Q.forEach((x,j)=>{if(x>m){m=x;tm=j}});
-   return `<tr><td>${q.T==='PMF'?'PMF':q.T}</td><td>${fx(q.P,1)}</td><td><b>${fx(m,1)}</b></td><td>${tm}</td><td>${fx(q.S,1)}</td><td>${fx(q.N,1)}</td><td>${fx(q.I,1)}</td><td>${fx(q.K,1)}</td></tr>`}).join('')}}catch(e){console.warn('gama',e)}
+ let rows='';try{rows=banjir(typeof LAST!=='undefined'?LAST:null,G).map(({q,m,tm})=>`<tr><td>${q.T==='PMF'?'PMF':q.T}</td><td>${fx(q.P,1)}</td><td><b>${fx(m,1)}</b></td><td>${tm}</td><td>${fx(q.S,1)}</td><td>${fx(q.N,1)}</td><td>${fx(q.I,1)}</td><td>${fx(q.K,1)}</td></tr>`).join('')}catch(e){console.warn('gama',e)}
  o.innerHTML=`<div class="k mt"><div><b>${fx(G.TR,2)} jam</b><span>TR waktu naik</span></div><div><b>${fx(G.QP,3)}</b><span>QP rumus (m³/s/mm)</span></div><div><b>${fx(G.TB,1)} jam</b><span>TB waktu dasar</span></div><div><b>${fx(G.K,2)} jam</b><span>K tampungan</span></div></div>
  <div class="sm">Volume hidrograf satuan dari rumus ${fx(G.vol,3)} mm${v.norm?`, disesuaikan ke 1 mm sehingga QP menjadi ${fx(G.QPn,3)} m³/s/mm`:', tidak disesuaikan'}.</div>
  ${rows?`<div class="sc mt"><table><tr><th>Kala ulang</th><th>Hujan (mm)</th><th>Qp Gama I (m³/s)</th><th>Jam puncak</th><th>Qp SCS</th><th>Qp Snyder</th><th>Qp ITB</th><th>Qp Nakayasu</th></tr>${rows}</table></div>`:''}`}
@@ -55,6 +56,6 @@ document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#
  [['gSF',r.SF,3],['gSN',r.SN,3],['gJN',r.JN,0],['gD',r.D,3]].forEach(([id,v,d])=>{const e=$(id);if(e&&isFinite(v)){e.value=+v.toFixed(d);e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}});
  if(m)m.textContent=`Diisi dari ${r.nE} ruas sungai (orde Strahler). WF dan RUA diukur dari peta DAS.`;nanti()});
 const asli=window.calc;if(typeof asli==='function')window.calc=function(){const r=asli.apply(this,arguments);nanti();return r};
-window.HidroGama={kerapatan,hitung,render,dariSungai,par};
+window.HidroGama={kerapatan,hitung,banjir,render,dariSungai,par};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{mount();nanti()});else{mount();nanti()}
 })();

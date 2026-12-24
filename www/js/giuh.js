@@ -93,6 +93,11 @@ function horton(N,sumber){sumber=sumber||'auto';const out=N.out,par=new Map(),ki
 function hitung(H,v,par){const tp=0.44*H.LO/v*Math.pow(H.RB/H.RA,0.55)*Math.pow(H.RL,-0.38),qp=1.31*Math.pow(H.RL,0.43)*v/H.LO,Qp=qp*par.A/3.6;
  return {v,tp,qp,Qp,Ct:tp/(par.F*Math.pow(par.L*par.Lc,par.n)),Cp:Qp*tp/(0.278*par.A)}}
 
+// masukan kartu ini: jaringan sungai N, rasio Horton H, parameter DAS, dan kecepatan isian. H null bila orde sungai belum cukup.
+function data(){let N=null;try{N=typeof PG!=='undefined'&&PG.rivers&&PG.rivers.length&&typeof rivNet==='function'?rivNet():null}catch(_){}if(!N)return null;
+ const H=horton(N),num=id=>{const x=$(id);return x&&x.value!==''?+x.value:NaN},pil=(a,b)=>isFinite(a)&&a>0?a:b,ada=!!H&&H.O>=2&&[H.RB,H.RL,H.RA,H.LO].every(x=>isFinite(x)&&x>0);
+ return{N,O:H?H.O:0,H:ada?H:null,vu:num('gV'),par:{A:pil(num('iA'),N.A),L:pil(num('iL'),N.L),Lc:pil(num('iLc'),N.Lc),F:pil(num('iF'),1),n:pil(num('iN'),0.3)}}}
+
 // ---------- tampilan: kartu sendiri di akhir tab DAS ----------
 function mount(){const p=$('p6');if(!p)return null;let el=$('giuhbox');
  // urutan kartu diatur flowOrder (kartu-ringkas.js, FORD[6])
@@ -104,16 +109,15 @@ function tanda(){const g=id=>{const x=$(id);return x?x.value:''},P=typeof PG!=='
 function render(paksa){const p=$('p6');if(!p||!p.innerHTML.trim())return;const el=mount();if(!el)return;
  const sg=tanda();if(!paksa&&sg===sigL&&el.innerHTML)return;
  ref.r=typeof PG!=='undefined'?PG.rivers:null;ref.p=typeof PG!=='undefined'?PG.polys:null;ref.d=typeof PG!=='undefined'?PG.dem:null;sigL=tanda();
- let N=null;try{N=typeof PG!=='undefined'&&PG.rivers&&PG.rivers.length&&typeof rivNet==='function'?rivNet():null}catch(_){}
+ const X=data(),N=X&&X.N;
  const head=`<h2>Ct dan Cp tanpa data debit</h2>
  <div class="sub kk">Perkirakan Ct dan Cp dari bentuk jaringan sungai bila tidak ada data debit.</div>`;el.dataset.nilai='Pilihan';
  if(!N){el.innerHTML=head+`<div class="nt mt">Perlu garis sungai lengkap dengan anak-anak sungainya (KML/KMZ) di 1.1 Impor data.</div>`;return}
- const H=horton(N);
- if(!H||H.O<2||![H.RB,H.RL,H.RA,H.LO].every(x=>isFinite(x)&&x>0)){el.innerHTML=head+`<div class="nt mt">${H?'Jaringan sungai baru berorde '+H.O+'.':'Jaringan sungai baru satu ruas.'} <span>GIUH butuh minimal orde 2 (anak sungai yang bertemu). Unggah jaringan sungai yang lebih rinci.</span></div>`;return}
- const num=id=>{const x=$(id);return x&&x.value!==''?+x.value:NaN},pil=(a,b)=>isFinite(a)&&a>0?a:b;
- const par={A:pil(num('iA'),N.A),L:pil(num('iL'),N.L),Lc:pil(num('iLc'),N.Lc),F:pil(num('iF'),1),n:pil(num('iN'),0.3)};
+ const H=X.H;
+ if(!H){el.innerHTML=head+`<div class="nt mt">${X.O?'Jaringan sungai baru berorde '+X.O+'.':'Jaringan sungai baru satu ruas.'} <span>GIUH butuh minimal orde 2 (anak sungai yang bertemu). Unggah jaringan sungai yang lebih rinci.</span></div>`;return}
+ const par=X.par;
  const beda=[['A',par.A,N.A],['L',par.L,N.L],['Lc',par.Lc,N.Lc]].filter(([,a,b])=>isFinite(a)&&isFinite(b)&&b>0&&Math.abs(a/b-1)>0.02).map(x=>x[0]);
- const vu=num('gV'),rows=VS.map(([v,k])=>({...hitung(H,v,par),k}));if(vu>0&&!VS.some(x=>x[0]===vu))rows.push({...hitung(H,vu,par),k:'isian Anda'});
+ const vu=X.vu,rows=VS.map(([v,k])=>({...hitung(H,v,par),k}));if(vu>0&&!VS.some(x=>x[0]===vu))rows.push({...hitung(H,vu,par),k:'isian Anda'});
  const ok=(x,a,b)=>x>=a&&x<=b,c=H.cat||{},nSub=(PG.polys||[]).filter(p=>p.on).length;
  const src=H.cara==='dem'?`<b>Luas tiap sungai dari DEM</b> <span>(arah aliran D8: tiap sel ikut sungai pertama yang dicapainya).</span> <span>Luas yang mengalir ke jaringan sungai ${fx(c.Ad,1)} km².</span>${c.Ab?` <span>Luas batas DAS ${fx(c.Ab,1)} km².</span>`:''}`
   :H.cara==='poly'?`<b>Luas tiap sungai dari poligon Sub-DAS</b> <span>(luas poligon dibagi ke ruas sungai di dalamnya menurut panjang, lalu dijumlah ke hilir).</span>`
@@ -138,6 +142,6 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  if(b.dataset.giuhtab){const t=document.querySelector('#nv button[data-i="6"]');if(t)t.click();setTimeout(()=>{const g=$('giuhbox');if(!g)return;if(g.classList.contains('min')){const c=g.querySelector('h2 .ccb');if(c)c.click()}g.scrollIntoView({block:'start'});const hd=document.querySelector('#pjbar');window.scrollBy(0,-((hd&&hd.offsetHeight)||0)-8)},450);return}
  const [ct,cp]=b.dataset.giuh.split(',');if(typeof setP==='function'){setP('iCt',ct);setP('iCp',cp)}try{if(typeof calc==='function')calc()}catch(_){}
  const m=$('giuhmsg');if(m)m.innerHTML=`<span class="ok">Ct ${ct} dan Cp ${cp} dipakai di tab 5.</span>`});
-window.HidroGiuh={render,horton,hitung,akumulasi};
+window.HidroGiuh={render,horton,hitung,akumulasi,data,VS};
 nanti();
 })();
