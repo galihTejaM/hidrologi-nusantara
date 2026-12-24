@@ -2,19 +2,13 @@
 Unduh template	Download template	下载模板	テンプレートをダウンロード
 Template data hujan GPM	GPM rainfall data template	GPM 降雨数据模板	GPM 降雨データのテンプレート
 Template data stasiun hujan	Rain station data template	雨量站数据模板	雨量観測所データのテンプレート
-titik GPM menyentuh batas DAS. Nama dan koordinatnya sudah terisi.	GPM points touch the catchment boundary. Their names and coordinates are already filled in.	个 GPM 点与流域边界相交，名称和坐标已填好。	個の GPM 点が流域境界にかかっています。名前と座標は入力済みです。
-Batas yang dipakai masih data contoh. Impor batas DAS Anda dulu agar titiknya sesuai.	The boundary in use is still the sample data. Import your catchment boundary first so the points match.	当前使用的仍是示例边界。请先导入您的流域边界，使点位相符。	使用中の境界はサンプルデータです。点が合うように、先に流域境界を読み込んでください。
-Batas DAS belum diimpor. Isi jumlah titik GPM, lalu lengkapi koordinatnya di sheet Grid.	No catchment boundary imported yet. Enter the number of GPM points, then complete their coordinates in the Grid sheet.	尚未导入流域边界。请填写 GPM 点数，然后在 Grid 工作表中补全坐标。	流域境界が未読み込みです。GPM 点数を入力し、Grid シートで座標を記入してください。
-Tiap stasiun mendapat satu kolom.	Each station gets one column.	每个雨量站占一列。	観測所ごとに 1 列を用意します。
 Jumlah titik GPM	Number of GPM points	GPM 点数	GPM 点数
 Jumlah stasiun	Number of stations	雨量站数量	観測所数
-Nama stasiun, satu per baris (boleh dikosongkan)	Station names, one per line (optional)	雨量站名称，每行一个（可留空）	観測所名（1 行に 1 つ、空欄可）
 Tahun awal	Start year	起始年份	開始年
 Tahun akhir	End year	结束年份	終了年
 Unduh Excel	Download Excel	下载 Excel	Excel をダウンロード
 Menyusun…	Preparing…	正在生成…	作成中…
 Jumlah kolom harus antara # dan #.	The number of columns must be between # and #.	列数必须在 # 到 # 之间。	列数は # から # の範囲で入力してください。
-Batas DAS terlalu luas untuk satu template (lebih dari # titik).	The catchment is too large for one template (more than # points).	流域过大，无法放入一个模板（超过 # 个点）。	流域が広すぎて 1 つのテンプレートに収まりません（# 点を超えます）。
 Tahun akhir harus sama dengan atau sesudah tahun awal.	The end year must be the same as or after the start year.	结束年份不得早于起始年份。	終了年は開始年以降にしてください。
 Rentang paling panjang # tahun.	The longest range is # years.	最长范围为 # 年。	期間は最長 # 年です。
 Periksa template GPM	Check the GPM template	请检查 GPM 模板	GPM テンプレートを確認
@@ -38,3 +32,15 @@ Sheet GPM tidak ditemukan di template.	The GPM sheet was not found in the templa
 Sheet Stasiun tidak ditemukan di template.	The Stasiun sheet was not found in the template.	模板中未找到 Stasiun 工作表。	テンプレートに Stasiun シートがありません。
 Template hujan	Rainfall template	降雨模板	降雨テンプレート
 Tombol Unduh template di # menyiapkan Excel untuk GPM (semua sel #° yang menyentuh batas DAS, lengkap dengan koordinat) atau stasiun hujan. Satu berkas berlaku untuk semua sub-DAS. Tanggal hh/bb/tttt dan desimal koma dikenali khusus pada berkas template.	The Download template button in # prepares an Excel file for GPM (all #° cells touching the catchment boundary, with coordinates) or rain stations. One file covers all sub-basins. Dates as dd/mm/yyyy and decimal commas are recognised in template files only.	# 中的“下载模板”按钮可生成 GPM（与流域边界相交的所有 #° 网格，含坐标）或雨量站的 Excel。一个文件适用于所有子流域。dd/mm/yyyy 日期和逗号小数仅在模板文件中识别。	# の「テンプレートをダウンロード」で、GPM（流域境界にかかる全 #° セル、座標付き）または雨量観測所の Excel を用意します。1 ファイルで全サブ流域に対応します。dd/mm/yyyy の日付と小数点のカンマはテンプレートのみで認識します。
+# titik dengan luas terkecil tidak ikut.	The # points with the smallest area are left out.	面积最小的 # 个点未纳入。	面積が最も小さい # 点は含まれません。
+# titik tambahan berada di luar batas DAS.	# extra points lie outside the catchment boundary.	另有 # 个点位于流域边界之外。	追加の # 点は流域境界の外側です。
+Stasiun #	Station #	雨量站 #	観測所 #
+Nama stasiun	Station name	雨量站名称	観測所名
+Nama stasiun # dan # sama.	Stations # and # have the same name.	雨量站 # 与 # 名称相同。	観測所 # と # の名前が同じです。
+Batas DAS menyentuh # titik GPM; koordinatnya terisi di sheet Koordinat.	The catchment boundary touches # GPM points; their coordinates are filled in on the Koordinat sheet.	流域边界与 # 个 GPM 点相交；坐标已填入 Koordinat 工作表。	流域境界に # 個の GPM 点がかかっています。座標は Koordinat シートに入力済みです。
+Batas DAS belum diimpor, jadi koordinat diisi di sheet Koordinat pada Excel.	No catchment boundary imported yet, so enter the coordinates in the Koordinat sheet of the Excel file.	尚未导入流域边界，请在 Excel 的 Koordinat 工作表中填写坐标。	流域境界が未読み込みのため、座標は Excel の Koordinat シートに入力してください。
+Gulir daftar untuk mengisi # nama.	Scroll the list to fill in # names.	滚动列表以填写 # 个名称。	リストをスクロールして # 件の名前を入力してください。
+Boleh kosong	Optional	可留空	空欄可
+Koordinat yang belum benar tidak dibaca:	Invalid coordinates were not read:	无效坐标未读取：	正しくない座標は読み込まれませんでした：
+Titik dengan koordinat yang sama:	Points with the same coordinates:	坐标相同的点：	座標が同じ点：
+Nama boleh dikosongkan.	Names are optional.	名称可留空。	名前は空欄でもかまいません。
