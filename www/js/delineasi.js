@@ -16,7 +16,7 @@ const $=id=>document.getElementById(id),g=(v,d=1)=>isFinite(v)?(typeof f==='func
 const TT='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
 const KY=110.574,KX=la=>111.320*Math.cos(la*Math.PI/180);
 const JAR=[10,20,40,60];
-const DL={lat:NaN,lon:NaN,src:'',jar:20,res:null,msg:'',busy:false,pick:false,grid:null,gkey:'',backup:null,demSave:false,amb:0.05,tanya:''};
+const DL={lat:NaN,lon:NaN,src:'',jar:20,res:null,msg:'',busy:false,pick:false,grid:null,gkey:'',backup:null,demSave:false,amb:0.05,tanya:'',asal:null};
 window.HidroDelin=DL;
 
 // ---------- DEM global Terrarium ----------
@@ -111,11 +111,17 @@ function pecah(R,fr){const G=R.G,{nx,ny}=G,{acc,dir,ord,no}=R.Q,IN=R.IN,z=G.z,th
   return{ring,riv,n:o.n,l}}).filter(s=>s.ring.length>=3);
  // urut dari terbesar, nama SD-1, SD-2, …
  subs.sort((a,b)=>b.n-a.n);subs.forEach((s,i)=>s.nama='SD-'+(i+1));return{subs,thr,A1:R.A/R.n,lab}}
+// Sub-DAS impor yang diganti batas otomatis ikut disimpan di berkas KML hasilnya (ExtendedData "hidro-asal", JSON), supaya tombol
+// "Tetap memakai sub-DAS impor 1.1" tetap bisa mengembalikannya setelah pekerjaan ditutup atau dibuka di perangkat lain.
+const salin=o=>JSON.parse(JSON.stringify(o)),fotoBatas=()=>({polys:salin(PG.polys||[]),rivers:salin(PG.rivers||[]),das:window.HidroDasOto?HidroDasOto.foto():null,asal:DL.asal});
+const asalKini=()=>{if(DL.asal)return DL.asal;if(!impor().length)return null;const f=fotoBatas();delete f.asal;f.polys=f.polys.map(p=>({name:p.name,rings:p.rings,on:p.on}));return f};
+const sisip=(k,a)=>a?k.replace('<Document>','<Document><ExtendedData><Data name="hidro-asal"><value>'+JSON.stringify(a).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</value></Data></ExtendedData>'):k;
+function bacaAsal(txts){DL.asal=null;for(const t of txts){if(!t.includes('"hidro-asal"'))continue;try{const e=[...new DOMParser().parseFromString(t,'text/xml').getElementsByTagName('Data')].find(x=>x.getAttribute('name')==='hidro-asal'),a=JSON.parse(e.textContent);if(a.polys.length>1&&a.polys.every(p=>typeof p.name==='string'&&p.rings.every(r=>r.every(v=>v.every(isFinite)))))DL.asal={polys:a.polys,rivers:Array.isArray(a.rivers)?a.rivers:[],das:a.das||null}}catch(_){}}}
 // Sub-DAS yang sudah ada dari impor pengguna (bukan hasil pembagian otomatis sebelumnya)
 const impor=()=>{const P=(PG.polys||[]).filter(p=>p.rings&&p.rings.length&&!/^SD-\d+$/.test(p.name));return P.length>1?P:[]};
 // Nama sub-DAS hasil pembagian mengikuti sub-DAS impor yang paling banyak ditumpanginya (contoh sel maks. ±300 per sub-DAS).
 // Nama yang sama untuk beberapa bagian: bagian terluas memakai nama aslinya, sisanya diberi akhiran -2, -3, …
-function namai(P,G){const lama=impor();if(!lama.length)return 0;const {nx,ny}=G,dx=(G.e-G.w)/nx,dy=(G.n-G.s)/ny,ke=new Map(P.subs.map((s,i)=>[s.l,i])),jarak=P.subs.map(s=>Math.max(1,Math.floor(s.n/300))),k=P.subs.map(()=>0),kena=P.subs.map(()=>lama.map(()=>0));
+function namai(P,G){const lama=DL.asal?DL.asal.polys:impor();if(!lama.length)return 0;const {nx,ny}=G,dx=(G.e-G.w)/nx,dy=(G.n-G.s)/ny,ke=new Map(P.subs.map((s,i)=>[s.l,i])),jarak=P.subs.map(s=>Math.max(1,Math.floor(s.n/300))),k=P.subs.map(()=>0),kena=P.subs.map(()=>lama.map(()=>0));
  for(let i=0;i<nx*ny;i++){const s=ke.get(P.lab[i]);if(s===undefined||k[s]++%jarak[s])continue;const r=(i/nx)|0,x=G.w+(i-r*nx+.5)*dx,y=G.n-(r+.5)*dy,j=lama.findIndex(p=>p.rings.some(q=>pip(x,y,q)));if(j>=0)kena[s][j]++}
  const pasang=P.subs.map((s,i)=>{const m=Math.max(...kena[i]);return{s,j:m>0?kena[i].indexOf(m):-1,n:m*jarak[i]}}).filter(q=>q.j>=0).map(q=>({s:q.s,a:lama[q.j].name,n:q.n}));
  beri(pasang,new Set(lama.map(p=>p.name)),(s,nm)=>s.nama=nm);return pasang.length}
@@ -130,8 +136,8 @@ async function bagi(){if(DL.busy)return;if(!DL.res){if(!isFinite(DL.lat)||!isFin
  if(P.subs.length<2){say('DAS terlalu kecil untuk dibagi dengan ukuran ini. Pilih ukuran sub-DAS lebih kecil.');return}
  const nNama=namai(P,R.G);
  const rivers=(PG.rivers||[]).length?PG.rivers:P.subs.filter(s=>s.riv).map(s=>({name:'Sungai '+s.nama,pts:s.riv.pts,z:s.riv.z}));
- DL.backup={polys:JSON.parse(JSON.stringify(PG.polys||[])),rivers:JSON.parse(JSON.stringify(PG.rivers||[])),das:window.HidroDasOto?HidroDasOto.foto():null};const nm=((PG.pl&&PG.pl.das)||'DAS').replace(/[\\/:*?"<>|]+/g,' ').trim()||'DAS';
- if(!kirim('kml',new File([kmlBagi(P,rivers)],'sub-das-otomatis_'+nm+'.kml',{type:'application/vnd.google-earth.kml+xml'}))){say('Isian impor batas DAS tidak ditemukan.');return}
+ const asal=asalKini();DL.backup=fotoBatas();const nm=((PG.pl&&PG.pl.das)||'DAS').replace(/[\\/:*?"<>|]+/g,' ').trim()||'DAS';
+ if(!kirim('kml',new File([sisip(kmlBagi(P,rivers),asal)],'sub-das-otomatis_'+nm+'.kml',{type:'application/vnd.google-earth.kml+xml'}))){say('Isian impor batas DAS tidak ditemukan.');return}
  await new Promise(r=>setTimeout(r,400));if(DL.demSave&&R.G.sumber==='web'){await new Promise(r=>setTimeout(r,300));kirim('dem',new File([asc(R)],'dem-global_'+nm+'.asc',{type:'text/plain'}))}
  DL.msg=`DAS dibagi menjadi ${P.subs.length} sub-DAS (ambang alur ${g(P.thr*P.A1,1)} km²).`+(nNama?' Namanya mengikuti sub-DAS impor.':'')+((PG.rivers||[]).length?' Tekan Kirim A, L, Lc di bawah agar Parameter DAS ikut berubah.':'');setTimeout(pasang,500)}
 // kecocokan dengan batas DAS yang sudah ada (sel di dalam poligon aktif, digambar di kanvas)
@@ -181,10 +187,10 @@ function html(){const R=DL.res,adaDem=!!PG.dem,src=DL.src||(adaDem?'dem':'web'),
  if(R){h+=`<div class="k mt"><div><b>${g(R.A,2)} km²</b><span>luas DAS (D8)</span></div><div><b>${g(R.L,2)} km</b><span>panjang aliran terpanjang</span></div><div><b>${g(R.zo,0)}–${g(R.zmx,0)} m</b><span>elevasi outlet – tertinggi</span></div><div><b style="color:${bad?WS.salah[1]:ns?WS.periksa[1]:WS.ok[1]}">${bad?'TERPOTONG':ns?'PERIKSA':'BAIK'}</b><span>kualitas batas</span></div></div>
  ${pratinjau(R)}
  <div class="sc mt"><table><tr><th>Status</th><th style="text-align:left">Pemeriksaan</th><th style="text-align:left">Hasil</th></tr>${Q.map(b=>`<tr><td><b style="color:${WS[b.s][1]}">${WS[b.s][0]}</b></td><td style="text-align:left">${b.t}</td><td style="text-align:left;white-space:normal;min-width:200px">${b.v}</td></tr>`).join('')}</table></div>
- ${(PG.polys||[]).length>1&&!DL.backup&&!DL.tanya?`<div class="w mt"><span>${impor().length?`Batas dan luas ${impor().length} sub-DAS impor akan diganti.`:`Batas ${PG.polys.length} sub-DAS saat ini akan diganti.`}</span> <span>Tidak perlu ditekan bila sub-DAS yang ada sudah benar.</span></div>`:''}
- ${DL.tanya&&impor().length?`<div class="w mt" id="dltanya" role="alert"><b>Ganti ${impor().length} sub-DAS impor?</b> <span>${DL.tanya==='bagi'?'Batas dibagi ulang dari DEM, jadi jumlah sub-DAS dan debit bisa berubah.':'Semua sub-DAS diganti satu batas DAS dari DEM, jadi debit bisa berubah.'}</span><div class="mt" style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="btn pri" data-dl="tetap">Tetap pakai sub-DAS impor</button><button type="button" class="btn" data-dl="ganti">Ya, ganti</button></div></div>`:''}
- <div class="mt" style="display:${DL.tanya?'none':'flex'};flex-wrap:wrap;gap:8px;align-items:center"><button type="button" class="btn${impor().length&&!DL.backup?'':' pri'}" data-dl="bagi"${bad?' disabled':''}>Bagi otomatis jadi sub-DAS baru</button><button type="button" class="btn" data-dl="pakai"${bad?' disabled':''}>Pakai sebagai satu DAS</button><button type="button" class="btn" data-dl="kml">Unduh KML</button>${R.G.sumber==='web'?`<label class="ck" style="margin:0"><input type="checkbox" id="dlDem"${DL.demSave?' checked':''}> <span>Simpan juga DEM ini sebagai DEM pekerjaan</span></label>`:''}</div>
- ${DL.backup?'<div class="mt"><button type="button" class="btn sg" data-dl="balik">Kembalikan batas sebelumnya</button></div>':''}
+ ${(PG.polys||[]).length>1&&!DL.backup&&!DL.asal&&!DL.tanya?`<div class="w mt"><span>${impor().length?`Batas dan luas ${impor().length} sub-DAS impor akan diganti.`:`Batas ${PG.polys.length} sub-DAS saat ini akan diganti.`}</span> <span>Tidak perlu ditekan bila sub-DAS yang ada sudah benar.</span></div>`:''}
+ ${DL.tanya&&impor().length?`<div class="w mt" id="dltanya" role="alert"><b>Ganti ${impor().length} sub-DAS impor?</b> <span>${DL.tanya==='bagi'?'Batas dibagi ulang dari DEM, jadi jumlah sub-DAS dan debit bisa berubah.':'Semua sub-DAS diganti satu batas DAS dari DEM, jadi debit bisa berubah.'}</span><div class="mt dlpil"><button type="button" class="btn" data-dl="ganti">${DL.tanya==='bagi'?'Bagi otomatis jadi sub-DAS baru':'Pakai sebagai satu DAS'}</button><button type="button" class="btn pri" data-dl="tetap">Tetap memakai sub-DAS impor 1.1</button></div></div>`:''}
+ <div class="mt" style="display:${DL.tanya?'none':'flex'};flex-wrap:wrap;gap:8px;align-items:center"><button type="button" class="btn${impor().length&&!DL.backup&&!DL.asal?'':' pri'}" data-dl="bagi"${bad?' disabled':''}>Bagi otomatis jadi sub-DAS baru</button><button type="button" class="btn" data-dl="pakai"${bad?' disabled':''}>Pakai sebagai satu DAS</button><button type="button" class="btn" data-dl="kml">Unduh KML</button>${R.G.sumber==='web'?`<label class="ck" style="margin:0"><input type="checkbox" id="dlDem"${DL.demSave?' checked':''}> <span>Simpan juga DEM ini sebagai DEM pekerjaan</span></label>`:''}</div>
+ ${DL.backup?'<div class="mt"><button type="button" class="btn sg" data-dl="balik">Kembalikan batas sebelumnya</button></div>':DL.asal&&(PG.polys||[]).length>1?'<div class="mt"><button type="button" class="btn sg" data-dl="impor">Tetap memakai sub-DAS impor 1.1</button></div>':''}
  <div class="sm mt"><span>Outlet terpakai</span> <span class="notr">${R.outlet[1].toFixed(5)}, ${R.outlet[0].toFixed(5)}</span>. <span>Kemiringan rata-rata aliran terpanjang ${g(R.S,4)} m/m.</span> <span>Untuk menyunting batas, unduh KML, ubah di Google Earth atau QGIS, lalu impor lagi di 1.1 Impor data.</span></div>
  <details class="nrc"><summary>Rincian</summary><div><span>DEM:</span> ${R.G.sumber==='web'?`<span>Terrain Tiles (AWS Open Data, Terrarium), zoom ${R.G.zoom} (±${g(R.G.mpp,0)} m), dari SRTM 30 m untuk Indonesia; ketelitian tegak SRTM ±16 m (Rodríguez dkk., 2006), di hutan lebat elevasi mengikuti tajuk.</span>`:`<span>DEM pekerjaan</span> <span class="notr">${E(R.G.nama||'')}</span>.`} <span>Arah aliran D8 priority-flood (Barnes dkk., 2014), sama dengan GIUH.</span> <span>Outlet digeser ke alur utama terdekat (sel dengan aliran ≥ 50% aliran terbesar) dalam ±5 sel (maks. 500 m).</span> <span>Luas = jumlah luas sel; garis batas disederhanakan Douglas–Peucker 0,35 sel.</span> <span>IoU = luas irisan ÷ luas gabungan batas otomatis dan batas saat ini (1 = sama persis).</span></div></details>`}
  return h+'</div>'}
@@ -223,13 +229,15 @@ function kirim(id,file){const el=$(id);if(!el)return false;const dt=new DataTran
 function asc(R){const G=R.G,[c0,r0,c1,r1]=R.box,m=Math.max(3,Math.round((c1-c0+r1-r0)*.05)),x0=Math.max(0,c0-m),y0=Math.max(0,r0-m),x1=Math.min(G.nx-1,c1+m),y1=Math.min(G.ny-1,r1+m),st=Math.max(1,Math.ceil(Math.max(x1-x0+1,y1-y0+1)/600)),d=(G.e-G.w)/G.nx,nc=Math.floor((x1-x0+1)/st),nr=Math.floor((y1-y0+1)/st);
  const L=[`ncols ${nc}`,`nrows ${nr}`,`xllcorner ${(G.w+x0*d).toFixed(8)}`,`yllcorner ${(G.n-(y0+nr*st)*d).toFixed(8)}`,`cellsize ${(d*st).toFixed(10)}`,'NODATA_value -9999'];
  for(let r=0;r<nr;r++){const a=[];for(let c=0;c<nc;c++){const v=G.z[(y0+r*st)*G.nx+x0+c*st];a.push(isFinite(v)?v.toFixed(1):'-9999')}L.push(a.join(' '))}return L.join('\n')+'\n'}
-async function pakai(){const R=DL.res;if(!R||!R.ring.length)return;DL.backup={polys:JSON.parse(JSON.stringify(PG.polys||[])),rivers:JSON.parse(JSON.stringify(PG.rivers||[])),das:window.HidroDasOto?HidroDasOto.foto():null};
+async function pakai(){const R=DL.res;if(!R||!R.ring.length)return;const asal=asalKini();DL.backup=fotoBatas();
  const nm=((PG.pl&&PG.pl.das)||'DAS').replace(/[\\/:*?"<>|]+/g,' ').trim()||'DAS';
- if(!kirim('kml',new File([kml(R.ring,PG.rivers)],'batas-otomatis_'+nm+'.kml',{type:'application/vnd.google-earth.kml+xml'}))){say('Isian impor batas DAS tidak ditemukan.');return}
+ if(!kirim('kml',new File([sisip(kml(R.ring,PG.rivers),asal)],'batas-otomatis_'+nm+'.kml',{type:'application/vnd.google-earth.kml+xml'}))){say('Isian impor batas DAS tidak ditemukan.');return}
  await new Promise(r=>setTimeout(r,400));
  if(DL.demSave&&R.G.sumber==='web'){await new Promise(r=>setTimeout(r,300));kirim('dem',new File([asc(R)],'dem-global_'+nm+'.asc',{type:'text/plain'}))}
  DL.msg=`Batas otomatis ${g(R.A,2)} km² dipakai sebagai batas DAS.`+((PG.rivers||[]).length?' Tekan Kirim A, L, Lc di bawah agar Parameter DAS ikut berubah.':' Isi luas A di Parameter DAS bila ingin memakai luas ini.');setTimeout(pasang,500)}
-function balik(){const B=DL.backup;if(!B)return;if(B.das&&window.HidroDasOto)HidroDasOto.kembali(B.das);kirim('kml',new File([kmlLama(B)],'batas-sebelumnya.kml',{type:'application/vnd.google-earth.kml+xml'}));DL.backup=null;DL.msg='Batas DAS sebelumnya dikembalikan.';setTimeout(pasang,500)}
+// Kembali ke sub-DAS impor. Pekerjaan lama tidak menyimpannya: pilih lagi berkas KML/KMZ-nya (isian 1.1 Impor data)
+function pakaiImpor(){if(!DL.asal){const e=$('kml');if(e)e.click();return}DL.backup=DL.asal;balik()}
+function balik(){const B=DL.backup;if(!B)return;if(B.das&&window.HidroDasOto)HidroDasOto.kembali(B.das);kirim('kml',new File([sisip(kmlLama(B),B.asal)],'batas-sebelumnya.kml',{type:'application/vnd.google-earth.kml+xml'}));DL.backup=null;DL.msg='Batas DAS sebelumnya dikembalikan.';setTimeout(pasang,500)}
 async function unduh(){const R=DL.res;if(!R)return;const nm=((PG.pl&&PG.pl.das)||'DAS').replace(/[\\/:*?"<>|]+/g,' ').trim()||'DAS',b=new Blob([kml(R.ring,[])],{type:'application/vnd.google-earth.kml+xml'}),fn='batas-otomatis_'+nm+'.kml';
  try{if(window.HidroSimpan){await HidroSimpan.save({filename:fn,data:b});return}}catch(_){}
  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}
@@ -245,13 +253,13 @@ document.addEventListener('change',e=>{const t=e.target;if(!t||!t.id)return;
  if(t.id==='dlSrc'){DL.src=t.value;pasang();return}if(t.id==='dlAmb'){DL.amb=+t.value||0.05;return}if(t.id==='dlJar'){DL.jar=+t.value;return}if(t.id==='dlDem'){DL.demSave=t.checked}});
 document.addEventListener('input',e=>{const t=e.target;if(t&&(t.id==='dlLat'||t.id==='dlLon'))DL[t.id==='dlLat'?'lat':'lon']=t.value===''?NaN:+t.value});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dl]');if(!b)return;const k=b.dataset.dl;
- if(k==='buat')buat();else if((k==='pakai'||k==='bagi')&&impor().length&&!DL.backup){DL.tanya=k;pasang();setTimeout(()=>{const t=$('dltanya');if(t){t.querySelector('button').focus({preventScroll:true});t.scrollIntoView({block:'center'})}},300)}
+ if(k==='buat')buat();else if((k==='pakai'||k==='bagi')&&impor().length&&!DL.backup&&!DL.asal){DL.tanya=k;pasang();setTimeout(()=>{const t=$('dltanya');if(t){t.querySelector('.pri').focus({preventScroll:true});t.scrollIntoView({block:'center'})}},300)}
  else if(k==='tetap'){DL.tanya='';DL.msg='Sub-DAS impor tetap dipakai.';pasang()}else if(k==='ganti'){const t=DL.tanya;DL.tanya='';if(t==='bagi')bagi();else pakai()}
- else if(k==='pakai')pakai();else if(k==='bagi')bagi();else if(k==='balik')balik();else if(k==='kml')unduh();
+ else if(k==='pakai')pakai();else if(k==='bagi')bagi();else if(k==='impor')pakaiImpor();else if(k==='balik')balik();else if(k==='kml')unduh();
  else if(k==='sungai'){DL.lat=NaN;DL.lon=NaN;awal();DL.msg=isFinite(DL.lat)?'Outlet diambil dari ujung hilir sungai utama.':'Jaringan sungai belum dapat dibaca.';pasang()}
  else if(k==='peta'){DL.pick=!DL.pick;pasang();if(DL.pick){const m=$('lfmap'),n=$('lfnote');if(n)n.textContent='Ketuk lokasi outlet di peta ini.';if(m)m.scrollIntoView({block:'center',behavior:'smooth'})}}});
 let TJ=0;const nanti=()=>{clearTimeout(TJ);TJ=setTimeout(()=>{try{if(!$('delbox'))pasang()}catch(er){console.warn('delineasi',er)}},80)};
 const p6=$('p6');if(p6)new MutationObserver(()=>{if(!$('delbox'))nanti()}).observe(p6,{childList:true,subtree:false});
-window.HidroDelineasi={deliniasi,batas,pecah,namai,beri,bagi,kmlBagi,mutu,gridWeb,gridDem,buat,pakai,balik,kml,asc,pasang,state:DL};
+window.HidroDelineasi={bacaAsal,deliniasi,batas,pecah,namai,beri,bagi,kmlBagi,mutu,gridWeb,gridDem,buat,pakai,balik,kml,asc,pasang,state:DL};
 nanti();
 })();

@@ -39,8 +39,6 @@ Nilai DAS utuh di bawah dipakai untuk pembanding lumped; Ct, Cp, n, λ, dan pola
 v belum dikalibrasi dengan debit terukur [data perlu dilengkapi].	v is not yet calibrated against measured discharge [data to be completed].	v 尚未用实测流量率定 [需补充数据]。	v は実測流量で未校正 [データ要補完]。
 Wajib sub-DAS.	Sub-basins are required.	必须划分子流域。	小流域分割が必要です。
 Batas DAS masih satu poligon.	The catchment boundary is still a single polygon.	流域边界仍为单个多边形。	流域境界はまだ 1 つのポリゴンです。
-Hujan efektif, tc, dan debit dihitung per sub-DAS agar beda CN dan jarak tiap bagian DAS terwakili.	Effective rainfall, tc and discharge are computed per sub-basin so that differences in CN and distance across the catchment are represented.	有效降雨、tc 和流量按子流域计算，以反映流域各部分 CN 与距离的差异。	有効雨量、tc、流量を小流域ごとに計算し、流域各部の CN と距離の違いを反映します。
-Impor KML/KMZ sub-DAS di #, atau buat sub-DAS baru dari DEM.	Import a sub-basin KML/KMZ in #, or create new sub-basins from the DEM.	在 # 导入子流域 KML/KMZ，或由 DEM 生成新的子流域。	# で小流域 KML/KMZ を読み込むか、DEM から新しい小流域を作成します。
 Bagi otomatis jadi sub-DAS baru	Divide automatically into new sub-basins	自动划分为新的子流域	新しい小流域に自動分割
 CN masih satu nilai untuk DAS utuh (#). Bagi DAS jadi sub-DAS (subtab Batas Sub-DAS) agar CN dihitung per sub-DAS.	CN is still a single value for the whole catchment (#). Divide the catchment into sub-basins (Sub-basin boundary subtab) so that CN is computed per sub-basin.	CN 仍为整个流域的单一值（#）。请将流域划分为子流域（“子流域边界”子页），以便按子流域计算 CN。	CN はまだ流域全体で 1 つの値です（#）。流域を小流域に分割すると（小流域境界サブタブ）、CN が小流域ごとに計算されます。
 Qp desain masih dihitung sebagai DAS utuh karena DAS belum dibagi sub-DAS.	The design Qp is still computed for the lumped catchment because it has not been divided into sub-basins.	由于流域尚未划分子流域，设计 Qp 仍按整体流域计算。	流域が小流域に分割されていないため、設計 Qp は流域全体で計算されています。
