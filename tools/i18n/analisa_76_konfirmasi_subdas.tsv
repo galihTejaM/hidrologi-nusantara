@@ -1,0 +1,6 @@
+Ganti # sub-DAS impor?	Replace # imported sub-basins?	替换 # 个导入子流域？	インポートした # 個のサブ流域を置き換えますか？
+Batas dibagi ulang dari DEM, jadi jumlah sub-DAS dan debit bisa berubah.	The boundaries are divided again from the DEM, so the number of sub-basins and the discharge may change.	边界将根据 DEM 重新划分，子流域数量和流量可能改变。	境界は DEM から再分割されるため、サブ流域の数と流量が変わることがあります。
+Semua sub-DAS diganti satu batas DAS dari DEM, jadi debit bisa berubah.	All sub-basins are replaced by one catchment boundary from the DEM, so the discharge may change.	所有子流域将被 DEM 生成的单一流域边界替换，流量可能改变。	すべてのサブ流域が DEM による 1 つの流域境界に置き換わるため、流量が変わることがあります。
+Tetap pakai sub-DAS impor	Keep the imported sub-basins	保留导入的子流域	インポートしたサブ流域を使い続ける
+Ya, ganti	Yes, replace	是，替换	はい、置き換える
+Sub-DAS impor tetap dipakai.	The imported sub-basins are kept.	继续使用导入的子流域。	インポートしたサブ流域を引き続き使用します。

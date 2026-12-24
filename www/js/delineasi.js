@@ -16,7 +16,7 @@ const $=id=>document.getElementById(id),g=(v,d=1)=>isFinite(v)?(typeof f==='func
 const TT='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
 const KY=110.574,KX=la=>111.320*Math.cos(la*Math.PI/180);
 const JAR=[10,20,40,60];
-const DL={lat:NaN,lon:NaN,src:'',jar:20,res:null,msg:'',busy:false,pick:false,grid:null,gkey:'',backup:null,demSave:false,amb:0.05};
+const DL={lat:NaN,lon:NaN,src:'',jar:20,res:null,msg:'',busy:false,pick:false,grid:null,gkey:'',backup:null,demSave:false,amb:0.05,tanya:''};
 window.HidroDelin=DL;
 
 // ---------- DEM global Terrarium ----------
@@ -181,8 +181,9 @@ function html(){const R=DL.res,adaDem=!!PG.dem,src=DL.src||(adaDem?'dem':'web'),
  if(R){h+=`<div class="k mt"><div><b>${g(R.A,2)} km²</b><span>luas DAS (D8)</span></div><div><b>${g(R.L,2)} km</b><span>panjang aliran terpanjang</span></div><div><b>${g(R.zo,0)}–${g(R.zmx,0)} m</b><span>elevasi outlet – tertinggi</span></div><div><b style="color:${bad?WS.salah[1]:ns?WS.periksa[1]:WS.ok[1]}">${bad?'TERPOTONG':ns?'PERIKSA':'BAIK'}</b><span>kualitas batas</span></div></div>
  ${pratinjau(R)}
  <div class="sc mt"><table><tr><th>Status</th><th style="text-align:left">Pemeriksaan</th><th style="text-align:left">Hasil</th></tr>${Q.map(b=>`<tr><td><b style="color:${WS[b.s][1]}">${WS[b.s][0]}</b></td><td style="text-align:left">${b.t}</td><td style="text-align:left;white-space:normal;min-width:200px">${b.v}</td></tr>`).join('')}</table></div>
- ${(PG.polys||[]).length>1&&!DL.backup?`<div class="w mt"><span>${impor().length?`Batas dan luas ${impor().length} sub-DAS impor akan diganti.`:`Batas ${PG.polys.length} sub-DAS saat ini akan diganti.`}</span> <span>Tidak perlu ditekan bila sub-DAS yang ada sudah benar.</span></div>`:''}
- <div class="mt" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button type="button" class="btn${impor().length&&!DL.backup?'':' pri'}" data-dl="bagi"${bad?' disabled':''}>Pakai dan bagi jadi sub-DAS</button><button type="button" class="btn" data-dl="pakai"${bad?' disabled':''}>Pakai tanpa dibagi</button><button type="button" class="btn" data-dl="kml">Unduh KML</button>${R.G.sumber==='web'?`<label class="ck" style="margin:0"><input type="checkbox" id="dlDem"${DL.demSave?' checked':''}> <span>Simpan juga DEM ini sebagai DEM pekerjaan</span></label>`:''}</div>
+ ${(PG.polys||[]).length>1&&!DL.backup&&!DL.tanya?`<div class="w mt"><span>${impor().length?`Batas dan luas ${impor().length} sub-DAS impor akan diganti.`:`Batas ${PG.polys.length} sub-DAS saat ini akan diganti.`}</span> <span>Tidak perlu ditekan bila sub-DAS yang ada sudah benar.</span></div>`:''}
+ ${DL.tanya&&impor().length?`<div class="w mt" id="dltanya" role="alert"><b>Ganti ${impor().length} sub-DAS impor?</b> <span>${DL.tanya==='bagi'?'Batas dibagi ulang dari DEM, jadi jumlah sub-DAS dan debit bisa berubah.':'Semua sub-DAS diganti satu batas DAS dari DEM, jadi debit bisa berubah.'}</span><div class="mt" style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="btn pri" data-dl="tetap">Tetap pakai sub-DAS impor</button><button type="button" class="btn" data-dl="ganti">Ya, ganti</button></div></div>`:''}
+ <div class="mt" style="display:${DL.tanya?'none':'flex'};flex-wrap:wrap;gap:8px;align-items:center"><button type="button" class="btn${impor().length&&!DL.backup?'':' pri'}" data-dl="bagi"${bad?' disabled':''}>Pakai dan bagi jadi sub-DAS</button><button type="button" class="btn" data-dl="pakai"${bad?' disabled':''}>Pakai tanpa dibagi</button><button type="button" class="btn" data-dl="kml">Unduh KML</button>${R.G.sumber==='web'?`<label class="ck" style="margin:0"><input type="checkbox" id="dlDem"${DL.demSave?' checked':''}> <span>Simpan juga DEM ini sebagai DEM pekerjaan</span></label>`:''}</div>
  ${DL.backup?'<div class="mt"><button type="button" class="btn sg" data-dl="balik">Kembalikan batas sebelumnya</button></div>':''}
  <div class="sm mt"><span>Outlet terpakai</span> <span class="notr">${R.outlet[1].toFixed(5)}, ${R.outlet[0].toFixed(5)}</span>. <span>Kemiringan rata-rata aliran terpanjang ${g(R.S,4)} m/m.</span> <span>Untuk menyunting batas, unduh KML, ubah di Google Earth atau QGIS, lalu impor lagi di 1.1 Impor data.</span></div>
  <details class="nrc"><summary>Rincian</summary><div><span>DEM:</span> ${R.G.sumber==='web'?`<span>Terrain Tiles (AWS Open Data, Terrarium), zoom ${R.G.zoom} (±${g(R.G.mpp,0)} m), dari SRTM 30 m untuk Indonesia; ketelitian tegak SRTM ±16 m (Rodríguez dkk., 2006), di hutan lebat elevasi mengikuti tajuk.</span>`:`<span>DEM pekerjaan</span> <span class="notr">${E(R.G.nama||'')}</span>.`} <span>Arah aliran D8 priority-flood (Barnes dkk., 2014), sama dengan GIUH.</span> <span>Outlet digeser ke alur utama terdekat (sel dengan aliran ≥ 50% aliran terbesar) dalam ±5 sel (maks. 500 m).</span> <span>Luas = jumlah luas sel; garis batas disederhanakan Douglas–Peucker 0,35 sel.</span> <span>IoU = luas irisan ÷ luas gabungan batas otomatis dan batas saat ini (1 = sama persis).</span></div></details>`}
@@ -193,7 +194,8 @@ function pasang(){const c=kartu31();if(!c)return;if(!isFinite(DL.lat)&&!isFinite
 function awal(){try{const N=(PG.rivers||[]).length?(typeof RIV!=='undefined'&&RIV)||rivNet():null;if(N&&N.path&&N.path[0]){DL.lon=N.path[0][0];DL.lat=N.path[0][1]}}catch(_){}}
 const say=m=>{DL.msg=m;const e=$('dlmsg');if(e)e.textContent=m};
 
-async function buat(){const lat=+DL.lat,lon=+DL.lon;if(!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>60||Math.abs(lon)>180){say('Isi lintang dan bujur outlet (derajat desimal).');return}
+// Tombol "Pakai" bertanya dulu (DL.tanya) bila sub-DAS impor akan hilang; batas hasil pembagian sebelumnya tidak ditanyakan
+async function buat(){DL.tanya='';const lat=+DL.lat,lon=+DL.lon;if(!isFinite(lat)||!isFinite(lon)||Math.abs(lat)>60||Math.abs(lon)>180){say('Isi lintang dan bujur outlet (derajat desimal).');return}
  const src=DL.src||(PG.dem?'dem':'web');DL.busy=true;DL.msg='';pasang();
  try{let G;if(src==='dem'){G=gridDem();if(!G)throw new Error('DEM pekerjaan belum ada.')}else{const key=[lat.toFixed(5),lon.toFixed(5),DL.jar].join('|');G=DL.gkey===key&&DL.grid?DL.grid:await gridWeb(lat,lon,+DL.jar,say);DL.grid=G;DL.gkey=key}
   say('Menghitung arah aliran…');await new Promise(r=>setTimeout(r,20));
@@ -243,7 +245,9 @@ document.addEventListener('change',e=>{const t=e.target;if(!t||!t.id)return;
  if(t.id==='dlSrc'){DL.src=t.value;pasang();return}if(t.id==='dlAmb'){DL.amb=+t.value||0.05;return}if(t.id==='dlJar'){DL.jar=+t.value;return}if(t.id==='dlDem'){DL.demSave=t.checked}});
 document.addEventListener('input',e=>{const t=e.target;if(t&&(t.id==='dlLat'||t.id==='dlLon'))DL[t.id==='dlLat'?'lat':'lon']=t.value===''?NaN:+t.value});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dl]');if(!b)return;const k=b.dataset.dl;
- if(k==='buat')buat();else if(k==='pakai')pakai();else if(k==='bagi')bagi();else if(k==='balik')balik();else if(k==='kml')unduh();
+ if(k==='buat')buat();else if((k==='pakai'||k==='bagi')&&impor().length&&!DL.backup){DL.tanya=k;pasang();setTimeout(()=>{const t=$('dltanya');if(t){t.querySelector('button').focus({preventScroll:true});t.scrollIntoView({block:'center'})}},300)}
+ else if(k==='tetap'){DL.tanya='';DL.msg='Sub-DAS impor tetap dipakai.';pasang()}else if(k==='ganti'){const t=DL.tanya;DL.tanya='';if(t==='bagi')bagi();else pakai()}
+ else if(k==='pakai')pakai();else if(k==='bagi')bagi();else if(k==='balik')balik();else if(k==='kml')unduh();
  else if(k==='sungai'){DL.lat=NaN;DL.lon=NaN;awal();DL.msg=isFinite(DL.lat)?'Outlet diambil dari ujung hilir sungai utama.':'Jaringan sungai belum dapat dibaca.';pasang()}
  else if(k==='peta'){DL.pick=!DL.pick;pasang();if(DL.pick){const m=$('lfmap'),n=$('lfnote');if(n)n.textContent='Ketuk lokasi outlet di peta ini.';if(m)m.scrollIntoView({block:'center',behavior:'smooth'})}}});
 let TJ=0;const nanti=()=>{clearTimeout(TJ);TJ=setTimeout(()=>{try{if(!$('delbox'))pasang()}catch(er){console.warn('delineasi',er)}},80)};
