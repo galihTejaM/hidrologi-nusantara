@@ -15,6 +15,8 @@
 'Kemajuan pembuatan Excel':['Excel creation progress','Excel 生成进度','Excel 作成の進み具合'],
 'Ikon proses, tahap, dan persentase tampil selama Excel dibuat.':['A process icon, stage, and percentage show while the Excel file is built.','生成 Excel 时显示进度图标、阶段和百分比。','Excel の作成中に、処理アイコン、段階、割合を表示します。'],
 'PMP, ARF, IDF, dan Rasional di Excel':['PMP, ARF, IDF, and Rational method in Excel','Excel 新增 PMP、ARF、IDF 和推理公式法','Excel に PMP、ARF、IDF、合理式を追加'],
+'Nama sub-DAS mengikuti data impor':['Sub-basin names follow the imported data','子流域名称跟随导入数据','サブ流域名をインポートデータに合わせる'],
+'SD-1, SD-2 bisa diganti nama dari KML menurut letaknya, tanpa mengubah batas dan debit (tab 3).':['SD-1, SD-2 can take names from a KML by location, without changing boundaries or discharge (tab 3).','SD-1、SD-2 可按位置采用 KML 中的名称，边界和流量不变（第 3 页）。','SD-1、SD-2 を位置に基づいて KML の名称に変更でき、境界と流量は変わりません（タブ 3）。'],
 'Bobot hujan wilayah, uji homogenitas, PMP Hershfield, ARF tiap kala ulang, kurva IDF, dan debit Rasional kini berupa rumus.':['Areal rainfall weights, homogeneity tests, Hershfield PMP, ARF for each return period, IDF curves, and Rational discharge are now formulas.','面雨量权重、均一性检验、Hershfield PMP、各重现期 ARF、IDF 曲线和推理公式流量现均为公式。','流域平均雨量の重み、均質性検定、Hershfield の PMP、再現期間別 ARF、IDF 曲線、合理式の流量が数式になりました。'],
 'Excel memuat semua kala ulang':['Excel now covers all return periods','Excel 包含所有重现期','Excel に全再現期間を収録'],
 'Hidrograf tiap sub-DAS, penelusuran Muskingum, dan debit semua kala ulang sampai PMF kini berupa rumus.':['Sub-basin hydrographs, Muskingum routing, and discharges for all return periods up to the PMF are now formulas.','各子流域过程线、马斯京根演算以及直至 PMF 的所有重现期流量现均为公式。','各小流域のハイドログラフ、マスキンガム追跡、PMF までの全再現期間の流量が数式になりました。'],
