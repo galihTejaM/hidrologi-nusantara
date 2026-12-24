@@ -32,7 +32,7 @@ window.HidroFitur={
   {n:'7',tab:8,t:'Kalibrasi & validasi',items:['Kalibrasi HSS dengan debit atau TMA teramati (NSE, RSR, PBIAS)','Frekuensi debit tercatat','Saran HSS menurut kecocokan dengan data']},
   {n:'8',tab:9,t:'Penelusuran waduk',items:['Penelusuran banjir waduk, banjir desain SNI 3432, dan tinggi jagaan','Keruntuhan bendungan: debit bobol dan penelusuran ke hilir']},
   {n:'9',tab:10,t:'Debit andalan',items:['ET0 Penman-Monteith FAO-56, Hargreaves, atau isian sendiri','Debit bulanan F.J. Mock atau NRECA','Debit andalan Q50, Q70, Q80, Q90 per bulan','Perkiraan debit musim dari prediksi musim BMKG']},
-  {n:'10',tab:7,t:'Plotting peta',items:['Peta DAS siap cetak (A4/A3, judul, skala)','Peta dasar satelit, relief, atau jalan']},
+  {n:'10',tab:7,t:'Plotting peta',items:['Peta DAS siap cetak (A4/A3, judul, skala)','Peta dasar satelit, relief, atau jalan','Animasi genangan 2D keruntuhan bendungan']},
   {n:'11',tab:3,t:'Export & laporan',items:['Naskah artikel Word dan PDF','Laporan perhitungan lengkap (PDF)','Excel hasil dan Excel analisa dengan rumus aktif','Isian HEC-HMS','Daftar cek analisa dengan lokasi dan langkah tiap butir']},
   {n:'12',tab:5,t:'Readme',items:['Penjelasan rumus, padanan HEC-HMS, dan referensi','Uji acuan perhitungan (benchmark)']},
   {n:'',tab:-1,t:'Aplikasi',items:['Akun, ingat saya, sidik jari, kunci otomatis saat ditinggal','Simpan otomatis di HP dan cloud, bisa dipakai luring','Pekerjaan bersama 2–4 orang, diskusi, dan Ruang publikasi','Ekspor dan impor pekerjaan (.hidro)','Tema cerah/gelap, kontras tinggi, ukuran huruf, 4 bahasa','Prakiraan cuaca BMKG di beranda dan pembaruan aplikasi']}],
@@ -41,8 +41,10 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-24p',items:[
+ baru:[{id:'2026-12-24q',items:[
    {i:'star',t:'Isi ARF khusus untuk PMP',p:'Pilih Isi manual per kala ulang di kartu ARF (tab 4), lalu isi kotak di baris PMP.'}]},
+  {id:'2026-12-24p',items:[
+   {i:'map',t:'Animasi genangan 2D keruntuhan bendungan',p:'Isi elevasi dan volume bendungan, lalu lihat air mengalir ke hilir beserta arah arus, waktu tiba, dan tingkat bahayanya (tab 10).'}]},
   {id:'2026-12-24o',items:[
    {i:'star',t:'Skenario hujan ekstrem 24, 48, dan 72 jam',p:'Kartu 5.5 menampilkan hidrograf dan tabel hujan 24, 48, dan 72 jam untuk semua kala ulang; ikut masuk jurnal, laporan, dan Excel.'}]},
   {id:'2026-12-24n',items:[

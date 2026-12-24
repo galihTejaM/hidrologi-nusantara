@@ -14,11 +14,12 @@ async function token(isi = {}) {
   const p = b64(JSON.stringify({ aud: PROJ, iss: "https://securetoken.google.com/" + PROJ, sub: "u1", iat: now, exp: now + 3600, email_verified: true, ...isi }));
   return `${h}.${p}.${b64(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", kunci.privateKey, new TextEncoder().encode(h + "." + p)))}`;
 }
-let nasa = "ok", minta = [], blokir = 404;
+let nasa = "ok", minta = [], aws = [], awsRusak = false, blokir = 404;
 globalThis.fetch = async (url, o = {}) => {
   url = new URL(String(url));
   if (url.hostname === "www.googleapis.com") return Response.json({ keys: [jwk] });
   if (url.hostname === "firestore.googleapis.com") return new Response("{}", { status: blokir });
+  if (/amazonaws\.com$/.test(url.hostname)) { aws.push([url.href, o.headers.Range, !!o.headers.Authorization]); return /S11_00_E100/.test(url.href) ? new Response("x", { status: 404 }) : awsRusak ? new Response("x", { status: 500 }) : new Response(new Uint8Array([1, 2, 3]), { status: 206 }); }
   if (url.hostname !== "api.giovanni.earthdata.nasa.gov") throw new Error("alamat tak dikenal " + url);
   minta.push({ data: url.searchParams.get("data"), loc: url.searchParams.get("location"), time: url.searchParams.get("time"), auth: o.headers.Authorization });
   if (nasa !== "ok") return new Response(nasa === "teks" ? "<html>masuk</html>" : "x", { status: nasa === "teks" ? 200 : 401 });
@@ -60,5 +61,20 @@ r = await kirim({ ...env(), EARTHDATA_TOKEN: "" }, isi, tok); cek("token NASA be
 cek("alamat lain 404, OPTIONS diizinkan", (await kirim(env(), isi, tok, "/lain")).s === 404 && (await kirim(env(), null, "", "/hujan", "OPTIONS")).h.get("Access-Control-Allow-Origin") === "*");
 const a = Date.UTC(2020, 0, 1); cek("urai: waktu di tengah selang (15 menit) masuk ke selang yang benar", urai("undef=-1\n2020-01-01 00:15:00,1\n2020-01-01 00:45:00,2", a, 3).join() === "1,2,", urai("2020-01-01 00:15:00,1", a, 3));
 cek("baca: koordinat dibulatkan 4 angka", baca({ ...isi, titik: [[-3.123456, 126.7]] }).titik[0][0] === -3.1235);
+{ // rute /medan: potongan elevasi GLO-30 dan tutupan lahan WorldCover untuk genangan 2D
+  const m = (q, e = env(), t = tok) => kirim(e, null, t, "/medan?" + q, "GET"), U = "ubin=S04E126&a=100&n=50"; aws.length = 0;
+  let r = await m(U);
+  cek("medan: potongan byte ubin GLO-30 yang diminta, token pengguna tidak ikut ke AWS", r.s === 200 && r.d.length === 3 && aws[0][0].endsWith("/Copernicus_DSM_COG_10_S04_00_E126_00_DEM/Copernicus_DSM_COG_10_S04_00_E126_00_DEM.tif") && aws[0][1] === "bytes=100-149" && !aws[0][2] && r.h.get("Access-Control-Allow-Origin") === "*", [r, aws]);
+  r = await m("ubin=S06E126&a=0&n=9&isi=lahan"); cek("medan: ubin tutupan lahan WorldCover 2021", r.s === 200 && aws[1][0].endsWith("/v200/2021/map/ESA_WorldCover_10m_2021_v200_S06E126_Map.tif"), aws[1]);
+  cek("medan: ubin yang tidak ada = laut (204)", (await m("ubin=S11E100&a=0&n=9")).s === 204);
+  const n0 = aws.length, S = {};
+  for (const q of ["ubin=S13E126&a=0&n=9", "ubin=N08E126&a=0&n=9", "ubin=S04E150&a=0&n=9", "ubin=S04E126/../x&a=0&n=9", "ubin=S04E126&a=-1&n=9", "ubin=S04E126&a=0&n=0", "ubin=S04E126&a=0&n=9999999", "ubin=S04E126&a=0", "ubin=S04E126&a=0&n=9&isi=lahan", "ubin=S00E110&a=0&n=9"]) S[q] = (await m(q)).s;
+  cek("medan: di luar Indonesia, alamat lain, potongan terlalu besar, dan isian salah ditolak 400", Object.values(S).every((x) => x === 400), S);
+  const tanpa = await m(U, env(), ""); blokir = 200; const bl = await m(U); blokir = 404;
+  cek("medan: tanpa login 401, akun terblokir 403, AWS tidak dihubungi", tanpa.s === 401 && bl.s === 403 && aws.length === n0, [tanpa.s, bl.s, aws.length - n0]);
+  const e = { ...env(), KUOTA_MEDAN: "2" }, h = [await m(U, e), await m(U, e), await m(U, e)].map((x) => x.s);
+  cek("medan: kuota sendiri, tidak mengurangi kuota hujan", h.join() === "200,200,429" && (await kirim(e, isi, tok)).s === 200, h);
+  awsRusak = true; r = await m(U); awsRusak = false; cek("medan: AWS gagal = 502 tanpa rincian", r.s === 502 && !/AWS|500/.test(r.d), r);
+}
 console.log(`\n${lulus} lulus, ${gagal} gagal`);
 process.exit(gagal ? 1 : 0);

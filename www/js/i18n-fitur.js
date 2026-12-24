@@ -156,6 +156,7 @@
 'Kalibrasi & validasi':['Calibration & validation','率定与验证','キャリブレーションと検証'],
 'Penelusuran waduk':['Reservoir routing','水库调洪演算','貯水池洪水追跡'],
 'Debit andalan':['Dependable flow','可靠流量','渇水流量（信頼流量）'],
+'Animasi genangan 2D keruntuhan bendungan':['2D dam-break flood animation','溃坝二维淹没动画','ダム決壊の2次元氾濫アニメーション'],
 'Plotting peta':['Map plotting','地图绘制','地図作成'],
 'Export & laporan':['Export & reports','导出与报告','エクスポートとレポート'],
 'Readme':['Readme','说明','説明'],

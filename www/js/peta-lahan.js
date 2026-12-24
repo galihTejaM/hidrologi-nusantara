@@ -6,6 +6,7 @@ const WMS='https://titiler.terrascope.be/wms?service=WMS&version=1.3.0&request=G
 // kode kelas -> [warna resmi di layanan, warna di aplikasi]
 const KELAS={10:['006400','#5ea05c'],20:['ffbb22','#b9b85a'],30:['ffff4c','#e6e596'],40:['f096ff','#ecaa60'],50:['fa0000','#d65448'],60:['b4b4b4','#cbaa82'],70:['f0f0f0','#eef2f5'],80:['0064c8','#4a92d6'],90:['0096a0','#78c8b4'],95:['00cf75','#2e8b74'],100:['fae6a0','#d9cfa0']};
 const kode=nama=>+(/\(WorldCover (\d+)\)$/.exec(nama||'')||[])[1]||0,warna=nama=>(KELAS[kode(nama)]||[])[1];
+const DARI=new Map(Object.entries(KELAS).map(([k,q])=>[parseInt(q[0],16),+k])),kelasWarna=w=>DARI.get(w)||0;// warna layanan (0xRRGGBB) -> kode kelas
 const HASIL=new Map(),JALAN=new Map(),kunci=(L,W)=>L.uid+'|'+[...W.values()].join();
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 // indeks kelas tiap piksel w×h dari raster dasar R; bila P (piksel layanan 10 m) ada, dipakai kelas rincinya selama kelas itu ada di legenda
@@ -29,5 +30,5 @@ function siap(){const L=PG.lc;if(!layak(L)||PG.hide.lc)return Promise.resolve();
 // salinan SVG untuk unduhan: alamat pendek diganti isi gambarnya
 const isiData=svg=>svg.querySelectorAll('image[data-lahan]').forEach(e=>{const r=HASIL.get(e.dataset.lahan);if(r)e.setAttribute('href',r.data)});
 const relief=()=>{const L=PG.lc,r=layak(L)&&!PG.hide.lc&&ambil(L,cnWarna('lc'));return!!(r&&r.relief)};
-window.HidroPetaLahan={warna,kunci,layak,ambil,siap,relief,isiData};
+window.HidroPetaLahan={WMS,kelasWarna,warna,kunci,layak,ambil,siap,relief,isiData};
 })();
