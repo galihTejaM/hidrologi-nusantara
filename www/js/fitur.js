@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-24n',items:[
+ baru:[{id:'2026-12-24o',items:[
+   {i:'star',t:'Isi ARF khusus untuk PMP',p:'Pilih Isi manual per kala ulang di kartu ARF (tab 4), lalu isi kotak di baris PMP.'}]},
+  {id:'2026-12-24n',items:[
    {i:'star',t:'Koma untuk desimal, titik untuk ribuan',p:'Ketik 0,95 atau 1.250,5 di kotak isian mana pun; angka yang sudah tersimpan tidak berubah.'}]},
   {id:'2026-12-24m',items:[
    {i:'star',t:'Mengisi angka tanpa layar melompat',p:'Kotak yang diketuk tetap di tempatnya dan langsung bisa diisi, misalnya ARF per kala ulang dan Parameter DAS.'}]},

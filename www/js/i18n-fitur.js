@@ -19,6 +19,8 @@
 'Diukur antara 10% dan 85% panjang alur, dan tidak lagi berubah karena urutan impor (tab 3).':['Measured between 10% and 85% of the flow path length, and no longer changed by import order (tab 3).','在流程长度的 10% 与 85% 之间量测，不再随导入顺序变化（第 3 页）。','流路長の 10% と 85% の間で測定し、読み込み順序によって変わらなくなりました（タブ 3）。'],
 'AI menjelaskan rumus Excel':['AI explains Excel formulas','AI 讲解 Excel 公式','AI が Excel の数式を解説'],
 'Pilih sel di kartu Excel berumus, ketuk Jelaskan dengan AI, lalu Terapkan AI ke Excel; rumus dan angkanya tidak berubah (tab 11).':['Choose a cell in the Excel card, tap Explain with AI, then Apply AI to Excel; the formula and its numbers do not change (tab 11).','在 Excel 卡片中选择单元格，点按“用 AI 讲解”，再点按“将 AI 应用到 Excel”；公式和数值不变（第 11 页）。','Excel のカードでセルを選び、「AI で解説」、続いて「AI を Excel に適用」をタップします。数式と数値は変わりません（タブ 11）。'],
+'Isi ARF khusus untuk PMP':["Enter a separate ARF for the PMP", "可为 PMP 单独输入 ARF", "PMP 専用の ARF を入力"],
+'Pilih Isi manual per kala ulang di kartu ARF (tab 4), lalu isi kotak di baris PMP.':["Choose manual entry per return period in the ARF card (tab 4), then fill the box in the PMP row.", "在 ARF 卡片（标签 4）中选择按重现期手动输入，然后填写 PMP 行的输入框。", "ARF カード（タブ 4）で再現期間別の手入力を選び、PMP の行に入力します。"],
 'Koma untuk desimal, titik untuk ribuan':["Decimal and thousands marks follow your language", "小数点和千位分隔符随语言显示", "小数点と桁区切りが言語に合わせて表示"],
 'Ketik 0,95 atau 1.250,5 di kotak isian mana pun; angka yang sudah tersimpan tidak berubah.':["Type 0.95 or 1,250.5 in any number box; saved numbers stay the same.", "在任何数字框中输入 0.95 或 1,250.5；已保存的数字不变。", "どの数値欄にも 0.95 や 1,250.5 と入力できます。保存済みの数値は変わりません。"],
 'Angka tidak terbaca. Contoh penulisan: {a}':["Number not readable. Example: {a}", "无法识别该数字。示例：{a}", "数値を読み取れません。例：{a}"],
