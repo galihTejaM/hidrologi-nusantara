@@ -4,6 +4,8 @@
 (function(akar){'use strict';
 // n Manning per kelas, di dalam rentang Chow (1959) dan tabel tutupan lahan HEC-RAS 2D
 const MANNING={10:.10,20:.07,30:.04,40:.04,50:.08,60:.03,70:.03,80:.03,90:.07,95:.10,100:.04,0:.04};
+// urutan kelas lahan di susunan G.lh (bagian luas tiap sel per kelas) dan di tabel; 100 mewakili lumut dan salju
+const LAHAN=[50,40,60,10,95,20,30,90,80,100],KE=new Int8Array(256).fill(-1);LAHAN.forEach((k,i)=>{KE[k]=i});KE[70]=9;
 // panjang satu derajat bujur dan lintang (m) pada elipsoid WGS84
 function derajat(lat){const e2=.00669438,a=6378137,r=Math.PI/180,s=1-e2*Math.sin(lat*r)**2;return{x:r*a*Math.cos(lat*r)/Math.sqrt(s),y:r*a*(1-e2)/s**1.5}}
 // ---------- isi celah: nilai diketahui (K = 1) tetap, sisanya diinterpolasi halus (piramida, lalu persamaan Laplace) ----------
@@ -53,12 +55,12 @@ function panjang(J,nx,dx,dy){const X=J.map(i=>i%nx),Y=J.map(i=>(i/nx)|0),h=A=>A.
 // o = {z (nx×ny, 1″), L (3nx×3ny kelas lahan), nx, ny, k (berapa sel 1″ per sel hitungan), bb [barat, selatan, timur, utara], koreksi, titik [lon, lat]}
 function susun(o,lapor=()=>{}){const {nx,ny,k}=o,g=derajat((o.bb[1]+o.bb[3])/2),bx=(o.bb[2]-o.bb[0])/nx*g.x,by=(o.bb[3]-o.bb[1])/ny*g.y,laut=cariLaut(o.z,nx,ny,bx*by);lapor(.3);
  const T=o.koreksi?tajuk(o.z,o.L,laut,nx,ny):{z:o.z,tinggi:0,rata:0};lapor(.8);
- const mx=nx/k|0,my=ny/k|0,N=mx*my,z=new Float32Array(N),n=new Float32Array(N),air=new Uint8Array(N),tani=new Float32Array(N),bangun=new Float32Array(N),W=3*nx,q=1/(k*k);
+ const mx=nx/k|0,my=ny/k|0,N=mx*my,z=new Float32Array(N),n=new Float32Array(N),air=new Uint8Array(N),tani=new Float32Array(N),bangun=new Float32Array(N),J=LAHAN.length,lh=new Uint16Array(N*J),W=3*nx,q=1/(k*k);
  for(let r=0;r<my;r++)for(let c=0;c<mx;c++){const i=r*mx+c;let s=0,l=0;for(let y=0;y<k;y++)for(let x=0;x<k;x++){const j=(r*k+y)*nx+c*k+x;s+=T.z[j];l+=laut[j]}z[i]=s*q;air[i]=l*q>.5?1:0;
-  let m=0,t=0,b=0;for(let y=0;y<3*k;y++)for(let x=0;x<3*k;x++){const v=o.L[(r*3*k+y)*W+c*3*k+x];m+=MANNING[v]||.04;if(v===40)t++;else if(v===50)b++}n[i]=m*q/9;tani[i]=t*q/9;bangun[i]=b*q/9}
+  let m=0,t=0,b=0;for(let y=0;y<3*k;y++)for(let x=0;x<3*k;x++){const v=o.L[(r*3*k+y)*W+c*3*k+x];m+=MANNING[v]||.04;if(KE[v]>=0)lh[i*J+KE[v]]++;if(v===40)t++;else if(v===50)b++}n[i]=m*q/9;tani[i]=t*q/9;bangun[i]=b*q/9}
  // lingkar tepi = air keluar bebas (dianggap laut oleh mesin), jadi genangan tidak tertahan dinding kisi
  const lepas=Uint8Array.from(air);for(let r=0;r<my;r++)for(let c=0;c<mx;c++)if(!r||!c||r===my-1||c===mx-1)lepas[r*mx+c]=1;
- const G={nx:mx,ny:my,dx:bx*k,dy:by*k,bb:o.bb,z,n,laut:lepas,air,tani,bangun,tajuk:T.tinggi,tajukRata:T.rata};
+ const G={nx:mx,ny:my,dx:bx*k,dy:by*k,bb:o.bb,z,n,laut:lepas,air,tani,bangun,lh,tajuk:T.tinggi,tajukRata:T.rata};
  // letak bendungan digeser ke sel terendah dalam ±200 m; sumber = sel itu dan tetangganya yang < 6 m lebih tinggi
  const C=Math.floor((o.titik[0]-o.bb[0])/(o.bb[2]-o.bb[0])*mx),R=Math.floor((o.bb[3]-o.titik[1])/(o.bb[3]-o.bb[1])*my),w=Math.max(1,Math.round(200/Math.min(G.dx,G.dy)));let b=-1;
  for(let r=Math.max(1,R-w);r<=Math.min(my-2,R+w);r++)for(let c=Math.max(1,C-w);c<=Math.min(mx-2,C+w);c++){const i=r*mx+c;if(!lepas[i]&&(b<0||z[i]<z[b]))b=i}
@@ -70,5 +72,5 @@ function titik(G){const L=G.jarak[G.jarak.length-1]/1000,s=[.5,1,2,5,10,20,50].f
 // ---------- kelas bahaya H1–H6 dari kedalaman D (m), kecepatan V (m/s), dan D·V maksimum ----------
 // Ball dkk. (ed.), Australian Rainfall and Runoff (2019), Buku 6 Bab 7, Tabel 6.7.3 dan 6.7.4
 function bahaya(D,V,DV){return DV<=.3&&D<=.3&&V<=2?1:DV<=.6&&D<=.5&&V<=2?2:DV<=.6&&D<=1.2&&V<=2?3:DV<=1&&D<=2&&V<=2?4:DV<=4&&D<=4&&V<=4?5:6}
-const API={MANNING,derajat,isiCelah,cariLaut,tajuk,jalur,panjang,susun,titik,bahaya};if(typeof module!=='undefined'&&module.exports)module.exports=API;else akar.HidroMedan=API;
+const API={MANNING,LAHAN,KE,derajat,isiCelah,cariLaut,tajuk,jalur,panjang,susun,titik,bahaya};if(typeof module!=='undefined'&&module.exports)module.exports=API;else akar.HidroMedan=API;
 })(typeof self!=='undefined'?self:this);
