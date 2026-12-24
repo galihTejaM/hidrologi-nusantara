@@ -44,6 +44,19 @@ const hujanTampil=()=>tema()==='hujan'||['gpm','pts','thi','iso'].some(k=>!PG.hi
 // keterangan gambar peta di laporan
 const takarir=biasa=>tema()==='hujan'?biasa:TEMA[tema()].j+' DAS';
 
+// Peta tiap tema digambar bergantian untuk laporan. gambar(tema) dipanggil sesudah #plsvg memuat tema itu; nilai baliknya = tema tanpa data.
+// Tema yang sedang dipakai mengikuti lapisan (selama lapisan utamanya menyala) dan judul pilihan pengguna, tema lain memakai lapisan bawaan. Pilihan pengguna dikembalikan.
+async function semua(gambar){const P=PG.pl,awal=tema(),s={tema:P.tema,title:P.title,sub:P.sub,hide:{...PG.hide}},tanpa=[],balik=()=>{P.tema=s.tema;P.title=s.title;P.sub=s.sub;Object.keys(PG.hide).forEach(k=>delete PG.hide[k]);Object.assign(PG.hide,s.hide)};
+ try{for(const k of Object.keys(TEMA)){if(!ada(k)){tanpa.push(TEMA[k].t);continue}
+   balik();if(k!==awal){pilih(k);P.title=plTr(TEMA[k].j)+' '+P.das;P.sub=''}
+   else if(PG.hide[k]&&k!=='hujan')LAPIS.forEach(q=>{PG.hide[q]=!TEMA[k].nyala.includes(q)}); // lapisan utamanya dimatikan: gambar harus tetap sesuai judulnya
+   pgRender();await gambar(k)}}
+ finally{balik();pgRender()}
+ return tanpa}
+// satu kalimat angka peta untuk laporan
+function ringkas(k){if(!ada(k))return '';if(k==='dem'){const s=PG.dem.st;return s?`Elevasi di dalam DAS berkisar ${f(s.mn,0)} sampai ${f(s.mx,0)} m dengan rata-rata ${f(s.mean,0)} m.`:`Elevasi berkisar ${f(PG.dem.zmn,0)} sampai ${f(PG.dem.zmx,0)} m.`}
+ if(k!=='soil'&&k!=='lc')return '';const a=kelas(k).filter(q=>q.a>0&&isFinite(q.p)).slice(0,3);return a.length?`${k==='soil'?'Kelompok tanah':'Tutupan lahan'} terluas adalah ${a.map(q=>`${q.n} ${f(q.a,1)} km² (${f(q.p,1)}%)`).join(', ')}.`:''}
+
 // ---------- isian ----------
 // empat tombol di atas peta; select #pltema disembunyikan dan tetap menjadi isian yang disimpan bersama pekerjaan
 const opsi=()=>`<div class="plth" role="group" aria-label="Tema peta">${Object.entries(TEMA).map(([k,q])=>`<button type="button" class="btn sg" data-pltema="${k}" aria-pressed="${tema()===k}"><span>${q.t}</span>${ada(k)?'':'<small>belum ada data</small>'}</button>`).join('')}</div><select id="pltema" hidden aria-label="Tema peta">${Object.entries(TEMA).map(([k,q])=>`<option value="${k}"${tema()===k?' selected':''}>${q.t}</option>`).join('')}</select>`;
@@ -59,4 +72,4 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  s.value=b.dataset.pltema;s.dispatchEvent(new Event('change',{bubbles:true}));const n=document.querySelector(`[data-pltema="${s.value}"]`);if(n)n.focus({preventScroll:true})});
 document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.plop)atur(e.target)});
 document.addEventListener('change',e=>{const el=e.target;if(el.id==='pltema'){pilih(el.value);pgRender()}else if(el.dataset&&el.dataset.plop){atur(el);selesai(el.dataset.plop)}});
-return{tema,siap,kelas,kelompok,nama:()=>TEMA[tema()].t,awalan:()=>TEMA[tema()].j,berkas:()=>TEMA[tema()].b,op:nilai,atr,bungkus,subjudul,legenda,data,sumber,hujanTampil,takarir,opsi,kurang,geser,segarkan}})();
+return{tema,semua,ringkas,keterangan:(k,biasa)=>k==='hujan'?biasa:TEMA[k].j+' DAS',siap,kelas,kelompok,nama:()=>TEMA[tema()].t,awalan:()=>TEMA[tema()].j,berkas:()=>TEMA[tema()].b,op:nilai,atr,bungkus,subjudul,legenda,data,sumber,hujanTampil,takarir,opsi,kurang,geser,segarkan}})();

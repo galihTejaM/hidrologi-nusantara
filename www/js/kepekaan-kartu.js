@@ -1,6 +1,6 @@
 // ===== Kartu Kepekaan hidrograf (tab 6) =====
 // Tampilan untuk mesin kepekaan.js. Hanya membaca hasil tab 5 (LAST); isian dan hasil tab 5 tidak diubah.
-// Dihitung saat kartu dibuka, sekali untuk tiap hasil tab 5, agar pembukaan pekerjaan tidak melambat. Kelas norc: tidak masuk laporan Word/PDF.
+// Dihitung saat kartu dibuka, sekali untuk tiap hasil tab 5, agar pembukaan pekerjaan tidak melambat. Kelas norc: tidak masuk laporan, kecuali saat laporan disusun (kartu.lapor).
 (function(){
 'use strict';
 const $=id=>document.getElementById(id),g=(v,d=1)=>isFinite(v)?f(v,d):'-',hasilTab5=()=>typeof LAST!=='undefined'?LAST:null;
@@ -26,8 +26,8 @@ function hasil(L,k){const H=L&&HidroKepekaan.hitung(L,k);if(!H)return '<div clas
  ${rinci(`<b>Cara:</b> CN dan lag (waktu respons HSS) diubah terpisah; hujan, pola hujan, dan aliran dasar tetap. ${L.isPMF&&!($('iPa')&&$('iPa').value==='2')?'Untuk PMF, CN AMC II diubah dulu lalu dijadikan AMC III.':''}`,'<b>Volume:</b> limpasan langsung tanpa aliran dasar; lag tidak mengubah volume.','<b>Catatan:</b> ±10% dan ±20% adalah rentang uji, bukan batas kesalahan; kesalahan sebenarnya perlu data debit banjir (tab 7).')}`}
 // HSS mengikuti kartu Hidrograf banjir; lihat pilihan-hss.js
 function isianHss(){const e=$('kphf'),h=HidroHss.kabar('kp','Metode HSS')+'<div class="g">'+HidroHss.fld('kp','kphss','Metode HSS')+'</div>';if(e&&e.__h!==h){e.__h=h;e.innerHTML=h}}
-let digambar=null;// {L,k} yang sedang tampil
-const tampak=()=>{const b=$('kpbox'),p=b&&b.closest('section');return !!(p&&!p.classList.contains('hid')&&!b.closest('.min,details:not([open])'))};
+let digambar=null,lapor=false;// {L,k} yang sedang tampil; lapor = laporan sedang disusun
+const tampak=()=>{if(lapor)return true;const b=$('kpbox'),p=b&&b.closest('section');return !!(p&&!p.classList.contains('hid')&&!b.closest('.min,details:not([open])'))};
 function segarkan(){const b=$('kpbox'),e=$('kpres');if(!b||!e)return;isianHss();const L=hasilTab5(),k=HidroHss.ikut.kp.nilai();if(digambar&&digambar.L===L&&digambar.k===k)return;
  // kartu tertutup: hasil lama dibuang agar angka usang tidak tampil di kepala kartu; dihitung lagi saat dibuka
  if(!tampak()){if(digambar){digambar=null;e.innerHTML=''}return}
@@ -38,6 +38,7 @@ let tm=0;const nanti=()=>{if(!tm)tm=setTimeout(()=>{tm=0;segarkan()},120)};// ti
  ($('kpisi')||$('p11')||p2).appendChild(c);
  c.addEventListener('input',e=>e.stopPropagation());// pilihan di kartu ini tidak perlu menghitung ulang tab 5
  c.addEventListener('change',e=>{if(e.target.id==='kphss'){HidroHss.isi('kp',e.target.value);nanti()}});
+ c.lapor=ya=>{lapor=ya;c.classList.toggle('norc',!ya);segarkan()};
  new MutationObserver(nanti).observe(o,{childList:true});
  [c.closest('section'),$('kppbox')].forEach(x=>x&&new MutationObserver(nanti).observe(x,{attributes:true,attributeFilter:['class']}));
  {const d=$('kplip');if(d)d.addEventListener('toggle',nanti)}isianHss();nanti()})();

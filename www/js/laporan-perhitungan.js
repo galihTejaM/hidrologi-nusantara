@@ -13,7 +13,7 @@ async function rcPre(IR,CX){const das=(PG.pl&&PG.pl.das)||'DAS',A=+(($('#iA')||{
  IR.push({t:'h2c',n:'1.3',x:'Batasan masalah',id:CX.sid()});
  IR.push({t:'p',x:'Supaya hasilnya dibaca dengan tepat, kegiatan ini dibatasi pada hal-hal berikut:'});
  IR.push(...[`Lokasi tinjauan adalah ${das} dengan luas ${isFinite(A)?f(A,2):'-'} km² sampai titik tinjau (outlet).`,
-  `Data hujan utama adalah hujan harian GPM IMERG Final Run versi 06 tahun ${YR[0]}–${YR[1]} pada ${GPMALL.length} titik grid 0,1° × 0,1°${nst?`, dengan ${nst} stasiun hujan sebagai pembanding`:''}. Mutu hasil sangat bergantung pada mutu data ini.`,
+  `Data hujan utama adalah hujan harian GPM IMERG Final Run [versi produk: data perlu dilengkapi] tahun ${YR[0]}–${YR[1]} pada ${GPMALL.length} titik grid 0,1° × 0,1°${nst?`, dengan ${nst} stasiun hujan sebagai pembanding`:''}. Mutu hasil sangat bergantung pada mutu data ini.`,
   'Hujan rencana dihitung dari seri hujan harian maksimum tahunan. Sebaran yang diuji adalah Gumbel, Log Pearson III, Log Normal, dan GEV. Kala ulang yang dihitung 1,01 sampai 1.000 tahun, ditambah PMP cara Hershfield. Hasil kala ulang besar merupakan perkiraan di luar rentang data, sehingga ketidakpastiannya besar.',
   `Hujan harian dibagi menjadi hujan per jam dengan pola ${hyN[L&&L.hy]||rcHyNm()||'yang dipilih'}${L&&!['tani','scs1','scs1a','scs2','scs3'].includes(L.hy)?` selama ${L.Td} jam`:''}. Kehilangan air dihitung dengan metode SCS-CN.`,
   'Aliran banjir dihitung dengan hidrograf satuan sintetis (SCS, Snyder, ITB, dan Nakayasu). Kegiatan ini tidak menghitung tinggi muka air sungai, luas genangan, atau aliran di dataran banjir.',
@@ -30,6 +30,7 @@ function rcFlowSvg(inc){const W=760,LH=14.5,g=[],T=(x,y,s,o={})=>`<text x="${x}"
   if(n.tab)g.push(`<rect x="${n.R-58}" y="${n.y-8}" width="52" height="16" rx="8" style="fill:var(--${n.c})"/><text x="${n.R-32}" y="${n.y+4}" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">${n.tab}</text>`);
   const t0=n.m-(n.l.length-1)*LH/2+4;n.l.forEach((q,j)=>g.push(T(n.x,t0+j*LH,q,{fs:j===0&&n.k!=='dec'?12:11,b:j===0&&n.k!=='dec',c:j===0&&n.k!=='dec'&&n.k!=='pill'?n.c:'tx'})));return n};
  const ar=(d,c)=>g.push(`<path d="${d}" fill="none" stroke-width="1.6" marker-end="url(#ar2)" style="stroke:var(--${c||'mu'})"/>`),ln=d=>g.push(`<path d="${d}" fill="none" stroke-width="1.6" style="stroke:var(--mu)"/>`),B=n=>'Bagian '+(n+3);
+ const L9=typeof LAST!=='undefined'?LAST:null,SD=L9&&L9.sd&&L9.lump,runtuh=(e=>e&&!e.classList.contains('norc'))(document.getElementById('krbox')),nyata=(e=>{try{return JSON.parse(e.value).e.length>0}catch(_){return false}})(document.getElementById('bkdata')),oto=PG.lc&&PG.lc.src==='wc';
  const CX=380,hasR=inc.p6||inc.p2,LX=hasR?200:CX,RX=572,LW=300,RW=300;
  const s0=node({k:'pill',x:CX,y:8,w:100,c:'mu',l:['Mulai']});
  const io=node({k:'io',x:CX,y:62,w:520,c:'c1',tab:inc.p0?B(1):null,l:['Pengumpulan data','Hujan harian GPM · stasiun hujan · batas DAS dan sungai','DEM · tutupan lahan · jenis tanah · hujan jam-jaman']});ar(`M${CX},${s0.b}V${io.y-2}`);
@@ -42,13 +43,13 @@ function rcFlowSvg(inc){const W=760,LH=14.5,g=[],T=(x,y,s,o={})=>`<text x="${x}"
   ar(`M${d1.L},${d1.m}H${LX-LW/2-26}V${l2.m}H${l2.L-2}`,'c2');g.push(T(LX-LW/2-22,d1.m+16,'Tidak:',{fs:10.5,b:1,c:'c2',a:'start'}),T(LX-LW/2-22,d1.m+29,'ubah metode',{fs:10.5,a:'start'}),T(LX-LW/2-22,d1.m+42,'atau periksa data',{fs:10.5,a:'start'}))}
  const afterD=n=>{if(d1&&!d1.done){d1.done=1;g.push(T(LX+8,d1.b+16,'Ya / bersyarat: pakai',{fs:10.5,b:1,c:'c3',a:'start'}),T(LX+8,d1.b+29,'GPM terkoreksi',{fs:10.5,c:'c3',a:'start'}))}};
  if(inc.p6){L_({c:'c1',tab:B(3),l:['Hujan wilayah','Bobot luas sub-DAS di setiap sel GPM']},d1?'c3':null);afterD()}
- if(inc.p1){L_({c:'c3',tab:B(4),l:['Uji data dan pemilihan sebaran','Hujan harian maksimum tahunan wilayah','Uji outlier Grubbs-Beck, konsistensi, trend','Uji Smirnov-Kolmogorov dan Chi-kuadrat','Gumbel, Log Pearson III, Log Normal, GEV']},d1&&!d1.done?'c3':null);afterD();L_({c:'c3',tab:B(4),l:['Hujan rencana dan PMP','Kala ulang 1,01–1.000 tahun','ARF, faktor 1,13, selang kepercayaan, IDF']})}
+ if(inc.p1){L_({c:'c3',tab:B(4),l:['Uji data dan pemilihan sebaran','Hujan harian maksimum tahunan wilayah','Uji outlier Grubbs-Beck, konsistensi, trend','Uji homogenitas Pettitt, SNHT','Uji Smirnov-Kolmogorov dan Chi-kuadrat','Gumbel, Log Pearson III, Log Normal, GEV']},d1&&!d1.done?'c3':null);afterD();L_({c:'c3',tab:B(4),l:['Hujan rencana dan PMP','Kala ulang 1,01–1.000 tahun','ARF, faktor 1,13, selang kepercayaan, IDF']})}
  if(inc.p2){L_({c:'c1',tab:B(5),l:['Hujan jam-jaman','Pola dan durasi hujan','Hujan efektif SCS-CN']},d1&&!d1.done?'c3':null);afterD()}
  // cabang kanan: karakteristik DAS
  let rp=null;const R_=o=>{const n=node({k:'box',x:RX,w:RW,...o,y:rp?rp.b+28:sy+44});if(rp)ar(`M${RX},${rp.b}V${n.y-2}`);rp=n;return n};
  if(hasR){if(inc.p6){const sw=92,ry=sy+44,subs=[['Topografi','DEM, sungai'],['Jenis tanah','→ HSG A–D'],['Tutupan lahan','→ kelas TR-55']].map((t,i)=>node({k:'box',x:RX+(i-1)*(sw+12),y:ry,w:sw,c:'c1',l:t}));
    ar(`M${RX},${sy}V${ry-2}`);ar(`M${RX},${sy+10}H${subs[0].x}V${ry-2}`);ar(`M${RX},${sy+10}H${subs[2].x}V${ry-2}`);
-   const r1=node({k:'box',x:RX,y:subs[0].b+28,w:RW,c:'c1',tab:B(3),l:['Parameter DAS','A, L, Lc, S dari peta dan DEM','CN tertimbang luas (TR-55, AMC II)']});subs.forEach(q=>ar(`M${q.x},${q.b}V${q.b+12}H${RX}V${r1.y-2}`));rp=r1}
+   const r1=node({k:'box',x:RX,y:subs[0].b+28,w:RW,c:'c1',tab:B(3),l:['Parameter DAS','A, L, Lc, S dari peta dan DEM',...(oto?['CN dari ESA WorldCover'+(PG.soil&&PG.soil.src==='hysogs'?' dan HYSOGs250m':'')]:[]),'CN tertimbang luas (TR-55, AMC II)','Peta tematik DAS']});subs.forEach(q=>ar(`M${q.x},${q.b}V${q.b+12}H${RX}V${r1.y-2}`));rp=r1}
   else ar(`M${RX},${sy}V${sy+42}`);
   if(inc.p2)R_({c:'c1',tab:B(5),l:['Parameter hidrograf satuan','tc, Ct, Cp, α Nakayasu, aliran dasar','Kondisi kelembapan tanah (AMC)']})}
  // jalur tengah
@@ -57,14 +58,14 @@ function rcFlowSvg(inc){const W=760,LH=14.5,g=[],T=(x,y,s,o={})=>`<text x="${x}"
   if(cp)ar(`M${CX},${cp.b}V${n.y-2}`,col);else{if(hasR&&lp&&rp){ln(`M${LX},${lp.b}V${n.y-16}H${CX}`);ln(`M${RX},${rp.b}V${n.y-16}H${CX}`);ar(`M${CX},${n.y-16}V${n.y-2}`)}else{const t=lp||rp;ar(t?`M${t.x},${t.b}V${n.y-16}H${CX}V${n.y-2}`:`M${CX},${io.b}V${n.y-2}`)}}
   if(byp&&n.k!=='dec'){ar(`M${byp.R},${byp.m}H${CX+235}V${n.y-14}H${CX+60}V${n.y-2}`,'mu');g.push(T(CX+150,byp.m-20,'Tidak: pakai',{fs:10.5,b:1,c:'mu',a:'start'}),T(CX+150,byp.m-7,'parameter awal',{fs:10.5,a:'start'}));byp=null}
   cp=n;return n};
- if(inc.p2)C_({k:'box',w:400,c:'c1',tab:B(5),l:['Hidrograf banjir rencana','HSS SCS, Snyder, ITB, Nakayasu → Qp dan PMF']});
- if(inc.p11)C_({k:'box',w:400,c:'c3',tab:B(6),l:['Analisis lanjutan','Sensitivitas, pembanding HSS dan hujan efektif','Sub-DAS + Muskingum, Rasional, SNI 2415, hujan per titik']});
+ if(inc.p2)C_({k:'box',w:400,c:'c1',tab:B(5),l:['Hidrograf banjir rencana','HSS SCS, Snyder, ITB, Nakayasu → Qp dan PMF',SD?`${L9.sd.n} sub-DAS ditelusuri ke titik tinjau (Muskingum)`:'Dihitung sebagai satu DAS utuh']});
+ if(inc.p11)C_({k:'box',w:400,c:'c3',tab:B(6),l:['Analisis lanjutan','Kepekaan parameter dan skenario otomatis',...(nyata?['Banjir kejadian nyata (hujan per jam)']:[]),'Pasangan kedua: Green-Ampt + HSS Snyder','HSS Gama I, Rasional, rumus lama SNI 2415','Uji Anderson-Darling, PPCC, L-moment, MGBT','Selang kepercayaan; hujan rencana per titik']});
  if(inc.p8){const d2=C_({k:'dec',w:270,c:'c2',l:['Ada data debit/TMA','teramati?']});const k1=C_({k:'box',w:330,c:'c2',tab:B(7),l:['Kalibrasi parameter','CN dan faktor waktu kT; NSE, PBIAS, KGE']},'c3');g.push(T(CX+8,d2.b+20,'Ya',{fs:10.5,b:1,c:'c3',a:'start'}));
   const d3=C_({k:'dec',w:290,c:'c2',l:['Memenuhi fungsi objektif?','NSE > 0,5; |PBIAS| < 25%']});ar(`M${d3.L},${d3.m}H${CX-215}V${k1.m}H${k1.L-2}`,'c2');g.push(T(CX-211,d3.m+16,'Tidak:',{fs:10.5,b:1,c:'c2',a:'start'}),T(CX-211,d3.m+29,'ubah parameter',{fs:10.5,a:'start'}),T(CX-211,d3.m+42,'atau periksa data',{fs:10.5,a:'start'}));
   C_({k:'box',w:330,c:'c3',tab:B(7),l:['Validasi','Parameter terkalibrasi pada kejadian lain','Frekuensi debit teramati']},'c3');g.push(T(CX+8,d3.b+20,'Ya',{fs:10.5,b:1,c:'c3',a:'start'}));byp=d2}
- if(inc.p9)C_({k:'box',w:360,c:'c1',tab:B(8),l:['Penelusuran banjir waduk','Level pool (modified Puls), pelimpah','Debit keluar dan muka air maksimum']});
+ if(inc.p9)C_({k:'box',w:360,c:'c1',tab:B(8),l:['Penelusuran banjir waduk','Level pool (modified Puls), pelimpah','Debit keluar dan muka air maksimum',...(runtuh?['Keruntuhan bendungan dan debit di hilir']:[])]});
  if(inc.p10)C_({k:'box',w:360,c:'c3',tab:B(9),l:['Ketersediaan air','ET0, debit bulanan '+(typeof DA!=='undefined'&&DA.mod==='nreca'?'NRECA':'F.J. Mock')+'','Debit andalan, kurva durasi debit']});
- const rpN=C_({k:'box',w:360,c:'mu',l:['Laporan hasil perhitungan','Tabel, grafik, dan lampiran']});
+ const rpN=C_({k:'box',w:360,c:'mu',l:['Laporan hasil perhitungan','Tabel, grafik, peta, dan lampiran','Kesimpulan, saran, dan daftar cek']});
  const e1=node({k:'pill',x:CX,y:rpN.b+30,w:100,c:'mu',l:['Selesai']});ar(`M${CX},${rpN.b}V${e1.y-2}`);const H=e1.b+10;
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Diagram alur kegiatan" font-family="Calibri, Carlito, 'Liberation Sans', Arial, sans-serif"><defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--mu)"/></marker></defs>${g.join('')}</svg>`}
 function rcPost(IR,CX){const cal=typeof kvGetEv==='function'&&kvGetEv('kv1')&&!kvGetEv('kv1').err;
@@ -144,7 +145,7 @@ const RCI={p0:'Bagian ini mencatat data yang dipakai dalam kegiatan ini: hujan h
  p6:'Bagian ini menggambarkan daerah aliran sungai (DAS): batas, luas, sungai, tutupan lahan, dan jenis tanah. Dari sini dihitung juga bobot setiap titik GPM, yaitu seberapa besar bagian DAS yang diwakili tiap titik, untuk mendapatkan hujan rata-rata wilayah.',
  p1:'Hujan maksimum tahunan diperiksa dulu kualitasnya, lalu dicari sebaran peluang yang paling cocok. Dari sebaran itu dihitung hujan rencana, yaitu hujan harian terbesar yang diperkirakan terjadi rata-rata sekali dalam 2, 5, 10, sampai 1.000 tahun, serta hujan maksimum boleh jadi (PMP).',
  p2:'Hujan rencana dibagi menjadi hujan per jam, dikurangi bagian yang meresap ke tanah, lalu diubah menjadi aliran sungai dengan empat hidrograf satuan sintetis (SCS, Snyder, ITB, dan Nakayasu). Hasil akhirnya adalah hidrograf banjir dan debit puncak untuk setiap kala ulang serta PMF.',
- p11:'Bagian ini memeriksa seberapa peka debit puncak terhadap parameter, membandingkan hasil utama dengan cara lain (HSS Gama I, metode kehilangan air lain, model sub-DAS dengan penelusuran Muskingum, Metode Rasional, serta metode lama SNI 2415:2016: Melchior, Der Weduwen, Haspers, Jepang, dan MAF IOH), serta membandingkan hujan rencana tiap titik GPM dengan stasiun. Hasil utama tidak berubah; bagian ini menjadi bahan pertimbangan.',
+ p11:'Bagian ini memeriksa seberapa peka debit puncak terhadap parameter, menghitung banyak skenario sekaligus, lalu membandingkan hasil utama dengan cara lain: pasangan Green-Ampt dan HSS Snyder, HSS Gama I, metode kehilangan air lain, Metode Rasional, serta metode lama SNI 2415:2016 (Melchior, Der Weduwen, Haspers, Jepang, dan MAF IOH). Ketidakpastian hujan rencana dinilai dengan selang kepercayaan dan uji statistik lanjutan, dan hujan rencana tiap titik GPM dibandingkan dengan stasiun. Hasil utama tidak berubah; bagian ini menjadi bahan pertimbangan.',
  p8:'Bila ada catatan debit atau tinggi muka air saat banjir, hasil hitungan dicocokkan dengan catatan itu. Bagian ini menunjukkan seberapa dekat hasil hitungan dengan kenyataan dan HSS mana yang paling sesuai.',
  p9:'Banjir yang masuk ke waduk sebagian tertahan di tampungan, sehingga debit yang keluar lewat pelimpah menjadi lebih kecil. Bagian ini menghitung tinggi muka air waduk dan debit keluarnya.',
  p10:'Selain banjir, kegiatan ini juga menghitung ketersediaan air bulanan dengan metode '+(typeof DA!=='undefined'&&DA.mod==='nreca'?'NRECA':'F.J. Mock')+' dan debit andalan, yaitu debit yang hampir selalu tersedia sepanjang tahun.'};
@@ -198,7 +199,12 @@ function rcWalk(card,title){const items=[];let head='';
   if(c.matches('.card')){const h=c.querySelector(':scope>h2');if(h)head=h.dataset.k||rcText(h)}
   vis(c)}};
  vis(card);return items}
-async function rcIR(){await rpSiap();const IR=[],F=(v,d=2)=>isFinite(v)?f(v,d):'-',das=(PG.pl&&PG.pl.das)||'DAS';let nt=0,nf=0,sid=0,chap='';const ct={},cf={},tn=()=>{ct[chap]=(ct[chap]||0)+1;return chap?chap+'.'+ct[chap]:String(ct[chap])},fn=()=>{cf[chap]=(cf[chap]||0)+1;return chap?chap+'.'+cf[chap]:String(cf[chap])};
+// kalimat tambahan pembuka bagian yang mengikuti cara hitung yang dipakai pekerjaan ini
+function rcBuka(pid){const L=LAST;if(pid==='p2'&&L&&L.sd&&L.lump)return ` DAS dihitung sebagai ${L.sd.n} sub-DAS: hidrograf setiap sub-DAS ditelusuri ke titik tinjau dengan metode Muskingum, lalu dijumlahkan menjadi hidrograf desain. Hitungan DAS utuh ditampilkan sebagai pembanding.`;
+ if(pid==='p2'&&L)return ' DAS dihitung sebagai satu kesatuan (DAS utuh).';if(pid==='p9'&&(e=>e&&!e.classList.contains('norc'))(document.getElementById('krbox')))return ' Debit di hilir bila bendungan runtuh juga diperkirakan.';return ''}
+// kartu yang biasanya baru dihitung saat dibuka ikut disusun selama laporan dibuat
+async function rcIR(){const K=['kpbox','bkbox'].map(i=>document.getElementById(i)).filter(c=>c&&c.lapor);try{K.forEach(c=>c.lapor(true));return await rcSusun()}finally{K.forEach(c=>c.lapor(false))}}
+async function rcSusun(){await rpSiap();const IR=[],F=(v,d=2)=>isFinite(v)?f(v,d):'-',das=(PG.pl&&PG.pl.das)||'DAS';let nt=0,nf=0,sid=0,chap='';const ct={},cf={},tn=()=>{ct[chap]=(ct[chap]||0)+1;return chap?chap+'.'+ct[chap]:String(ct[chap])},fn=()=>{cf[chap]=(cf[chap]||0)+1;return chap?chap+'.'+cf[chap]:String(cf[chap])};
  const TB=(cap,T,src,note)=>{if(!T||!T.rows||!T.rows.length)return;nt++;const lab=T.nonum?'':tn();cap=String(cap).replace(/^Tabel \d+[.:]\s*/,'');IR.push({t:'tbl',cap:T.nonum?cap:'Tabel '+lab+': '+cap,nolist:!!T.nonum,head:T.head,rows:T.rows,sub:T.sub,src:src||'Hasil perhitungan'});if(T.cut)IR.push({t:'note',k:'nt',x:`Tabel dipotong: ditampilkan 150 dari ${T.cut} baris.`});return lab};
  const IM=async(cap,el,leg)=>{let im=null;try{im=await rpSvg(el,2,leg)}catch(_){}if(!im)return;nf++;IR.push({t:'img',cap:'Gambar '+fn()+': '+rcCapFix(rcDeApp(rcClean(cap))),...im})};
  IR.NR=window.HidroNarasi?HidroNarasi.siap():null; // narasi AI (narasi.js); null = kalimat pola
@@ -214,8 +220,11 @@ async function rcIR(){await rpSiap();const IR=[],F=(v,d=2)=>isFinite(v)?f(v,d):'
  try{if(window.HidroHW&&HidroHW.siap)HidroHW.siap()}catch(_){}
  try{if(window.HidroSL&&HidroSL.siap)HidroSL.siap()}catch(_){}
  for(const [pid,no,nm] of RCS){if(!RC.inc[pid])continue;const sec=document.getElementById(pid);if(!sec)continue;
-  chap=String(+no+3);IR.push({t:'sec',n:chap+'.',app:no,x:nm,id:'s'+(++sid)});IR.push({t:'p',x:RCI[pid]});
-  if(pid==='p6'&&document.getElementById('plsvg')){try{const r=await plRaster(110,'image/png','plsvg');nf++;IR.push({t:'img',cap:'Gambar '+fn()+': '+HidroTemaPeta.takarir('Peta DAS, jaringan sungai, dan titik grid GPM'),src:await rpBlobUrl(r.blob),w:r.w,h:r.h});rcFigEx(IR[IR.length-1].cap).forEach(x=>IR.push({t:'p',x}))}catch(_){}}
+  chap=String(+no+3);IR.push({t:'sec',n:chap+'.',app:no,x:nm,id:'s'+(++sid)});IR.push({t:'p',x:RCI[pid]+rcBuka(pid)});
+  if(pid==='p6'&&document.getElementById('plsvg')){
+   // peta tab 10: satu gambar untuk setiap tema yang datanya ada
+   const tanpa=await HidroTemaPeta.semua(async k=>{try{const r=await plRaster(150,'image/png','plsvg');nf++;IR.push({t:'img',peta:k,full:1,cap:'Gambar '+fn()+': '+HidroTemaPeta.keterangan(k,'Peta DAS, jaringan sungai, dan titik grid GPM'),src:await rpBlobUrl(r.blob),w:r.w,h:r.h});rcFigEx(IR[IR.length-1].cap).forEach(x=>IR.push({t:'p',x}))}catch(err){console.error(err)}});
+   if(tanpa.length)IR.push({t:'note',k:'w',x:`Peta ${cdJ(tanpa.map(t=>t.toLowerCase().replace('dem','DEM')))} belum dapat ditampilkan karena datanya belum ada. [data perlu dilengkapi]`})}
   if(pid==='p2'){const qb=document.getElementById('qbar');if(qb){IR.push({t:'h2c',n:'',x:'Pilihan perhitungan yang dipakai',id:'s'+(++sid)});IR.push({t:'p',x:`Grafik hujan jam-jaman dan hidrograf di bagian ini ditampilkan untuk kala ulang yang sedang dipilih (T = ${L?(L.isPMF?'PMF':f(L.Tk,L.Tk%1?2:0)+' tahun'):'-'}); tabel memuat semua kala ulang.`});TB('Pilihan perhitungan',{head:['Parameter','Nilai'],rows:[...rcInputs(qb),['Metode hujan rencana',ML[met]||met],['Pola hujan jam-jaman',$('#iHy').options[$('#iHy').selectedIndex].text],['Durasi hujan',$('#iTd').value+' jam']]},'Data masukan')}}
   const cards=[...sec.querySelectorAll('.card:not(.norc)')].filter(c=>!c.parentElement.closest('.card')&&!c.closest('[hidden]'));if(pid==='p2'){const hm=document.getElementById('hmsbox');if(hm)cards.push(hm)}/* isian HEC-HMS ada di tab 11, dilaporkan di bagian hidrograf */
   for(const card of cards){const h=card.querySelector(':scope>h2')||card.querySelector('h2'),sm=card.querySelector(':scope>summary,:scope>details>summary');let title=h?(h.dataset.k||rcText(h)):(sm?rcText(sm):'');if(!title)continue;title=rcDeApp(rcClean(title)).replace(/^Impor data$/,'Data yang dikumpulkan');
@@ -293,11 +302,11 @@ document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.c
 // rujukan "tab N" atau nomor kartu diganti menjadi bagian laporan beserta halamannya
 function rcTok(s){if(s==null)return s;s=String(s);
  s=s.replace(/(\d{1,2})\.(\d{1,2})((?: [^()]{0,40}?)?) \([Tt]ab \1\)/g,'$1.$2$3');
- s=s.replace(/\(\s*(?:lihat\s+)?[Tt]ab (\d{1,2})\s*\)/g,(m,n)=>+n<=8?'(⟪P:'+n+'⟫)':'');
- s=s.replace(/\b[Tt]ab (\d{1,2})\b/g,(m,n)=>+n<=8?'⟪S:'+n+'⟫':'bagian lain');
+ s=s.replace(/\(\s*(?:lihat\s+)?[Tt]ab (\d{1,2})\s*\)/g,(m,n)=>+n<=9?'(⟪P:'+n+'⟫)':'');
+ s=s.replace(/\b[Tt]ab (\d{1,2})\b/g,(m,n)=>+n<=9?'⟪S:'+n+'⟫':'bagian lain');
  s=s.replace(/\b([Tt])ab ini\b/g,(m,t)=>(t==='T'?'B':'b')+'agian ini');
  s=s.replace(/\b[Kk]artu (\d{1,2}\.\d{1,2})\b/g,(m,x)=>'⟪S:'+x+'⟫');
- s=s.replace(/\b(di|pada|ke|lihat|dari) (\d{1,2})\.(\d{1,2})(?=[\s,.;:)]|$)/g,(m,w,a,b)=>+a<=8?w+' ⟪S:'+a+'.'+b+'⟫':w+' bagian lain');
+ s=s.replace(/\b(di|pada|ke|lihat|dari) (\d{1,2})\.(\d{1,2})(?=[\s,.;:)]|$)/g,(m,w,a,b)=>+a<=9?w+' ⟪S:'+a+'.'+b+'⟫':w+' bagian lain');
  s=s.replace(/\b[Bb]agian (\d)(?![\d.,])/g,(m,n)=>'⟪S:'+n+'⟫');
  return s}
 function rcRes(s,secOf,cardOf,pg,dispOf){if(s==null)return s;return String(s).replace(/⟪([SP]):([\d.]+)⟫/g,(m,k,x)=>{let id=x.includes('.')?cardOf[x]:secOf[x],nm=x;if(!id&&x.includes('.')){nm=x.split('.')[0];id=secOf[nm]}const p=id?pg(id):null;nm=id&&dispOf&&dispOf[id]?dispOf[id]:(/^\d+/.test(nm)?nm.replace(/^\d+/,d=>String(+d+3)):nm);
@@ -305,7 +314,7 @@ function rcRes(s,secOf,cardOf,pg,dispOf){if(s==null)return s;return String(s).re
 
 // kosakata: laporan tidak menyebut aplikasi, tombol, atau kartu
 function rcDeApp(s){if(s==null)return s;return String(s).replace(/\bdicentang\b/g,'dipilih').replace(/\bdicentang\b/g,'dipilih').replace(/\bdi aplikasi\b/g,'dalam perhitungan').replace(/\bnilai bawaan aplikasi\b/g,'nilai asumsi').replace(/\bbawaan aplikasi\b/g,'asumsi awal').replace(/\b[Aa]plikasi\b/g,m=>m[0]==='A'?'Perhitungan':'perhitungan').replace(/\b(kartu|Kartu) ini\b/g,(m,k)=>k[0]==='K'?'Bagian ini':'bagian ini').replace(/\bdata bawaan\b/gi,'data contoh')}
-function rcDeUI(s){if(!s)return s;const bad=/\b([Tt]ekan|[Kk]lik|[Cc]entang|[Tt]ombol|[Uu]nggah|[Uu]nduh|[Tt]empel|[Ii]mpor ulang|[Pp]ilih di|[Ii]si di|[Uu]bah di|[Bb]uka tab|\bmenu\b|[Gg]eser|[Ss]eret|di atas tab|kolom isian|\bkartu\b|\bopsi\b)/;
+function rcDeUI(s){if(!s||/^Tanpa data debit\?/.test(s))return '';const bad=/\b([Tt]ekan|[Kk]lik|[Cc]entang|[Tt]ombol|[Uu]nggah|[Uu]nduh|[Tt]empel|[Ii]mpor ulang|[Pp]ilih di|[Ii]si di|[Uu]bah di|[Bb]uka tab|\bmenu\b|[Gg]eser|[Ss]eret|di atas tab|kolom isian|\bkartu\b|\bopsi\b)/;
  s=String(s).replace(/^Pilih stasiun pembanding, lalu periksa/,'Stasiun pembanding dipilih, lalu diperiksa');const parts=String(s).split(/(?<=[.!?])\s+(?=[A-Z“"(\[])/);const keep=parts.filter(x=>!bad.test(x));return rcDeApp(keep.join(' ').trim())}
 
 // tabel stasiun hujan yang dipilih beserta penjelasannya
@@ -407,7 +416,7 @@ function rcMethod(IR,CX){const inc=RC.inc,g=rcGeo(),F=(v,d)=>isFinite(v)?f(v,d):
  IR.push({t:'p',x:`Kegiatan ini dilakukan di ${g.das} dengan titik tengah sekitar ${g.latT} dan ${g.lonT}. Luas DAS sampai titik tinjau ${F(g.A,2)} km² dengan panjang sungai utama ${F(g.L,2)} km. Peta lokasi disajikan pada ⟪S:3⟫.`});
  IR.push({t:'h2c',n:'3.2',x:'Data yang digunakan',id:CX.sid()});
  IR.push({t:'p',x:'Data yang dipakai dalam kegiatan ini, sumbernya, dan kegunaannya dirangkum pada tabel berikut.'});
- const rows=[['Hujan harian satelit GPM IMERG Final Run V06','NASA GES DISC',`${GPMALL.length} titik grid 0,1°, ${YR[0]}–${YR[1]}`,'hujan wilayah dan hujan rencana'],
+ const rows=[['Hujan harian satelit GPM IMERG Final Run [versi produk: data perlu dilengkapi]','NASA GES DISC',`${GPMALL.length} titik grid 0,1°, ${YR[0]}–${YR[1]}`,'hujan wilayah dan hujan rencana'],
   nst&&['Hujan harian stasiun',`[instansi pengelola]; ${nst} stasiun`,'sesuai Tabel data stasiun','pembanding dan koreksi data GPM'],
   ['Batas DAS dan jaringan sungai','peta digital (KML/KMZ)','–','luas, panjang, dan kemiringan sungai'],
   PG.dem&&['Model elevasi digital (DEM)','[sumber DEM]','–','elevasi dan kemiringan sungai'],
@@ -422,10 +431,11 @@ function rcMethod(IR,CX){const inc=RC.inc,g=rcGeo(),F=(v,d)=>isFinite(v)?f(v,d):
   inc.p4&&'Pembandingan hujan GPM dengan hujan stasiun, pencarian angka koreksi, dan penilaian kelayakan koreksi (⟪P:2⟫).',
   inc.p6&&'Penentuan ciri fisik DAS dan perhitungan hujan wilayah dengan bobot luas setiap titik GPM (⟪P:3⟫).',
   inc.p1&&'Pengujian kualitas data hujan maksimum tahunan, pemilihan sebaran peluang, serta perhitungan hujan rencana dan PMP (⟪P:4⟫).',
-  inc.p2&&'Pembagian hujan rencana menjadi hujan jam-jaman, perhitungan hujan efektif, dan perhitungan hidrograf banjir dengan empat HSS, dilengkapi uji sensitivitas (⟪P:5⟫).',
-  inc.p8&&(cal?'Kalibrasi dan validasi parameter hidrograf dengan data debit tercatat (⟪P:6⟫).':'Penyiapan langkah kalibrasi dan penilaian HSS berdasarkan kewajaran fisik, karena data debit belum tersedia (⟪P:6⟫).'),
-  inc.p9&&rv&&'Penelusuran banjir melalui waduk (⟪P:7⟫).',
-  inc.p10&&da&&'Perhitungan debit bulanan dan debit andalan (⟪P:8⟫).',
+  inc.p2&&'Pembagian hujan rencana menjadi hujan jam-jaman, perhitungan hujan efektif, dan perhitungan hidrograf banjir dengan empat HSS'+(LAST&&LAST.sd&&LAST.lump?' di setiap sub-DAS, lalu penelusuran ke titik tinjau':'')+' (⟪P:5⟫).',
+  inc.p11&&'Uji kepekaan parameter, skenario, dan perbandingan dengan metode lain (⟪P:6⟫).',
+  inc.p8&&(cal?'Kalibrasi dan validasi parameter hidrograf dengan data debit tercatat (⟪P:7⟫).':'Penyiapan langkah kalibrasi dan penilaian HSS berdasarkan kewajaran fisik, karena data debit belum tersedia (⟪P:7⟫).'),
+  inc.p9&&rv&&'Penelusuran banjir melalui waduk (⟪P:8⟫).',
+  inc.p10&&da&&'Perhitungan debit bulanan dan debit andalan (⟪P:9⟫).',
   'Penyusunan kesimpulan dan saran.'].filter(Boolean).forEach(x=>IR.push({t:'li',x}))}
 function rcCrit(IR,CX){const inc=RC.inc;
  IR.push({t:'h2c',n:'3.5',x:'Kriteria penilaian hasil',id:CX.sid()});
@@ -460,7 +470,7 @@ function rcFigEx(cap,card,title){const no=(String(cap).match(/Gambar ([^:]+):/)|
  const am=(R.am||[]).map((v,i)=>[R.years[i],v]).filter(p=>isFinite(p[1])),mx=am.length?am.reduce((a,b)=>b[1]>a[1]?b:a):null,mn=am.length?am.reduce((a,b)=>b[1]<a[1]?b:a):null,avg=am.length?am.reduce((a,b)=>a+b[1],0)/am.length:NaN;
  const R_=[
  [/Diagram alur/,()=>`${G} menggambarkan urutan pekerjaan dari awal sampai akhir. Kotak berisi langkah kerja, belah ketupat berisi keputusan yang harus diambil, dan panah menunjukkan arah urutannya. Label "Bagian" pada setiap kotak menunjukkan bagian laporan yang memuat hasil langkah tersebut.`],
- [/Peta (Elevasi|Jenis Tanah|Tutupan Lahan) DAS/,()=>`${G} menunjukkan sebaran nilai atau kelasnya di dalam batas DAS; artinya dibaca dari legenda di sisi peta.`],
+ [/Peta (Elevasi|Jenis Tanah|Tutupan Lahan) DAS/,()=>`${G} menunjukkan sebaran nilai atau kelasnya di dalam batas DAS; artinya dibaca dari legenda di sisi peta. ${HidroTemaPeta.ringkas(/Elevasi DAS/.test(c)?'dem':/Jenis Tanah DAS/.test(c)?'soil':'lc')}`.trim()],
  [/Peta DAS/,()=>`${G} menunjukkan letak dan batas DAS, jaringan sungai, serta titik-titik grid GPM yang dipakai. Peta ini membantu melihat bagian DAS mana yang diwakili oleh setiap titik GPM. Makin banyak bagian DAS yang masuk ke sel sebuah titik, makin besar pengaruh titik itu pada hujan rata-rata wilayah.`],
  [/Hujan harian maksimum tahunan areal/,()=>`${G} membandingkan hujan harian terbesar setiap tahun dari data GPM sebelum dan sesudah dikoreksi. Kedua garis seharusnya naik-turun bersamaan. Yang berubah hanya besarnya, karena koreksi hanya menyesuaikan besar hujan GPM agar lebih dekat dengan hujan stasiun.`],
  [/Hujan harian maksimum tahunan/,()=>`${G} menunjukkan hujan harian terbesar pada setiap tahun. Data inilah yang menjadi dasar perhitungan hujan rencana.${mx?` Hujan terbesar terjadi pada tahun ${mx[0]} (${F(mx[1],1)} mm) dan yang terkecil pada tahun ${mn[0]} (${F(mn[1],1)} mm), dengan rata-rata ${F(avg,1)} mm.`:''} Naik-turunnya nilai dari tahun ke tahun adalah hal yang wajar pada data hujan.`],
@@ -477,6 +487,7 @@ function rcFigEx(cap,card,title){const no=(String(cap).match(/Gambar ([^:]+):/)|
  [/Kurva massa/,()=>`${G} membandingkan beberapa pola pembagian hujan harian menjadi hujan per jam. Sumbu mendatar adalah waktu sejak hujan mulai, dan sumbu tegak adalah persentase hujan yang sudah turun. Kurva yang lebih curam di awal berarti hujan terkumpul di jam-jam awal, sedangkan kurva yang landai berarti hujan tersebar lebih merata.`],
  [/Hietograf|Hyetograf|jam-jaman dan hujan efektif|jam-jaman PMP/,()=>`${G} menunjukkan berapa banyak hujan yang turun setiap jam${T?' untuk '+T:''}. Batang menunjukkan hujan setiap jam, dan bagian hujan efektif adalah hujan yang benar-benar menjadi aliran sungai setelah dikurangi air yang meresap ke tanah. Pada jam-jam awal hampir semua hujan meresap, sehingga aliran baru muncul setelah tanah mulai jenuh.`],
  [/Debit puncak vs kala ulang|Debit puncak banjir rencana pada setiap|Debit puncak banjir empat HSS/,()=>`${G} menunjukkan debit puncak banjir dari keempat HSS untuk setiap kala ulang. Makin panjang kala ulang, makin besar debit puncaknya. Jarak antargaris menunjukkan seberapa besar perbedaan hasil antar-HSS, sehingga terlihat HSS mana yang memberi hasil paling tinggi dan paling rendah.`],
+ [/Hidrograf kejadian nyata/,()=>`${G} menunjukkan debit banjir hasil simulasi dari hujan yang benar-benar terjadi, bukan dari hujan rencana. Debit puncak dan jumlah hujan tiap kejadian ada pada tabel di bagian ini.`],
  [/Hidrograf PMF|Hidrograf banjir|Hidrograf\b/,()=>{const q=L&&qAll(L).find(x=>L.isPMF?x.T==='PMF':x.T===L.Tk);return `${G} menunjukkan perubahan debit sungai dari waktu ke waktu saat banjir${T?' untuk '+T:''}, dihitung dengan empat HSS. Debit naik setelah hujan turun, mencapai puncak, lalu perlahan turun kembali.${q?` Debit puncaknya ${cj([F(q.S,0)+' m³/s (SCS)',F(q.N,0)+' m³/s (Snyder)',F(q.I,0)+' m³/s ('+it+')',F(q.K,0)+' m³/s (Nakayasu)'])}.`:''} HSS dengan puncak yang lebih cepat biasanya memberi debit puncak yang lebih tinggi.`}],
  [/Sub-DAS|sub-DAS/,()=>`${G} membandingkan hidrograf bila DAS dihitung sebagai satu kesatuan dengan hidrograf gabungan dari beberapa sub-DAS. ${rpBedaSub(LAST).replace(/m³\/dt/g,'m³/s')}`],
  [/Debit bulanan/,()=>`${G} menunjukkan debit rata-rata sungai setiap bulan hasil perhitungan ${typeof DA!=='undefined'&&DA.mod==='nreca'?'NRECA':'F.J. Mock'}. Dari debit bulanan ini dihitung debit andalan, yaitu debit yang hampir selalu tersedia, sehingga dipakai untuk merencanakan pemanfaatan air seperti irigasi atau air baku. Bulan dengan debit paling kecil perlu menjadi perhatian karena ketersediaan airnya paling terbatas.`],

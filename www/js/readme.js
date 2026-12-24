@@ -13,7 +13,7 @@ function flowSvg(paper){const W=760,LH=14.5,g=[],T=(x,y,s,o={})=>`<text x="${x}"
  const CX=380,LX=200,RX=572,LW=300,RW=300;
  const s0=node({k:'pill',x:CX,y:8,w:100,c:'mu',l:['Mulai']});
  const pj=paper?s0:node({k:'box',x:CX,y:62,w:520,c:'c1',tab:'Awal',l:['Masuk akun, lalu buat Pekerjaan baru','Data awal: Mulai kosong atau Pakai data contoh']});if(!paper)ar(`M${CX},${s0.b}V${pj.y-2}`);
- const io=node({k:'io',x:CX,y:pj.b+(paper?24:28),w:520,c:'c1',tab:'1.1',l:['Impor data (semua berkas di 1.1)','GPM harian · stasiun hujan · KML/KMZ batas DAS dan sungai','DEM · tutupan lahan · jenis tanah · hujan jam-jaman']});ar(`M${CX},${pj.b}V${io.y-2}`);
+ const io=node({k:'io',x:CX,y:pj.b+(paper?24:28),w:520,c:'c1',tab:'1.1',l:['Impor data (semua berkas di 1.1)','GPM harian · stasiun hujan · KML/KMZ batas DAS dan sungai','DEM · tutupan lahan · jenis tanah · hujan jam-jaman','Template hujan otomatis dari batas DAS']});ar(`M${CX},${pj.b}V${io.y-2}`);
  const sy=io.b+30;const ln=d=>g.push(`<path d="${d}" fill="none" stroke-width="1.6" style="stroke:var(--mu)"/>`);g.push(`<path d="M${CX},${io.b}V${sy}" fill="none" stroke-width="1.6" style="stroke:var(--mu)"/><path d="M${LX},${sy}H${RX}" fill="none" stroke-width="1.6" style="stroke:var(--mu)"/>`);
  g.push(T(LX,sy-7,'ANALISIS HUJAN',{fs:10.5,b:1,c:'mu'}),T(RX,sy-7,'KARAKTERISTIK DAS',{fs:10.5,b:1,c:'mu'}));
  // kiri
@@ -29,30 +29,30 @@ function flowSvg(paper){const W=760,LH=14.5,g=[],T=(x,y,s,o={})=>`<text x="${x}"
  // kanan
  const sw=92,ry=sy+44,subs=[['Topografi','DEM, sungai'],['Jenis tanah','→ HSG A–D'],['Tutupan lahan','→ kelas TR-55']].map((t,i)=>node({k:'box',x:RX+(i-1)*(sw+12),y:ry,w:sw,c:'c1',l:t}));
  ar(`M${RX},${sy}V${ry-2}`);ar(`M${RX},${sy+10}H${subs[0].x}V${ry-2}`);ar(`M${RX},${sy+10}H${subs[2].x}V${ry-2}`);
- const r1=node({k:'box',x:RX,y:subs[0].b+28,w:RW,c:'c1',tab:'Tab 3',l:['Parameter DAS','A, L, Lc, S dari KMZ dan DEM','CN tertimbang luas (TR-55, AMC II)','Opsional: koreksi CN terhadap lereng']});
+ const r1=node({k:'box',x:RX,y:subs[0].b+28,w:RW,c:'c1',tab:'Tab 3',l:['Parameter DAS','Batas DAS otomatis dari titik outlet (pilihan)','A, L, Lc, S dari KMZ dan DEM','CN otomatis: WorldCover dan HYSOGs250m','CN tertimbang luas (TR-55, AMC II)','Opsional: koreksi CN terhadap lereng']});
  subs.forEach(s=>ar(`M${s.x},${s.b}V${s.b+12}H${RX}V${r1.y-2}`));
  const r1g=node({k:'box',x:RX,y:r1.b+28,w:RW,c:'c3',tab:'Tab 3',l:['GIUH (pilihan)','Ct, Cp Snyder dari orde sungai','untuk DAS tanpa data debit']});ar(`M${RX},${r1.b}V${r1g.y-2}`);
- const r2=node({k:'box',x:RX,y:r1g.b+28,w:RW,c:'c1',tab:'Tab 5',l:['Estimasi parameter model','A, L, Lc, S, CN dikirim dari tab 3','Ct, Cp (isi sendiri atau GIUH), AMC']});ar(`M${RX},${r1g.b}V${r2.y-2}`);
+ const r2=node({k:'box',x:RX,y:r1g.b+28,w:RW,c:'c1',tab:'Tab 5',l:['Estimasi parameter model','A, L, Lc, S, CN mengikuti tab 3, per sub-DAS','Ct, Cp (isi sendiri atau GIUH), AMC']});ar(`M${RX},${r1g.b}V${r2.y-2}`);
  // gabung
- const my=Math.max(l6.b,r2.b)+40;const m1=node({k:'box',x:CX,y:my,w:400,c:'c1',tab:'Tab 5',l:['Hidrograf banjir rencana','Hujan efektif SCS-CN','HSS SCS, Snyder, ITB, Nakayasu → Qp dan PMF','Pembanding Green-Ampt; cek kewajaran']});
- const an=node({k:'box',x:CX,y:m1.b+28,w:400,c:'c3',tab:'Tab 6',l:['Analisis lanjutan','Kepekaan parameter dan skenario otomatis','HSS Gama I dan metode hujan efektif lain','Metode Rasional dan rumus lama','Selang kepercayaan dan uji statistik','Hujan rencana per titik GPM dan stasiun']});ar(`M${CX},${m1.b}V${an.y-2}`);
+ const my=Math.max(l6.b,r2.b)+40;const m1=node({k:'box',x:CX,y:my,w:400,c:'c1',tab:'Tab 5',l:['Hidrograf banjir rencana','Hujan efektif SCS-CN','HSS SCS, Snyder, ITB, Nakayasu → Qp dan PMF','Per sub-DAS + Muskingum, atau DAS utuh','Cek kewajaran dan kurva Creager']});
+ const an=node({k:'box',x:CX,y:m1.b+28,w:400,c:'c3',tab:'Tab 6',l:['Analisis lanjutan','Kepekaan parameter dan skenario otomatis','Banjir kejadian nyata (IMERG 30 menit)','Pasangan kedua: Green-Ampt + HSS Snyder','HSS Gama I, Rasional, rumus lama, program lain','Uji Anderson-Darling, PPCC, L-moment, MGBT','Selang kepercayaan; hujan rencana per titik']});ar(`M${CX},${m1.b}V${an.y-2}`);
  ln(`M${LX},${l6.b}V${my-16}H${CX}`);ln(`M${RX},${r2.b}V${my-16}H${CX}`);ar(`M${CX},${my-16}V${my-2}`);
  const d2=node({k:'dec',x:CX,y:an.b+28,w:270,c:'c2',l:['Ada data debit/TMA','teramati?']});ar(`M${CX},${an.b}V${d2.y-2}`);
  const k1=node({k:'box',x:CX,y:d2.b+38,w:330,c:'c2',tab:'Tab 7',l:['Kalibrasi parameter','CN dan faktor waktu kT, NSE, PBIAS, KGE','Kalibrasi otomatis terhadap debit atau TMA']});ar(`M${CX},${d2.b}V${k1.y-2}`,'c3');g.push(T(CX+8,d2.b+20,'Ya',{fs:10.5,b:1,c:'c3',a:'start'}));
  const d3=node({k:'dec',x:CX,y:k1.b+28,w:290,c:'c2',l:['Memenuhi fungsi objektif?','NSE > 0,5; |PBIAS| < 25%']});ar(`M${CX},${k1.b}V${d3.y-2}`);
  ar(`M${d3.L},${d3.m}H${CX-215}V${k1.m}H${k1.L-2}`,'c2');g.push(T(CX-211,d3.m+16,'Tidak:',{fs:10.5,b:1,c:'c2',a:'start'}),T(CX-211,d3.m+29,'ubah parameter',{fs:10.5,a:'start'}),T(CX-211,d3.m+42,'atau periksa data',{fs:10.5,a:'start'}));
  const k2=node({k:'box',x:CX,y:d3.b+38,w:330,c:'c3',tab:'Tab 7',l:['Validasi','Parameter terkalibrasi pada kejadian lain','Frekuensi debit teramati (AWLR)','Pakai parameter terkalibrasi di tab 5']});ar(`M${CX},${d3.b}V${k2.y-2}`,'c3');g.push(T(CX+8,d3.b+20,'Ya',{fs:10.5,b:1,c:'c3',a:'start'}));
- const w1=node({k:'box',x:CX,y:k2.b+40,w:360,c:'c1',tab:'Tab 8',l:['Penelusuran banjir waduk','Level pool (modified Puls), pelimpah','Outflow, TMA maksimum, semua kala ulang dan PMF','Banjir desain dan tinggi jagaan SNI 3432']});ar(`M${CX},${k2.b}V${w1.y-2}`);
+ const w1=node({k:'box',x:CX,y:k2.b+40,w:360,c:'c1',tab:'Tab 8',l:['Penelusuran banjir waduk','Level pool (modified Puls), pelimpah','Outflow, TMA maksimum, semua kala ulang dan PMF','Banjir desain dan tinggi jagaan SNI 3432','Keruntuhan bendungan (pilihan)']});ar(`M${CX},${k2.b}V${w1.y-2}`);
  ar(`M${d2.R},${d2.m}H${CX+235}V${w1.y-14}H${CX+60}V${w1.y-2}`,'mu');g.push(T(CX+150,d2.m-20,'Tidak: pakai',{fs:10.5,b:1,c:'mu',a:'start'}),T(CX+150,d2.m-7,'parameter awal',{fs:10.5,a:'start'}));
  const da=node({k:'box',x:CX,y:w1.b+40,w:360,c:'c3',tab:'Tab 9',l:['Ketersediaan air','ET0 Penman-Monteith; F.J. Mock atau NRECA','Debit andalan Q80/Q90, kurva durasi debit','Perkiraan musim (BMKG)']});ar(`M${CX},${w1.b}V${da.y-2}`);
- const oy=da.b+40,o1=node({k:'box',x:CX-140,y:oy,w:240,c:'c1',tab:'Tab 10',l:['Plotting peta','A4/A3, legenda, lampiran data']}),o2=node({k:'box',x:CX+140,y:oy,w:240,c:'mu',tab:'Tab 11',l:['Export dan laporan','Excel, Word, PDF, isian HEC-HMS']});
+ const oy=da.b+40,o1=node({k:'box',x:CX-140,y:oy,w:240,c:'c1',tab:'Tab 10',l:['Plotting peta','Hujan, elevasi, tanah, tutupan lahan','A4/A3, legenda, lampiran data']}),o2=node({k:'box',x:CX+140,y:oy,w:240,c:'mu',tab:'Tab 11',l:['Export dan laporan','Excel berumus, Word, PDF, HEC-HMS','Narasi AI dan daftar cek analisa']});
  ar(`M${CX},${da.b}V${da.b+16}H${o1.x}V${oy-2}`);ar(`M${CX},${da.b+16}H${o2.x}V${oy-2}`);
  const sy2=Math.max(o1.b,o2.b)+34;ln(`M${o1.x},${o1.b}V${sy2-16}H${o2.x}V${o2.b}`);let e1;
  if(paper){e1=node({k:'pill',x:CX,y:sy2,w:100,c:'mu',l:['Selesai']});ar(`M${CX},${sy2-16}V${sy2-2}`)}
  else{const sb=node({k:'box',x:CX,y:sy2,w:400,c:'c3',tab:'Simpan',l:['Simpan dan bagikan','Tersimpan otomatis di HP dan cloud','Kerja bersama 2–4 orang, Ruang publikasi']});ar(`M${CX},${sy2-16}V${sy2-2}`);
   e1=node({k:'pill',x:CX,y:sb.b+30,w:100,c:'mu',l:['Selesai']});ar(`M${CX},${sb.b}V${e1.y-2}`)}
  const H=e1.b+10;
- return `<div class="sc"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Diagram alur: impor data, cabang analisis hujan (data GPM, koreksi bias, hujan wilayah, analisis frekuensi, hujan rencana, hyetograf) dan cabang karakteristik DAS (topografi, jenis tanah, tutupan lahan, parameter DAS, CN), bergabung menjadi hidrograf banjir rencana, lalu kalibrasi dan validasi bila ada data teramati, penelusuran waduk, plotting peta, serta ekspor dan laporan" style="width:100%;min-width:640px;max-width:${W}px;height:auto;display:block;margin:0 auto" font-family="inherit"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--mu)"/></marker></defs>${g.join('')}</svg></div>`}
+ return `<div class="sc"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Diagram alur: impor data, cabang analisis hujan (data GPM, koreksi bias, hujan wilayah, analisis frekuensi, hujan rencana, hyetograf) dan cabang karakteristik DAS (topografi, jenis tanah, tutupan lahan, parameter DAS, CN), bergabung menjadi hidrograf banjir rencana per sub-DAS atau DAS utuh, analisis lanjutan, lalu kalibrasi dan validasi bila ada data teramati, penelusuran waduk, plotting peta, serta ekspor dan laporan" style="width:100%;min-width:640px;max-width:${W}px;height:auto;display:block;margin:0 auto" font-family="inherit"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--mu)"/></marker></defs>${g.join('')}</svg></div>`}
 // Diagram alur versi HP: satu kolom (lebar 360), tidak perlu digeser ke samping
 function flowSvgN(){const W=360,LH=16,g=[],CX=180,BW=300,XL=12,XR=348,T=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||12}" ${o.b?'font-weight="700"':''} text-anchor="${o.a||'middle'}" style="fill:var(--${o.c||'tx'})">${esc(s)}</text>`;
  const node=(n)=>{n.w=n.w||BW;n.x=n.x||CX;n.h=n.h||(n.k==='pill'?32:n.k==='dec'?n.l.length*LH+44:n.l.length*LH+20);n.m=n.y+n.h/2;n.b=n.y+n.h;n.L=n.x-n.w/2;n.R=n.x+n.w/2;const st=`style="fill:var(--sf);stroke:var(--${n.c})" stroke-width="1.8"`;
@@ -68,7 +68,7 @@ function flowSvgN(){const W=360,LH=16,g=[],CX=180,BW=300,XL=12,XR=348,T=(x,y,s,o
  const grp=(y0,y1)=>g.unshift(`<rect x="22" y="${y0}" width="316" height="${y1-y0}" rx="12" fill="none" stroke-width="1.2" stroke-dasharray="5 4" style="stroke:var(--bd)"/>`);
  cur=node({k:'pill',y:8,w:110,c:'mu',l:['Mulai']});
  nx({c:'c1',tab:'Awal',l:['Pekerjaan baru','Masuk akun, lalu buat Pekerjaan baru','Data awal: kosong atau data contoh']});
- const io=nx({k:'io',w:288,c:'c1',tab:'1.1',l:['Impor data (semua berkas di 1.1)','GPM harian, stasiun hujan,','KML/KMZ batas DAS dan sungai,','DEM, tutupan lahan, jenis tanah,','hujan jam-jaman']});
+ const io=nx({k:'io',w:288,c:'c1',tab:'1.1',l:['Impor data (semua berkas di 1.1)','GPM harian, stasiun hujan,','KML/KMZ batas DAS dan sungai,','DEM, tutupan lahan, jenis tanah,','hujan jam-jaman','Template hujan otomatis dari batas DAS']});
  // cabang 1: analisis hujan
  const fy=io.b+16,ga=fy+12;ln(`M${CX},${io.b}V${fy}H${XR}`);g.push(T(34,ga+18,'CABANG 1',{fs:10.5,b:1,c:'mu',a:'start'}),T(34,ga+31,'ANALISIS HUJAN',{fs:10.5,b:1,c:'mu',a:'start'}));
  cur={b:fy};const a1=nx({c:'c1',tab:'Tab 1',l:['Data hujan harian GPM','Pilih rentang tahun','Periksa kualitas dan kelengkapan']},ga+44-fy);
@@ -82,21 +82,21 @@ function flowSvgN(){const W=360,LH=16,g=[],CX=180,BW=300,XL=12,XR=348,T=(x,y,s,o
  const gb=a6.b+40,sy=gb+56;g.push(T(34,gb+18,'CABANG 2',{fs:10.5,b:1,c:'mu',a:'start'}),T(34,gb+31,'KARAKTERISTIK DAS',{fs:10.5,b:1,c:'mu',a:'start'}));
  const subs=[['Topografi','DEM, sungai'],['Jenis tanah','→ HSG A–D'],['Tutupan lahan','→ TR-55']].map((t,i)=>node({k:'box',x:CX+(i-1)*100,y:sy,w:94,fs:12,c:'c1',l:t}));
  ln(`M${XR},${fy}V${sy-14}H${subs[0].x}`);subs.forEach(q=>ar(`M${q.x},${sy-14}V${sy-2}`));
- cur=node({k:'box',y:subs[0].b+28,c:'c1',tab:'Tab 3',l:['Parameter DAS','A, L, Lc, S dari KMZ dan DEM','CN tertimbang luas (TR-55, AMC II)','Opsional: koreksi CN terhadap lereng']});subs.forEach(q=>ar(`M${q.x},${q.b}V${q.b+12}H${CX}V${cur.y-2}`));
+ cur=node({k:'box',y:subs[0].b+28,c:'c1',tab:'Tab 3',l:['Parameter DAS','Batas DAS otomatis dari titik outlet (pilihan)','A, L, Lc, S dari KMZ dan DEM','CN otomatis: WorldCover dan HYSOGs250m','CN tertimbang luas (TR-55, AMC II)','Opsional: koreksi CN terhadap lereng']});subs.forEach(q=>ar(`M${q.x},${q.b}V${q.b+12}H${CX}V${cur.y-2}`));
  nx({c:'c3',tab:'Tab 3',l:['GIUH (pilihan)','Ct, Cp Snyder dari orde sungai','untuk DAS tanpa data debit']});
- const b3=nx({c:'c1',tab:'Tab 5',l:['Estimasi parameter model','A, L, Lc, S, CN dikirim dari tab 3','Ct, Cp (isi sendiri atau GIUH), AMC']});grp(gb,b3.b+14);
+ const b3=nx({c:'c1',tab:'Tab 5',l:['Estimasi parameter model','A, L, Lc, S, CN mengikuti tab 3, per sub-DAS','Ct, Cp (isi sendiri atau GIUH), AMC']});grp(gb,b3.b+14);
  // gabung
  const my=b3.b+46;ln(`M${CX},${a6.b}V${a6.b+20}H${XL}V${my-16}H${CX}`);ln(`M${CX},${b3.b}V${my-16}`);cur={b:my-16};
- nx({c:'c1',tab:'Tab 5',l:['Hidrograf banjir rencana','Hujan efektif SCS-CN','HSS SCS, Snyder, ITB, Nakayasu','→ Qp dan PMF','Pembanding Green-Ampt; cek kewajaran']},14);
- nx({c:'c3',tab:'Tab 6',l:['Analisis lanjutan','Sensitivitas Qp; pembanding','HSS Gama I; φ, Horton, Green-Ampt','Sub-DAS + Muskingum, Rasional','Pembanding SNI 2415','Hujan rencana per titik GPM']});
+ nx({c:'c1',tab:'Tab 5',l:['Hidrograf banjir rencana','Hujan efektif SCS-CN','HSS SCS, Snyder, ITB, Nakayasu','→ Qp dan PMF','Per sub-DAS + Muskingum, atau DAS utuh','Cek kewajaran dan kurva Creager']},14);
+ nx({c:'c3',tab:'Tab 6',l:['Analisis lanjutan','Kepekaan parameter dan skenario otomatis','Banjir kejadian nyata (IMERG 30 menit)','Pasangan kedua: Green-Ampt + HSS Snyder','HSS Gama I, Rasional, rumus lama,','program lain','Uji Anderson-Darling, PPCC, L-moment, MGBT','Selang kepercayaan; hujan rencana per titik']});
  const d2=nx({k:'dec',w:240,c:'c2',l:['Ada data debit/TMA','teramati?']});
  const k1=nx({c:'c2',tab:'Tab 7',l:['Kalibrasi parameter','CN dan faktor waktu kT','NSE, PBIAS, KGE','Kalibrasi otomatis terhadap','debit atau TMA']},38,'c3');g.push(T(CX+8,d2.b+20,'Ya',{fs:10.5,b:1,c:'c3',a:'start'}));
  const d3=nx({k:'dec',w:260,c:'c2',l:['Memenuhi fungsi objektif?','NSE > 0,5; |PBIAS| < 25%']});ar(`M${d3.L},${d3.m}H${XL}V${k1.m}H${k1.L-2}`,'c2');lbl(XL+4,d3.m+16,'Tidak:','ubah parameter','c2');
  nx({c:'c3',tab:'Tab 7',l:['Validasi','Parameter terkalibrasi pada','kejadian lain','Frekuensi debit teramati (AWLR)','Pakai parameter terkalibrasi di tab 5']},38,'c3');g.push(T(CX+8,d3.b+20,'Ya',{fs:10.5,b:1,c:'c3',a:'start'}));
- const w1=nx({c:'c1',tab:'Tab 8',l:['Penelusuran banjir waduk','Level pool (modified Puls), pelimpah','Outflow, TMA maksimum,','semua kala ulang dan PMF','Banjir desain, jagaan SNI 3432']},40);
+ const w1=nx({c:'c1',tab:'Tab 8',l:['Penelusuran banjir waduk','Level pool (modified Puls), pelimpah','Outflow, TMA maksimum,','semua kala ulang dan PMF','Banjir desain, jagaan SNI 3432','Keruntuhan bendungan (pilihan)']},40);
  ar(`M${d2.R},${d2.m}H${XR}V${w1.y-14}H${CX+40}V${w1.y-2}`);lbl(XR-4,d2.m+16,'Tidak: pakai','parameter awal','mu','end');
  const da=nx({c:'c3',tab:'Tab 9',l:['Ketersediaan air','ET0 Penman-Monteith','Neraca air F.J. Mock atau NRECA','Debit andalan Q80/Q90, kurva durasi','Perkiraan musim (BMKG)']},30);
- const oy=da.b+34,o1=node({k:'box',x:CX-77,y:oy,w:146,fs:12,c:'c1',tab:'Tab 10',l:['Plotting peta','A4/A3, legenda,','lampiran data']}),o2=node({k:'box',x:CX+77,y:oy,w:146,fs:12,c:'mu',tab:'Tab 11',l:['Export, laporan','Excel, Word, PDF,','isian HEC-HMS']});
+ const oy=da.b+34,o1=node({k:'box',x:CX-77,y:oy,w:146,fs:12,c:'c1',tab:'Tab 10',l:['Plotting peta','Hujan, elevasi,','tanah, lahan','A4/A3, legenda']}),o2=node({k:'box',x:CX+77,y:oy,w:146,fs:12,c:'mu',tab:'Tab 11',l:['Export, laporan','Excel, Word, PDF,','isian HEC-HMS','Narasi AI']});
  ar(`M${CX},${da.b}V${da.b+14}H${o1.x}V${oy-2}`);ar(`M${CX},${da.b+14}H${o2.x}V${oy-2}`);
  const sy2=Math.max(o1.b,o2.b)+30;ln(`M${o1.x},${o1.b}V${sy2-14}H${o2.x}V${o2.b}`);cur={b:sy2-14};
  nx({c:'c3',tab:'Simpan',l:['Simpan dan bagikan','Tersimpan otomatis di HP dan cloud','Kerja bersama 2–4 orang','Ruang publikasi']},14);
@@ -245,7 +245,7 @@ function readmeHtml(){const tb=(h,rows)=>`<div class="sc"><table><tr>${h.map(x=>
  <li>Creager, W.P., Justin, J.D., dan Hinds, J. (1945). <i>Engineering for Dams</i>. Wiley.</li>
  <li>Dalrymple, T., dan Benson, M.A. (1960). <i>Flood-frequency analyses</i>. USGS Water-Supply Paper 1543-A.</li>
  <li>Allen, R.G. dkk. (1998). <i>Crop Evapotranspiration, FAO Irrigation and Drainage Paper 56</i>. FAO.</li>
- <li>Huffman, G.J. dkk. (2019). <i>GPM IMERG Final Precipitation L3 1 day 0.1° × 0.1° V06</i>. NASA GES DISC.</li>
+ <li>Huffman, G.J. dkk. (2023). <i>GPM IMERG Final Precipitation L3 1 day 0.1° × 0.1° V07</i>. NASA GES DISC.</li>
  <li>Hydrognomon, kode sumber proyek thelma (stat2.pas dan prob.pas), sebagai acuan rumus distribusi dan uji kecocokan.</li></ul>`)+
  `<div class="sm">Data bawaan: berkas GPM_mentah_dan_Ground_Station.xlsx (8 titik GPM tahun 1998–2024 dan 5 stasiun hujan).</div>`}
 function slCalc(){const o=$('#slout');if(!o)return;const L=+$('#iL').value*1000,h=parseFloat($('#eH').value),m=parseFloat($('#eM').value),d=parseFloat($('#eD').value);
