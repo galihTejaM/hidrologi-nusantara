@@ -827,9 +827,11 @@ main table:not(.ntt) :is(th,td):not(:first-child)[style*="white-space:normal"][s
 main table :is(td,th) :is(input:not([type=checkbox]):not([type=radio]),select){text-align:center;text-align-last:center}
 main table td input:not([type=checkbox]):not([type=radio]){margin-inline:auto}
 main table:has(>tbody>tr>td:first-child>input[type=checkbox]) th:first-child{text-align:center!important}
-main .btn:not(table .btn){min-height:40px;box-sizing:border-box;vertical-align:middle;font-size:14px;line-height:1.25}
+/* tinggi memakai :where supaya tombol yang sudah ditentukan lebih tinggi (44–48 px) tidak mengecil */
+:where(main) .btn:where(:not(table .btn)){min-height:40px}
+main .btn:not(table .btn){box-sizing:border-box;vertical-align:middle;font-size:14px;line-height:1.25}
 main :is(a,label).btn:not([hidden]):not(.hid){display:inline-flex;align-items:center;justify-content:center}
-@media (pointer:coarse){main .btn:not(table .btn){min-height:44px}}
+@media (pointer:coarse){:where(main) .btn:where(:not(table .btn)){min-height:44px}}
 @media (max-width:560px){main table.tkv:not(.ntt) td{text-align:left!important}main table.tkv:not(.ntt) td[data-l]{text-align:right!important}main table.tkv:not(.ntt) td.tpj{text-align:left!important}}
 /* angka di kotak isian tabel tampil utuh: tanpa panah naik/turun, tepi dalam sempit */
 main table td input[type=number]{appearance:textfield;-moz-appearance:textfield;padding-left:5px!important;padding-right:5px!important}
