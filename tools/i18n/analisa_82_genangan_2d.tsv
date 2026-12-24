@@ -1,0 +1,115 @@
+// Kartu 2D keruntuhan bendungan (tab 10)
+2D keruntuhan bendungan	2D dam break	二维溃坝	2D ダム決壊
+Lihat daerah yang tergenang di hilir bila bendungan runtuh.	See which areas downstream are flooded if the dam fails.	查看大坝溃决时下游的淹没区域。	ダムが決壊した場合に下流で浸水する範囲を確認します。
+Elevasi dasar bendungan (m)	Dam base elevation (m)	坝底高程 (m)	ダム底部標高 (m)
+Elevasi puncak atau muka air saat runtuh (m)	Crest or water level at failure (m)	溃决时坝顶或水位高程 (m)	決壊時の天端標高または水位 (m)
+Volume tampungan pada elevasi itu (juta m³)	Storage volume at that elevation (million m³)	该高程的库容 (百万 m³)	その標高の貯水量 (百万 m³)
+Air yang dialirkan	Water released	下泄水流	流す水
+Bendungan runtuh	Dam failure	大坝溃决	ダム決壊
+Bendungan runtuh saat banjir rencana	Dam failure during the design flood	设计洪水期间溃坝	計画洪水時のダム決壊
+Banjir rencana tanpa runtuh	Design flood without failure	设计洪水（不溃坝）	計画洪水（決壊なし）
+Isi elevasi dasar, elevasi puncak, dan volume tampungan.	Enter the base elevation, crest elevation and storage volume.	请输入坝底高程、坝顶高程和库容。	底部標高、天端標高、貯水量を入力してください。
+Elevasi puncak harus lebih tinggi dari elevasi dasar. Tulis desimal dengan koma, misalnya 53,175.	The crest must be higher than the base. Check the decimal separator.	坝顶高程必须高于坝底高程。请检查小数点。	天端標高は底部標高より高くしてください。小数点を確認してください。
+Hidrograf banjir rencana di tab 5 belum dapat dihitung.	The design flood hydrograph in tab 5 cannot be calculated yet.	第 5 页的设计洪水过程线尚无法计算。	タブ 5 の計画洪水ハイドログラフはまだ計算できません。
+Letak bendungan, ketelitian, dan DEM sendiri	Dam location, resolution and your own DEM	坝址、精度和自备 DEM	ダムの位置、解像度、独自の DEM
+Lintang bendungan	Dam latitude	大坝纬度	ダムの緯度
+Bujur bendungan	Dam longitude	大坝经度	ダムの経度
+outlet DAS	catchment outlet	流域出口	流域出口
+Jarak sungai yang dihitung	River distance to simulate	计算的河道长度	計算する河川距離
+Ukuran sel	Cell size	网格尺寸	セルサイズ
+±# m, cepat	±# m, fast	±# m，快速	±# m、高速
+±# m, teliti	±# m, detailed	±# m，精细	±# m、詳細
+±# m	±# m	±# m	±# m
+Lama simulasi	Simulation length	模拟时长	シミュレーション時間
+DEM hilir sendiri (GeoTIFF), opsional	Your own downstream DEM (GeoTIFF), optional	自备下游 DEM（GeoTIFF），可选	独自の下流 DEM（GeoTIFF）、任意
+Misalnya DEMNAS atau LiDAR.	For example DEMNAS or LiDAR.	例如 DEMNAS 或 LiDAR。	例：DEMNAS または LiDAR。
+Koreksi tajuk pohon (matikan untuk DEM muka tanah)	Tree canopy correction (turn off for a bare-earth DEM)	树冠校正（裸地 DEM 请关闭）	樹冠補正（地表面 DEM ではオフ）
+Hitung genangan	Calculate flooding	计算淹没	浸水を計算
+Hentikan	Stop	停止	停止
+Debit puncak bobol	Peak breach discharge	溃口洪峰流量	決壊ピーク流量
+(rentang #%: #–#)	(#% range: #–#)	（#% 区间：#–#）	（#% 範囲：#–#）
+rumus dan bukaannya diatur di	formula and breach are set in	公式和溃口在此设置：	式と決壊口の設定：
+Banjir rencana # tahun	#-year design flood	# 年一遇设计洪水	# 年確率の計画洪水
+Banjir rencana PMF	PMF design flood	PMF 设计洪水	PMF 計画洪水
+Isian berubah.	Inputs changed.	输入已更改。	入力が変わりました。
+Hasil di bawah memakai isian sebelumnya; tekan Hitung genangan untuk memperbaruinya.	The results below use the previous inputs; press Calculate flooding to update them.	以下结果基于先前的输入；点击“计算淹没”更新。	以下は以前の入力による結果です。「浸水を計算」で更新してください。
+Ringkasan hitungan terakhir. Tekan Hitung genangan untuk menampilkan petanya lagi.	Summary of the last run. Press Calculate flooding to show the map again.	上次计算的摘要。点击“计算淹没”再次显示地图。	前回の計算の要約です。「浸水を計算」で地図を再表示します。
+luas tergenang	flooded area	淹没面积	浸水面積
+debit puncak masuk	peak inflow	入流洪峰流量	流入ピーク流量
+permukiman tergenang	built-up area flooded	淹没居民地	浸水した市街地
+lahan pertanian tergenang	cropland flooded	淹没农田	浸水した農地
+DEM Anda menutup #% daerah hitungan; sisanya memakai Terrain Tiles yang di dataran rendah bisa beberapa meter lebih tinggi.	Your DEM covers #% of the area; the rest uses Terrain Tiles, which can be several metres too high in lowlands.	您的 DEM 覆盖计算区域的 #%；其余使用 Terrain Tiles，低地可能偏高数米。	独自 DEM は計算範囲の #% を覆い、残りは低地で数 m 高くなり得る Terrain Tiles を使います。
+DEM Anda menutup #% daerah hitungan; sisanya memakai Copernicus GLO-30.	Your DEM covers #% of the area; the rest uses Copernicus GLO-30.	您的 DEM 覆盖计算区域的 #%；其余使用 Copernicus GLO-30。	独自 DEM は計算範囲の #% を覆い、残りは Copernicus GLO-30 を使います。
+Tutupan lahan belum bisa diambil, jadi kekasaran memakai satu nilai (n #) tanpa koreksi tajuk; luas genangan cenderung terlalu kecil. Coba hitung lagi.	Land cover could not be loaded, so one roughness value (n #) is used without canopy correction; the flooded area tends to be too small. Try again.	无法获取土地覆盖，因此使用单一糙率 (n #) 且无树冠校正；淹没面积可能偏小。请重试。	土地被覆を取得できないため、単一の粗度 (n #) を使い樹冠補正はしていません。浸水面積は過小になりがちです。再計算してください。
+Elevasi dasar isian # m, sedangkan DEM di titik itu # m.	The base elevation entered is # m, while the DEM gives # m there.	输入的坝底高程为 # m，而该处 DEM 为 # m。	入力した底部標高は # m、同地点の DEM は # m です。
+Periksa letak bendungan dan acuan elevasinya.	Check the dam location and the vertical datum.	请检查坝址和高程基准。	ダムの位置と標高基準を確認してください。
+Daerahnya luas, jadi sel diperbesar menjadi ±# m.	The area is large, so cells were enlarged to ±# m.	区域较大，网格已放大至 ±# m。	範囲が広いため、セルを ±# m に拡大しました。
+Genangan mencapai tepi daerah hitungan. Pilih jarak sungai yang lebih panjang.	Flooding reaches the edge of the area. Choose a longer river distance.	淹没已到达计算区域边缘。请选择更长的河道距离。	浸水が計算範囲の端に達しました。より長い河川距離を選んでください。
+Kapan air tiba	When the water arrives	洪水到达时间	水の到達時刻
+Jarak di sungai	River distance	河道距离	河川距離
+Air tiba	Arrival	到达	到達
+Terdalam (m)	Deepest (m)	最大水深 (m)	最大水深 (m)
+Muka air maks (m)	Max water level (m)	最高水位 (m)	最高水位 (m)
+Laju maks (m/s)	Max velocity (m/s)	最大流速 (m/s)	最大流速 (m/s)
+Bahaya	Hazard	危险	危険度
+belum tiba	not reached	未到达	未到達
+Waktu sejak simulasi mulai (jam)	Time since start (h)	自模拟开始时间 (h)	開始からの時間 (h)
+Luas tergenang (km²)	Flooded area (km²)	淹没面积 (km²)	浸水面積 (km²)
+Luas tergenang	Flooded area	淹没面积	浸水面積
+Luas tergenang di hilir bendungan	Flooded area downstream of the dam	大坝下游淹没面积	ダム下流の浸水面積
+Arti tingkat bahaya H1 sampai H6	Meaning of hazard levels H1 to H6	危险等级 H1 至 H6 的含义	危険度 H1～H6 の意味
+Tingkat	Level	等级	レベル
+Artinya	Meaning	含义	意味
+Umumnya aman	Generally safe	一般安全	おおむね安全
+Tidak aman untuk mobil kecil	Unsafe for small cars	对小型车辆不安全	小型車には危険
+Tidak aman untuk kendaraan, anak, dan lansia	Unsafe for vehicles, children and the elderly	对车辆、儿童和老人不安全	車両、子ども、高齢者には危険
+Tidak aman untuk orang dan kendaraan	Unsafe for people and vehicles	对人和车辆不安全	人と車両に危険
+Bangunan biasa dapat rusak	Ordinary buildings may be damaged	普通建筑可能受损	一般の建物が損傷するおそれ
+Semua jenis bangunan dapat runtuh	All building types may collapse	各类建筑均可能倒塌	あらゆる建物が倒壊するおそれ
+aliran 2D inersia lokal, sel ±# m, # jam; kekasaran Manning menurut tutupan lahan.	2D local-inertia flow, ±# m cells, # h; Manning roughness from land cover.	二维局部惯性水流，±# m 网格，# 小时；曼宁糙率取自土地覆盖。	2D 局所慣性流れ、±# m セル、# 時間。マニング粗度は土地被覆による。
+Selisih neraca air #%.	Water balance error #%.	水量平衡误差 #%。	水収支誤差 #%。
+Batasan:	Limits:	局限：	制限：
+untuk kajian awal; dasar sungai, tanggul, jembatan, anak sungai, dan pasang laut tidak ada di DEM, dan air di dekat bendungan bisa tiba lebih cepat dari hitungan.	for preliminary study; riverbed, levees, bridges, tributaries and tides are not in the DEM, and water near the dam may arrive sooner than calculated.	仅供初步研究；DEM 不含河床、堤防、桥梁、支流和潮汐，坝址附近的水可能比计算更早到达。	予備検討用です。河床、堤防、橋、支川、潮位は DEM に含まれず、ダム付近では計算より早く到達する可能性があります。
+Penampang sungai ukur dan DEM rinci	Surveyed river cross-sections and a detailed DEM	实测河道断面和精细 DEM	実測の河川断面と詳細な DEM
+Elevasi cadangan.	Backup elevation.	备用高程。	予備の標高。
+Server elevasi belum bisa dihubungi, jadi dipakai Terrain Tiles yang di dataran rendah bisa beberapa meter lebih tinggi; luas genangan cenderung terlalu kecil.	The elevation server could not be reached, so Terrain Tiles are used, which can be several metres too high in lowlands; the flooded area tends to be too small.	无法连接高程服务器，因此使用 Terrain Tiles，低地可能偏高数米；淹没面积可能偏小。	標高サーバーに接続できないため、低地で数 m 高くなり得る Terrain Tiles を使いました。浸水面積は過小になりがちです。
+Mencari arah aliran ke hilir…	Finding the downstream path…	正在寻找下游流向…	下流の流路を探しています…
+Mengambil elevasi hilir…	Loading downstream elevation…	正在获取下游高程…	下流の標高を取得中…
+Mengambil tutupan lahan…	Loading land cover…	正在获取土地覆盖…	土地被覆を取得中…
+Menyiapkan medan…	Preparing terrain…	正在准备地形…	地形を準備中…
+Mengalirkan air, jam ke-# dari #…	Routing water, hour # of #…	正在演算水流，第 # / # 小时…	水を流しています、# / # 時間…
+Letak bendungan belum diketahui. Impor batas DAS di tab # atau isi lintang dan bujurnya.	The dam location is unknown. Import the catchment boundary in tab # or enter its latitude and longitude.	坝址未知。请在第 # 页导入流域边界或输入经纬度。	ダムの位置が不明です。タブ # で流域界を取り込むか、緯度と経度を入力してください。
+Letak bendungan di luar wilayah Indonesia. Periksa lintang dan bujur.	The dam location is outside Indonesia. Check the latitude and longitude.	坝址不在印度尼西亚境内。请检查经纬度。	ダムの位置がインドネシア国外です。緯度と経度を確認してください。
+Letak bendungan berada di laut atau di luar daerah hitungan.	The dam location is in the sea or outside the area.	坝址位于海中或计算区域之外。	ダムの位置が海上または計算範囲外です。
+Berkas DEM tidak mencakup daerah hilir bendungan.	The DEM file does not cover the area downstream of the dam.	DEM 文件未覆盖大坝下游区域。	DEM ファイルがダム下流を覆っていません。
+Hitungan belum berhasil. Periksa sambungan internet lalu coba lagi.	The calculation did not finish. Check the internet connection and try again.	计算未完成。请检查网络连接后重试。	計算できませんでした。インターネット接続を確認して再試行してください。
+Berkas belum tersimpan. Coba lagi.	The file was not saved. Try again.	文件未保存。请重试。	ファイルを保存できませんでした。再試行してください。
+Unduh GeoTIFF kedalaman	Download depth GeoTIFF	下载水深 GeoTIFF	水深 GeoTIFF をダウンロード
+Kemajuan hitungan genangan	Flood calculation progress	淹没计算进度	浸水計算の進捗
+Peta genangan 2D di hilir bendungan	2D flood map downstream of the dam	大坝下游二维淹没图	ダム下流の 2D 浸水図
+Perbesar peta	Zoom in	放大地图	地図を拡大
+Perkecil peta	Zoom out	缩小地图	地図を縮小
+Geser waktu	Move through time	拖动时间	時刻を移動
+Putar	Play	播放	再生
+Jeda	Pause	暂停	一時停止
+Animasi	Animation	动画	アニメーション
+Kedalaman maks	Max depth	最大水深	最大水深
+Kecepatan maks	Max velocity	最大流速	最大流速
+Waktu tiba	Arrival time	到达时间	到達時間
+Tingkat bahaya	Hazard level	危险等级	危険度
+Kedalaman (m)	Depth (m)	水深 (m)	水深 (m)
+Kecepatan (m/s)	Velocity (m/s)	流速 (m/s)	流速 (m/s)
+Tiba setelah (jam)	Arrives after (h)	到达时间 (h)	到達まで (h)
+Bendungan	Dam	大坝	ダム
+# jam # menit	# h # min	# 小时 # 分	# 時間 # 分
+Sekarang # m	Now # m	当前 # m	現在 # m
+terdalam # m	deepest # m	最深 # m	最深 # m
+tiba # jam	arrives # h	# 小时到达	# 時間で到達
+laju maks # m/s	max velocity # m/s	最大流速 # m/s	最大流速 # m/s
+bahaya H1	hazard H1	危险 H1	危険度 H1
+bahaya H2	hazard H2	危险 H2	危険度 H2
+bahaya H3	hazard H3	危险 H3	危険度 H3
+bahaya H4	hazard H4	危险 H4	危険度 H4
+bahaya H5	hazard H5	危险 H5	危険度 H5
+bahaya H6	hazard H6	危险 H6	危険度 H6
+Titik ini tidak tergenang.	This point is not flooded.	该点未被淹没。	この地点は浸水しません。

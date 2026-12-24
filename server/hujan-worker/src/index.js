@@ -3,14 +3,17 @@
 // Token NASA Earthdata hanya ada di rahasia Worker EARTHDATA_TOKEN, tidak pernah ke HP dan tidak ditulis di log.
 // Permintaan: {titik:[[lintang,bujur],…] (≤ 10), mulai, selesai} (ISO UTC, ≤ 11 hari).
 // segar:true = ambil lagi dari NASA walau ada di simpanan sementara server. Dengan alir:true jawabannya berbaris: {selesai,jumlah} tiap titik terbaca, lalu satu baris jawaban atau {galat}.
+// GET /medan = potongan berkas elevasi Copernicus GLO-30 (src/medan.js), dengan pemeriksaan login dan blokir yang sama.
 // Jawaban: {versi:"final"|"late", titik:[[mm/jam atau null tiap 30 menit],…]}; indeks 0 = mulai.
 import { pakaiJatah, terblokir } from "../../bersama/pengaman.js";
 export { PenghitungKuota } from "../../bersama/pengaman.js";
+import { bacaMedan, ambilMedan } from "./medan.js";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*", // aman: tidak memakai cookie, setiap permintaan wajib membawa token login
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type, Authorization",
+  "Access-Control-Max-Age": "86400",
 };
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...CORS } });
 const LAYANAN = "https://api.giovanni.earthdata.nasa.gov/timeseries";
@@ -44,6 +47,7 @@ async function periksaToken(token, projectId) {
 
 // ---------- kuota harian per akun ----------
 const pakaiKuota = (env, uid) => pakaiJatah(env, "akun:" + uid, parseInt(env.KUOTA_HARIAN || "40", 10), true);
+const kuotaMedan = (env, uid) => pakaiJatah(env, "medan:" + uid, parseInt(env.KUOTA_MEDAN || "400", 10), true);
 
 // ---------- pemeriksaan permintaan ----------
 export function baca(d) {
@@ -91,12 +95,19 @@ async function ambilTitik(env, ctx, produk, [lat, lon], q) {
 export default {
   async fetch(req, env, ctx) {
     if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
-    if (req.method !== "POST" || new URL(req.url).pathname !== "/hujan") return json({ galat: "Tidak ditemukan" }, 404);
+    const url = new URL(req.url), medan = req.method === "GET" && url.pathname === "/medan";
+    if (!medan && (req.method !== "POST" || url.pathname !== "/hujan")) return json({ galat: "Tidak ditemukan" }, 404);
     const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
     let uid = null;
     try { uid = await periksaToken(token, env.FIREBASE_PROJECT_ID); } catch (_) {}
     if (!uid) return json({ galat: "Masuk ke akun dulu." }, 401);
     if (await terblokir(env, uid, token)) return json({ galat: "Akun Anda diblokir" }, 403);
+    if (medan) {
+      const m = bacaMedan(url.searchParams);
+      if (!m) return json({ galat: "Permintaan tidak valid" }, 400);
+      if (!(await kuotaMedan(env, uid))) return json({ galat: "Kuota harian habis" }, 429);
+      return ambilMedan(m, ctx, CORS).catch((e) => { console.error("medan:", e.message); return json({ galat: "Elevasi belum bisa diambil" }, 502); });
+    }
     let q = null;
     try { q = baca(await req.json()); } catch (_) {}
     if (!q) return json({ galat: "Permintaan tidak valid" }, 400);

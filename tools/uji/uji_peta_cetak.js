@@ -1,4 +1,4 @@
-// Uji peta tab 10 dan peta dasar: rumus bayangan relief terhadap acuan, 3 kartu, legenda dan nama tidak bertumpuk, huruf SVG aman di Android,
+// Uji peta tab 10 dan peta dasar: rumus bayangan relief terhadap acuan, 4 kartu, legenda dan nama tidak bertumpuk, huruf SVG aman di Android,
 // pilihan peta dasar dan warna luar batas DAS (tab 10 dan tab 3), tanpa internet, simpan-pulihkan, pekerjaan lama tetap polos,
 // pekerjaan kosong, HP 360 px, laptop, kontras tema cerah dan gelap, 4 bahasa, dan debit tetap. Ubin peta dibuat di sini, tanpa internet.
 // Siapkan: npx http-server www -p 8790 -s   lalu: node tools/uji/uji_peta_cetak.js
@@ -45,7 +45,7 @@ const TINGGI=png(256,256,x=>{const z=32768+300+x*2;return[z>>8,z&255,0]}),HIJAU=
   cek('tinggi ubin Terrarium: 0; 1.012,5; dan −1 m',JSON.stringify(a.t)==='[0,1012.5,-1]',a.t);cek('bayangan relief = contoh terbitan (153,82 dengan pi 22/7; 154,03 dengan pi sebenarnya)',Math.abs(contoh(22/7)-153.82)<.005&&Math.abs(a.e-contoh(Math.PI))<.001,[a.e,contoh(22/7),contoh(Math.PI)]);cek('bayangan bidang miring = hitungan vektor (5 keadaan, termasuk tepi)',a.b.every(v=>v<2e-5),a.b);
 
   const s=await pg.evaluate(async()=>{const o={qp:LAST.mS};await ke(7);await dasar();const K=[...document.querySelectorAll('#p7 .card')];o.k=K.map(k=>k.querySelector('h2').dataset.k||k.querySelector('h2').textContent);o.kk=K.map(k=>[...k.querySelectorAll('.kk')].map(e=>e.textContent));o.b=PG.plBase&&PG.plBase.jenis;o.luar=PG.luar;o.p=await piksel();o.sum=document.getElementById('plsvg').textContent;o.sub=document.querySelectorAll('#plvek path[stroke="#be123c"]').length;return o});
-  cek('tab 10 berisi 3 kartu, masing-masing satu kalimat',JSON.stringify(s.k)===JSON.stringify(['Pratinjau dan unduh','Lapisan dan peta dasar','Kertas dan judul'])&&s.kk.every(k=>k.length===1&&/^[^.]+\.$/.test(k[0])),[s.k,s.kk]);
+  cek('tab 10 berisi 4 kartu, masing-masing satu kalimat',JSON.stringify(s.k)===JSON.stringify(['Pratinjau dan unduh','Lapisan dan peta dasar','Kertas dan judul','2D keruntuhan bendungan'])&&s.kk.every(k=>k.length===1&&/^[^.]+\.$/.test(k[0])),[s.k,s.kk]);
   cek('contoh memakai Satelit + relief, luar DAS abu-abu, dalam DAS berwarna',s.b==='satelit'&&s.luar==='abu'&&Math.max(...s.p.luar)-Math.min(...s.p.luar)<6&&s.p.dalam[1]-s.p.dalam[0]>25,s);
   cek('sumber peta dasar tertulis di lembar',/Sentinel-2 cloudless/.test(s.sum)&&/Terrain Tiles/.test(s.sum)&&/OpenStreetMap/.test(s.sum));cek('17 batas sub-DAS tergambar',s.sub===17,s.sub);
   const L=await pg.evaluate(async()=>{const o=[];for(const [pap,ori] of [['A4','L'],['A4','P'],['A3','L'],['A3','P']]){await ubah('plpap',pap);await ubah('plori',ori);for(const m of ['grid','thiessen','isohyet']){PG.method=m;pgRender();await jeda(400);o.push([pap+ori+m,tumpuk(),tumpuk('plsvg','#plvek text'),kecil()])}}PG.method='grid';await ubah('plpap','A4');await ubah('plori','L');return o});
@@ -74,7 +74,7 @@ const TINGGI=png(256,256,x=>{const z=32768+300+x*2;return[z>>8,z&255,0]}),HIJAU=
   cek('pekerjaan lama tanpa pilihan ini tetap polos dan berwarna seperti semula',b.join()==='polos,warna,warna,polos,warna',b);await pg.context().close()})();
 
  const kosong=(async()=>{const pg=await buka('id',HP,{meta:{awal:'kosong'}});const a=await pg.evaluate(async()=>{tab(7);await jeda(1500);const e=document.getElementById('p7');return{k:e.querySelectorAll('.card').length,t:e.textContent,w:document.documentElement.scrollWidth}});
-  cek('pekerjaan kosong: tab 10 berisi pesan data belum ada, tanpa Way Apu, tidak melebar',a.k===1&&/belum dapat dibuat/.test(a.t)&&!/Way Apu/.test(a.t)&&a.w<=360,a);await pg.context().close();
+  cek('pekerjaan kosong: tab 10 berisi pesan data belum ada dan kartu genangan kosong, tanpa Way Apu, tidak melebar',a.k===2&&/belum dapat dibuat/.test(a.t)&&!/Way Apu/.test(a.t)&&a.w<=360,a);await pg.context().close();
   const pt=await buka('id',{},{putus:true}),b=await pt.evaluate(async()=>{await ke(7);await dasar();const r=await plRaster(96,'image/png');return{s:document.getElementById('plbst').textContent,g:document.getElementById('pldasar').getAttribute('display'),n:document.querySelectorAll('#plvek path').length,r:r.blob.size,sum:/Sentinel/.test(document.getElementById('plstat').textContent)}});
   cek('tanpa internet: pesan jelas, peta tanpa peta dasar tetap bisa diunduh',/tidak dapat dimuat/.test(b.s)&&b.g==='none'&&b.n>20&&b.r>20000&&!b.sum,b);await pt.context().close()})();
 
@@ -86,7 +86,7 @@ const TINGGI=png(256,256,x=>{const z=32768+300+x*2;return[z>>8,z&255,0]}),HIJAU=
      if(hp)c.querySelectorAll('summary,.btn,select,input:not([type=checkbox]):not([type=range])').forEach(e=>{const b=e.getBoundingClientRect();if(b.height&&b.height<40)r.kecil.push([e.textContent.slice(0,20)||e.id,Math.round(b.height)])})}}
    if(hp){const b=document.querySelector('[data-pllebar]'),k=b.closest('.cc');if(k.classList.contains('min'))k.querySelector('h2').click();await jeda(500);const s=document.getElementById('plsvg'),l0=s.getBoundingClientRect().width;b.click();await jeda(300);r.besar=[l0,s.getBoundingClientRect().width,document.documentElement.scrollWidth]}
    return r},hp);
-  const hp=await buka('id',HP),a=await ukur(hp,true);cek('HP 360 px: tidak melebar, tiap kartu bisa dibuka',a.lebar.length===6&&a.lebar.every(v=>v<=0)&&a.buka.every(Boolean),[a.lebar,a.buka]);cek('HP: tombol dan isian mudah disentuh (≥ 40 px)',!a.kecil.length,a.kecil);
+  const hp=await buka('id',HP),a=await ukur(hp,true);cek('HP 360 px: tidak melebar, tiap kartu bisa dibuka',a.lebar.length===8&&a.lebar.every(v=>v<=0)&&a.buka.every(Boolean),[a.lebar,a.buka]);cek('HP: tombol dan isian mudah disentuh (≥ 40 px)',!a.kecil.length,a.kecil);
   cek('HP: kontras ≥ 4,5:1 tema cerah dan gelap',!a.k.length,a.k.slice(0,10));cek('HP: Perbesar pratinjau memperbesar lembar tanpa melebarkan halaman',a.besar[1]>a.besar[0]*1.8&&a.besar[2]<=360,a.besar);await hp.context().close();
   const lp=await buka('id'),b=await ukur(lp,false);cek('laptop: tidak melebar, kontras ≥ 4,5:1 tema cerah dan gelap',b.lebar.every(v=>v<=0)&&!b.k.length,[b.lebar,b.k.slice(0,10)]);await lp.context().close()})();
 

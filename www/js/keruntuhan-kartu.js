@@ -30,6 +30,7 @@ function parameter(){return{hw:isi('krbhw'),hb:isi('krbhb'),V:isi('krbv')*1e6,li
 // titik lengkap bila jarak, kemiringan, dan lebar terisi; z kosong = 1 dan n kosong = 0,035 (sama dengan bawaan Muskingum-Cunge tab 6)
 function titikSah(){const ok=[],kurang=[];TK.forEach((t,i)=>{const o={nm:t.nm.trim()||'Titik '+(i+1),x:num(t.x),S0:num(t.S0),B:num(t.B),z:t.z.trim()===''?1:num(t.z),n:t.n.trim()===''?0.035:num(t.n),el:num(t.el)};
  (o.x>0&&o.S0>0&&o.B>0&&o.z>=0&&o.n>0?ok:kurang).push(o)});return{ok:ok.sort((a,b)=>a.x-b.x),kurang}}
+HidroRuntuh.isian=parameter;// dipakai kartu 2D keruntuhan bendungan (tab 10)
 function hitung(){const p=parameter(),R=HidroRuntuh.bobol(p);if(!R)return null;const T=titikSah();return{p,R,T,H:HidroRuntuh.telusur(R,T.ok,p.Q0,{mcKX,muskingum})}}
 const jam=v=>g(v,v<10?2:1),tr=(c,b)=>`<tr${b?' class="krbd"':''}>${c.map((x,i)=>`<td${i?'':' style="text-align:left"'}>${x}</td>`).join('')}</tr>`,th=c=>`<tr>${c.map((x,i)=>`<th${i?'':' style="text-align:left"'}>${x}</th>`).join('')}</tr>`;
 function grafik(D){const{R,H}=D,akhir=Math.max(R.tb,...H.titik.map(t=>{let i=t.q.length-1;const a=D.p.Q0+0.01*(t.qp-D.p.Q0);while(i>0&&t.q[i]<a)i--;return i*H.dt})),n=Math.min(H.n,Math.ceil(akhir/H.dt)+1),
