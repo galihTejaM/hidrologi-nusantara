@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-24p',items:[
+ baru:[{id:'2026-12-25a',items:[
+   {i:'map',t:'Lahan yang tergenang banjir',p:'Luas permukiman, pertanian, hutan, dan lahan lain yang tergenang, lengkap dengan peta dan grafik yang mengikuti animasi (tab 10).'}]},
+  {id:'2026-12-24p',items:[
    {i:'map',t:'Animasi genangan 2D keruntuhan bendungan',p:'Isi elevasi dan volume bendungan, lalu lihat air mengalir ke hilir beserta arah arus, waktu tiba, dan tingkat bahayanya (tab 10).'}]},
   {id:'2026-12-24o',items:[
    {i:'star',t:'Skenario hujan ekstrem 24, 48, dan 72 jam',p:'Kartu 5.5 menampilkan hidrograf dan tabel hujan 24, 48, dan 72 jam untuk semua kala ulang; ikut masuk jurnal, laporan, dan Excel.'}]},
