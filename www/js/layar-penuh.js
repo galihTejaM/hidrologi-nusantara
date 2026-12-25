@@ -14,10 +14,11 @@ function pasang(o){const{box,el}=o,b=document.createElement('button');b.type='bu
   gr.style.setProperty('--n',G.length);gr.innerHTML=G.map(([k,t])=>`<figure><figcaption>${t}</figcaption><canvas class="gngr" data-lpgr="${k}" role="img" aria-label="${t}"></canvas></figure>`).join('');
   el.before(tempat);isi.append(el);d.showModal();document.documentElement.classList.add('lpon');history.pushState({lpn:1},'');o.ganti([...gr.querySelectorAll('canvas')]);requestAnimationFrame(()=>o.pas());
   if(!native()&&document.fullscreenEnabled&&!document.fullscreenElement)document.documentElement.requestFullscreen().then(()=>{if(d.open)penuh=true;else document.exitFullscreen().catch(()=>{})},()=>{})}
- // peta dikembalikan ke kartu; dipanggil sekali oleh peristiwa close, dari mana pun dialog ditutup
- function kembali(){if(tempat.parentNode)tempat.replaceWith(el);document.documentElement.classList.remove('lpon');o.ganti(null);gr.innerHTML='';if(penuh){penuh=false;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}if(history.state&&history.state.lpn)history.back();requestAnimationFrame(()=>{o.pas();b.focus({preventScroll:true});el.scrollIntoView({block:'nearest'})})}
- b.onclick=buka;d.addEventListener('close',kembali);d.addEventListener('click',e=>{const q=e.target.closest('[data-lp]');if(!q)return;if(q.dataset.lp==='tutup')d.close();else setAtur(!d.classList.contains('atur'))});
- addEventListener('popstate',()=>{if(d.open)d.close()});document.addEventListener('fullscreenchange',()=>{if(penuh&&!document.fullscreenElement&&d.open){penuh=false;d.close()}});
+ // peta dikembalikan ke kartu saat itu juga: peristiwa close bisa terlambat di perangkat lambat dan kartunya sempat kosong. Peristiwa itu tetap didengar untuk Esc
+ const tutup=()=>{d.close();kembali()};
+ function kembali(){if(d.open||!tempat.parentNode)return;tempat.replaceWith(el);document.documentElement.classList.remove('lpon');o.ganti(null);gr.innerHTML='';if(penuh){penuh=false;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}if(history.state&&history.state.lpn)history.back();requestAnimationFrame(()=>{o.pas();b.focus({preventScroll:true});el.scrollIntoView({block:'nearest'})})}
+ b.onclick=buka;d.addEventListener('close',kembali);d.addEventListener('click',e=>{const q=e.target.closest('[data-lp]');if(!q)return;if(q.dataset.lp==='tutup')tutup();else setAtur(!d.classList.contains('atur'))});
+ addEventListener('popstate',()=>{if(d.open)tutup()});document.addEventListener('fullscreenchange',()=>{if(penuh&&!document.fullscreenElement&&d.open){penuh=false;tutup()}});
  return{buka,terbuka:()=>d.open}}
 window.HidroLayarPenuh={pasang};
 })();
