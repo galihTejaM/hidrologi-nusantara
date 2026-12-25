@@ -4,11 +4,11 @@
 (function(){
 'use strict';
 const T=(s,v)=>window.T?window.T(s,v):s;
-// Tampilan bersih: peringatan panjang (.w) juga dipendekkan menjadi 3 baris bila tidak berisi tombol/isian
+// Tampilan bersih: peringatan panjang (.w) juga dipendekkan menjadi 3 baris bila tidak berisi tombol/isian; kelas utuh = peringatan penting yang tidak dipendekkan
 const SEL='main .sub, main .sm, main .nt, html.rapi main section .w';
 let tm=0;
 function pass(){tm=0;document.querySelectorAll(SEL).forEach(e=>{
- if(e.classList.contains('open')||e.closest('#p5,table,#flow,.flow,#home,#npf,.hub,.hubr'))return;
+ if(e.classList.contains('open')||e.closest('#p5,table,#flow,.flow,#home,#npf,.hub,.hubr,.utuh'))return;
  if(e.offsetParent===null)return;
  if(e.classList.contains('w')&&!e.classList.contains('rk')&&e.querySelector('button,input,select,a,ul,ol,table,details,svg:not(.ikw)'))return;
  const was=e.classList.contains('rk');if(!was){if(e.textContent.length<110)return;e.classList.add('rk')}
