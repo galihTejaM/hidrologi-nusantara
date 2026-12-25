@@ -42,7 +42,8 @@ window.HidroFitur={
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
  baru:[{id:'2026-12-25d',items:[
-   {i:'map',t:'Peta banjir hulu 3D',p:'Putar DAS dalam 3D dan lihat partikel arus mengikuti laju air (kartu 10.5).'}]},
+   {i:'map',t:'Peta banjir hulu 3D',p:'Putar DAS dalam 3D dan lihat partikel arus mengikuti laju air (kartu 10.5).'},
+   {i:'map',t:'Animasi banjir layar penuh',p:'Peta, tombol Putar, dan semua grafik berjajar dalam satu layar (kartu 10.4 dan 10.5).'}]},
   {id:'2026-12-25c',items:[
    {i:'map',t:'Banjir 2D di hulu bendungan',p:'Lihat animasi hujan 24, 48, atau 72 jam mengalir dari seluruh DAS ke bendungan, kala ulang 1,01 tahun sampai PMF (tab 10).'}]},
   {id:'2026-12-25b',items:[
