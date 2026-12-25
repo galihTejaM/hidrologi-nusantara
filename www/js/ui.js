@@ -77,6 +77,7 @@ const MI={kunci:'<rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="
  unduh:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',upd:'<path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',about:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
  tema:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/>',font:'<path d="M4 19l5-14 5 14M6 14h6"/><path d="M15 19l3-8 3 8M16 16.5h4"/>',lang:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',
  chev:'<path d="M9 6l6 6-6 6"/>',ai:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>'};
+MI.simpan='<ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/>';
 const mIt=(a,ic,t,sub)=>`<button type="button" class="shi mi" ${a}><i class="mic">${SVG(MI[ic],20)}</i><span class="mtx"><b>${t}</b>${sub?`<span>${sub}</span>`:''}</span><i class="mch">${SVG(MI.chev,18)}</i></button>`;
 const grp=(t,h)=>h.trim()?`<div class="mgrp"><p class="mgt">${t}</p><div class="mgl">${h}</div></div>`:'';
 const MI_FP='<path d="M12 11v4M8.5 8.5A5 5 0 0 1 17 12v1M7 12c0 3 .7 5 2 7M17 16c-.4 1.6-1 2.8-1.8 4M12 7a5 5 0 0 0-5 5M4.5 9A8.5 8.5 0 0 1 19.5 9M12 15c0 2-.4 3.5-1.2 5"/>';
@@ -93,11 +94,20 @@ function setGroups(cu){return `${cu&&window.HidroAdmin&&HidroAdmin.aktif()?grp(T
   ${grp(T('Aplikasi'),`${window.HidroUpdate?mIt('data-ui="upd"','upd',T(HidroUpdate.web?'Cek versi website':'Cek pembaruan aplikasi'),'<span id="vlok">…</span>')+(HidroUpdate.web?mIt('data-ui="apk"','unduh',T('Unduh aplikasi Android'),T('Berkas APK · gratis')):''):''}
    ${window.HidroAsisten?mIt('data-ui="asisten"','ai',T('Asisten AI'),HidroAsisten.aktif()?HidroAsisten.subJudul():T('Segera hadir · menunggu dukungan donatur')):''}
    ${window.HidroAIFab?(()=>{const on=HidroAIFab.nyala();return `<button type="button" class="shi mi" data-ui="aifab" role="switch" aria-checked="${on}"><i class="mic">${SVG('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z"/>',20)}</i><span class="mtx"><b>${T('Tombol Asisten melayang')}</b><span>${T('Tombol AI bundar di layar; geser untuk memindahkan')}</span></span><i class="msw${on?' on':''}" aria-hidden="true"></i></button>`})():''}
+   ${window.HidroSimpananPeta?mIt('data-ui="simpanan"','simpan',T('Simpanan peta'),'<span id="spuk">…</span>'):''}
    ${window.HidroKenal?mIt('data-ui="kenal"','about',T('Pengenalan aplikasi'),T('Keunggulan, petunjuk singkat, dan pembaruan fitur')):''}
    ${window.HidroFitur&&HidroFitur.modul?mIt('data-ui="fitur"','about',T('Fitur yang tersedia'),T('{n} modul, {m} fitur',{n:HidroFitur.modul.length,m:HidroFitur.modul.reduce((a,x)=>a+x.items.length,0)})):''}
    ${mIt('data-ui="about"','about',T('Tentang aplikasi'),T('Penyusun dan kontak'))}`)}
   ${cu?grp(T('Akun'),`${mIt('data-ui="akkeluar"','keluar',T('Keluar akun'),esc(cu.email))}
    ${mIt('data-ui="akhapus"','trash',T('Hapus akun'),T('Hapus akun beserta semua pekerjaan dan data'))}`.replace(/class="shi mi" data-ui="akhapus"/,'class="shi mi mhps" data-ui="akhapus"')):''}`}
+// peta, elevasi, dan hitungan banjir terakhir yang tersimpan di perangkat (simpanan-peta.js)
+const spMB=n=>(n/1e6).toLocaleString(window.HidroI18n?HidroI18n.locale():'id-ID',{maximumFractionDigits:n<1e7?1:0})+' MB';
+function simpananTulis(){const e=document.getElementById('spuk');if(e)HidroSimpananPeta.ukuran().then(u=>{e.textContent=u.ada?T('{n} di perangkat ini',{n:spMB(u.semua)}):T('Tidak tersedia di peramban ini')})}
+async function simpananSheet(pesan,berhasil){const u=await HidroSimpananPeta.ukuran(),b=(t,k)=>`<div class="abr"><span>${t}</span><b>${T('{n} dari {m}',{n:spMB(u[k]),m:spMB(u.batas[k])})}</b></div>`;
+ sheet(`<h3 class="mhd">${T('Simpanan peta')}</h3><div class="akx"><p class="aktx">${T('Yang pernah dibuka di kartu 10.4 dan 10.5 disimpan di perangkat ini, jadi tidak diunduh lagi. Bila penuh, yang paling lama tidak dipakai dihapus.')}</p>
+  ${u.ada?`<div class="abl">${b(T('Peta dasar'),'peta')}${b(T('Elevasi dan tutupan lahan'),'medan')}${b(T('Hitungan banjir terakhir'),'hasil')}</div>`:''}
+  <p class="aktx tsm">${T('Mengosongkan simpanan tidak menghapus Pekerjaan Anda.')}</p><div id="spmsg" class="pfmsg${berhasil?' ok':''}" role="status">${pesan||(u.ada?'':T('Tidak tersedia di peramban ini'))}</div>
+  <div class="akbt"><button type="button" class="akno" data-ui="close">${T('Tutup')}</button><button type="button" class="pfsv" data-ui="simpanankosong" ${u.semua?'':'disabled'}>${T('Kosongkan')}</button></div></div>`)}
 function keluarSheet(){const cu=window.HidroCloud&&HidroCloud.user();if(!cu)return;
  sheet(`<h3 class="mhd">${T('Keluar akun?')}</h3><div class="akx"><p class="aktx">${T('Pekerjaan Anda tetap tersimpan di cloud dan muncul lagi saat Anda masuk dengan akun ini.')}</p>
   <div id="akmsg" class="pfmsg" role="status"></div><div class="akbt"><button type="button" class="akno" data-ui="close">${T('Batal')}</button><button type="button" class="pfsv" data-ui="akkeluarok">${T('Keluar')}</button></div></div>`)}
@@ -202,11 +212,13 @@ function temaSheet(){const c=window.HidroTema?HidroTema.get():'sistem';const pv=
 function langSheet(){const I=window.HidroI18n,cd={id:'ID',en:'EN',zh:'中',ja:'日'};sheet(`<h3 class="mhd">${T('Bahasa')} · Language</h3><div class="mgl">${I.list().map(([k,n])=>opt(k===I.lang,'lang:'+k,`<i class="mic mcd">${cd[k]}</i>`,n,'')).join('')}</div>`)}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-ui],[data-tab],#sheet .shi');if(!t)return;
  if(t.matches('#sheet .shi')&&t.dataset.ui!=='bio'&&t.dataset.ui!=='wx'&&t.dataset.ui!=='kontras'&&t.dataset.ui!=='rapi'&&t.dataset.ui!=='aifab')closeSheet();
- const a=t.dataset.ui;if(a==='close')return closeSheet();if(a==='menu'||a==='set'){a==='set'?setSheet():menuSheet();if(window.HidroUpdate)HidroUpdate.keterangan(document.getElementById('vlok'));return}
+ const a=t.dataset.ui;if(a==='close')return closeSheet();if(a==='menu'||a==='set'){a==='set'?setSheet():menuSheet();if(window.HidroUpdate)HidroUpdate.keterangan(document.getElementById('vlok'));simpananTulis();return}
  if(a==='apk'){closeSheet();window.HidroUpdate.apkUrl().then(u=>{if(u)window.open(u,'_blank','noopener');else alert(T('Tautan APK belum tersedia.'))});return}if(a==='upd'){closeSheet();window.HidroUpdate.check(true).then(r=>{if(r&&r.none)alert(T('Aplikasi sudah versi terbaru ({v}).',{v:r.local.version}));else if(r&&r.error)alert(T('Tidak bisa cek pembaruan: {e}',{e:r.error}))});return}if(a==='tabs')return tabSheet();
  if(a==='lang')return langSheet();
  if(a==='fz')return fzSheet();
  if(a==='kunci')return kunciSheet();
+ if(a==='simpanan')return simpananSheet();
+ if(a==='simpanankosong'){t.disabled=true;HidroSimpananPeta.kosongkan().then(ok=>simpananSheet(ok?T('Simpanan sudah dikosongkan.'):T('Simpanan belum bisa dikosongkan. Coba lagi.'),ok));return}
  if(a&&a.startsWith('kunci:')){HidroCloud.kunci.set(a.slice(6)===''?null:a.slice(6));closeSheet();return}
  if(a==='aifab'){const on=!HidroAIFab.nyala();HidroAIFab.set(on);if(on)HidroAIFab.reset();t.setAttribute('aria-checked',on);const m=t.querySelector('.msw');if(m)m.classList.toggle('on',on);return}
  if(a==='rapi'){const on=document.documentElement.classList.toggle('rapi');localStorage.setItem('hidro-rapi',on?'1':'0');t.setAttribute('aria-checked',on);const m=t.querySelector('.msw');if(m)m.classList.toggle('on',on);try{flowShow(FCUR)}catch(_){}return}

@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-25f',items:[
+ baru:[{id:'2026-12-25g',items:[
+   {i:'save',t:'Peta banjir tersimpan di perangkat',p:'Peta, elevasi, dan hitungan banjir terakhir langsung tampil tanpa diunduh lagi (kartu 10.4 dan 10.5).'}]},
+   {id:'2026-12-25f',items:[
    {i:'map',t:'Mode hitungan banjir 2D hulu',p:'Pilih Standar untuk semua HP, atau Performa tinggi yang lebih teliti untuk HP kelas atas (kartu 10.5).'}]},
   {id:'2026-12-25e',items:[
    {i:'map',t:'Lebar sungai di banjir 2D hulu',p:'Isi lebar sungai bila ada datanya, lalu lihat debit 2D beserta rentangnya (kartu 10.5).'}]},
