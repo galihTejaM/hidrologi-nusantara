@@ -2,9 +2,13 @@
 2D banjir di hulu bendungan	2D flood upstream of the dam	大坝上游二维洪水	ダム上流の2D洪水
 Lihat hujan lebat mengalir dari seluruh DAS sampai ke bendungan.	Watch heavy rain flow from the whole watershed down to the dam.	查看暴雨从整个流域流向大坝的过程。	豪雨が流域全体からダムまで流れる様子を確認します。
 Lama hujan berturut-turut	Consecutive rain duration	连续降雨时长	連続降雨時間
-Ketelitian dan DEM sendiri	Precision and your own DEM	精度与自有 DEM	精度と独自の DEM
-Cepat	Fast	快速	高速
-Teliti, bisa beberapa menit di HP	Detailed, may take a few minutes on a phone	精细，手机上可能需要几分钟	高精度（スマホでは数分かかる場合あり）
+DEM sendiri	Your own DEM	自有 DEM	独自の DEM
+Mode hitungan	Computation mode	计算模式	計算モード
+Standar	Standard	标准	標準
+Performa tinggi	High performance	高性能	高性能
+Standar untuk semua HP. Performa tinggi lebih teliti, untuk HP kelas atas.	Standard for any phone. High performance is more detailed, for high-end phones.	“标准”适用于所有手机。“高性能”更精细，适用于高端手机。	「標準」はすべてのスマホ向け。「高性能」はより精細で、ハイエンドのスマホ向けです。
+Dihitung dengan GPU (chip grafis).	Computed on the GPU (graphics chip).	由 GPU（图形芯片）计算。	GPU（グラフィックチップ）で計算しました。
+Dihitung dengan CPU (prosesor).	Computed on the CPU (processor).	由 CPU（处理器）计算。	CPU（プロセッサ）で計算しました。
 DEM DAS sendiri (GeoTIFF), opsional	Your own watershed DEM (GeoTIFF), optional	自有流域 DEM（GeoTIFF），可选	独自の流域 DEM（GeoTIFF、任意）
 Hitung banjir	Compute flood	计算洪水	洪水を計算
 Hidrograf tab 5 belum dapat dihitung.	The tab 5 hydrograph cannot be computed yet.	第 5 页的过程线尚无法计算。	タブ5のハイドログラフはまだ計算できません。
