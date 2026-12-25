@@ -23,7 +23,7 @@ const pAll=()=>tx('p','readonly',s=>req(s.getAll()));
 const pPut=p=>tx('p','readwrite',s=>{s.put(p)});
 const fGet=k=>tx('f','readonly',s=>req(s.get(k)));
 const fPut=o=>tx('f','readwrite',s=>{s.put(o)});
-async function pDel(id){const p=await pGet(id);await tx('p','readwrite',s=>{s.delete(id)});if(p&&p.files)await tx('f','readwrite',s=>{Object.keys(p.files).forEach(i=>s.delete(id+'|'+i))})}
+async function pDel(id){const p=await pGet(id);await tx('p','readwrite',s=>{s.delete(id)});if(p&&p.files)await tx('f','readwrite',s=>{Object.keys(p.files).forEach(i=>s.delete(id+'|'+i))});if(window.HidroSimpananPeta)await HidroSimpananPeta.hapusHasil(id)}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const now=()=>new Date().toISOString();
 
