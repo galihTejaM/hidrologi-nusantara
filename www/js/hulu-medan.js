@@ -4,15 +4,18 @@
 // 2. Arah alir: priority-flood 4 arah dari titik keluar, hanya di dalam DAS (Barnes dkk., 2014, Computers & Geosciences 62).
 // 3. Sel yang menampung ≥ ambang luas dianggap alur sungai dan memakai elevasi terendah di dalam selnya, bukan rata-ratanya.
 // 4. Punggungan semu di tengah alur (tajuk, jembatan, rata-rata sel) dipotong sampai setinggi alur di hulunya (breaching), jadi air tidak tertahan.
-// 5. Kekasaran lereng menurut tutupan lahan; kekasaran alur n = 0,32 S^0,38 R^−0,16 (Jarrett, 1984, J. Hydraul. Eng. 110), S 0,002–0,09
-//    (rentang datanya), R = 2 m, paling kecil 0,04 (sungai alam, Chow 1959).
+// 5. Kekasaran lereng dan bantaran menurut tutupan lahan. Sungai punya lebar, kedalaman, dan panjang sendiri (lihat ukuran()); kekasarannya di hulu-mesin.js.
 (function(akar){'use strict';
 const D=typeof module!=='undefined'&&module.exports?require('./genangan-medan.js'):akar.HidroMedan;
-// Bobot theta mesin = 1 (Bates dkk., 2010), bukan 0,9. Dengan 0,9 debit tiap sisi dirata-ratakan dengan sisi sebelahnya; di alur selebar satu sel yang
-// berbelok-belok sisi sebelahnya kering, jadi air tertahan semu dan debit ikut berubah menurut langkah waktu. Dengan 1, kedalaman di alur zigzag
-// = kedalaman normal Manning dan debit puncak tidak bergantung pada langkah waktu; kestabilannya dijaga gesekan lereng.
-const THETA=1,LUAR=9000,AMBANG=1,R_ALUR=2;// elevasi dinding di luar DAS (m); ambang alur sungai (km²); jari-jari hidraulik alur (m)
-const nAlur=S=>Math.max(.04,.32*Math.pow(Math.min(.09,Math.max(.002,S)),.38)*Math.pow(R_ALUR,-.16));
+const LUAR=9000,AMBANG=1;// elevasi dinding di luar DAS (m); ambang alur sungai (km²)
+// ---------- ukuran sungai ----------
+// Debit penuh tebing dianggap sama dengan debit 2 tahun (lazimnya kala ulang 1,5–2 tahun) dan sebanding luas tampungan^0,75.
+// Lebar (m) = 7,2 Q^0,5 (Andreadis, Schumann & Pavelsky, 2013, Water Resour. Res. 49, pers. 2a), atau lebar terukur di titik keluar yang mengecil ke hulu menurut Q^0,5.
+// Kedalaman = kedalaman normal Manning yang tepat mengalirkan debit itu, dengan n Jarrett (1984); jadi sungai yang lebih sempit otomatis lebih dalam.
+const PANGKAT=.75,lebar=Q=>7.2*Math.sqrt(Q),nJarrett=(S,R)=>Math.max(.04,.32*Math.pow(Math.min(.09,Math.max(.002,S)),.38)*Math.pow(Math.min(2.1,Math.max(.15,R)),-.16));
+function dalam(Q,w,S){const s=Math.sqrt(Math.min(.09,Math.max(.002,S)));let D=1;for(let k=0;k<40;k++){const R=w*D/(w+2*D);D=Math.pow(Q*nJarrett(S,R)/(w*s)*Math.pow(D/R,2/3),.6)}return D}
+// q2 = debit 2 tahun di titik keluar (m³/s), w0 = lebar terukur di titik keluar (m, boleh kosong), kw = pengali lebar untuk uji kepekaan
+function ukuran(G,q2,w0,kw=1){const U=G.sungai,a0=U.a[U.h.indexOf(-1)],n=U.i.length,w=new Float32Array(n),d=new Float32Array(n);for(let k=0;k<n;k++){const Q=q2*Math.pow(U.a[k]/a0,PANGKAT);w[k]=Math.max(1,(w0>0?w0*Math.sqrt(Q/q2):lebar(Q))*kw);d[k]=dalam(Q,w[k],U.s[k])}return{...U,w,D:d}}
 // ---------- batas DAS → sel ----------
 // poligon = [[cincin, …], …]; pusat sel di dalam (aturan genap-ganjil tiap poligon), lubang di tengah ditutup, bagian terpisah yang kecil dibuang
 function daerah(P,bb,nx,ny){const m=new Uint8Array(nx*ny),sx=(bb[2]-bb[0])/nx,sy=(bb[3]-bb[1])/ny;
@@ -45,12 +48,10 @@ function susun(o,lapor=()=>{}){const{nx,ny,k,bb}=o,g=D.derajat((bb[1]+bb[3])/2),
  let A=alir(rata,m,mx,my,keluar),ac=tampung(A,mx,my,A1);const z=Float32Array.from(rata,(v,i)=>ac[i]>=ambang?dasar[i]:v);lapor(.6);
  A=alir(z,m,mx,my,keluar);ac=tampung(A,mx,my,A1);const{u,ind}=A;
  for(let q=u.length-1;q>=0;q--){const i=u[q],j=ind[i];if(j>=0&&z[j]>z[i])z[j]=z[i]}
- // kemiringan alur diukur sepanjang ±600 m ke hilir; langkah 4 arah ±0,8 kali lebih pendek dari jumlah sisi selnya
- const pan=Math.max(1,Math.round(1200/(dx+dy)));for(const i of u){if(ac[i]<ambang)continue;let j=i,q=0;while(q<pan&&ind[j]>=0){j=ind[j];q++}n[i]=q<Math.floor(pan/2)||!q?.04:nAlur((z[i]-z[j])/(q*(dx+dy)/2*.8))}
  // sungai utama: dari titik keluar ke hulu mengikuti anak sungai dengan luas tampungan terbesar
  const anak=new Int32Array(N).fill(-1);for(const i of u)if(ind[i]>=0&&(anak[ind[i]]<0||ac[i]>ac[anak[ind[i]]]))anak[ind[i]]=i;const jl=[keluar];for(let i=anak[keluar];i>=0&&ac[i]>=ambang;i=anak[i])jl.push(i);
- const laut=new Uint8Array(N);laut[keluar]=1;const basah=[];for(let i=0;i<N;i++)if(m[i]){if(i!==keluar)basah.push(i)}else z[i]=LUAR;
- lapor(1);return{nx:mx,ny:my,dx,dy,bb,z,n,laut,das:m,hujan:Int32Array.from(basah),ac:Float32Array.from(ac),tani,bangun,lh,luas,ambang,rupa:rata,relief:relief(o.z,nx,ny,k,dx/k,dy/k),awal:keluar,keluar,jalur:jl,jarak:D.panjang(jl,mx,dx,dy),alur:garisAlur(u,ind,ac,mx,Math.min(ambang,Math.max(ambang/4,4*A1))),tajuk:0}}
+ const laut=new Uint8Array(N);laut[keluar]=1;for(let i=0;i<N;i++)if(!m[i])z[i]=LUAR;
+ lapor(1);const alur=garisAlur(u,ind,ac,mx,Math.min(ambang,Math.max(ambang/4,4*A1)));return{nx:mx,ny:my,dx,dy,bb,z,n,laut,das:m,sungai:sungai(alur,z,ac,ambang,mx,dx,dy),ac:Float32Array.from(ac),tani,bangun,lh,luas,ambang,rupa:rata,relief:relief(o.z,nx,ny,k,dx/k,dy/k),awal:keluar,keluar,jalur:jl,jarak:D.panjang(jl,mx,dx,dy),alur,tajuk:0}}
 // ---------- bayangan medan untuk peta ----------
 // Lambert, matahari dari barat laut setinggi 48°, lereng ditegaskan 1,6 kali; 170 = bidang datar. Kisi 1″ diperkecil sampai paling besar 2.048.
 function relief(z,nx,ny,k,dx,dy){const q=Math.max(1,Math.ceil(Math.max(nx,ny)/2048)),X=nx/q|0,Y=ny/q|0,s=new Uint8Array(X*Y),t=48*Math.PI/180,l=Math.cos(t)*Math.SQRT1_2,u=Math.sin(t);
@@ -62,13 +63,13 @@ function garisAlur(u,ind,ac,nx,min){const L=u.filter(i=>ac[i]>=min).sort((a,b)=>
  for(let k=0;k<n;k++)if(h[k]>=0)a[h[k]]=k;// urut menaik, jadi yang tersisa adalah anak sungai terbesar
  let x=Float32Array.from(L,i=>i%nx+.5),y=Float32Array.from(L,i=>((i/nx)|0)+.5);for(let p=0;p<8;p++){const X=x.slice(),Y=y.slice();for(let k=0;k<n;k++)if(h[k]>=0&&a[k]>=0){X[k]=x[k]/2+(x[h[k]]+x[a[k]])/4;Y[k]=y[k]/2+(y[h[k]]+y[a[k]])/4}x=X;y=Y}
  return{i:Int32Array.from(L),h,a,x,y,b:Float32Array.from(L,i=>Math.sqrt(ac[i]/ac[L[n-1]]))}}
-// ---------- hujan di seluruh DAS ----------
-// S = mesin HidroGenangan, pe = hujan efektif (mm) tiap jam. Tiap menit hujan ditambahkan merata ke semua sel DAS, lalu air dialirkan.
-// maju(t) menjalankan sampai t detik (kelipatan 60); q = debit di titik keluar tiap menit (m³/s)
-function hujan(S,G,pe){const LANGKAH=60,A=G.dx*G.dy,q=[],o={q,masuk:0,maju(akhir){while(S.t<akhir-1e-6){const p=(pe[Math.floor((S.t+1e-6)/3600)]||0)/1000*LANGKAH/3600,k0=S.keluar;
-   if(p>0){const h=S.h,B=G.hujan;for(let i=0;i<B.length;i++)h[B[i]]+=p;o.masuk+=p*B.length*A;S.periksaUlang()}
-   S.maju(S.t+LANGKAH);q.push((S.keluar-k0)/LANGKAH)}}};return o}
+// ---------- simpul sungai untuk mesin ----------
+// B = garis alur; yang menampung ≥ ambang menjadi sungai. Panjang ruas menurut garis halusnya; kemiringan dasar diukur ±600 m ke hilir.
+function sungai(B,z,ac,ambang,nx,dx,dy){const P=[...B.i.keys()].filter(k=>ac[B.i[k]]>=ambang),ke=new Map(P.map((k,q)=>[k,q])),n=P.length,L=new Float32Array(n),s=new Float32Array(n),h=Int32Array.from(P,k=>B.h[k]<0?-1:ke.get(B.h[k])),kecil=.5*Math.min(dx,dy);
+ P.forEach((k,q)=>{const o=B.h[k];L[q]=o<0?.8*dx:Math.max(kecil,Math.hypot((B.x[k]-B.x[o])*dx,(B.y[k]-B.y[o])*dy))});
+ for(let q=0;q<n;q++){let j=q,t=0;while(t<600&&h[j]>=0){t+=L[j];j=h[j]}s[q]=t?(z[B.i[P[q]]]-z[B.i[P[j]]])/t:.002}
+ return{i:Int32Array.from(P,k=>B.i[k]),h,L,s,a:Float32Array.from(P,k=>ac[B.i[k]])}}
 // debit rata-rata 5 menit supaya riak antar langkah tidak dibaca sebagai puncak; hasil [[jam, m³/s], …]
 const lima=q=>{const o=[];for(let i=0;i+5<=q.length;i+=5)o.push([(i+2.5)/60,(q[i]+q[i+1]+q[i+2]+q[i+3]+q[i+4])/5]);return o};
-const API={THETA,susun,daerah,alir,tampung,hujan,lima,nAlur,LUAR};if(typeof module!=='undefined'&&module.exports)module.exports=API;else akar.HidroHuluMedan=API;
+const API={susun,ukuran,lebar,dalam,nJarrett,daerah,alir,tampung,lima,LUAR};if(typeof module!=='undefined'&&module.exports)module.exports=API;else akar.HidroHuluMedan=API;
 })(typeof self!=='undefined'?self:this);

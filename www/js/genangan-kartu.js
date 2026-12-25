@@ -74,11 +74,12 @@ function ringkas(r,o){const G=r.G;let tepi=0;const w=4e3/r.dx,ujung=G.jalur[G.ja
   masuk:+(r.masuk/1e6).toFixed(2),galat:(r.masuk-r.keluar-r.sisa)/r.masuk,k:r.k,sel:Math.round(Math.sqrt(r.dx*r.dy)),jam:o.jam,km:+(G.jarak[G.jarak.length-1]/1000).toFixed(1),z0:+G.z[G.awal].toFixed(1),taj:+G.tajuk.toFixed(1),sumber:r.sumber,isi:r.isi,bagian:+r.bagian.toFixed(3),lahan:r.lahan,tepi,
   L:r.luas.filter((_,i)=>i%n===0||i===r.luas.length-1),Lt:r.luas.map((_,i)=>+(i*r.selang/3600).toFixed(3)).filter((_,i)=>i%n===0||i===r.luas.length-1)}}
 // luas tergenang ≥ 0,1 m, nilai terbesar, dan titik di sepanjang sungai utama; dipakai juga kartu hulu bendungan
-function luasan(r){const s=r.dx*r.dy/1e6,G=r.G;let a=0,t=0,b=0,hm=0,vm=0,ba=0;for(const i of r.basah){if(r.hm[i]<10)continue;a++;t+=G.tani[i];b+=G.bangun[i];if(r.bh[i]>=4)ba++;hm=Math.max(hm,r.hm[i]);vm=Math.max(vm,r.vm[i])}
+// r.bagianBasah = bagian sel yang tergenang (sungai yang lebih sempit dari selnya); tanpa itu seluruh sel dihitung
+function luasan(r){const s=r.dx*r.dy/1e6,G=r.G,B=r.bagianBasah,w=i=>B?B[i]:1;let a=0,t=0,b=0,hm=0,vm=0,ba=0;for(const i of r.basah){if(r.hm[i]<10)continue;a+=w(i);t+=G.tani[i]*w(i);b+=G.bangun[i]*w(i);if(r.bh[i]>=4)ba+=w(i);hm=Math.max(hm,r.hm[i]);vm=Math.max(vm,r.vm[i])}
  // titik km: sel terdalam di sekitar alur (±1 sel)
  const T=r.titik.map(p=>{let k=p.i;for(let y=-1;y<=1;y++)for(let x=-1;x<=1;x++){const i=p.i+y*r.nx+x;if(r.hm[i]>r.hm[k])k=i}return r.hm[k]>=10?[p.km,(r.tb[k]-1)/60,r.hm[k]/100,r.vm[k]/100,+(G.z[k]+r.hm[k]/100).toFixed(1),r.bh[k]]:[p.km]});
  // luas tiap kelas lahan = bagian kelas itu di sel yang tergenang × luas sel; kedalaman = rata-rata berbobot luas
- const J=HidroMedan.LAHAN.length,la=new Float64Array(J),ld=new Float64Array(J);let jl=0;if(r.lahan)for(const i of r.basah){if(r.hm[i]<10)continue;for(let q=0;q<J;q++){const v=G.lh[i*J+q];la[q]+=v;ld[q]+=v*r.hm[i]/100;jl+=v}}
+ const J=HidroMedan.LAHAN.length,la=new Float64Array(J),ld=new Float64Array(J);let jl=0;if(r.lahan)for(const i of r.basah){if(r.hm[i]<10)continue;for(let q=0;q<J;q++){const v=G.lh[i*J+q]*w(i);la[q]+=v;ld[q]+=v*r.hm[i]/100;jl+=v}}
  const lh=[...la.keys()].filter(q=>la[q]).map(q=>[HidroMedan.LAHAN[q],+(la[q]*s/9/r.k/r.k).toFixed(3),+(ld[q]/la[q]).toFixed(2)]);
  return{lh,luas:+(a*s).toFixed(2),bahaya:+(ba*s).toFixed(2),tani:+(t*s).toFixed(2),bangun:+(b*s).toFixed(2),hm:hm/100,vm:vm/100,titik:T}}
 // ---------- hasil ----------

@@ -47,7 +47,7 @@ Hujan efektif (mm/jam)	Effective rainfall (mm/h)	有效降雨 (mm/h)	有効雨�
 Di sepanjang sungai utama	Along the main river	沿主河道	本川に沿って
 Jarak dari titik keluar	Distance from the outlet	距出口距离	出口からの距離
 aliran 2D inersia lokal, sel ±# m, # jam; hujan efektif dari tab # jatuh merata di seluruh DAS.	2D local-inertia flow, ±# m cells, # hours; effective rainfall from tab # falls evenly over the whole watershed.	二维局部惯性流，网格 ±# m，# 小时；第 # 页的有效降雨均匀降落在整个流域。	2D局所慣性流、セル ±# m、# 時間。タブ#の有効雨量が流域全体に一様に降るとします。
-untuk kajian awal; aliran dasar, genangan waduk, dan dasar sungai yang sebenarnya tidak dihitung, dan debit 2D ikut berubah bila ukuran sel diganti.	for preliminary study; baseflow, the reservoir pool, and the real river bed are not computed, and the 2D discharge changes with the cell size.	仅供初步研究；未计算基流、水库回水和真实河床，且二维流量随网格大小变化。	予備検討用。基底流、貯水池の湛水、実際の河床は計算せず、2D流量はセルの大きさによって変わります。
+untuk kajian awal; aliran dasar, genangan waduk, dan dasar sungai yang sebenarnya tidak dihitung, dan debit 2D masih ikut berubah bila ukuran sel diganti.	for preliminary study; baseflow, the reservoir pool, and the real river bed are not computed, and the 2D discharge still changes with the cell size.	仅供初步研究；未计算基流、水库回水和真实河床，且二维流量仍会随网格大小变化。	予備検討用。基底流、貯水池の湛水、実際の河床は計算せず、2D流量は依然としてセルの大きさによって変わります。
 Debit banjir terukur untuk kalibrasi	Measured flood discharge for calibration	用于率定的实测洪水流量	検定用の実測洪水流量
 0,5 PMF	0.5 PMF	0.5 PMF	0.5 PMF
 # jam (# hari)	# hours (# days)	# 小时（# 天）	# 時間（#日）
@@ -61,7 +61,18 @@ Kembali ke letak awal	Reset the view	恢复初始视图	最初の表示に戻す
 Geser satu jari untuk memutar dan memiringkan, dua jari untuk memperbesar.	Drag with one finger to rotate and tilt, two fingers to zoom.	单指拖动可旋转和倾斜，双指可缩放。	1本指で回転と傾き、2本指で拡大します。
 Perbesar dengan tombol + atau dua jari.	Zoom with the + button or two fingers.	使用 + 按钮或双指放大。	+ ボタンまたは2本指で拡大します。
 Ketuk peta untuk melihat kedalaman.	Tap the map to see the depth.	点按地图查看水深。	地図をタップすると水深が表示されます。
-Lebar sungai, laju partikel, dan tinggi medan 3D di peta hanya gambaran, bukan skala sebenarnya.	River width, particle speed, and 3D terrain height on the map are illustrative, not to scale.	地图上的河流宽度、粒子速度和三维地形高度仅为示意，并非实际比例。	地図上の川幅、粒子の速さ、3D地形の高さは目安で、実際の縮尺ではありません。
+Lebar sungai di gambar, laju partikel, dan tinggi medan 3D di peta hanya gambaran, bukan skala sebenarnya.	River width on the map, particle speed, and 3D terrain height on the map are illustrative, not to scale.	地图上的河流宽度、粒子速度和三维地形高度仅为示意，并非实际比例。	地図上の川幅、粒子の速さ、3D地形の高さは目安で、実際の縮尺ではありません。
 Layar penuh	Full screen	全屏	全画面
 Tutup layar penuh	Exit full screen	退出全屏	全画面を終了
 Atur	Settings	设置	設定
+Lebar sungai di titik keluar (m), opsional	River width at the outlet (m), optional	出口处河宽（m），可选	流域出口の川幅（m、任意）
+Jarak antartebing sungai.	Distance between the river banks.	两岸之间的距离。	両岸の間の距離です。
+Jarak antartebing sungai. Bila kosong dipakai taksiran # m.	Distance between the river banks. If empty, an estimate of # m is used.	两岸之间的距离。留空时采用估算值 # m。	両岸の間の距離です。空欄の場合は推定値 # m を使います。
+Menaksir rentang debit…	Estimating the discharge range…	正在估算流量范围…	流量の範囲を推定中…
+dengan rentang	with a range of	范围为	範囲は
+Hidrograf tab 5 masih di dalam rentangnya.	The tab 5 hydrograph is still within that range.	第 5 页过程线仍在该范围内。	タブ5のハイドログラフはこの範囲内にあります。
+Sungai di titik keluar selebar # m dan sedalam # m; lebarnya dari isian Anda.	The river at the outlet is # m wide and # m deep; the width is your input.	出口处河宽 # m、河深 # m；河宽为您的输入值。	流域出口の川は幅 # m、深さ # m で、幅は入力値です。
+Sungai di titik keluar selebar # m dan sedalam # m; lebarnya taksiran rumus umum.	The river at the outlet is # m wide and # m deep; the width is estimated with a general formula.	出口处河宽 # m、河深 # m；河宽按通用公式估算。	流域出口の川は幅 # m、深さ # m で、幅は一般式による推定値です。
+Rentang debit: kekasaran ±#%.	Discharge range: roughness ±#%.	流量范围：糙率 ±#%。	流量の範囲：粗度 ±#%。
+Rentang debit: kekasaran ±#% dan lebar sungai #–# kali.	Discharge range: roughness ±#% and river width #–# times.	流量范围：糙率 ±#%，河宽 #–# 倍。	流量の範囲：粗度 ±#%、川幅 #～# 倍。
+Lebar sungai terukur dan debit banjir terukur untuk kalibrasi	Measured river width and measured flood discharge for calibration	用于率定的实测河宽和实测洪水流量	較正用の実測川幅と実測洪水流量
