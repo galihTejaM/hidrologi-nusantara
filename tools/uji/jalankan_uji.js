@@ -30,6 +30,7 @@ const PAGAR=[
  'uji_genangan_2d',        // genangan 2D keruntuhan bendungan (10.4): mesin dan medan vs acuan independen, GeoTIFF, simpan-pulihkan, server mati, DEM sendiri, HP 360 px, 4 bahasa
  'uji_simpanan_peta',      // simpanan peta di perangkat (10.4, 10.5): batas ukuran, letak citra dari petak, dibuka lagi tanpa internet, Setelan, 4 bahasa
  'uji_hulu_2d',            // banjir 2D di hulu bendungan (10.5): mesin dan alur vs hitungan tangan, hujan = kartu 5.5, neraca air, simpan-pulihkan, laporan, server mati, HP 360 px, 4 bahasa
+ 'uji_hulu_gpu',           // hitungan GPU kartu 10.5 = CPU (WebGPU tiruan); GPU tidak ada, mati, salah, atau lebih lambat → CPU dengan angka yang sama
  'uji_banjir_kejadian',    // banjir kejadian nyata: hujan rencana sebagai kejadian = tab 5, hitungan terpisah, server tiruan, simpan-pulihkan
  'uji_pembanding',         // mesin cara HEC-HMS vs HEC-HMS asli
  'uji_keterangan_rujukan', // rujukan tab/kartu benar, penjelasan tidak berulang, tanda Pembanding, 4 bahasa
