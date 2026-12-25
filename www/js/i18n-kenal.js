@@ -106,6 +106,8 @@
 "Izin membuat pekerjaan baru":["Permission to create new projects", "新建项目的权限", "新しいプロジェクトの作成許可"],
 "Tombol + Pekerjaan baru dibuka oleh admin; ketuk Chat admin untuk meminta izin. Pekerjaan lama tetap bisa dibuka.":["The admin unlocks the + New project button; tap Chat admin to ask for access. Existing projects can still be opened.", "“新建项目”按钮由管理员开启；点击“联系管理员”申请权限。原有项目仍可打开。", "「＋新しいプロジェクト」は管理者が解除します。「管理者にチャット」で許可を依頼してください。既存のプロジェクトは引き続き開けます。"],
 "Lebar sungai di banjir 2D hulu":["River width in the upstream 2D flood", "上游二维洪水中的河宽", "上流2D洪水の川幅"],
+"Mode hitungan banjir 2D hulu":["Modes for the upstream 2D flood", "上游二维洪水计算模式", "上流2D洪水の計算モード"],
+"Pilih Standar untuk semua HP, atau Performa tinggi yang lebih teliti untuk HP kelas atas (kartu 10.5).":["Choose Standard for any phone, or High performance for more detail on high-end phones (card 10.5).", "可选“标准”（适用于所有手机），或在高端手机上选择更精细的“高性能”（卡片 10.5）。", "すべてのスマホ向けの「標準」か、ハイエンド向けでより精細な「高性能」を選べます（カード10.5）。"],
 "Isi lebar sungai bila ada datanya, lalu lihat debit 2D beserta rentangnya (kartu 10.5).":["Enter the river width if you have it, then see the 2D discharge with its range (card 10.5).", "如有数据请输入河宽，即可查看二维流量及其范围（卡片 10.5）。", "データがあれば川幅を入力し、2D流量とその範囲を確認できます（カード10.5）。"],
 "Animasi banjir layar penuh":["Full-screen flood animation", "洪水动画全屏显示", "洪水アニメーションの全画面表示"],
 "Peta, tombol Putar, dan semua grafik berjajar dalam satu layar (kartu 10.4 dan 10.5).":["Map, Play button, and all charts side by side on one screen (cards 10.4 and 10.5).", "地图、播放按钮和所有图表并排显示在同一屏幕（卡片 10.4 和 10.5）。", "地図、再生ボタン、すべてのグラフを一画面に並べて表示します（カード10.4と10.5）。"],
