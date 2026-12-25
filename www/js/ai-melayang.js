@@ -3,7 +3,8 @@
 // - Ketuk: membuka Asisten AI. Di langkah 1–5 ikut membawa ringkasan langkah itu.
 // - Geser: tombol dipindah, lalu menempel ke tepi kiri/kanan terdekat. Posisi disimpan (hidro-aifab-pos) sebagai
 //   sisi + persen tinggi, jadi tetap di dalam layar saat HP diputar atau jendela diubah ukurannya.
-// - Menghindar dari kop atas, menu bawah, tombol Lanjut di akhir tab (#fakhir), tombol + beranda, dan menu kiri layar lebar.
+// - Menghindar dari kop atas, menu bawah, tombol Lanjut di akhir tab (#fakhir), tombol + beranda, menu kiri layar lebar,
+//   serta tombol layar penuh dan tombol perbesar di peta banjir (kartu 10.4 dan 10.5), termasuk saat halaman digulir.
 //   Disembunyikan saat mengetik (papan ketik terbuka), di layar masuk/kunci, dan bila dimatikan di Setelan (hidro-aifab=0).
 (function(){
 'use strict';
@@ -26,11 +27,13 @@ function ruang(){const W=innerWidth,H=innerHeight,sb=parseFloat(getComputedStyle
  const nv=tampak(document.getElementById('nv'));if(nv&&nv.left<W/4&&nv.width<W/3&&nv.height>H/3)ki=Math.max(ki,nv.right+JARAK);// menu kiri layar lebar
  const bn=tampak(document.getElementById('bnav'));if(bn&&bn.bottom>=H*.85)bw=Math.min(bw,bn.top-JARAK);
  return [ki,at,ka,bw]}
-// tombol lain yang melayang: bila bertumpuk, tombol AI naik ke atasnya
-const rintangan=()=>['#fakhir .fnx','#home .fab','#upd>*','#hptoast.on'].map(s=>tampak(document.querySelector(s))).filter(Boolean);
+// tombol lain yang tidak boleh tertutup: bila bertumpuk, tombol AI pindah ke atas atau bawahnya
+const rintangan=()=>[...document.querySelectorAll('#fakhir .fnx,#home .fab,#upd>*,#hptoast.on,.gnput .lpb,.gnpeta .gnzum')].map(tampak).filter(Boolean);
 function hitung(){const S=uk(),[ki,at,ka,bw]=ruang();
  const x=pos.s==='l'?ki:ka-S,maksY=Math.max(at,bw-S);let y=at+(maksY-at)*pos.y;
- for(let i=0;i<3;i++){let geser=false;for(const r of rintangan()){if(x<r.right+JARAK&&x+S>r.left-JARAK&&y<r.bottom+JARAK&&y+S>r.top-JARAK){y=r.top-JARAK-S;geser=true}}if(!geser)break}
+ // letak bebas terdekat: di atas atau di bawah tombol yang tertutup, tetap di ruang aman; bila tidak ada, tetap di letak semula
+ const Q=rintangan().filter(r=>x<r.right+JARAK&&x+S>r.left-JARAK).map(r=>[r.top-JARAK-S,r.bottom+JARAK]),bebas=v=>v>=at&&v<=maksY&&!Q.some(q=>v>q[0]&&v<q[1]);
+ if(!bebas(y)){const c=Q.flat().filter(bebas).sort((a,b)=>Math.abs(a-y)-Math.abs(b-y));if(c.length)y=c[0]}
  return {x,y:Math.max(at,Math.min(y,maksY))}}
 function boleh(){return !!window.HidroAsisten&&nyala()&&!html.classList.contains('locked')&&!fokus&&!document.getElementById('kenal')}
 let raf=0;function letak(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!el)return;const b=boleh();el.hidden=!b;if(!b||seret&&seret.gerak)return;const {x,y}=hitung();el.style.transform=`translate(${Math.round(x)}px,${Math.round(y)}px)`})}
@@ -80,7 +83,8 @@ const amati=new MutationObserver(()=>{letak();setTimeout(letak,260)}),diamati=ne
 function pasangAmat(){for(const id of ['hptoast','upd']){const n=document.getElementById(id);if(n&&!diamati.has(n)){diamati.add(n);amati.observe(n,{attributes:true,attributeFilter:['class','hidden']});n.addEventListener('transitionend',letak)}}}
 const mulaiAmati=()=>{buat();pasangAmat();
  amati.observe(html,{attributes:true,attributeFilter:['class']});
- new MutationObserver(()=>{pasangAmat();letak()}).observe(document.body,{childList:true})};
+ new MutationObserver(()=>{pasangAmat();letak()}).observe(document.body,{childList:true});
+ if(window.ResizeObserver)new ResizeObserver(letak).observe(document.body)};// kartu dibuka atau peta muncul tanpa digulir
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mulaiAmati);else mulaiAmati();
 
 window.HidroAIFab={
