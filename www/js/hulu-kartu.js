@@ -1,6 +1,6 @@
 // ===== Kartu 2D banjir di hulu bendungan (tab 10) =====
 // Alur: lama hujan dan kala ulang → hujan efektif per jam dari mesin kartu Skenario HSS 1, 2, 3 harian (hujan-berurutan.js) → elevasi dan tutupan lahan
-// di dalam batas DAS (genangan-sumber.js) → Web Worker hulu-kerja.js (hulu-medan.js + genangan-mesin.js) → peta animasi (genangan-peta.js).
+// di dalam batas DAS (genangan-sumber.js) → Web Worker hulu-kerja.js (hulu-medan.js + genangan-mesin.js) → peta animasi 2D/3D (hulu-peta3d.js; genangan-peta.js bila WebGL2 tidak ada, dan untuk gambar unduhan).
 // Hujan jatuh langsung di semua sel DAS dan mengalir sampai titik keluar; debitnya selalu ditampilkan bersama hidrograf aplikasi untuk hujan yang sama.
 // Hanya membaca hasil tab 5 (LAST): debit desain tidak berubah. Peta tidak disimpan; ringkasan angkanya disimpan di #hldata. Kelas norc: laporan memakai kartu.laporan().
 (function(){'use strict';
@@ -8,7 +8,7 @@ const $=id=>document.getElementById(id),g=(v,d=1)=>isFinite(v)?f(v,d):'-',KOSONG
 const KALA=['1.01','2','5','10','20','25','50','100','200','500','1000','0.5PMF','PMF'],namaT=t=>t==='PMF'?'PMF':t==='0.5PMF'?'0,5 PMF':t.replace('.',',')+' tahun';
 // ukuran sel dipilih dari luas DAS: paling halus yang jumlah selnya masih di bawah batas ini (Way Apu 451 km²: ±123 m dan ±61 m)
 const SEL={cepat:32000,teliti:130000},K1=[1,2,3,4,5,6,10,12,15,20,30],MAKS_1S=8e6;// paling banyak 8 juta titik elevasi 1″ (±85 km × 85 km)
-let GR=[],kerja=null,batal=0,R=null,peta=null,D=null,dasarGbr=null,simpan=null;// R = hasil lengkap di memori, D = ringkasan tersimpan
+let GR=[],GP=null,kerja=null,batal=0,R=null,peta=null,D=null,dasarGbr=null,simpan=null;// R = hasil lengkap di memori, D = ringkasan tersimpan
 const sel=(id,lab,O,a)=>`<div class="fld"><label for="${id}">${lab}</label><select id="${id}">${O.map(([v,t])=>`<option value="${v}"${v===a?' selected':''}>${t}</option>`).join('')}</select></div>`;
 const box=document.createElement('div');box.className='card norc';box.id='hlbox';box.dataset.nilai='';
 box.innerHTML=`<h2>2D banjir di hulu bendungan</h2><div class="sub kk">Lihat hujan lebat mengalir dari seluruh DAS sampai ke bendungan.</div>
@@ -48,7 +48,7 @@ async function hitung(){const o=isian(),n=++batal,sah=()=>n===batal;if(o.H.kuran
   if(!sah())return;kerja.terminate();kerja=null;const G=h.G;
   const garis=o.P.flatMap(C=>C.map(r=>r.map(v=>[(v[0]-G.bb[0])/(G.bb[2]-G.bb[0])*G.nx,(G.bb[3]-v[1])/(G.bb[3]-G.bb[1])*G.ny]))).map(jarang);
   R=HidroGenanganPeta.siap({...h,nx:G.nx,ny:G.ny,dx:G.dx,dy:G.dy,bb:G.bb,awal:G.awal,F,selang:s,k:E.k,sumber:E.sumber,isi:E.isi,bagian:E.bagian,lahan:!!L,L,sig:A.sidik(o.sig),garis,tanda:'Titik keluar',kotak:kotak(garis,G)});D=ringkas(R,o);const e=$('hldata');e.value=JSON.stringify(D);e.dispatchEvent(new Event('change',{bubbles:true}));kabar('');tombol(false);
-  $('hlpt').hidden=false;if(!peta)peta=HidroGenanganPeta.buat($('hlpt'),t=>GR.forEach(q=>q.saat(t)),'Peta banjir 2D di hulu bendungan');peta.dasar(null,null);dasarGbr=null;peta.pasang(R,!matchMedia('(prefers-reduced-motion:reduce)').matches);segarkan();$('hlst').scrollIntoView({block:'start',behavior:'smooth'});
+  $('hlpt').hidden=false;if(!peta){peta=HidroHuluPeta.buat($('hlpt'),t=>(GP||GR).forEach(q=>q.saat(t)),'Peta banjir 2D di hulu bendungan');HidroLayarPenuh.pasang({box,el:$('hlpt'),pas:()=>peta.pas(),judul:()=>`<span>Hujan ${skenario(D)},</span> <span>${namaT(D.T)}</span>`,grafik:()=>[['q','Debit (m³/s)'],['p','Hujan efektif (mm/jam)'],['l','Luas tergenang (km²)']],ganti:c=>{GP=c&&buatGrafik(c,'lpgr');saatIni()}})}peta.dasar(null,null);dasarGbr=null;peta.pasang(R,!matchMedia('(prefers-reduced-motion:reduce)').matches);segarkan();$('hlst').scrollIntoView({block:'start',behavior:'smooth'});
   const r=R;A.dasarPeta(r,()=>peta,()=>R===r,i=>{dasarGbr=i;nanti()})}
  catch(e){if(!sah())return;henti();if(!e.jelas)console.error(e);kabar(e.jelas?esc(e.message):'Hitungan belum berhasil. Periksa sambungan internet lalu coba lagi.','er')}}
 // titik batas yang berjarak kurang dari satu sel dilewati, supaya menggambar ulang tiap bingkai animasi tetap ringan
@@ -65,8 +65,10 @@ const wajar=d=>window.HidroBendungan?HidroBendungan.crC(d.qp2,d.A2):NaN;
 const beda=d=>d.qp>0?(d.qp2/d.qp-1)*100:NaN,skenario=d=>`${24*d.n} jam`;
 const grafik=(t,k,leg='')=>`<h3 class="gnh">${t}</h3>${leg}<canvas class="gngr" data-hlgr="${k}" role="img" aria-label="${t}"></canvas>`;
 const legenda=d=>`<div class="hlleg"><span><i></i><span>Model 2D</span></span><span><i class="p"></i><span>Hidrograf tab 5</span> <span class="notr">(${d.nama})</span></span></div>`;
-function pasangGrafik(){const ke=R&&(t=>peta.ke(t*3600/R.selang)),k=q=>q.map(p=>p[0]),v=q=>q.map(p=>p[1]),O={q:{x:k(D.q2),y:v(D.q2),des:0,dua:{x:k(D.q),y:v(D.q),n:D.nama.replace(/^HSS /,'')}},p:{x:D.pe.map((_,i)=>i),y:D.pe,des:1,batang:true},l:{x:k(D.L),y:v(D.L),des:1}};
- GR=[...$('hlres').querySelectorAll('[data-hlgr]')].map(c=>HidroGenanganGrafik.buat(c,{...O[c.dataset.hlgr],akhir:D.jam,ubah:ke}));if(R&&peta)GR.forEach(q=>q.saat(peta.saat()*R.selang/3600))}
+function buatGrafik(C,a){const ke=R&&(t=>peta.ke(t*3600/R.selang)),k=q=>q.map(p=>p[0]),v=q=>q.map(p=>p[1]),O={q:{x:k(D.q2),y:v(D.q2),des:0,dua:{x:k(D.q),y:v(D.q),n:D.nama.replace(/^HSS /,'')}},p:{x:D.pe.map((_,i)=>i),y:D.pe,des:1,batang:true},l:{x:k(D.L),y:v(D.L),des:1}};
+ return C.map(c=>HidroGenanganGrafik.buat(c,{...O[c.dataset[a]],akhir:D.jam,ubah:ke}))}
+const saatIni=()=>{if(R&&peta)(GP||GR).forEach(q=>q.saat(peta.saat()*R.selang/3600))};// GP = grafik di layar penuh; selama terbuka hanya itu yang mengikuti animasi
+function pasangGrafik(){GR=buatGrafik([...$('hlres').querySelectorAll('[data-hlgr]')],'hlgr');saatIni()}
 const tabel=d=>`<div class="sc"><table><tr><th>Jarak dari titik keluar</th><th>Terdalam (m)</th><th>Muka air maks (m)</th><th>Laju maks (m/s)</th><th>Bahaya</th></tr>${d.titik.map(t=>`<tr><td>${t[0]} km</td>${t.length>1?`<td>${g(t[2],1)}</td><td>${g(t[4],1)}</td><td>${g(t[3],1)}</td><td>H${t[5]}</td>`:'<td>-</td><td>-</td><td>-</td><td>-</td>'}</tr>`).join('')}</table></div>`;
 function pesan(d){const o=[],s=d.keluar/d.masuk;
  if(!(s>=.5))o.push(['w',`<b>Hujan ini terlalu kecil untuk model 2D.</b> <span>Baru ${g(s*100,0)}% air yang keluar dari DAS di akhir hitungan karena lapisan air tipis tertahan di lereng. Pakai debit hidrograf tab 5.</span>`]);
@@ -83,7 +85,7 @@ function hasil(d,basi){const b=beda(d);return `${basi?'<div class="w mt"><b>Isia
  ${pesan(d)}${d.keluar/d.masuk>=.5&&isFinite(b)?`<div class="nt mt"><span>Puncak model 2D ${g(Math.abs(b),0)}% ${b<0?'lebih rendah':'lebih tinggi'} dari hidrograf tab 5.</span> <span>Debit desain tetap memakai hidrograf tab 5.</span></div>`:''}
  ${grafik('Debit di titik keluar DAS (m³/s)','q',legenda(d))}${grafik('Hujan efektif (mm/jam)','p')}${grafik('Luas tergenang (km²)','l')}<h3 class="gnh">Di sepanjang sungai utama</h3>${tabel(d)}${A.daftarLahan(d)}
  ${A.artiBahaya('hlbh')}
- ${rinci(`<b>Rumus:</b> <span>aliran 2D inersia lokal, sel ±${d.sel} m, ${d.jam} jam; hujan efektif dari tab 5 jatuh merata di seluruh DAS.</span> <span>Selisih neraca air ${g(Math.abs(d.galat)*100,3)}%.</span>`,'<b>Rujukan:</b> <span class="notr">Bates dkk. (2010) J. Hydrol. 387; de Almeida dkk. (2012) WRR 48; Barnes dkk. (2014); Jarrett (1984) J. Hydraul. Eng. 110; Ball dkk. (2019) ARR Buku 6.</span>',`<b>Batasan:</b> <span>untuk kajian awal; aliran dasar, genangan waduk, dan dasar sungai yang sebenarnya tidak dihitung, dan debit 2D ikut berubah bila ukuran sel diganti.</span> <span>Lebar garis sungai di peta hanya gambaran besar alirannya.</span> <span>Debit banjir terukur untuk kalibrasi</span> <b>${KOSONG}</b>.`)}`}
+ ${rinci(`<b>Rumus:</b> <span>aliran 2D inersia lokal, sel ±${d.sel} m, ${d.jam} jam; hujan efektif dari tab 5 jatuh merata di seluruh DAS.</span> <span>Selisih neraca air ${g(Math.abs(d.galat)*100,3)}%.</span>`,'<b>Rujukan:</b> <span class="notr">Bates dkk. (2010) J. Hydrol. 387; de Almeida dkk. (2012) WRR 48; Barnes dkk. (2014); Jarrett (1984) J. Hydraul. Eng. 110; Ball dkk. (2019) ARR Buku 6.</span>',`<b>Batasan:</b> <span>untuk kajian awal; aliran dasar, genangan waduk, dan dasar sungai yang sebenarnya tidak dihitung, dan debit 2D ikut berubah bila ukuran sel diganti.</span> <span>Lebar sungai, laju partikel, dan tinggi medan 3D di peta hanya gambaran, bukan skala sebenarnya.</span> <span>Debit banjir terukur untuk kalibrasi</span> <b>${KOSONG}</b>.`)}`}
 function keterangan(H){if(H.kurang)return kurang(H.kurang);return `<span>Hujan ${g(H.P,1)} mm, yang mengalir ${g(H.Pe,1)} mm.</span> <span>Debit puncak hidrograf tab 5</span> <b class="notr">${g(H.qp,0)} m³/s</b>${H.thn?`. <span>Pembagian hujan per hari dari kejadian tahun ${H.thn}.</span>`:'.'}`}
 const tampak=()=>{const p=box.closest('section');return box.isConnected&&p&&!p.classList.contains('hid')&&!box.closest('.min')};
 // hujan hanya dihitung saat kartu terbuka, karena memerlukan semua kejadian hujan di data
@@ -106,10 +108,10 @@ function laporan(){if(!D)return null;const o=isian();if(o.H.kurang||A.sidik(o.si
 // ---------- pemasangan ----------
 box.addEventListener('change',e=>{if(e.target.id==='hldata')return baca();nanti()});
 box.addEventListener('click',e=>{const b=e.target.closest('[data-hl]');if(!b)return;const k=b.dataset.hl;if(k==='hitung')hitung();else if(k==='henti')henti();else unduh(k).catch(err=>{if(!err||err.code!=='declined')kabar('Berkas belum tersimpan. Coba lagi.','er')})});
-new MutationObserver(()=>GR.forEach(q=>q.ulang())).observe(document.documentElement,{attributes:true,attributeFilter:['class','data-theme']});
+new MutationObserver(()=>[...GR,...GP||[]].forEach(q=>q.ulang())).observe(document.documentElement,{attributes:true,attributeFilter:['class','data-theme']});
 // isi #p7 ditulis ulang setiap peta berubah; kartu ini selalu dipasang lagi sesudah kartu keruntuhan bendungan
 const p7=$('p7'),pasang=()=>{const a=$('gnbox');if(p7&&a&&(box.parentNode!==p7||a.nextElementSibling!==box)){a.after(box);nanti()}};
 if(p7){new MutationObserver(pasang).observe(p7,{childList:true});pasang();[p7,box].forEach(x=>new MutationObserver(nanti).observe(x,{attributes:true,attributeFilter:['class']}))}
 const out=$('out');if(out)new MutationObserver(nanti).observe(out,{childList:true});
-window.HidroHuluKartu={laporan,hasil:()=>R};
+window.HidroHuluKartu={laporan,hasil:()=>R,peta:()=>peta};
 })();

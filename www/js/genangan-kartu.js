@@ -8,7 +8,7 @@ const $=id=>document.getElementById(id),g=(v,d=1)=>isFinite(v)?f(v,d):'-',KOSONG
 const num=id=>{const e=$(id),s=e?String(e.value).trim().replace(',','.'):'';return s===''?NaN:+s},rapi=v=>String(+v.toFixed(3));
 const SUMBER={glo30:'Copernicus DEM GLO-30 (© DLR e.V. 2010–2014 dan © Airbus Defence and Space GmbH 2014–2018, disediakan melalui Copernicus oleh Uni Eropa dan ESA)',ubin:'Terrain Tiles (Mapzen, NASA SRTM)',berkas:'berkas DEM pengguna'};
 const AIR={runtuh:'Bendungan runtuh',gabung:'Bendungan runtuh saat banjir rencana',banjir:'Banjir rencana tanpa runtuh'};
-let GR=[],kerja=null,batal=0,R=null,peta=null,D=null,dasarGbr=null;// R = hasil lengkap di memori, D = ringkasan tersimpan
+let GR=[],GP=null,kerja=null,batal=0,R=null,peta=null,D=null,dasarGbr=null;// R = hasil lengkap di memori, D = ringkasan tersimpan
 const inp=(id,lab,ph,sm)=>`<div class="fld"><label for="${id}">${lab}</label><input id="${id}" type="number" step="any" inputmode="decimal" placeholder="${ph}">${sm?`<small>${sm}</small>`:''}</div>`;
 const sel=(id,lab,O,a)=>`<div class="fld"><label for="${id}">${lab}</label><select id="${id}">${O.map(([v,t])=>`<option value="${v}"${v===a?' selected':''}>${t}</option>`).join('')}</select></div>`;
 const box=document.createElement('div');box.className='card norc';box.id='gnbox';box.dataset.nilai='';
@@ -61,7 +61,7 @@ async function hitung(){const o=isian(),n=++batal,sah=()=>n===batal;if(terbalik(
    kerja.postMessage({medan:{z:E.z,L:L||new Uint8Array(9*E.nx*E.ny),nx:E.nx,ny:E.ny,k:E.k,bb:E.bb,koreksi:o.taj&&!!L,titik:o.p},debit:{t:o.Q.t,q:o.Q.q},akhir,sel:s,H:kep},[E.z.buffer])});
   if(!sah())return;kerja.terminate();kerja=null;
   R=HidroGenanganPeta.siap({...h,nx:h.G.nx,ny:h.G.ny,dx:h.G.dx,dy:h.G.dy,bb:h.G.bb,awal:h.G.awal,F,selang:s,Q:o.Q,k:E.k,sumber:E.sumber,isi:E.isi,bagian:E.bagian,lahan:!!L,L,sig:sidik(o.sig)});D=ringkas(R,o);const e=$('gndata');e.value=JSON.stringify(D);e.dispatchEvent(new Event('change',{bubbles:true}));kabar('');tombol(false);
-  $('gnpt').hidden=false;if(!peta)peta=HidroGenanganPeta.buat($('gnpt'),t=>GR.forEach(q=>q.saat(t)));peta.dasar(null,null);peta.pasang(R,!matchMedia('(prefers-reduced-motion:reduce)').matches);segarkan();$('gnst').scrollIntoView({block:'start',behavior:'smooth'});ambilDasar(R)}
+  $('gnpt').hidden=false;if(!peta){peta=HidroGenanganPeta.buat($('gnpt'),t=>(GP||GR).forEach(q=>q.saat(t)));HidroLayarPenuh.pasang({box,el:$('gnpt'),pas:()=>peta.pas(),judul:()=>`<span>${AIR[D.air]||'Bendungan runtuh'}</span>`,grafik:()=>[['q','Debit (m³/s)'],['l','Luas tergenang (km²)']],ganti:c=>{GP=c&&buatGrafik(c,'lpgr');saatIni()}})}peta.dasar(null,null);peta.pasang(R,!matchMedia('(prefers-reduced-motion:reduce)').matches);segarkan();$('gnst').scrollIntoView({block:'start',behavior:'smooth'});ambilDasar(R)}
  catch(e){if(!sah())return;henti();if(!e.jelas)console.error(e);kabar(e.jelas?esc(e.message):'Hitungan belum berhasil. Periksa sambungan internet lalu coba lagi.','er')}}
 function ambilDasar(r){dasarGbr=null;dasarPeta(r,()=>peta,()=>R===r,i=>{dasarGbr=i;nanti()})}
 // citra di bawah genangan: dipasang ke peta bila hasil r masih yang terbaru; dipakai juga kartu hulu bendungan
@@ -89,7 +89,9 @@ const grafik=(t,k)=>`<h3 class="gnh">${t}</h3><canvas class="gngr" data-gngr="${
 const NAMA=new Map(HidroMedan.LAHAN.map((k,i)=>[k,HidroGenanganPeta.KELAS.lh.t[i]])),urutLahan=d=>[...d.lh].sort((a,b)=>b[1]-a[1]),jumlah=d=>d.lh.reduce((a,x)=>a+x[1],0);
 // daftar berbatang: panjang batang = bagian dari seluruh luas tergenang
 const daftarLahan=d=>!d.lh||!d.lh.length?'':`<h3 class="gnh">Lahan yang tergenang</h3><ul class="gnlh">${urutLahan(d).map(([k,a,h])=>{const p=a/jumlah(d)*100;return `<li><b>${NAMA.get(k)}</b><span class="notr">${g(a*100,a<.1?1:0)} ha · ${g(p,1)}%</span><i class="gnbt" aria-hidden="true"><i style="width:${p.toFixed(1)}%;background:${HidroPetaLahan.KELAS[k][1]}"></i></i><small>dalam rata-rata ${g(h,1)} m</small></li>`}).join('')}</ul><div class="sm">Menurut citra satelit 2021; sawah yang sedang tidak ditanami bisa terbaca sebagai padang rumput.</div>`;
-function pasangGrafik(){GR=[...$('gnres').querySelectorAll('[data-gngr]')].map(c=>{const q=c.dataset.gngr==='q',x=q?D.Qt.map(p=>p[0]):D.Lt,y=q?D.Qt.map(p=>p[1]):D.L;return HidroGenanganGrafik.buat(c,{x,y,akhir:D.jam,des:q?0:1,ubah:R&&(t=>peta.ke(t*3600/R.selang))})});if(R&&peta)GR.forEach(q=>q.saat(peta.saat()*R.selang/3600))}
+function buatGrafik(C,a){return C.map(c=>{const q=c.dataset[a]==='q',x=q?D.Qt.map(p=>p[0]):D.Lt,y=q?D.Qt.map(p=>p[1]):D.L;return HidroGenanganGrafik.buat(c,{x,y,akhir:D.jam,des:q?0:1,ubah:R&&(t=>peta.ke(t*3600/R.selang))})})}
+const saatIni=()=>{if(R&&peta)(GP||GR).forEach(q=>q.saat(peta.saat()*R.selang/3600))};// GP = grafik di layar penuh; selama terbuka hanya itu yang mengikuti animasi
+function pasangGrafik(){GR=buatGrafik([...$('gnres').querySelectorAll('[data-gngr]')],'gngr');saatIni()}
 const tabel=d=>`<div class="sc"><table><tr><th>Jarak di sungai</th><th>Air tiba</th><th>Terdalam (m)</th><th>Muka air maks (m)</th><th>Laju maks (m/s)</th><th>Bahaya</th></tr>${d.titik.map(t=>`<tr><td>${t[0]} km</td>${t.length>1?`<td>${jam(t[1])}</td><td>${g(t[2],1)}</td><td>${g(t[4],1)}</td><td>${g(t[3],1)}</td><td>H${t[5]}</td>`:'<td>belum tiba</td><td>-</td><td>-</td><td>-</td><td>-</td>'}</tr>`).join('')}</table></div>`;
 function pesan(d){const z=num('gndas'),o=[];
  if(d.isi==='ubin')o.push(['w',d.sumber==='berkas'?`<span>DEM Anda menutup ${g(d.bagian*100,0)}% daerah hitungan; sisanya memakai Terrain Tiles yang di dataran rendah bisa beberapa meter lebih tinggi.</span>`:'<b>Elevasi cadangan.</b> <span>Server elevasi belum bisa dihubungi, jadi dipakai Terrain Tiles yang di dataran rendah bisa beberapa meter lebih tinggi; luas genangan cenderung terlalu kecil.</span>']);
@@ -130,7 +132,7 @@ box.addEventListener('change',e=>{if(e.target.id==='gndata')return baca();if(/^g
 box.addEventListener('click',e=>{const b=e.target.closest('[data-gn]');if(!b)return;const k=b.dataset.gn;if(k==='hitung')hitung();else if(k==='henti')henti();else if(k==='png'||k==='tif')unduh(k).catch(err=>{if(!err||err.code!=='declined')kabar('Berkas belum tersimpan. Coba lagi.','er')})});
 document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#krbox'))nanti()});document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#krbox'))nanti()});
 // isi #p7 ditulis ulang setiap peta berubah; kartu ini dipasang lagi sebagai kartu terakhir tanpa kehilangan isian dan hasil
-new MutationObserver(()=>GR.forEach(q=>q.ulang())).observe(document.documentElement,{attributes:true,attributeFilter:['class','data-theme']});
+new MutationObserver(()=>[...GR,...GP||[]].forEach(q=>q.ulang())).observe(document.documentElement,{attributes:true,attributeFilter:['class','data-theme']});
 const p7=$('p7'),pasang=()=>{if(p7&&box.parentNode!==p7){p7.appendChild(box);nanti()}};if(p7){new MutationObserver(pasang).observe(p7,{childList:true});pasang()}
 const out=$('out');if(out)new MutationObserver(nanti).observe(out,{childList:true});
 window.HidroGenanganKartu={laporan,hasil:()=>R,alat:{SUMBER,outlet,sidik,maju,kabar,dasarPeta,luasan,daftarLahan,urutLahan,jumlah,NAMA,artiBahaya}};
