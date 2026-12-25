@@ -1,0 +1,51 @@
+Alur sungai terbaru	Latest river course	最新河道	最新の河道
+Pakai alur sungai terbaru	Use the latest river course	使用最新河道	最新の河道を使う
+Letak sungai dibaca dari citra satelit terbaru, lalu Anda periksa sebelum dipakai.	The river position is read from the latest satellite images; you check it before use.	河道位置读取自最新卫星影像，使用前请您核对。	河道の位置は最新の衛星画像から読み取り、使う前に確認します。
+alur di data elevasi	course in the elevation data	高程数据中的河道	標高データの河道
+alur terbaru	latest course	最新河道	最新の河道
+Alur di data elevasi	Course in the elevation data	高程数据中的河道	標高データの河道
+Alur terbaru	Latest course	最新河道	最新の河道
+Pakai alur ini	Use this course	使用此河道	この河道を使う
+Cari di citra satelit	Search satellite images	搜索卫星影像	衛星画像で探す
+Cari lagi di citra satelit	Search satellite images again	重新搜索卫星影像	衛星画像で探し直す
+Impor garis sungai	Import a river line	导入河道线	河川ラインを読み込む
+Ke geser terbesar	Go to the largest shift	前往最大偏移处	最大のずれへ移動
+Lihat di peta	View on map	在地图上查看	地図で見る
+Berkas garis sungai: KML, KMZ, atau GeoJSON.	River line file: KML, KMZ or GeoJSON.	河道线文件：KML、KMZ 或 GeoJSON。	河川ラインのファイル：KML、KMZ、GeoJSON。
+Baca citra	Read images	读取影像	画像を読み取る
+Unduh dan baca (# MB)	Download and read (# MB)	下载并读取（# MB）	ダウンロードして読み取る（# MB）
+Periksa garis biru:	Check the blue line:	请核对蓝线：	青い線を確認してください：
+citra Sentinel-2	Sentinel-2 images	Sentinel-2 影像	Sentinel-2 画像
+berkas Anda	your file	您的文件	お持ちのファイル
+Bergeser	Shifted by	偏移	ずれ
+terbesar	largest	最大	最大
+Pilih dulu alur sungai terbaru, atau matikan pilihannya.	Choose the latest river course first, or turn the option off.	请先选择最新河道，或关闭此选项。	先に最新の河道を選ぶか、この設定をオフにしてください。
+Letak bendungan atau jarak sungai berubah. Cari lagi alur sungai terbaru.	The dam location or river distance changed. Search for the latest river course again.	大坝位置或河道距离已更改。请重新搜索最新河道。	ダムの位置または河川距離が変わりました。最新の河道を探し直してください。
+Sungai hanya terbaca di #% panjangnya, mungkin terlalu sempit atau tertutup pohon. Sebaiknya impor garis sungai sendiri.	The river is readable along only #% of its length; it may be too narrow or hidden by trees. Importing your own river line is better.	仅能识别 #% 长度的河道，可能过窄或被树木遮挡。建议导入您自己的河道线。	河道は全長の #% しか読み取れません。狭すぎるか、樹木に隠れている可能性があります。河川ラインの読み込みをおすすめします。
+Garis Anda hanya mengikuti sungai ini di #% panjangnya. Periksa berkasnya.	Your line follows this river along only #% of its length. Check the file.	您的线条仅沿此河道 #% 的长度。请检查文件。	お持ちのラインはこの河川の全長の #% にしか沿っていません。ファイルを確認してください。
+Awan menutup #% daerah sungai di semua tanggal citra.	Clouds cover #% of the river area on every image date.	所有影像日期中，云覆盖了 #% 的河道区域。	すべての撮影日で、河川域の #% が雲に覆われています。
+Ada ruas yang bergeser lebih dari # m. Pastikan itu sungai, bukan saluran irigasi atau jalan.	Some reaches shifted more than # m. Make sure they are the river, not an irrigation canal or a road.	部分河段偏移超过 # m。请确认那是河流，而不是灌溉渠或道路。	# m を超えてずれた区間があります。用水路や道路ではなく河川であることを確認してください。
+Mencari sungai di data elevasi…	Finding the river in the elevation data…	正在高程数据中查找河道…	標高データで河川を探しています…
+Mencari citra tanpa awan…	Finding cloud-free images…	正在查找无云影像…	雲のない画像を探しています…
+Mengunduh citra…	Downloading images…	正在下载影像…	画像をダウンロードしています…
+Menelusuri sungai di citra…	Tracing the river in the images…	正在影像中追踪河道…	画像で河川をたどっています…
+Citra # bulan terakhir di daerah ini selalu berawan. Impor garis sungai sendiri.	Images of this area were cloudy throughout the last # months. Import your own river line.	该地区最近 # 个月的影像均有云。请导入您自己的河道线。	この地域の過去 # か月の画像はすべて雲がかかっています。河川ラインを読み込んでください。
+Citra terbaru yang cerah:	Latest clear images:	最新的晴空影像：	最新の晴天画像：
+Setelah diunduh, citra tersimpan di perangkat ini.	Once downloaded, the images stay on this device.	下载后影像会保存在此设备上。	ダウンロードした画像はこの端末に保存されます。
+Citranya sudah tersimpan di perangkat ini.	The images are already stored on this device.	影像已保存在此设备上。	画像はこの端末に保存済みです。
+Citra belum bisa dicari. Periksa sambungan internet lalu coba lagi.	Images could not be searched. Check the internet connection and try again.	暂时无法搜索影像。请检查网络连接后重试。	画像を検索できませんでした。インターネット接続を確認して、もう一度お試しください。
+Citra belum terunduh. Periksa sambungan internet lalu coba lagi.	Images were not downloaded. Check the internet connection and try again.	影像未能下载。请检查网络连接后重试。	画像をダウンロードできませんでした。インターネット接続を確認して、もう一度お試しください。
+Tidak ada garis sungai berkoordinat bujur dan lintang di berkas itu.	That file has no river line in longitude and latitude.	该文件中没有经纬度坐标的河道线。	このファイルには経度・緯度の河川ラインがありません。
+Garis di berkas itu tidak berada di sungai hilir bendungan ini.	The line in that file is not on the river downstream of this dam.	该文件中的线条不在此大坝下游的河道上。	このファイルのラインは、このダムの下流河川上にありません。
+Garis sungai belum bisa dibaca. Coba lagi.	The river line could not be read. Try again.	无法读取河道线。请重试。	河川ラインを読み取れませんでした。もう一度お試しください。
+Letak bendungan belum diketahui. Impor batas DAS di tab # atau isi lintang dan bujurnya.	The dam location is unknown. Import the watershed boundary in tab # or enter its latitude and longitude.	大坝位置未知。请在标签 # 导入流域边界，或输入经纬度。	ダムの位置が不明です。タブ # で流域界を読み込むか、緯度と経度を入力してください。
+Membandingkan dengan alur lama, jam ke-# dari #…	Comparing with the old course, hour # of #…	正在与旧河道比较，第 # / # 小时…	旧河道と比較中、#／# 時間…
+Pengaruh alur sungai terbaru	Effect of the latest river course	最新河道的影响	最新の河道による影響
+Permukiman (ha)	Built-up area (ha)	居民地（ha）	市街地（ha）
+Lahan pertanian (ha)	Cropland (ha)	农田（ha）	農地（ha）
+Bahaya H4 sampai H6 (km²)	Hazard H4 to H6 (km²)	H4 至 H6 危险区（km²）	危険度 H4～H6（km²）
+Alur dari citra Sentinel-2	Course from Sentinel-2 images	河道来自 Sentinel-2 影像	河道は Sentinel-2 画像による
+Alur dari berkas Anda	Course from your file	河道来自您的文件	河道はお持ちのファイルによる
+Alur yang diganti # km; #% daerah genangannya sama.	# km of the course was replaced; #% of the flooded area is the same.	更换了 # km 河道；#% 的淹没区域相同。	# km の河道を置き換え、浸水域の #% は同じです。
+Kedalaman dasar sungai	Riverbed depth	河床深度	河床の深さ
+# km alur terbaru menembus tanah lebih dari # m di atas sungai, jadi di ruas itu alur lama tetap dipakai.	# km of the latest course cuts through ground more than # m above the river, so the old course is kept there.	最新河道有 # km 穿过高出河面 # m 以上的地面，因此该段仍使用旧河道。	最新の河道のうち # km は河川より # m 以上高い地面を通るため、その区間は旧河道を使います。

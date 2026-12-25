@@ -52,15 +52,18 @@ function jalur(z,laut,nx,ny,awal){const N=nx*ny,F=new Float32Array(N),ind=new In
 // jarak menyusuri jalur (m) di tiap sel jalur; garis dihaluskan (rata-rata 5 sel) supaya tangga kisi tidak memperpanjang sungai
 function panjang(J,nx,dx,dy){const X=J.map(i=>i%nx),Y=J.map(i=>(i/nx)|0),h=A=>A.map((_,k)=>{let s=0,n=0;for(let q=Math.max(0,k-2);q<=Math.min(A.length-1,k+2);q++){s+=A[q];n++}return s/n}),x=h(X),y=h(Y);let d=0;return J.map((_,k)=>k?d+=Math.hypot((x[k]-x[k-1])*dx,(y[k]-y[k-1])*dy):0)}
 // ---------- kisi hitungan ----------
-// o = {z (nx×ny, 1″), L (3nx×3ny kelas lahan), nx, ny, k (berapa sel 1″ per sel hitungan), bb [barat, selatan, timur, utara], koreksi, titik [lon, lat]}
+// o = {z (nx×ny, 1″), L (3nx×3ny kelas lahan), nx, ny, k (berapa sel 1″ per sel hitungan), bb [barat, selatan, timur, utara], koreksi, titik [lon, lat], alur (opsional) garis alur sungai terbaru, alur-sungai.js}
 function susun(o,lapor=()=>{}){const {nx,ny,k}=o,g=derajat((o.bb[1]+o.bb[3])/2),bx=(o.bb[2]-o.bb[0])/nx*g.x,by=(o.bb[3]-o.bb[1])/ny*g.y,laut=cariLaut(o.z,nx,ny,bx*by);lapor(.3);
- const T=o.koreksi?tajuk(o.z,o.L,laut,nx,ny):{z:o.z,tinggi:0,rata:0};lapor(.8);
+ const T=o.koreksi?tajuk(o.z,o.L,laut,nx,ny):{z:o.z,tinggi:0,rata:0};lapor(.7);
+ // alur sungai terbaru: alur lama di DEM ditimbun, alur baru digali; kekasaran bagian sel yang menjadi sungai = air
+ let baru=null,ganti=null;if(o.alur){const S=akar.HidroAlurSungai||require('./alur-sungai.js'),A=S.alurDem(o.z,laut,nx,ny,o.bb,o.titik);if(!A)throw new Error('Letak bendungan berada di laut atau di luar daerah hitungan.');const H=S.koreksi(T.z,A,o.alur);T.z=H.z;baru=H.baru;ganti=[H.pindah,H.tolak]}lapor(.8);
  const mx=nx/k|0,my=ny/k|0,N=mx*my,z=new Float32Array(N),n=new Float32Array(N),air=new Uint8Array(N),tani=new Float32Array(N),bangun=new Float32Array(N),J=LAHAN.length,lh=new Uint16Array(N*J),W=3*nx,q=1/(k*k);
  for(let r=0;r<my;r++)for(let c=0;c<mx;c++){const i=r*mx+c;let s=0,l=0;for(let y=0;y<k;y++)for(let x=0;x<k;x++){const j=(r*k+y)*nx+c*k+x;s+=T.z[j];l+=laut[j]}z[i]=s*q;air[i]=l*q>.5?1:0;
-  let m=0,t=0,b=0;for(let y=0;y<3*k;y++)for(let x=0;x<3*k;x++){const v=o.L[(r*3*k+y)*W+c*3*k+x];m+=MANNING[v]||.04;if(KE[v]>=0)lh[i*J+KE[v]]++;if(v===40)t++;else if(v===50)b++}n[i]=m*q/9;tani[i]=t*q/9;bangun[i]=b*q/9}
+  let m=0,t=0,b=0;for(let y=0;y<3*k;y++)for(let x=0;x<3*k;x++){const v=o.L[(r*3*k+y)*W+c*3*k+x];m+=MANNING[v]||.04;if(KE[v]>=0)lh[i*J+KE[v]]++;if(v===40)t++;else if(v===50)b++}n[i]=m*q/9;
+  if(baru){let a=0;for(let y=0;y<k;y++)for(let x=0;x<k;x++)a+=Math.min(1,baru[(r*k+y)*nx+c*k+x]);n[i]+=a*q*(MANNING[80]-n[i])}tani[i]=t*q/9;bangun[i]=b*q/9}
  // lingkar tepi = air keluar bebas (dianggap laut oleh mesin), jadi genangan tidak tertahan dinding kisi
  const lepas=Uint8Array.from(air);for(let r=0;r<my;r++)for(let c=0;c<mx;c++)if(!r||!c||r===my-1||c===mx-1)lepas[r*mx+c]=1;
- const G={nx:mx,ny:my,dx:bx*k,dy:by*k,bb:o.bb,z,n,laut:lepas,air,tani,bangun,lh,tajuk:T.tinggi,tajukRata:T.rata};
+ const G={nx:mx,ny:my,dx:bx*k,dy:by*k,bb:o.bb,z,n,laut:lepas,air,tani,bangun,lh,tajuk:T.tinggi,tajukRata:T.rata,ganti};
  // letak bendungan digeser ke sel terendah dalam ±200 m; sumber = sel itu dan tetangganya yang < 6 m lebih tinggi
  const C=Math.floor((o.titik[0]-o.bb[0])/(o.bb[2]-o.bb[0])*mx),R=Math.floor((o.bb[3]-o.titik[1])/(o.bb[3]-o.bb[1])*my),w=Math.max(1,Math.round(200/Math.min(G.dx,G.dy)));let b=-1;
  for(let r=Math.max(1,R-w);r<=Math.min(my-2,R+w);r++)for(let c=Math.max(1,C-w);c<=Math.min(mx-2,C+w);c++){const i=r*mx+c;if(!lepas[i]&&(b<0||z[i]<z[b]))b=i}

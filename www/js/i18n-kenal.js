@@ -109,6 +109,8 @@
 "Mode hitungan banjir 2D hulu":["Modes for the upstream 2D flood", "上游二维洪水计算模式", "上流2D洪水の計算モード"],
 "Pilih Standar untuk semua HP, atau Performa tinggi yang lebih teliti untuk HP kelas atas (kartu 10.5).":["Choose Standard for any phone, or High performance for more detail on high-end phones (card 10.5).", "可选“标准”（适用于所有手机），或在高端手机上选择更精细的“高性能”（卡片 10.5）。", "すべてのスマホ向けの「標準」か、ハイエンド向けでより精細な「高性能」を選べます（カード10.5）。"],
 "Isi lebar sungai bila ada datanya, lalu lihat debit 2D beserta rentangnya (kartu 10.5).":["Enter the river width if you have it, then see the 2D discharge with its range (card 10.5).", "如有数据请输入河宽，即可查看二维流量及其范围（卡片 10.5）。", "データがあれば川幅を入力し、2D流量とその範囲を確認できます（カード10.5）。"],
+"Alur sungai terbaru di 2D keruntuhan bendungan":["Latest river course in the 2D dam break", "溃坝二维计算中的最新河道", "ダム決壊2Dで最新の河道を使用"],
+"Bila sungai sudah berpindah, letaknya bisa dibaca dari citra satelit terbaru atau garis Anda sendiri (kartu 10.4).":["If the river has moved, read its position from the latest satellite images or your own line (card 10.4).", "如果河流已改道，可从最新卫星影像或您自己的线条读取其位置（卡片 10.4）。", "河川が移動している場合、最新の衛星画像またはお持ちのラインから位置を読み取れます（カード 10.4）。"],
 "Peta banjir tersimpan di perangkat":["Flood maps saved on your device", "洪水地图保存在设备中", "洪水地図を端末に保存"],
 "Peta, elevasi, dan hitungan banjir terakhir langsung tampil tanpa diunduh lagi (kartu 10.4 dan 10.5).":["Maps, elevation, and your last flood run open right away without downloading again (cards 10.4 and 10.5).", "地图、高程和上次洪水计算可直接显示，无需重新下载（卡片 10.4 和 10.5）。", "地図、標高、前回の洪水計算を再ダウンロードせずにすぐ表示します（カード 10.4 と 10.5）。"],
 "Animasi banjir layar penuh":["Full-screen flood animation", "洪水动画全屏显示", "洪水アニメーションの全画面表示"],

@@ -1,7 +1,7 @@
 // ===== Web Worker genangan 2D: menyiapkan medan lalu menghitung, supaya layar tetap bisa dipakai =====
-// Masuk: {medan: {z, L, nx, ny, k, bb, koreksi, titik}, debit: {t (detik), q}, akhir, sel (detik)}. Keluar: {tahap, p}, {b: bingkai}, lalu {selesai: hasil}.
+// Masuk: {medan: {z, L, nx, ny, k, bb, koreksi, titik, alur}, debit: {t (detik), q}, akhir, sel (detik)}. Keluar: {tahap, p}, {b: bingkai}, lalu {selesai: hasil}.
 'use strict';
-importScripts('genangan-mesin.js','genangan-medan.js');
+importScripts('genangan-mesin.js','genangan-medan.js','alur-sungai.js');
 onmessage=async e=>{try{const o=e.data,G=HidroMedan.susun(o.medan,p=>postMessage({tahap:'medan',p}));
  // tanpa WebAssembly SIMD (WebView lama) hitungan memakai inti JavaScript yang rumusnya sama, lebih lambat
  let wasm=null;try{wasm=await WebAssembly.compile(Uint8Array.from(atob(HidroGenangan.INTI),c=>c.charCodeAt(0)))}catch(_){}
