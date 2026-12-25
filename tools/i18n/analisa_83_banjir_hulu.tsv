@@ -30,7 +30,7 @@ Model 2D	2D model	二维模型	2Dモデル
 Hidrograf tab 5	Tab 5 hydrograph	第 5 页过程线	タブ5ハイドログラフ
 Hujan ini terlalu kecil untuk model 2D.	This rainfall is too small for the 2D model.	该降雨对二维模型而言过小。	この雨量は2Dモデルには小さすぎます。
 Baru #% air yang keluar dari DAS di akhir hitungan karena lapisan air tipis tertahan di lereng. Pakai debit hidrograf tab #.	Only #% of the water has left the watershed by the end because thin water layers are held on the slopes. Use the tab # hydrograph discharge.	计算结束时仅有 #% 的水流出流域，因为薄层水滞留在坡面上。请使用第 # 页过程线的流量。	薄い水層が斜面に留まるため、計算終了時に流域から出た水は#%だけです。タブ#の流量を使ってください。
-Debit 2D ini terlalu besar untuk dipakai.	This 2D discharge is too large to use.	该二维流量过大，不宜采用。	この2D流量は大きすぎて使えません。
+Debit model 2D tidak ditampilkan karena terlalu besar.	The 2D model discharge is not shown because it is too large.	二维模型流量过大，因此不予显示。	2Dモデルの流量は大きすぎるため表示しません。
 Nilainya di atas kurva Creager C150 (C = #), batas atas banjir yang wajar untuk luas DAS ini. Pakai animasinya untuk melihat pola aliran saja.	It is above the Creager C150 curve (C = #), the upper limit of a reasonable flood for this watershed area. Use the animation only to see the flow pattern.	其值高于 Creager C150 曲线（C = #），即该流域面积合理洪水的上限。动画仅用于查看水流形态。	Creager C150 曲線（C = #）を上回り、この流域面積で妥当な洪水の上限を超えています。アニメーションは流れの様子を見る目的だけに使ってください。
 Debit masih naik di akhir hitungan, jadi puncaknya belum tercapai.	Discharge is still rising at the end, so the peak has not been reached.	计算结束时流量仍在上升，尚未达到洪峰。	計算終了時も流量が増加中で、ピークに達していません。
 Server elevasi belum bisa dihubungi, jadi dipakai Terrain Tiles yang lebih kasar. Coba hitung lagi nanti.	The elevation server cannot be reached, so the coarser Terrain Tiles are used. Try again later.	无法连接高程服务器，因此使用较粗的 Terrain Tiles。请稍后重试。	標高サーバーに接続できないため、粗い Terrain Tiles を使用しました。後でもう一度計算してください。
