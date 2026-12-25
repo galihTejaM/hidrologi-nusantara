@@ -135,9 +135,9 @@ function buat(el,saatUbah,aria){if(!bisa())return P0.buat(el,saatUbah,aria);
  const segar=()=>{if(R)keadaan();minta()};
  function setel(v){if(v===jalan||!R)return;jalan=v;main.textContent=v?'Jeda':'Putar';if(v){if(k!=='d')lapis('d');if(j>=R.F.length-1)j=0}segar()}
  function lapis(q){k=q;if(q!=='d')setel(false);el.querySelectorAll('[data-gnlap]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gnlap===q));Q('.gnleg').innerHTML=`<b>${KELAS[q].j}</b>`+legenda(q,R);segar()}
- // citra yang lebih tajam untuk bagian yang terlihat, diminta 0,6 detik sesudah peta diam
+ // citra yang lebih tajam untuk bagian yang terlihat, diminta seperempat detik sesudah peta diam
  function pertajam(){clearTimeout(tr);if(!citra||!saatRinci||px()*R.nx*dpr<citra.width*1.4)return;tr=setTimeout(async()=>{const r=R,m=M,s=px(),l=W/2/s*(tiga?1.5:1),t=H/2/s*(tiga?2:1),x=M.K.x,y=M.K.y,q=R.dx/R.dy,b=[Math.max(0,x-l),Math.max(0,(y-t)*q),Math.min(R.nx,x+l),Math.min(R.ny,(y+t)*q)],[w,S,e,n]=R.bb,u=Math.min(1,2048/((b[2]-b[0])*s*dpr),2048/((b[3]-b[1])/q*s*dpr));
-   const i=await saatRinci([w+b[0]/R.nx*(e-w),n-b[3]/R.ny*(n-S),w+b[2]/R.nx*(e-w),n-b[1]/R.ny*(n-S)],Math.round((b[2]-b[0])*s*dpr*u),Math.round((b[3]-b[1])/q*s*dpr*u)).catch(()=>null);if(i&&R===r&&M===m){M.rinci(i,b);minta()}},600)}
+   const i=await saatRinci([w+b[0]/R.nx*(e-w),n-b[3]/R.ny*(n-S),w+b[2]/R.nx*(e-w),n-b[1]/R.ny*(n-S)],Math.round((b[2]-b[0])*s*dpr*u),Math.round((b[3]-b[1])/q*s*dpr*u)).catch(()=>null);if(i&&R===r&&M===m){M.rinci(i,b);minta()}},250)}
  // ---- jari dan tetikus ----
  const jr=new Map();let gs=0,jk=null;
  const pindah=(dx,dy)=>{const K=M.K,s=1/px(),c=Math.cos(K.ar),n=Math.sin(K.ar),e=dy/Math.max(.35,Math.cos(K.mi));gerak=null;K.x-=(dx*c-e*n)*s;K.y-=(dx*n+e*c)*s;batasi();minta()},putarKamera=(dx,dy)=>{gerak=null;M.K.ar-=dx*.008;M.K.mi-=dy*.006;batasi();minta()};

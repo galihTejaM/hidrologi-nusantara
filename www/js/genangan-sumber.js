@@ -1,6 +1,7 @@
 // ===== Data untuk genangan 2D: elevasi hilir bendungan dan tutupan lahan (kartu tab 10) =====
 // Urutan elevasi: berkas GeoTIFF pengguna (mis. DEMNAS atau LiDAR) → Copernicus DEM GLO-30 lewat server (server/hujan-worker, GET /medan)
 // → Terrain Tiles, hanya bila server tidak bisa dihubungi, dengan peringatan karena di dataran rendah dapat beberapa meter lebih tinggi.
+// Potongan berkas dari server disimpan di perangkat (simpanan-peta.js), jadi daerah yang sama tidak diunduh lagi walaupun aplikasi ditutup.
 // Tutupan lahan: ESA WorldCover 2021 10 m lewat server yang sama; cadangannya WMS publik peta-lahan.js. Yang dikirim ke server hanya nomor ubin 1° dan token login.
 (function(){'use strict';
 const S=1/3600,SEL_MAKS=4.2e5,SISI_KM=60;// S = 1 detik busur; paling banyak 420.000 sel hitungan; sisi daerah hitungan paling panjang 60 km
@@ -31,14 +32,16 @@ async function isiDariTiff(berkas,K,z){const T=await tiffOpen(berkas),G=tiffGeo(
    if(n){z[i]=a/n;isi++}}}
  return isi}
 // berkas semu di atas server: potongan byte diambil saat diperlukan; kepala berkas (32 KB) sekali ambil
-function ubinServer(nama,tok,maju,jenis=''){const KEP=32768;let kepala=null;const ambil=async(a,n)=>{const h=new AbortController(),tm=setTimeout(()=>h.abort(),60000);
-  try{const r=await fetch(`${server()}/medan?ubin=${nama}&a=${a}&n=${n}${jenis}`,{signal:h.signal,headers:{Authorization:'Bearer '+tok}});if(r.status===204)return null;if(!r.ok)throw new Error('server '+r.status);const b=await r.arrayBuffer();maju(b.byteLength);return b}finally{clearTimeout(tm)}};
+function ubinServer(nama,tok,maju,jenis=''){const KEP=32768;let kepala=null;const ambil=async(a,n)=>{const k=`medan|${nama}${jenis}|${a}|${n}`,s=await HidroSimpananPeta.ambil(k);if(s){maju(s.byteLength);return s.byteLength?s:null}// kosong = ubin tidak ada (laut)
+  const token=await tok(),h=new AbortController(),tm=setTimeout(()=>h.abort(),60000);
+  try{const r=await fetch(`${server()}/medan?ubin=${nama}&a=${a}&n=${n}${jenis}`,{signal:h.signal,headers:{Authorization:'Bearer '+token}});if(r.status===204){HidroSimpananPeta.taruh(k,'medan',new ArrayBuffer(0),0);return null}if(!r.ok)throw new Error('server '+r.status);const b=await r.arrayBuffer();HidroSimpananPeta.taruh(k,'medan',b,b.byteLength);maju(b.byteLength);return b}finally{clearTimeout(tm)}};
  return{siap:async()=>(kepala=await ambil(0,KEP))!==null,slice:(a,b)=>({arrayBuffer:async()=>b<=KEP?kepala.slice(a,b):ambil(a,b-a)})}}
+// token hanya diminta bila ada potongan yang belum tersimpan
 const masuk=async()=>{const u=window.HidroCloud&&HidroCloud.user&&HidroCloud.user();if(!server()||!u)throw new Error('belum masuk akun');return u.getIdToken()};
 const namaUbin=(x,y)=>(y<0?'S':'N')+String(Math.abs(y)).padStart(2,'0')+'E'+String(x).padStart(3,'0');
-async function dariServer(K,z,maju){const tok=await masuk(),N=[];
+async function dariServer(K,z,maju){const N=[];
  for(let y=Math.floor(K.bb[1]+S);y<K.bb[3]-S;y++)for(let x=Math.floor(K.bb[0]+S);x<K.bb[2]-S;x++)N.push(namaUbin(x,y));
- let k=0;for(const n of N){const U=ubinServer(n,tok,()=>maju(Math.min(.95,(k+.5)/N.length)));if(await U.siap())await isiDariTiff(U,K,z);maju(++k/N.length)}
+ let k=0;for(const n of N){const U=ubinServer(n,masuk,()=>maju(Math.min(.95,(k+.5)/N.length)));if(await U.siap())await isiDariTiff(U,K,z);maju(++k/N.length)}
  for(let i=0;i<z.length;i++)if(!(z[i]===z[i]))z[i]=0}// ubin yang tidak ada = laut
 // o = {bb, k, berkas}; hasil {nx, ny, k, bb, z, sumber: 'berkas'|'glo30'|'ubin', bagian (0–1 terisi dari berkas)}
 let EL=null,LH=null;// data daerah terakhir di memori, jadi mengganti bukaan atau ukuran sel tidak mengunduh ulang
@@ -53,8 +56,8 @@ async function ambilElevasi(K,berkas,maju){const z=new Float32Array(K.nx*K.ny).f
 // kelas lahan 10 m (3×3 per sel 1″); potongan yang gagal diulang sampai 3 kali; null bila layanan tidak bisa dihubungi
 async function lahan(K,maju){const kc=kunci(K);if(LH&&LH.kc===kc)return LH.L.slice();let L=null;try{L=await lahanServer(K,maju)}catch(_){L=await lahanWms(K,maju)}if(L)LH={kc,L:L.slice()};return L}
 // berkas asli WorldCover lewat server: kelas dibaca langsung, per lajur supaya hemat memori
-async function lahanServer(K,maju){const tok=await masuk(),W=3*K.nx,H=3*K.ny,L=new Uint8Array(W*H),d=S/3,N=[];for(let y=Math.floor(K.bb[1]/3)*3;y<K.bb[3];y+=3)for(let x=Math.floor(K.bb[0]/3)*3;x<K.bb[2];x+=3)N.push([x,y]);
- for(let k=0;k<N.length;k++){const U=ubinServer(namaUbin(...N[k]),tok,()=>{},'&isi=lahan');if(!await U.siap())continue;const T=await tiffOpen(U),G=tiffGeo(T),X=new Int32Array(W),Y=new Int32Array(H);
+async function lahanServer(K,maju){const W=3*K.nx,H=3*K.ny,L=new Uint8Array(W*H),d=S/3,N=[];for(let y=Math.floor(K.bb[1]/3)*3;y<K.bb[3];y+=3)for(let x=Math.floor(K.bb[0]/3)*3;x<K.bb[2];x+=3)N.push([x,y]);
+ for(let k=0;k<N.length;k++){const U=ubinServer(namaUbin(...N[k]),masuk,()=>{},'&isi=lahan');if(!await U.siap())continue;const T=await tiffOpen(U),G=tiffGeo(T),X=new Int32Array(W),Y=new Int32Array(H);
   // letak piksel sumber (12.000 per 1°) untuk tiap sel lahan (10.800 per 1°): piksel yang memuat pusat selnya
   for(let c=0;c<W;c++)X[c]=Math.floor((K.bb[0]+(c+.5)*d-G.x0)/G.sx);for(let r=0;r<H;r++)Y[r]=Math.floor((G.y0-K.bb[3]+(r+.5)*d)/G.sy);
   const c0=Math.max(0,X[0]),c1=Math.min(T.W,X[W-1]+1);if(c1<=c0)continue;for(let r=0;r<H;){if(Y[r]<0){r++;continue}if(Y[r]>=T.H)break;const y0=Y[r],y1=Math.min(T.H,(Math.floor(y0/1024)+1)*1024,Y[H-1]+1),D=await tiffWindow(T,c0,y0,c1,y1,1);
