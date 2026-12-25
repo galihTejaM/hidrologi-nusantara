@@ -45,7 +45,7 @@ let EL=null,LH=null;// data daerah terakhir di memori, jadi mengganti bukaan ata
 const kunci=(K,b)=>K.bb.map(v=>v.toFixed(6)).join()+(b?'|'+b.name+b.size+b.lastModified:'');
 async function elevasi(bb,k,berkas,maju){const K=kisi(bb,k),kc=kunci(K,berkas);if(EL&&EL.kc===kc)return{...EL.o,k:K.k,z:EL.o.z.slice()};const o=await ambilElevasi(K,berkas,maju);if(o.isi!=='ubin')EL={kc,o:{...o,z:o.z.slice()}};return o}
 async function ambilElevasi(K,berkas,maju){const z=new Float32Array(K.nx*K.ny).fill(NaN);let n=0;
- if(berkas){n=await isiDariTiff(berkas,K,z);maju(.4);if(!n)throw Object.assign(new Error('Berkas DEM tidak mencakup daerah hilir bendungan.'),{jelas:1})}
+ if(berkas){n=await isiDariTiff(berkas,K,z);maju(.4);if(!n)throw Object.assign(new Error('Berkas DEM tidak mencakup daerah hitungan.'),{jelas:1})}
  const o={...K,z,bagian:n/z.length,sumber:berkas?'berkas':'glo30',isi:''};if(o.bagian>.999)return o;
  try{await dariServer(K,z,p=>maju(berkas?.4+.6*p:p));o.isi='glo30'}
  catch(e){const t=await HidroPetaDasar.kisi(K.bb,K.nx,K.ny);for(let i=0;i<z.length;i++)if(!(z[i]===z[i]))z[i]=isFinite(t[i])?t[i]:0;o.isi='ubin';if(!berkas)o.sumber='ubin'}

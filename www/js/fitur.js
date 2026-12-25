@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-25b',items:[
+ baru:[{id:'2026-12-25c',items:[
+   {i:'map',t:'Banjir 2D di hulu bendungan',p:'Lihat animasi hujan 24, 48, atau 72 jam mengalir dari seluruh DAS ke bendungan, kala ulang 1,01 tahun sampai PMF (tab 10).'}]},
+  {id:'2026-12-25b',items:[
    {i:'star',t:'PMF 48 dan 72 jam',p:'Kartu 5.5 kini memuat taksiran PMP dan PMF untuk hujan 48 dan 72 jam; ikut masuk jurnal, laporan, dan Excel.'}]},
   {id:'2026-12-25a',items:[
    {i:'map',t:'Lahan yang tergenang banjir',p:'Luas permukiman, pertanian, hutan, dan lahan lain yang tergenang, lengkap dengan peta dan grafik yang mengikuti animasi (tab 10).'}]},

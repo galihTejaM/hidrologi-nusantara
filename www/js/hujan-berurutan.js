@@ -84,5 +84,5 @@ function kepekaan(B,x,r1,T,ulang){const{L,k,fc}=B,iT=R.T.indexOf(T),cnT=B.cnF(T)
  if(a.length>50)D.push(['hujan',{R:ciPct(a,.05)*arf},{R:ciPct(a,.95)*arf}],['rasio',{R:ciPct(c,.05)*r24*arf},{R:ciPct(c,.95)*r24*arf}]);
  if(/^(td|m24)$/.test(L.hy)&&!B.tetap)D.push(['durasi',{jam:pola(L.hy,12)},{jam:pola(L.hy,4)}]);
  return{dasar:jalan({}),fcAtas,Qb,n:a.length,rentang:{hujan:[ciPct(a,.05)*arf,ciPct(a,.95)*arf],rasio:[ciPct(c,.05),ciPct(c,.95)]},baris:D.map(([id,p,q])=>({id,a:jalan(p),b:jalan(q)})).sort((p,q)=>Math.abs(q.b.qp-q.a.qp)-Math.abs(p.b.qp-p.a.qp))}}
-window.HidroBerurutan={hitung,kalaRinci,semuaKala,pmf,JAM_TETAP,urutan,keringLagi,kepekaan,bahan,harian,kejadian,fcTanah,hujanEfektif,FC,MIN_TAHUN};
+window.HidroBerurutan={hitung,skenario,kalaRinci,semuaKala,pmf,JAM_TETAP,urutan,keringLagi,kepekaan,bahan,harian,kejadian,fcTanah,hujanEfektif,FC,MIN_TAHUN};
 })();
