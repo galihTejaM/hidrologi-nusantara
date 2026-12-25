@@ -62,6 +62,9 @@ function tanda(g,R,X,Y,m,W,s=14){const nama=(t,x,y,w,r)=>{noktah(g,x,y,w,r);cons
 // bagian peta yang ditampilkan pertama kali: R.kotak bila ada, selain itu kotak sel yang pernah tergenang dengan pinggiran 8%
 function bingkai(R){if(R.kotak)return R.kotak;let a=R.nx,b=0,c=R.ny,d=0;for(const i of R.basah){if(R.hm[i]<10)continue;const x=i%R.nx,y=(i/R.nx)|0;a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,y);d=Math.max(d,y)}if(b<a){a=0;b=R.nx;c=0;d=R.ny}const p=Math.max(b-a,d-c)*.08+3;return[Math.max(0,a-p),Math.max(0,c-p),Math.min(R.nx,b+p),Math.min(R.ny,d+p)]}
 function siap(R){if(R.G.alur){R.hampar=hampar(R);R.adaHampar=R.hampar.includes(1)}if(R.garis)R.tepi=tepiDas(R.G.das,R.nx,R.ny);const L=[];for(let i=0;i<R.hm.length;i++)if(R.hm[i])L.push(i);R.basah=Int32Array.from(L);const n=HidroMedan.LAHAN.length;R.lhAda=new Float64Array(n);if(R.L){R.dom=new Int8Array(R.hm.length).fill(-1);for(let i=0;i<R.hm.length;i++){let m=0;for(let q=0;q<n;q++){const v=R.G.lh[i*n+q];if(v>m){m=v;R.dom[i]=q}if(R.hm[i]>=10)R.lhAda[q]+=v}}}return R}
+// keterangan titik yang diketuk; p = [kolom, baris], j = bingkai
+function infoTitik(R,p,j){const i=Math.floor(p[1])*R.nx+Math.floor(p[0]),d=(R.F[Math.floor(j)].d[i]/255)**2*R.H,b=R.bh[i];
+  return R.hm[i]>=10?`<span>Sekarang ${f(d<.1?0:d,1)} m</span> · <span>terdalam ${f(R.hm[i]/100,1)} m</span> · <span>tiba ${f((R.tb[i]-1)/60,1)} jam</span> · <span>laju maks ${f(R.vm[i]/100,1)} m/s</span> · <span>bahaya H${b}</span>${R.L&&R.dom[i]>=0?` · <span>${KELAS.lh.t[R.dom[i]]}</span>`:''}`:'<span>Titik ini tidak tergenang.</span>';}
 // ---------- peta di dalam kartu ----------
 function buat(el,saatUbah,aria='Peta genangan 2D di hilir bendungan'){el.innerHTML=`<div class="gnpeta" role="img" aria-label="${aria}"><canvas></canvas><canvas></canvas><div class="gninf" hidden></div><div class="gnzum"><button type="button" aria-label="Perbesar peta">+</button><button type="button" aria-label="Perkecil peta">−</button></div></div>
  <div class="gnput"><button type="button" class="btn pri" data-gn="putar">Putar</button><input type="range" min="0" max="1" step="0.1" value="0" aria-label="Geser waktu"></div>
@@ -88,8 +91,7 @@ function buat(el,saatUbah,aria='Peta genangan 2D di hilir bendungan'){el.innerHT
   g1.font='700 15px system-ui,sans-serif';g1.textAlign='left';g1.fillStyle='#07120dd9';g1.beginPath();g1[g1.roundRect?'roundRect':'rect'](10,10,g1.measureText(t).width+24,32,8);g1.fill();g1.fillStyle='#fff';g1.fillText(t,22,31)}
  // citra yang lebih tajam untuk bagian yang terlihat, diminta 0,6 detik sesudah peta berhenti digeser atau diperbesar
  function pertajam(){clearTimeout(tr);if(!R||!dasar||!saatRinci||LW()*dpr<dasar.width*1.4)return;tr=setTimeout(async()=>{const r=R,b=[Math.max(0,-ox/(m*R.dx)),Math.max(0,-oy/(m*R.dy)),Math.min(R.nx,(W-ox)/(m*R.dx)),Math.min(R.ny,(H-oy)/(m*R.dy))],[w,s,e,n]=R.bb,i=await saatRinci([w+b[0]/R.nx*(e-w),n-b[3]/R.ny*(n-s),w+b[2]/R.nx*(e-w),n-b[1]/R.ny*(n-s)],Math.round((b[2]-b[0])*R.dx*m*dpr),Math.round((b[3]-b[1])*R.dy*m*dpr)).catch(()=>null);if(i&&R===r){rinciGbr={i,k:b};gambar()}},600)}
- function info(){const e=Q('.gninf'),c=Math.floor(pilih[0]),r=Math.floor(pilih[1]),i=r*R.nx+c;e.hidden=false;const d=(R.F[Math.floor(j)].d[i]/255)**2*R.H,b=R.bh[i];
-  const h=R.hm[i]>=10?`<span>Sekarang ${f(d<.1?0:d,1)} m</span> · <span>terdalam ${f(R.hm[i]/100,1)} m</span> · <span>tiba ${f((R.tb[i]-1)/60,1)} jam</span> · <span>laju maks ${f(R.vm[i]/100,1)} m/s</span> · <span>bahaya H${b}</span>${R.L&&R.dom[i]>=0?` · <span>${KELAS.lh.t[R.dom[i]]}</span>`:''}`:'<span>Titik ini tidak tergenang.</span>';if(e.__h!==h){e.__h=h;e.innerHTML=h}}
+ function info(){const e=Q('.gninf'),h=infoTitik(R,pilih,j);e.hidden=false;if(e.__h!==h){e.__h=h;e.innerHTML=h}}
  // partikel arus mengikuti kecepatan hasil hitungan, dipercepat supaya terlihat
  function arus(dt){if(R.G.alur)return arusAlur(dt);const nv=R.nx>>1,mv=R.ny>>1,a=Math.min(R.F.length-1,Math.round(j)),V=R.F[a].v;if(!daf||daf.a!==a){daf=[];daf.a=a;for(let i=0;i<nv*mv;i++)if(Math.abs(V[2*i])+Math.abs(V[2*i+1])>10)daf.push(i)}
   g2.setTransform(dpr,0,0,dpr,0,0);g2.globalCompositeOperation='destination-out';g2.fillStyle=`rgba(0,0,0,${Math.min(1,dt*3.2)})`;g2.fillRect(0,0,W,H);g2.globalCompositeOperation='source-over';if(!daf.length)return;
@@ -130,5 +132,5 @@ function geotiff(v,nx,ny,bb){const E=[[256,4,1,nx],[257,4,1,ny],[258,3,1,32],[25
  const L=8+2+E.length*12+4,B=E.reduce((a,e)=>a+(Array.isArray(e[3])?e[3].length*(e[1]===12?8:2):typeof e[3]==='string'?6:0),0),awal=(L+B+7)&~7,b=new ArrayBuffer(awal+nx*ny*4),D=new DataView(b);D.setUint16(0,0x4949);D.setUint16(2,42,true);D.setUint32(4,8,true);D.setUint16(8,E.length,true);let x=L;
  E.forEach(([t,j,n,w],i)=>{const o=10+i*12;D.setUint16(o,t,true);D.setUint16(o+2,j,true);D.setUint32(o+4,n,true);if(t===273)w=awal;if(Array.isArray(w)){D.setUint32(o+8,x,true);for(const q of w){if(j===12){D.setFloat64(x,q,true);x+=8}else{D.setUint16(x,q,true);x+=2}}}else if(typeof w==='string'){D.setUint32(o+8,x,true);for(const q of w)D.setUint8(x++,q.charCodeAt(0))}else if(j===3)D.setUint16(o+8,w,true);else D.setUint32(o+8,w,true)});
  for(let i=0;i<nx*ny;i++)D.setFloat32(awal+i*4,v[i],true);return b}
-window.HidroGenanganPeta={buat,piksel,siap,lembar,geotiff,LAPIS,KELAS};
+window.HidroGenanganPeta={buat,piksel,siap,lembar,geotiff,LAPIS,KELAS,legenda,tulis,noktah,infoTitik};
 })();

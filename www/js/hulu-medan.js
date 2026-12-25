@@ -50,7 +50,11 @@ function susun(o,lapor=()=>{}){const{nx,ny,k,bb}=o,g=D.derajat((bb[1]+bb[3])/2),
  // sungai utama: dari titik keluar ke hulu mengikuti anak sungai dengan luas tampungan terbesar
  const anak=new Int32Array(N).fill(-1);for(const i of u)if(ind[i]>=0&&(anak[ind[i]]<0||ac[i]>ac[anak[ind[i]]]))anak[ind[i]]=i;const jl=[keluar];for(let i=anak[keluar];i>=0&&ac[i]>=ambang;i=anak[i])jl.push(i);
  const laut=new Uint8Array(N);laut[keluar]=1;const basah=[];for(let i=0;i<N;i++)if(m[i]){if(i!==keluar)basah.push(i)}else z[i]=LUAR;
- lapor(1);return{nx:mx,ny:my,dx,dy,bb,z,n,laut,das:m,hujan:Int32Array.from(basah),ac:Float32Array.from(ac),tani,bangun,lh,luas,ambang,awal:keluar,keluar,jalur:jl,jarak:D.panjang(jl,mx,dx,dy),alur:garisAlur(u,ind,ac,mx,Math.min(ambang,Math.max(ambang/4,4*A1))),tajuk:0}}
+ lapor(1);return{nx:mx,ny:my,dx,dy,bb,z,n,laut,das:m,hujan:Int32Array.from(basah),ac:Float32Array.from(ac),tani,bangun,lh,luas,ambang,rupa:rata,relief:relief(o.z,nx,ny,k,dx/k,dy/k),awal:keluar,keluar,jalur:jl,jarak:D.panjang(jl,mx,dx,dy),alur:garisAlur(u,ind,ac,mx,Math.min(ambang,Math.max(ambang/4,4*A1))),tajuk:0}}
+// ---------- bayangan medan untuk peta ----------
+// Lambert, matahari dari barat laut setinggi 48°, lereng ditegaskan 1,6 kali; 170 = bidang datar. Kisi 1″ diperkecil sampai paling besar 2.048.
+function relief(z,nx,ny,k,dx,dy){const q=Math.max(1,Math.ceil(Math.max(nx,ny)/2048)),X=nx/q|0,Y=ny/q|0,s=new Uint8Array(X*Y),t=48*Math.PI/180,l=Math.cos(t)*Math.SQRT1_2,u=Math.sin(t);
+ for(let r=0;r<Y;r++)for(let c=0;c<X;c++){const x=c*q,y=r*q,a=Math.max(0,x-q),b=Math.min(nx-1,x+q),d=Math.max(0,y-q),e=Math.min(ny-1,y+q),gx=(z[y*nx+b]-z[y*nx+a])/((b-a)*dx)*1.6,gy=(z[e*nx+x]-z[d*nx+x])/((e-d)*dy)*1.6;s[r*X+c]=Math.max(0,Math.min(255,170*(gx*l+gy*l+u)/u/Math.sqrt(gx*gx+gy*gy+1)))}return{nx:X,ny:Y,s}}
 // ---------- garis alur untuk peta ----------
 // Sel dengan tampungan ≥ min km² menjadi garis yang dihaluskan; hanya untuk menggambar, hitungan tetap per sel.
 // Hasil: i = nomor sel (anak sungai kecil lebih dulu), h = urutan sel hilirnya (−1 di titik keluar), a = urutan sel hulu utamanya, x dan y = letak halus (satuan sel), b = besar relatif 0–1

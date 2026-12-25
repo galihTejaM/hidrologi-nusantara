@@ -51,4 +51,14 @@ untuk kajian awal; aliran dasar, genangan waduk, dan dasar sungai yang sebenarny
 Debit banjir terukur untuk kalibrasi	Measured flood discharge for calibration	用于率定的实测洪水流量	検定用の実測洪水流量
 0,5 PMF	0.5 PMF	0.5 PMF	0.5 PMF
 # jam (# hari)	# hours (# days)	# 小时（# 天）	# 時間（#日）
-Lebar garis sungai di peta hanya gambaran besar alirannya.	The river line width on the map only indicates the size of the river.	地图上河流线条的宽度仅表示河流大小。	地図上の河川線の太さは川の規模を示す目安です。
+Partikel arus	Flow particles	水流粒子	流れの粒子
+Kerapatan	Density	密度	密度
+Kecepatan	Speed	速度	速さ
+Tinggi medan	Terrain height	地形高度	地形の高さ
+Tampilan 3D	3D view	三维视图	3D表示
+Tampilan 2D	2D view	二维视图	2D表示
+Kembali ke letak awal	Reset the view	恢复初始视图	最初の表示に戻す
+Geser satu jari untuk memutar dan memiringkan, dua jari untuk memperbesar.	Drag with one finger to rotate and tilt, two fingers to zoom.	单指拖动可旋转和倾斜，双指可缩放。	1本指で回転と傾き、2本指で拡大します。
+Perbesar dengan tombol + atau dua jari.	Zoom with the + button or two fingers.	使用 + 按钮或双指放大。	+ ボタンまたは2本指で拡大します。
+Ketuk peta untuk melihat kedalaman.	Tap the map to see the depth.	点按地图查看水深。	地図をタップすると水深が表示されます。
+Lebar sungai, laju partikel, dan tinggi medan 3D di peta hanya gambaran, bukan skala sebenarnya.	River width, particle speed, and 3D terrain height on the map are illustrative, not to scale.	地图上的河流宽度、粒子速度和三维地形高度仅为示意，并非实际比例。	地図上の川幅、粒子の速さ、3D地形の高さは目安で、実際の縮尺ではありません。

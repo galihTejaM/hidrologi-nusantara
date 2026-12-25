@@ -1,6 +1,6 @@
 // ===== Kartu 2D banjir di hulu bendungan (tab 10) =====
 // Alur: lama hujan dan kala ulang → hujan efektif per jam dari mesin kartu Skenario HSS 1, 2, 3 harian (hujan-berurutan.js) → elevasi dan tutupan lahan
-// di dalam batas DAS (genangan-sumber.js) → Web Worker hulu-kerja.js (hulu-medan.js + genangan-mesin.js) → peta animasi (genangan-peta.js).
+// di dalam batas DAS (genangan-sumber.js) → Web Worker hulu-kerja.js (hulu-medan.js + genangan-mesin.js) → peta animasi 2D/3D (hulu-peta3d.js; genangan-peta.js bila WebGL2 tidak ada, dan untuk gambar unduhan).
 // Hujan jatuh langsung di semua sel DAS dan mengalir sampai titik keluar; debitnya selalu ditampilkan bersama hidrograf aplikasi untuk hujan yang sama.
 // Hanya membaca hasil tab 5 (LAST): debit desain tidak berubah. Peta tidak disimpan; ringkasan angkanya disimpan di #hldata. Kelas norc: laporan memakai kartu.laporan().
 (function(){'use strict';
@@ -48,7 +48,7 @@ async function hitung(){const o=isian(),n=++batal,sah=()=>n===batal;if(o.H.kuran
   if(!sah())return;kerja.terminate();kerja=null;const G=h.G;
   const garis=o.P.flatMap(C=>C.map(r=>r.map(v=>[(v[0]-G.bb[0])/(G.bb[2]-G.bb[0])*G.nx,(G.bb[3]-v[1])/(G.bb[3]-G.bb[1])*G.ny]))).map(jarang);
   R=HidroGenanganPeta.siap({...h,nx:G.nx,ny:G.ny,dx:G.dx,dy:G.dy,bb:G.bb,awal:G.awal,F,selang:s,k:E.k,sumber:E.sumber,isi:E.isi,bagian:E.bagian,lahan:!!L,L,sig:A.sidik(o.sig),garis,tanda:'Titik keluar',kotak:kotak(garis,G)});D=ringkas(R,o);const e=$('hldata');e.value=JSON.stringify(D);e.dispatchEvent(new Event('change',{bubbles:true}));kabar('');tombol(false);
-  $('hlpt').hidden=false;if(!peta)peta=HidroGenanganPeta.buat($('hlpt'),t=>GR.forEach(q=>q.saat(t)),'Peta banjir 2D di hulu bendungan');peta.dasar(null,null);dasarGbr=null;peta.pasang(R,!matchMedia('(prefers-reduced-motion:reduce)').matches);segarkan();$('hlst').scrollIntoView({block:'start',behavior:'smooth'});
+  $('hlpt').hidden=false;if(!peta)peta=HidroHuluPeta.buat($('hlpt'),t=>GR.forEach(q=>q.saat(t)),'Peta banjir 2D di hulu bendungan');peta.dasar(null,null);dasarGbr=null;peta.pasang(R,!matchMedia('(prefers-reduced-motion:reduce)').matches);segarkan();$('hlst').scrollIntoView({block:'start',behavior:'smooth'});
   const r=R;A.dasarPeta(r,()=>peta,()=>R===r,i=>{dasarGbr=i;nanti()})}
  catch(e){if(!sah())return;henti();if(!e.jelas)console.error(e);kabar(e.jelas?esc(e.message):'Hitungan belum berhasil. Periksa sambungan internet lalu coba lagi.','er')}}
 // titik batas yang berjarak kurang dari satu sel dilewati, supaya menggambar ulang tiap bingkai animasi tetap ringan
@@ -83,7 +83,7 @@ function hasil(d,basi){const b=beda(d);return `${basi?'<div class="w mt"><b>Isia
  ${pesan(d)}${d.keluar/d.masuk>=.5&&isFinite(b)?`<div class="nt mt"><span>Puncak model 2D ${g(Math.abs(b),0)}% ${b<0?'lebih rendah':'lebih tinggi'} dari hidrograf tab 5.</span> <span>Debit desain tetap memakai hidrograf tab 5.</span></div>`:''}
  ${grafik('Debit di titik keluar DAS (m³/s)','q',legenda(d))}${grafik('Hujan efektif (mm/jam)','p')}${grafik('Luas tergenang (km²)','l')}<h3 class="gnh">Di sepanjang sungai utama</h3>${tabel(d)}${A.daftarLahan(d)}
  ${A.artiBahaya('hlbh')}
- ${rinci(`<b>Rumus:</b> <span>aliran 2D inersia lokal, sel ±${d.sel} m, ${d.jam} jam; hujan efektif dari tab 5 jatuh merata di seluruh DAS.</span> <span>Selisih neraca air ${g(Math.abs(d.galat)*100,3)}%.</span>`,'<b>Rujukan:</b> <span class="notr">Bates dkk. (2010) J. Hydrol. 387; de Almeida dkk. (2012) WRR 48; Barnes dkk. (2014); Jarrett (1984) J. Hydraul. Eng. 110; Ball dkk. (2019) ARR Buku 6.</span>',`<b>Batasan:</b> <span>untuk kajian awal; aliran dasar, genangan waduk, dan dasar sungai yang sebenarnya tidak dihitung, dan debit 2D ikut berubah bila ukuran sel diganti.</span> <span>Lebar garis sungai di peta hanya gambaran besar alirannya.</span> <span>Debit banjir terukur untuk kalibrasi</span> <b>${KOSONG}</b>.`)}`}
+ ${rinci(`<b>Rumus:</b> <span>aliran 2D inersia lokal, sel ±${d.sel} m, ${d.jam} jam; hujan efektif dari tab 5 jatuh merata di seluruh DAS.</span> <span>Selisih neraca air ${g(Math.abs(d.galat)*100,3)}%.</span>`,'<b>Rujukan:</b> <span class="notr">Bates dkk. (2010) J. Hydrol. 387; de Almeida dkk. (2012) WRR 48; Barnes dkk. (2014); Jarrett (1984) J. Hydraul. Eng. 110; Ball dkk. (2019) ARR Buku 6.</span>',`<b>Batasan:</b> <span>untuk kajian awal; aliran dasar, genangan waduk, dan dasar sungai yang sebenarnya tidak dihitung, dan debit 2D ikut berubah bila ukuran sel diganti.</span> <span>Lebar sungai, laju partikel, dan tinggi medan 3D di peta hanya gambaran, bukan skala sebenarnya.</span> <span>Debit banjir terukur untuk kalibrasi</span> <b>${KOSONG}</b>.`)}`}
 function keterangan(H){if(H.kurang)return kurang(H.kurang);return `<span>Hujan ${g(H.P,1)} mm, yang mengalir ${g(H.Pe,1)} mm.</span> <span>Debit puncak hidrograf tab 5</span> <b class="notr">${g(H.qp,0)} m³/s</b>${H.thn?`. <span>Pembagian hujan per hari dari kejadian tahun ${H.thn}.</span>`:'.'}`}
 const tampak=()=>{const p=box.closest('section');return box.isConnected&&p&&!p.classList.contains('hid')&&!box.closest('.min')};
 // hujan hanya dihitung saat kartu terbuka, karena memerlukan semua kejadian hujan di data
@@ -111,5 +111,5 @@ new MutationObserver(()=>GR.forEach(q=>q.ulang())).observe(document.documentElem
 const p7=$('p7'),pasang=()=>{const a=$('gnbox');if(p7&&a&&(box.parentNode!==p7||a.nextElementSibling!==box)){a.after(box);nanti()}};
 if(p7){new MutationObserver(pasang).observe(p7,{childList:true});pasang();[p7,box].forEach(x=>new MutationObserver(nanti).observe(x,{attributes:true,attributeFilter:['class']}))}
 const out=$('out');if(out)new MutationObserver(nanti).observe(out,{childList:true});
-window.HidroHuluKartu={laporan,hasil:()=>R};
+window.HidroHuluKartu={laporan,hasil:()=>R,peta:()=>peta};
 })();
