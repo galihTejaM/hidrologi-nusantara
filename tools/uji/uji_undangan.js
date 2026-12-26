@@ -76,6 +76,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  cek('undangan terkirim ke 2 orang',(await A.textContent('#tkrm')).includes('2 orang'),await A.textContent('#tkrm'));
  await A.waitForFunction(()=>document.getElementById('tkmn').textContent.includes('Menunggu jawaban'),null,{timeout:10000}).catch(()=>{});
  cek('daftar Menunggu jawaban berisi 2 orang',await A.evaluate(()=>document.querySelectorAll('#tkmn .trow').length===2));
+ await A.waitForFunction(()=>document.getElementById('tcarih').textContent.includes('Sudah diundang'),null,{timeout:10000}).catch(()=>{});
  cek('Budi ditandai Sudah diundang',(await A.textContent('#tcarih')).includes('Sudah diundang'));await shot(A,'5_terkirim_hp');
 
  console.log('5. Penerima: undangan di beranda, Terima dan Tolak');

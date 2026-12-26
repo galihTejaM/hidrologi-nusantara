@@ -316,3 +316,5 @@ html.izk .fab{filter:saturate(.45)}
 .tchip{display:inline-flex;align-items:center;gap:2px;padding:4px 4px 4px 10px;border-radius:999px;background:var(--ac);color:var(--c1);font-size:13.5px;font-weight:600}
 .tchip button{display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:inherit;font-size:18px;line-height:1;cursor:pointer}
 .tin:disabled{opacity:.55}
+.tajr{flex-wrap:wrap}.tajr .ttx b{white-space:normal}.tajb{flex:0 0 100%;display:flex;justify-content:flex-end;gap:8px}
+#tjm:empty{display:none}
