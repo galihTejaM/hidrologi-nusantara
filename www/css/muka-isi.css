@@ -285,6 +285,7 @@ footer b{color:#fff}
 .penyusun a.ln:hover svg rect{fill:#e8f1fb}
 .kontak .wabox{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 12px 0 9px;border-radius:7px;background:#fff;color:#0a66c2;font-weight:700;font-size:14.5px;line-height:1}
 .wabox svg{flex:none}
+.kontak .wabox span{color:inherit}
 .kontak a.wabox{text-decoration:none;cursor:pointer}
 .kontak a.wabox:hover{background:#e8f1fb}
 .kontak .wabox.off{background:#f4dedc;color:#a9443d;opacity:.72;cursor:not-allowed}
