@@ -126,8 +126,8 @@
 'Kontak':['Contact','联系方式','連絡先'],
 'Penyusun':['Created by','作者','制作者'],
 'Profil LinkedIn Galih Teja Mukti':['Galih Teja Mukti on LinkedIn','Galih Teja Mukti 的领英主页','Galih Teja Mukti の LinkedIn プロフィール'],
-'No. WA':['WhatsApp','WhatsApp','WhatsApp'],
-'Segera hadir':['Coming soon','即将推出','近日公開'],
+'WhatsApp segera hadir':['WhatsApp coming soon','WhatsApp 即将推出','WhatsApp は近日公開'],
+'Segera Hadir':['Coming Soon','即将推出','近日公開'],
 'Aman':['Secure','安全','安全'],
 'Masuk dengan sidik jari, terkunci sendiri saat ditinggal.':['Sign in with your fingerprint; the app locks itself when left alone.','用指纹登录，离开时自动锁定。','指紋でログインし、離れると自動でロックされます。']
 })})();
