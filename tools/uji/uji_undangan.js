@@ -22,7 +22,8 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
   // profil publik (nama yang bisa dicari) ditulis saat profil dimuat
   await pg.evaluate(()=>HidroCloud.ppSync&&HidroCloud.ppSync());await sleep(500);return pg}
  const shot=(pg,n)=>pg.screenshot({path:`${TMP}/pt/undangan_${n}.png`});
- const baru=async(pg,nama)=>{await Promise.all([pg.waitForNavigation(),pg.evaluate(n=>HidroProyek.create({name:n,meta:{crs:'EPSG:32751',prov:'Maluku',lokasi:'Kab. Buru'}}),nama)]);
+ const keBeranda=async pg=>{await pg.goto(U);await pg.waitForFunction(()=>window.HidroProyek&&window.HidroBersama&&!document.documentElement.classList.contains('locked'),null,{timeout:30000});await sleep(1500)};
+ const baru=async(pg,nama)=>{await pg.waitForFunction(()=>window.HidroProyek,null,{timeout:30000});await Promise.all([pg.waitForNavigation(),pg.evaluate(n=>HidroProyek.create({name:n,meta:{crs:'EPSG:32751',prov:'Maluku',lokasi:'Kab. Buru'}}),nama)]);
   await pg.waitForFunction(()=>HidroProyek.current()&&!document.documentElement.classList.contains('restoring'),null,{timeout:30000});await sleep(1200)};
  const ajak=async pg=>{await pg.click('[data-ui="menu"]');await sleep(400);await pg.click('[data-tbm="ajak"]');await sleep(700)};
 
@@ -42,7 +43,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  await A.evaluate(()=>HidroUI.closeSheet());await sleep(400);
 
  console.log('2. Kode tampil dulu, isi dikirim di latar');
- await A.evaluate(()=>{const b=document.querySelector('[data-ui="home"]');if(b)b.click()});await sleep(800);
+ await keBeranda(A);
  await baru(A,'DAS Uji Undangan');await ajak(A);await shot(A,'2_ajak_hp');const t0=Date.now();await A.click('[data-ta="jadikan"]');
  await A.waitForSelector('.tkode',{timeout:20000});const kode=(await A.textContent('.tkode')).trim();
  cek('kode undangan 8 huruf',/^[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(kode),kode);cek('kode tampil cepat (< 15 dtk)',Date.now()-t0<15000,Date.now()-t0);
@@ -93,7 +94,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  console.log('6. Grup dari pekerjaan bersama lain, tampilan laptop');
  await A.evaluate(()=>HidroUI.closeSheet());
  await A.setViewportSize({width:1280,height:860});await sleep(500);
- await A.evaluate(()=>{const b=document.querySelector('[data-ui="home"]');if(b)b.click()});await sleep(800);await baru(A,'DAS Kedua');await ajak(A);await A.click('[data-ta="jadikan"]');await A.waitForSelector('.tkode',{timeout:20000});
+ await keBeranda(A);await baru(A,'DAS Kedua');await ajak(A);await A.click('[data-ta="jadikan"]');await A.waitForSelector('.tkode',{timeout:20000});
  await A.click('[data-ta="kirimke"]');await sleep(800);
  cek('grup "DAS Uji Undangan" berisi Budi tampil',(await A.textContent('#sheet')).includes('DAS Uji Undangan'));
  await A.check('#sheet input[data-grup]');cek('centang grup memilih Budi',await A.evaluate(()=>[...document.querySelectorAll('#tpilc .tchip')].some(c=>c.textContent.includes('Budi'))));
