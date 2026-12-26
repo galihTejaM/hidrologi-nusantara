@@ -73,7 +73,7 @@
 'Frekuensi debit tercatat':['Recorded flow frequency','实测流量频率','観測流量の頻度'],
 'Saran HSS menurut kecocokan dengan data':['UH suggestion based on the fit to data','按与数据的吻合度给出单位线建议','データとの適合度による単位図の提案'],
 'Naskah artikel Word dan PDF':['Article draft in Word and PDF','Word 和 PDF 论文草稿','Word・PDF の論文原稿'],
-'Peta dasar gratis':['Free basemaps','免费底图','無料の背景地図'],
+'Pilihan peta dasar':['Basemap choices','底图选择','背景地図の選択'],
 'Pilih satelit dengan relief, relief, peta jalan, atau polos; bagian di luar DAS bisa abu-abu atau putih.':['Choose satellite with relief, relief, street map or plain; the area outside the catchment can be grey or white.','可选卫星加地形阴影、地形阴影、道路地图或空白；流域外可设为灰色或白色。','衛星＋陰影起伏、陰影起伏、道路地図、無地から選べ、流域外は灰色か白にできます。'],
 'Peta dasar satelit, relief, atau jalan':['Satellite, relief or street basemap','卫星、地形阴影或道路底图','衛星・陰影起伏・道路の背景地図'],
 'Tab 4 dan 5 lebih ringkas':['Tabs 4 and 5 are more compact','第 4、5 页更简洁','タブ 4 と 5 がより簡潔に'],

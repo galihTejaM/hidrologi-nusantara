@@ -46,6 +46,7 @@ www/                 aplikasi web (satu sumber APK + website)
                      (mesin cara HEC-HMS, tanpa DOM), pembanding.js, skenario.js, statistik-lanjutan.js, cek-hidrograf.js,
                      excel-analisa.js (Excel berumus hidup) + excel-subdas.js (lembar banjir semua kala ulang: sub-DAS + Muskingum) + excel-hujan.js (bobot hujan wilayah, homogenitas, PMP, ARF, IDF, Rasional) + excel-banjir.js (Gama I, GIUH, Creager, Green-Ampt, kehilangan hujan, pasangan metode) + excel-waduk.js (penelusuran waduk, banjir desain, kalibrasi) + excel-harian.js (hujan 24, 48, 72 jam semua kala ulang) + excel-vb.js (lembar Kode VB) + excel-rumus.js (penjelasan rumus oleh AI) + excel-grafik.js (grafik asli Excel) + excel-hitung.js (penghitung rumus untuk uji sebelum diunduh), asisten*.js + ai-melayang.js + pemandu.js (Asisten AI),
                      cuaca.js, updater.js (cek version.json), firebase-config.js (kunci publik Firebase/App Check)
+                     muka.js (halaman muka sebelum masuk, shadow DOM #muka; uji otomatis melewatinya kecuali localStorage hidro-muka-uji=1, dijaga uji_muka_layar) + langit.js (langit 24 jam di kanvas, juga latar layar masuk; DPR maks 2)
   data/              wayapu.js (data contoh, ±800 KB), i18n-analisa.js (DIBANGUN dari TSV, jangan diedit tangan),
                      zom-pmh.json, desa.txt, wilayah-nama.txt
   lib/               pustaka dibundel (jalan offline): Firebase, Leaflet, MapLibre (malas), SheetJS (diganti 0.20.3 di CI),

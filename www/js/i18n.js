@@ -277,7 +277,7 @@ const D={
 'Buka versi website':['Open the website version','打开网页版','ウェブ版を開く'],
 'Buka Hidrologi Nusantara di browser, cocok untuk layar lebar':['Open Hidrologi Nusantara in the browser, ideal for large screens','在浏览器中打开 Hidrologi Nusantara，适合大屏幕','ブラウザで Hidrologi Nusantara を開きます（大きな画面に最適）'],
 'Unduh berkas APK lalu pasang di HP Android':['Download the APK file, then install it on your Android phone','下载 APK 文件，然后安装到 Android 手机','APK ファイルをダウンロードして Android スマホにインストールします'],
-'Berkas APK · gratis':['APK file · free','APK 文件 · 免费','APK ファイル · 無料'],
+'Berkas APK Android':['Android APK file','Android APK 文件','Android の APK ファイル'],
 'Robot Android dibuat dan dibagikan oleh Google, dipakai sesuai lisensi Creative Commons Atribusi 3.0. Android adalah merek dagang Google LLC.':['The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License. Android is a trademark of Google LLC.','Android 机器人是根据 Google 创作和分享的作品复制或修改而成，并根据知识共享署名 3.0 许可协议的条款使用。Android 是 Google LLC 的商标。','Android ロボットは、Google が作成および提供している作品から複製または変更したものであり、クリエイティブ・コモンズ表示 3.0 ライセンスに記載された条件に従って使用しています。Android は Google LLC の商標です。'],
 'Tautan APK belum tersedia.':['The APK link is not available yet.','APK 链接尚不可用。','APK のリンクはまだありません。'],
 'Simpanan peta':['Saved maps','地图存储','保存した地図'],
