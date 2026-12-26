@@ -213,7 +213,7 @@ function gambar(){if(!W)return;const h=jam,dt=det;
 
 function langkah(now){if(!jalan)return;requestAnimationFrame(langkah);const tgt=HP?40:33;if(now-tLalu<tgt)return;if(now<tJeda){tLalu=now;return}const sela=now-tLalu,d=Math.min(.1,sela/1000);tLalu=now;
  det+=d;jam=(jam+d*24/SIKLUS)%24;for(const t of TETES){t.y+=t.v*d*1.6;t.x-=t.v*d*.35;if(t.y>1){t.y-=1.05;t.x=Math.random()}if(t.x<0)t.x+=1}
- const t0=performance.now();gambar();ukurT+=performance.now()-t0;ukurS+=Math.min(sela,250);if(++ukurN===60){if((ukurT/60>18||ukurS/60>tgt*1.6)&&mutu>.55){mutu*=.8;ukur()}ukurN=0;ukurT=0;ukurS=0}}
+ const t0=performance.now();gambar();ukurT+=performance.now()-t0;ukurS+=Math.min(sela,250);if(++ukurN===30){if((ukurT/30>18||ukurS/30>tgt*1.6)&&mutu>.55){mutu*=.8;ukur()}ukurN=0;ukurT=0;ukurS=0}}
 
 let heroRO=null,lihat=null;
 function mulai(){if(diam||jalan||!heroEl)return;jalan=true;tLalu=performance.now();requestAnimationFrame(langkah)}
