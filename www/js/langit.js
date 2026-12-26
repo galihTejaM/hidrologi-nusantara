@@ -109,7 +109,7 @@ function gambarPetir(b,a){g.save();g.lineCap='round';g.lineJoin='round';
 
 let tunda=0;
 function ukur(){const b=heroEl.getBoundingClientRect();if(!b.width)return;const baru=Math.abs(b.width-W)>2||Math.abs(b.height-H)>2;W=b.width;H=b.height;HP=W<700;
- dpr=Math.min(devicePixelRatio||1,HP?1.5:2)*mutu;const maks=Math.sqrt(8.3e6/Math.max(1,W*H));if(dpr>maks)dpr=maks;   // paling banyak setara 4K (3840x2160)
+ dpr=Math.min(devicePixelRatio||1,2)*mutu;const maks=Math.sqrt(8.3e6/Math.max(1,W*H));if(dpr>maks)dpr=maks;   // paling banyak setara 4K (3840x2160)
  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);g.setTransform(dpr,0,0,dpr,0,0);
  if(baru){LAPIS.forEach(L=>{L.peta=null;L.jalur=null});PETIR.forEach(p=>p.b=null);clearTimeout(tunda);hitungLapis(0)}gambar()}
 // peta lapis dihitung satu per satu agar gambar pertama langsung tampil
@@ -225,7 +225,7 @@ function siapkan(){cv=document.createElement('canvas');cv.className='hn-langit';
 window.HNLangit={pasang(el){if(!el)return;if(!cv)siapkan();if(el===heroEl&&cv.parentNode===el)return;
   if(heroEl){heroRO.unobserve(heroEl);if(lihat)lihat.unobserve(heroEl)}heroEl=el;el.prepend(cv);cv.style.transform='';   // geser/skala parallax halaman muka tidak ikut ke layar masuk
   heroRO.observe(el);if(lihat)lihat.observe(el);W=0;ukur();if(diam)gambar()},
- jam:()=>jam,
+ jam:()=>jam,mutu:()=>mutu,
  // jeda gambar sebentar (mis. saat halaman digulir) agar gulir tetap mulus di HP
  jeda(ms){tJeda=performance.now()+ms}};
 })();

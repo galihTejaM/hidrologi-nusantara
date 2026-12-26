@@ -45,7 +45,7 @@ const LAYAR=[
    const vw=m.clientWidth,kv=q('canvas'),h1=q('#judul'),wrap=q('.hin')||q('.wrap'),bt=[...r.querySelectorAll('.btn')].filter(b=>b.offsetParent&&!b.hidden);
    const luar=[...r.querySelectorAll('h1,h2,h3,p,.btn,.chip,.f,.e,.w,.steps li')].filter(e=>e.offsetParent).map(e=>e.getBoundingClientRect()).filter(b=>b.width&&(b.left<-1||b.right>vw+1)).length;
    const kb=kv&&kv.getBoundingClientRect(),fs=parseFloat(getComputedStyle(r.querySelector('.hero .lead')||h1).fontSize)*(parseFloat(getComputedStyle(wrap).zoom)||1);
-   return{vw,geser:m.scrollWidth-m.clientWidth,luar,h1:h1&&h1.getBoundingClientRect().right<=vw+1,kanvas:kv?{w:kv.width,h:kv.height,cw:Math.round(kb.width),ch:Math.round(kb.height)}:null,
+   return{vw,geser:m.scrollWidth-m.clientWidth,luar,h1:h1&&h1.getBoundingClientRect().right<=vw+1,kanvas:kv?{w:kv.width,h:kv.height,cw:Math.round(kb.width),ch:Math.round(kb.height),mutu:window.HNLangit&&HNLangit.mutu?HNLangit.mutu():1}:null,
     dpr:devicePixelRatio,btnMin:bt.length?Math.min(...bt.map(b=>b.getBoundingClientRect().height*(parseFloat(getComputedStyle(b.closest('.hin,.wrap,.nav')||b).zoom)||1))):0,
     lebarIsi:wrap?Math.round(wrap.getBoundingClientRect().width):0,huruf:fs,apk:!!(q('#mkApk')&&!q('#mkApk').hidden),gratis:/gratis/i.test(r.textContent)}});
   for(const [n,w,h,dpr,sentuh] of LAYAR){const {c,pg,err}=await buka({w,h,dpr,sentuh});const u=await ukur(pg);
@@ -53,7 +53,8 @@ const LAYAR=[
    const batas=Math.min(dpr,2),kw=u.kanvas&&u.kanvas.w/u.kanvas.cw;
    cek(`${nm} ${n} ${w}×${h} @${dpr}x: tanpa geser samping, semua blok di dalam layar, judul muat`,u.geser<=1&&!u.luar&&u.h1,u);
    cek(`${nm} ${n}: tombol ≥ 44 px, teks utama ≥ 16 px`,u.btnMin>=44&&u.huruf>=16,{btn:u.btnMin,huruf:u.huruf});
-   cek(`${nm} ${n}: kanvas tajam (piksel = CSS × ${batas}${w*h*batas*batas>8.3e6?', dibatasi 8,3 MP':''})`,!!u.kanvas&&kw>=Math.min(batas,Math.sqrt(8.3e6/(u.kanvas.cw*u.kanvas.ch)))*.98&&kw<=batas*1.02,u.kanvas);
+   // mutu turun sendiri hanya bila perangkat tidak sanggup (mesin CI tanpa GPU sering begitu); di HP yang lancar mutu tetap 1
+   cek(`${nm} ${n}: kanvas tajam (piksel = CSS × ${batas} × mutu ${u.kanvas?u.kanvas.mutu.toFixed(2):'-'}${w*h*batas*batas>8.3e6?', dibatasi 8,3 MP':''})`,!!u.kanvas&&u.kanvas.mutu>=.5&&kw>=Math.min(batas,Math.sqrt(8.3e6/(u.kanvas.cw*u.kanvas.ch)))*u.kanvas.mutu*.98&&kw<=batas*1.02,u.kanvas);
    if(w>=2560)cek(`${nm} ${n}: tata letak ikut membesar (isi ≥ ${w>=3840?2000:1500} px, teks ≥ ${w>=3840?26:20} px)`,u.lebarIsi>=(w>=3840?2000:1500)&&u.huruf>=(w>=3840?26:20),{isi:u.lebarIsi,huruf:u.huruf});
    cek(`${nm} ${n}: website memberi tombol Unduh APK, tanpa kata gratis`,u.apk&&!u.gratis,u);
    await pg.screenshot({path:path.join(OUT,`${nm}-${n}-1-atas.png`)});
