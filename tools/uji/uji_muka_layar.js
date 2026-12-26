@@ -103,6 +103,17 @@ const LAYAR=[
     document.getElementById('muka').shadowRoot.querySelector('[data-mk="in"]').click();await t(700);return{awal,kembali,masuk:{muka:m(),kunci:!!document.querySelector('#gbody .glock'),tombol:kb()}}});
    cek(`${nm} layar kunci HP 390×844: tombol Halaman muka tampil, membuka halaman muka, Masuk kembali ke layar kunci`,!k.awal.muka&&k.awal.tombol&&k.kembali&&!k.masuk.muka&&k.masuk.kunci&&k.masuk.tombol,k);
    await pg.screenshot({path:path.join(OUT,`${nm}-kunci-hp.png`)});cek(`${nm} layar kunci HP: tanpa galat`,!err.length,err);await c.close()}
+  // kehalusan di HP Android (hanya dicatat): CPU diperlambat 4x, jarak antarbingkai saat digulir, saat diam di peta laju banjir, dan di hero
+  if(nm==='chromium'){const {c,pg,err}=await buka({w:412,h:915,dpr:2.625,sentuh:1});await sleep(3000);const cdp=await c.newCDPSession(pg);await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
+   const halus=async md=>pg.evaluate(async md=>{const m=document.getElementById('muka'),r=m.shadowRoot,t=ms=>new Promise(x=>setTimeout(x,ms));
+    if(md==='laju'){const lj=r.querySelector('.lajug');m.scrollTop=lj.getBoundingClientRect().top+m.scrollTop-60;await t(1500)}else{m.scrollTop=0;await t(1200)}
+    let lt=0;const po=new PerformanceObserver(l=>l.getEntries().forEach(e=>lt+=e.duration));try{po.observe({type:'longtask'})}catch(_){}
+    const d=[],dur=md==='gulir'?6000:4000,H=m.scrollHeight-m.clientHeight;let last=performance.now();const t0=last;
+    await new Promise(ok=>{const f=now=>{d.push(now-last);last=now;if(md==='gulir')m.scrollTop=H*Math.min(1,(now-t0)/dur);if(now-t0<dur)requestAnimationFrame(f);else ok()};requestAnimationFrame(f)});
+    po.disconnect();d.shift();const s=[...d].sort((a,b)=>a-b),q=k=>s[Math.min(s.length-1,Math.floor(s.length*k))];
+    return `${md}: ${(d.length*1000/dur).toFixed(1)} bingkai/dtk, median ${q(.5).toFixed(0)} ms, p95 ${q(.95).toFixed(0)} ms, ${d.filter(x=>x>50).length} bingkai >50 ms, tugas panjang ${Math.round(lt)} ms`},md);
+   const hasil=[];for(const md of ['hero','gulir','laju'])hasil.push(await halus(md));ringkas.push('kehalusan android-412 (CPU 4x): '+hasil.join(' | '));console.log('  kehalusan android-412 (CPU 4x):\n   '+hasil.join('\n   '));
+   cek(`${nm} kehalusan HP: tanpa galat`,!err.length,err);await c.close()}
   // pengunjung baru (belum pernah membuka, tanpa sesi): yang pertama tampil adalah halaman muka, bukan slide pengenalan
   {const {c,pg,err}=await buka({w:390,h:844,dpr:3,sentuh:1,baru:1});await sleep(1500);
    const p=await pg.evaluate(()=>{const m=document.getElementById('muka'),b=document.getElementById('boot');return{muka:!!m&&!m.hidden&&getComputedStyle(m).visibility==='visible',kenal:!!document.getElementById('kenal'),boot:!!b&&!b.classList.contains('off')}});
