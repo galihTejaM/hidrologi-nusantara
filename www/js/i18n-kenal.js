@@ -109,6 +109,8 @@
 "Mode hitungan banjir 2D hulu":["Modes for the upstream 2D flood", "上游二维洪水计算模式", "上流2D洪水の計算モード"],
 "Pilih Standar untuk semua HP, atau Performa tinggi yang lebih teliti untuk HP kelas atas (kartu 10.5).":["Choose Standard for any phone, or High performance for more detail on high-end phones (card 10.5).", "可选“标准”（适用于所有手机），或在高端手机上选择更精细的“高性能”（卡片 10.5）。", "すべてのスマホ向けの「標準」か、ハイエンド向けでより精細な「高性能」を選べます（カード10.5）。"],
 "Isi lebar sungai bila ada datanya, lalu lihat debit 2D beserta rentangnya (kartu 10.5).":["Enter the river width if you have it, then see the 2D discharge with its range (card 10.5).", "如有数据请输入河宽，即可查看二维流量及其范围（卡片 10.5）。", "データがあれば川幅を入力し、2D流量とその範囲を確認できます（カード10.5）。"],
+"Pilihan bahasa di halaman muka":["Language choice on the home page", "首页语言选择", "トップページで言語を選択"],
+"Ganti bahasa langsung dari kepala halaman muka; kotak masuk ikut memakai bahasa yang sama.":["Change the language right from the home page header; the sign-in box uses the same language.", "可直接在首页顶部切换语言；登录框也会使用相同的语言。", "トップページの上部から直接言語を切り替えられます。ログイン画面も同じ言語になります。"],
 "Halaman muka baru":["New home page", "全新首页", "新しいトップページ"],
 "Sebelum masuk, website dan aplikasi menampilkan halaman muka dengan langit 24 jam yang bergerak. Latar layar masuk ikut memakai langit yang sama.":["Before you sign in, the website and app show a home page with a moving 24-hour sky. The sign-in screen background uses the same sky.", "登录前，网站和应用会显示带有 24 小时动态天空的首页。登录界面的背景也使用同样的天空。", "ログイン前に、ウェブサイトとアプリでは 24 時間の空が動くトップページを表示します。ログイン画面の背景にも同じ空を使います。"],
 "Alur sungai terbaru di 2D keruntuhan bendungan":["Latest river course in the 2D dam break", "溃坝二维计算中的最新河道", "ダム決壊2Dで最新の河道を使用"],

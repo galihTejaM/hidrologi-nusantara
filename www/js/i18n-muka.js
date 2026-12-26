@@ -122,6 +122,7 @@
 'Puncak turun':['Lower peak','洪峰降低','ピーク低減'],
 'Masuk waduk':['Reservoir inflow','入库流量','貯水池への流入'],
 'Keluar lewat spillway':['Spillway outflow','溢洪道出流','洪水吐からの流出'],
+'Ganti bahasa':['Change language','切换语言','言語を切り替える'],
 'Aman':['Secure','安全','安全'],
 'Masuk dengan sidik jari, terkunci sendiri saat ditinggal.':['Sign in with your fingerprint; the app locks itself when left alone.','用指纹登录，离开时自动锁定。','指紋でログインし、離れると自動でロックされます。']
 })})();

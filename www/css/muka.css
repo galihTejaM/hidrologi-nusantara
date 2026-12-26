@@ -8,7 +8,12 @@
 /* wadah halaman muka: lapisan penuh di atas layar masuk, digulir sendiri */
 #muka{position:fixed;inset:0;z-index:1001;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#1a2a44}
 #muka[hidden]{display:none}
-html.booting #muka{visibility:hidden}
+/* kesan pertama: halaman muka tampil di atas layar pemuatan begitu siap; pemindaian aset tetap berjalan di belakang.
+   Bila pemindaian menemukan berkas rusak, peringatannya yang tampil. */
+html.booting #muka{z-index:3001}
+html.booting #gate.hn-latar:has(#gform){z-index:3001}
+html.booting:has(#boot.warn) #muka{visibility:hidden}
+html.booting:has(#boot.warn) #gate.hn-latar{z-index:1000}
 /* layar masuk: latar biru miring diganti langit 24 jam; kotak masuk tidak diubah */
 html.locked #gate.hn-latar{background:#1a2a44!important}
 #gate.hn-latar>.hn-langit{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
