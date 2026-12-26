@@ -62,6 +62,10 @@ jobs:
           UJI_TMP: /tmp/hasil
         run: node tools/uji/uji_undangan.js
 
+      - name: Cetak tangkapan layar (sementara, untuk pemeriksaan jarak jauh)
+        if: always()
+        run: for f in /tmp/hasil/pt/undangan_*.png; do echo "GAMBAR $(basename $f)"; python3 -c "import base64,sys;print(base64.b64encode(open(sys.argv[1],'rb').read()).decode())" "$f"; done
+
       - name: Simpan tangkapan layar
         if: always()
         uses: actions/upload-artifact@v4
