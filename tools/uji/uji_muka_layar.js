@@ -95,6 +95,14 @@ const LAYAR=[
    const a=await pg.evaluate(()=>{const r=document.getElementById('muka').shadowRoot;return{unduh:!!r.querySelector('#mkApk'),teks:/Anda sedang memakai aplikasi Android/.test(r.textContent),web:!!r.querySelector('[data-gweb]')}});
    cek(`${nm} APK 412×915: tanpa tombol Unduh APK, ada keterangan aplikasi Android dan tombol versi website`,u&&!u.apk&&!a.unduh&&a.teks&&a.web&&u.geser<=1,{u,a});
    await pg.screenshot({path:path.join(OUT,`${nm}-apk-atas.png`)});cek(`${nm} APK: tanpa galat`,!err.length,err);await c.close()}
+  // layar kunci (akun tersimpan) di HP: tombol Halaman muka ada, halaman muka terbuka lewat tombol itu, Masuk kembali ke layar kunci
+  {const {c,pg,err}=await buka({w:390,h:844,dpr:3,sentuh:1});await sleep(800);
+   const k=await pg.evaluate(async()=>{const t=ms=>new Promise(x=>setTimeout(x,ms)),m=()=>{const h=document.getElementById('muka');return !!h&&!h.hidden},kb=()=>{const b=document.getElementById('gkembali');return !!b&&!b.hidden&&b.getBoundingClientRect().width>0};
+    document.getElementById('gbody').innerHTML='<div class="glock"><b>Uji</b><button type="button" class="gbtn" data-g="buka">Buka</button></div>';await t(500);
+    const awal={muka:m(),tombol:kb()};document.getElementById('gkembali').click();await t(700);const kembali=m();
+    document.getElementById('muka').shadowRoot.querySelector('[data-mk="in"]').click();await t(700);return{awal,kembali,masuk:{muka:m(),kunci:!!document.querySelector('#gbody .glock'),tombol:kb()}}});
+   cek(`${nm} layar kunci HP 390×844: tombol Halaman muka tampil, membuka halaman muka, Masuk kembali ke layar kunci`,!k.awal.muka&&k.awal.tombol&&k.kembali&&!k.masuk.muka&&k.masuk.kunci&&k.masuk.tombol,k);
+   await pg.screenshot({path:path.join(OUT,`${nm}-kunci-hp.png`)});cek(`${nm} layar kunci HP: tanpa galat`,!err.length,err);await c.close()}
   // pengunjung baru (belum pernah membuka, tanpa sesi): yang pertama tampil adalah halaman muka, bukan slide pengenalan
   {const {c,pg,err}=await buka({w:390,h:844,dpr:3,sentuh:1,baru:1});await sleep(1500);
    const p=await pg.evaluate(()=>{const m=document.getElementById('muka'),b=document.getElementById('boot');return{muka:!!m&&!m.hidden&&getComputedStyle(m).visibility==='visible',kenal:!!document.getElementById('kenal'),boot:!!b&&!b.classList.contains('off')}});

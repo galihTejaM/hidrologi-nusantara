@@ -184,7 +184,7 @@ function html(){const t=s=>esc(T(s));
 // ---------- membangun halaman muka (sekali, saat pertama dibutuhkan) ----------
 let host=null,root=null,heroE=null,siapGerak=false;
 // pilihan "ke kotak masuk" bertahan selama tab terbuka, agar ganti bahasa di kotak masuk (memuat ulang) tidak kembali ke halaman muka
-const SIMPAN='hidro-muka-kotak';let pilih=false,modeTunda=null;try{const m=sessionStorage.getItem(SIMPAN);if(m){pilih=true;modeTunda=m}}catch(_){}
+const SIMPAN='hidro-muka-kotak';let pilih=false,modeTunda=null,dariKunci=false,adaKunci=false;try{const m=sessionStorage.getItem(SIMPAN);if(m){pilih=true;modeTunda=m}}catch(_){}
 function bangun(){host=document.createElement('div');host.id='muka';host.hidden=true;host.setAttribute('role','region');host.setAttribute('aria-label',T('Halaman muka Hidrologi Nusantara'));
  document.body.appendChild(host);root=host.attachShadow({mode:'open'});root.innerHTML=html();heroE=root.getElementById('atas');
  const q=s=>root.querySelector(s),qa=s=>[...root.querySelectorAll(s)];
@@ -238,21 +238,24 @@ function bangun(){host=document.createElement('div');host.id='muka';host.hidden=
 // ---------- layar masuk: tombol kembali ke halaman muka (di luar kotak masuk; kotak tidak diubah) ----------
 function tombolKembali(){const g=document.getElementById('gate');if(!g)return null;let b=document.getElementById('gkembali');
  if(!b){b=document.createElement('button');b.type='button';b.id='gkembali';b.className='gkembali';b.innerHTML=`<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 10h-13M9 4.5 3.5 10 9 15.5"/></svg><span>${esc(T('Halaman muka'))}</span>`;
-  b.addEventListener('click',()=>{pilih=false;try{sessionStorage.removeItem(SIMPAN)}catch(_){}sinkron();if(host)host.scrollTop=0});g.prepend(b)}return b}
+  b.addEventListener('click',()=>{pilih=false;dariKunci=true;try{sessionStorage.removeItem(SIMPAN)}catch(_){}sinkron();if(host)host.scrollTop=0});g.prepend(b)}return b}
 
-function keMasuk(daftar){pilih=true;try{sessionStorage.setItem(SIMPAN,daftar?'up':'in')}catch(_){}const sel=daftar?'#gate [data-g="up"]':'#gate [data-g="in"]',tb=document.querySelector(sel);
+function keMasuk(daftar){pilih=true;dariKunci=false;try{sessionStorage.setItem(SIMPAN,daftar?'up':'in')}catch(_){}const sel=daftar?'#gate [data-g="up"]':'#gate [data-g="in"]',tb=document.querySelector(sel);
  if(tb&&tb.getAttribute('aria-selected')!=='true')tb.click();sinkron();const em=document.getElementById(daftar?'gnm':'gem');if(em&&!native)setTimeout(()=>{try{em.focus({preventScroll:true})}catch(_){}},60)}
 
 // ---------- menyelaraskan halaman muka, layar masuk, dan letak langit ----------
 let antreS=false;
 function sinkron(){antreS=false;const g=document.getElementById('gate');if(!g)return;
- const kunci=akar.classList.contains('locked'),form=!!document.querySelector('#gbody #gform');
- if(!kunci){pilih=false;modeTunda=null;try{sessionStorage.removeItem(SIMPAN)}catch(_){}if(host)host.hidden=true;return}
+ const kunci=akar.classList.contains('locked'),form=!!document.querySelector('#gbody #gform'),glock=!!document.querySelector('#gbody .glock');
+ // dari layar kunci ke "Masuk dengan akun lain": langsung ke kotak masuk, bukan halaman muka
+ if(form&&adaKunci&&!dariKunci)pilih=true;adaKunci=glock;if(!glock)dariKunci=false;
+ if(!kunci){pilih=false;dariKunci=false;adaKunci=false;modeTunda=null;try{sessionStorage.removeItem(SIMPAN)}catch(_){}if(host)host.hidden=true;return}
  if(form&&modeTunda){const m=modeTunda;modeTunda=null;const tb=document.querySelector('#gate [data-g="'+m+'"]');if(tb&&tb.getAttribute('aria-selected')!=='true'){tb.click();return}}
  g.classList.add('hn-latar');
- const muka=form&&!pilih&&!lewatiUji;
+ // layar kunci (akun tersimpan): halaman muka hanya lewat tombol kembali
+ const muka=!lewatiUji&&((form&&!pilih)||(glock&&dariKunci));
  if(muka&&!host)bangun();
- const kb=form&&!lewatiUji?tombolKembali():document.getElementById('gkembali');if(kb)kb.hidden=!(form&&!lewatiUji);
+ const adaTombol=(form||glock)&&!lewatiUji,kb=adaTombol?tombolKembali():document.getElementById('gkembali');if(kb)kb.hidden=!adaTombol;
  if(host){const t=akar.getAttribute('data-theme');if(t)host.setAttribute('data-theme',t);else host.removeAttribute('data-theme')}
  if(muka&&host&&host.dataset.siap){const baru=host.hidden;host.hidden=false;if(window.HNLangit)HNLangit.pasang(heroE);if(baru&&host._buka)host._buka()}
  else{if(host)host.hidden=true;if(window.HNLangit)HNLangit.pasang(g)}}
