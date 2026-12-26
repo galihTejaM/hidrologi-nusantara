@@ -66,7 +66,7 @@ if(window.HidroI18n&&HidroI18n.add)HidroI18n.add({
 'Tampilan 3D':['3D view','3D 视图','3D 表示'],
 'Pembesaran tinggi':['Height exaggeration','高程夸大','高さ強調'],
 'Miringkan peta dengan dua jari (HP) atau klik kanan + geser (komputer)':['Tilt with two fingers (phone) or right-click + drag (computer)','双指倾斜（手机）或右键拖动（电脑）','2 本指（スマホ）または右クリック＋ドラッグ（PC）で傾ける'],
-'Peta dan medan dari sumber terbuka gratis. Perlu internet.':['Maps and terrain from free open sources. Internet required.','地图和地形来自免费开放数据源，需要联网。','地図と地形は無料のオープンデータです。インターネット接続が必要です。'],
+'Peta dan medan dari sumber data terbuka. Perlu internet.':['Maps and terrain from open data sources. Internet required.','地图和地形来自开放数据源，需要联网。','地図と地形は無料のオープンデータです。インターネット接続が必要です。'],
 'Memuat peta…':['Loading map…','正在加载地图…','地図を読み込み中…'],
 'Pustaka globe tidak dapat dimuat.':['The map library could not be loaded.','无法加载地图组件。','地図ライブラリを読み込めません。'],
 'Perangkat ini tidak mendukung peta 3D (WebGL).':['This device does not support 3D maps (WebGL).','此设备不支持 3D 地图（WebGL）。','この端末は 3D 地図（WebGL）に対応していません。'],
@@ -427,7 +427,7 @@ function panel(){const p=document.querySelector('#globe .glp');if(!p||!D)return;
  const grp=GRP.map(([g,t])=>{const r=L.filter(x=>x.g===g);if(!r.length)return'';return `<div class="glsec">${T_(t)}</div>${r.map(baris).join('')}${g==='medan'?`<div class="glexr"${ST.d3?'':' hidden'}><span>${T_('Pembesaran tinggi')}</span><input type="range" min="1" max="3" step="0.25" value="${ST.ex}" data-glex2 aria-label="${ES(T_('Pembesaran tinggi'))}"><b>${fmt(ST.ex,2)}×</b></div>`:''}`}).join('');
  p.querySelector('.glb').innerHTML=(L.some(x=>x.f.length)?grp:`<p class="glnote">${T_('Pekerjaan ini belum punya batas DAS. Impor batas DAS di tab 3.')}</p>${grp}`)+
  `<div class="glsec">${T_('Peta dasar')}</div><div class="glbs">${BTN.map(([k,t,ic])=>`<button type="button" data-glb="${k}" class="${ST.base===k?'on':''}" aria-pressed="${ST.base===k}">${SV(IK[ic],20)}<span>${T_(t)}</span></button>`).join('')}</div>
- <p class="glnote">${T_('Miringkan peta dengan dua jari (HP) atau klik kanan + geser (komputer)')}. ${T_('Peta dan medan dari sumber terbuka gratis. Perlu internet.')}</p>`}
+ <p class="glnote">${T_('Miringkan peta dengan dua jari (HP) atau klik kanan + geser (komputer)')}. ${T_('Peta dan medan dari sumber data terbuka. Perlu internet.')}</p>`}
 // tombol 3D di bawah kompas
 class Ctl3D{onAdd(){const d=document.createElement('div');d.className='maplibregl-ctrl maplibregl-ctrl-group gl3d';d.innerHTML=`<button type="button" data-glr aria-pressed="${ST.d3}" class="${ST.d3?'on':''}" title="${ES(T_('Tampilan 3D'))}" aria-label="${ES(T_('Tampilan 3D'))}">3D</button>`;return d}onRemove(){}}
 function buka(){if(document.getElementById('globe'))return;

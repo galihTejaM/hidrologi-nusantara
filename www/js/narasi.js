@@ -92,7 +92,7 @@ function keterangan(T){if(!D)return T('Naskah ini belum memakai narasi AI.');if(
 // '' = otomatis (urutan server, pindah ke cadangan bila gagal); selain itu hanya model tersebut yang dipakai
 const MODEL={'':'Otomatis',gemini:'Gemini',hostlinku:'DeepSeek','workers-ai':'Gemma'},KUNCI_MODEL='hn-narasi-model';
 let pilih='';try{const x=localStorage.getItem(KUNCI_MODEL);if(x&&MODEL[x])pilih=x}catch(_){}
-function sebabGagal(p,r){const m=MODEL[p];return/\b(402|429)\b|[qk]uota|neuron|3036/i.test(r)?`Jatah gratis ${m} sedang habis. Coba lagi nanti atau pilih model lain.`:/\b5\d\d\b|batas tunggu/.test(r)?`${m} sedang sibuk atau tidak menjawab. Coba lagi sebentar atau pilih model lain.`:`${m} tidak bisa dipakai saat ini. Pilih model lain.`}
+function sebabGagal(p,r){const m=MODEL[p];return/\b(402|429)\b|[qk]uota|neuron|3036/i.test(r)?`Jatah ${m} sedang habis. Coba lagi nanti atau pilih model lain.`:/\b5\d\d\b|batas tunggu/.test(r)?`${m} sedang sibuk atau tidak menjawab. Coba lagi sebentar atau pilih model lain.`:`${m} tidak bisa dipakai saat ini. Pilih model lain.`}
 
 // ---------- panggilan server ----------
 async function minta(X,sesudah,saatTeks,saatPindah){const A=window.HidroAsisten,C=window.HidroCloud,u=C&&C.user&&C.user();
@@ -134,7 +134,7 @@ async function jalan(lengkapi){if(sibuk)return;if(kosong()){kabar('Impor data hu
   if(!Object.keys(bab).some(k=>!dasar||!dasar.bab[k]))throw new Error('Tulisan AI tidak lolos pemeriksaan. Coba lagi, atau pakai kalimat yang ada.');
   if(sidik(fakta())!==sig)throw new Error('Hasil analisa berubah saat AI menulis. Susun sekali lagi.');
   LAMA=D;D={v:1,bab,tolak:tolak.slice(-20).map(x=>({bab:x.bab,kal:x.kal.slice(0,400),sebab:x.sebab.slice(0,4)})),model:model.join(' + '),penyedia,sig,pakai:1};simpan();kabar('')}
- catch(e){kabar(e.message,1,e.rinci)}
+ catch(e){kabar(String(e.message).replace('Jatah AI gratis hari ini','Jatah AI hari ini'),1,e.rinci)}
  finally{clearInterval(jam);sibuk=false;maju=null;gambar()}}
 
 // ---------- simpan ----------

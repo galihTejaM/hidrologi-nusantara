@@ -22,7 +22,7 @@ ikut diunduh bersama halaman 1.	is downloaded together with page 1.	与第 1 页
 Satelit + relief:	Satellite + relief:	卫星 + 地形阴影：	衛星 + 陰影起伏：
 citra Sentinel-2 tahun 2024 dengan ketelitian sekitar 10 m, diberi bayangan relief.	2024 Sentinel-2 imagery at about 10 m resolution, with relief shading.	2024 年 Sentinel-2 影像，分辨率约 10 m，叠加地形阴影。	2024 年の Sentinel-2 画像（解像度約 10 m）に陰影起伏を重ねています。
 Lisensi:	Licence:	许可：	ライセンス：
-gratis untuk pemakaian nonkomersial; sumbernya selalu tercantum di bawah peta.	free for non-commercial use; the source is always stated below the map.	非商业用途免费；来源始终标注在地图下方。	非営利目的は無料で、出典は常に地図の下に記載されます。
+boleh dipakai untuk keperluan nonkomersial; sumbernya selalu tercantum di bawah peta.	allowed for non-commercial use; the source is always stated below the map.	可用于非商业用途；来源始终标注在地图下方。	非営利目的で利用でき、出典は常に地図の下に記載されます。
 peta dasar hanya bisa dimuat saat ada sambungan internet.	the basemap can only be loaded with an internet connection.	底图仅在联网时可加载。	背景地図はインターネット接続時のみ読み込めます。
 Memuat peta dasar…	Loading the basemap…	正在加载底图…	背景地図を読み込み中…
 Peta dasar tidak dapat dimuat. Periksa sambungan internet; peta tetap bisa diunduh tanpa peta dasar.	The basemap could not be loaded. Check the internet connection; the map can still be downloaded without it.	无法加载底图。请检查网络连接；仍可下载不含底图的地图。	背景地図を読み込めません。接続を確認してください。背景地図なしでもダウンロードできます。
