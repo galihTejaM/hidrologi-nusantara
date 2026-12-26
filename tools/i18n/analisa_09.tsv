@@ -91,7 +91,7 @@ Untuk NRCS lag; kosong = kemiringan sungai × #	For NRCS lag; empty = river slop
 Bentuk kurva	Curve shape	曲线形状	曲線の形
 Segitiga (Tb = # Tp)	Triangular (Tb = # Tp)	三角形（Tb = # Tp）	三角形（Tb = # Tp）
 Kurvilinier SCS (Tb = # Tp)	SCS curvilinear (Tb = # Tp)	SCS 曲线形（Tb = # Tp）	SCS 曲線形（Tb = # Tp）
-Volume dijaga tepat # mm	Volume kept exactly # mm	体积严格保持 # mm	体積はちょうど # mm に保持
+Volume dijaga tepat # mm. Kurvilinier memakai tabel SCS lama; kurva NEH-4 lewat Setara HEC-HMS	Volume kept exactly # mm. Curvilinear uses the older SCS table; the NEH-4 curve is under HEC-HMS equivalent	体积严格保持 # mm。曲线形采用旧版 SCS 表；NEH-4 曲线见“等同 HEC-HMS”	体積はちょうど # mm に保持。曲線形は旧版 SCS 表を使用。NEH-4 曲線は「HEC-HMS 相当」で選択
 HSS Snyder	Snyder unit hydrograph	Snyder 单位线	Snyder 単位図
 tp = F·Ct·(L·Lc)^n; Ct dan Cp perlu dikalibrasi.	tp = F·Ct·(L·Lc)^n; Ct and Cp need calibration.	tp = F·Ct·(L·Lc)^n；Ct 和 Cp 需率定。	tp = F·Ct·(L·Lc)^n、Ct と Cp はキャリブレーションが必要。
 Koefisien Ct	Coefficient Ct	系数 Ct	係数 Ct

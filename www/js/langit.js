@@ -223,6 +223,7 @@ function siapkan(){cv=document.createElement('canvas');cv.className='hn-langit';
   document.addEventListener('visibilitychange',()=>{if(document.hidden)jalan=false;else if(heroEl&&heroEl.isConnected)mulai()})}}
 // satu pemandangan untuk dua tempat (halaman muka dan layar masuk): kanvasnya dipindah, bukan dibuat dua
 window.HNLangit={pasang(el){if(!el)return;if(!cv)siapkan();if(el===heroEl&&cv.parentNode===el)return;
-  if(heroEl){heroRO.unobserve(heroEl);if(lihat)lihat.unobserve(heroEl)}heroEl=el;el.prepend(cv);heroRO.observe(el);if(lihat)lihat.observe(el);W=0;ukur();if(diam)gambar()},
+  if(heroEl){heroRO.unobserve(heroEl);if(lihat)lihat.unobserve(heroEl)}heroEl=el;el.prepend(cv);cv.style.transform='';   // geser/skala parallax halaman muka tidak ikut ke layar masuk
+  heroRO.observe(el);if(lihat)lihat.observe(el);W=0;ukur();if(diam)gambar()},
  jam:()=>jam};
 })();

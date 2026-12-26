@@ -28,6 +28,11 @@ const P={
  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',
  off:'<path d="M5 12.5a7 7 0 0 1 14 0"/><path d="M8.5 12.5a3.5 3.5 0 0 1 7 0"/><circle cx="12" cy="16.5" r="1.4"/>',
  naik:'<path d="M12 19.5v-15M5.5 11l6.5-6.5 6.5 6.5"/>'};
+// pilihan bahasa di kepala halaman muka: sama dengan pilihan di kotak masuk (HidroI18n.set menyimpan lalu memuat ulang)
+const KODE={id:'ID',en:'EN',zh:'中文',ja:'日本語'};
+function pilihBahasa(){const I=window.HidroI18n,l=I?I.lang:'id',daftar=I&&I.list?I.list():[['id','Bahasa Indonesia']];
+ return `<button class="bhs" type="button" data-bhs aria-haspopup="true" aria-expanded="false" aria-label="${esc(T('Ganti bahasa'))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>${esc(KODE[l]||l.toUpperCase())}</span></button>
+ <div class="bhsmenu" role="menu" hidden>${daftar.map(([k,n])=>`<button type="button" role="menuitemradio" aria-checked="${k===l}" data-lang="${esc(k)}"${k===l?' class="on"':''}><b>${esc(KODE[k]||k)}</b>${esc(n)}</button>`).join('')}</div>`}
 const LOGO='<svg viewBox="0 1.5 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 6.5a3.5 3.5 0 0 1 .5 7"/><path d="M8.6 16.6l-.6 1.4M12.3 16.2l-.6 1.8M16 16.6l-.6 1.4"/><path d="M4 21.8c1.3-1 2.7-1 4 0s2.7 1 4 0 2.7-1 4 0 2.7 1 4 0"/></svg>';
 
 // isi: hanya fitur yang memang ada di aplikasi (README, fitur.js)
@@ -62,8 +67,9 @@ function html(){const t=s=>esc(T(s));
 <section class="hero" id="atas">
  <div class="shade" aria-hidden="true"></div>
  <header><div class="nav">
-  <a class="brand" href="#" data-ke="atas"><span class="logo">${LOGO}</span>${t('Hidrologi Nusantara')}</a>
+  <a class="brand" href="#" data-ke="atas"><span class="logo">${LOGO}</span><span class="bnama">${t('Hidrologi Nusantara')}</span></a>
   <nav aria-label="${t('Bagian halaman')}"><a href="#" data-ke="alur">${t('Alur kerja')}</a><a href="#" data-ke="fitur">${t('Fitur')}</a><a href="#" data-ke="acuan">${t('Acuan')}</a><a href="#" data-ke="pakai">${t('HP dan laptop')}</a></nav>
+  <div class="bahasa">${pilihBahasa()}</div>
   <button class="btn oren" type="button" data-mk="in">${t('Masuk')}</button>
  </div></header>
  <div class="hin">
@@ -167,12 +173,18 @@ function html(){const t=s=>esc(T(s));
 </div>`}
 
 // ---------- membangun halaman muka (sekali, saat pertama dibutuhkan) ----------
-let host=null,root=null,pilih=false,heroE=null,siapGerak=false;
+let host=null,root=null,heroE=null,siapGerak=false;
+// pilihan "ke kotak masuk" bertahan selama tab terbuka, agar ganti bahasa di kotak masuk (memuat ulang) tidak kembali ke halaman muka
+const SIMPAN='hidro-muka-kotak';let pilih=false,modeTunda=null;try{const m=sessionStorage.getItem(SIMPAN);if(m){pilih=true;modeTunda=m}}catch(_){}
 function bangun(){host=document.createElement('div');host.id='muka';host.hidden=true;host.setAttribute('role','region');host.setAttribute('aria-label',T('Halaman muka Hidrologi Nusantara'));
  document.body.appendChild(host);root=host.attachShadow({mode:'open'});root.innerHTML=html();heroE=root.getElementById('atas');
  const q=s=>root.querySelector(s),qa=s=>[...root.querySelectorAll(s)];
  if(!native&&window.HidroUpdate&&HidroUpdate.apkUrl)HidroUpdate.apkUrl().then(u=>{const a=root.getElementById('mkApk');if(a&&u){a.href=u;a.hidden=false}});
- root.addEventListener('click',e=>{const k=e.target.closest('[data-ke]');if(k){e.preventDefault();const id=k.dataset.ke;
+ root.addEventListener('click',e=>{const bh=e.target.closest('[data-bhs]'),mn=root.querySelector('.bhsmenu');
+  if(bh){const buka=mn.hidden;mn.hidden=!buka;bh.setAttribute('aria-expanded',String(buka));if(buka){const on=mn.querySelector('.on')||mn.firstElementChild;if(on)on.focus()}return}
+  const lg=e.target.closest('[data-lang]');if(lg){try{sessionStorage.setItem('hidro-muka-pos',String(host.scrollTop))}catch(_){}if(window.HidroI18n)HidroI18n.set(lg.dataset.lang);return}
+  if(mn&&!mn.hidden&&!e.target.closest('.bhsmenu')){mn.hidden=true;root.querySelector('[data-bhs]').setAttribute('aria-expanded','false')}
+  const k=e.target.closest('[data-ke]');if(k){e.preventDefault();const id=k.dataset.ke;
    if(id==='atas')host.scrollTo({top:0,behavior:gerak?'smooth':'auto'});else{const el=root.getElementById(id);if(el)el.scrollIntoView({behavior:gerak?'smooth':'auto'})}return}
   const w=e.target.closest('[data-gweb]');if(w){const url=window.HIDRO_WEB_URL,br=cap&&cap.Plugins&&cap.Plugins.Browser;if(!url)return;try{if(native&&br)br.open({url});else window.open(url,'_blank','noopener')}catch(_){location.href=url}return}
   const b=e.target.closest('[data-mk]');if(b){e.preventDefault();keMasuk(b.dataset.mk==='up')}});
@@ -198,9 +210,10 @@ function bangun(){host=document.createElement('div');host.id='muka';host.hidden=
   const hh=heroE.offsetHeight,p=Math.min(1,Math.max(0,y/hh)),kv=heroE.querySelector('.hn-langit');
   if(p<1){if(kv)kv.style.transform=p?`translateY(${p*hh*.28}px) scale(${1+.08*p})`:'';judul.style.transform=p?`translateY(${p*115}%)`:'';
    if(heroSelesai)teksHero.forEach(x=>x.style.opacity=p?Math.max(0,1-p*1.8):'')}}
+ root.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const mn=root.querySelector('.bhsmenu');if(mn&&!mn.hidden){mn.hidden=true;const b=root.querySelector('[data-bhs]');b.setAttribute('aria-expanded','false');b.focus()}});
  host.addEventListener('scroll',()=>{if(!antre){antre=true;requestAnimationFrame(perbarui)}},{passive:true});
  addEventListener('resize',()=>{if(!host.hidden)perbarui()});
- host._buka=()=>{perbarui();if(!gerak||siapGerak)return;siapGerak=true;
+ host._buka=()=>{let pos=null;try{pos=sessionStorage.getItem('hidro-muka-pos');sessionStorage.removeItem('hidro-muka-pos')}catch(_){}if(pos&&+pos>0){host.scrollTop=+pos}perbarui();if(!gerak||siapGerak)return;siapGerak=true;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{judul.parentNode.classList.add('tampil');teksHero.forEach((x,i)=>setTimeout(()=>x.classList.add('in'),420+i*140));
    setTimeout(()=>{qa('.angka').forEach(el=>{const n=+el.dataset.n,t0=performance.now();const naikAngka=t=>{const k=Math.min(1,(t-t0)/1100);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(naikAngka)};el.textContent='0';requestAnimationFrame(naikAngka)})},900);
    setTimeout(()=>{heroSelesai=true},1500)}))};
@@ -209,16 +222,17 @@ function bangun(){host=document.createElement('div');host.id='muka';host.hidden=
 // ---------- layar masuk: tombol kembali ke halaman muka (di luar kotak masuk; kotak tidak diubah) ----------
 function tombolKembali(){const g=document.getElementById('gate');if(!g)return null;let b=document.getElementById('gkembali');
  if(!b){b=document.createElement('button');b.type='button';b.id='gkembali';b.className='gkembali';b.innerHTML=`<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 10h-13M9 4.5 3.5 10 9 15.5"/></svg><span>${esc(T('Halaman muka'))}</span>`;
-  b.addEventListener('click',()=>{pilih=false;sinkron();if(host)host.scrollTop=0});g.prepend(b)}return b}
+  b.addEventListener('click',()=>{pilih=false;try{sessionStorage.removeItem(SIMPAN)}catch(_){}sinkron();if(host)host.scrollTop=0});g.prepend(b)}return b}
 
-function keMasuk(daftar){pilih=true;const sel=daftar?'#gate [data-g="up"]':'#gate [data-g="in"]',tb=document.querySelector(sel);
+function keMasuk(daftar){pilih=true;try{sessionStorage.setItem(SIMPAN,daftar?'up':'in')}catch(_){}const sel=daftar?'#gate [data-g="up"]':'#gate [data-g="in"]',tb=document.querySelector(sel);
  if(tb&&tb.getAttribute('aria-selected')!=='true')tb.click();sinkron();const em=document.getElementById(daftar?'gnm':'gem');if(em&&!native)setTimeout(()=>{try{em.focus({preventScroll:true})}catch(_){}},60)}
 
 // ---------- menyelaraskan halaman muka, layar masuk, dan letak langit ----------
 let antreS=false;
 function sinkron(){antreS=false;const g=document.getElementById('gate');if(!g)return;
  const kunci=akar.classList.contains('locked'),form=!!document.querySelector('#gbody #gform');
- if(!kunci){pilih=false;if(host)host.hidden=true;return}
+ if(!kunci){pilih=false;modeTunda=null;try{sessionStorage.removeItem(SIMPAN)}catch(_){}if(host)host.hidden=true;return}
+ if(form&&modeTunda){const m=modeTunda;modeTunda=null;const tb=document.querySelector('#gate [data-g="'+m+'"]');if(tb&&tb.getAttribute('aria-selected')!=='true'){tb.click();return}}
  g.classList.add('hn-latar');
  const muka=form&&!pilih&&!lewatiUji;
  if(muka&&!host)bangun();

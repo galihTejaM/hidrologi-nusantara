@@ -48,5 +48,6 @@ function buka(o){o=o||{};if(document.getElementById('kenal'))return;const SL=sli
  requestAnimationFrame(()=>d.classList.add('in'))}
 window.HidroKenal={buka,bukaBaru:()=>buka({hanyaBaru:true})};
 const perlu=()=>{if(!localStorage.getItem(K))return {};const r=RIW(),s=localStorage.getItem(KB)||'';return r.length&&r[0].id>s?{hanyaBaru:true}:null};
-const o=perlu();if(o){const t=setInterval(()=>{if(!document.getElementById('boot')){clearInterval(t);setTimeout(()=>buka(o),VER?0:300)}},200)}
+// pengenalan dan Pembaruan fitur menunggu sampai masuk akun: pengunjung baru lebih dulu melihat halaman muka (muka.js), bukan slide
+const o=perlu();if(o){const t=setInterval(()=>{if(!document.getElementById('boot')&&!document.documentElement.classList.contains('locked')){clearInterval(t);setTimeout(()=>buka(o),VER?0:300)}},200)}
 })();
