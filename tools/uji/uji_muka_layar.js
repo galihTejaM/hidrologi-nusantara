@@ -104,7 +104,9 @@ const LAYAR=[
    cek(`${nm} layar kunci HP 390×844: tombol Halaman muka tampil, membuka halaman muka, Masuk kembali ke layar kunci`,!k.awal.muka&&k.awal.tombol&&k.kembali&&!k.masuk.muka&&k.masuk.kunci&&k.masuk.tombol,k);
    await pg.screenshot({path:path.join(OUT,`${nm}-kunci-hp.png`)});cek(`${nm} layar kunci HP: tanpa galat`,!err.length,err);await c.close()}
   // kehalusan di HP Android (hanya dicatat): CPU diperlambat 4x, jarak antarbingkai saat digulir, saat diam di peta laju banjir, dan di hero
-  if(nm==='chromium'){const {c,pg,err}=await buka({w:412,h:915,dpr:2.625,sentuh:1});await sleep(3000);const cdp=await c.newCDPSession(pg);await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
+  if(nm==='chromium'){const {c,pg,err}=await buka({w:412,h:915,dpr:2.625,sentuh:1});await sleep(3000);
+   const bk=await pg.evaluate(()=>{const r=document.getElementById('muka').shadowRoot,k=r.querySelector('#judul .kata');return k?getComputedStyle(k).overflow:'-'});
+   cek(`${nm} judul hero: kotak kata tidak memotong bayangan sesudah tampil`,bk==='visible',bk);const cdp=await c.newCDPSession(pg);await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
    const halus=async md=>pg.evaluate(async md=>{const m=document.getElementById('muka'),r=m.shadowRoot,t=ms=>new Promise(x=>setTimeout(x,ms));
     if(md==='laju'){const lj=r.querySelector('.lajug');m.scrollTop=lj.getBoundingClientRect().top+m.scrollTop-60;await t(1500)}else{m.scrollTop=0;await t(1200)}
     let lt=0;const po=new PerformanceObserver(l=>l.getEntries().forEach(e=>lt+=e.duration));try{po.observe({type:'longtask'})}catch(_){}

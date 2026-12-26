@@ -207,10 +207,13 @@ function bangun(){host=document.createElement('div');host.id='muka';host.hidden=
   c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}
    const k=document.createElement('span'),d=document.createElement('span');k.className='kata';d.textContent=w;k.appendChild(d);f.appendChild(k)});c.replaceWith(f)}else jalan(c)})};
   jalan(el);el.querySelectorAll('.kata>span').forEach((x,i)=>x.style.transitionDelay=(i*(jeda||70))+'ms')}
+ // sesudah kata naik, potongan kotak kata dilepas agar bayangan mengikuti bentuk huruf (bukan kotak gelap)
+ function lepasKata(w,el){const k=el.querySelectorAll('.kata>span');if(!k.length)return;const ms=(parseFloat(k[k.length-1].style.transitionDelay)||0)+1000;
+  clearTimeout(el._lepas);el._lepas=setTimeout(()=>{if(w.classList.contains('tampil'))w.classList.add('lepas')},ms)}
  if(gerak){host.classList.add('gerak');pisahKata(judul,80);qa('section h2').forEach(h=>pisahKata(h,60));
   const rv=qa('.shead .lead,.steps li,.note,.fgrid .f,.debit .lead,.graf,.legenda li,.fase li,.chips .chip,.egrid .e,.wgrid .w,.end .lead,.end .cta,footer p,.keatas');
   rv.forEach(e=>{e.classList.add('rv');const sib=[...e.parentNode.children].filter(x=>x.matches('li,.chip,.e,.w,.f'));const i=sib.indexOf(e);if(i>0)e.style.transitionDelay=(e.matches('.f')?i%3*90:i*70)+'ms'});
-  const io=new IntersectionObserver(es=>es.forEach(e=>{const x=e.target;if(e.isIntersecting)x.classList.add('in','tampil');else{x.classList.toggle('dari-atas',e.boundingClientRect.top<0);x.classList.remove('in','tampil')}}),{root:host,rootMargin:'0px 0px -6% 0px'});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const x=e.target;if(e.isIntersecting){x.classList.add('in','tampil');lepasKata(x,x)}else{x.classList.toggle('dari-atas',e.boundingClientRect.top<0);x.classList.remove('in','tampil','lepas');clearTimeout(x._lepas)}}),{root:host,rootMargin:'0px 0px -6% 0px'});
   rv.forEach(e=>io.observe(e));qa('section h2').forEach(h=>io.observe(h))}
  function perbarui(){antre=false;const vh=host.clientHeight,y=host.scrollTop;
   const hh=heroE.offsetHeight,ra=akhirE.getBoundingClientRect(),r=alurE.getBoundingClientRect(),q2=Math.min(1,Math.max(0,(vh*.55-r.top)/r.height)),aktif=Math.min(railLi.length-1,Math.floor(q2*railLi.length));
@@ -231,7 +234,7 @@ function bangun(){host=document.createElement('div');host.id='muka';host.hidden=
   a.setAttribute('aria-label',(on?T('Hubungi lewat WhatsApp'):T('WhatsApp sedang offline'))+'. '+T('Bisa dihubungi 09.00–19.00 WIT'));a.title=T('Bisa dihubungi 09.00–19.00 WIT')}
  perbaruiWa();setInterval(()=>{if(!host.hidden)perbaruiWa()},30000);
  host._buka=()=>{let pos=null;try{pos=sessionStorage.getItem('hidro-muka-pos');sessionStorage.removeItem('hidro-muka-pos')}catch(_){}if(pos&&+pos>0){host.scrollTop=+pos}perbarui();if(!gerak||siapGerak)return;siapGerak=true;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{judul.parentNode.classList.add('tampil');teksHero.forEach((x,i)=>setTimeout(()=>x.classList.add('in'),420+i*140));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{judul.parentNode.classList.add('tampil');lepasKata(judul.parentNode,judul);teksHero.forEach((x,i)=>setTimeout(()=>x.classList.add('in'),420+i*140));
    setTimeout(()=>{qa('.angka').forEach(el=>{const n=+el.dataset.n,t0=performance.now();const naikAngka=t=>{const k=Math.min(1,(t-t0)/1100);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(naikAngka)};el.textContent='0';requestAnimationFrame(naikAngka)})},900);
    setTimeout(()=>{heroSelesai=true},1500)}))};
  const l=q('link');const tampilkan=()=>{host.dataset.siap='1';sinkron()};if(l.sheet)tampilkan();else{l.addEventListener('load',tampilkan);l.addEventListener('error',tampilkan)}}
