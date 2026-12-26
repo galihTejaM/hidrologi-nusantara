@@ -33,6 +33,7 @@ const KODE={id:'ID',en:'EN',zh:'中文',ja:'日本語'};
 function pilihBahasa(){const I=window.HidroI18n,l=I?I.lang:'id',daftar=I&&I.list?I.list():[['id','Bahasa Indonesia']];
  return `<button class="bhs" type="button" data-bhs aria-haspopup="true" aria-expanded="false" aria-label="${esc(T('Ganti bahasa'))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>${esc(KODE[l]||l.toUpperCase())}</span></button>
  <div class="bhsmenu" role="menu" hidden>${daftar.map(([k,n])=>`<button type="button" role="menuitemradio" aria-checked="${k===l}" data-lang="${esc(k)}"${k===l?' class="on"':''}><b>${esc(KODE[k]||k)}</b>${esc(n)}</button>`).join('')}</div>`}
+const LINKEDIN='https://linkedin.com/in/galih-teja-mukti-049829228';
 const LOGO='<svg viewBox="0 1.5 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 6.5a3.5 3.5 0 0 1 .5 7"/><path d="M8.6 16.6l-.6 1.4M12.3 16.2l-.6 1.8M16 16.6l-.6 1.4"/><path d="M4 21.8c1.3-1 2.7-1 4 0s2.7 1 4 0 2.7-1 4 0 2.7 1 4 0"/></svg>';
 
 // isi: hanya fitur yang memang ada di aplikasi (README, fitur.js)
@@ -167,6 +168,11 @@ function html(){const t=s=>esc(T(s));
 <footer class="band"><div class="wrap">
  <p><b>${t('Hidrologi Nusantara')}</b>: ${t('Analisa Hujan dan Banjir')}.</p>
  <p>${t('Hasil aplikasi adalah alat bantu analisis. Verifikasi dengan data resmi dan penilaian ahli sebelum dipakai untuk desain.')}</p>
+ <div class="kontak" aria-label="${t('Kontak')}">
+  <p class="penyusun"><span>${t('Penyusun')}:</span> <a href="${LINKEDIN}" target="_blank" rel="noopener noreferrer" data-luar>Galih Teja Mukti</a>
+   <a class="ln" href="${LINKEDIN}" target="_blank" rel="noopener noreferrer" data-luar aria-label="${t('Profil LinkedIn Galih Teja Mukti')}" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect width="24" height="24" rx="5" fill="currentColor"/><path fill="#0b1633" d="M6.9 9.6h2.6V18H6.9zM8.2 5.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM11.1 9.6h2.5v1.15h.04c.35-.66 1.2-1.36 2.47-1.36 2.64 0 3.13 1.74 3.13 4V18h-2.6v-4.1c0-.98-.02-2.24-1.36-2.24-1.37 0-1.58 1.07-1.58 2.17V18h-2.6z"/></svg></a></p>
+  <p class="wa"><span>${t('No. WA')}</span> (${t('Segera hadir')})</p>
+ </div>
  <a class="keatas" href="#" data-ke="atas">${ic(P.naik)}${t('Kembali ke atas')}</a>
 </div></footer>
 <button class="naik" type="button" id="naik" data-ke="atas" aria-label="${t('Kembali ke atas')}">${ic(P.naik)}</button>
@@ -186,6 +192,7 @@ function bangun(){host=document.createElement('div');host.id='muka';host.hidden=
   if(mn&&!mn.hidden&&!e.target.closest('.bhsmenu')){mn.hidden=true;root.querySelector('[data-bhs]').setAttribute('aria-expanded','false')}
   const k=e.target.closest('[data-ke]');if(k){e.preventDefault();const id=k.dataset.ke;
    if(id==='atas')host.scrollTo({top:0,behavior:gerak?'smooth':'auto'});else{const el=root.getElementById(id);if(el)el.scrollIntoView({behavior:gerak?'smooth':'auto'})}return}
+  const lu=e.target.closest('[data-luar]');if(lu&&native){const br=cap&&cap.Plugins&&cap.Plugins.Browser;if(br){e.preventDefault();try{br.open({url:lu.href})}catch(_){window.open(lu.href,'_blank','noopener')}}return}
   const w=e.target.closest('[data-gweb]');if(w){const url=window.HIDRO_WEB_URL,br=cap&&cap.Plugins&&cap.Plugins.Browser;if(!url)return;try{if(native&&br)br.open({url});else window.open(url,'_blank','noopener')}catch(_){location.href=url}return}
   const b=e.target.closest('[data-mk]');if(b){e.preventDefault();keMasuk(b.dataset.mk==='up')}});
  // gerak: transisi gulir dan animasi huruf (transform/opacity saja, gulir bawaan, dua arah)
