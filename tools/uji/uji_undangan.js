@@ -27,7 +27,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
   await pg.waitForFunction(()=>HidroProyek.current()&&!document.documentElement.classList.contains('restoring'),null,{timeout:30000});await sleep(1200)};
  const ajak=async pg=>{await pg.click('[data-ui="menu"]');await sleep(400);await pg.click('[data-tbm="ajak"]');await sleep(700)};
 
- const B=await orang('Budi Santoso','budi@uji.id'),Cc=await orang('Citra Lestari','citra@uji.id'),A=await orang('Ani Hidro','ani@uji.id');
+ const B=await orang('Budi Santoso','budi@uji.id'),Cc=await orang('Citra Dewi','citra@uji.id'),A=await orang('Ani Hidro','ani@uji.id');
 
  console.log('1. Koneksi putus: tombol tidak diam di "Menyiapkan…"');
  await baru(A,'DAS Putus');await ajak(A);await A.ctx.setOffline(true);await A.click('[data-ta="jadikan"]');
@@ -66,7 +66,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  cek('hasil tanpa email/WA',!/@|0812/.test(hasilB),hasilB);
  await A.check('#tcarih input[data-pn="Budi Santoso"]');
  await A.fill('#tcari','Cit');await A.waitForFunction(()=>document.getElementById('tcarih').textContent.includes('Citra'),null,{timeout:10000}).catch(()=>{});
- await A.check('#tcarih input[data-pn="Citra Lestari"]');
+ await A.check('#tcarih input[data-pn="Citra Dewi"]');
  cek('dua nama di pilihan',await A.evaluate(()=>document.querySelectorAll('#tpilc .tchip').length===2));
  cek('tombol Kirim undangan (2)',(await A.textContent('[data-tk="kirim"]')).includes('(2)'));
  await A.fill('#tcari','ani');await sleep(1200);cek('diri sendiri tidak muncul',!(await A.textContent('#tcarih')).includes('Ani Hidro'));
