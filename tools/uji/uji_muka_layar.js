@@ -83,8 +83,8 @@ const LAYAR=[
    await pg.evaluate(()=>document.getElementById('muka').shadowRoot.querySelector('[data-mk="in"]').click());await sleep(900);
    const m2=await pg.evaluate(()=>{const g=document.getElementById('gate'),kv=g.querySelector('canvas'),card=g.querySelector('.gcard').getBoundingClientRect(),kb=document.getElementById('gkembali');
     return{muka:!document.getElementById('muka').hidden,latar:g.classList.contains('hn-latar'),kanvas:!!kv&&kv.getBoundingClientRect().width>=innerWidth-1,form:!!document.getElementById('gform'),
-     kartu:card.left>=-1&&card.right<=innerWidth+1&&card.width>200,kembali:!!kb&&!kb.hidden&&kb.getBoundingClientRect().width>0,geser:document.documentElement.scrollWidth-innerWidth}});
-   cek(`${nm} ${n}: Masuk membuka kotak masuk, latar timelapse di baliknya, tombol Halaman muka`,!m2.muka&&m2.latar&&m2.kanvas&&m2.form&&m2.kartu&&m2.kembali&&m2.geser<=1,m2);
+     kartu:card.left>=-1&&card.right<=innerWidth+1&&card.width>200,kembali:!!kb&&!kb.hidden&&kb.getBoundingClientRect().width>0,tumpang:!!kb&&kb.getBoundingClientRect().bottom>card.top+1,geser:document.documentElement.scrollWidth-innerWidth}});
+   cek(`${nm} ${n}: Masuk membuka kotak masuk, latar timelapse di baliknya, tombol Halaman muka di atas kotak (tidak menutupi)`,!m2.muka&&m2.latar&&m2.kanvas&&m2.form&&m2.kartu&&m2.kembali&&!m2.tumpang&&m2.geser<=1,m2);
    await pg.screenshot({path:path.join(OUT,`${nm}-${n}-4-masuk.png`)});
    ringkas.push(`${nm} ${n} ${w}×${h}@${dpr}x: kanvas ${u.kanvas.w}×${u.kanvas.h} (${(kw).toFixed(2)}×), ${fps} fps`);
    cek(`${nm} ${n}: tanpa galat skrip`,!err.length,err);await c.close()}
@@ -117,7 +117,11 @@ const LAYAR=[
     return `${md}: ${(d.length*1000/dur).toFixed(1)} bingkai/dtk, median ${q(.5).toFixed(0)} ms, p95 ${q(.95).toFixed(0)} ms, ${d.filter(x=>x>50).length} bingkai >50 ms, tugas panjang ${Math.round(lt)} ms`},md);
    const lp=await pg.evaluate(()=>{const r=document.getElementById('muka').shadowRoot,a=r.querySelector('.adegan.dasar').getBoundingClientRect(),b=r.querySelector('.adegan.lapis').getBoundingClientRect();return{dx:Math.abs(a.left-b.left)+Math.abs(a.top-b.top),dw:Math.abs(a.width-b.width)+Math.abs(a.height-b.height),w:a.width}});
    cek(`${nm} peta laju banjir: lapis atas tepat menutup lapis dasar`,lp.w>200&&lp.dx<1&&lp.dw<1,lp);
-   const hasil=[];for(const md of ['hero','gulir','laju'])hasil.push(await halus(md));ringkas.push('kehalusan android-412 (CPU 4x): '+hasil.join(' | '));console.log('  kehalusan android-412 (CPU 4x):\n   '+hasil.join('\n   '));
+   const hasil=[];for(const md of ['hero','gulir','laju'])hasil.push(await halus(md));
+   const pk=await pg.evaluate(()=>{const m=document.getElementById('muka'),r=m.shadowRoot,cv=r.querySelector('.adg .lajukv');let isi=0;
+    if(cv){const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;for(let i=3;i<d.length;i+=16)if(d[i]>8)isi++}
+    return{kanvas:!!cv,isi,svgSembunyi:!!r.querySelector('.adg.kv'),sd:m.classList.contains('sd')}});
+   cek(`${nm} peta laju banjir: partikel digambar di kanvas sendiri, gulir judul lewat garis waktu peramban`,pk.kanvas&&pk.isi>20&&pk.svgSembunyi&&pk.sd,pk);ringkas.push('kehalusan android-412 (CPU 4x): '+hasil.join(' | '));console.log('  kehalusan android-412 (CPU 4x):\n   '+hasil.join('\n   '));
    cek(`${nm} kehalusan HP: tanpa galat`,!err.length,err);await c.close()}
   // pengunjung baru (belum pernah membuka, tanpa sesi): yang pertama tampil adalah halaman muka, bukan slide pengenalan
   {const {c,pg,err}=await buka({w:390,h:844,dpr:3,sentuh:1,baru:1});await sleep(1500);

@@ -153,6 +153,9 @@ header{position:relative;z-index:2;padding-top:env(safe-area-inset-top,0px)}
 /* peta laju banjir: lapis dasar (medan, kontur) digambar sekali; lapis atas (air, partikel, label) di lapisan sendiri */
 .adg{position:relative}
 .adegan.lapis{position:absolute;inset:0;height:100%;box-shadow:none;will-change:transform;pointer-events:none}
+.adegan.lapis.diam{will-change:auto}
+.lajukv{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:16px;pointer-events:none;will-change:transform}
+.adg.kv .awan,.adg.kv .hujan,.adg.kv .alir,.adg.kv .outlet,.adg.kv .limpah{display:none}
 .grafik2{margin-top:18px}
 .kontur path{fill:none;stroke:#f4f8ee;stroke-linecap:round;stroke-linejoin:round}
 .kontur .biasa path{stroke-opacity:.26;stroke-width:.6;stroke-dasharray:2.5 2.5}
@@ -212,7 +215,8 @@ header{position:relative;z-index:2;padding-top:env(safe-area-inset-top,0px)}
 :host(.gerak) .lajug.in .awan .geser{animation:mkGeser 12s linear infinite}
 :host(.gerak) .lajug.in .k2{animation:mkKolam2 12s ease-in-out infinite}
 :host(.gerak) .lajug.in .k3{animation:mkKolam3 12s ease-in-out infinite}
-:host(.gerak) .lajug.in .naik{animation:mkNaikE 12s linear infinite}
+:host(.gerak) .lajug.in .lnaik{animation:mkNaikE 12s linear infinite}
+:host(.gerak) .lajug:not(.in) .lnaik{opacity:0}
 :host(.gerak) .lajug.in .kilau{animation:mkKilau 3.6s ease-in-out infinite alternate}
 :host(.gerak) .lajug.in .fase li:nth-child(1){animation:mkF1 12s linear infinite}
 :host(.gerak) .lajug.in .fase li:nth-child(2){animation:mkF2 12s linear infinite}
@@ -314,3 +318,14 @@ footer b{color:#fff}
 
 /* layar sentuh: tanpa blur latar (mahal di HP saat langit bergerak atau halaman digulir) */
 @media (pointer:coarse){.bhs{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(11,22,51,.6)}.naik{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(11,22,51,.86)}}
+
+/* gulir: judul tenggelam, langit bergeser, teks hero memudar, dikerjakan peramban lewat garis waktu gulir (tanpa skrip tiap bingkai) */
+@supports (animation-timeline: view()) and (animation-range: exit-crossing 0% exit-crossing 100%){
+:host(.sd) .hero{view-timeline:--hero block}
+:host(.gerak.sd) .hero .hn-langit{animation:mkGlLangit linear both;animation-timeline:--hero;animation-range:exit-crossing 0% exit-crossing 100%}
+:host(.gerak.sd) #judul{animation:mkGlJudul linear both;animation-timeline:--hero;animation-range:exit-crossing 0% exit-crossing 100%}
+:host(.gerak.sd.hselesai) .hn{animation:mkGlTeks linear both;animation-timeline:--hero;animation-range:exit-crossing 0% exit-crossing 100%}
+}
+@keyframes mkGlLangit{from{transform:none}to{transform:translateY(28%) scale(1.08)}}
+@keyframes mkGlJudul{from{transform:none}to{transform:translateY(115%)}}
+@keyframes mkGlTeks{0%{opacity:1}55.6%,100%{opacity:0}}
