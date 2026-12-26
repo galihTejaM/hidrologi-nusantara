@@ -83,6 +83,12 @@ const KONTRAS=`(el)=>{const rgb=s=>(s.match(/[\\d.]+/g)||[0,0,0]).slice(0,3).map
    cek(tag+': kontras tombol dan teks ≥ 4,5:1',m.k.every(x=>x>=4.5),m.k);
    await pg.screenshot({path:`${TMP}/dialog_${nm}_${gelap?'gelap':'terang'}_${bahaya?'hapus':'biasa'}.png`});
    await pg.keyboard.press('Escape');await sleep(250)}
+  const nmb=`${TMP}/dialog_${nm}_${gelap?'gelap':'terang'}`;
+  await pg.evaluate(()=>{HidroDialog.isian(T('Nama baru:'),'DAS Way Apu')});await pg.waitForSelector('#apdi');await sleep(350);await pg.screenshot({path:nmb+'_isian.png'});
+  cek(`${nm} ${gelap?'gelap':'terang'}: kontras kotak isian ≥ 4,5:1`,await pg.evaluate(`(${KONTRAS})(document.getElementById('apdi'))`)>=4.5);
+  await pg.keyboard.press('Escape');await sleep(250);
+  await pg.evaluate(()=>HidroDialog.kabar(T('Aplikasi sudah versi terbaru ({v}).',{v:'0.7.9'})));await sleep(500);await pg.screenshot({path:nmb+'_notifikasi.png'});
+  cek(`${nm} ${gelap?'gelap':'terang'}: notifikasi di dalam layar`,await pg.evaluate(()=>{const r=document.getElementById('hptoast').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.height>0}));
   cek(`${nm} ${gelap?'gelap':'terang'}: tidak ada galat`,!pg.err.length&&!pg.bawaan.length,pg.err.concat(pg.bawaan));await c.close()}
 
  console.log('5. Empat bahasa');

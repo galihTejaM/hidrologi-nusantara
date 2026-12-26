@@ -1,0 +1,50 @@
+name: Uji jendela bergaya aplikasi
+
+# Jendela konfirmasi, isian nama, dan notifikasi (js/dialog-aplikasi.js) di HP 360 px dan laptop, terang dan gelap, 4 bahasa,
+# plus alur "Pakai data contoh" yang memakai jendela itu. Tangkapan layar diunggah sebagai artefak.
+on:
+  pull_request:
+    paths:
+      - "www/js/dialog-aplikasi.js"
+      - "www/css/dialog-aplikasi.css"
+      - "tools/uji/uji_dialog_aplikasi.js"
+      - "tools/uji/uji_data_awal.js"
+      - ".github/workflows/layar-dialog.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: layar-dialog-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dialog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Pasang Playwright Chromium (di luar proyek)
+        run: |
+          npm install --prefix /tmp/pw --no-save --no-audit --no-fund playwright@1.63.0
+          /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
+
+      - name: Uji jendela dan pakai data contoh
+        env:
+          NODE_PATH: /tmp/pw/node_modules
+          UJI_TMP: ${{ runner.temp }}/hasil
+        run: npm test -- uji_dialog_aplikasi uji_data_awal
+
+      - name: Simpan tangkapan layar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: layar-dialog
+          path: ${{ runner.temp }}/hasil/pt/dialog_*.png
+          retention-days: 14
