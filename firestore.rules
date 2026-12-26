@@ -324,5 +324,26 @@ service cloud.firestore {
         && baru().sampai < request.time + duration.value(49, 'h') && teks(baru().judul, 100) && teks(baru().pemilikNama, 80);
       allow delete: if masuk() && resource.data.pemilik == saya();
     }
+
+    // undangan di dalam aplikasi (Kirim ke…): ajakan/{tim}_{uid penerima}. Hanya pemilik pekerjaan bersama yang bisa mengirim,
+    // ke akun yang punya profil publik dan belum menjadi anggota, dengan kode undangan tim yang sedang berlaku.
+    // Dibaca penerima dan pemilik saja. Terima = permintaan bergabung biasa (kodeSah di tim), jadi tetap disetujui pemilik.
+    match /ajakan/{aid} {
+      function ajakSah() {
+        let d = baru();
+        let t = timDoc(d.tim);
+        return d.keys().hasOnly(['tim','untuk','nama','pemilik','pemilikNama','judul','kode','sampai','at'])
+          && d.tim is string && d.untuk is string && aid == d.tim + '_' + d.untuk
+          && d.pemilik == saya() && t.pemilik == saya() && d.untuk != saya() && !(d.untuk in t.anggota)
+          && t.anggota.size() < 4
+          && exists(/databases/$(database)/documents/profilPublik/$(d.untuk))
+          && d.kode == t.kode.id && d.sampai == t.kode.sampai
+          && teks(d.nama, 80) && teks(d.judul, 100) && teks(d.pemilikNama, 80) && d.at == request.time;
+      }
+      allow read: if masuk() && (resource.data.untuk == saya() || resource.data.pemilik == saya());
+      allow create: if masuk() && ajakSah();
+      allow update: if masuk() && resource.data.pemilik == saya() && ajakSah();
+      allow delete: if masuk() && (resource.data.untuk == saya() || resource.data.pemilik == saya());
+    }
   }
 }

@@ -36,13 +36,13 @@ const TINGKAT={
  ...uji('Tampilan','Sedang',['uji_batas_subdas_peta'],{buruk:/✗/}),
  {n:'kinerja CPU 4x',p:'ukur/ukur_kinerja_hp.js',a:['4'],k:'Kinerja',parah:'Sedang',ukur:angka,sendiri:1,buruk:/"galat_JS": \[\s*"/},
  {n:'kinerja CPU 6x',p:'ukur/ukur_kinerja_hp.js',a:['6'],k:'Kinerja',parah:'Sedang',ukur:angka,sendiri:1,buruk:/"galat_JS": \[\s*"/},
- ...uji('Akun dan cloud','Tinggi',['uji_alur_inti','uji_server','uji_sinkron_perangkat','uji_impor_sinkron','uji_bersama','uji_google','uji_hapus_akun','uji_profil_wajib','uji_desktop','uji_giuh','uji_pilih'],{perlu:'emulator'}),
+ ...uji('Akun dan cloud','Tinggi',['uji_alur_inti','uji_server','uji_sinkron_perangkat','uji_impor_sinkron','uji_bersama','uji_undangan','uji_google','uji_hapus_akun','uji_profil_wajib','uji_desktop','uji_giuh','uji_pilih'],{perlu:'emulator'}),
 ]},
 4:{nama:'Penuh',kapan:'bulanan, atau sebelum desain penting',isi:[
  {n:'cek_kode --keamanan',p:'audit/cek_kode.js',a:['--keamanan'],k:'Keamanan',parah:'Tinggi'},
  {n:'uji_hujan_server',p:'uji/uji_hujan_server.mjs',k:'Keamanan',parah:'Tinggi'},
  {n:'uji_asisten_server',p:'uji/uji_asisten_server.mjs',k:'Keamanan',parah:'Tinggi',perlu:'worker'},
- ...uji('Keamanan','Kritis',['uji_aturan_keamanan','uji_aturan_bersama','uji_keamanan_login'],{perlu:'emulator'}),
+ ...uji('Keamanan','Kritis',['uji_aturan_keamanan','uji_aturan_bersama','uji_aturan_ajakan','uji_keamanan_login'],{perlu:'emulator'}),
  ...uji('Akun dan cloud','Tinggi',['uji_ruang','uji_blokir','uji_izin_pekerjaan','uji_foto_publik'],{perlu:'emulator'}),
  {n:'uji_aksesibilitas',p:'uji/uji_aksesibilitas.js',k:'Tampilan',parah:'Sedang',perlu:'emulator',buruk:/- \[(critical|serious)\]|geser samping YA/},
  // menghapus semua akun dan dokumen emulator, jadi paling akhir

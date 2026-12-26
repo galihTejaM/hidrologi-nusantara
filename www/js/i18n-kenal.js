@@ -109,6 +109,8 @@
 "Mode hitungan banjir 2D hulu":["Modes for the upstream 2D flood", "上游二维洪水计算模式", "上流2D洪水の計算モード"],
 "Pilih Standar untuk semua HP, atau Performa tinggi yang lebih teliti untuk HP kelas atas (kartu 10.5).":["Choose Standard for any phone, or High performance for more detail on high-end phones (card 10.5).", "可选“标准”（适用于所有手机），或在高端手机上选择更精细的“高性能”（卡片 10.5）。", "すべてのスマホ向けの「標準」か、ハイエンド向けでより精細な「高性能」を選べます（カード10.5）。"],
 "Isi lebar sungai bila ada datanya, lalu lihat debit 2D beserta rentangnya (kartu 10.5).":["Enter the river width if you have it, then see the 2D discharge with its range (card 10.5).", "如有数据请输入河宽，即可查看二维流量及其范围（卡片 10.5）。", "データがあれば川幅を入力し、2D流量とその範囲を確認できます（カード10.5）。"],
+"Undangan kerja bersama lebih mudah":["Easier collaboration invites", "更便捷的协作邀请", "共同作業の招待がより簡単に"],
+"Kode undangan langsung tampil dan bisa disalin. Kirim ke… mencari nama pengguna lain dan mengirim undangan ke beberapa orang sekaligus.":["The invite code appears right away and can be copied. Send to… finds other users by name and invites several people at once.", "邀请码会立即显示并可复制。“发送给…”可按名称查找其他用户，并一次邀请多人。", "招待コードがすぐに表示され、コピーできます。「送信先…」で他のユーザーを名前で探し、複数の人をまとめて招待できます。"],
 "Pilihan bahasa di halaman muka":["Language choice on the home page", "首页语言选择", "トップページで言語を選択"],
 "Ganti bahasa langsung dari kepala halaman muka; kotak masuk ikut memakai bahasa yang sama.":["Change the language right from the home page header; the sign-in box uses the same language.", "可直接在首页顶部切换语言；登录框也会使用相同的语言。", "トップページの上部から直接言語を切り替えられます。ログイン画面も同じ言語になります。"],
 "Halaman muka baru":["New home page", "全新首页", "新しいトップページ"],
