@@ -63,7 +63,7 @@ const hr=window.hubRender;
 if(typeof hr==='function')window.hubRender=function(){const r=hr.apply(this,arguments);perbarui();return r};
 // tombol "Pakai data contoh" (GPM / stasiun) di pekerjaan kosong = ganti seluruh pekerjaan ke data contoh
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#rst,#rg2,[data-kg="contoh"]');if(!t||!on)return;e.preventDefault();e.stopImmediatePropagation();
- if(!window.confirm(T('Pakai data contoh Way Apu untuk pekerjaan ini? Data GPM, stasiun, dan batas DAS contoh akan dipakai selama belum ada berkas Anda sendiri.')))return;keContoh()},true);
+ HidroDialog.tanya(T('Pakai data contoh Way Apu untuk pekerjaan ini? Data GPM, stasiun, dan batas DAS contoh akan dipakai selama belum ada berkas Anda sendiri.'),{ok:T('Pakai data contoh')}).then(ya=>{if(ya&&on)keContoh()})},true);
 document.addEventListener('input',e=>{if(DASK.includes(e.target.id))perbarui()},true);
 document.addEventListener('change',e=>{if(DASK.includes(e.target.id))setTimeout(perbarui,0)},true);
 window.HidroKosong={mulai,bersih,blok,aktif:()=>on,perbarui,isKosong};

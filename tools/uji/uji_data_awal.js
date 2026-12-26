@@ -78,7 +78,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  cek('pekerjaan lama tanpa meta.awal tetap data contoh',!s6.k&&s6.n===8&&s6.poly>0,s6);
 
  console.log('7. Tombol "Pakai data contoh" di pekerjaan kosong');
- await buat('DAS Kosong 2');await tab(1);await pg.click('#kgk [data-kg="contoh"]');await pg.waitForNavigation({timeout:20000}).catch(()=>{});await siap();
+ await buat('DAS Kosong 2');await tab(1);await pg.click('#kgk [data-kg="contoh"]');await pg.click('#apdlg [data-apd="ok"]');await pg.waitForNavigation({timeout:20000}).catch(()=>{});await siap();
  const s7=await pg.evaluate(()=>({m:HidroProyek.current().meta.awal,k:document.documentElement.classList.contains('kosong'),n:GPMALL.length}));
  cek('pekerjaan berganti ke data contoh',s7.m==='contoh'&&!s7.k&&s7.n===8,s7);
 

@@ -96,7 +96,7 @@ function pbJenis(){const j=(document.querySelector('input[name="pbjn"]:checked')
 document.addEventListener('change',e=>{if(e.target.name==='pbjn')pbJenis()});document.addEventListener('input',e=>{if(e.target.id==='pbc')pbJenis()});
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-pb]');if(!b)return;const cur=P().current(),m=document.getElementById('pbm');b.disabled=true;
  try{const ref=doc(db(),'publik',pid(cur.id));
-  if(b.dataset.pb==='tarik'){if(!confirm(T('Hapus publikasi ini? Suka dan komentarnya ikut terhapus, dan pengguna lain tidak akan melihatnya lagi.'))){b.disabled=false;return}await hapusPub(pid(cur.id));HidroUI.closeSheet();toast(T('Publikasi dihapus.'));return}
+  if(b.dataset.pb==='tarik'){if(!await HidroDialog.tanya(T('Hapus publikasi ini? Suka dan komentarnya ikut terhapus, dan pengguna lain tidak akan melihatnya lagi.'),{ok:T('Hapus'),bahaya:true})){b.disabled=false;return}await hapusPub(pid(cur.id));HidroUI.closeSheet();toast(T('Publikasi dihapus.'));return}
   const jn=(document.querySelector('input[name="pbjn"]:checked')||{}).value||'',ct=(document.getElementById('pbc').value||'').trim();
   if(!jn){b.disabled=false;if(m)m.textContent=T('Pilih jenis data: Data valid atau Data dummy.');return}
   if(jn==='valid'&&ct.length<50){b.disabled=false;if(m)m.textContent=T('Deskripsi data valid minimal 50 karakter (sekarang {n}).',{n:ct.length});document.getElementById('pbc').focus();return}
@@ -135,13 +135,13 @@ function render(){const v=document.getElementById('pubv');if(!v||v.dataset.mode=
  <div class="pbbar${pilih.length?' on':''}"><span>${T('{n} dari {m} dipilih',{n:pilih.length,m:MAKS_BANDING})}</span><button type="button" class="tbs pri" data-pv="banding" ${pilih.length<2?'disabled':''}>${T('Bandingkan')}</button></div>`}
 document.addEventListener('input',e=>{if(e.target.id==='pbq'){cari=e.target.value;const p=e.target.selectionStart;render();const i=document.getElementById('pbq');if(i){i.focus();try{i.setSelectionRange(p,p)}catch(_){}}}});
 document.addEventListener('change',e=>{if(e.target.id==='pbp'){prov=e.target.value;muat()}});
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pv]');if(!b)return;const a=b.dataset.pv,v=document.getElementById('pubv');
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-pv]');if(!b)return;const a=b.dataset.pv,v=document.getElementById('pubv');
  if(a==='tutup')return tutupLayar();
  if(a==='kembali'){v.dataset.mode='';return render()}
  if(a==='pilih'){const id=b.dataset.id,i=pilih.indexOf(id);if(i>=0)pilih.splice(i,1);else if(pilih.length<MAKS_BANDING)pilih.push(id);else toast(T('Maksimal {n} DAS dibandingkan sekaligus.',{n:MAKS_BANDING}));return render()}
  if(a==='banding')return banding();
  if(a==='detail')return banding([b.dataset.id]);
- if(a==='hapus'){if(!confirm(T('Hapus publikasi ini? Suka dan komentarnya ikut terhapus, dan pengguna lain tidak akan melihatnya lagi.')))return;b.disabled=true;hapusPub(b.dataset.id).then(()=>{toast(T('Publikasi dihapus.'));v.dataset.mode='';render()}).catch(err=>{b.disabled=false;toast(T('Gagal: {e}',{e:err.code||err.message}))});return}
+ if(a==='hapus'){if(!await HidroDialog.tanya(T('Hapus publikasi ini? Suka dan komentarnya ikut terhapus, dan pengguna lain tidak akan melihatnya lagi.'),{ok:T('Hapus'),bahaya:true}))return;b.disabled=true;hapusPub(b.dataset.id).then(()=>{toast(T('Publikasi dihapus.'));v.dataset.mode='';render()}).catch(err=>{b.disabled=false;toast(T('Gagal: {e}',{e:err.code||err.message}))});return}
  if(a==='pilih1'){const id=b.dataset.id;if(!pilih.includes(id)&&pilih.length<MAKS_BANDING)pilih.push(id);v.dataset.mode='';return render()}});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-ui="publik"]'))buka()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('pubv'))tutupLayar()});
@@ -220,7 +220,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
  if(a==='like')return reaksi('👍');if(a==='e')return reaksi(b.dataset.e);
  if(a==='emo'){emoBuka=!emoBuka;return sosRender()}
  if(a==='semua'||a==='ciut'||a==='tutup'){komMode[S.id]=a;return sosRender()}if(a==='buka'){komMode[S.id]='ciut';return sosRender()}
- if(a==='hapus'){if(!confirm(T('Hapus komentar ini?')))return;try{await deleteDoc(doc(db(),'publik',S.id,'komentar',b.dataset.k))}catch(err){toast(T('Gagal: {e}',{e:err.code||err.message}))}return sosial(S.id)}});
+ if(a==='hapus'){if(!await HidroDialog.tanya(T('Hapus komentar ini?'),{ok:T('Hapus'),bahaya:true}))return;try{await deleteDoc(doc(db(),'publik',S.id,'komentar',b.dataset.k))}catch(err){toast(T('Gagal: {e}',{e:err.code||err.message}))}return sosial(S.id)}});
 document.addEventListener('submit',async e=>{if(!e.target.matches||!e.target.matches('[data-so-form]'))return;e.preventDefault();const S=sosData,i=document.getElementById('pbki'),teks=(i.value||'').trim().slice(0,500);if(!S||!teks)return;i.disabled=true;
  try{const pf=(C().profil&&C().profil())||{},u=me();await setDoc(doc(collection(db(),'publik',S.id,'komentar')),{uid:u.uid,nama:String(pf.nama||u.displayName||String(u.email||'').split('@')[0]).slice(0,80),teks,at:serverTimestamp()});if(komMode[S.id]==='tutup')komMode[S.id]='ciut';await sosial(S.id)}
  catch(err){i.disabled=false;toast(T('Komentar gagal terkirim: {e}',{e:err.code||err.message}))}});

@@ -113,9 +113,9 @@ function baca(){let o=null;try{o=JSON.parse($('bkdata').value||'null')}catch(_){
  c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(b.id==='bkadd')tambah();
   else if(d.bkulang!==undefined)ulang();
-  else if(d.bkreset!==undefined){if(!sibuk&&confirm(window.T?T('Hapus semua kejadian dan hujannya?'):'Hapus semua kejadian dan hujannya?')){D={v:1,pil:0,e:[]};simpan();$('bkdata').dispatchEvent(new Event('change',{bubbles:true}));kabar('');digambar=null;isian();segarkan()}}
+  else if(d.bkreset!==undefined){if(!sibuk)HidroDialog.tanya(window.T?T('Hapus semua kejadian dan hujannya?'):'Hapus semua kejadian dan hujannya?',{ok:window.T?T('Hapus'):'Hapus',bahaya:true}).then(ya=>{if(!ya||sibuk)return;D={v:1,pil:0,e:[]};simpan();$('bkdata').dispatchEvent(new Event('change',{bubbles:true}));kabar('');digambar=null;isian();segarkan()})}
   else if(d.bktgl)tambah(K.tgl(d.bktgl));
   else if(d.bkpil!==undefined){D.pil=+d.bkpil;simpan();segarkan()}
-  else if(d.bkdel!==undefined&&!sibuk&&confirm((window.T?T('Hapus kejadian ini?'):'Hapus kejadian ini?'))){D.e.splice(+d.bkdel,1);D.pil=0;simpan();$('bkdata').dispatchEvent(new Event('change',{bubbles:true}));digambar=null;isian();segarkan()}});
+  else if(d.bkdel!==undefined&&!sibuk){const i=+d.bkdel,ev=D.e[i];HidroDialog.tanya(window.T?T('Hapus kejadian ini?'):'Hapus kejadian ini?',{ok:window.T?T('Hapus'):'Hapus',bahaya:true}).then(ya=>{const j=D.e.indexOf(ev);if(!ya||sibuk||j<0)return;D.e.splice(j,1);D.pil=0;simpan();$('bkdata').dispatchEvent(new Event('change',{bubbles:true}));digambar=null;isian();segarkan()})}});
  new MutationObserver(nanti).observe(o,{childList:true});[c.closest('section'),c].forEach(x=>new MutationObserver(nanti).observe(x,{attributes:true,attributeFilter:['class']}));isian();nanti()})();
 })();

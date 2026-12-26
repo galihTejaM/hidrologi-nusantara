@@ -213,7 +213,7 @@ function langSheet(){const I=window.HidroI18n,cd={id:'ID',en:'EN',zh:'ä¸­',ja:'æ
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-ui],[data-tab],#sheet .shi');if(!t)return;
  if(t.matches('#sheet .shi')&&t.dataset.ui!=='bio'&&t.dataset.ui!=='wx'&&t.dataset.ui!=='kontras'&&t.dataset.ui!=='rapi'&&t.dataset.ui!=='aifab')closeSheet();
  const a=t.dataset.ui;if(a==='close')return closeSheet();if(a==='menu'||a==='set'){a==='set'?setSheet():menuSheet();if(window.HidroUpdate)HidroUpdate.keterangan(document.getElementById('vlok'));simpananTulis();return}
- if(a==='apk'){closeSheet();window.HidroUpdate.apkUrl().then(u=>{if(u)window.open(u,'_blank','noopener');else alert(T('Tautan APK belum tersedia.'))});return}if(a==='upd'){closeSheet();window.HidroUpdate.check(true).then(r=>{if(r&&r.none)alert(T('Aplikasi sudah versi terbaru ({v}).',{v:r.local.version}));else if(r&&r.error)alert(T('Tidak bisa cek pembaruan: {e}',{e:r.error}))});return}if(a==='tabs')return tabSheet();
+ if(a==='apk'){closeSheet();window.HidroUpdate.apkUrl().then(u=>{if(u)window.open(u,'_blank','noopener');else HidroDialog.kabar(T('Tautan APK belum tersedia.'))});return}if(a==='upd'){closeSheet();window.HidroUpdate.check(true).then(r=>{if(r&&r.none)HidroDialog.kabar(T('Aplikasi sudah versi terbaru ({v}).',{v:r.local.version}));else if(r&&r.error)HidroDialog.kabar(T('Tidak bisa cek pembaruan: {e}',{e:r.error}))});return}if(a==='tabs')return tabSheet();
  if(a==='lang')return langSheet();
  if(a==='fz')return fzSheet();
  if(a==='kunci')return kunciSheet();
