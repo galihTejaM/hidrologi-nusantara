@@ -149,6 +149,9 @@ header{position:relative;z-index:2;padding-top:env(safe-area-inset-top,0px)}
 .laju{background:#0b1830;border-top:1px solid #16284a}
 @media(min-width:900px){.dgrid.balik{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}.dgrid.balik>div{order:2}}
 .adegan{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 18px 40px -18px rgba(0,0,0,.65)}
+/* peta laju banjir: lapis dasar (medan, kontur) digambar sekali; lapis atas (air, partikel, label) di lapisan sendiri */
+.adg{position:relative}
+.adegan.lapis{position:absolute;inset:0;height:100%;box-shadow:none;will-change:transform;pointer-events:none}
 .grafik2{margin-top:18px}
 .kontur path{fill:none;stroke:#f4f8ee;stroke-linecap:round;stroke-linejoin:round}
 .kontur .biasa path{stroke-opacity:.26;stroke-width:.6;stroke-dasharray:2.5 2.5}
@@ -307,3 +310,6 @@ footer b{color:#fff}
 .keatas svg{width:18px;height:18px}
 .naik{cursor:pointer;padding:0}
 .naik svg{width:20px;height:20px}
+
+/* layar sentuh: tanpa blur latar (mahal di HP saat langit bergerak atau halaman digulir) */
+@media (pointer:coarse){.bhs{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(11,22,51,.6)}.naik{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(11,22,51,.86)}}

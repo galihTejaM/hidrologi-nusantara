@@ -5,7 +5,7 @@
 let cv=null,g=null,heroEl=null;
 const SIKLUS=72,MULAI=5.4;
 const diam=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W=0,H=0,dpr=1,det=0,jam=MULAI,jalan=false,tLalu=0,HP=false,mutu=1,ukurN=0,ukurT=0;
+let W=0,H=0,dpr=1,det=0,jam=MULAI,jalan=false,tLalu=0,HP=false,mutu=1,ukurN=0,ukurT=0,ukurS=0,tJeda=0;
 
 const acak=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 const lerp=(a,b,k)=>a+(b-a)*k;
@@ -109,7 +109,7 @@ function gambarPetir(b,a){g.save();g.lineCap='round';g.lineJoin='round';
 
 let tunda=0;
 function ukur(){const b=heroEl.getBoundingClientRect();if(!b.width)return;const baru=Math.abs(b.width-W)>2||Math.abs(b.height-H)>2;W=b.width;H=b.height;HP=W<700;
- dpr=Math.min(devicePixelRatio||1,2)*mutu;const maks=Math.sqrt(8.3e6/Math.max(1,W*H));if(dpr>maks)dpr=maks;   // paling banyak setara 4K (3840x2160)
+ dpr=Math.min(devicePixelRatio||1,HP?1.5:2)*mutu;const maks=Math.sqrt(8.3e6/Math.max(1,W*H));if(dpr>maks)dpr=maks;   // paling banyak setara 4K (3840x2160)
  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);g.setTransform(dpr,0,0,dpr,0,0);
  if(baru){LAPIS.forEach(L=>{L.peta=null;L.jalur=null});PETIR.forEach(p=>p.b=null);clearTimeout(tunda);hitungLapis(0)}gambar()}
 // peta lapis dihitung satu per satu agar gambar pertama langsung tampil
@@ -211,9 +211,9 @@ function gambar(){if(!W)return;const h=jam,dt=det;
  if(kl){g.fillStyle=`rgba(200,212,255,${.13*kl.a})`;g.fillRect(0,0,W,H)}
 }
 
-function langkah(now){if(!jalan)return;requestAnimationFrame(langkah);if(now-tLalu<(HP?40:33))return;const d=Math.min(.1,(now-tLalu)/1000);tLalu=now;
+function langkah(now){if(!jalan)return;requestAnimationFrame(langkah);const tgt=HP?40:33;if(now-tLalu<tgt)return;if(now<tJeda){tLalu=now;return}const sela=now-tLalu,d=Math.min(.1,sela/1000);tLalu=now;
  det+=d;jam=(jam+d*24/SIKLUS)%24;for(const t of TETES){t.y+=t.v*d*1.6;t.x-=t.v*d*.35;if(t.y>1){t.y-=1.05;t.x=Math.random()}if(t.x<0)t.x+=1}
- const t0=performance.now();gambar();ukurT+=performance.now()-t0;if(++ukurN===60){if(ukurT/60>18&&mutu>.55){mutu*=.8;ukur()}ukurN=0;ukurT=0}}
+ const t0=performance.now();gambar();ukurT+=performance.now()-t0;ukurS+=Math.min(sela,250);if(++ukurN===60){if((ukurT/60>18||ukurS/60>tgt*1.6)&&mutu>.55){mutu*=.8;ukur()}ukurN=0;ukurT=0;ukurS=0}}
 
 let heroRO=null,lihat=null;
 function mulai(){if(diam||jalan||!heroEl)return;jalan=true;tLalu=performance.now();requestAnimationFrame(langkah)}
@@ -225,5 +225,7 @@ function siapkan(){cv=document.createElement('canvas');cv.className='hn-langit';
 window.HNLangit={pasang(el){if(!el)return;if(!cv)siapkan();if(el===heroEl&&cv.parentNode===el)return;
   if(heroEl){heroRO.unobserve(heroEl);if(lihat)lihat.unobserve(heroEl)}heroEl=el;el.prepend(cv);cv.style.transform='';   // geser/skala parallax halaman muka tidak ikut ke layar masuk
   heroRO.observe(el);if(lihat)lihat.observe(el);W=0;ukur();if(diam)gambar()},
- jam:()=>jam};
+ jam:()=>jam,
+ // jeda gambar sebentar (mis. saat halaman digulir) agar gulir tetap mulus di HP
+ jeda(ms){tJeda=performance.now()+ms}};
 })();
