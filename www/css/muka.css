@@ -1,0 +1,20 @@
+/* ===== Halaman muka dan latar layar masuk (lihat js/muka.js, js/langit.js) ===== */
+/* Huruf halaman muka, dibundel agar APK tetap jalan tanpa internet (SIL Open Font License, lib/font/OFL-plus-jakarta-sans.txt) */
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:400;font-display:swap;src:url(../lib/font/plus-jakarta-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:500;font-display:swap;src:url(../lib/font/plus-jakarta-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:600;font-display:swap;src:url(../lib/font/plus-jakarta-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:700;font-display:swap;src:url(../lib/font/plus-jakarta-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:800;font-display:swap;src:url(../lib/font/plus-jakarta-sans-latin-800-normal.woff2) format("woff2")}
+/* wadah halaman muka: lapisan penuh di atas layar masuk, digulir sendiri */
+#muka{position:fixed;inset:0;z-index:1001;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#1a2a44}
+#muka[hidden]{display:none}
+html.booting #muka{visibility:hidden}
+/* layar masuk: latar biru miring diganti langit 24 jam; kotak masuk tidak diubah */
+html.locked #gate.hn-latar{background:#1a2a44!important}
+#gate.hn-latar>.hn-langit{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+#gate.hn-latar::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(closest-side at 50% 45%,rgba(6,12,26,.42),rgba(6,12,26,0))}
+#gate.hn-latar>*:not(.hn-langit){position:relative;z-index:1}
+#gate.hn-latar .gfoot{color:#e8eef8!important;text-shadow:0 1px 10px rgba(4,10,24,.6)}
+.gkembali{position:fixed!important;top:calc(14px + env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px));z-index:2!important;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px 0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(11,22,51,.55);color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.gkembali[hidden]{display:none}
+.gkembali:focus-visible{outline:3px solid #ffd24a;outline-offset:2px}

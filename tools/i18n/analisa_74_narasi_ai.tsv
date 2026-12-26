@@ -31,7 +31,7 @@ AI sedang tidak bisa dihubungi. Laporan tetap memakai kalimat yang ada.	The AI c
 AI berhenti sebelum selesai. Coba lagi.	The AI stopped before finishing. Try again.	AI 未完成即停止，请重试。	AI が途中で停止しました。もう一度お試しください。
 AI terlalu lama menjawab. Coba lagi sebentar.	The AI took too long to answer. Try again shortly.	AI 响应超时，请稍后再试。	AI の応答に時間がかかりすぎました。少し後でお試しください。
 Asisten sedang tidak bisa dihubungi.	The assistant cannot be reached right now.	暂时无法连接助手。	現在アシスタントに接続できません。
-Jatah AI gratis hari ini sudah habis. Coba lagi setelah pukul 07.00 WIB.	Today's free AI allowance is used up. Try again after 07:00 WIB.	今日的免费 AI 额度已用完，请在印尼西部时间 07:00 后重试。	本日の無料 AI 枠を使い切りました。WIB 07:00 以降にお試しください。
+Jatah AI hari ini sudah habis. Coba lagi setelah pukul 07.00 WIB.	Today's AI allowance is used up. Try again after 07:00 WIB.	今日的 AI 额度已用完，请在印尼西部时间 07:00 后重试。	本日の AI 枠を使い切りました。WIB 07:00 以降にお試しください。
 Jawaban kosong	Empty answer	回答为空	回答が空です
 Tulisan AI tidak lolos pemeriksaan. Coba lagi, atau pakai kalimat yang ada.	The AI text did not pass the check. Try again, or keep the existing text.	AI 文字未通过检查。请重试，或使用现有文字。	AI の文章は確認を通りませんでした。もう一度試すか、既存の文章を使ってください。
 Hasil analisa berubah saat AI menulis. Susun sekali lagi.	The results changed while the AI was writing. Write it once more.	AI 撰写期间结果发生变化，请重新撰写。	AI の作成中に結果が変わりました。もう一度作成してください。
@@ -51,13 +51,13 @@ Masih kalimat bawaan:	Still the default text:	仍为默认文字：	既定の文
 Lengkapi dengan AI	Complete with AI	用 AI 补全	AI で補う
 Model AI	AI model	AI 模型	AI モデル
 Tulis ulang	Rewrite	重写	書き直す
-Jatah gratis Gemini sedang habis. Coba lagi nanti atau pilih model lain.	The free Gemini quota is used up for now. Try again later or choose another model.	Gemini 的免费额度暂时用完。请稍后再试或选择其他模型。	Gemini の無料枠は現在使い切られています。後で試すか、別のモデルを選んでください。
+Jatah Gemini sedang habis. Coba lagi nanti atau pilih model lain.	The Gemini quota is used up for now. Try again later or choose another model.	Gemini 的额度暂时用完。请稍后再试或选择其他模型。	Gemini の利用枠は現在使い切られています。後で試すか、別のモデルを選んでください。
 Gemini sedang sibuk atau tidak menjawab. Coba lagi sebentar atau pilih model lain.	Gemini is busy or not responding. Try again shortly or choose another model.	Gemini 正忙或没有响应。请稍后再试或选择其他模型。	Gemini は混雑中か応答がありません。少し後で試すか、別のモデルを選んでください。
 Gemini tidak bisa dipakai saat ini. Pilih model lain.	Gemini cannot be used right now. Choose another model.	Gemini 目前无法使用。请选择其他模型。	Gemini は現在使えません。別のモデルを選んでください。
-Jatah gratis DeepSeek sedang habis. Coba lagi nanti atau pilih model lain.	The free DeepSeek quota is used up for now. Try again later or choose another model.	DeepSeek 的免费额度暂时用完。请稍后再试或选择其他模型。	DeepSeek の無料枠は現在使い切られています。後で試すか、別のモデルを選んでください。
+Jatah DeepSeek sedang habis. Coba lagi nanti atau pilih model lain.	The DeepSeek quota is used up for now. Try again later or choose another model.	DeepSeek 的额度暂时用完。请稍后再试或选择其他模型。	DeepSeek の利用枠は現在使い切られています。後で試すか、別のモデルを選んでください。
 DeepSeek sedang sibuk atau tidak menjawab. Coba lagi sebentar atau pilih model lain.	DeepSeek is busy or not responding. Try again shortly or choose another model.	DeepSeek 正忙或没有响应。请稍后再试或选择其他模型。	DeepSeek は混雑中か応答がありません。少し後で試すか、別のモデルを選んでください。
 DeepSeek tidak bisa dipakai saat ini. Pilih model lain.	DeepSeek cannot be used right now. Choose another model.	DeepSeek 目前无法使用。请选择其他模型。	DeepSeek は現在使えません。別のモデルを選んでください。
-Jatah gratis Gemma sedang habis. Coba lagi nanti atau pilih model lain.	The free Gemma quota is used up for now. Try again later or choose another model.	Gemma 的免费额度暂时用完。请稍后再试或选择其他模型。	Gemma の無料枠は現在使い切られています。後で試すか、別のモデルを選んでください。
+Jatah Gemma sedang habis. Coba lagi nanti atau pilih model lain.	The Gemma quota is used up for now. Try again later or choose another model.	Gemma 的额度暂时用完。请稍后再试或选择其他模型。	Gemma の利用枠は現在使い切られています。後で試すか、別のモデルを選んでください。
 Gemma sedang sibuk atau tidak menjawab. Coba lagi sebentar atau pilih model lain.	Gemma is busy or not responding. Try again shortly or choose another model.	Gemma 正忙或没有响应。请稍后再试或选择其他模型。	Gemma は混雑中か応答がありません。少し後で試すか、別のモデルを選んでください。
 Gemma tidak bisa dipakai saat ini. Pilih model lain.	Gemma cannot be used right now. Choose another model.	Gemma 目前无法使用。请选择其他模型。	Gemma は現在使えません。別のモデルを選んでください。
 nilai yang sama ditulis dua kali	same value written twice	同一数值写了两次	同じ値が 2 回書かれています

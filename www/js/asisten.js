@@ -19,7 +19,9 @@ const IK={
 const server=()=>String((window.HIDRO_ASISTEN&&HIDRO_ASISTEN.server)||'').trim().replace(/\/+$/,'');
 const aktif=()=>/^https:\/\//.test(server());
 const uji=()=>!!(window.HIDRO_ASISTEN&&HIDRO_ASISTEN.uji);
-const subJudul=()=>aktif()&&uji()?T('Mode uji coba · AI gratis'):T('Didukung Claude dari Anthropic');
+// pesan lama dari server AI masih memuat kata "gratis"; tampilannya disamakan dengan teks baru
+const pesanServer=g=>String(g).replace('Jatah AI gratis hari ini','Jatah AI hari ini');
+const subJudul=()=>aktif()&&uji()?T('Mode uji coba'):T('Didukung Claude dari Anthropic');
 const sheet=h=>window.HidroUI&&HidroUI.sheet&&HidroUI.sheet(h);
 const lang=()=>window.HidroI18n?HidroI18n.lang:'id';
 
@@ -37,7 +39,7 @@ function layarSegera(){
   <p class="ais-p">${T('Tanya jawab seputar analisa hidrologi, langsung di dalam aplikasi.')}</p>
   ${daftarBisa()}
   <div class="ais-in" aria-disabled="true"><span>${SVG(IK.kunci,18)}${T('Fitur ini belum aktif')}</span><i>${SVG(IK.kirim,20)}</i></div>
-  <div class="ais-don"><i>${SVG(IK.hati,22)}</i><div><b>${T('Menunggu dukungan donatur')}</b><p>${T('Layanan AI dibayar per pemakaian. Dengan bantuan donatur, fitur ini bisa dibuka gratis untuk semua pengguna.')}</p>
+  <div class="ais-don"><i>${SVG(IK.hati,22)}</i><div><b>${T('Menunggu dukungan donatur')}</b><p>${T('Layanan AI dibayar per pemakaian. Dengan bantuan donatur, fitur ini bisa dibuka untuk semua pengguna.')}</p>
    <button type="button" class="tbs pri" data-ui="about">${T('Hubungi penyusun')}</button></div></div>
  </div>`)}
 
@@ -124,7 +126,7 @@ function layarChat(){const P=window.HidroProyek,cur=P&&P.current&&P.current();
  sheet(`<div class="ais" data-ais="chat">${kepala(PEMANDU?T('Pemandu langkah {n}',{n:esc(PEMANDU.langkah)}):cur?T('Membaca Pekerjaan: {n}',{n:esc(cur.name)}):subJudul())}
   <div id="aisl" class="ais-cl" aria-live="polite">${RIWAYAT.length?gelembung():`<p class="ais-p">${T('Tanya jawab seputar analisa hidrologi, langsung di dalam aplikasi.')}</p>${daftarBisa()}`}</div>
   <p class="ais-nt">${T('Jawaban AI bisa keliru. Periksa kembali sebelum dipakai dalam laporan.')}</p>
-  ${uji()?`<p class="ais-nt ais-priv">${T('Mode uji coba memakai AI gratis. Pertanyaan dapat dipakai Google untuk meningkatkan produknya, jadi jangan menulis data pribadi.')}</p>`:''}
+  ${uji()?`<p class="ais-nt ais-priv">${T('Mode uji coba memakai layanan AI umum. Pertanyaan dapat dipakai Google untuk meningkatkan produknya, jadi jangan menulis data pribadi.')}</p>`:''}
   ${PEMANDU?`<div class="ais-q">${CEPAT.map(q=>`<button type="button" class="ais-qb" data-aisq="${esc(q)}">${T(q)}</button>`).join('')}</div>`:''}
   <form id="aisf" class="tcf"><textarea id="aist" rows="1" maxlength="2000" placeholder="${T('Tulis pertanyaan…')}" aria-label="${T('Tulis pertanyaan…')}"></textarea><button class="tsend" aria-label="${T('Kirim')}">${SVG(IK.kirim,20)}</button></form>
  </div>`);gulir()}
@@ -165,9 +167,9 @@ async function kirim(teks,o){o=o||{};
    clearTimeout(bts);bts=setTimeout(()=>hent.abort(),180000); // aliran sudah mulai: beri waktu jawaban panjang
    RIWAYAT.push(r);masuk=true;await bacaAliran(res,r);
    if(!r.target&&!r.galatAkhir)r.galatAkhir=T('Asisten sedang tidak bisa dihubungi. Coba lagi nanti.');
-   if(r.galatAkhir)r.galatAkhir=T(r.galatAkhir);
+   if(r.galatAkhir)r.galatAkhir=T(pesanServer(r.galatAkhir));
   }else{const d=await res.json().catch(()=>({}));
-   if(!res.ok||!d.jawaban)throw new Error(d.galat?T(d.galat):T('Asisten sedang tidak bisa dihubungi. Coba lagi nanti.'));
+   if(!res.ok||!d.jawaban)throw new Error(d.galat?T(pesanServer(d.galat)):T('Asisten sedang tidak bisa dihubungi. Coba lagi nanti.'));
    RIWAYAT.push(r);masuk=true;r.target=d.jawaban;r.modelAkhir=d.model||'AI'}
   if(umum&&r.target&&!r.galatAkhir&&!/cadangan|tersimpan/.test(r.modelAkhir||''))cacheTulis(teks,r.target,r.modelAkhir);
   r.modelAkhir=(r.modelAkhir||'AI').replace(/ · tersimpan$/,' · '+T('tersimpan'))+waktu()}

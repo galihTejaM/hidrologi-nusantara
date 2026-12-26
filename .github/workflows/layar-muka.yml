@@ -1,0 +1,53 @@
+name: Uji layar halaman muka
+
+# Halaman muka (muka.js, langit.js) dan latar layar masuk di ukuran iPhone, iPad, HP Android, laptop, 2K, 4K.
+# Chromium dan WebKit (pendekatan Safari). Emulasi ukuran layar, bukan perangkat asli. Tangkapan layar diunggah sebagai artefak.
+on:
+  pull_request:
+    paths:
+      - "www/js/muka.js"
+      - "www/js/langit.js"
+      - "www/js/i18n-muka.js"
+      - "www/css/muka.css"
+      - "www/css/muka-isi.css"
+      - "www/index.html"
+      - "tools/uji/uji_muka_layar.js"
+      - ".github/workflows/layar-muka.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: layar-muka-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  layar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Pasang Playwright Chromium dan WebKit (di luar proyek)
+        run: |
+          npm install --prefix /tmp/pw --no-save --no-audit --no-fund playwright@1.63.0
+          /tmp/pw/node_modules/.bin/playwright install --with-deps chromium webkit
+
+      - name: Uji halaman muka di banyak ukuran layar
+        env:
+          NODE_PATH: /tmp/pw/node_modules
+          UJI_TMP: ${{ runner.temp }}/hasil
+        run: node tools/uji/uji_muka_layar.js
+
+      - name: Simpan tangkapan layar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: layar-muka
+          path: ${{ runner.temp }}/hasil/muka-layar
+          retention-days: 14

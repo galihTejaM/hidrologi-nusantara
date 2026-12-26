@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-25h',items:[
+ baru:[{id:'2026-12-26a',items:[
+   {i:'eye',t:'Halaman muka baru',p:'Sebelum masuk, website dan aplikasi menampilkan halaman muka dengan langit 24 jam yang bergerak. Latar layar masuk ikut memakai langit yang sama.'}]},
+  {id:'2026-12-25h',items:[
    {i:'map',t:'Alur sungai terbaru di 2D keruntuhan bendungan',p:'Bila sungai sudah berpindah, letaknya bisa dibaca dari citra satelit terbaru atau garis Anda sendiri (kartu 10.4).'}]},
   {id:'2026-12-25g',items:[
    {i:'save',t:'Peta banjir tersimpan di perangkat',p:'Peta, elevasi, dan hitungan banjir terakhir langsung tampil tanpa diunduh lagi (kartu 10.4 dan 10.5).'}]},
@@ -130,7 +132,7 @@ window.HidroFitur={
   {i:'map',t:'Nama sub-DAS mengikuti data impor',p:'Nama dari berkas KML/KMZ (misalnya W1010) tetap dipakai saat DAS dibagi otomatis dari DEM.'}]},
   {id:'2026-12-23g',items:[
   {i:'map',t:'Peta cetak lebih rapi',p:'Legenda dua kolom, titik GPM bernomor, dan nama yang tidak saling menimpa di tab 10.'},
-  {i:'eye',t:'Peta dasar gratis',p:'Pilih satelit dengan relief, relief, peta jalan, atau polos; bagian di luar DAS bisa abu-abu atau putih.'}]},
+  {i:'eye',t:'Pilihan peta dasar',p:'Pilih satelit dengan relief, relief, peta jalan, atau polos; bagian di luar DAS bisa abu-abu atau putih.'}]},
   {id:'2026-12-23f',items:[
   {i:'rain',t:'Tab 4 dan 5 lebih ringkas',p:'Hujan rencana kini 7 kartu dan hidrograf 5 kartu; hasil hitungan tidak berubah.'},
   {i:'chart',t:'Kartu pembanding dikumpulkan',p:'Kartu pembanding ada di tab 6, keruntuhan bendungan di tab 8, dan isian HEC-HMS di tab 11.'}]},
