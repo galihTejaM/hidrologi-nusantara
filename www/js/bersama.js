@@ -43,6 +43,12 @@ const BATAS=20e3;
 function batas(pr,ms_){return new Promise((ok,no)=>{const h=setTimeout(()=>{const e=new Error(T('Koneksi lambat atau terputus. Periksa internet, lalu coba lagi.'));e.code='waktu';no(e)},ms_||BATAS);pr.then(v=>{clearTimeout(h);ok(v)},e=>{clearTimeout(h);no(e)})})}
 const pesanGagal=e=>e&&e.code==='permission-denied'?T('Ditolak server. Bila pekerjaan ini belum masuk cloud, minta izin + Pekerjaan baru ke admin dulu.'):((e&&(e.message||e.code))||'?');
 const ava=(n,cls)=>`<span class="tav${cls?' '+cls:''}">${esc(String(n||'?').trim()[0]||'?').toUpperCase()}</span>`;
+// foto profil kecil dari profilPublik/{uid} (sekali baca per orang per sesi); inisial tampil dulu dan tetap dipakai bila tidak ada foto
+const FOTO={},fotoSah=f=>typeof f==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(f);
+const avaU=(uid,n)=>fotoSah(FOTO[uid])?`<img class="tav" src="${FOTO[uid]}" alt="">`:`<span class="tav" data-fuid="${esc(uid||'')}">${esc(String(n||'?').trim()[0]||'?').toUpperCase()}</span>`;
+async function isiFoto(){const els=[...document.querySelectorAll('#sheet [data-fuid]')],ids=[...new Set(els.map(e=>e.dataset.fuid).filter(x=>x&&!(x in FOTO)))];
+ await Promise.all(ids.map(async x=>{FOTO[x]='';try{const d=await getDoc(doc(db(),'profilPublik',x));FOTO[x]=d.exists()&&d.data().foto||''}catch(_){}}));
+ document.querySelectorAll('#sheet [data-fuid]').forEach(e=>{const f=FOTO[e.dataset.fuid];if(fotoSah(f)){const i=document.createElement('img');i.className='tav';i.alt='';i.src=f;e.replaceWith(i)}})}
 const pegangLokal=()=>{const t=tims[aktif],u=me();return !!(t&&u&&t.kunci&&t.kunci.uid===u.uid&&Date.now()-kunciAt<SEWA)};
 function kunciLain(t){const u=me();if(!t||!t.kunci||!u||t.kunci.uid===u.uid)return null;const at=ms(t.kunci.at);return at&&Date.now()-at<SEWA?t.kunci:null}
 
@@ -207,15 +213,15 @@ function anggotaSheet(id){const t=tims[id];if(!t)return;const u=me(),own=pemilik
  const minta=Object.entries(t.minta||{});
  sheet(`<h3 class="mhd">${T('Pekerjaan bersama')}</h3>
  <div class="tsec"><p class="tsh">${T('Anggota ({n} dari {m})',{n:(t.anggota||[]).length,m:MAKS})}</p>
-  ${(t.anggota||[]).map(x=>`<div class="trow">${ava((t.nama||{})[x])}<span class="ttx"><b>${esc((t.nama||{})[x]||'?')}${x===u.uid?' ('+T('Anda')+')':''}</b><small>${x===t.pemilik?T('Pemilik'):T('Anggota')}${t.kunci&&t.kunci.uid===x&&Date.now()-ms(t.kunci.at)<SEWA?' · '+T('sedang mengedit'):''}</small></span>${own&&x!==u.uid?`<button type="button" class="tbs" data-ta="kick" data-u="${esc(x)}">${T('Keluarkan')}</button>`:''}</div>`).join('')}</div>
- ${own&&minta.length?`<div class="tsec tmin"><p class="tsh">${T('Minta bergabung')}</p>${minta.map(([x,m])=>`<div class="trow">${ava(m.nama)}<span class="ttx"><b>${esc(m.nama)}</b><small>${esc(m.email||'')}</small></span><button type="button" class="tbs" data-ta="tolak" data-u="${esc(x)}">${T('Tolak')}</button><button type="button" class="tbs pri" data-ta="terima" data-u="${esc(x)}">${T('Terima')}</button></div>`).join('')}</div>`:''}
+  ${(t.anggota||[]).map(x=>`<div class="trow">${avaU(x,(t.nama||{})[x])}<span class="ttx"><b>${esc((t.nama||{})[x]||'?')}${x===u.uid?' ('+T('Anda')+')':''}</b><small>${x===t.pemilik?T('Pemilik'):T('Anggota')}${t.kunci&&t.kunci.uid===x&&Date.now()-ms(t.kunci.at)<SEWA?' · '+T('sedang mengedit'):''}</small></span>${own&&x!==u.uid?`<button type="button" class="tbs" data-ta="kick" data-u="${esc(x)}">${T('Keluarkan')}</button>`:''}</div>`).join('')}</div>
+ ${own&&minta.length?`<div class="tsec tmin"><p class="tsh">${T('Minta bergabung')}</p>${minta.map(([x,m])=>`<div class="trow">${avaU(x,m.nama)}<span class="ttx"><b>${esc(m.nama)}</b><small>${esc(m.email||'')}</small></span><button type="button" class="tbs" data-ta="tolak" data-u="${esc(x)}">${T('Tolak')}</button><button type="button" class="tbs pri" data-ta="terima" data-u="${esc(x)}">${T('Terima')}</button></div>`).join('')}</div>`:''}
  ${own?kirimHtml(id):''}
  ${own?`<div class="tsec"><p class="tsh">${T('Kode undangan')}</p>${kodeOk?`<div class="tkode">${kodeTampil(k.id)}</div><p class="tsm">${T('Berlaku sampai {t}. Orang yang memakai kode ini tetap harus Anda setujui.',{t:fmtJ(k.sampai)})}</p>`:`<p class="tsm">${T('Belum ada kode yang berlaku.')}</p>`}
   <div class="tbtns">${kodeOk?`<button type="button" class="tbs" data-ta="salin">${SVG(IC.copy,18)}${T('Salin kode')}</button><button type="button" class="tbs pri" data-ta="bagi">${SVG(IC.share,18)}${T('Bagikan kode')}</button>`:''}<button type="button" class="tbs" data-ta="kode">${kodeOk?T('Ganti kode'):T('Buat kode')}</button></div>
   ${(t.anggota||[]).length<MAKS?`<button type="button" class="tbs pri wide" data-ta="kirimke">${SVG(IC.send,18)}${T('Kirim ke…')}</button><p class="tsm">${T('Cari nama pengguna aplikasi dan kirim undangan langsung, tanpa menyalin kode.')}</p>`:''}</div><div class="tsec"><button type="button" class="tbs dng wide" data-ta="tutupsesi">${SVG(IC.out,18)}${T('Tutup sesi grup')}</button><p class="tsm">${T('Pilih ini bila sudah tidak ada yang didiskusikan.')}</p></div>`
   :`<div class="tsec"><button type="button" class="tbs dng" data-ta="keluar">${SVG(IC.out,18)}${T('Keluar dari grup')}</button></div>`}
  <p class="tsm">${T('Hanya satu orang yang bisa mengedit pada satu waktu. Anggota lain melihat hasil terbaru dan bisa berdiskusi.')}</p>`);
- const s=document.getElementById('sheet');if(s)s.dataset.tim=id}
+ const s=document.getElementById('sheet');if(s)s.dataset.tim=id;isiFoto()}
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('#sheet [data-ta]');if(!b)return;const id=document.getElementById('sheet').dataset.tim,a=b.dataset.ta,x=b.dataset.u;b.disabled=true;
  try{if(a==='terima'){await setujui(id,x);toast(T('Anggota ditambahkan.'))}
   else if(a==='tolak')await tolak(id,x);
@@ -248,7 +254,7 @@ function ajakSheet(id){const u=me();
  ${u?`<button type="button" class="tbs pri wide" data-ta="jadikan">${SVG(IC.tim,18)}${T('Jadikan pekerjaan bersama')}</button><div id="tajm" class="tsm" role="status"></div>`:`<p class="tsm">${T('Masuk ke akun dulu untuk bekerja bersama.')}</p>`}`);
  const s=document.getElementById('sheet');if(s)s.dataset.tim=id}
 function gabungSheet(){sheet(`<h3 class="mhd">${T('Gabung pekerjaan')}</h3>${masukHtml()}<div id="tjm" class="tsm" role="status"></div><div class="tsec"><label class="tlab">${T('Kode undangan dari pemilik pekerjaan')}<input id="tkd" class="tin" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH"></label>
- <div id="tgm" class="tsm" role="status"></div><button type="button" class="tbs pri wide" data-tg="kirim">${T('Kirim permintaan')}</button></div>`);setTimeout(()=>{const i=document.getElementById('tkd');if(i)i.focus()},250)}
+ <div id="tgm" class="tsm" role="status"></div><button type="button" class="tbs pri wide" data-tg="kirim">${T('Kirim permintaan')}</button></div>`);isiFoto();setTimeout(()=>{const i=document.getElementById('tkd');if(i)i.focus()},250)}
 document.addEventListener('input',e=>{if(e.target.id!=='tkd')return;const v=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);e.target.value=v.length>4?v.slice(0,4)+'-'+v.slice(4):v});
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-tg]');if(!b)return;const m=document.getElementById('tgm');b.disabled=true;m.className='tsm';m.textContent=T('Memeriksa…');
  try{const v=await gabung(document.getElementById('tkd').value);m.className='tsm ok';m.textContent=T('Permintaan terkirim ke {n} untuk pekerjaan "{j}". Pekerjaan muncul di beranda setelah disetujui.',{n:v.pemilikNama,j:v.judul})}
@@ -275,15 +281,15 @@ function kirimSheet(id){const t=tims[id];if(!t||!pemilikSaya(t))return;pilih={};
 async function muatTerkirim(id){try{const q=await getDocs(query(collection(db(),'ajakan'),where('pemilik','==',me().uid)));terkirim={};
   q.forEach(d=>{const x=d.data();if(x.tim===id&&ms(x.sampai)>Date.now())terkirim[x.untuk]=Object.assign({aid:d.id},x)})}catch(_){}
  const el=document.getElementById('tkmn'),r=Object.values(terkirim);if(!el)return;
- el.innerHTML=r.length?`<div class="tsec"><p class="tsh">${T('Menunggu jawaban')}</p>${r.map(x=>`<div class="trow">${ava(x.nama)}<span class="ttx"><b>${esc(x.nama||'?')}</b><small>${T('Diundang {t}',{t:x.at?fmtJ(x.at):''})}</small></span><button type="button" class="tbs" data-tk="batal" data-a="${esc(x.aid)}">${T('Batalkan')}</button></div>`).join('')}</div>`:'';
- const q=document.getElementById('tcari');if(q&&q.value.trim().length>=2)cari(q.value)}
+ el.innerHTML=r.length?`<div class="tsec"><p class="tsh">${T('Menunggu jawaban')}</p>${r.map(x=>`<div class="trow">${avaU(x.untuk,x.nama)}<span class="ttx"><b>${esc(x.nama||'?')}</b><small>${T('Diundang {t}',{t:x.at?fmtJ(x.at):''})}</small></span><button type="button" class="tbs" data-tk="batal" data-a="${esc(x.aid)}">${T('Batalkan')}</button></div>`).join('')}</div>`:'';
+ isiFoto();const q=document.getElementById('tcari');if(q&&q.value.trim().length>=2)cari(q.value)}
 function statusOrang(t,uid){if((t.anggota||[]).includes(uid))return T('Sudah anggota');if((t.minta||{})[uid])return T('Sudah minta bergabung');if(terkirim[uid])return T('Sudah diundang');return ''}
 async function cari(q){const id=document.getElementById('sheet').dataset.tim,t=tims[id],el=document.getElementById('tcarih'),u=me();if(!el||!t)return;q=String(q||'').trim().slice(0,40);
  if(q.length<2){el.innerHTML='';return}el.innerHTML=`<p class="tsm">${T('Mencari…')}</p>`;
  // nama profil dicari dari awalnya; Firestore membedakan huruf besar/kecil, jadi beberapa bentuk dicoba sekaligus
  const kap=v=>v.replace(/(^|\s)(\S)/g,(m,a,c)=>a+c.toUpperCase());
  const bentuk=[...new Set([q,kap(q.toLowerCase()),q[0].toUpperCase()+q.slice(1),q.toLowerCase(),q.toUpperCase()])],hasil={};let galat=0;
- await Promise.all(bentuk.map(v=>batas(getDocs(query(collection(db(),'profilPublik'),where('nama','>=',v),where('nama','<=',v+'\uf8ff'),limit(8)))).then(r=>r.forEach(d=>{hasil[d.id]=d.data()})).catch(()=>{galat++})));
+ await Promise.all(bentuk.map(v=>batas(getDocs(query(collection(db(),'profilPublik'),where('nama','>=',v),where('nama','<=',v+'\uf8ff'),limit(8)))).then(r=>r.forEach(d=>{hasil[d.id]=d.data();FOTO[d.id]=d.data().foto||''})).catch(()=>{galat++})));
  const sekarang=document.getElementById('tcari');if(!sekarang||sekarang.value.trim().slice(0,40)!==q)return;
  const rows=Object.entries(hasil).filter(([x])=>x!==u.uid).sort((a,b)=>String(a[1].nama).localeCompare(String(b[1].nama)));
  if(!rows.length){el.innerHTML=`<p class="tsm${galat===bentuk.length?' er':''}">${galat===bentuk.length?T('Pencarian gagal. Periksa internet, lalu coba lagi.'):T('Tidak ada nama profil yang diawali "{q}".',{q:esc(q)})}</p>`;return}
@@ -327,9 +333,9 @@ function dengarAjakan(u){if(unAjak&&unAjakUid===u.uid)return;if(unAjak)unAjak();
   const baru=masukBerlaku().filter(([aid])=>!lihat.includes(aid));
   if(baru.length){const x=baru[0][1];toast(baru.length>1?T('{n} undangan kerja bersama baru. Buka Gabung pekerjaan di beranda.',{n:baru.length}):T('{n} mengajak Anda ke pekerjaan "{j}". Buka Gabung pekerjaan di beranda.',{n:x.pemilikNama,j:x.judul}));
    try{localStorage.setItem(LIHAT(),JSON.stringify(lihat.concat(baru.map(([aid])=>aid)).slice(-50)))}catch(_){}}
-  lencanaGabung();const el=document.getElementById('tmasuk');if(el)el.outerHTML=masukHtml()},()=>{})}
+  lencanaGabung();const el=document.getElementById('tmasuk');if(el){el.outerHTML=masukHtml();isiFoto()}},()=>{})}
 function masukHtml(){const r=masukBerlaku();if(!r.length)return '<div id="tmasuk" hidden></div>';
- return `<div id="tmasuk" class="tsec tmin"><p class="tsh">${T('Undangan untuk Anda')}</p>${r.map(([aid,x])=>`<div class="trow tajr" data-arow="${esc(aid)}">${ava(x.pemilikNama)}<span class="ttx"><b>${esc(x.judul)}</b><small>${T('Dari {n} · berlaku sampai {t}',{n:esc(x.pemilikNama),t:fmtJ(x.sampai)})}</small></span><span class="tajb"><button type="button" class="tbs" data-tj="tolak" data-a="${esc(aid)}">${T('Tolak')}</button><button type="button" class="tbs pri" data-tj="terima" data-a="${esc(aid)}">${T('Terima')}</button></span></div>`).join('')}</div>`}
+ return `<div id="tmasuk" class="tsec tmin"><p class="tsh">${T('Undangan untuk Anda')}</p>${r.map(([aid,x])=>`<div class="trow tajr" data-arow="${esc(aid)}">${avaU(x.pemilik,x.pemilikNama)}<span class="ttx"><b>${esc(x.judul)}</b><small>${T('Dari {n} · berlaku sampai {t}',{n:esc(x.pemilikNama),t:fmtJ(x.sampai)})}</small></span><span class="tajb"><button type="button" class="tbs" data-tj="tolak" data-a="${esc(aid)}">${T('Tolak')}</button><button type="button" class="tbs pri" data-tj="terima" data-a="${esc(aid)}">${T('Terima')}</button></span></div>`).join('')}</div>`}
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-tj]');if(!b)return;const aid=b.dataset.a,x=masuk[aid],m=document.getElementById('tjm');if(!x)return;
  b.closest('.trow').querySelectorAll('button').forEach(z=>z.disabled=true);const hapusAj=()=>deleteDoc(doc(db(),'ajakan',aid)).catch(()=>{});
  if(b.dataset.tj==='tolak'){await hapusAj();return}

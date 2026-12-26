@@ -28,6 +28,10 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  const ajak=async pg=>{await pg.click('[data-ui="menu"]');await sleep(400);await pg.click('[data-tbm="ajak"]');await sleep(700)};
 
  const B=await orang('Budi Santoso','budi@uji.id'),Cc=await orang('Citra Dewi','citra@uji.id'),A=await orang('Ani Hidro','ani@uji.id');
+ // Budi punya foto profil (JPEG kecil), Ani dan Citra tidak: foto tampil, inisial jadi cadangan
+ const JPG='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=';
+ const uidB=await B.evaluate(()=>HidroCloud.user().uid);
+ await fetch(`http://127.0.0.1:8080/v1/projects/demo-hidro/databases/(default)/documents/profilPublik/${uidB}?updateMask.fieldPaths=foto`,{method:'PATCH',headers:{Authorization:'Bearer owner','Content-Type':'application/json'},body:JSON.stringify({fields:{foto:{stringValue:JPG}}})});
 
  console.log('1. Koneksi putus: tombol tidak diam di "Menyiapkan…"');
  await baru(A,'DAS Putus');await ajak(A);await A.ctx.setOffline(true);await A.click('[data-ta="jadikan"]');
@@ -77,6 +81,9 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  await A.waitForFunction(()=>document.getElementById('tkmn').textContent.includes('Menunggu jawaban'),null,{timeout:10000}).catch(()=>{});
  cek('daftar Menunggu jawaban berisi 2 orang',await A.evaluate(()=>document.querySelectorAll('#tkmn .trow').length===2));
  await A.waitForFunction(()=>document.getElementById('tcarih').textContent.includes('Sudah diundang'),null,{timeout:10000}).catch(()=>{});
+ cek('foto Budi tampil di hasil cari',await A.evaluate(()=>!!document.querySelector('#tcarih img.tav')));
+ await A.waitForFunction(()=>document.querySelector('#tkmn img.tav'),null,{timeout:10000}).catch(()=>{});
+ cek('Menunggu jawaban: foto Budi, inisial Citra',await A.evaluate(()=>document.querySelectorAll('#tkmn img.tav').length===1&&document.querySelectorAll('#tkmn span.tav').length===1));
  cek('Budi ditandai Sudah diundang',(await A.textContent('#tcarih')).includes('Sudah diundang'));await shot(A,'5_terkirim_hp');
 
  console.log('5. Penerima: undangan di beranda, Terima dan Tolak');
@@ -90,7 +97,10 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  await Cc.waitForFunction(()=>!document.querySelector('#tmasuk .trow'),null,{timeout:10000}).catch(()=>{});cek('Tolak menghapus undangan Citra',!await Cc.$('#tmasuk .trow'));
  await A.click('[data-tk="kembali"]');await sleep(800);
  await A.waitForSelector('[data-ta="terima"]',{timeout:15000}).catch(()=>{});cek('Ani melihat permintaan Budi (tetap disetujui satu per satu)',(await A.textContent('#sheet')).includes('Budi Santoso')&&!!await A.$('[data-ta="terima"]'));
- await A.click('[data-ta="terima"]');await sleep(1500);cek('Budi jadi anggota',await A.evaluate(()=>document.querySelectorAll('#sheet .tsec')[0].querySelectorAll('.trow').length===2));
+ await A.click('[data-ta="terima"]');await sleep(1500);
+ await A.waitForFunction(()=>document.querySelector('#sheet .tsec img.tav'),null,{timeout:10000}).catch(()=>{});
+ cek('daftar anggota: foto Budi tampil',await A.evaluate(()=>!!document.querySelector('#sheet .tsec img.tav')));
+ cek('Budi jadi anggota',await A.evaluate(()=>document.querySelectorAll('#sheet .tsec')[0].querySelectorAll('.trow').length===2));
 
  console.log('6. Grup dari pekerjaan bersama lain, tampilan laptop');
  await A.evaluate(()=>HidroUI.closeSheet());
