@@ -35,7 +35,8 @@ const LAYAR=[
    const ver=JSON.stringify({build:7,version:'0.2.7',url:'https://github.com/x/rilis/releases/download/v/hidrologi-nusantara-ver0.2.7.apk'});
    await c.route('**/version.json*',r=>r.fulfill({contentType:'application/json',body:ver}));
    await c.route('https://aplikasi-hidrologi.web.app/**',r=>r.fulfill({contentType:'application/json',body:ver}));
-   await c.addInitScript(([l,apk])=>{localStorage.setItem('hidro-bahasa',l);localStorage.setItem('hidro-kenal','1');localStorage.setItem('hidro-kenal-baru','9999');localStorage.setItem('hidro-muka-uji','1');
+   await c.addInitScript(([l,apk])=>{// bahasa awal hanya sekali per tab: muat ulang karena ganti bahasa tidak boleh menimpa pilihan pengguna
+    if(!sessionStorage.getItem('uji-bahasa-awal')){localStorage.setItem('hidro-bahasa',l);sessionStorage.setItem('uji-bahasa-awal','1')}localStorage.setItem('hidro-kenal','1');localStorage.setItem('hidro-kenal-baru','9999');localStorage.setItem('hidro-muka-uji','1');
     if(apk)window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>'android',Plugins:{}}},[o.lang||'id',!!o.apk]);
    const pg=await c.newPage();const err=[];pg.on('pageerror',e=>err.push(e.message));
    await pg.goto(U);await pg.waitForFunction(()=>{const m=document.getElementById('muka');return m&&!m.hidden&&m.dataset.siap&&!document.documentElement.classList.contains('booting')},null,{timeout:45000}).catch(()=>{});
