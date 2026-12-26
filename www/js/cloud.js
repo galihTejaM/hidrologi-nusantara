@@ -51,9 +51,10 @@ async function push(id){const p=await P.get(id);if(!p||!user||(p.owner&&p.owner!
 // sinkron pekerjaan lain; dikirim ulang begitu admin memberi masa pakai.
 const tahan=new Set(),TAHAN=()=>T('{n} pekerjaan baru hanya tersimpan di HP ini. Minta izin admin agar masuk ke cloud.',{n:tahan.size});
 document.addEventListener('hidro-izin',()=>{if(tahan.size&&window.HidroIzin&&!HidroIzin.terkunci())[...tahan].forEach(queuePush)});
-async function pushKe(p,docPath,chPath,extra){const old=await getDoc(doc(db,docPath));
- try{return await tulisKe(p,docPath,chPath,extra,old)}catch(e){if(e&&!old.exists())e.baru=true;throw e}}
-async function tulisKe(p,docPath,chPath,extra,old){const id=p.id;
+// opsi.maju(selesai, total): dipanggil setelah setiap kiriman (untuk persen kemajuan; boleh async)
+async function pushKe(p,docPath,chPath,extra,opsi){const old=await getDoc(doc(db,docPath));
+ try{return await tulisKe(p,docPath,chPath,extra,old,opsi)}catch(e){if(e&&!old.exists())e.baru=true;throw e}}
+async function tulisKe(p,docPath,chPath,extra,old,opsi){const id=p.id,maju=opsi&&opsi.maju;
  const ref=doc(db,docPath),oldF=old.exists()?(old.data().fileSig||{}):{};
  const sig={},batch=[];let besar=0;
  for(const k of (p.order||[])){const r=await P.fileGet(id+'|'+k);if(!r)continue;
@@ -64,12 +65,14 @@ async function tulisKe(p,docPath,chPath,extra,old){const id=p.id;
    const d=await b64(f.blob),n=Math.max(1,Math.ceil(d.length/CHUNK));meta.push({name:f.name,type:f.type,last:f.last||0,n});for(let i=0;i<n;i++)parts.push(d.slice(i*CHUNK,(i+1)*CHUNK))}
   parts.forEach((d,i)=>batch.push([doc(db,chPath,k+'_'+i),{k,i,d}]));
   batch.push([doc(db,chPath,k+'_meta'),{k,meta,parts:parts.length}])}
- for(let i=0;i<batch.length;i+=8){const b=writeBatch(db);batch.slice(i,i+8).forEach(([r,v])=>b.set(r,v));await b.commit()}
+ const total=Math.ceil(batch.length/8)+1;if(maju)await maju(0,total);
+ for(let i=0;i<batch.length;i+=8){const b=writeBatch(db);batch.slice(i,i+8).forEach(([r,v])=>b.set(r,v));await b.commit();if(maju)await maju(i/8+1,total)}
  if(besar)setTimeout(()=>say(T('{n} berkas besar disimpan di perangkat ini saja (tidak ikut ke cloud).',{n:besar})),1500);
  // isian cloud sudah diubah perangkat lain sejak dasar → gabung per isian, jangan timpa seluruhnya
  const od=old.exists()?old.data():null,pribadi=!p.tim&&docPath.startsWith('users/');let kirim=p.fields||{},gab=false;
  if(pribadi&&p.dasar&&od){const rf=parseF(od.fields);if(!samaF(rf,p.dasar)){kirim=Object.assign({},rf,ubahan(p.fields,p.dasar));gab=!samaF(kirim,p.fields)}}
  await setDoc(ref,{meta:p.meta||{},name:p.name,desc:p.desc||'',created:p.created||'',updated:p.updated||'',tab:p.tab||0,order:p.order||[],files:p.files||{},fields:JSON.stringify(kirim),fileSig:sig,ver:SAYA,at:serverTimestamp(),...(extra||{})});
+ if(maju)await maju(total,total);
  if(!pribadi)return;
  // isian yang diubah di perangkat ini selama pengiriman tetap dipertahankan
  const q=await P.get(id);if(!q)return;const uq=ubahan(q.fields,p.fields);q.dasar=kirim;if(gab)q.fields=Object.assign({},kirim,uq);await P.put(q);
@@ -435,6 +438,8 @@ async function hapusAkun(sandi,m){m=m||(()=>{});const u=user;if(!u)throw new Err
  try{
  m(T('Menghapus grup kerja…'));
  try{const s=await getDocs(query(collection(db,'tim'),where('anggota','array-contains',uid)));for(const d of s.docs)if(window.HidroBersama&&HidroBersama.hapus)await HidroBersama.hapus(d.id)}catch(e){console.warn('tim',e)}
+ // undangan di aplikasi (Kirim ke…) yang dikirim akun ini dan yang ditujukan kepadanya
+ try{if(window.HidroBersama&&HidroBersama.hapusAjakan)await HidroBersama.hapusAjakan();await hapusSemua(await refsDari(query(collection(db,'ajakan'),where('untuk','==',uid))))}catch(e){console.warn('ajakan',e)}
  m(T('Menghapus publikasi…'));
  try{const s=await getDocs(query(collection(db,'publik'),where('uid','==',uid)));for(const d of s.docs){for(const sub of ['komentar','reaksi','detail'])await hapusSemua(await refsDari(collection(db,'publik',d.id,sub)));await deleteDoc(d.ref)}}catch(e){console.warn('publik',e)}
  m(T('Menghapus chat…'));
