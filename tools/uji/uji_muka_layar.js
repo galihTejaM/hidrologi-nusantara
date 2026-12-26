@@ -35,9 +35,9 @@ const LAYAR=[
    const ver=JSON.stringify({build:7,version:'0.2.7',url:'https://github.com/x/rilis/releases/download/v/hidrologi-nusantara-ver0.2.7.apk'});
    await c.route('**/version.json*',r=>r.fulfill({contentType:'application/json',body:ver}));
    await c.route('https://aplikasi-hidrologi.web.app/**',r=>r.fulfill({contentType:'application/json',body:ver}));
-   await c.addInitScript(([l,apk])=>{// bahasa awal hanya sekali per tab: muat ulang karena ganti bahasa tidak boleh menimpa pilihan pengguna
-    if(!sessionStorage.getItem('uji-bahasa-awal')){localStorage.setItem('hidro-bahasa',l);sessionStorage.setItem('uji-bahasa-awal','1')}localStorage.setItem('hidro-kenal','1');localStorage.setItem('hidro-kenal-baru','9999');localStorage.setItem('hidro-muka-uji','1');
-    if(apk)window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>'android',Plugins:{}}},[o.lang||'id',!!o.apk]);
+   await c.addInitScript(([l,apk,baru])=>{// bahasa awal hanya sekali per tab: muat ulang karena ganti bahasa tidak boleh menimpa pilihan pengguna
+    if(!sessionStorage.getItem('uji-bahasa-awal')){localStorage.setItem('hidro-bahasa',l);sessionStorage.setItem('uji-bahasa-awal','1')}if(!baru){localStorage.setItem('hidro-kenal','1');localStorage.setItem('hidro-kenal-baru','9999')}localStorage.setItem('hidro-muka-uji','1');
+    if(apk)window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>'android',Plugins:{}}},[o.lang||'id',!!o.apk,!!o.baru]);
    const pg=await c.newPage();const err=[];pg.on('pageerror',e=>err.push(e.message));
    await pg.goto(U);await pg.waitForFunction(()=>{const m=document.getElementById('muka');return m&&!m.hidden&&m.dataset.siap&&!document.documentElement.classList.contains('booting')},null,{timeout:45000}).catch(()=>{});
    await sleep(o.diam?400:2200);return{c,pg,err}};
@@ -95,6 +95,11 @@ const LAYAR=[
    const a=await pg.evaluate(()=>{const r=document.getElementById('muka').shadowRoot;return{unduh:!!r.querySelector('#mkApk'),teks:/Anda sedang memakai aplikasi Android/.test(r.textContent),web:!!r.querySelector('[data-gweb]')}});
    cek(`${nm} APK 412×915: tanpa tombol Unduh APK, ada keterangan aplikasi Android dan tombol versi website`,u&&!u.apk&&!a.unduh&&a.teks&&a.web&&u.geser<=1,{u,a});
    await pg.screenshot({path:path.join(OUT,`${nm}-apk-atas.png`)});cek(`${nm} APK: tanpa galat`,!err.length,err);await c.close()}
+  // pengunjung baru (belum pernah membuka, tanpa sesi): yang pertama tampil adalah halaman muka, bukan slide pengenalan
+  {const {c,pg,err}=await buka({w:390,h:844,dpr:3,sentuh:1,baru:1});await sleep(1500);
+   const p=await pg.evaluate(()=>{const m=document.getElementById('muka'),b=document.getElementById('boot');return{muka:!!m&&!m.hidden&&getComputedStyle(m).visibility==='visible',kenal:!!document.getElementById('kenal'),boot:!!b&&!b.classList.contains('off')}});
+   cek(`${nm} pengunjung baru: halaman muka tampil pertama, tanpa slide pengenalan di atasnya`,p.muka&&!p.kenal,p);
+   cek(`${nm} pengunjung baru: tanpa galat`,!err.length,err);await c.close()}
   {const {c,pg,err}=await buka({w:360,h:800,dpr:3,sentuh:1});
    const k=await pg.evaluate(()=>{const r=document.getElementById('muka').shadowRoot,b=r.querySelector('[data-bhs]'),m=r.querySelector('.bhsmenu'),nav=r.querySelector('.nav');b.click();
     const bb=b.getBoundingClientRect(),mb=m.getBoundingClientRect();return{ada:!!b,buka:!m.hidden,pilihan:m.querySelectorAll('[data-lang]').length,muat:nav.scrollWidth<=nav.clientWidth+1&&bb.right<=innerWidth,menu:mb.left>=0&&mb.right<=innerWidth+1}});
