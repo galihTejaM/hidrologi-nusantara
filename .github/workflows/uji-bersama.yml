@@ -1,0 +1,71 @@
+name: Uji kerja bersama (emulator)
+
+# Uji aturan Firestore dan alur Kerjakan bersama (kode undangan, Kirim ke…, undangan masuk) di Firebase Emulator.
+# Hanya jalan bila berkas kerja bersama atau aturan Firestore berubah. Tangkapan layar HP dan laptop disimpan sebagai artefak 3 hari.
+on:
+  pull_request:
+    paths:
+      - "www/js/bersama.js"
+      - "www/js/cloud.js"
+      - "www/css/bersama.css"
+      - "www/js/i18n-bersama.js"
+      - "firestore.rules"
+      - "tools/uji/uji_aturan_*.js"
+      - "tools/uji/uji_undangan.js"
+      - ".github/workflows/uji-bersama.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uji-bersama-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Pasang alat uji (di luar proyek, tanpa mengubah package.json)
+        run: |
+          npm install --prefix /tmp/pw --no-save --no-audit --no-fund playwright@1.63.0 firebase-tools@14 @firebase/rules-unit-testing firebase
+          /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
+
+      - name: Nyalakan emulator dan server www
+        run: |
+          nohup /tmp/pw/node_modules/.bin/firebase emulators:start --only firestore,auth --project demo-hidro > /tmp/emulator.log 2>&1 &
+          nohup python3 -m http.server 8790 -d www > /tmp/server.log 2>&1 &
+          for i in $(seq 1 60); do curl -s http://127.0.0.1:8080 >/dev/null && curl -s http://127.0.0.1:9099 >/dev/null && break; sleep 2; done
+
+      - name: Uji aturan Firestore
+        env:
+          NODE_PATH: /tmp/pw/node_modules
+        run: |
+          node tools/uji/uji_aturan_bersama.js
+          node tools/uji/uji_aturan_ajakan.js
+
+      - name: Uji undangan di aplikasi (HP 360 px dan laptop)
+        env:
+          NODE_PATH: /tmp/pw/node_modules
+          UJI_TMP: /tmp/hasil
+        run: node tools/uji/uji_undangan.js
+
+      - name: Simpan tangkapan layar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tangkapan-undangan
+          path: /tmp/hasil/pt/undangan_*.png
+          retention-days: 3
