@@ -99,6 +99,7 @@ function calc(){{const el=document.getElementById('arfbox');if(el&&(/^(tp29|pusa
  // Snyder UH (D = 1 jam)
  const Nn=v('N')||0.3,shS=$('#iSH')&&$('#iSH').checked?'hms':$('#iSS').value,shN=$('#iNH')&&$('#iNH').checked?'hms':$('#iSN').value,X=v('X')||2.5,Fx=v('F')||1,tp=snyTp({tpN,F:Fx,Ct:v('Ct'),L,Lc,N:Nn},tc),Ct=tpN==='ct'?v('Ct'):tp/(Fx*Math.pow(L*Lc,Nn)),tr=tp/5.5,tpR=tp+0.25*(1-tr),QpN=0.278*Cp*A/tpR,TpN=tpR+0.5,TbN=2000*A/(3600*QpN);
  const tri=(t,Qp,Tp,Tb)=>t<=0||t>=Tb?0:t<=Tp?Qp*t/Tp:Qp*(Tb-t)/(Tb-Tp);
+ // SCT: tabel tak berdimensi SCS versi lama (q/qp 0,015 pada t/Tp 0,1; 0,32 pada 2,0), bukan NEH-4 Tabel 16-1 (SCTH, pilihan Setara HEC-HMS); Qp Way Apu sekitar 3,8% lebih rendah (lihat readme)
  const SCT=[[0,0],[.1,.015],[.2,.075],[.3,.16],[.4,.28],[.5,.43],[.6,.6],[.7,.77],[.8,.89],[.9,.97],[1,1],[1.1,.98],[1.2,.92],[1.3,.84],[1.4,.75],[1.5,.66],[1.6,.56],[1.8,.42],[2,.32],[2.2,.24],[2.4,.18],[2.6,.13],[2.8,.098],[3,.075],[3.5,.036],[4,.018],[4.5,.009],[5,.004]];
  const scs=z=>{const T=shS=='hms'?SCTH:SCT;if(z<=0||z>=5)return 0;for(let i=1;i<T.length;i++)if(z<=T[i][0]){const a=T[i-1],b=T[i];return a[1]+(b[1]-a[1])*(z-a[0])/(b[0]-a[0])}return 0};
  const gam=(t,Qp,Tp)=>t<=0?0:Qp*Math.pow((t/Tp)*Math.exp(1-t/Tp),X);
