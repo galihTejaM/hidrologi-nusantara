@@ -276,6 +276,21 @@ header{position:relative;z-index:2;padding-top:env(safe-area-inset-top,0px)}
 footer{background:#0b1633;color:#c9d8f5;font-size:15px;padding-bottom:max(24px,env(safe-area-inset-bottom,0px))}
 footer .wrap{display:grid;gap:8px}
 footer b{color:#fff}
+.kontak{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:6px;padding-top:12px;border-top:1px solid #1f2f55}
+.kontak p{margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kontak span{color:#93a6c4}
+.penyusun a{color:#fff;font-weight:700;text-decoration:underline;text-decoration-color:#5aa7ff;text-underline-offset:4px}
+.penyusun a.ln{display:inline-grid;place-items:center;width:44px;height:44px;margin:-12px 0;border-radius:10px;color:#0a66c2;text-decoration:none}
+.penyusun a.ln svg rect{fill:#fff}.penyusun a.ln svg path{fill:#0a66c2}
+.penyusun a.ln:hover svg rect{fill:#e8f1fb}
+.kontak .wabox{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 12px 0 9px;border-radius:7px;background:#fff;color:#0a66c2;font-weight:700;font-size:14.5px;line-height:1}
+.wabox svg{flex:none}
+.kontak .wabox span{color:inherit}
+.kontak a.wabox{text-decoration:none;cursor:pointer}
+.kontak a.wabox:hover{background:#e8f1fb}
+.kontak .wabox.off{background:#f4dedc;color:#a9443d;opacity:.72;cursor:not-allowed}
+.kontak .wabox.off:hover{background:#f4dedc}
+.kontak a:focus-visible{outline:3px solid #ffd24a;outline-offset:2px;border-radius:6px}
 .keatas{display:inline-flex;align-items:center;gap:8px;justify-self:start;margin-top:10px;color:#fff;font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px;transition:gap .2s var(--ease)}
 .keatas:hover{gap:12px}
 .naik{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:30;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(11,22,51,.72);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .4s var(--ease),transform .4s var(--ease)}

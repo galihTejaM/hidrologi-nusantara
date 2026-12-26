@@ -33,6 +33,10 @@ const KODE={id:'ID',en:'EN',zh:'中文',ja:'日本語'};
 function pilihBahasa(){const I=window.HidroI18n,l=I?I.lang:'id',daftar=I&&I.list?I.list():[['id','Bahasa Indonesia']];
  return `<button class="bhs" type="button" data-bhs aria-haspopup="true" aria-expanded="false" aria-label="${esc(T('Ganti bahasa'))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span>${esc(KODE[l]||l.toUpperCase())}</span></button>
  <div class="bhsmenu" role="menu" hidden>${daftar.map(([k,n])=>`<button type="button" role="menuitemradio" aria-checked="${k===l}" data-lang="${esc(k)}"${k===l?' class="on"':''}><b>${esc(KODE[k]||k)}</b>${esc(n)}</button>`).join('')}</div>`}
+const LINKEDIN='https://linkedin.com/in/galih-teja-mukti-049829228';
+// WhatsApp penyusun: tombol aktif (Online) pukul 09.00–19.00 WIT (UTC+9), di luar jam itu Offline dan tidak bisa diklik
+const WA_NO=['62812','49181','993'].join(''),WA_BUKA=9*60,WA_TUTUP=19*60;
+function waOnline(){const d=new Date(),m=((d.getUTCHours()+9)%24)*60+d.getUTCMinutes();return m>=WA_BUKA&&m<WA_TUTUP}
 const LOGO='<svg viewBox="0 1.5 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 6.5a3.5 3.5 0 0 1 .5 7"/><path d="M8.6 16.6l-.6 1.4M12.3 16.2l-.6 1.8M16 16.6l-.6 1.4"/><path d="M4 21.8c1.3-1 2.7-1 4 0s2.7 1 4 0 2.7-1 4 0 2.7 1 4 0"/></svg>';
 
 // isi: hanya fitur yang memang ada di aplikasi (README, fitur.js)
@@ -167,6 +171,11 @@ function html(){const t=s=>esc(T(s));
 <footer class="band"><div class="wrap">
  <p><b>${t('Hidrologi Nusantara')}</b>: ${t('Analisa Hujan dan Banjir')}.</p>
  <p>${t('Hasil aplikasi adalah alat bantu analisis. Verifikasi dengan data resmi dan penilaian ahli sebelum dipakai untuk desain.')}</p>
+ <div class="kontak" aria-label="${t('Kontak')}">
+  <p class="penyusun"><span>${t('Penyusun')}:</span> <a href="${LINKEDIN}" target="_blank" rel="noopener noreferrer" data-luar>Galih Teja Mukti, S.T</a>
+   <a class="ln" href="${LINKEDIN}" target="_blank" rel="noopener noreferrer" data-luar aria-label="${t('Profil LinkedIn Galih Teja Mukti')}" title="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect width="24" height="24" rx="5" fill="currentColor"/><path fill="#0b1633" d="M6.9 9.6h2.6V18H6.9zM8.2 5.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM11.1 9.6h2.5v1.15h.04c.35-.66 1.2-1.36 2.47-1.36 2.64 0 3.13 1.74 3.13 4V18h-2.6v-4.1c0-.98-.02-2.24-1.36-2.24-1.37 0-1.58 1.07-1.58 2.17V18h-2.6z"/></svg></a></p>
+  <p class="wa"><a class="wabox off" data-wa data-luar target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2zm0 18.15h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg><span class="wast">${t('Offline')}</span></a></p>
+ </div>
  <a class="keatas" href="#" data-ke="atas">${ic(P.naik)}${t('Kembali ke atas')}</a>
 </div></footer>
 <button class="naik" type="button" id="naik" data-ke="atas" aria-label="${t('Kembali ke atas')}">${ic(P.naik)}</button>
@@ -186,6 +195,8 @@ function bangun(){host=document.createElement('div');host.id='muka';host.hidden=
   if(mn&&!mn.hidden&&!e.target.closest('.bhsmenu')){mn.hidden=true;root.querySelector('[data-bhs]').setAttribute('aria-expanded','false')}
   const k=e.target.closest('[data-ke]');if(k){e.preventDefault();const id=k.dataset.ke;
    if(id==='atas')host.scrollTo({top:0,behavior:gerak?'smooth':'auto'});else{const el=root.getElementById(id);if(el)el.scrollIntoView({behavior:gerak?'smooth':'auto'})}return}
+  const wa=e.target.closest('[data-wa]');if(wa&&!waOnline()){e.preventDefault();perbaruiWa();return}
+  const lu=e.target.closest('[data-luar]');if(lu&&native){const br=cap&&cap.Plugins&&cap.Plugins.Browser;if(br){e.preventDefault();try{br.open({url:lu.href})}catch(_){window.open(lu.href,'_blank','noopener')}}return}
   const w=e.target.closest('[data-gweb]');if(w){const url=window.HIDRO_WEB_URL,br=cap&&cap.Plugins&&cap.Plugins.Browser;if(!url)return;try{if(native&&br)br.open({url});else window.open(url,'_blank','noopener')}catch(_){location.href=url}return}
   const b=e.target.closest('[data-mk]');if(b){e.preventDefault();keMasuk(b.dataset.mk==='up')}});
  // gerak: transisi gulir dan animasi huruf (transform/opacity saja, gulir bawaan, dua arah)
@@ -213,6 +224,11 @@ function bangun(){host=document.createElement('div');host.id='muka';host.hidden=
  root.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const mn=root.querySelector('.bhsmenu');if(mn&&!mn.hidden){mn.hidden=true;const b=root.querySelector('[data-bhs]');b.setAttribute('aria-expanded','false');b.focus()}});
  host.addEventListener('scroll',()=>{if(!antre){antre=true;requestAnimationFrame(perbarui)}},{passive:true});
  addEventListener('resize',()=>{if(!host.hidden)perbarui()});
+ function perbaruiWa(){const a=root.querySelector('[data-wa]');if(!a)return;const on=waOnline();a.classList.toggle('off',!on);
+  if(on){a.href='https://wa.me/'+WA_NO;a.removeAttribute('aria-disabled')}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true')}
+  a.querySelector('.wast').textContent=T(on?'Online':'Offline');
+  a.setAttribute('aria-label',(on?T('Hubungi lewat WhatsApp'):T('WhatsApp sedang offline'))+'. '+T('Bisa dihubungi 09.00–19.00 WIT'));a.title=T('Bisa dihubungi 09.00–19.00 WIT')}
+ perbaruiWa();setInterval(()=>{if(!host.hidden)perbaruiWa()},30000);
  host._buka=()=>{let pos=null;try{pos=sessionStorage.getItem('hidro-muka-pos');sessionStorage.removeItem('hidro-muka-pos')}catch(_){}if(pos&&+pos>0){host.scrollTop=+pos}perbarui();if(!gerak||siapGerak)return;siapGerak=true;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{judul.parentNode.classList.add('tampil');teksHero.forEach((x,i)=>setTimeout(()=>x.classList.add('in'),420+i*140));
    setTimeout(()=>{qa('.angka').forEach(el=>{const n=+el.dataset.n,t0=performance.now();const naikAngka=t=>{const k=Math.min(1,(t-t0)/1100);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(naikAngka)};el.textContent='0';requestAnimationFrame(naikAngka)})},900);
