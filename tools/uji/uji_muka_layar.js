@@ -45,7 +45,7 @@ const LAYAR=[
    const vw=m.clientWidth,kv=q('canvas'),h1=q('#judul'),wrap=q('.hin')||q('.wrap'),bt=[...r.querySelectorAll('.btn')].filter(b=>b.offsetParent&&!b.hidden);
    const luar=[...r.querySelectorAll('h1,h2,h3,p,.btn,.chip,.f,.e,.w,.steps li')].filter(e=>e.offsetParent).map(e=>e.getBoundingClientRect()).filter(b=>b.width&&(b.left<-1||b.right>vw+1)).length;
    const kb=kv&&kv.getBoundingClientRect(),fs=parseFloat(getComputedStyle(r.querySelector('.hero .lead')||h1).fontSize)*(parseFloat(getComputedStyle(wrap).zoom)||1);
-   return{vw,geser:m.scrollWidth-m.clientWidth,luar,h1:h1&&h1.getBoundingClientRect().right<=vw+1,kanvas:kv?{w:kv.width,h:kv.height,cw:Math.round(kb.width),ch:Math.round(kb.height)}:null,
+   return{vw,geser:m.scrollWidth-m.clientWidth,luar,h1:h1&&h1.getBoundingClientRect().right<=vw+1,kanvas:kv?{w:kv.width,h:kv.height,cw:Math.round(kb.width),ch:Math.round(kb.height),mutu:window.HNLangit&&HNLangit.mutu?HNLangit.mutu():1}:null,
     dpr:devicePixelRatio,btnMin:bt.length?Math.min(...bt.map(b=>b.getBoundingClientRect().height*(parseFloat(getComputedStyle(b.closest('.hin,.wrap,.nav')||b).zoom)||1))):0,
     lebarIsi:wrap?Math.round(wrap.getBoundingClientRect().width):0,huruf:fs,apk:!!(q('#mkApk')&&!q('#mkApk').hidden),gratis:/gratis/i.test(r.textContent)}});
   for(const [n,w,h,dpr,sentuh] of LAYAR){const {c,pg,err}=await buka({w,h,dpr,sentuh});const u=await ukur(pg);
@@ -53,7 +53,8 @@ const LAYAR=[
    const batas=Math.min(dpr,2),kw=u.kanvas&&u.kanvas.w/u.kanvas.cw;
    cek(`${nm} ${n} ${w}×${h} @${dpr}x: tanpa geser samping, semua blok di dalam layar, judul muat`,u.geser<=1&&!u.luar&&u.h1,u);
    cek(`${nm} ${n}: tombol ≥ 44 px, teks utama ≥ 16 px`,u.btnMin>=44&&u.huruf>=16,{btn:u.btnMin,huruf:u.huruf});
-   cek(`${nm} ${n}: kanvas tajam (piksel = CSS × ${batas}${w*h*batas*batas>8.3e6?', dibatasi 8,3 MP':''})`,!!u.kanvas&&kw>=Math.min(batas,Math.sqrt(8.3e6/(u.kanvas.cw*u.kanvas.ch)))*.98&&kw<=batas*1.02,u.kanvas);
+   // mutu turun sendiri hanya bila perangkat tidak sanggup (mesin CI tanpa GPU sering begitu); di HP yang lancar mutu tetap 1
+   cek(`${nm} ${n}: kanvas tajam (piksel = CSS × ${batas} × mutu ${u.kanvas?u.kanvas.mutu.toFixed(2):'-'}${w*h*batas*batas>8.3e6?', dibatasi 8,3 MP':''})`,!!u.kanvas&&u.kanvas.mutu>=.5&&kw>=Math.min(batas,Math.sqrt(8.3e6/(u.kanvas.cw*u.kanvas.ch)))*u.kanvas.mutu*.98&&kw<=batas*1.02,u.kanvas);
    if(w>=2560)cek(`${nm} ${n}: tata letak ikut membesar (isi ≥ ${w>=3840?2000:1500} px, teks ≥ ${w>=3840?26:20} px)`,u.lebarIsi>=(w>=3840?2000:1500)&&u.huruf>=(w>=3840?26:20),{isi:u.lebarIsi,huruf:u.huruf});
    cek(`${nm} ${n}: website memberi tombol Unduh APK, tanpa kata gratis`,u.apk&&!u.gratis,u);
    await pg.screenshot({path:path.join(OUT,`${nm}-${n}-1-atas.png`)});
@@ -103,6 +104,21 @@ const LAYAR=[
     document.getElementById('muka').shadowRoot.querySelector('[data-mk="in"]').click();await t(700);return{awal,kembali,masuk:{muka:m(),kunci:!!document.querySelector('#gbody .glock'),tombol:kb()}}});
    cek(`${nm} layar kunci HP 390×844: tombol Halaman muka tampil, membuka halaman muka, Masuk kembali ke layar kunci`,!k.awal.muka&&k.awal.tombol&&k.kembali&&!k.masuk.muka&&k.masuk.kunci&&k.masuk.tombol,k);
    await pg.screenshot({path:path.join(OUT,`${nm}-kunci-hp.png`)});cek(`${nm} layar kunci HP: tanpa galat`,!err.length,err);await c.close()}
+  // kehalusan di HP Android (hanya dicatat): CPU diperlambat 4x, jarak antarbingkai saat digulir, saat diam di peta laju banjir, dan di hero
+  if(nm==='chromium'){const {c,pg,err}=await buka({w:412,h:915,dpr:2.625,sentuh:1});await sleep(3000);
+   const bk=await pg.evaluate(()=>{const r=document.getElementById('muka').shadowRoot,k=r.querySelector('#judul .kata');return k?getComputedStyle(k).overflow:'-'});
+   cek(`${nm} judul hero: kotak kata tidak memotong bayangan sesudah tampil`,bk==='visible',bk);const cdp=await c.newCDPSession(pg);await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
+   const halus=async md=>pg.evaluate(async md=>{const m=document.getElementById('muka'),r=m.shadowRoot,t=ms=>new Promise(x=>setTimeout(x,ms));
+    if(md==='laju'){const lj=r.querySelector('.lajug');m.scrollTop=lj.getBoundingClientRect().top+m.scrollTop-60;await t(1500)}else{m.scrollTop=0;await t(1200)}
+    let lt=0;const po=new PerformanceObserver(l=>l.getEntries().forEach(e=>lt+=e.duration));try{po.observe({type:'longtask'})}catch(_){}
+    const d=[],dur=md==='gulir'?6000:4000,H=m.scrollHeight-m.clientHeight;let last=performance.now();const t0=last;
+    await new Promise(ok=>{const f=now=>{d.push(now-last);last=now;if(md==='gulir')m.scrollTop=H*Math.min(1,(now-t0)/dur);if(now-t0<dur)requestAnimationFrame(f);else ok()};requestAnimationFrame(f)});
+    po.disconnect();d.shift();const s=[...d].sort((a,b)=>a-b),q=k=>s[Math.min(s.length-1,Math.floor(s.length*k))];
+    return `${md}: ${(d.length*1000/dur).toFixed(1)} bingkai/dtk, median ${q(.5).toFixed(0)} ms, p95 ${q(.95).toFixed(0)} ms, ${d.filter(x=>x>50).length} bingkai >50 ms, tugas panjang ${Math.round(lt)} ms`},md);
+   const lp=await pg.evaluate(()=>{const r=document.getElementById('muka').shadowRoot,a=r.querySelector('.adegan.dasar').getBoundingClientRect(),b=r.querySelector('.adegan.lapis').getBoundingClientRect();return{dx:Math.abs(a.left-b.left)+Math.abs(a.top-b.top),dw:Math.abs(a.width-b.width)+Math.abs(a.height-b.height),w:a.width}});
+   cek(`${nm} peta laju banjir: lapis atas tepat menutup lapis dasar`,lp.w>200&&lp.dx<1&&lp.dw<1,lp);
+   const hasil=[];for(const md of ['hero','gulir','laju'])hasil.push(await halus(md));ringkas.push('kehalusan android-412 (CPU 4x): '+hasil.join(' | '));console.log('  kehalusan android-412 (CPU 4x):\n   '+hasil.join('\n   '));
+   cek(`${nm} kehalusan HP: tanpa galat`,!err.length,err);await c.close()}
   // pengunjung baru (belum pernah membuka, tanpa sesi): yang pertama tampil adalah halaman muka, bukan slide pengenalan
   {const {c,pg,err}=await buka({w:390,h:844,dpr:3,sentuh:1,baru:1});await sleep(1500);
    const p=await pg.evaluate(()=>{const m=document.getElementById('muka'),b=document.getElementById('boot');return{muka:!!m&&!m.hidden&&getComputedStyle(m).visibility==='visible',kenal:!!document.getElementById('kenal'),boot:!!b&&!b.classList.contains('off')}});
