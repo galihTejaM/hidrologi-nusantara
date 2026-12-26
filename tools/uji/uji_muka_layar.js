@@ -69,6 +69,15 @@ const LAYAR=[
    // fps kasar (hanya dicatat; mesin CI tanpa GPU lebih lambat dari HP)
    const fps=await pg.evaluate(()=>new Promise(ok=>{let n=0;const t0=performance.now();const f=t=>{n++;if(t-t0<2000)requestAnimationFrame(f);else ok(Math.round(n*1000/(t-t0)))};requestAnimationFrame(f)}));
    // Masuk: halaman muka tertutup, kotak masuk di atas langit yang sama
+   // dari akhir halaman (sesudah parallax hero berjalan) ke Buat akun: langit di layar masuk harus menutup layar penuh, tanpa geser
+   await pg.evaluate(()=>{const m=document.getElementById('muka');m.scrollTop=m.scrollHeight});await sleep(600);
+   await pg.evaluate(()=>{const b=[...document.getElementById('muka').shadowRoot.querySelectorAll('[data-mk="up"]')];b[b.length-1].click()});await sleep(900);
+   const lt=async()=>pg.evaluate(()=>{const kv=document.querySelector('#gate canvas');if(!kv)return null;const r=kv.getBoundingClientRect(),t=getComputedStyle(kv).transform;return{atas:Math.round(r.top),tinggi:Math.round(r.height),lebar:Math.round(r.width),vh:innerHeight,vw:innerWidth,t}});
+   const l1=await lt();await pg.evaluate(()=>{const g=document.getElementById('gate');g.scrollTop=g.scrollHeight});await sleep(400);const l2=await lt();
+   const penuh=x=>x&&Math.abs(x.atas)<=1&&x.tinggi>=x.vh-1&&x.lebar>=x.vw-1&&(x.t==='none'||x.t==='matrix(1, 0, 0, 1, 0, 0)');
+   cek(`${nm} ${n}: Buat akun dari akhir halaman: langit menutup layar penuh dan diam saat kotak digulir`,penuh(l1)&&penuh(l2),{l1,l2});
+   await pg.evaluate(()=>{const g=document.getElementById('gate');g.scrollTop=0});
+   await pg.evaluate(()=>document.querySelector('#gkembali').click());await sleep(500);
    await pg.evaluate(()=>document.getElementById('muka').shadowRoot.querySelector('[data-mk="in"]').click());await sleep(900);
    const m2=await pg.evaluate(()=>{const g=document.getElementById('gate'),kv=g.querySelector('canvas'),card=g.querySelector('.gcard').getBoundingClientRect(),kb=document.getElementById('gkembali');
     return{muka:!document.getElementById('muka').hidden,latar:g.classList.contains('hn-latar'),kanvas:!!kv&&kv.getBoundingClientRect().width>=innerWidth-1,form:!!document.getElementById('gform'),
@@ -85,6 +94,21 @@ const LAYAR=[
    const a=await pg.evaluate(()=>{const r=document.getElementById('muka').shadowRoot;return{unduh:!!r.querySelector('#mkApk'),teks:/Anda sedang memakai aplikasi Android/.test(r.textContent),web:!!r.querySelector('[data-gweb]')}});
    cek(`${nm} APK 412×915: tanpa tombol Unduh APK, ada keterangan aplikasi Android dan tombol versi website`,u&&!u.apk&&!a.unduh&&a.teks&&a.web&&u.geser<=1,{u,a});
    await pg.screenshot({path:path.join(OUT,`${nm}-apk-atas.png`)});cek(`${nm} APK: tanpa galat`,!err.length,err);await c.close()}
+  {const {c,pg,err}=await buka({w:360,h:800,dpr:3,sentuh:1});
+   const k=await pg.evaluate(()=>{const r=document.getElementById('muka').shadowRoot,b=r.querySelector('[data-bhs]'),m=r.querySelector('.bhsmenu'),nav=r.querySelector('.nav');b.click();
+    const bb=b.getBoundingClientRect(),mb=m.getBoundingClientRect();return{ada:!!b,buka:!m.hidden,pilihan:m.querySelectorAll('[data-lang]').length,muat:nav.scrollWidth<=nav.clientWidth+1&&bb.right<=innerWidth,menu:mb.left>=0&&mb.right<=innerWidth+1}});
+   cek(`${nm} pilihan bahasa di kepala halaman muka (360 px): ada, terbuka, 4 bahasa, muat di layar`,k.ada&&k.buka&&k.pilihan===4&&k.muat&&k.menu,k);
+   await Promise.all([pg.waitForEvent('load'),pg.evaluate(()=>document.getElementById('muka').shadowRoot.querySelector('.bhsmenu [data-lang="ja"]').click())]).catch(()=>{});
+   await pg.waitForFunction(()=>{const m=document.getElementById('muka');return m&&!m.hidden&&m.dataset.siap},null,{timeout:45000}).catch(()=>{});await sleep(1500);
+   const j=await pg.evaluate(()=>{const r=document.getElementById('muka').shadowRoot;return{judul:r.querySelector('#judul').textContent.replace(/\s+/g,' ').includes('衛星雨量から'),kode:r.querySelector('[data-bhs] span').textContent,lang:HidroI18n.lang}});
+   await pg.evaluate(()=>document.getElementById('muka').shadowRoot.querySelector('[data-mk="up"]').click());await sleep(800);
+   const chip=await pg.evaluate(()=>{const b=document.querySelector('#glang [data-lang="ja"]');return!!b&&b.classList.contains('on')});
+   await Promise.all([pg.waitForEvent('load'),pg.evaluate(()=>document.querySelector('#glang [data-lang="en"]').click())]).catch(()=>{});
+   await pg.waitForFunction(()=>document.getElementById('gform')&&!document.documentElement.classList.contains('booting'),null,{timeout:45000}).catch(()=>{});await sleep(1500);
+   const sesudah=await pg.evaluate(()=>{const m=document.getElementById('muka');return{muka:!!m&&!m.hidden,daftar:!!document.getElementById('gnm'),lang:HidroI18n.lang}});
+   cek(`${nm} ganti bahasa di halaman muka ke 日本語: halaman muka dan kotak masuk ikut 日本語`,j.judul&&j.kode==='日本語'&&j.lang==='ja'&&chip,{j,chip});
+   cek(`${nm} ganti bahasa di kotak masuk (Daftar): tetap di kotak Daftar sesudah dimuat ulang, bahasa EN`,!sesudah.muka&&sesudah.daftar&&sesudah.lang==='en',sesudah);
+   cek(`${nm} pilihan bahasa: tanpa galat`,!err.length,err);await c.close()}
   {const {c,pg,err}=await buka({w:390,h:844,dpr:3,sentuh:1,diam:1});const d=await pg.evaluate(()=>{const r=document.getElementById('muka').shadowRoot;return{kata:r.querySelectorAll('.kata').length,tersembunyi:[...r.querySelectorAll('p,h2,.f')].filter(e=>e.offsetParent&&+getComputedStyle(e).opacity<.9).length}});
    cek(`${nm} gerak dikurangi: tanpa animasi huruf, semua teks langsung terlihat`,d.kata===0&&d.tersembunyi===0,d);cek(`${nm} gerak dikurangi: tanpa galat`,!err.length,err);await c.close()}
   for(const [lang,kata] of [['en','From satellite rainfall to'],['zh','从卫星降雨到'],['ja','衛星雨量から']]){const {c,pg,err}=await buka({w:360,h:800,dpr:3,sentuh:1,lang});const u=await ukur(pg);

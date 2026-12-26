@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-26a',items:[
+ baru:[{id:'2026-12-26b',items:[
+   {i:'globe',t:'Pilihan bahasa di halaman muka',p:'Ganti bahasa langsung dari kepala halaman muka; kotak masuk ikut memakai bahasa yang sama.'}]},
+  {id:'2026-12-26a',items:[
    {i:'eye',t:'Halaman muka baru',p:'Sebelum masuk, website dan aplikasi menampilkan halaman muka dengan langit 24 jam yang bergerak. Latar layar masuk ikut memakai langit yang sama.'}]},
   {id:'2026-12-25h',items:[
    {i:'map',t:'Alur sungai terbaru di 2D keruntuhan bendungan',p:'Bila sungai sudah berpindah, letaknya bisa dibaca dari citra satelit terbaru atau garis Anda sendiri (kartu 10.4).'}]},
