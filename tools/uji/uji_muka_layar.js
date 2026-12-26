@@ -31,6 +31,10 @@ const LAYAR=[
   console.log(`== ${nm}`);
   const buka=async(o)=>{const c=await br.newContext({viewport:{width:o.w,height:o.h},deviceScaleFactor:o.dpr,hasTouch:!!o.sentuh,isMobile:nm==='chromium'&&!!o.sentuh&&o.w<1100,colorScheme:o.gelap?'dark':'light',reducedMotion:o.diam?'reduce':'no-preference'});
    await c.route(/^https?:\/\/(?!127\.0\.0\.1)/,r=>r.abort());
+   // version.json tiruan agar tombol Unduh APK punya alamat berkas (seperti uji_ikon_login)
+   const ver=JSON.stringify({build:7,version:'0.2.7',url:'https://github.com/x/rilis/releases/download/v/hidrologi-nusantara-ver0.2.7.apk'});
+   await c.route('**/version.json*',r=>r.fulfill({contentType:'application/json',body:ver}));
+   await c.route('https://aplikasi-hidrologi.web.app/**',r=>r.fulfill({contentType:'application/json',body:ver}));
    await c.addInitScript(([l,apk])=>{localStorage.setItem('hidro-bahasa',l);localStorage.setItem('hidro-kenal','1');localStorage.setItem('hidro-kenal-baru','9999');localStorage.setItem('hidro-muka-uji','1');
     if(apk)window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>'android',Plugins:{}}},[o.lang||'id',!!o.apk]);
    const pg=await c.newPage();const err=[];pg.on('pageerror',e=>err.push(e.message));
@@ -42,7 +46,7 @@ const LAYAR=[
    const kb=kv&&kv.getBoundingClientRect(),fs=parseFloat(getComputedStyle(r.querySelector('.hero .lead')||h1).fontSize)*(parseFloat(getComputedStyle(wrap).zoom)||1);
    return{vw,geser:m.scrollWidth-m.clientWidth,luar,h1:h1&&h1.getBoundingClientRect().right<=vw+1,kanvas:kv?{w:kv.width,h:kv.height,cw:Math.round(kb.width),ch:Math.round(kb.height)}:null,
     dpr:devicePixelRatio,btnMin:bt.length?Math.min(...bt.map(b=>b.getBoundingClientRect().height*(parseFloat(getComputedStyle(b.closest('.hin,.wrap,.nav')||b).zoom)||1))):0,
-    lebarIsi:wrap?Math.round(wrap.getBoundingClientRect().width*(parseFloat(getComputedStyle(wrap).zoom)||1)):0,huruf:fs,apk:!!(q('#mkApk')&&!q('#mkApk').hidden),gratis:/gratis/i.test(r.textContent)}});
+    lebarIsi:wrap?Math.round(wrap.getBoundingClientRect().width):0,huruf:fs,apk:!!(q('#mkApk')&&!q('#mkApk').hidden),gratis:/gratis/i.test(r.textContent)}});
   for(const [n,w,h,dpr,sentuh] of LAYAR){const {c,pg,err}=await buka({w,h,dpr,sentuh});const u=await ukur(pg);
    if(!u){cek(`${nm} ${n} ${w}×${h}: halaman muka tampil`,false,err);await c.close();continue}
    const batas=Math.min(dpr,2),kw=u.kanvas&&u.kanvas.w/u.kanvas.cw;
