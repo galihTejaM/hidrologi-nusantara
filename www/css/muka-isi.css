@@ -141,7 +141,7 @@ header{position:relative;z-index:2;padding-top:env(safe-area-inset-top,0px)}
 .kontur .biasa path{stroke-opacity:.26;stroke-width:.6;stroke-dasharray:2.5 2.5}
 .kontur .indeks path{stroke-opacity:.55;stroke-width:.95;stroke-dasharray:7 3}
 .elev{font:600 9px "Plus Jakarta Sans",system-ui,sans-serif;fill:#fbfdf8;paint-order:stroke;stroke:#2a4a3a;stroke-width:2.4;stroke-opacity:.75}
-.dta{fill:none;stroke:#ffb36b;stroke-width:1.4;stroke-dasharray:6 4;stroke-opacity:.9}
+.dta{fill:none;stroke:#ffb36b;stroke-width:1.9;stroke-dasharray:7 4;stroke-linecap:round}
 .saluran{fill:#d9e1ea;stroke:#8b9aab;stroke-width:.7}
 .tangga{stroke:#8b9aab;stroke-width:.7}
 .adegan .lbl{font:700 13px "Plus Jakarta Sans",system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:#0b1830;stroke-width:3.4;stroke-opacity:.75;stroke-linejoin:round}
