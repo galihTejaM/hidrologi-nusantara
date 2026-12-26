@@ -225,7 +225,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.c
  if(a==='bisu')return bisuDialog(r.uid,nm);
  if(a==='lepas'){try{await deleteDoc(doc(db(),'bisu',r.uid));toast(T('{n} bisa mengirim pesan lagi.',{n:nm}))}catch(err){toast(T('Gagal: {e}',{e:err.code||err.message}))}return}
  if(a==='hapus'){const tandai=adm()&&r.uid!==me().uid&&!r.dihapus;
-  if(!confirm(tandai?T('Hapus pesan ini? Di Ruang chat akan tertulis "Pesan dihapus oleh admin.", isi aslinya tetap di arsip.'):T('Hapus pesan ini dari Ruang chat?')))return;
+  if(!await HidroDialog.tanya(tandai?T('Hapus pesan ini? Di Ruang chat akan tertulis "Pesan dihapus oleh admin.", isi aslinya tetap di arsip.'):T('Hapus pesan ini dari Ruang chat?'),{ok:T('Hapus'),bahaya:true}))return;
   try{if(!tandai)return await deleteDoc(doc(db(),'ruang',r.id));
    const b=writeBatch(db());b.update(doc(db(),'ruang',r.id),{teks:'',dihapus:serverTimestamp()});
    const s=await getDocs(query(collection(db(),'arsip'),where('uid','==',r.uid),where('at','==',r.at)));

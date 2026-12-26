@@ -170,13 +170,13 @@ function anggotaSheet(id){const t=tims[id];if(!t)return;const u=me(),own=pemilik
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('#sheet [data-ta]');if(!b)return;const id=document.getElementById('sheet').dataset.tim,a=b.dataset.ta,x=b.dataset.u;b.disabled=true;
  try{if(a==='terima'){await setujui(id,x);toast(T('Anggota ditambahkan.'))}
   else if(a==='tolak')await tolak(id,x);
-  else if(a==='kick'){if(!confirm(T('Keluarkan {n} dari pekerjaan ini?',{n:(tims[id].nama||{})[x]||''})))return void(b.disabled=false);await keluarkan(id,x)}
+  else if(a==='kick'){if(!await HidroDialog.tanya(T('Keluarkan {n} dari pekerjaan ini?',{n:(tims[id].nama||{})[x]||''}),{ok:T('Keluarkan'),bahaya:true}))return void(b.disabled=false);await keluarkan(id,x)}
   else if(a==='kode')await kodeBaru(id);
   else if(a==='bagi')return bagikan(id);
   else if(a==='keluar'){tutup();return P().hapusDlg(id)}
   else if(a==='tutupsesi')return tutupSheet(id);
   else if(a==='tutup-simpan'||a==='tutup-hapus'){b.textContent=T('Menutup…');await tutupSesi(id,a==='tutup-simpan');tutup();toast(a==='tutup-simpan'?T('Sesi grup ditutup. Riwayat diskusi disimpan di pekerjaan ini.'):T('Sesi grup ditutup. Diskusi dihapus.'));return}
-  else if(a==='arsip-hapus'){if(!confirm(T('Hapus arsip diskusi ini?')))return void(b.disabled=false);const p=await P().get(id);delete p.diskusi;p.updated=new Date().toISOString();await P().put(p);C().antre(id);tutup();return}
+  else if(a==='arsip-hapus'){if(!await HidroDialog.tanya(T('Hapus arsip diskusi ini?'),{ok:T('Hapus'),bahaya:true}))return void(b.disabled=false);const p=await P().get(id);delete p.diskusi;p.updated=new Date().toISOString();await P().put(p);C().antre(id);tutup();return}
   else if(a==='jadikan'){b.textContent=T('Menyiapkan…');await jadikan(id);toast(T('Pekerjaan ini sekarang pekerjaan bersama.'))}
   setTimeout(()=>anggotaSheet(id),150)}
  catch(err){b.disabled=false;toast(T('Gagal: {e}',{e:err.code==='permission-denied'?T('tidak diizinkan'):(err.message||err.code)}))}});

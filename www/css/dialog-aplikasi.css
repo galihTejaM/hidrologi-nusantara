@@ -1,0 +1,14 @@
+/* Jendela pengganti confirm/prompt bawaan peramban (js/dialog-aplikasi.js); bentuk dan warna mengikuti #hpdlg dan .hpf/.hpb di app.css */
+#apdlg{width:min(420px,92vw);max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:24px;background:var(--sf);color:var(--tx);padding:22px 20px 18px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#apdlg::backdrop{background:rgba(10,20,40,.5)}
+#apdlg .apic{background:var(--ac);color:var(--c1)}
+#apdlg.apb .apic{background:#dc26261a;color:#dc2626}
+#apdlg .apt{margin:0;font-size:16px;line-height:1.5;font-weight:600;color:var(--tx);word-break:break-word}
+#apdlg .apl{display:grid;gap:10px;text-align:left}
+#apdlg .apl .apt{text-align:center}
+#apdlg .apl input{width:100%;padding:13px 14px;border:1.5px solid var(--bd);border-radius:14px;font:inherit;font-size:16px;background:var(--bg);color:var(--tx);box-sizing:border-box}
+#apdlg .apl input:focus{outline:none;border-color:var(--c1)}
+#apdlg .hpb .apok:disabled{opacity:.45;cursor:not-allowed}
+#apdlg .hpb .btn:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+:root[data-theme="dark"] #apdlg.apb .apic{background:#f871711f;color:#f87171}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #apdlg.apb .apic{background:#f871711f;color:#f87171}}

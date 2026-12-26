@@ -134,7 +134,7 @@ const tahan=async(pg,sel,ms)=>{const b=await pg.$(sel);await b.evaluate(e=>e.scr
  await A.evaluate(()=>{const m=[...document.querySelectorAll('.rm')].find(x=>/Pengumuman/.test(x.textContent));m.scrollIntoView({block:'center'})});await sleep(600);await A.screenshot({path:(require('./folder').TMP+'/pt/ruang_8_admin_pesan.png')});
  cek('pengguna biasa tidak melihat opsi Bisukan',await (async()=>{await tahan(A,'.rm.adm',2200);await A.waitForSelector('#rpop.on');const t=await A.$eval('#rpop',e=>e.textContent);await A.click('#rpop .rpbg',{position:{x:10,y:10}});return !/Bisukan/.test(t)})());
  await tahan(M,'.rm:not(.me)',2200);await M.waitForSelector('#rpop.on');
- await M.click('[data-rp="hapus"]');await B.waitForFunction(()=>!/Way Apu/.test(document.getElementById('rgl').textContent),null,{timeout:10000});cek('admin menghapus pesan orang lain',true);
+ await M.click('[data-rp="hapus"]');await M.click('#apdlg [data-apd="ok"]');await B.waitForFunction(()=>!/Way Apu/.test(document.getElementById('rgl').textContent),null,{timeout:10000});cek('admin menghapus pesan orang lain',true);
  await B.waitForFunction(()=>/Pesan dihapus oleh admin\./.test(document.getElementById('rgl').textContent),null,{timeout:10000});cek('pesan yang dihapus admin diganti tulisan "Pesan dihapus oleh admin." di layar pengguna lain',true);
  const rgd=((await (await fetch(`${FS}/ruang?pageSize=400`,{headers:OWN})).json()).documents||[]).find(d=>d.fields.dihapus);
  cek('ruang/{slot}: isi dikosongkan + tanda dihapus (isi asli tidak terbaca pengguna lain)',rgd&&rgd.fields.teks.stringValue===''&&rgd.fields.uid.stringValue===B.uid,rgd&&rgd.fields);

@@ -23,7 +23,7 @@ const TINGKAT={
  {n:'cek_lintas_versi',p:'audit/cek_lintas_versi.js',k:'Simpan dan pulihkan',parah:'Kritis'},
  {n:'cek_layar',p:'audit/cek_layar.js',k:'Tampilan',parah:'Sedang',perlu:'axe'},
  {n:'cek_bahasa --kamus',p:'audit/cek_bahasa.js',a:['--kamus'],k:'Galat dan bahasa',parah:'Sedang',ganti:'cek_bahasa'},
- ...uji('Tampilan','Sedang',['uji_tampilan_bersih','uji_tata_letak','uji_subtab_subdas','uji_hp_sederhana','uji_kursor_grafik','uji_urutan_bahasa','uji_versi_website']),
+ ...uji('Tampilan','Sedang',['uji_tampilan_bersih','uji_tata_letak','uji_subtab_subdas','uji_hp_sederhana','uji_kursor_grafik','uji_urutan_bahasa','uji_versi_website','uji_dialog_aplikasi']),
 ]},
 3:{nama:'Mendalam',kapan:'setiap rilis',isi:[
  {n:'cek_das_acak',p:'audit/cek_das_acak.js',k:'Angka dan rumus',parah:'Kritis'},

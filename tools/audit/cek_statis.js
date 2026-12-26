@@ -25,6 +25,9 @@ cek('tidak ada nama software pembanding di tampilan atau kode',!kena.length,kena
 // 4. sisa pengembangan (aturan D2)
 const sisa=[];js.forEach(f=>baca(f).split('\n').forEach((l,i)=>{const m=l.match(/console\.log\(|\bTODO\b|\bFIXME\b/);if(m)sisa.push(`${f}:${i+1} ${m[0]}`)}));
 cek('tidak ada sisa console.log, TODO, atau FIXME di www/js',!sisa.length,sisa,'Rendah');
+// 4b. jendela bawaan peramban ("… says"): tidak mengikuti tema, bahasa, dan bentuk aplikasi; pakai HidroDialog (js/dialog-aplikasi.js)
+const bawaan=[];js.forEach(f=>baca(f).split('\n').forEach((l,i)=>{const m=l.match(/(?<![\w.$])(?:window\.)?(alert|confirm|prompt)\s*\(/);if(m)bawaan.push(`${f}:${i+1} ${m[1]}`)}));
+cek('tidak ada alert, confirm, atau prompt bawaan peramban di www/js',!bawaan.length,bawaan,'Sedang');
 // 5. kamus terjemahan
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'kamus-'));fs.cpSync(path.join(AKAR,'tools/i18n'),path.join(dir,'tools/i18n'),{recursive:true});fs.mkdirSync(path.join(dir,'www/data'),{recursive:true});
 const r=spawnSync(process.execPath,[path.join(dir,'tools/i18n/bangun_kamus.js')],{encoding:'utf8'}),baru=fs.existsSync(path.join(dir,'www/data/i18n-analisa.js'))?fs.readFileSync(path.join(dir,'www/data/i18n-analisa.js'),'utf8'):'';

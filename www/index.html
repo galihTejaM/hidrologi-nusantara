@@ -11,13 +11,14 @@
 <script src="js/i18n-fitur.js"></script>
 <script src="js/i18n-asisten.js"></script>
 <script src="js/i18n-muka.js"></script>
+<script src="js/dialog-aplikasi.js"></script>
 <script>if(window.HidroI18n&&HidroI18n.lang!=="id")document.write('<script src="data/i18n-analisa.js"><\/script><script src="js/i18n-dom.js"><\/script>')</script>
 <script src="js/angka-lokal.js"></script>
 <script src="js/tema.js"></script>
 <script>if(window.HIDRO_FIREBASE)document.documentElement.classList.add("locked")</script>
 <script src="data/wayapu.js"></script>
 <script src="js/platform.js"></script>
-<link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/bersama.css"><link rel="stylesheet" href="css/asisten.css"><link rel="stylesheet" href="css/desktop.css" media="(min-width:1100px)"><link rel="stylesheet" href="css/rapi.css"><link rel="stylesheet" href="css/muka.css"></head><body>
+<link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/bersama.css"><link rel="stylesheet" href="css/asisten.css"><link rel="stylesheet" href="css/desktop.css" media="(min-width:1100px)"><link rel="stylesheet" href="css/rapi.css"><link rel="stylesheet" href="css/dialog-aplikasi.css"><link rel="stylesheet" href="css/muka.css"></head><body>
 <div id="boot" role="status" aria-live="polite"><div class="bwrap"><div class="glogo"><svg viewBox="0 1.5 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 6.5a3.5 3.5 0 0 1 .5 7"/><path d="M8.6 16.6l-.6 1.4M12.3 16.2l-.6 1.8M16 16.6l-.6 1.4"/><path d="M4 21.8c1.3-1 2.7-1 4 0s2.7 1 4 0 2.7-1 4 0 2.7 1 4 0"/></svg></div><h1 data-i18n>Hidrologi Nusantara</h1><p class="gtag" data-i18n>Analisa Hujan dan Banjir</p>
 <div class="btrack"><div id="bbar"></div></div><div class="bst"><p id="bstep" data-i18n>Menyiapkan aplikasi…</p><b id="bpersen" aria-hidden="true"></b></div><div id="bfile" class="notr" aria-hidden="true" hidden></div><p id="bsum" class="bsum"></p><div id="bres"></div><p id="bver" class="bver"></p></div></div>
 <script>(function(){var v=document.querySelector('meta[name="versi-aplikasi"]').content;if(v)document.getElementById("bver").textContent=window.T?T("Versi {v}",{v:v}):"Versi "+v})()</script>
