@@ -75,7 +75,8 @@ function susun(o,lapor=()=>{}){const {nx,ny,k}=o,g=derajat((o.bb[1]+o.bb[3])/2),
 function palung(o,G,z1,laut){const S=akar.HidroAlurSungai||require('./alur-sungai.js'),P=akar.HidroPalung||require('./genangan-palung.js'),A=S.alurDem(o.alur?z1:o.z,laut,o.nx,o.ny,o.bb,o.titik),
   U=A&&P.susun(A,z1,o.k,{nx:G.nx,ny:G.ny,dx:G.dx,dy:G.dy,z:G.z,laut:G.laut},i=>jalur(G.z,G.laut,G.nx,G.ny,i));if(!U)return null;
  // sungai yang melebar ke sel tetangga sudah dihitung di palungnya, jadi petak airnya tidak ikut merendahkan bantaran di sel itu
- const nx=o.nx,k=o.k;for(let i=0;i<G.z.length;i++){if(G.laut[i])continue;const r=(i/G.nx|0)*k,c=i%G.nx*k;let s=0,m=0;for(let y=0;y<k;y++)for(let x=0;x<k;x++){const j=(r+y)*nx+c+x;if(!A.S[j]){s+=z1[j];m++}}if(m&&m<k*k)G.z[i]=s/m}
+ // rupa = elevasi rata-rata sel untuk gambar 3D; tanpa ini palung sempit tampak sebagai parit selebar sel yang menghalangi sungainya
+ G.rupa=G.z.slice();const nx=o.nx,k=o.k;for(let i=0;i<G.z.length;i++){if(G.laut[i])continue;const r=(i/G.nx|0)*k,c=i%G.nx*k;let s=0,m=0;for(let y=0;y<k;y++)for(let x=0;x<k;x++){const j=(r+y)*nx+c+x;if(!A.S[j]){s+=z1[j];m++}}if(m&&m<k*k)G.z[i]=s/m}
  U.i.forEach((i,a)=>{if(!G.laut[i])G.z[i]=U.tebing[a]});G.awal=U.i[0];G.sumber=[U.i[0]];G.jalur=[...U.i];G.jarak=[...U.jarak];const c=o.palung,akhir=U.i[U.i.length-1];
  // cepat = palung sedalam debit 2 tahun dan kekasaran 25% lebih kecil, untuk waktu tiba tercepat
  return{U,laut:!!G.air[akhir],n:P.N0,D:P.dalam(U,{ukur:c.ukur,q0:c.q0}),cepat:{n:.75*P.N0,D:P.dalam(U,c)}}}
