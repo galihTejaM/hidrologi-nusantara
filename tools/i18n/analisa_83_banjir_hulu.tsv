@@ -56,6 +56,8 @@ Debit banjir terukur untuk kalibrasi	Measured flood discharge for calibration	�
 0,5 PMF	0.5 PMF	0.5 PMF	0.5 PMF
 # jam (# hari)	# hours (# days)	# 小时（# 天）	# 時間（#日）
 Partikel arus	Flow particles	水流粒子	流れの粒子
+Riak air (hiasan, bukan hitungan)	Water ripples (visual effect, not computed)	水面波纹（视觉效果，非计算结果）	水面のさざ波（見た目の効果で、計算結果ではありません）
+Garis sungai tetap disambung ke hilir saat airnya tipis.	River lines stay connected downstream when the water is shallow.	水很浅时，河线仍向下游保持连续。	水が浅いときも、川の線は下流までつながって表示されます。
 Kerapatan	Density	密度	密度
 Kecepatan	Speed	速度	速さ
 Tinggi medan	Terrain height	地形高度	地形の高さ
