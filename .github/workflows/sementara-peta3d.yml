@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kerja: ["10", "11", "4m", "5m", "9m"]
+        kerja: ["10", "11", "10u", "11u", "4m", "5m", "9m"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,7 +27,7 @@ jobs:
           NODE_PATH: /tmp/pw/node_modules
           LAYAR: /tmp/layar
           SAJA: ${{ matrix.kerja }}
-          NYATA: "1"
+          NYATA: ${{ !endsWith(matrix.kerja, 'u') && '1' || '' }}
         run: |
           mkdir -p /tmp/layar; python3 -m http.server 8790 -d www >/dev/null 2>&1 &
           sleep 2; if [ $SAJA = hulu ]; then timeout 900 node tools/uji/uji_hulu_2d.js || true; else timeout 600 node tools/uji/uji_peta_3d.js || true; fi
