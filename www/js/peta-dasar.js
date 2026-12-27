@@ -42,11 +42,20 @@ const reliefKisi=(z,bb,nx,ny)=>bayangan(z,nx,ny,(bb[2]-bb[0])*kmBujur((bb[1]+bb[
 function luarDas(d,m,luar){if(luar==='warna')return;for(let i=0;i<d.length;i+=4){const a=m[i+3]/255;if(a>.99)continue;const y=.299*d[i]+.587*d[i+1]+.114*d[i+2],v=luar==='putih'?255-(255-y)*.12:150+y*.38;for(let k=0;k<3;k++)d[i+k]=d[i+k]*a+v*(1-a)}}
 // ---------- citra dari petak (kartu 10.4 dan 10.5) ----------
 // Petak 256×256 (Web Mercator) yang sama dipakai lagi saat peta digeser atau diperbesar, dan tersimpan di perangkat lewat simpanan-peta.js.
+// Citra Esri World Imagery (sama dengan pilihan "Citra satelit (Esri)" di tab 3): hanya untuk layar kartu 10.4 dan 10.5, tidak disimpan di perangkat dan tidak dipakai untuk cetak, unduhan, atau laporan.
+// blankTile=false: petak yang belum ada dijawab 404, bukan gambar kosong; petak itu diganti petak yang lebih kasar.
+const ESRI='© Esri, Vantor, Earthstar Geographics',ZESRI=18,EI=new Map(),EN=new Set();
+// Citra setajam ±0,6 m per piksel; zoom 19 di Indonesia hanya ada di kota besar. EN = petak yang belum ada, supaya tidak diminta lagi.
+// Jawaban 404 dari Esri tidak membawa izin CORS, jadi di sini terlihat sama dengan sambungan gagal: di zoom 17 ke atas dianggap belum ada, sedangkan petak zoom 16 ke bawah selalu ada,
+// jadi bila itu pun gagal padahal ada internet, layanannya menolak (misalnya jatahnya habis) dan galatnya bertanda tolak.
+async function unduhEsri(k){const h=new AbortController(),t=setTimeout(()=>h.abort(),15000);try{const r=await fetch(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${k}?blankTile=false`,{signal:h.signal,referrerPolicy:'origin'});if(!r.ok)throw new Error('Esri '+r.status);const u=URL.createObjectURL(await r.blob()),i=new Image();try{i.src=u;await i.decode();return i}finally{URL.revokeObjectURL(u)}}catch(e){if(e.name!=='AbortError'&&navigator.onLine){if(+k.split('/')[0]>16)EN.add(k);else e.tolak=true}throw e}finally{clearTimeout(t)}}
+function petakEsri(z,x,y){const k=z+'/'+y+'/'+x;if(EN.has(k))return Promise.reject(new Error('petak belum ada'));let p=EI.get(k);if(p)EI.delete(k);else{p=unduhEsri(k);p.catch(()=>EI.delete(k))}EI.set(k,p);if(EI.size>120)EI.delete(EI.keys().next().value);return p}
+const esri=(bb,w,h)=>mosaik(['esri'],bb,w,h,ZESRI,true);
 const petak=(l,z,x,y)=>`${WMTS}${l}_3857/default/g/${z}/${y}/${x}.${/^s2/.test(l)?'jpg':'png'}`;
 // L = lapisan dari bawah ke atas. Petak yang gagal diunduh diganti petak lebih kasar yang sudah tersimpan; tanpa pengganti: wajib → galat, selain itu dibiarkan kosong.
 async function mosaik(L,bb,w,h,zMaks,wajib){const z=Math.min(zMaks,Math.max(1,Math.ceil(Math.log2(w*360/((bb[2]-bb[0])*256))-.3))),n=lebarX(z),ax=xU(bb[0],z)*256,bx=xU(bb[2],z)*256,Y=lat=>yU(lat,z)*256,ay=Y(bb[3]),by=Y(bb[1]),x0=Math.floor(ax),y0=Math.floor(ay),M=kanvas(Math.ceil(bx)-x0+1,Math.ceil(by)-y0+1),q=M.getContext('2d'),T=[];
  for(let y=y0>>8;y<=(y0+M.height-1)>>8;y++)for(let x=x0>>8;x<=(x0+M.width-1)>>8;x++)T.push([x,y]);
- const satu=async(l,x,y)=>{const m=((x%n)+n)%n;try{return{i:await HidroSimpananPeta.gambar(petak(l,z,m,y)),k:0}}catch(e){for(let k=1;k<=5&&z-k>0;k++){const i=await HidroSimpananPeta.gambar(petak(l,z-k,m>>k,y>>k),{luring:true});if(i)return{i,k}}if(wajib)throw e;return null}};
+ const satu=async(l,x,y)=>{const m=((x%n)+n)%n;if(l==='esri'){let g;for(let k=0;k<=6&&z-k>0;k++)try{return{i:await petakEsri(z-k,m>>k,y>>k),k}}catch(e){g=e;if(e.tolak||!navigator.onLine)break}throw g}try{return{i:await HidroSimpananPeta.gambar(petak(l,z,m,y)),k:0}}catch(e){for(let k=1;k<=5&&z-k>0;k++){const i=await HidroSimpananPeta.gambar(petak(l,z-k,m>>k,y>>k),{luring:true});if(i)return{i,k}}if(wajib)throw e;return null}};
  for(const G of await Promise.all(L.map(l=>Promise.all(T.map(([x,y])=>satu(l,x,y))))))G.forEach((g,a)=>{if(!g)return;const[x,y]=T[a],s=256>>g.k,b=(1<<g.k)-1;q.drawImage(g.i,(x&b)*s,(y&b)*s,s,s,x*256-x0,y*256-y0,256,256)});
  // Mercator ke lintang teratur: satu gambar bila lengkungnya di bawah seperempat piksel, selain itu dibagi beberapa lajur mendatar
  const C=kanvas(w,h),g=C.getContext('2d'),lk=Math.abs(Y((bb[1]+bb[3])/2)-(ay+by)/2),N=Math.max(1,Math.ceil(Math.sqrt(lk*4)));g.imageSmoothingQuality='high';
@@ -87,5 +96,5 @@ function keLeaflet(L,m,jenis,gagal){const pane=(n,z,css)=>{const p=m.getPane(n)|
 // bidang di luar batas DAS: dunia dikurangi semua sub-DAS (aturan ganjil-genap)
 function tirai(L,m,cincin,luar){if(luar==='warna'||!cincin.length)return;const p=m.getPane('hntirai')||m.createPane('hntirai');p.style.zIndex=350;p.style.pointerEvents='none';
  L.polygon([[[-85,-180],[85,-180],[85,180],[-85,180]],...cincin.map(r=>r.map(v=>[v[1],v[0]]))],{pane:'hntirai',stroke:false,fillColor:luar==='putih'?'#fff':'#b4b8be',fillOpacity:luar==='putih'?.85:.72,interactive:false}).addTo(m)}
-window.HidroPetaDasar={JENIS,LUAR,WARNA,susun,kisi,bayangan,relief,gambar,tinggi,keLeaflet,tirai};
+window.HidroPetaDasar={ESRI,esri,JENIS,LUAR,WARNA,susun,kisi,bayangan,relief,gambar,tinggi,keLeaflet,tirai};
 })();

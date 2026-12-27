@@ -34,11 +34,13 @@ function piksel(R,k,j,x0,y0,s,w,h,p){p.fill(0);if(k==='lh'&&!R.L)return;const nx
 // besar sungai (akar luas tampungan), bukan lebar sungai sebenarnya. Nilainya dirata-ratakan dengan sel hulu dan hilirnya supaya garis tidak terputus-putus. Hanya hamparan air ≥ 3×3 sel yang tetap digambar per sel (R.hampar).
 const TINGKAT=8,lebarAlur=(b,sel)=>Math.max(1.1+4.4*b,sel*(.3+.6*b));
 function hampar(R){const{nx,ny}=R,M=new Uint8Array(nx*ny),L=[-1,0,1].flatMap(y=>[-1,0,1].map(x=>y*nx+x));for(let r=1;r<ny-1;r++)for(let c=1;c<nx-1;c++){const i=r*nx+c;if(L.every(q=>R.hm[i+q]>=10))for(const q of L)M[i+q]=1}return M}
+// ruas curam bisa berair < 8 cm padahal airnya masih mengalir dari hulu; garisnya diteruskan sampai titik keluar supaya sungai tidak terputus dan surutnya terlihat dari hulu dulu (h = urutan sel hilir, selalu lebih besar dari sel itu)
+function sambung(h,Z){for(let s=0;s<Z.length;s++)if(Z[s]&&h[s]>=0)Z[h[s]]=1}
 function alur(g,R,k,j,X,Y,m){const A=R.G.alur;if(!A||(k==='lh'&&!R.L))return;const n=A.i.length,q=KELAS[k],B=q.b,J=Math.min(R.F.length-1,Math.floor(j)),P=R.F[J].d,Q=R.F[Math.min(R.F.length-1,J+1)].d,t=j-J,G=new Map(),T=Array(TINGKAT).fill(null);
  const halus=v=>{for(let p=0;p<5;p++){const a=new Float32Array(n),w=new Float32Array(n);for(let s=0;s<n;s++){const o=A.h[s];if(o<0)continue;if(A.a[o]===s){a[s]+=v[o];w[s]++;a[o]+=v[s];w[o]++}}for(let s=0;s<n;s++)if(w[s])v[s]=v[s]/2+a[s]/w[s]/2}return v};
  const D=halus(Float32Array.from(A.i,i=>k==='d'?(CM[P[i]]*(1-t)+CM[Q[i]]*t)*R.H:R.hm[i]/100)),V=k==='vm'?halus(Float32Array.from(A.i,i=>R.vm[i]/100)):k==='tb'?halus(Float32Array.from(A.i,i=>Math.max(0,R.tb[i]-1)/60)):null;
  // U = panjang bagian basah di hulu tiap sel; cabang yang bertemu sungai lebih besar digambar bila panjangnya ≥ 6 sel
- const U=new Int32Array(n),Z=new Uint8Array(n);for(let s=0;s<n;s++)if(D[s]>=.08){U[s]++;const o=A.h[s];if(o>=0&&D[o]>=.08)U[o]=Math.max(U[o],U[s])}for(let s=n-1;s>=0;s--){const o=A.h[s];if(U[s])Z[s]=o>=0&&U[o]&&A.a[o]===s?Z[o]:U[s]>=6?(o>=0&&U[o]?Z[o]:1):0}A.tampak=Z;
+ const U=new Int32Array(n),Z=new Uint8Array(n);for(let s=0;s<n;s++)if(D[s]>=.08){U[s]++;const o=A.h[s];if(o>=0&&D[o]>=.08)U[o]=Math.max(U[o],U[s])}for(let s=n-1;s>=0;s--){const o=A.h[s];if(U[s])Z[s]=o>=0&&U[o]&&A.a[o]===s?Z[o]:U[s]>=6?(o>=0&&U[o]?Z[o]:1):0}sambung(A.h,Z);A.tampak=Z;
  // e = lebar × 100 + kelas warna (−1 = tidak digambar); sel berurutan yang sama digabung menjadi satu garis supaya ringan di HP
  const E=new Int16Array(n).fill(-1);for(let s=0;s<n;s++){if(A.h[s]<0||!Z[s])continue;const d=D[s];let K;if(k==='lh'){K=R.dom[A.i[s]];if(K<0)continue}else{const z=k==='d'||k==='hm'?d:V?V[s]:Math.max(1,R.bh[A.i[s]]);K=B.length-1;while(K>0&&z<B[K])K--}E[s]=Math.min(TINGKAT-1,A.b[s]*TINGKAT|0)*100+K}
  const ruas=(kunci,taruh)=>{for(let s=0;s<n;s++){const e=kunci(s),u=A.a[s];if(e<0||(u>=0&&kunci(u)===e))continue;const p=taruh(e);let q=s;p.moveTo(X(A.x[q]),Y(A.y[q]));do{const o=A.h[q];p.lineTo(X(A.x[o]),Y(A.y[o]));if(A.a[o]!==q)break;q=o}while(kunci(q)===e)}};
@@ -132,5 +134,5 @@ function geotiff(v,nx,ny,bb){const E=[[256,4,1,nx],[257,4,1,ny],[258,3,1,32],[25
  const L=8+2+E.length*12+4,B=E.reduce((a,e)=>a+(Array.isArray(e[3])?e[3].length*(e[1]===12?8:2):typeof e[3]==='string'?6:0),0),awal=(L+B+7)&~7,b=new ArrayBuffer(awal+nx*ny*4),D=new DataView(b);D.setUint16(0,0x4949);D.setUint16(2,42,true);D.setUint32(4,8,true);D.setUint16(8,E.length,true);let x=L;
  E.forEach(([t,j,n,w],i)=>{const o=10+i*12;D.setUint16(o,t,true);D.setUint16(o+2,j,true);D.setUint32(o+4,n,true);if(t===273)w=awal;if(Array.isArray(w)){D.setUint32(o+8,x,true);for(const q of w){if(j===12){D.setFloat64(x,q,true);x+=8}else{D.setUint16(x,q,true);x+=2}}}else if(typeof w==='string'){D.setUint32(o+8,x,true);for(const q of w)D.setUint8(x++,q.charCodeAt(0))}else if(j===3)D.setUint16(o+8,w,true);else D.setUint32(o+8,w,true)});
  for(let i=0;i<nx*ny;i++)D.setFloat32(awal+i*4,v[i],true);return b}
-window.HidroGenanganPeta={buat,piksel,siap,lembar,geotiff,LAPIS,KELAS,legenda,tulis,noktah,infoTitik};
+window.HidroGenanganPeta={sambung,bingkai,buat,piksel,siap,lembar,geotiff,LAPIS,KELAS,legenda,tulis,noktah,infoTitik};
 })();

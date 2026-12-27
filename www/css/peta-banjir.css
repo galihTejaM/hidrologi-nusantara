@@ -1,0 +1,32 @@
+/* Peta banjir 2D/3D kartu 10.4 dan 10.5 (hulu-peta3d.js) dan layar penuhnya (layar-penuh.js). Dimuat sesudah app.css. */
+:is(#gnbox,#hlbox) .gnpeta:has([data-hl3]){border-radius:14px;cursor:grab}:is(#gnbox,#hlbox) .gnpeta:has([data-hl3]):active{cursor:grabbing}
+.gnpeta .gnsmb{position:absolute;right:0;bottom:0;padding:0 6px;font-size:10.5px;line-height:16px;color:#14222e;background:#ffffffb8;border-radius:6px 0 0 0;pointer-events:none;max-width:80%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gnpeta .gnsmb:empty{display:none}
+/* tombol peta: putih melayang seperti aplikasi peta, dikelompokkan */
+:is(#gnbox,#hlbox) .gnzum:has([data-hl3]){bottom:24px;gap:8px}:is(#gnbox,#hlbox) .gnzum [data-hl3]{background:var(--sf);color:var(--tx);border-radius:12px;box-shadow:0 1px 6px #0006}:is(#gnbox,#hlbox) .gnzum [data-hl3] svg{fill:currentColor}:is(#gnbox,#hlbox) .gnzum [data-hl3=tiga][aria-pressed=true]{background:var(--c1);color:var(--sf)}:is(#gnbox,#hlbox) .gnzum [data-hl3]:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+/* keterangan titik menempel di titik yang diketuk (letaknya dari hulu-peta3d.js) */
+:is(#gnbox,#hlbox) .gnpeta:has([data-hl3]) .gninf{left:0;top:0;right:auto;bottom:auto;width:max-content;max-width:min(270px,80%);border-radius:12px;will-change:transform}
+@media (max-width:600px){:is(#gnbox,#hlbox) .gnpeta:has([data-hl3]){height:clamp(370px,56vh,520px)}}
+/* garis waktu = grafik debit, hanya di layar penuh */
+.gnput .lpw{position:relative;flex:1;min-width:0;display:flex}.gnput .lpw canvas{display:none}.lpgw .gnput .lpw{height:52px}.lpgw .gnput .lpw canvas{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}:is(#gnbox,#hlbox) .lpgw .gnput .lpw input{position:relative;height:100%;width:100%;margin:0;opacity:0;cursor:pointer;touch-action:none}.lpgw .gnput .lpw:has(input:focus-visible){outline:3px solid var(--c1);outline-offset:2px;border-radius:8px}
+.lpn .lph [data-lp=grafik]{display:none}
+/* HP mendatar: peta memenuhi layar */
+@media (max-height:500px){
+ :is(#gnbox,#hlbox) .lpn{--ki:calc(10px + env(safe-area-inset-left,0px));--ka:calc(10px + env(safe-area-inset-right,0px));--at:calc(8px + env(safe-area-inset-top,0px));--ba:calc(8px + env(safe-area-inset-bottom,0px));padding:0}
+ .lpn[open]{display:block;scrollbar-gutter:auto}:is(#gnbox,#hlbox) .lpn :is(.lpi,#gnpt,#hlpt){position:absolute;inset:0;width:100vw;max-width:none;margin:0;padding:0;display:block}
+ :is(#gnbox,#hlbox) .lpn .gnpeta{position:absolute;inset:0;width:100vw;max-width:none;margin:0;height:100%;border-radius:0;padding:calc(env(safe-area-inset-top,0px) - 2px) 0 0 env(safe-area-inset-left,0px)}
+ .lpn .lph{position:absolute;right:var(--ka);top:var(--at);z-index:3}.lpn .lph b{display:none}.lpn .lph .btn,.lpn .lph [data-lp=grafik]{display:block;background:var(--sf);border-color:transparent;box-shadow:0 1px 6px #0006}
+ :is(#gnbox,#hlbox) .lpn :is(.gnput,.gnlap){position:absolute;bottom:var(--ba);z-index:2;height:60px;padding:8px;background:var(--sf);box-shadow:0 1px 8px #0006;align-items:center}
+ :is(#gnbox,#hlbox) .lpn .gnput{left:var(--ki);width:calc((100% - var(--ki) - var(--ka))*.6);border-radius:16px 0 0 16px}:is(#gnbox,#hlbox) .lpn .gnput .btn{min-width:76px;margin:0}.lpgw .gnput .lpw{height:46px}
+ :is(#gnbox,#hlbox) .lpn .gnlap{right:var(--ka);width:calc((100% - var(--ki) - var(--ka))*.4);border-radius:0 16px 16px 0;clip-path:inset(-9px -9px -9px 0)}
+ :is(#gnbox,#hlbox) .lpn .gnleg{position:absolute;left:var(--ki);bottom:calc(var(--ba) + 68px);z-index:1;max-width:46%;background:var(--sf);border-radius:12px;padding:5px 12px;font-size:12.5px;gap:2px 10px;pointer-events:none;box-shadow:0 1px 6px #0006}:is(#gnbox,#hlbox) .lpn .hltg{flex:1 0 170px}
+ :is(#gnbox,#hlbox) .lpn .gnzum{left:auto;right:var(--ka);bottom:calc(var(--ba) + 68px);grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:44px;gap:6px}
+ .lpn .gnpeta .gnsmb{right:var(--ka);bottom:calc(var(--ba) + 116px);border-radius:6px;max-width:44%}
+ :is(#gnbox,#hlbox) .lpn .gninf{max-width:min(300px,46%)}
+ :is(#gnbox,#hlbox) .lpn .hlatur{position:absolute;right:var(--ka);top:calc(var(--at) + 52px);z-index:4;width:min(430px,64%);max-height:calc(100% - var(--at) - var(--ba) - 60px);overflow:auto;background:var(--sf);border-radius:14px;padding:6px 14px;box-shadow:0 2px 12px #0007}
+ .lpn .lpg{display:none}.lpn.grf .lpg{display:grid;position:absolute;left:var(--ki);right:var(--ka);bottom:calc(var(--ba) + 68px);z-index:3;background:var(--sf);border-radius:14px;padding:8px 12px;box-shadow:0 2px 12px #0007}.lpn.grf :is(.gnleg,.gnzum,.gnsmb){visibility:hidden}:is(#gnbox,#hlbox) .lpn .gngr{height:92px}.lpn figcaption{font-size:12.5px;margin:0}
+}
+/* pilihan tampilan medan: Citra satelit atau Model */
+:is(#gnbox,#hlbox) .hlgaya{align-self:center;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:4px 0;border-radius:14px;background:var(--bd)}:is(#gnbox,#hlbox) .hlgaya .btn{min-height:44px;margin:0;padding:6px 10px;border:0;border-radius:10px;background:transparent;color:var(--tx)}:is(#gnbox,#hlbox) .hlgaya .btn[aria-pressed=true]{background:var(--c1);color:var(--sf)}.gnpeta.gmodel .gnsmb{display:none}
+:is(#gnbox,#hlbox) .hlwarna>span{font-size:14px;display:block;margin-top:4px}:is(#gnbox,#hlbox) .hlwarna .hlgaya{grid-template-columns:repeat(3,1fr)}:is(#gnbox,#hlbox) .hlwarna .btn{padding:6px 4px;font-size:13.5px;line-height:1.2}
+/* tepi kanan deretan lapisan memudar: tanda bahwa masih bisa digeser */
+@media (max-height:500px){.lpn .gnlap::after{content:"";position:sticky;right:-8px;flex:0 0 40px;align-self:stretch;margin:-8px 0 -8px -40px;background:linear-gradient(90deg,transparent,var(--sf) 80%);pointer-events:none}:is(#gnbox,#hlbox) .lpn .gnlap{padding-right:8px}.lpn .gnlap .btn:last-of-type{margin-right:32px}}

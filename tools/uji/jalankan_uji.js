@@ -2,7 +2,7 @@
 // yang tidak butuh akun Firebase atau internet. Keluar dengan kode 1 bila ada satu saja yang gagal.
 //   npm test                          semua uji pagar
 //   npm test -- uji_angka_kunci       hanya uji yang disebut
-//   npm test -- --bagian=1/3          sepertiga pertama uji pagar (GitHub Actions membaginya ke 3 mesin; bersama-sama tetap semua uji)
+//   npm test -- --bagian=1/4          seperempat pertama uji pagar (GitHub Actions membaginya ke 4 mesin; bersama-sama tetap semua uji)
 // Uji tampilan dan uji yang butuh emulator Firebase tetap dijalankan terpisah (lihat README bagian Uji).
 const http=require('http'),fs=require('fs'),path=require('path'),{spawn}=require('child_process');
 const AKAR=path.join(__dirname,'..','..'),WWW=path.join(AKAR,'www'),PORT=8790;
@@ -31,6 +31,7 @@ const PAGAR=[
  'uji_alur_sungai',        // alur sungai terbaru (10.4): petak Sentinel-2, lintasan, koreksi DEM, garis vs sungai sebenarnya (citra tiruan), impor, mati = hasil semula, simpan-pulihkan, 4 bahasa
  'uji_simpanan_peta',      // simpanan peta di perangkat (10.4, 10.5): batas ukuran, letak citra dari petak, dibuka lagi tanpa internet, Setelan, 4 bahasa
  'uji_hulu_2d',            // banjir 2D di hulu bendungan (10.5): mesin dan alur vs hitungan tangan, hujan = kartu 5.5, neraca air, simpan-pulihkan, laporan, server mati, HP 360 px, 4 bahasa
+ 'uji_peta_3d',            // peta 2D/3D kartu 10.4 dan 10.5: citra Esri dan cadangannya, gerakan jari, arus, layar penuh mendatar, 4 bahasa, kerja prosesor
  'uji_hulu_gpu',           // hitungan GPU kartu 10.5 = CPU (WebGPU tiruan); GPU tidak ada, mati, salah, atau lebih lambat → CPU dengan angka yang sama
  'uji_banjir_kejadian',    // banjir kejadian nyata: hujan rencana sebagai kejadian = tab 5, hitungan terpisah, server tiruan, simpan-pulihkan
  'uji_pembanding',         // mesin cara HEC-HMS vs HEC-HMS asli
@@ -86,7 +87,7 @@ function jalankan(n){return new Promise(ok=>{const t0=Date.now();const p=spawn(p
 module.exports={PAGAR,server}; // dipakai juga oleh tools/audit/audit.js
 if(require.main===module)(async()=>{fs.mkdirSync((require('./folder').TMP+'/pt'),{recursive:true});
  const bg=/^--bagian=(\d+)\/(\d+)$/.exec(process.argv.find(x=>x.startsWith('--bagian'))||''),pilih=process.argv.slice(2).filter(x=>!x.startsWith('--')).map(x=>x.replace(/\.js$/,''));
- if(process.argv.some(x=>x.startsWith('--')&&!bg)||(bg&&!(+bg[1]>=1&&+bg[1]<=+bg[2]))){console.error('Pilihan tidak dikenal; contoh yang benar: --bagian=1/3');process.exit(1)}
+ if(process.argv.some(x=>x.startsWith('--')&&!bg)||(bg&&!(+bg[1]>=1&&+bg[1]<=+bg[2]))){console.error('Pilihan tidak dikenal; contoh yang benar: --bagian=1/4');process.exit(1)}
  const semua=pilih.length?pilih:PAGAR,daftar=bg?semua.filter((_,i)=>i%bg[2]===bg[1]-1):semua;
  const s=await server();console.log(s?`Server www/ di http://127.0.0.1:${PORT}`:`Port ${PORT} sudah dipakai, memakai server yang ada`);
  const hasil=[];for(const n of daftar){process.stdout.write(`▶ ${n} … `);const h=await jalankan(n);hasil.push(h);
