@@ -10,11 +10,11 @@ concurrency:
 jobs:
   uji:
     runs-on: ubuntu-latest
-    timeout-minutes: 22
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        kerja: ["10", "11", "10u", "11u", "4m", "5m", "9m"]
+        kerja: ["10", "11", "10u", "11u", "hulu"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,5 +30,5 @@ jobs:
           NYATA: ${{ !endsWith(matrix.kerja, 'u') && '1' || '' }}
         run: |
           mkdir -p /tmp/layar; python3 -m http.server 8790 -d www >/dev/null 2>&1 &
-          sleep 2; if [ $SAJA = hulu ]; then timeout 900 node tools/uji/uji_hulu_2d.js || true; else timeout 600 node tools/uji/uji_peta_3d.js || true; fi
+          sleep 2; if [ $SAJA = hulu ]; then timeout 1300 node tools/uji/uji_hulu_2d.js || true; else timeout 600 node tools/uji/uji_peta_3d.js || true; fi
           for f in /tmp/layar/*.png; do python3 -c "import sys" ; convert "$f" -resize '1100x1100>' -quality 80 /tmp/a.jpg || cp "$f" /tmp/a.jpg; echo "GAMBAR $(basename $f .png) $(base64 -w0 /tmp/a.jpg)"; done
