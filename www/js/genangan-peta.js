@@ -132,5 +132,5 @@ function geotiff(v,nx,ny,bb){const E=[[256,4,1,nx],[257,4,1,ny],[258,3,1,32],[25
  const L=8+2+E.length*12+4,B=E.reduce((a,e)=>a+(Array.isArray(e[3])?e[3].length*(e[1]===12?8:2):typeof e[3]==='string'?6:0),0),awal=(L+B+7)&~7,b=new ArrayBuffer(awal+nx*ny*4),D=new DataView(b);D.setUint16(0,0x4949);D.setUint16(2,42,true);D.setUint32(4,8,true);D.setUint16(8,E.length,true);let x=L;
  E.forEach(([t,j,n,w],i)=>{const o=10+i*12;D.setUint16(o,t,true);D.setUint16(o+2,j,true);D.setUint32(o+4,n,true);if(t===273)w=awal;if(Array.isArray(w)){D.setUint32(o+8,x,true);for(const q of w){if(j===12){D.setFloat64(x,q,true);x+=8}else{D.setUint16(x,q,true);x+=2}}}else if(typeof w==='string'){D.setUint32(o+8,x,true);for(const q of w)D.setUint8(x++,q.charCodeAt(0))}else if(j===3)D.setUint16(o+8,w,true);else D.setUint32(o+8,w,true)});
  for(let i=0;i<nx*ny;i++)D.setFloat32(awal+i*4,v[i],true);return b}
-window.HidroGenanganPeta={buat,piksel,siap,lembar,geotiff,LAPIS,KELAS,legenda,tulis,noktah,infoTitik};
+window.HidroGenanganPeta={bingkai,buat,piksel,siap,lembar,geotiff,LAPIS,KELAS,legenda,tulis,noktah,infoTitik};
 })();
