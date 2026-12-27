@@ -2,7 +2,7 @@
 // yang tidak butuh akun Firebase atau internet. Keluar dengan kode 1 bila ada satu saja yang gagal.
 //   npm test                          semua uji pagar
 //   npm test -- uji_angka_kunci       hanya uji yang disebut
-//   npm test -- --bagian=1/3          sepertiga pertama uji pagar (GitHub Actions membaginya ke 3 mesin; bersama-sama tetap semua uji)
+//   npm test -- --bagian=1/4          seperempat pertama uji pagar (GitHub Actions membaginya ke 4 mesin; bersama-sama tetap semua uji)
 // Uji tampilan dan uji yang butuh emulator Firebase tetap dijalankan terpisah (lihat README bagian Uji).
 const http=require('http'),fs=require('fs'),path=require('path'),{spawn}=require('child_process');
 const AKAR=path.join(__dirname,'..','..'),WWW=path.join(AKAR,'www'),PORT=8790;
@@ -87,7 +87,7 @@ function jalankan(n){return new Promise(ok=>{const t0=Date.now();const p=spawn(p
 module.exports={PAGAR,server}; // dipakai juga oleh tools/audit/audit.js
 if(require.main===module)(async()=>{fs.mkdirSync((require('./folder').TMP+'/pt'),{recursive:true});
  const bg=/^--bagian=(\d+)\/(\d+)$/.exec(process.argv.find(x=>x.startsWith('--bagian'))||''),pilih=process.argv.slice(2).filter(x=>!x.startsWith('--')).map(x=>x.replace(/\.js$/,''));
- if(process.argv.some(x=>x.startsWith('--')&&!bg)||(bg&&!(+bg[1]>=1&&+bg[1]<=+bg[2]))){console.error('Pilihan tidak dikenal; contoh yang benar: --bagian=1/3');process.exit(1)}
+ if(process.argv.some(x=>x.startsWith('--')&&!bg)||(bg&&!(+bg[1]>=1&&+bg[1]<=+bg[2]))){console.error('Pilihan tidak dikenal; contoh yang benar: --bagian=1/4');process.exit(1)}
  const semua=pilih.length?pilih:PAGAR,daftar=bg?semua.filter((_,i)=>i%bg[2]===bg[1]-1):semua;
  const s=await server();console.log(s?`Server www/ di http://127.0.0.1:${PORT}`:`Port ${PORT} sudah dipakai, memakai server yang ada`);
  const hasil=[];for(const n of daftar){process.stdout.write(`▶ ${n} … `);const h=await jalankan(n);hasil.push(h);
