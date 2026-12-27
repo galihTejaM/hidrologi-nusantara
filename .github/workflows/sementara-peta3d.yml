@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kerja: ["10", "11", "9m", "hulu"]
+        kerja: ["10", "11", "4m", "5m", "9m"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
