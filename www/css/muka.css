@@ -27,9 +27,26 @@ html.locked #gate.hn-latar{background:#1a2a44!important}
 
 html.locked #gate:has(> .gkembali:not([hidden])){padding-top:calc(12px + env(safe-area-inset-top,0px))}
 /* HP pendek: jarak di dalam kotak masuk sedikit dirapatkan agar lebih banyak muat tanpa digulir (isi kotak tidak berubah) */
-@media (max-width:600px) and (max-height:900px){
-html.locked #gate.hn-latar{gap:10px}
-#gate.hn-latar .gcard{padding-top:18px;padding-bottom:16px}
-#gate.hn-latar .gcard .gsub{margin-bottom:12px}
-#gate.hn-latar .gcard form{gap:8px}
+/* HP (layar sampai 960 px tinggi): kotak masuk dipadatkan agar muat satu layar tanpa digulir */
+@media (max-width:600px) and (max-height:960px){
+html.locked #gate.hn-latar{gap:8px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+#gate.hn-latar .gkembali{min-height:36px}
+#gate.hn-latar .gcard{padding:14px 18px 12px}
+#gate.hn-latar .gcard .glang{margin:0 0 6px}
+#gate.hn-latar .gcard .glogo{width:42px;height:42px;border-radius:13px;margin:0 auto 6px}
+#gate.hn-latar .gcard .glogo svg{width:24px;height:24px}
+#gate.hn-latar .gcard h1{font-size:20px}
+#gate.hn-latar .gcard .gsub{margin:2px 0 10px}
+#gate.hn-latar .gcard .gtabs{margin-bottom:10px}
+#gate.hn-latar .gcard .gtabs button{padding:7px}
+#gate.hn-latar .gcard form{gap:7px}
+#gate.hn-latar .gcard input{padding-top:10px;padding-bottom:10px}
+#gate.hn-latar .gcard .gck{min-height:28px}
+#gate.hn-latar .gcard .gck .gnote{display:none}
+#gate.hn-latar .gcard .ggo{min-height:46px}
+#gate.hn-latar .gver{margin-top:10px;gap:6px}
+#gate.hn-latar .gver .gpin{min-height:46px;padding:6px 12px}
+#gate.hn-latar .gver .gpin i,#gate.hn-latar .gver .gpin i img{width:32px;height:32px}
+#gate.hn-latar .gver .gpin small{display:none}
+#gate.hn-latar .gfoot{display:none}
 }

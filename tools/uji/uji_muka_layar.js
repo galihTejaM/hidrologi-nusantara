@@ -83,9 +83,10 @@ const LAYAR=[
    await pg.evaluate(()=>document.getElementById('muka').shadowRoot.querySelector('[data-mk="in"]').click());await sleep(900);
    const m2=await pg.evaluate(()=>{const g=document.getElementById('gate'),kv=g.querySelector('canvas'),card=g.querySelector('.gcard').getBoundingClientRect(),kb=document.getElementById('gkembali');
     return{muka:!document.getElementById('muka').hidden,latar:g.classList.contains('hn-latar'),kanvas:!!kv&&kv.getBoundingClientRect().width>=innerWidth-1,form:!!document.getElementById('gform'),
-     kartu:card.left>=-1&&card.right<=innerWidth+1&&card.width>200,kembali:!!kb&&!kb.hidden&&kb.getBoundingClientRect().width>0,tumpang:!!kb&&kb.getBoundingClientRect().bottom>card.top+1,geser:document.documentElement.scrollWidth-innerWidth}});
+     kartu:card.left>=-1&&card.right<=innerWidth+1&&card.width>200,kembali:!!kb&&!kb.hidden&&kb.getBoundingClientRect().width>0,tumpang:!!kb&&kb.getBoundingClientRect().bottom>card.top+1,lebih:g.scrollHeight-g.clientHeight,geser:document.documentElement.scrollWidth-innerWidth}});
    cek(`${nm} ${n}: Masuk membuka kotak masuk, latar timelapse di baliknya, tombol Halaman muka di atas kotak (tidak menutupi)`,!m2.muka&&m2.latar&&m2.kanvas&&m2.form&&m2.kartu&&m2.kembali&&!m2.tumpang&&m2.geser<=1,m2);
    await pg.screenshot({path:path.join(OUT,`${nm}-${n}-4-masuk.png`)});
+   if(w<600&&sentuh)cek(`${nm} ${n}: kotak masuk muat satu layar tanpa digulir (lebih ${m2.lebih} px)`,h<900||m2.lebih<=1,{lebih:m2.lebih,h});
    ringkas.push(`${nm} ${n} ${w}×${h}@${dpr}x: kanvas ${u.kanvas.w}×${u.kanvas.h} (${(kw).toFixed(2)}×), ${fps} fps`);
    cek(`${nm} ${n}: tanpa galat skrip`,!err.length,err);await c.close()}
   // gelap, APK, gerak dikurangi, 4 bahasa
