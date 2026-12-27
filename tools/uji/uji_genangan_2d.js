@@ -1,13 +1,14 @@
 // Uji kartu 10.4 2D keruntuhan bendungan (genangan-mesin, -medan, -sumber, -peta, -kartu).
 // 1. mesin vs acuan independen: danau diam; gelombang di bidang datar (solusi eksak de Almeida dkk. 2012, pers. 50–51); kedalaman normal Manning;
 //    neraca volume; inti JavaScript = inti WebAssembly
+//    palung sungai di dalam sel: kedalaman normal Manning, neraca, lembah bersungai sampai laut dan tidak bergantung ukuran sel
 // 2. medan: panjang derajat WGS84, isi celah, koreksi tajuk, laut, jalur air, tingkat bahaya ARR 2019
 // 3. kartu dengan lembah buatan: debit bobol vs rumus Froehlich, neraca, tabel = GeoTIFF unduhan, simpan-pulihkan, laporan, sinkron dengan 8.3, Qp tetap
 // 4. server elevasi mati, DEM pengguna, DAS di luar Maluku, tepi air saat diperbesar, pekerjaan kosong, 4 bahasa, HP 360 px, laptop, kontras, CPU 4x/6x
 // Semua layanan (elevasi, tutupan lahan, citra) ditiru di sini, tanpa internet.
 // Siapkan: python3 -m http.server 8790 -d www   lalu: node tools/uji/uji_genangan_2d.js
 const {chromium}=require('playwright'),fs=require('fs');const {TMP}=require('./folder');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const M=require('../../www/js/genangan-mesin.js'),D=require('../../www/js/genangan-medan.js');
+const M=require('../../www/js/genangan-mesin.js'),D=require('../../www/js/genangan-medan.js'),P=require('../../www/js/genangan-palung.js');
 let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{gagal++;console.log('  ✗',n,info===undefined?'':JSON.stringify(info).slice(0,900))}};
 const maks=a=>{let m=-Infinity;for(const v of a)if(v>m)m=v;return m},acak=(s=7)=>()=>(s=(s*16807)%2147483647)/2147483647;
 
@@ -25,6 +26,20 @@ function mesin(){console.log('1. Mesin');const W=new WebAssembly.Module(Buffer.f
  {const nx=80,ny=70,N=nx*ny,R=acak(3),z=new Float32Array(N),n=new Float32Array(N);for(let i=0;i<N;i++){z[i]=20-(i/nx|0)*.2+Math.abs(i%nx-40)*.15+R()*.5;n[i]=.03+R()*.06}const laut=new Uint8Array(N);for(let c=0;c<nx;c++)laut[N-1-c]=1;
   const p={nx,ny,dx:90,dy:92,z,n,laut,sumber:[5*nx+40],debit:M.debitDari([0,3600,14400],[50,3000,50])},A=G(p),B=M.Genangan(p);A.maju(14400);B.maju(14400);let e=0;for(let i=0;i<N;i++)e=Math.max(e,Math.abs(A.hm[i]-B.hm[i]));cek(`inti JavaScript = WebAssembly (beda kedalaman maks ${(e*1e3).toFixed(3)} mm)`,e<1e-3&&maks(A.hm)>1,e);
   const m=50*3600+2950*1800+50*10800+2950*5400;cek('volume masuk = luas di bawah hidrograf',Math.abs(A.masuk/m-1)<2e-3,[A.masuk,m])}}
+
+// ---------- 1b. palung sungai ----------
+function palung(){console.log('1b. Palung sungai');const W=new WebAssembly.Module(Buffer.from(M.INTI,'base64'));
+ // kedalaman normal dicari terpisah dengan bagi dua pada rumus Manning penampang persegi
+ {const T=[[500,100,3e-4,.04],[4,111,2e-3,.04],[7000,120,1e-3,.03]],e=T.map(([Q,w,S,n])=>{let a=0,b=200;for(let k=0;k<80;k++){const y=(a+b)/2,A=w*y;(A*Math.pow(A/(w+2*y),2/3)*Math.sqrt(S)/n<Q)?a=y:b=y}return Math.abs(P.normal(Q,w,S,n)/a-1)});cek('kedalaman normal penampang persegi = bagi dua Manning',e.every(v=>v<1e-6),e)}
+ // sungai lurus 20 km selebar 80 m di dataran miring 0,05% menuju laut; DEM 1″ hanya memuat muka airnya (tebing 2 m)
+ const bb=[127,-3.4,127+720/3600,-3.4+240/3600],nx=720,ny=240,z=new Float32Array(nx*ny),L=new Uint8Array(9*nx*ny).fill(40),kol=660;for(let r=0;r<ny;r++)for(let c=0;c<nx;c++){const i=r*nx+c,m=(kol-c)*30.8*5e-4;z[i]=c>=kol?0:Math.abs(r-120)<=1?m+.02:m+2+Math.abs(r-120)*.01;if(c>=kol)for(let y=0;y<3;y++)for(let x=0;x<3;x++)L[(3*r+y)*3*nx+3*c+x]=80}
+ const titik=[bb[0]+(60.5)/3600,bb[3]-120.5/3600],medan=(k,p)=>D.susun({z:z.slice(),L,nx,ny,k,bb,koreksi:false,titik,palung:p}),jalan=(G,q,jam,w=W,c=G.palung,o={})=>{const S=M.Genangan({nx:G.nx,ny:G.ny,dx:G.dx,dy:G.dy,z:G.z,n:G.n,laut:G.laut,sumber:G.sumber,wasm:w,debit:M.debitDari(...q),palung:c&&{U:G.palung.U,D:c.D,n:c.n,laut:G.palung.laut},...o});S.maju(jam*3600);return S};
+ {const G=medan(4,{ukur:4,q0:50}),U=G.palung.U,S=jalan(G,[[0,1],[50,50]],10),a=U.i.length>>1,y=P.normal(50,U.w[a],5e-4),h=S.palung.kedalaman(a);cek(`letak dan ukuran: lebar ${U.w[a].toFixed(0)} m vs 92 m (3 sel 1″), panjang ${(U.jarak[U.jarak.length-1]/1000).toFixed(1)} km vs 18,5 km`,Math.abs(U.w[a]-92.5)<8&&Math.abs(U.jarak[U.jarak.length-1]-600*30.8)<400,[U.w[a],U.jarak[U.jarak.length-1]]);
+  cek(`debit tetap 50 m³/s: kedalaman ${h.toFixed(3)} m = normal Manning ${y.toFixed(3)} m`,Math.abs(h/y-1)<.02,[h,y]);cek('debit sungai awal bukan banjir: tidak ada sel yang tercatat tergenang',!S.hm.some((v,i)=>v>=.1&&!G.laut[i]))}
+ const Q=[[0,1800,7200],[5,1500,5]],T=[4,3,2].map(k=>{const G=medan(k,{q2:300,q0:5}),S=jalan(G,Q,24),t=D.titik(G);return{k,t:S.tiba[t[t.length-1].i]/3600,ke:S.keluar/1e6,e:(S.masuk-S.keluar-S.volume())/S.masuk}});cek(`neraca air dengan palung ${T.map(v=>(v.e*100).toExponential(0)+'%').join(', ')}`,T.every(v=>Math.abs(v.e)<1e-4),T);
+ cek(`banjir sampai laut; sel 123, 92, 61 m sepakat: tiba ${T.map(v=>v.t.toFixed(2)).join(', ')} jam, ke laut ${T.map(v=>v.ke.toFixed(2)).join(', ')} juta m³`,T.every(v=>v.ke>1&&Math.abs(v.t/T[0].t-1)<.1&&Math.abs(v.ke/T[0].ke-1)<.1),T);
+ {const G=medan(4,{q2:300,q0:5}),A=jalan(G,Q,8),B=jalan(G,Q,8,null),C=jalan(G,Q,8,W,G.palung.cepat),K=jalan(G,Q,8,W,G.palung,{alfa:.35});let e=0,f=0;for(let i=0;i<A.hm.length;i++){if(G.laut[i])continue;e=Math.max(e,Math.abs(A.hm[i]-B.hm[i]));f=Math.max(f,Math.abs(A.hm[i]-K.hm[i]))}cek(`palung: inti JavaScript = WebAssembly (${(e*1e3).toFixed(2)} mm); langkah waktu separuhnya mengubah kedalaman maks ≤ ${(f*100).toFixed(1)} cm`,e<5e-3&&f<.1,[e,f]);
+  const t=D.titik(G);cek('palung lebih dalam dan licin: air tiba lebih cepat di semua titik',t.every(p=>C.tiba[p.i]>=0&&C.tiba[p.i]<A.tiba[p.i]),t.map(p=>[p.km,C.tiba[p.i],A.tiba[p.i]]));cek('tanpa pilihan palung medan tetap seperti semula',medan(4).palung===undefined)}}
 
 // ---------- 2. medan ----------
 function medan(){console.log('2. Medan');
@@ -48,7 +63,7 @@ const lahan=(lon,lat)=>{const[x0,y0]=lon<118?BD.kalimantan:BD.maluku,x=(lon-x0)*
 const {tiff,png}=require('./medan_tiruan');
 const HIJAU=png(8,8,()=>[40,120,60]),UB=new Map(),ubin=(z,x,y)=>{const k=[z,x,y].join();if(!UB.has(k)){const n=2**z*256;UB.set(k,png(256,256,(i,j)=>{const lon=(x*256+i+.5)/n*360-180,lat=Math.atan(Math.sinh(Math.PI*(1-2*(y*256+j+.5)/n)))*180/Math.PI,v=Math.round((tanah(lon,lat)+32768)*256);return[v>>16,v>>8&255,v&255]}))}return UB.get(k)};
 
-(async()=>{mesin();medan();const br=await chromium.launch({args:['--disable-3d-apis']});/* peta kanvas cadangan; peta WebGL2 kartu ini diuji di uji_peta_3d */
+(async()=>{mesin();palung();medan();const br=await chromium.launch({args:['--disable-3d-apis']});/* peta kanvas cadangan; peta WebGL2 kartu ini diuji di uji_peta_3d */
  const buat=async(lb='id',ww=360,tema='terang',mati=false)=>{const c=await br.newContext(Object.assign({viewport:{width:ww,height:ww<500?780:900},acceptDownloads:true},ww<500?{isMobile:true,hasTouch:true,deviceScaleFactor:2}:{})),minta=[],C={'access-control-allow-origin':'*','access-control-allow-headers':'authorization'};
   await c.route(/^https?:\/\/(?!127)/,r=>{const u=new URL(r.request().url());if(u.pathname==='/medan'){if(mati)return r.abort();if(r.request().method()==='OPTIONS')return r.fulfill({status:200,headers:C});const q=u.searchParams,m=/^([NS])(\d\d)E(\d\d\d)$/.exec(q.get('ubin')),lat=(m[1]==='S'?-1:1)*m[2],lon=+m[3],lh=q.get('isi')==='lahan';minta.push([u.search,r.request().headers().authorization]);
      const T=lh?tiff(36000,36000,lon,lat+3,1/12000,1,lahan):tiff(3600,3600,lon-S/2,lat+1+S/2,S,4,tanah),a=+q.get('a'),n=Math.min(+q.get('n'),T.besar-a);return r.fulfill({status:200,headers:C,body:T.baca(a,n)})}
@@ -70,15 +85,16 @@ const HIJAU=png(8,8,()=>[40,120,60]),UB=new Map(),ubin=(z,x,y)=>{const k=[z,x,y]
   await pg.click('[data-gn=hitung]');await sleep(300);cek('Hitung tanpa isian: diminta melengkapi, bukan galat',await pg.evaluate(()=>/data perlu dilengkapi/.test(gnst.textContent)));
   await isi(pg,{gndas:'53175',gnatas:'101'});cek('elevasi puncak di bawah dasar ditolak dengan petunjuk koma',await pg.evaluate(()=>/koma/.test(gnket.textContent)));
   await isi(pg,DATA());const s=await pg.evaluate(()=>[krbhw.value,krbv.value]);cek('elevasi dan volume masuk ke kartu Keruntuhan bendungan (hw 47,825 m)',s.join()==='47.825,50.05',s);
-  await hitung(pg);const d=await angka(pg),R=await pg.evaluate(()=>{const R=HidroGenanganKartu.hasil();return{nx:R.nx,ny:R.ny,dx:R.dx,dy:R.dy,isi:R.isi,cara:R.cara,peta:!!R.sumberPeta,z:R.G.z[R.awal]}});
+  await hitung(pg);const d=await angka(pg),R=await pg.evaluate(()=>{const R=HidroGenanganKartu.hasil();return{nx:R.nx,ny:R.ny,dx:R.dx,dy:R.dy,isi:R.isi,cara:R.cara,peta:!!R.sumberPeta,z:R.G.z[R.awal],w:[...R.bagianBasah]}});
   // Froehlich (1995): Qp = 0,607 V^0,295 hw^1,24
   const q=.607*Math.pow(50.05e6,.295)*Math.pow(47.825,1.24);cek(`debit puncak ${d.Qp} = Froehlich ${q.toFixed(0)} m³/s`,Math.abs(d.Qp-q)<=1,d);cek(`neraca air ${(d.galat*100).toExponential(1)}%; volume masuk ${d.masuk} juta m³`,Math.abs(d.galat)<1e-4&&Math.abs(d.masuk/50.05-1)<.01,d);
   cek('elevasi dan lahan dari server, lewat token login',R.isi==='glo30'&&d.lahan&&pg.minta.every(x=>x[1]==='Bearer uji')&&Math.abs(R.z-tanah(...BD.maluku))<1.5,[R,pg.minta.length]);
   const T=d.titik.filter(t=>t.length>1);cek('makin ke hilir air makin lambat tiba',T.length>=4&&T.every((t,i)=>!i||t[1]>=T[i-1][1]),d.titik);cek('muka air maks = elevasi dasar lembah + kedalaman (±1,5 m)',T.every(t=>Math.abs(t[4]-t[2]-Math.max(0,50-t[0]*2))<1.5),T);
-  const g=await unduhan(pg,'tif'),n=R.nx*R.ny,dt=g.b.subarray(g.b.length-n*4);let ls=0,mk=0;for(let i=0;i<n;i++){const v=dt.readFloatLE(i*4);if(v>-9999){ls++;mk=Math.max(mk,v)}}cek('GeoTIFF: luas dan kedalaman terbesar sama dengan kartu',g.b.toString('latin1',0,2)==='II'&&Math.abs(ls*R.dx*R.dy/1e6-d.luas)<.006&&Math.abs(mk-d.hm)<.006,[ls*R.dx*R.dy/1e6,d.luas,mk,d.hm]);
+  cek(`waktu tiba tercepat ada di semua titik dan tidak lebih lambat dari hitungan di peta; ${d.ke} juta m³ sampai laut disebut`,d.rt&&d.rt.length===d.titik.length&&d.titik.every((t,i)=>t.length<2||d.rt[i]!==null&&d.rt[i]<=t[1]+1e-6)&&await pg.evaluate(()=>/peringatan dini/.test(gnres.textContent)&&/sampai laut/.test(gnres.textContent)),[d.rt,d.titik,d.pl]);
+  const g=await unduhan(pg,'tif'),n=R.nx*R.ny,dt=g.b.subarray(g.b.length-n*4);let ls=0,mk=0;for(let i=0;i<n;i++){const v=dt.readFloatLE(i*4);if(v>-9999){ls+=R.w[i];mk=Math.max(mk,v)}}cek('GeoTIFF: luas dan kedalaman terbesar sama dengan kartu',g.b.toString('latin1',0,2)==='II'&&Math.abs(ls*R.dx*R.dy/1e6-d.luas)<.006&&Math.abs(mk-d.hm)<.006,[ls*R.dx*R.dy/1e6,d.luas,mk,d.hm]);
   const ulang=await pg.evaluate(async b=>{const f=new Blob([new Uint8Array(b)]),T=await tiffOpen(f),G=tiffGeo(T),R=HidroGenanganKartu.hasil();return[Math.abs(G.x0-R.bb[0]),Math.abs(G.y0-R.bb[3]),T.W-R.nx]},[...g.b]);cek('GeoTIFF: letaknya sama dengan peta',ulang.every(v=>Math.abs(v)<1e-9),ulang);
   // luas tiap tutupan lahan dihitung ulang dari GeoTIFF unduhan dan peta lahan tiruan, tanpa memakai susunan kelas di aplikasi
-  const bb=await pg.evaluate(()=>HidroGenanganKartu.hasil().bb),J={},U=12;for(let i=0;i<n;i++){const v=dt.readFloatLE(i*4);if(!(v>-9999))continue;const c=i%R.nx,r=i/R.nx|0;for(let y=0;y<U;y++)for(let x=0;x<U;x++){const k=lahan(bb[0]+(c+(x+.5)/U)/R.nx*(bb[2]-bb[0]),bb[3]-(r+(y+.5)/U)/R.ny*(bb[3]-bb[1])),q=J[k]=J[k]||[0,0];q[0]+=1/U/U;q[1]+=v/U/U}}
+  const bb=await pg.evaluate(()=>HidroGenanganKartu.hasil().bb),J={},U=12;for(let i=0;i<n;i++){const v=dt.readFloatLE(i*4);if(!(v>-9999))continue;const c=i%R.nx,r=i/R.nx|0;for(let y=0;y<U;y++)for(let x=0;x<U;x++){const k=lahan(bb[0]+(c+(x+.5)/U)/R.nx*(bb[2]-bb[0]),bb[3]-(r+(y+.5)/U)/R.ny*(bb[3]-bb[1])),q=J[k]=J[k]||[0,0];q[0]+=R.w[i]/U/U;q[1]+=R.w[i]*v/U/U}}
   const A=R.dx*R.dy/1e6;cek('luas dan kedalaman tiap tutupan lahan = hitungan terpisah; jumlahnya = luas tergenang',d.lh.length===Object.keys(J).length&&d.lh.every(([k,a,h])=>J[k]&&Math.abs(a-J[k][0]*A)<Math.max(.02,.01*a)&&Math.abs(h-J[k][1]/J[k][0])<.03)&&Math.abs(d.lh.reduce((s,x)=>s+x[1],0)-d.luas)<.02&&Math.abs(d.lh.find(x=>x[0]===50)[1]-d.bangun)<.006,[d.lh,Object.entries(J).map(([k,q])=>[k,q[0]*A,q[1]/q[0]])]);
   const p=await unduhan(pg,'png');cek('PNG peta terunduh',p.b.readUInt32BE(16)===1600&&p.b.length>5e4,[p.n,p.b.length]);
   // tepi air pada zum: kedalaman naik lurus dari sel ke sel, jadi garis 0,1 m; 0,5 m; … jatuh di letak yang bisa dihitung

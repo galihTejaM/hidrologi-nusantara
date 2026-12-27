@@ -111,6 +111,8 @@
 "Isi lebar sungai bila ada datanya, lalu lihat debit 2D beserta rentangnya (kartu 10.5).":["Enter the river width if you have it, then see the 2D discharge with its range (card 10.5).", "如有数据请输入河宽，即可查看二维流量及其范围（卡片 10.5）。", "データがあれば川幅を入力し、2D流量とその範囲を確認できます（カード10.5）。"],
 "Air yang lebih alami di peta banjir":["More natural water on the flood map", "洪水地图的水面更自然", "洪水マップの水がより自然に"],
 "Permukaan air beriak mengikuti arah arus, muka airnya maju dan surut lebih halus, dan garis sungai tidak lagi terputus saat surut.":["The water surface ripples along the flow, the flood edge advances and recedes more smoothly, and river lines no longer break as the water recedes.", "水面随水流方向起波纹，水边线的推进和消退更平滑，退水时河线不再中断。", "水面が流れの向きに沿って波立ち、水際の前進と後退がよりなめらかになり、水が引くときも川の線が途切れなくなりました。"],
+"Palung sungai di 2D keruntuhan bendungan":["River channel in the 2D dam break", "二维溃坝中的河槽", "2Dダム決壊の河道"],
+"Air kini mengalir lewat palung sungai sampai ke laut, dan waktu tiba tampil sebagai rentang (kartu 10.4).":["Water now flows through the river channel to the sea, and arrival times are shown as a range (card 10.4).", "水流现在沿河槽流入大海，到达时间以范围显示（卡片 10.4）。", "水が河道を通って海まで流れ、到達時刻は幅で表示されます（カード10.4）。"],
 "Pilihan warna animasi banjir":["Flood animation colour choice", "洪水动画颜色选择", "洪水アニメーションの色の選択"],
 "Warna air yang bergerak bisa menurut kedalaman, kecepatan, atau tingkat bahaya H1 sampai H6 di kartu 10.4 dan 10.5.":["The moving water can be coloured by depth, velocity, or hazard level H1 to H6 in cards 10.4 and 10.5.", "在卡片 10.4 和 10.5 中，流动的水可按水深、流速或危险等级 H1 至 H6 着色。", "カード10.4と10.5で、動く水を水深、流速、または危険度H1〜H6で色分けできます。"],
 "Tampilan Model di peta banjir":["Model look on the flood map", "洪水地图的模型外观", "洪水マップのモデル表示"],
