@@ -288,7 +288,10 @@ footer b{color:#fff}
 .kontak p{margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .kontak span{color:#93a6c4}
 .penyusun a{color:#fff;font-weight:700;text-decoration:underline;text-decoration-color:#5aa7ff;text-underline-offset:4px}
-.penyusun a.ln{display:inline-grid;place-items:center;width:44px;height:44px;margin:-12px 0;border-radius:10px;color:#0a66c2;text-decoration:none}
+.kontak .kgrup{display:inline-flex;align-items:center;gap:8px 10px;flex-wrap:wrap;color:inherit}
+.kontak .kwa{display:inline-flex;align-items:center;gap:10px;flex-wrap:nowrap;color:inherit}
+/* kotak In setinggi kotak WhatsApp (32 px); area sentuh tetap 44 px */
+.penyusun a.ln{display:inline-grid;place-items:center;width:44px;height:44px;margin:-6px -6px;border-radius:10px;color:#0a66c2;text-decoration:none}
 .penyusun a.ln svg rect{fill:#fff}.penyusun a.ln svg path{fill:#0a66c2}
 .penyusun a.ln:hover svg rect{fill:#e8f1fb}
 .kontak .wabox{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 12px 0 9px;border-radius:7px;background:#fff;color:#0a66c2;font-weight:700;font-size:14.5px;line-height:1}
