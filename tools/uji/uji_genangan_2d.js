@@ -48,7 +48,7 @@ const lahan=(lon,lat)=>{const[x0,y0]=lon<118?BD.kalimantan:BD.maluku,x=(lon-x0)*
 const {tiff,png}=require('./medan_tiruan');
 const HIJAU=png(8,8,()=>[40,120,60]),UB=new Map(),ubin=(z,x,y)=>{const k=[z,x,y].join();if(!UB.has(k)){const n=2**z*256;UB.set(k,png(256,256,(i,j)=>{const lon=(x*256+i+.5)/n*360-180,lat=Math.atan(Math.sinh(Math.PI*(1-2*(y*256+j+.5)/n)))*180/Math.PI,v=Math.round((tanah(lon,lat)+32768)*256);return[v>>16,v>>8&255,v&255]}))}return UB.get(k)};
 
-(async()=>{mesin();medan();const br=await chromium.launch();
+(async()=>{mesin();medan();const br=await chromium.launch({args:['--disable-3d-apis']});/* peta kanvas cadangan; peta WebGL2 kartu ini diuji di uji_peta_3d */
  const buat=async(lb='id',ww=360,tema='terang',mati=false)=>{const c=await br.newContext(Object.assign({viewport:{width:ww,height:ww<500?780:900},acceptDownloads:true},ww<500?{isMobile:true,hasTouch:true,deviceScaleFactor:2}:{})),minta=[],C={'access-control-allow-origin':'*','access-control-allow-headers':'authorization'};
   await c.route(/^https?:\/\/(?!127)/,r=>{const u=new URL(r.request().url());if(u.pathname==='/medan'){if(mati)return r.abort();if(r.request().method()==='OPTIONS')return r.fulfill({status:200,headers:C});const q=u.searchParams,m=/^([NS])(\d\d)E(\d\d\d)$/.exec(q.get('ubin')),lat=(m[1]==='S'?-1:1)*m[2],lon=+m[3],lh=q.get('isi')==='lahan';minta.push([u.search,r.request().headers().authorization]);
      const T=lh?tiff(36000,36000,lon,lat+3,1/12000,1,lahan):tiff(3600,3600,lon-S/2,lat+1+S/2,S,4,tanah),a=+q.get('a'),n=Math.min(+q.get('n'),T.besar-a);return r.fulfill({status:200,headers:C,body:T.baca(a,n)})}

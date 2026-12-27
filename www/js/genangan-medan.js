@@ -63,7 +63,7 @@ function susun(o,lapor=()=>{}){const {nx,ny,k}=o,g=derajat((o.bb[1]+o.bb[3])/2),
   if(baru){let a=0;for(let y=0;y<k;y++)for(let x=0;x<k;x++)a+=Math.min(1,baru[(r*k+y)*nx+c*k+x]);n[i]+=a*q*(MANNING[80]-n[i])}tani[i]=t*q/9;bangun[i]=b*q/9}
  // lingkar tepi = air keluar bebas (dianggap laut oleh mesin), jadi genangan tidak tertahan dinding kisi
  const lepas=Uint8Array.from(air);for(let r=0;r<my;r++)for(let c=0;c<mx;c++)if(!r||!c||r===my-1||c===mx-1)lepas[r*mx+c]=1;
- const G={nx:mx,ny:my,dx:bx*k,dy:by*k,bb:o.bb,z,n,laut:lepas,air,tani,bangun,lh,tajuk:T.tinggi,tajukRata:T.rata,ganti};
+ const G={nx:mx,ny:my,dx:bx*k,dy:by*k,bb:o.bb,z,n,laut:lepas,air,tani,bangun,lh,tajuk:T.tinggi,tajukRata:T.rata,ganti,lereng:lereng(o.z,nx,ny,k,bx,by)};
  // letak bendungan digeser ke sel terendah dalam ±200 m; sumber = sel itu dan tetangganya yang < 6 m lebih tinggi
  const C=Math.floor((o.titik[0]-o.bb[0])/(o.bb[2]-o.bb[0])*mx),R=Math.floor((o.bb[3]-o.titik[1])/(o.bb[3]-o.bb[1])*my),w=Math.max(1,Math.round(200/Math.min(G.dx,G.dy)));let b=-1;
  for(let r=Math.max(1,R-w);r<=Math.min(my-2,R+w);r++)for(let c=Math.max(1,C-w);c<=Math.min(mx-2,C+w);c++){const i=r*mx+c;if(!lepas[i]&&(b<0||z[i]<z[b]))b=i}
@@ -75,5 +75,9 @@ function titik(G){const L=G.jarak[G.jarak.length-1]/1000,s=[.5,1,2,5,10,20,50].f
 // ---------- kelas bahaya H1–H6 dari kedalaman D (m), kecepatan V (m/s), dan D·V maksimum ----------
 // Ball dkk. (ed.), Australian Rainfall and Runoff (2019), Buku 6 Bab 7, Tabel 6.7.3 dan 6.7.4
 function bahaya(D,V,DV){return DV<=.3&&D<=.3&&V<=2?1:DV<=.6&&D<=.5&&V<=2?2:DV<=.6&&D<=1.2&&V<=2?3:DV<=1&&D<=2&&V<=2?4:DV<=4&&D<=4&&V<=4?5:6}
-const API={MANNING,LAHAN,KE,derajat,isiCelah,cariLaut,tajuk,jalur,panjang,susun,titik,bahaya};if(typeof module!=='undefined'&&module.exports)module.exports=API;else akar.HidroMedan=API;
+// ---------- lereng untuk peta 3D ----------
+// Kemiringan ke timur dan selatan (m/m) dari elevasi rinci, untuk cahaya di peta; −2…2 menjadi 0…255. Kisi diperkecil sampai paling besar 1.536. Tidak dipakai hitungan.
+function lereng(z,nx,ny,k,dx,dy){const q=Math.max(1,Math.ceil(Math.max(nx,ny)/1536)),X=nx/q|0,Y=ny/q|0,g=new Uint8Array(X*Y*2),u=v=>Math.max(0,Math.min(255,Math.round((v+2)*63.75)));
+ for(let r=0;r<Y;r++)for(let c=0;c<X;c++){const x=c*q,y=r*q,a=Math.max(0,x-q),b=Math.min(nx-1,x+q),d=Math.max(0,y-q),e=Math.min(ny-1,y+q),i=2*(r*X+c);g[i]=u((z[y*nx+b]-z[y*nx+a])/((b-a)*dx));g[i+1]=u((z[e*nx+x]-z[d*nx+x])/((e-d)*dy))}return{nx:X,ny:Y,g}}
+const API={lereng,MANNING,LAHAN,KE,derajat,isiCelah,cariLaut,tajuk,jalur,panjang,susun,titik,bahaya};if(typeof module!=='undefined'&&module.exports)module.exports=API;else akar.HidroMedan=API;
 })(typeof self!=='undefined'?self:this);

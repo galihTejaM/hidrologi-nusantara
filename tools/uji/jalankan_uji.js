@@ -31,6 +31,7 @@ const PAGAR=[
  'uji_alur_sungai',        // alur sungai terbaru (10.4): petak Sentinel-2, lintasan, koreksi DEM, garis vs sungai sebenarnya (citra tiruan), impor, mati = hasil semula, simpan-pulihkan, 4 bahasa
  'uji_simpanan_peta',      // simpanan peta di perangkat (10.4, 10.5): batas ukuran, letak citra dari petak, dibuka lagi tanpa internet, Setelan, 4 bahasa
  'uji_hulu_2d',            // banjir 2D di hulu bendungan (10.5): mesin dan alur vs hitungan tangan, hujan = kartu 5.5, neraca air, simpan-pulihkan, laporan, server mati, HP 360 px, 4 bahasa
+ 'uji_peta_3d',            // peta 2D/3D kartu 10.4 dan 10.5: citra Esri dan cadangannya, gerakan jari, arus, layar penuh mendatar, 4 bahasa, kerja prosesor
  'uji_hulu_gpu',           // hitungan GPU kartu 10.5 = CPU (WebGPU tiruan); GPU tidak ada, mati, salah, atau lebih lambat → CPU dengan angka yang sama
  'uji_banjir_kejadian',    // banjir kejadian nyata: hujan rencana sebagai kejadian = tab 5, hitungan terpisah, server tiruan, simpan-pulihkan
  'uji_pembanding',         // mesin cara HEC-HMS vs HEC-HMS asli
