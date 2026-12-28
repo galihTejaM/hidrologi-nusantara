@@ -256,7 +256,7 @@ function r100r2(a){const i2=R.T.indexOf(2),i100=R.T.indexOf(100);if(i2<0||i100<0
 // Kolom tabel hujan rencana, urutannya sama dengan rtBody(); kolom metode yang dipakai (#iM) ditandai.
 const RTK=[...GM,'gumbel','gumbelS','lp3','logn','p3','ln3'],RTH=['GEV-Max','GEV-Max (L-Mom)','GEV-Max (κ)','GEV-Max (κ, L-Mom)','Gumbel','Gumbel SNI (Yn, Sn)','Log Pearson III','Log Normal','Pearson III','Log Normal 3 parameter'];
 const rtCur=()=>(document.getElementById('iM')||{}).value;
-function rtHead(){const c=rtCur();return '<th>Kala ulang (th)</th>'+RTH.map((h,i)=>RTK[i]===c?`<th style="background:var(--ac)">${h}<br><small style="text-transform:none">(dipakai)</small></th>`:`<th>${h}</th>`).join('')}
+function rtHead(){const c=rtCur();return '<th>Kala ulang (th)</th>'+RTH.map((h,i)=>RTK[i]===c?`<th style="background:var(--ac)">${h}<br><small class="dpk" style="text-transform:none">(dipakai)</small></th>`:`<th>${h}</th>`).join('')}
 // Patokan R100/R2 Modul 1 BTB 2022 (1,7–3,2). Untuk Gumbel (α = 0,78 s, sama dengan fillQ) rasionya hanya fungsi Cv:
 // (1 + K100·Cv)/(1 + K2·Cv), sehingga rentang patokan setara dengan Cv ≈ 0,20–0,60. Tanda di luar rentang = sifat data, bukan metode salah.
 const R12LO=1.7,R12HI=3.2,r12In=v=>v>=R12LO&&v<=R12HI;
