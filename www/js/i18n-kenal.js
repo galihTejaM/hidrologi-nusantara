@@ -159,4 +159,6 @@
 "Aplikasi Android menolak dibuka bila isinya sudah diubah orang lain.":["The Android app refuses to open if someone has altered it.", "若应用内容被他人修改,Android 应用将拒绝打开。", "第三者に改変された Android アプリは起動しません。"],
 "Daftar pekerjaan di beranda":["Project list on the home screen", "首页的项目列表", "ホームのプロジェクト一覧"],
 "Pekerjaan dari cloud muncul satu per satu dengan kemajuannya. Bila gagal, aplikasi mencoba lagi sendiri, atau ketuk Muat ulang (tiap 2 menit).":["Cloud projects appear one by one with their progress. If it fails, the app retries by itself, or tap Reload (every 2 minutes).", "云端项目会逐个显示并附带进度。如果失败，应用会自动重试，也可点按“重新加载”（每 2 分钟一次）。", "クラウドのプロジェクトは進捗とともに順番に表示されます。失敗した場合は自動で再試行され、「再読み込み」（2 分ごと）も使えます。"],
+"Pilihan tampilan Original dan Timbul":["Choose the Original or Soft 3D look", "可选原始或浮雕外观", "オリジナルと立体の外観を選択"],
+"Ketuk ikon palet di kiri ikon info di beranda; Timbul memakai kartu dan tombol yang lembut di semua tab.":["Tap the palette icon to the left of the info icon on the home screen; Soft 3D uses soft cards and buttons in every tab.", "点按首页信息图标左侧的调色板图标；浮雕外观在所有标签页使用柔和的卡片和按钮。", "ホームの情報アイコンの左にあるパレットをタップします。立体では全タブのカードとボタンが柔らかな表示になります。"],
 })})();
