@@ -32,7 +32,13 @@ function rumus(){console.log('1. Rumus');
   cek(`ruas pindah: alur baru sampai muka air (beda ${gali.toFixed(2)} m), alur lama setinggi tanah (beda ${galat.toFixed(2)} m)`,gali<.35&&galat<.35&&!naik,[gali,galat,naik]);
   cek('ruas yang menembus bukit ditolak: elevasi di sana tidak berubah',tetap===0&&K.tolak>1000&&K.pindah>2500,[tetap,K.tolak,K.pindah]);
   /* tepi hulu ditutup supaya air hanya bisa ke hilir */const tz=K.z.map((v,i)=>i<2*nx?v+50:v),J=D.jalur(tz,L,nx,ny,3*nx+120),far=Math.max(...J.map(i=>(i%nx-120)*dx));cek('air mengikuti alur baru',far>500,far);const O=A.koreksi(z,H,A.garisDem(H).map(p=>[...p,100]));cek('garis sama dengan alur DEM: elevasi tidak berubah',O.z.every((v,i)=>v===z[i])&&!O.pindah,O.pindah);
-  const M={z,L:new Uint8Array(9*N).fill(40),nx,ny,k:2,bb,koreksi:false,titik:[bb[0]+120*S,bb[3]-3.5*S]},p=D.susun(M),q=D.susun({...M,alur:G}),i=60*(nx/2)+Math.floor((120+600/dx)/2);cek('kekasaran sel sungai baru mendekati air (0,03), sel lain tetap',q.n[i]<p.n[i]-.004&&q.n[5]===p.n[5]&&p.ganti===null,[p.n[i],q.n[i]])}}
+  const M={z,L:new Uint8Array(9*N).fill(40),nx,ny,k:2,bb,koreksi:false,titik:[bb[0]+120*S,bb[3]-3.5*S]},p=D.susun(M),q=D.susun({...M,alur:G}),i=60*(nx/2)+Math.floor((120+600/dx)/2);cek('kekasaran sel sungai baru mendekati air (0,03), sel lain tetap',q.n[i]<p.n[i]-.004&&q.n[5]===p.n[5]&&p.ganti===null,[p.n[i],q.n[i]])}
+ // dataran pantai hampir datar: alur terbaru berbelok 1,2 km ke utara sebelum muaranya; di sebelah timurnya ada cekungan 0,2 m yang lebih rendah dari ambang di alur itu
+ {const nx=240,ny=160,N=nx*ny,bb=[126.9,-3.1,126.9+nx*S,-3.1+ny*S],g=D.derajat(-3.08),dx=S*g.x,z=new Float32Array(N);for(let r=0;r<ny;r++)for(let c=0;c<nx;c++)z[r*nx+c]=c>=180?0:r>=118&&r<=121?Math.max(.5,(170-c)*.02):c>150&&r>112&&r<127?.55:1.5+(180-c)*.02;
+  for(let r=118;r<=121;r++)for(let c=165;c<180;c++)z[r*nx+c]=.2;
+  const pada=(c,r)=>[bb[0]+(c+.5)*S,bb[3]-(r+.5)*S,60],G=[];for(let c=5;c<=150;c++)G.push(pada(c,119.5));for(let r=119;r>=80;r--)G.push(pada(150,r));for(let c=151;c<180;c++)G.push(pada(c,80));
+  const q=D.susun({z,L:new Uint8Array(9*N).fill(40),nx,ny,k:4,bb,koreksi:false,titik:pada(6,119.5).slice(0,2),alur:G,palung:{q0:50,q2:500}}),J=q.jalur,e=J[J.length-1],r=(e/q.nx|0)*4+2,j=Math.abs(r-80)*S*g.y;
+  cek(`sungai mengikuti alur terbaru sampai muaranya, tidak memotong ke pantai terdekat (beda ${j.toFixed(0)} m)`,q.air[e]===1&&j<200,[r,j,q.ganti])}}
 
 // ---------- layanan tiruan: dataran turun ke laut 24 km di utara; sungai berkelok, ruas 6–14 km sudah berpindah ----------
 const BD=[126.9,-3.4],G0=D.derajat(-3.3),lama=y=>250*Math.sin(y/1300),baru=y=>lama(y)+(y>6000&&y<14000?420*Math.sin((y-6000)/8000*Math.PI)**2:0),xy=(lon,lat)=>[(lon-BD[0])*G0.x,(lat-BD[1])*G0.y];
