@@ -110,7 +110,7 @@
 "Lebar sungai di banjir 2D hulu":["River width in the upstream 2D flood", "上游二维洪水中的河宽", "上流2D洪水の川幅"],
 "Mode hitungan banjir 2D hulu":["Modes for the upstream 2D flood", "上游二维洪水计算模式", "上流2D洪水の計算モード"],
 "Pilih Standar untuk semua HP, atau Performa tinggi yang lebih teliti untuk HP kelas atas (kartu 10.5).":["Choose Standard for any phone, or High performance for more detail on high-end phones (card 10.5).", "可选“标准”（适用于所有手机），或在高端手机上选择更精细的“高性能”（卡片 10.5）。", "すべてのスマホ向けの「標準」か、ハイエンド向けでより精細な「高性能」を選べます（カード10.5）。"],
-"Isi lebar sungai bila ada datanya, lalu lihat debit 2D beserta rentangnya (kartu 10.5).":["Enter the river width if you have it, then see the 2D discharge with its range (card 10.5).", "如有数据请输入河宽，即可查看二维流量及其范围（卡片 10.5）。", "データがあれば川幅を入力し、2D流量とその範囲を確認できます（カード10.5）。"],
+"Isi lebar sungai bila ada datanya supaya aliran di sungainya lebih sesuai (kartu 10.5).":["Enter the river width if you have it so the river flow fits better (card 10.5).", "如有数据请输入河宽，使河道水流更符合实际（卡片 10.5）。", "データがあれば川幅を入力すると、川の流れがより実際に近くなります（カード10.5）。"],
 "Air yang lebih alami di peta banjir":["More natural water on the flood map", "洪水地图的水面更自然", "洪水マップの水がより自然に"],
 "Permukaan air beriak mengikuti arah arus, muka airnya maju dan surut lebih halus, dan garis sungai tidak lagi terputus saat surut.":["The water surface ripples along the flow, the flood edge advances and recedes more smoothly, and river lines no longer break as the water recedes.", "水面随水流方向起波纹，水边线的推进和消退更平滑，退水时河线不再中断。", "水面が流れの向きに沿って波立ち、水際の前進と後退がよりなめらかになり、水が引くときも川の線が途切れなくなりました。"],
 "Gerakan air lebih alami":["More natural water motion", "水流动态更自然", "より自然な水の動き"],
