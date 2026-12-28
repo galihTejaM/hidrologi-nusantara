@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-28f',items:[
+ baru:[{id:'2026-12-28g',items:[
+   {i:'wave',t:'Bendungan runtuh di peta 3D',p:'Ketuk Lihat bendungan di peta kartu 10.4: desain dari kartu 8.1 tampil di lokasinya, rekahannya membesar, dan muka waduknya turun.'}]},
+  {id:'2026-12-28f',items:[
    {i:'wave',t:'2D genangan banjir',p:'Kartu 10.4 kini juga menghitung banjir sungai, banjir lewat spillway, dan banjir overtopping. Debitnya dari tab 5 atau data Anda sendiri.'}]},
   {id:'2026-12-28e',items:[
    {i:'map',t:'Geometri bangunan dan gambar otomatis',p:'Pilih bendungan, check dam, atau sabodam di kartu 8.1, isi ukurannya atau unggah template Excel, dan gambarnya langsung jadi: tampak 3D yang bisa diputar serta gambar berwarna dengan ukuran.'}]},
