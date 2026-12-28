@@ -12,6 +12,12 @@ cek('SDK sama dengan variables.gradle',baca('android/variables.gradle').includes
 const urut=['npm','cap_versi.js','buat_manifest.js','sync','--periksa','assembleRelease'],ada=t=>{let i=0;return urut.every(x=>(i=t.indexOf(x,i)+1)>0)};
 cek('urutan langkah build sama dengan apk.yml',ada(yml)&&ada(skrip.slice(skrip.indexOf('function salin'))));
 cek('sidik jari kunci resmi sama dengan apk.yml',yml.includes(L.SHA1_KUNCI));
+// Anti-mod: pemeriksaan hanya boleh mati di APK tanpa kunci, dan APK resmi berhenti dibangun bila mati.
+const gradle=baca('android/app/build.gradle'),utama=baca('android/app/src/main/java/id/hidrologi/analisa/MainActivity.java'),M=require('../bangun/periksa_anti_mod');
+cek('anti-mod: gradle menolak APK resmi tanpa kunci dan sidiknya dari kunci penanda tangan',/if \(apkResmi && !kunciApk\) throw/.test(gradle)&&gradle.includes('toko.getCertificate("androiddebugkey")'));
+cek('anti-mod: apk.yml dan skrip lokal memeriksa APK jadi',yml.includes('periksa_anti_mod.js "$A"')&&/APK_RESMI: .*apk-android.*main.*'1' \|\| '0'/.test(yml)&&skrip.includes('!menyala(apk)')&&skrip.includes("APK_RESMI:'0'"));
+cek('anti-mod: diperiksa sebelum aplikasi web dimuat',utama.indexOf('PemeriksaKunci.diubah')>0&&utama.indexOf('PemeriksaKunci.diubah')<utama.indexOf('super.load()'));
+cek('anti-mod: sidik SHA-256 kunci resmi',/^[0-9a-f]{64}$/.test(M.SHA256_KUNCI));
 cek('nomor build dibaca gradle dari BUILD_NO',baca('android/app/build.gradle').includes('System.getenv("BUILD_NO")')&&skrip.includes('BUILD_NO:String(n)'));
 cek('kunci tanda tangan tidak ada di repositori',!/\.(keystore|jks|p12)$/im.test(execFileSync('git',['ls-files'],{cwd:AKAR,encoding:'utf8',maxBuffer:1e8})));
 cek('skrip lokal tidak memuat perintah terbit atau token',!/gh release|firebase-tools|git push|RILIS_TOKEN|GH_TOKEN|SERVICE_ACCOUNT|analisa-hidrologi-rilis/i.test(skrip));
