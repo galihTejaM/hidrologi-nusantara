@@ -240,3 +240,31 @@ Panjang bawah hilir (m)	Downstream base length (m)	下游底长 (m)	下流側の
 isi elevasi dulu	enter elevations first	请先输入高程	先に標高を入力
 Hulu	Upstream	上游	上流
 Hilir	Downstream	下游	下流
+Tampak 3D	3D view	三维视图	3D表示
+3D	3D	三维	3D
+Geser untuk memutar, cubit untuk memperbesar.	Drag to rotate, pinch to zoom.	拖动可旋转，双指可缩放。	ドラッグで回転、ピンチで拡大。
+Terpisah dari tubuh	Separate from the dam	与坝体分离	堤体から独立
+Jarak spillway dari sandaran (m)	Spillway distance from abutment (m)	溢洪道距坝肩 (m)	洪水吐きと袖部の距離 (m)
+Jarak pintu dari sandaran (m)	Gate distance from abutment (m)	闸门距坝肩 (m)	ゲートと袖部の距離 (m)
+Serong ke arah sungai (derajat)	Angle towards the river (degrees)	向河道偏角 (度)	川側への角度 (度)
+Serong pintu ke arah sungai (derajat)	Gate angle towards the river (degrees)	闸门向河道偏角 (度)	ゲートの川側への角度 (度)
+Jarak spillway dari sandaran	Spillway distance from abutment	溢洪道距坝肩	洪水吐きと袖部の距離
+Jarak pintu dari sandaran	Gate distance from abutment	闸门距坝肩	ゲートと袖部の距離
+Jarak dari sandaran melewati panjang puncak	Distance from the abutment exceeds the crest length	距坝肩距离超出坝顶长度	袖部からの距離が天端長を超えています
+Unduh template Excel	Download Excel template	下载Excel模板	Excelテンプレートを保存
+Template yang sudah diisi diunggah di kartu #, bagian Data tambahan.	Upload the completed template in card #, under Additional data.	填好的模板在卡片#的“附加数据”中上传。	記入済みのテンプレートはカード#の「追加データ」でアップロードします。
+opsional, untuk waduk dan 2D	optional, for the reservoir and 2D	可选，用于水库和二维计算	任意、貯水池と2D用
+Berkas geometri bangunan	Structure geometry file	建筑物几何文件	構造物形状ファイル
+Diisi di kartu #	Filled in on card #	已在卡片#填写	カード#で入力済み
+Tidak terbaca:	Not read:	未能读取：	読み取れない項目:
+Jenis bangunan belum dipilih	Structure type not selected	尚未选择建筑物类型	構造物の種類が未選択
+Ganti semua isian geometri dengan isi berkas?	Replace all geometry inputs with the file contents?	用文件内容替换所有几何输入？	形状の入力をすべてファイルの内容に置き換えますか？
+Ini bukan template geometri. Unduh templatenya dulu.	This is not a geometry template. Download the template first.	这不是几何模板，请先下载模板。	形状テンプレートではありません。先にテンプレートを保存してください。
+Template geometri belum berisi data.	The geometry template has no data yet.	几何模板尚无数据。	形状テンプレートにデータがありません。
+Sheet Geometri tidak ditemukan di template.	The Geometri sheet was not found in the template.	模板中未找到Geometri工作表。	テンプレートにGeometriシートがありません。
+Berkas Excel tidak bisa dibaca.	The Excel file could not be read.	无法读取Excel文件。	Excelファイルを読み取れません。
+Pustaka pembaca Excel gagal dimuat. Periksa koneksi internet lalu muat ulang halaman.	The Excel reader failed to load. Check your internet connection, then reload the page.	Excel读取组件加载失败。请检查网络后重新加载页面。	Excel読み取り機能を読み込めません。接続を確認してページを再読み込みしてください。
+Membaca berkas…	Reading file…	正在读取文件…	ファイルを読み込み中…
+Sisi spillway	Spillway side	溢洪道位置	洪水吐きの側
+Sisi pintu	Gate side	闸门位置	ゲートの側
+Tampungan	Storage	库容	貯水容量

@@ -5,7 +5,9 @@
 const ada=v=>typeof v==='number'&&isFinite(v),WR={lahan:[.45,.62,.35],dasar:[.62,.55,.4],tubuh:[.78,.67,.47],batu:[.62,.59,.53],beton:[.8,.82,.84],jalan:[.4,.42,.46],pintu:[.84,.24,.2],gali:[.66,.55,.4],sisi:[.47,.35,.24]};
 // jaring segitiga: 14 angka tiap titik = letak (3), normal (3), warna (3), jenis (1): 0 padat, 1 air,
 // warna kedua (3), dan pemilih (1): di dalam satu petak, batas dua permukaan ditarik tepat di garis pemilih = 0 supaya tidak bergerigi
-function susun(G,U){const HG=window.HidroGeometri,D=[],A=[],S=U.S,H=U.H,z0=G.dasar,top=G.puncak,b=U.bt/2,j=G.jenis,ur=HG.urugan(j),rd=HG.rendah(j),L=U.L;
+// penampung angka yang tumbuh sendiri; jauh lebih ringan di HP daripada larik biasa
+function wadah(){let a=new Float32Array(1<<18),n=0;return{push(...v){if(n+14>a.length){const b=new Float32Array(a.length*2);b.set(a);a=b}for(let i=0;i<14;i++)a[n++]=v[i]},isi:()=>a.slice(0,n)}}
+function susun(G,U){const HG=window.HidroGeometri,D=wadah(),A=wadah(),S=U.S,H=U.H,z0=G.dasar,top=G.puncak,b=U.bt/2,j=G.jenis,ur=HG.urugan(j),rd=HG.rendah(j),L=U.L;
  const toeU=U.hulu(S/2),toeD=U.hilir(S/2),P=U.P,Q=U.D,tepi=Math.max(S*.12,H*.5),lS=Math.min(U.lembah*.5,L*.3),zr=z0-H*.04,yS=-L/2;
  const grup=[];[P,Q].forEach(o=>{if(!o||(rd&&!o.samping&&!o.pisah))return;const t=grup.find(x=>x.id===o.grup);t?t.o.push(o):grup.push({id:o.grup,sisi:o.sisi,pisah:o.pisah,o:[o]})});
  const olak=P?P.olak:z0-Math.min(4,H*.06),kolam=P?P.kolam:Math.max(6,H*.35),tb=Math.max(.8,Math.min(3,H*.045)),tw=Math.max(.6,S*.005);
@@ -24,14 +26,14 @@ function susun(G,U){const HG=window.HidroGeometri,D=[],A=[],S=U.S,H=U.H,z0=G.das
  // galian: [lantai bangunan, lereng 1:1 di sekitarnya]
  const galian=(s1,n,x,y)=>{let e=1e9,l=1e9;for(const g of grup){const s=s1-g.geser(n),q=Math.max(0,g.a-tw-s,s-g.b-tw);if((n>-b||g.pisah)&&n<=g.nK){const f=Math.min(...g.o.map(o=>lantai(g,o,n)));if(!q)e=Math.min(e,f-tb*.4);else if(n>b||g.pisah)l=Math.min(l,f+tb+q)}
    g.o.forEach(o=>{if(o.samping&&n<=-b&&n>-b-o.w-2*tw&&s>o.s0-tw&&s<o.s1+tw)e=Math.min(e,(o===P?P.es:o.e)-tb*.4)});
-   if(n>g.nE){let m=1e9;for(const p of g.jalur)m=Math.min(m,Math.hypot(x-p[0],y-p[1]));m-=g.w/2;if(m<0)e=Math.min(e,zr-tb*.6);else l=Math.min(l,zr+tb+Math.max(0,m-tw))}}return[e,l]};
+   if(n>g.nE){let m=1e9;for(const p of g.jalur)m=Math.min(m,(x-p[0])**2+(y-p[1])**2);m=Math.sqrt(m)-g.w/2;if(m<0)e=Math.min(e,zr-tb*.6);else l=Math.min(l,zr+tb+Math.max(0,m-tw))}}return[e,l]};
  const palung=(n,y)=>{if(n<toeD)return 1e9;const q=(y-yS)/lS*2,k=Math.max(Math.abs(y-yS-lS*.06*Math.sin((n-toeD)/L*9))-lS/2,toeD+H*.12+q*q*lS*.18-n);return k<0?zr-tb*1.3:zr+k*1.5};
  // garis kisi, dirapatkan di tepi bangunan
  const E=S*2e-5,kisi=(T,lo,hi,maks,patah)=>{const a=[...new Set([lo,hi,...T.filter(v=>v>lo&&v<hi)].map(v=>+v.toFixed(3)))].sort((x,y)=>x-y),o=[a[0]];for(let i=1;i<a.length;i++){const n=Math.max(1,Math.ceil((a[i]-a[i-1])/maks));for(let k=1;k<n;k++)o.push(a[i-1]+(a[i]-a[i-1])*k/n);if(i+1<a.length)patah.has(a[i])?o.push(a[i]-E,a[i]+E):o.push(a[i]);else o.push(a[i])}return o};
  const ts=[0,S,(S-U.lembah)/2,(S+U.lembah)/2],tn=[-b,b,-toeU,toeD];for(let i=1;i<10;i++)tn.push(b+(toeD-b)*i/10);for(let i=0;i<8;i++)tn.push(toeD+H*(.1+i*.09));grup.forEach(g=>{ts.push(g.a-tw,g.a,g.b,g.b+tw);tn.push(g.nE,g.nK);for(let i=1;i<8;i++){const d=H*.11*i;ts.push(g.a-tw-d);ts.push(g.b+tw+d);tn.push(g.nK+d)}g.o.forEach(o=>{ts.push(o.s0,o.s1);if(o.samping)tn.push(-b-o.w-2*tw,-b-o.w)})});if(rd&&P&&!P.samping&&!P.pisah)ts.push(P.s0,P.s1);
  const tj=grup.flatMap(g=>[g.a-tw,g.a,g.b,g.b+tw,...g.o.flatMap(o=>[o.s0,o.s1])]).concat(rd&&P&&!P.pisah?[P.s0,P.s1]:[]),nj=grup.flatMap(g=>[g.nE,g.nK,...g.o.filter(o=>o.samping).flatMap(o=>[-b-o.w-2*tw,-b-o.w])]).concat(toeD),Ks=kisi(ts,sA-tepi,sB+tepi,(sB-sA)/70,new Set([0,S,...tj].map(v=>+v.toFixed(3)))),Kn=kisi(tn,nU,nD,(nD-nU)/110,new Set([-b,b,...nj].map(v=>+v.toFixed(3))));
  const segi=(M,p,q,r,n,c,k=0)=>{for(const v of[p,q,r])M.push(v[0],v[1],v[2],n[0],n[1],n[2],c[0],c[1],c[2],k,0,0,0,1)};
- const nm=(p,q,r)=>{const a=[q[0]-p[0],q[1]-p[1],q[2]-p[2]],c=[r[0]-p[0],r[1]-p[1],r[2]-p[2]],n=[a[1]*c[2]-a[2]*c[1],a[2]*c[0]-a[0]*c[2],a[0]*c[1]-a[1]*c[0]],l=Math.hypot(...n)||1;return n.map(v=>v/l)};
+ const nm=(p,q,r)=>{const a=[q[0]-p[0],q[1]-p[1],q[2]-p[2]],c=[r[0]-p[0],r[1]-p[1],r[2]-p[2]],n=[a[1]*c[2]-a[2]*c[1],a[2]*c[0]-a[0]*c[2],a[0]*c[1]-a[1]*c[0]],l=Math.sqrt(n[0]*n[0]+n[1]*n[1]+n[2]*n[2])||1;n[0]/=l;n[1]/=l;n[2]/=l;return n};
  const empat=(M,p,q,r,s,c,k=0,n)=>{n=n||nm(p,q,r);segi(M,p,q,r,n,c,k);segi(M,p,r,s,n,c,k)};
  const warnaT=ur?WR.tubuh:WR.beton,warnaD=n=>Math.abs(n)<=b+.01?(ur?WR.jalan:WR.beton):n<0?(ur&&j!=='cfrd'?WR.batu:WR.beton):warnaT;
  // tiap titik kisi menyimpan tinggi empat permukaan: 0 tanah, 1 tubuh, 2 galian, 3 palung sungai
@@ -63,7 +65,7 @@ function susun(G,U){const HG=window.HidroGeometri,D=[],A=[],S=U.S,H=U.H,z0=G.das
  if(muka>z0){bidang(sA-tepi,sB+tepi,nU,-b-Math.max(0,U.mh*(top-muka)),muka)}
  {const N=20;for(let i=0;i<N;i++){const a=toeD*.96+(nD-toeD*.96)*i/N,c=toeD*.96+(nD-toeD*.96)*(i+1)/N,T=(n,k)=>[...[U.titik(S/2,0)[0]+n,yS+lS*.06*Math.sin((n-toeD)/L*9)+k*lS*.55],zr];empat(A,T(a,1),T(a,-1),T(c,-1),T(c,1),WR.beton,1,[0,0,1])}}
  const tk=(s,n,z)=>[...XY(s,n),z],label=[['Waduk',tk(S/2,nU*.62,muka)],['Puncak',tk(S*.28,0,top)],['Sungai hilir',[...XY(S/2,nD*.93),zr]]];if(P)label.push([rd&&!P.pisah?'Peluap':'Spillway',P.samping?tk((P.s0+P.s1)/2,-b-P.w*.6,top):tk(P.s,rd&&!P.pisah?0:b+(P.peluncur-b)*.3,rd&&!P.pisah?P.e:P.e-(P.e-olak)*.3)]);if(Q)label.push(['Pintu',Q.samping?tk(Q.s,-b-Q.w*.6,top):tk(Q.s,b,top)]);
- const c0=XY((sA+sB)/2,(nU+nD)/2);return{padat:new Float32Array(D),air:new Float32Array(A),label,pusat:[c0[0],c0[1],z0+H*.3],jari:Math.hypot(nD-nU,L+sB-S-sA+2*tepi,H)*.5}}
+ const c0=XY((sA+sB)/2,(nU+nD)/2);return{padat:D.isi(),air:A.isi(),label,pusat:[c0[0],c0[1],z0+H*.3],jari:Math.hypot(nD-nU,L+sB-S-sA+2*tepi,H)*.5}}
 
 const VS='attribute vec3 p,n,c,d;attribute float k,v;uniform mat4 m;varying vec3 N,C,D,P;varying float K,V;void main(){N=n;C=c;D=d;V=v;P=p;K=k;gl_Position=m*vec4(p,1.);}';
 const FS='precision highp float;varying vec3 N,C,D,P;varying float K,V;uniform float r;void main(){vec3 l=normalize(vec3(-.45,.35,.85)),n=normalize(N);float d=max(dot(n,l),0.);if(K>.5){float g=sin(P.x/r*46.+sin(P.y/r*21.)*1.6)*sin(P.y/r*39.+P.x/r*13.);vec3 a=mix(vec3(.13,.45,.74),vec3(.36,.68,.9),.45+.12*g);gl_FragColor=vec4(a,.86);}else{float t=fract(sin(dot(floor(P.xy/r*260.),vec2(12.99,78.23)))*43758.5);gl_FragColor=vec4((V>0.?C:D)*(.52+.55*d)*(.97+.05*t),1.);}}';

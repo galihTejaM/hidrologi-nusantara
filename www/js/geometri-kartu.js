@@ -43,7 +43,7 @@ const st=document.createElement('style');st.textContent=`.gbl{display:block;font
 const box=document.createElement('div');box.className='card norc';box.id='gbbox';box.dataset.nilai='';
 box.innerHTML=`<h2>Geometri bangunan</h2><div class="sub kk">Pilih jenis bangunan, isi ukurannya, lalu gambarnya dibuat otomatis.</div>
  ${pilih('kelompok','Jenis bangunan')}<div class="g">${sel('jenis','Tipe tubuh',[])}</div>
- <p class="gbar"><button type="button" class="btn" name="gbaksi" value="contoh">Isi angka contoh</button><button type="button" class="btn" name="gbtemplat">Unduh template Excel</button></p><div class="sm">Template yang sudah diisi diunggah di kartu 1.1.</div><div id="gbkabar"></div>
+ <p class="gbar"><button type="button" class="btn" name="gbaksi" value="contoh">Isi angka contoh</button><button type="button" class="btn" name="gbtemplat">Unduh template Excel</button></p><div class="sm">Template yang sudah diisi diunggah di kartu 1.1, bagian Data tambahan.</div><div id="gbkabar"></div>
  <div class="gbar" id="gbtab" role="group" aria-label="Pilih gambar"></div><div class="gbkv" id="gbkv"></div><div class="sm" id="gbket3" hidden>Geser untuk memutar, cubit untuk memperbesar.</div><div class="sm" id="gbket"></div><div id="gblap" hidden></div>
  <div class="gbar norc" id="gbalat"><button type="button" class="btn" name="gbaksi" value="geser" aria-pressed="false">Geser titik</button><button type="button" class="btn" name="gbaksi" value="penuh">Layar penuh</button><button type="button" class="btn" name="gbaksi" value="png">Unduh PNG</button><button type="button" class="btn" name="gbaksi" value="dxf">Unduh DXF</button></div>
  <div id="gbcek" class="norc"></div>
@@ -105,8 +105,8 @@ function lukis(){const wadah=dlg&&dlg.open?dlg.querySelector('.gbkv'):$('gbkv');
  if(pegang)kv.box=pegang.box;const penuh=wadah!==$('gbkv'),o={W:penuh?wadah.clientWidth:W0(),awal:'gbp',judul:tr(kv.judul),pegang:geser,nama:namaIsi,huruf:penuh&&wadah.clientWidth>700?14:11};if(penuh)o.tinggi=wadah.clientHeight;else if(o.W>560){o.tinggi=440;o.huruf=12}// batas tinggi grafik di laptop, supaya hurufnya tidak mengecil
  const R=GB.svg(kv,o),fokus=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.gbp:undefined;if(wadah.__h===R.s)return;wadah.__h=R.s;wadah.innerHTML=R.s;wadah.__t=R.t;if(penuh&&kamera)bingkai();if(fokus!==undefined&&!pegang){const e=wadah.querySelector(`[data-gbp="${fokus}"]`);if(e)e.focus({preventScroll:true})}}
 // tampak 3D: satu panggung tiap wadah, dilepas saat pindah tampak supaya memori HP tidak terpakai terus
-function lepas3(w){if(w.__3){w.__3.lepas();w.__3=null;w.__h=''}}
-function tiga(w,G,U){const k=JSON.stringify([G,U.air]);if(w.__3){if(w.__h!==k){w.__h=k;w.__3.isi(G3.susun(G,U))}else w.__3.minta();return true}
+function lepas3(w){clearTimeout(w.__s);if(w.__3){w.__3.lepas();w.__3=null;w.__h=''}}
+function tiga(w,G,U){const k=JSON.stringify([G,U.air]);if(w.__3){if(w.__h!==k){w.__h=k;clearTimeout(w.__s);w.__s=setTimeout(()=>{if(w.__3&&w.__h===k)w.__3.isi(G3.susun(G,U))},350)}else w.__3.minta();return true}
  const d=document.createElement('div');d.className='gb3';w.replaceChildren(d);const p=G3.panggung(d,{T:tr,nama:tr('Tampak 3D'),awal:sudut3,ubah:a=>sudut3=a,ulang:()=>{lepas3(w);lukis()}});if(!p){w.__h='';return false}w.__3=p;w.__h=k;p.isi(G3.susun(G,U));return true}
 // geser titik: jarak layar diubah ke meter, lalu nilainya ditulis ke isian saat jari diangkat
 const BULAT={mh:2,ml:2};
@@ -144,7 +144,7 @@ box.lapor=ya=>{const e=$('gblap');e.hidden=!ya;if(!ya){e.innerHTML='';return}con
 
 // ---------- unduhan ----------
 const berkas=x=>`Geometri bangunan ${((PG.pl&&PG.pl.das)||'DAS').replace(/[\\/:*?"<>|]+/g,' ').trim()||'DAS'}.${x}`;
-async function unduh(k){const G=baca(),U=HG.ukuran(G),V=GB.buat(G,U,F,tr);if(!V.length)return;
+async function unduh(k){const p3=lihat==='tiga'&&(dlg&&dlg.open?dlg.querySelector('.gbkv'):$('gbkv')).__3;if(k==='png'&&p3)return HidroSimpan.save({filename:berkas('png').replace('Geometri bangunan','Tampak 3D bangunan'),data:await new Promise(o=>p3.foto().toBlob(o,'image/png'))});const G=baca(),U=HG.ukuran(G),V=GB.buat(G,U,F,tr);if(!V.length)return;
  if(k==='dxf'){V.forEach(v=>v.judulT=tr(v.judul).toUpperCase());return HidroSimpan.save({filename:berkas('dxf'),data:new Blob([GB.dxf(V)],{type:'application/dxf'})})}
  const ket=[tr('Satuan meter. Kiri dan kanan menurut arah menghadap hilir.')];if(U.kira.length)ket.push(tr('Tanda * berarti taksiran: hanya untuk gambar, tidak dipakai di hitungan debit.'));if(S.contoh)ket.push(tr('Angka contoh, bukan data bangunan nyata.'));
  const L=GB.lembarSvg(V,{F,T:tr,ket,nama:`${tr(HG.JENIS[G.jenis][1])} · ${(PG.pl&&PG.pl.das)||'DAS'}`}),im=new Image();await new Promise((a,b)=>{im.onload=a;im.onerror=b;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(L.s)});
