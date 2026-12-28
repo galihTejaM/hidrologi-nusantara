@@ -16,9 +16,10 @@ function pasangSurut(buat,eta,tetap){const A=buat(),pas=t=>eta(tetap?0:t);let e=
 function pesisir(G){const{nx}=G,o=[];for(const i of pantai(G))for(const j of[i-1,i+1,i-nx,i+nx])if(!G.laut[j])o.push(i,j);return Int32Array.from(o)}
 // debit banjir (m³/s) yang masuk ke tiap sel laut dari darat dan dari ujung palung sungai; dengan pasang surut dikurangi debit hitungan tanpa banjir, dan tanpa pasang surut dikurangi debit sungai awalnya
 function pantai(G){const{nx,ny,air}=G,P=[];for(let r=1;r<ny-1;r++)for(let c=1;c<nx-1;c++){const i=r*nx+c;if(air[i]&&!(air[i-1]&&air[i+1]&&air[i-nx]&&air[i+nx]))P.push(i)}return P}
-function keLaut(S,G,P){const{nx,dx,dy,air}=G,m=new Map(),A=S.acuan,q=(M,i)=>(air[i-1]?0:M.qx[i]*M.fx[i]*dy)-(air[i+1]?0:M.qx[i+1]*M.fx[i+1]*dy)+(air[i-nx]?0:M.qy[i]*M.fy[i]*dx)-(air[i+nx]?0:M.qy[i+nx]*M.fy[i+nx]*dx);
+// d (opsional) = kedalaman di bingkai animasi: hanya air yang di gambar sudah menyentuh garis pantai yang dihitung, supaya sebaran di laut tidak mendahului air di darat
+function keLaut(S,G,P,d){const{nx,dx,dy,air}=G,m=new Map(),A=S.acuan,kering=j=>air[j]||d&&!d[j],q=(M,i)=>(kering(i-1)?0:M.qx[i]*M.fx[i]*dy)-(kering(i+1)?0:M.qx[i+1]*M.fx[i+1]*dy)+(kering(i-nx)?0:M.qy[i]*M.fy[i]*dx)-(kering(i+nx)?0:M.qy[i+nx]*M.fy[i+nx]*dx);
  for(const i of P){const v=q(S,i)-(A?q(A,i):0);if(v>1e-3)m.set(i,v)}
- if(S.palung){const U=S.sungai.i,n=U.length-1,j=U[n];if(air[j]){const v=S.palung.Q[n-1]-(A?A.palung.Q[n-1]:S.palung.Q0)+(m.get(j)||0);if(v>1e-3)m.set(j,v)}}return m}
+ if(S.palung){const U=S.sungai.i,n=U.length-1,j=U[n];if(air[j]&&!(d&&!d[U[n-1]])){const v=S.palung.Q[n-1]-(A?A.palung.Q[n-1]:S.palung.Q0)+(m.get(j)||0);if(v>1e-3)m.set(j,v)}}return m}
 // Arah sebaran = aliran potensial dari sel pantai ke laut lepas (Laplace; pantai kedap, tepi kisi terbuka). Luasnya = volume yang sudah masuk ÷ tebal lapisan andaian 1 m,
 // diisi mulai dari muara dan memudar ke ujung. Hasil tiap bingkai: l = kepekatan 0–255 tiap sel laut (urutan sel G.air), dan arah gerak di kisi kecepatan b.v
 const TEBAL=1;
@@ -30,7 +31,7 @@ function kipas(G,jeda){const{nx,ny,dx,dy,air}=G,N=nx*ny,A=dx*dy,L=[];for(let i=0
  const pra=()=>{for(let k=0;k<n;k++){let s=r[k];const i=a0[k],j=a2[k];if(i<k)s+=w0*z[i];if(j<k)s+=w2*z[j];z[k]=s/dg[k]}for(let k=n-1;k>=0;k--){let s=0;const i=a1[k],j=a3[k];if(i<n)s+=w0*z[i];if(j<n)s+=w2*z[j];z[k]+=s/dg[k]}};
  function selesaikan(){kali(x,q);let bb=0,rz=0;for(let k=0;k<n;k++){r[k]=b[k]-q[k];bb+=b[k]*b[k]}z.fill(0);pra();for(let k=0;k<n;k++){p[k]=z[k];rz+=r[k]*z[k]}let t=0;for(;t<600;t++){let rr=0;for(let k=0;k<n;k++)rr+=r[k]*r[k];if(rr<1e-6*bb)break;kali(p,q);let pq=0;for(let k=0;k<n;k++)pq+=p[k]*q[k];const a=rz/pq;for(let k=0;k<n;k++){x[k]+=a*p[k];r[k]-=a*q[k]}z.fill(0);pra();let s=0;for(let k=0;k<n;k++)s+=r[k]*z[k];const c=s/rz;rz=s;for(let k=0;k<n;k++)p[k]=z[k]+c*p[k]}return t}
  let V=0,q0=-1;const kod=w=>{const a=Math.min(127,Math.round(Math.sqrt(Math.abs(w)/20)*127));return w<0?-a:a};
- return(S,f)=>{const m=keLaut(S,G,P);let q1=0;for(const v of m.values())q1+=v;if(q0>=0)V+=(q0+q1)/2*jeda;const lama=q0;q0=q1;if(V<A*TEBAL)return 0;
+ return(S,f)=>{const m=keLaut(S,G,P,f.d);let q1=0;for(const v of m.values())q1+=v;if(q0>=0)V+=(q0+q1)/2*jeda;const lama=q0;q0=q1;if(V<A*TEBAL)return 0;
   // bila debitnya berhenti, sebarannya tinggal diam
   if(q1>0){b.fill(0);for(const[i,v]of m)b[ke[i]]=v;if(lama>0)for(let k=0;k<n;k++)x[k]*=q1/lama;selesaikan()}
   const u=x.slice(0,n).sort(),l=f.l=new Uint8Array(n),K=Math.min(n,Math.ceil(V/(A*TEBAL)));/* urutan sel = banyaknya sel yang potensialnya lebih besar */for(let k=0;k<n;k++){if(x[k]<u[n-K])continue;let i=n-K,j=n;while(i<j){const t=(i+j)>>1;if(u[t]<=x[k])i=t+1;else j=t}l[k]=Math.max(1,255*(1-(n-i)*A*TEBAL/V)**1.05)}if(!(q1>0))return V;
