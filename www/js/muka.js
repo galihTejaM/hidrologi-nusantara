@@ -197,7 +197,7 @@ let host=null,root=null,heroE=null,siapGerak=false;
 // pilihan "ke kotak masuk" bertahan selama tab terbuka, agar ganti bahasa di kotak masuk (memuat ulang) tidak kembali ke halaman muka
 const SIMPAN='hidro-muka-kotak';let pilih=false,modeTunda=null,dariKunci=false,adaKunci=false;try{const m=sessionStorage.getItem(SIMPAN);if(m){pilih=true;modeTunda=m}}catch(_){}
 function bangun(){host=document.createElement('div');host.id='muka';host.hidden=true;host.setAttribute('role','region');host.setAttribute('aria-label',T('Halaman muka Hidrologi Nusantara'));
- document.body.appendChild(host);root=host.attachShadow({mode:'open'});root.innerHTML=html();heroE=root.getElementById('atas');
+ document.body.appendChild(host);root=host.attachShadow({mode:'open'});root.innerHTML=html();heroE=root.getElementById('atas');document.dispatchEvent(new Event('hidro-muka-dibangun'));
  const q=s=>root.querySelector(s),qa=s=>[...root.querySelectorAll(s)];
  if(!native&&window.HidroUpdate&&HidroUpdate.apkUrl)HidroUpdate.apkUrl().then(u=>{const a=root.getElementById('mkApk');if(a&&u){a.href=u;a.hidden=false}});
  root.addEventListener('click',e=>{const bh=e.target.closest('[data-bhs]'),mn=root.querySelector('.bhsmenu');

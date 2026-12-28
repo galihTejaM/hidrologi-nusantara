@@ -80,7 +80,7 @@ capacitor.config.json        appId, webDir www, plugin SocialLogin (Google)
 ### Firestore (ringkas)
 `users/{uid}` (profil; `wa` privat) + `users/{uid}/projects/*` (Pekerjaan, dipecah chunk), `tim/{id}` (kerja bersama 2–4 orang,
 giliran edit 5 menit) + `data/isi`, `berkas/*`, `pesan/*`; `undangan/{KODE}`; `publik/{uid}_{id}` + `detail/isi`, `reaksi`, `komentar`;
-`ruang/` (chat umum); `dm/{uidA}_{uidB}`; `profilPublik/{uid}`; `admin/{uid}` (dibuat manual di Console); `blokir/{uid}`; `izin/{uid}` {hari, oleh, at}
+`ruang/` (chat umum); `dm/{uidA}_{uidB}`; `profilPublik/{uid}`; `admin/{uid}` (dibuat manual di Console); `status/aplikasi` {pemeliharaan, at} (pita pemeliharaan; dibaca siapa pun, diubah admin); `blokir/{uid}`; `izin/{uid}` {hari, oleh, at}
 (masa pakai + Pekerjaan baru dari Panel admin; tanpa izin aktif, dokumen `projects` baru ditolak, yang lama tetap bisa diubah).
 
 ### Build dan rilis (`.github/workflows/apk.yml`)
@@ -259,6 +259,7 @@ tabel + interpretasi, akhiri dengan kesimpulan kualitas analisa yang mengikuti h
 - Simpan dikunci (`restoring`) sejak pekerjaan terbaca sampai pulih; jangan menaruh `await` sebelum kuncinya dipasang. Isian dari perangkat lain (`terapkan`) menunggu `pulih`. Uji: `uji_ketuk_saat_memuat.js`.
 - Uji simpan-pulihkan: `tools/uji/uji_pilihan_tersimpan.js`; lintas versi = sajikan `www` versi lama (`git archive`) lalu baru di origin sama via `page.route`.
 
+- Pita pemeliharaan (`pemeliharaan.js`, `css/pemeliharaan.css`; dijaga `uji_pemeliharaan` dan `uji_aturan_pemeliharaan`): sakelar di Panel admin menulis `status/aplikasi`. Kalimat "Semua pekerjaan aman dalam cloud" hanya tampil bila `HidroCloud.belumMasuk()` = 0; jalan baru yang menahan kiriman ke cloud wajib ikut dihitung di sana.
 - Izin + Pekerjaan baru (`izin-pekerjaan.js`, `HidroIzin`; dijaga `uji_izin_pekerjaan` dan `uji_aturan_keamanan`): jalan baru untuk membuat pekerjaan wajib memeriksa `HidroIzin.terkunci()` dan ditolak juga di `firestore.rules`.
   Koleksi baru di bawah `users/{uid}/` harus ditulis satu per satu di rules (tidak ada lagi izin menyeluruh). Uji emulator memberi izin lewat `tools/uji/beri_izin.js`.
 
