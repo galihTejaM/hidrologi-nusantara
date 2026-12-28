@@ -48,7 +48,7 @@ function ukuran(G){const kira=[],pakai=(nm,v,t)=>{if(ada(v))return v;kira.push(n
  // bangunan pada tubuh: pelimpah dan pintu
  const P=U.P=G.pelimpah==='tidak'||!pos(G.lebar)||!ada(G.mercu)?null:{w:G.lebar,e:G.mercu,samping:G.pelimpah==='samping',pisah:G.pelimpah==='pisah',sisi:G.sisiPelimpah,jarak:G.jarakPelimpah,serong:G.serongPelimpah};
  const D=U.D=G.pintu==='tidak'||!pos(G.lebarPintu)||!pos(G.bukaan)||!ada(G.ambang)?null:{n:Math.max(1,Math.round(pos(G.jumlahPintu)?G.jumlahPintu:1)),b:G.lebarPintu,a:G.bukaan,e:G.ambang,radial:G.pintu==='radial',samping:G.letakPintu==='lengan',pisah:G.letakPintu==='pisah',sisi:G.sisiPintu,jarak:G.jarakPintu,serong:G.serongPintu};
- if(D){D.pilar=Math.max(1,D.b*.15);D.w=D.n*D.b+(D.n+1)*D.pilar;if(D.radial)D.engsel=pakai('engsel',G.engsel,D.e+D.a*.8)}
+ if(D){D.pilar=Math.max(1,D.b*.15);D.w=D.n*D.b+(D.n+1)*D.pilar;if(D.radial)D.engsel=G.rumusPintu==='radial'?D.e+tinggiEngsel(G):pakai('engsel',G.engsel,D.e+D.a*.8)}
  if(P){P.kolam=pakai('kolam',pos(G.kolam)?G.kolam:NaN,Math.max(8,H*.5));P.olak=pakai('olak',G.olak,G.dasar-Math.min(4,H*.06));P.jatuh=Math.max(.5,P.e-P.olak);
   P.peluncur=pakai('peluncur',pos(G.peluncur)?G.peluncur:NaN,Math.max(P.jatuh*(rendah(j)?.3:ur?U.ml:.8),U.ml*(P.e-G.dasar)+U.bt/2));P.m=P.peluncur/P.jatuh;
   if(P.samping){P.ws=pakai('salLebar',pos(G.salLebar)?G.salLebar:NaN,Math.max(6,P.w*.25));P.es=pakai('salDasar',G.salDasar,P.e-Math.max(3,H*.12))}}
@@ -81,7 +81,9 @@ function periksa(G){const o=[],w=(id,t)=>o.push({id,t,k:'wajib'}),x=(id,t)=>o.pu
  if(!ada(G.dasar))w('dasar','Isi elevasi dasar bangunan');if(!ada(G.puncak))w('puncak','Isi elevasi puncak bangunan');
  if(G.E.length<2&&!pos(G.volume))w('kurva','Isi lengkung tampungan atau volume tampungan');
  if(G.pelimpah&&G.pelimpah!=='tidak'){if(!ada(G.mercu))w('mercu','Isi elevasi mercu spillway');if(!pos(G.lebar))w('lebar','Isi lebar spillway')}
- if(G.pintu&&G.pintu!=='tidak'){if(!ada(G.ambang))w('ambang','Isi elevasi ambang pintu');if(!pos(G.lebarPintu))w('lebarPintu','Isi lebar pintu');if(!pos(G.bukaan))w('bukaan','Isi tinggi bukaan pintu')}
+ if(G.pintu&&G.pintu!=='tidak'){if(!ada(G.ambang))w('ambang','Isi elevasi ambang pintu');if(!pos(G.lebarPintu))w('lebarPintu','Isi lebar pintu');if(!pos(G.bukaan))w('bukaan','Isi tinggi bukaan pintu');
+  // rumus pintu radial memerlukan tinggi engsel; tanpa isian dipakai 0,8 × bukaan dan ditandai perlu dilengkapi
+  if(G.pintu==='radial'&&ada(G.ambang)){if(G.rumusPintu==='radial'&&!ada(G.engsel))w('engsel','Isi elevasi engsel pintu');else if(ada(G.engsel)&&G.engsel<=G.ambang)x('engsel','Engsel harus lebih tinggi dari ambang pintu')}}
  if(kel(j)==='beton'&&G.runtuh!=='tidak'){if(!pos(G.lebarRekahan))w('lebarRekahan','Isi lebar rekahan; rumus bawaan hanya untuk urugan');if(!pos(G.waktuRekahan))w('waktuRekahan','Isi waktu runtuh; rumus bawaan hanya untuk urugan')}
  if(ada(G.dasar)&&ada(G.puncak)){if(G.puncak<=G.dasar)x('puncak','Elevasi puncak harus di atas elevasi dasar');else{
   const di=(id,v,nm)=>{if(ada(v)&&(v<G.dasar||v>G.puncak))x(id,nm+' di luar tubuh bangunan')};
@@ -105,12 +107,19 @@ function periksa(G){const o=[],w=(id,t)=>o.push({id,t,k:'wajib'}),x=(id,t)=>o.pu
   U.kira.forEach(k=>o.push({id:KE[k]||k,t:NAMA[k],k:'kira'}))}
  return o}
 
+// Debit pintu radial, aliran bebas: Q = n·C·√(2g)·W·T^0,16·B^0,72·H^0,62 (W lebar, T tinggi engsel, B bukaan, H tinggi air; T dan H dari ambang).
+// Jumlah pangkatnya 1,5 sehingga C sama untuk satuan meter dan kaki; C lazimnya 0,6–0,8. Rujukan rumus dan pangkat: knowledge.civilgeo.com, Inline Structure and Gated Spillway Hydraulic Computations.
+// Debitnya dibatasi aliran bebas di ambang yang sama, Q = n·Cw·W·H^1,5 (Cw = koefisien spillway): pintu yang belum menyentuh air tidak menahan aliran, dan pintu tidak dapat menambah debit.
+const GR=9.81;
+const tinggiEngsel=G=>ada(G.engsel)&&G.engsel>G.ambang?G.engsel-G.ambang:G.bukaan*.8;
+const debitRadial=(p,H)=>H>0?p.n*p.W*Math.min(p.C*Math.sqrt(2*GR)*Math.pow(p.T,.16)*Math.pow(p.B,.72)*Math.pow(H,.62),p.Cw*Math.pow(H,1.5)):0;
+
 // contoh isian tiap kelompok, angka rekaan untuk belajar (bukan bangunan nyata)
 const kurva=(z,h,V)=>[0,.2,.4,.6,.8,1].map(k=>`${+(z+h*k).toFixed(2)}\t${+(V*k**2.5).toFixed(4)}`).join('\n');
 const CONTOH={urugan:{jenis:'zonal',dasar:50,puncak:100,bt:10,mh:3,ml:2.5,panjang:400,lembah:120,pelimpah:'samping',sisiPelimpah:'kanan',mercu:94,lebar:60,cd:2.1,pintu:'sorong',letakPintu:'as',sisiPintu:'kanan',jumlahPintu:2,lebarPintu:6,bukaan:4,ambang:86,runtuh:'limpas',kurva:kurva(50,52,60)},
- beton:{jenis:'gaya',dasar:50,puncak:110,bt:8,mh:0,ml:.8,panjang:260,lembah:80,pelimpah:'as',sisiPelimpah:'tengah',mercu:102,lebar:60,cd:2.1,pintu:'radial',letakPintu:'as',sisiPintu:'kanan',jumlahPintu:2,lebarPintu:6,bukaan:6,ambang:80,runtuh:'tidak',kurva:kurva(50,62,45)},
+ beton:{jenis:'gaya',dasar:50,puncak:110,bt:8,mh:0,ml:.8,panjang:260,lembah:80,pelimpah:'as',sisiPelimpah:'tengah',mercu:102,lebar:60,cd:2.1,pintu:'radial',letakPintu:'as',sisiPintu:'kanan',jumlahPintu:2,lebarPintu:6,bukaan:6,ambang:80,cdPintu:.7,engsel:85,rumusPintu:'radial',runtuh:'tidak',kurva:kurva(50,62,45)},
  checkdam:{jenis:'checkdam',dasar:100,puncak:107,bt:2,mh:.4,ml:.2,panjang:45,lembah:20,pelimpah:'as',sisiPelimpah:'tengah',mercu:105,lebar:18,cd:1.8,pintu:'tidak',runtuh:'tidak',kurva:kurva(100,8,.05)},
  sabo:{jenis:'sabo',dasar:200,puncak:212,bt:3,mh:.5,ml:.2,panjang:70,lembah:30,pelimpah:'as',sisiPelimpah:'tengah',mercu:209,lebar:26,cd:1.8,pintu:'tidak',runtuh:'tidak',kurva:kurva(200,13,.2)}};
-const API={KEL,JENIS,NAMA,CONTOH,kel,urugan,rendah,jarak,lengkung,titikAs,tampung,sahKurva,ukuran,saatRuntuh,periksa};
+const API={KEL,JENIS,NAMA,CONTOH,kel,urugan,rendah,jarak,lengkung,titikAs,tampung,sahKurva,ukuran,saatRuntuh,periksa,tinggiEngsel,debitRadial};
 if(typeof window!=='undefined')window.HidroGeometri=API;if(typeof module!=='undefined'&&module.exports)module.exports=API;
 })();

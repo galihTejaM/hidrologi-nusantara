@@ -118,6 +118,8 @@
 "Warna kecepatan tiap 0,5 m/s":["Velocity colours every 0.5 m/s", "流速每 0.5 m/s 换一种颜色", "流速の色は 0.5 m/s ごと"],
 "Warna kecepatan air di peta kartu 10.4 dan 10.5 kini berganti setiap 0,5 m/s, dari 0 sampai 7 m/s ke atas, sama di peta, legenda, dan laporan.":["Water velocity colours on the card 10.4 and 10.5 maps now change every 0.5 m/s, from 0 to 7 m/s and above, the same on the map, legend and report.", "卡片 10.4 和 10.5 地图上的流速颜色现在每 0.5 m/s 变化一次，从 0 到 7 m/s 及以上，地图、图例和报告一致。", "カード 10.4 と 10.5 の地図の流速の色は 0.5 m/s ごとに変わり、0 から 7 m/s 以上まで、地図・凡例・報告書で共通です。"],
 "Air sampai ke laut dan pasang surut":["Water reaches the sea, with tides", "水流入海与潮汐", "海まで届く水と潮汐"],
+"Rumus debit pintu radial":["Radial gate discharge formula","弧形闸门流量公式","ラジアルゲートの流量式"],
+"Pintu radial di kartu 8.1 kini punya rumus sendiri; pekerjaan lama tetap memakai angkanya sampai Anda menggantinya.":["Radial gates on card 8.1 now have their own formula; existing projects keep their numbers until you change them.","卡片 8.1 的弧形闸门现有专用公式；已有项目在您更改之前保持原有数值。","カード 8.1 のラジアルゲートに専用の式を追加しました。既存のプロジェクトは変更するまで数値がそのまま残ります。"],
 "Bendungan runtuh di peta 3D":["Dam failure on the 3D map","三维地图上的溃坝","3D 地図でのダム決壊"],
 "Ketuk Lihat bendungan di peta kartu 10.4: desain dari kartu 8.1 tampil di lokasinya, rekahannya membesar, dan muka waduknya turun.":["Tap View dam on the card 10.4 map: the design from card 8.1 appears at its location, its breach grows, and the reservoir level drops.","在卡片 10.4 的地图上点按“查看大坝”：卡片 8.1 的设计显示在其位置，溃口扩大，水库水位下降。","カード 10.4 の地図で「ダムを見る」をタップすると、カード 8.1 の設計がその場所に表示され、決壊口が広がり、貯水位が下がります。"],
 "2D genangan banjir":["2D flood inundation","二维洪水淹没","2D 洪水浸水"],
