@@ -89,9 +89,16 @@ jobs:
           B="$ANDROID_HOME/cmdline-tools/latest/bin"
           yes | "$B/sdkmanager" --install "${{ matrix.citra }}" emulator platform-tools > /dev/null
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"; export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          # tanpa ini avdmanager dan emulator bisa memakai folder AVD yang berbeda
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"; mkdir -p "$ANDROID_AVD_HOME"
           echo no | "$B/avdmanager" create avd -n uji -k "${{ matrix.citra }}"
           nohup "$ANDROID_HOME/emulator/emulator" -avd uji -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 -skin 720x1520 > "$RUNNER_TEMP/emulator.log" 2>&1 &
-          timeout 600 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done'
+          for i in $(seq 120); do
+            [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && break
+            pgrep -f "avd uji" > /dev/null || { echo "::error::Emulator berhenti"; cat "$RUNNER_TEMP/emulator.log"; exit 1; }
+            [ "$i" = 120 ] && { echo "::error::Emulator tidak selesai menyala"; cat "$RUNNER_TEMP/emulator.log"; exit 1; }
+            sleep 5
+          done
           adb shell wm density 320
 
       - name: Uji anti-mod
