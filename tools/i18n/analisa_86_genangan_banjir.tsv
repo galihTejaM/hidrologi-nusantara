@@ -1,0 +1,69 @@
+// Kartu 2D genangan banjir (10.4): empat jenis banjir, hidrograf sendiri, dan air lewat waduk
+2D genangan banjir	2D flood inundation	二维洪水淹没	2D 洪水浸水
+Lihat daerah yang tergenang saat banjir atau bila bendungan runtuh.	See which areas are flooded during a flood or if a dam fails.	查看洪水期间或大坝溃决时的淹没区域。	洪水時やダム決壊時に浸水する範囲を確認します。
+Banjir sungai, tanpa bendungan	River flood, no dam	河道洪水（无大坝）	河川の洪水（ダムなし）
+Banjir lewat spillway, bendungan utuh	Flood through the spillway, dam intact	经溢洪道泄洪，大坝完好	洪水吐からの洪水（ダムは健全）
+Banjir overtopping, bendungan utuh	Overtopping flood, dam intact	漫顶洪水，大坝完好	越流洪水（ダムは健全）
+Bendungan runtuh saat banjir	Dam failure during a flood	洪水期间溃坝	洪水時のダム決壊
+Debit banjir	Flood discharge	洪水流量	洪水流量
+Hidrograf tab 5	Tab 5 hydrograph	第 5 页过程线	タブ 5 のハイドログラフ
+Debit saat runtuh	Failure discharge	溃坝流量	決壊時の流量
+Rumus di kartu Keruntuhan bendungan	Formula in the Dam failure card	“溃坝”卡片中的公式	「ダム決壊」カードの式
+Pengosongan waduk	Reservoir emptying	水库泄空过程	貯水池の放流過程
+Spillway dan pintu tidak berfungsi	Spillway and gates not working	溢洪道和闸门失效	洪水吐とゲートが機能しない
+Hidrograf banjir (jam dan debit)	Flood hydrograph (hour and discharge)	洪水过程线（小时和流量）	洪水ハイドログラフ（時間と流量）
+Satu baris satu waktu: jam ke- atau tanggal dan jam, lalu debit (m³/s). Tempel dari Excel, atau unggah berkasnya di tab 1.	One time per line: hour number or date and time, then discharge (m³/s). Paste from Excel, or upload the file in tab 1.	每行一个时刻：小时数或日期时间，然后是流量 (m³/s)。可从 Excel 粘贴，或在第 1 页上传文件。	1 行に 1 時刻：時間番号または日時、続いて流量 (m³/s)。Excel から貼り付けるか、タブ 1 でファイルをアップロードします。
+Titik awal banjir:	Flood starting point:	洪水起点：	洪水の開始地点：
+(letak bendungan atau outlet DAS)	(dam location or catchment outlet)	（坝址或流域出口）	（ダム位置または流域出口）
+Pilih di peta	Choose on the map	在地图上选择	地図で選ぶ
+Tutup peta	Close the map	关闭地图	地図を閉じる
+Ketuk tepat di sungai tempat banjir mulai mengalir.	Tap right on the river where the flood starts.	请准确点击洪水开始的河道位置。	洪水が始まる川の上を正確にタップしてください。
+Peta belum bisa dibuka. Isi lintang dan bujurnya.	The map cannot be opened yet. Enter the latitude and longitude.	地图暂时无法打开，请输入纬度和经度。	地図を開けません。緯度と経度を入力してください。
+Titik awal banjir, ketelitian, dan DEM sendiri	Flood starting point, resolution and your own DEM	洪水起点、精度和自备 DEM	洪水の開始地点、解像度、独自の DEM
+Lintang titik awal	Starting point latitude	起点纬度	開始地点の緯度
+Bujur titik awal	Starting point longitude	起点经度	開始地点の経度
+Titik awal banjir belum dipilih. Pilih di peta atau isi lintang dan bujurnya.	The flood starting point is not chosen yet. Choose it on the map or enter its latitude and longitude.	尚未选择洪水起点。请在地图上选择或输入经纬度。	洪水の開始地点が未選択です。地図で選ぶか、緯度と経度を入力してください。
+Titik awal banjir di luar wilayah Indonesia. Periksa lintang dan bujur.	The flood starting point is outside Indonesia. Check the latitude and longitude.	洪水起点在印度尼西亚境外，请检查经纬度。	洪水の開始地点がインドネシア国外です。緯度と経度を確認してください。
+Isi hidrograf banjir: jam dan debit.	Enter the flood hydrograph: hour and discharge.	请输入洪水过程线：小时和流量。	洪水ハイドログラフ（時間と流量）を入力してください。
+Ada waktu yang sama di hidrograf banjir.	The flood hydrograph has a repeated time.	洪水过程线中有重复的时刻。	洪水ハイドログラフに同じ時刻があります。
+Hidrograf banjir belum terbaca. Isi paling sedikit dua baris: jam dan debit.	The flood hydrograph cannot be read. Enter at least two lines: hour and discharge.	无法读取洪水过程线。请至少输入两行：小时和流量。	洪水ハイドログラフを読み取れません。時間と流量を 2 行以上入力してください。
+Debit banjir harus lebih dari nol.	The flood discharge must be above zero.	洪水流量必须大于零。	洪水流量は 0 より大きくしてください。
+Hidrograf banjir belum terbaca.	The flood hydrograph cannot be read.	无法读取洪水过程线。	洪水ハイドログラフを読み取れません。
+Hidrograf banjir belum terbaca. Isi kolom pertama dengan waktu dan kolom kedua dengan debit.	The flood hydrograph cannot be read. Put time in the first column and discharge in the second.	无法读取洪水过程线。第一列填写时间，第二列填写流量。	洪水ハイドログラフを読み取れません。1 列目に時刻、2 列目に流量を入れてください。
+Hidrograf terlalu panjang. Pakai paling banyak 5.000 baris.	The hydrograph is too long. Use at most 5,000 rows.	过程线过长，最多 5,000 行。	ハイドログラフが長すぎます。5,000 行以内にしてください。
+# baris	# rows	# 行	# 行
+# baris hidrograf tidak terbaca.	# hydrograph rows could not be read.	过程线有 # 行无法读取。	ハイドログラフの # 行を読み取れません。
+Hidrograf banjir	Flood hydrograph	洪水过程线	洪水ハイドログラフ
+opsional, untuk 2D	optional, for 2D	可选，用于二维	任意、2D 用
+Berkas hidrograf banjir	Flood hydrograph file	洪水过程线文件	洪水ハイドログラフのファイル
+Excel/CSV: waktu, debit · dipakai di tab #	Excel/CSV: time, discharge · used in tab #	Excel/CSV：时间、流量 · 用于第 # 页	Excel/CSV：時刻、流量 · タブ # で使用
+Hidrograf isian sendiri	Your own hydrograph	自备过程线	独自のハイドログラフ
+puncak	peak	洪峰	ピーク
+Debit puncak ke hilir	Peak discharge downstream	下泄洪峰流量	下流へのピーク流量
+muka air waduk tertinggi	highest reservoir level	水库最高水位	貯水池の最高水位
+di atas puncak bendungan selama	above the dam crest for	高于坝顶持续	ダム天端を超えた時間
+jam	hours	小时	時間
+Air ikut melimpas puncak bendungan.	Water also flows over the dam crest.	水流也漫过坝顶。	水はダム天端も越流します。
+Puncak banjir datang sesudah akhir simulasi. Pilih lama simulasi yang lebih panjang.	The flood peak comes after the simulation ends. Choose a longer simulation.	洪峰在模拟结束后才到达，请选择更长的模拟时长。	洪水ピークがシミュレーション終了後に来ます。より長い時間を選んでください。
+Di kartu Geometri bangunan dipilih tidak runtuh. Pilih salah satu banjir tanpa runtuh, atau ubah cara runtuhnya.	The Structure geometry card is set to no failure. Choose one of the floods without failure, or change the failure mode.	“建筑物几何”卡片已设为不溃决。请选择一种不溃坝的洪水，或更改溃决方式。	「構造物の形状」カードは決壊なしに設定されています。決壊しない洪水を選ぶか、決壊の種類を変更してください。
+Isi lengkung tampungan, elevasi puncak, dan spillway di	Enter the storage curve, crest elevation and spillway in	请填写库容曲线、坝顶高程和溢洪道：	貯水容量曲線、天端標高、洪水吐を入力：
+Periksa elevasi rekahan di	Check the breach elevations in	请检查溃口高程：	決壊部の標高を確認：
+Muka air waduk tertinggi	Highest reservoir level	水库最高水位	貯水池の最高水位
+belum mencapai muka air saat runtuh	does not reach the failure level	未达到溃决水位	決壊時の水位に達しません
+Pakai banjir yang lebih besar, atau ubah muka air saat runtuh di	Use a larger flood, or change the failure level in	请使用更大的洪水，或修改溃决水位：	より大きな洪水を使うか、決壊時の水位を変更：
+masih di bawah puncak bendungan	is still below the dam crest	仍低于坝顶	ダム天端より低く
+jadi air tidak melimpas.	so there is no overtopping.	因此不会漫顶。	越流は起こりません。
+Pakai banjir yang lebih besar, atau tandai spillway dan pintu tidak berfungsi.	Use a larger flood, or tick spillway and gates not working.	请使用更大的洪水，或勾选溢洪道和闸门失效。	より大きな洪水を使うか、洪水吐とゲートが機能しないにチェックしてください。
+Air melimpas puncak bendungan. Isi panjang antar sandaran atau koordinat kedua sandaran di	Water flows over the dam crest. Enter the length between abutments or both abutment coordinates in	水流漫过坝顶。请填写两坝肩间长度或两坝肩坐标：	水がダム天端を越流します。左右岸の取付部間の長さまたは両方の座標を入力：
+Air di waduk	Water in the reservoir	水库水情	貯水池の水
+Muka air tertinggi	Highest water level	最高水位	最高水位
+Elevasi puncak bendungan	Dam crest elevation	坝顶高程	ダム天端標高
+Debit banjir masuk waduk	Flood flowing into the reservoir	入库洪水流量	貯水池への洪水流入量
+Lewat spillway dan pintu	Through the spillway and gates	经溢洪道和闸门	洪水吐とゲートから
+Melimpas puncak bendungan	Over the dam crest	漫过坝顶	ダム天端を越流
+Lama air di atas puncak	Time above the crest	高于坝顶的时长	天端を超えた時間
+Lewat rekahan	Through the breach	经溃口	決壊部から
+Pembanding rumus Froehlich (1995):	Froehlich (1995) formula for comparison:	Froehlich (1995) 公式对比：	Froehlich (1995) 式との比較：
+Muka air waduk (m)	Reservoir level (m)	水库水位 (m)	貯水池水位 (m)
+Peta genangan 2D	2D flood map	二维淹没图	2D 浸水図
+Titik awal	Starting point	起点	開始地点

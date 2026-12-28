@@ -1,4 +1,4 @@
-// ===== Peta animasi genangan 2D (kanvas) untuk kartu 2D keruntuhan bendungan, tab 10 =====
+// ===== Peta animasi genangan 2D (kanvas) untuk kartu 2D genangan banjir, tab 10 =====
 // Hanya tampilan: data dari genangan-kerja.js. Kedalaman bingkai disimpan sebagai uint8 berskala akar, kecepatan int8 berskala akar.
 (function(){'use strict';
 const LAPIS={d:'Animasi',hm:'Kedalaman maks',vm:'Kecepatan maks',tb:'Waktu tiba',bh:'Tingkat bahaya',lh:'Lahan tergenang'};
