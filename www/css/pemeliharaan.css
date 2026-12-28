@@ -1,0 +1,22 @@
+/* Pita pemeliharaan (js/pemeliharaan.js): beranda, halaman analisa, layar masuk, halaman muka (shadow DOM), dan sakelar Panel admin.
+   Kontras teks diukur: merah terang 4,7:1, merah redup 7,8:1 (terang); 6,0:1 dan 4,9:1 (gelap). */
+.ppita{--pl:#fff4d6;--pg:#f0cf86;--pt:#5a3a00;--pr:#8a2a2a;--pn:#dc0000;
+ display:flex;flex-wrap:wrap;align-items:center;gap:3px 14px;box-sizing:border-box;margin:0 0 10px;padding:8px 12px;border:1px solid var(--pg);border-radius:12px;background:var(--pl);color:var(--pt);font-size:13px;font-weight:500;line-height:1.35;text-align:left;text-shadow:none}
+.ppita>span{display:inline-flex;align-items:center;gap:7px;min-width:0}
+.ppita svg{flex:none;width:18px;height:18px}
+.ppita b{position:relative;font-weight:700;color:var(--pr)}
+.ppita b i{position:absolute;inset:0;font-style:normal;color:var(--pn);animation:pp-redup 2.4s ease-in-out infinite alternate}
+@keyframes pp-redup{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.ppita b i{animation:none}}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .ppita{--pl:#33270a;--pg:#6b5317;--pt:#ffe3a6;--pr:#d08080;--pn:#ff8080}}
+:root[data-theme="dark"] .ppita{--pl:#33270a;--pg:#6b5317;--pt:#ffe3a6;--pr:#d08080;--pn:#ff8080}
+.ppita[data-letak="analisa"]{margin:8px 0 10px}
+.ppita[data-letak="masuk"]{width:min(420px,100%);margin:0;flex:none}
+.ppita[data-letak="muka"]{width:max-content;max-width:calc(100% - 32px);margin:0 auto;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+@media(min-width:1100px){body>main>.ppita{grid-column:2;margin:0 0 12px}}
+@media print{.ppita{display:none}}
+.adpm{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;margin:4px 0 8px;padding:11px 12px;border:1px solid var(--bd);border-radius:14px;background:var(--bg);color:var(--tx);font:inherit;text-align:left;cursor:pointer}
+.adpm:disabled{opacity:.75;cursor:default}
+.adpm .mtx{flex:1;display:grid;gap:2px;min-width:0}
+.adpm .mtx b{font-size:15px}
+.adpm .mtx span{font-size:12.5px;color:var(--mu)}

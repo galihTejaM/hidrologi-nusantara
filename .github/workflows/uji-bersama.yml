@@ -12,6 +12,10 @@ on:
       - "firestore.rules"
       - "tools/uji/uji_aturan_*.js"
       - "tools/uji/uji_undangan.js"
+      - "www/js/pemeliharaan.js"
+      - "www/js/admin.js"
+      - "www/css/pemeliharaan.css"
+      - "tools/uji/uji_pemeliharaan.js"
       - ".github/workflows/uji-bersama.yml"
   workflow_dispatch:
 
@@ -55,6 +59,7 @@ jobs:
         run: |
           node tools/uji/uji_aturan_bersama.js
           node tools/uji/uji_aturan_ajakan.js
+          node tools/uji/uji_aturan_pemeliharaan.js
 
       - name: Uji undangan di aplikasi (HP 360 px dan laptop)
         env:
@@ -62,10 +67,16 @@ jobs:
           UJI_TMP: /tmp/hasil
         run: node tools/uji/uji_undangan.js
 
+      - name: Uji pita pemeliharaan (HP 360 px dan laptop)
+        env:
+          NODE_PATH: /tmp/pw/node_modules
+          UJI_TMP: /tmp/hasil
+        run: node tools/uji/uji_pemeliharaan.js
+
       - name: Simpan tangkapan layar
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: tangkapan-undangan
-          path: /tmp/hasil/pt/undangan_*.png
+          path: /tmp/hasil/pt/*.png
           retention-days: 3

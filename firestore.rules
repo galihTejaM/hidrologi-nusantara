@@ -15,6 +15,14 @@ service cloud.firestore {
     match /admin/{uid} {
       allow get: if masuk() && saya() == uid;
     }
+    // status/aplikasi {pemeliharaan, at}: pita "Sedang pemeliharaan" di APK dan website. Boleh dibaca siapa pun, juga sebelum
+    // masuk (isinya hanya nyala/mati dan waktunya); hanya superadmin yang bisa mengubah.
+    match /status/{d} {
+      allow get: if d == 'aplikasi';
+      allow create, update: if d == 'aplikasi' && admin()
+        && baru().keys().hasOnly(['pemeliharaan','at']) && baru().keys().hasAll(['pemeliharaan','at'])
+        && baru().pemeliharaan is bool && baru().at == request.time;
+    }
     // blokir/{uid}: dibuat/dihapus superadmin. Pemilik akun boleh membaca alasannya.
     // Admin tidak bisa memblokir dirinya sendiri atau admin lain.
     match /blokir/{uid} {
