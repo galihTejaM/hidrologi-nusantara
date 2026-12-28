@@ -50,7 +50,7 @@ const LANGKAH=[['1','Data','Impor hujan GPM IMERG, stasiun hujan, batas DAS, sun
 const FITUR=[['rain','Hujan satelit yang terkoreksi','Hujan GPM IMERG dibandingkan dengan stasiun, lalu dikoreksi dan diuji validitasnya.',['Rasio, MAE, per interval, quantile mapping','PBIAS, r, dan KGE untuk keputusan pakai data']],
  ['chart','Hujan rencana','Seri hujan maksimum tahunan diuji dulu sebelum dicocokkan ke distribusi.',['Gumbel, Log Normal, Log Pearson III, GEV','Uji Chi-kuadrat dan Kolmogorov-Smirnov','PMP, faktor reduksi luas, dan kurva IDF']],
  ['wave','Hidrograf banjir','Empat HSS, juga per sub-DAS dengan penelusuran Muskingum.',['Pola hujan Mononobe, SCS, Huff, PSA-007','Waktu konsentrasi Kirpich, Kerby, NRCS','Cek kewajaran dan kepekaan parameter']],
- ['map','Peta DAS 2D dan 3D','Batas DAS otomatis dari titik outlet, peta siap cetak, dan genangan 2D.',['Peta A4 dan A3 ke PDF, PNG, SVG','2D keruntuhan bendungan dan banjir di hulu']],
+ ['map','Peta DAS 2D dan 3D','Batas DAS otomatis dari titik outlet, peta siap cetak, dan genangan 2D.',['Peta A4 dan A3 ke PDF, PNG, SVG','2D genangan banjir di hilir dan hulu']],
  ['drop','Waduk dan debit andalan','Penelusuran banjir waduk sampai ketersediaan air bulanan.',['Modified Puls, pelimpah, dan pintu','Q80 dan Q90, kurva durasi, prakiraan musim BMKG']],
  ['doc','Laporan siap pakai','Hasil langsung jadi berkas yang bisa diserahkan atau diperiksa ulang.',['Excel dengan rumus aktif','Laporan perhitungan Word dan PDF','Isian untuk HEC-HMS']]];
 const NYAMAN=[['save','Tersimpan otomatis','Di HP dan di cloud, bisa dilanjutkan di perangkat lain.'],
