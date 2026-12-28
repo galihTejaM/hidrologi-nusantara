@@ -46,6 +46,8 @@ hujan efektif di DAS	effective rainfall in the watershed	流域有效降雨	流�
 Puncak model 2D #% lebih rendah dari hidrograf tab #.	The 2D model peak is #% lower than the tab # hydrograph.	二维模型洪峰比第 #2 页过程线低 #1%。	2Dモデルのピークはタブ#2より#1%低い値です。
 Puncak model 2D #% lebih tinggi dari hidrograf tab #.	The 2D model peak is #% higher than the tab # hydrograph.	二维模型洪峰比第 #2 页过程线高 #1%。	2Dモデルのピークはタブ#2より#1%高い値です。
 Debit desain tetap memakai hidrograf tab 5.	The design discharge still uses the tab 5 hydrograph.	设计流量仍采用第 5 页过程线。	設計流量は引き続きタブ5を使用します。
+Untuk melihat pola aliran, belum dikalibrasi.	For viewing the flow pattern; not yet calibrated.	仅用于查看水流形态，尚未率定。	流れの様子を見るためのもので、まだ検定していません。
+Luas DAS di peta # km², sedangkan luas di tab # # km².	The mapped watershed area is # km² but tab # uses # km².	地图流域面积为 # km²，而第 # 页为 # km²。	地図の流域面積は # km²、タブ#は # km² です。
 Debit di titik keluar DAS (m³/s)	Discharge at the watershed outlet (m³/s)	流域出口流量 (m³/s)	流域出口の流量 (m³/s)
 Hujan efektif (mm/jam)	Effective rainfall (mm/h)	有效降雨 (mm/h)	有効雨量 (mm/h)
 Di sepanjang sungai utama	Along the main river	沿主河道	本川に沿って
