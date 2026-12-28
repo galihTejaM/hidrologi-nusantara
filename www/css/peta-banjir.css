@@ -25,8 +25,15 @@
  :is(#gnbox,#hlbox) .lpn .hlatur{position:absolute;right:var(--ka);top:calc(var(--at) + 52px);z-index:4;width:min(430px,64%);max-height:calc(100% - var(--at) - var(--ba) - 60px);overflow:auto;background:var(--sf);border-radius:14px;padding:6px 14px;box-shadow:0 2px 12px #0007}
  .lpn .lpg{display:none}.lpn.grf .lpg{display:grid;position:absolute;left:var(--ki);right:var(--ka);bottom:calc(var(--ba) + 68px);z-index:3;background:var(--sf);border-radius:14px;padding:8px 12px;box-shadow:0 2px 12px #0007}.lpn.grf :is(.gnleg,.gnzum,.gnsmb){visibility:hidden}:is(#gnbox,#hlbox) .lpn .gngr{height:92px}.lpn figcaption{font-size:12.5px;margin:0}
 }
-/* pilihan tampilan medan: Citra satelit atau Model */
-:is(#gnbox,#hlbox) .hlgaya{align-self:center;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:4px 0;border-radius:14px;background:var(--bd)}:is(#gnbox,#hlbox) .hlgaya .btn{min-height:44px;margin:0;padding:6px 10px;border:0;border-radius:10px;background:transparent;color:var(--tx)}:is(#gnbox,#hlbox) .hlgaya .btn[aria-pressed=true]{background:var(--c1);color:var(--sf)}.gnpeta.gmodel .gnsmb{display:none}
-:is(#gnbox,#hlbox) .hlwarna>span{font-size:14px;display:block;margin-top:4px}:is(#gnbox,#hlbox) .hlwarna .hlgaya{grid-template-columns:repeat(3,1fr)}:is(#gnbox,#hlbox) .hlwarna .btn{padding:6px 4px;font-size:13.5px;line-height:1.2}
+/* pengatur di bawah peta: tiga kelompok (Animasi, Air, Partikel); 1 kolom di HP tegak; di HP mendatar dan laptop Animasi selebar kotak, Air dan Partikel berdampingan di bawahnya */
+:is(#gnbox,#hlbox) .hlatur{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px;align-items:stretch}
+.hlatur fieldset:first-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:2px 16px;align-items:end}
+@media (min-width:600px){:is(#gnbox,#hlbox) .hlatur{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hlatur fieldset{margin:0;min-width:0;padding:4px 12px 8px;border:1px solid var(--bd);border-radius:14px;display:flex;flex-direction:column;gap:2px}.hlatur legend{padding:0 6px;font-size:14px;font-weight:700;color:var(--tx)}
+:is(#gnbox,#hlbox) .hlwarna>span{font-size:14px;display:block;margin-top:4px}
+:is(#gnbox,#hlbox) .hlgaya{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;padding:4px;margin:4px 0;border-radius:14px;background:var(--bd)}:is(#gnbox,#hlbox) .hlgaya .btn{min-width:0;min-height:44px;margin:0;padding:6px 2px;border:0;border-radius:10px;background:transparent;color:var(--tx);font-size:13.5px;line-height:1.2}:is(#gnbox,#hlbox) .hlgaya .btn[aria-pressed=true]{background:var(--c1);color:var(--sf)}.gnpeta.gmodel .gnsmb{display:none}
+:is(#gnbox,#hlbox) .hlatur label.hlgs:not([hidden]){display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 40px;gap:10px;line-height:1.25}:is(#gnbox,#hlbox) .hlatur .hlgs input{width:100%;margin:0}.hlatur .hlgs output{width:auto;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-height:500px){:is(#gnbox,#hlbox) .lpn .hlatur{width:min(620px,calc(100% - var(--ki) - var(--ka)));padding:10px}}
+@media (min-height:501px){.lpn.atur .hlatur{flex:none;max-height:44dvh;overflow:auto}.lpn.atur .lpg{display:none}}
 /* tepi kanan deretan lapisan memudar: tanda bahwa masih bisa digeser */
 @media (max-height:500px){.lpn .gnlap::after{content:"";position:sticky;right:-8px;flex:0 0 40px;align-self:stretch;margin:-8px 0 -8px -40px;background:linear-gradient(90deg,transparent,var(--sf) 80%);pointer-events:none}:is(#gnbox,#hlbox) .lpn .gnlap{padding-right:8px}.lpn .gnlap .btn:last-of-type{margin-right:32px}}
