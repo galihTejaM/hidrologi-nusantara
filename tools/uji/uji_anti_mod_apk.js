@@ -15,12 +15,14 @@ const buka=()=>{sh('am force-stop '+PKT);return +(/TotalTime: (\d+)/.exec(sh('am
 const median=a=>[...a].sort((x,y)=>x-y)[a.length>>1];
 (async()=>{
  sh('settings put system screen_off_timeout 1800000');sh('input keyevent 82');
- const waktu={};
- for(const n of['resmi','percobaan']){
+ // Waktu buka diukur bolak-balik (resmi, percobaan, percobaan, resmi) agar pemanasan emulator tidak memberatkan salah satunya.
+ const waktu={resmi:[],percobaan:[]};
+ for(const n of['resmi','percobaan','percobaan','resmi']){
   pasang(n);buka();const x=await layar(WEB);
-  cek(`API ${API} ${n}: aplikasi terbuka`,WEB.test(x)&&!TOLAK.test(x));foto(n);
-  waktu[n]=[];for(let i=0;i<10;i++){waktu[n].push(buka());await tidur(500)}}
- console.log(`Waktu buka (median 10 kali): dengan pemeriksaan ${median(waktu.resmi)} ms, tanpa pemeriksaan ${median(waktu.percobaan)} ms`);
+  if(waktu[n].length<1){cek(`API ${API} ${n}: aplikasi terbuka`,WEB.test(x)&&!TOLAK.test(x));foto(n)}
+  for(let i=0;i<3;i++)buka();
+  for(let i=0;i<10;i++){waktu[n].push(buka());await tidur(500)}}
+ console.log(`Waktu buka (median 20 kali): dengan pemeriksaan ${median(waktu.resmi)} ms, tanpa pemeriksaan ${median(waktu.percobaan)} ms`);
  cek('waktu buka terukur',Object.values(waktu).flat().every(t=>t>0),JSON.stringify(waktu));
  for(const n of['kunci-lain','isi-diubah']){
   pasang(n);buka();const x=await layar(TOLAK);
