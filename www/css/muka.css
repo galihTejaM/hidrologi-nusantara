@@ -50,3 +50,6 @@ html.locked #gate.hn-latar{gap:8px;padding-bottom:calc(10px + env(safe-area-inse
 #gate.hn-latar .gver .gpin small{display:none}
 #gate.hn-latar .gfoot{display:none}
 }
+/* halaman muka dan layar masuk: latar akar gelap polos. Chrome di Android mewarnai bilah navigasi bawah dari latar akar halaman;
+   latar aplikasi (biru di bagian atas) sempat terbawa sebagai bilah biru di bawah layar */
+html.locked{background:#0b1633!important}
