@@ -28,9 +28,10 @@ function lintasan(M,nx,ny,biaya,a,b){const D=new Float64Array(nx*ny).fill(Infini
  if(D[b]===Infinity)return null;const o=[];for(let i=b;i>=0;i=I[i])o.push(i);return o.reverse()}
 // ---------- alur menurut DEM ----------
 // z = elevasi 1″ (nx×ny), titik = [bujur, lintang] bendungan. Hasil: jalur (sel), S = 1 pada petak sungai DEM, muka = elevasi air di tiap titik jalur.
-function alurDem(z,laut,nx,ny,bb,titik){const g=Medan.derajat((bb[1]+bb[3])/2),dx=(bb[2]-bb[0])/nx*g.x,dy=(bb[3]-bb[1])/ny*g.y,C=Math.floor((titik[0]-bb[0])/(bb[2]-bb[0])*nx),R=Math.floor((bb[3]-titik[1])/(bb[3]-bb[1])*ny),w=Math.round(200/dx);let a=-1;
+// zj (opsional) = elevasi yang dipakai mencari jalurnya saja
+function alurDem(z,laut,nx,ny,bb,titik,zj=z){const g=Medan.derajat((bb[1]+bb[3])/2),dx=(bb[2]-bb[0])/nx*g.x,dy=(bb[3]-bb[1])/ny*g.y,C=Math.floor((titik[0]-bb[0])/(bb[2]-bb[0])*nx),R=Math.floor((bb[3]-titik[1])/(bb[3]-bb[1])*ny),w=Math.round(200/dx);let a=-1;
  for(let r=Math.max(1,R-w);r<=Math.min(ny-2,R+w);r++)for(let c=Math.max(1,C-w);c<=Math.min(nx-2,C+w);c++){const i=r*nx+c;if(!laut[i]&&(a<0||z[i]<z[a]))a=i}if(a<0)return null;
- const J=Medan.jalur(z,laut,nx,ny,a).filter(i=>!laut[i]),muka=Float32Array.from(J,i=>z[i]);for(let k=1;k<muka.length;k++)muka[k]=Math.min(muka[k],muka[k-1]);
+ const J=Medan.jalur(zj,laut,nx,ny,a).filter(i=>!laut[i]),muka=Float32Array.from(J,i=>z[i]);for(let k=1;k<muka.length;k++)muka[k]=Math.min(muka[k],muka[k-1]);
  // petak sungai: menyambung dengan jalur, paling jauh 200 m, dan elevasinya hampir sama dengan muka air di situ
  const S=new Uint8Array(nx*ny),e=Math.max(1,Math.round(LEBAR_MAKS/2/dx));J.forEach((i,k)=>{const r0=(i/nx)|0,c0=i%nx,m=muka[k]+DATAR,Q=[i];S[i]=1;const L=new Set(Q);for(let q=0;q<Q.length;q++){const j=Q[q],r=(j/nx)|0,c=j%nx;for(const[y,x]of[[-1,0],[1,0],[0,-1],[0,1]]){const u=r+y,v=c+x,t=u*nx+v;if(u<0||v<0||u>=ny||v>=nx||Math.hypot(u-r0,v-c0)>e||L.has(t)||laut[t]||z[t]>m||z[t]<muka[k]-DATAR)continue;L.add(t);S[t]=1;Q.push(t)}}});
  return{J,S,muka,dx,dy,nx,ny,bb}}
@@ -83,9 +84,9 @@ function koreksi(z,A,garis){const{nx,ny}=A,N=nx*ny,P=bagi(keSel(garis,A.bb,nx,ny
  // muka air di alur baru = muka air DEM di titik alur lama terdekat, dibuat tidak pernah naik ke hilir (rata-rata selubung atas dan bawah)
  const v=Float64Array.from(dekat,i=>A.muka[i]),a=v.slice(),b=v.slice();for(let k=1;k<n;k++)a[k]=Math.min(a[k],a[k-1]);for(let k=n-2;k>=0;k--)b[k]=Math.max(b[k],b[k+1]);const muka=a.map((x,k)=>(x+b[k])/2);
  const tinggi=P.map((p,k)=>{const c=jepit(Math.floor(p[0]),1,nx-2),r=jepit(Math.floor(p[1]),1,ny-2),t=[];for(let y=-1;y<=1;y++)for(let x=-1;x<=1;x++)t.push(z[(r+y)*nx+c+x]);return median(t)-muka[k]});
- const F=new Uint8Array(N*9),U=3,W=nx*U,isi=new Uint8Array(A.J.length),R=[];let pindah=0,tolak=0;
+ const pakai=new Uint8Array(n).fill(1),F=new Uint8Array(N*9),U=3,W=nx*U,isi=new Uint8Array(A.J.length),R=[];let pindah=0,tolak=0;
  for(let k=0;k<n;k++){if(jarak[k]<=TETAP)continue;let e=k;while(e+1<n&&jarak[e+1]>TETAP)e++;const m=(e-k+1)*LANGKAH;let t=-Infinity;for(let i=k;i<=e;i++)t=Math.max(t,median(tinggi.slice(Math.max(k,i-2),Math.min(e,i+2)+1)));
-  if(t>BUKIT)tolak+=m;else{pindah+=m;const u=Math.max(0,k-1),w=Math.min(n-1,e+1);R.push([u,w]);for(let i=Math.min(dekat[u],dekat[w]);i<=Math.max(dekat[u],dekat[w]);i++)isi[i]=1}k=e}
+  if(t>BUKIT){tolak+=m;pakai.fill(0,k,e+1)}else{pindah+=m;const u=Math.max(0,k-1),w=Math.min(n-1,e+1);R.push([u,w]);for(let i=Math.min(dekat[u],dekat[w]);i<=Math.max(dekat[u],dekat[w]);i++)isi[i]=1}k=e}
  // cap lingkaran selebar sungai tiap ±10 m di sepanjang ruas pindah, pada subsel 1/3″; M = muka air sel yang digali
  const baru=new Float32Array(N),M=new Float32Array(N).fill(Infinity);
  for(const[u,w]of R)for(let k=u+1;k<=w;k++)for(let q=0;q<=5;q++){const s=q/5,x=(P[k-1][0]+(P[k][0]-P[k-1][0])*s)*U,y=(P[k-1][1]+(P[k][1]-P[k-1][1])*s)*U,e=Math.max(10,(lebar[k-1]+(lebar[k]-lebar[k-1])*s)/2),m=muka[k-1]+(muka[k]-muka[k-1])*s,ex=e/A.dx*U,ey=e/A.dy*U;
@@ -95,7 +96,9 @@ function koreksi(z,A,garis){const{nx,ny}=A,N=nx*ny,P=bagi(keSel(garis,A.bb,nx,ny
  // tinggi timbunan = tanah di sekitar alur lama; satu sel tepi ikut dibuang karena tercampur air
  const K=new Uint8Array(N).fill(1);for(let i=0;i<N;i++)if(A.S[i]){const r=(i/nx)|0,c=i%nx;for(let y=Math.max(0,r-1);y<=Math.min(ny-1,r+1);y++)for(let x=Math.max(0,c-1);x<=Math.min(nx-1,c+1);x++)K[y*nx+x]=0}for(let i=0;i<N;i++)if(baru[i]>0)K[i]=0;
  const tanah=Medan.isiCelah(z,K,nx,ny,60),o=Float32Array.from(z);for(let i=0;i<N;i++){if(T[i])o[i]=Math.max(o[i],tanah[i]);if(baru[i]>0)o[i]-=Math.min(1,baru[i])*Math.max(0,o[i]-M[i])}
- return{z:o,baru,pindah,tolak}}
+ // sel di sepanjang alur terbaru yang dipakai, untuk jalur sungainya: di dataran pantai yang hampir datar jalur terendah bisa memotong ke laut sebelum muaranya
+ const jejak=new Set();for(let k=1;k<n;k++)if(pakai[k]&&pakai[k-1])for(let q=0;q<=10;q++){const c=Math.floor(P[k-1][0]+(P[k][0]-P[k-1][0])*q/10),r=Math.floor(P[k-1][1]+(P[k][1]-P[k-1][1])*q/10);if(r>=0&&c>=0&&r<ny&&c<nx)jejak.add(r*nx+c)}
+ return{z:o,baru,pindah,tolak,jejak}}
 // lebar (m) di titik-titik P = lebar titik garis terdekat
 function lebarDi(garis,A,P){const G=keSel(garis,A.bb,A.nx,A.ny);return P.map(p=>{let d=Infinity,l=20;for(const q of G){const e=((q[0]-p[0])*A.dx)**2+((q[1]-p[1])*A.dy)**2;if(e<d){d=e;l=q[2]}}return l})}
 // ---------- ukuran pergeseran: jarak tiap titik alur DEM ke alur terbaru (m) ----------
