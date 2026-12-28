@@ -15,7 +15,7 @@ function apply(){const m=get(),h=document.documentElement;
  if(m==='sistem')h.removeAttribute('data-theme');else h.setAttribute('data-theme',m==='gelap'?'dark':'light');
  h.style.colorScheme=m==='sistem'?'light dark':m==='gelap'?'dark':'light';
  const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=m==='gelap'||(m==='sistem'&&matchMedia(Q).matches)?'#0d1420':'#1d4ed8'}
-function set(m){localStorage.setItem(KEY,m);apply()}
+function set(m){localStorage.setItem(KEY,m);apply();if(window.HidroGaya)HidroGaya.segar()}
 document.addEventListener('DOMContentLoaded',apply);window.addEventListener('load',apply);
 window.HidroTema={get,set,apply};
 // Tampilan bersih (gaya kartu datar dan ringkas), bawaan aktif; dapat dimatikan di Setelan > Tampilan

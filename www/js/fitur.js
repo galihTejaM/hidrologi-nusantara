@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-28e',items:[
+ baru:[{id:'2026-12-28f',items:[
+   {i:'eye',t:'Pilihan tampilan Original dan Timbul',p:'Ketuk ikon palet di kiri ikon info di beranda; Timbul memakai kartu dan tombol yang lembut di semua tab.'}]},
+  {id:'2026-12-28e',items:[
    {i:'map',t:'Geometri bangunan dan gambar otomatis',p:'Pilih bendungan, check dam, atau sabodam di kartu 8.1, isi ukurannya atau unggah template Excel, dan gambarnya langsung jadi: tampak 3D yang bisa diputar serta gambar berwarna dengan ukuran.'}]},
   {id:'2026-12-28d',items:[
    {i:'wave',t:'Gerakan air lebih alami',p:'Air di peta kartu 10.4 dan 10.5 kini bergelombang dan hanyut mengikuti arus. Kecepatan animasi, opasitas air, dan opasitas partikel bisa diatur.'}]},

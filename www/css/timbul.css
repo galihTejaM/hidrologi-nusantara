@@ -1,0 +1,150 @@
+/* ===== Tampilan Timbul (Des 2026) =====
+   Pilihan di beranda (ikon palet, tampilan-gaya.js): permukaan timbul dan cekung lembut tanpa garis tepi, satu warna aksen.
+   Semua aturan berawalan html.timbul, jadi tampilan Original tidak berubah. Dimuat terakhir.
+   Tabel, grafik, dan peta tetap datar; warna garis datanya sama dengan Original. Aturan gelap mengikuti tema.js. */
+html.timbul{--bg:#e4e8f0;--sf:#edf0f6;--tx:#1d2532;--mu:#4a5566;--bd:#cdd4e0;--ac:#e2e7f0;--c1:#1d4ed8;--gin:#e4e8f0;--gl:#edf0f6;--gl2:#edf0f6;--glb:transparent;
+ --tb-cekung:#e4e8f0;--tb-pilih:#f3f5fa;--tb-pakai:#0a6b43;--c3:#0b5c55;--warn:#8a3d05;--hijau:#03603f;--tb-atas:#fff;
+ --tb-naik:6px 6px 15px #b7c0d0,-5px -5px 12px #fff;--tb-naik2:3px 3px 8px #b4bdce,-3px -3px 6px #fff;--tb-dalam:inset 3px 3px 7px #b4bdcd,inset -3px -3px 6px #fff;--tb-dalam2:inset 1px 1px 3px #a9b3c4,inset -1px -1px 2px #fff}
+@media (prefers-color-scheme:dark){html.timbul:not([data-theme="light"]){--bg:#1b2029;--sf:#272e3a;--tx:#eef2f7;--mu:#b0bac8;--bd:#3b4555;--ac:#1f2530;--c1:#8ab4ff;--gin:#1b2029;--gl:#272e3a;--gl2:#272e3a;--glb:transparent;
+ --tb-cekung:#1b2029;--tb-pilih:#2f3745;--tb-pakai:#6fdca6;--c3:#2dd4bf;--warn:#fbbf24;--hijau:#4ade80;--tb-atas:#101827;
+ --tb-naik:6px 6px 15px #0c0f14,-4px -4px 11px #303949;--tb-naik2:3px 3px 8px #0d1015,-3px -3px 7px #3a4454;--tb-dalam:inset 3px 3px 7px #0b0e13,inset -2px -2px 5px #333c4b;--tb-dalam2:inset 1px 1px 3px #07090d,inset -1px -1px 2px #3a4454}}
+/* warna data (grafik, legenda, peta) tidak ikut warna aksen */
+html.timbul :is(main section svg,.lg,[style*="var(--c1)"],[style*="var(--c3)"]:not(b,span,small,td)){--c1:#2563eb;--c3:#0f766e}
+@media (prefers-color-scheme:dark){html.timbul:not([data-theme="light"]) :is(main section svg,.lg,[style*="var(--c1)"],[style*="var(--c3)"]:not(b,span,small,td)){--c1:#60a5fa}}
+
+/* --- latar dan kop --- */
+html.timbul:not(.locked),html.timbul:not(.locked) body,html.timbul body>main,html.timbul #home,html.timbul #home .hlist{background:var(--bg)!important}
+html.timbul:not(.locked) body::before{background:var(--bg)}
+html.timbul #pjbar.tb,html.timbul .hhead{background:var(--bg)!important;color:var(--tx)!important;box-shadow:none!important;border-radius:0!important}
+html.timbul #pjbar.tb.scrolled{box-shadow:0 6px 12px -8px rgba(10,20,40,.45)!important}
+html.timbul :is(.hhead h1,.hhead p,#pjbar .tbt b,#pjbar .tbt span){opacity:1!important}
+html.timbul :is(.hhead p,#pjbar .tbt span){color:var(--mu)!important}
+html.timbul .hhead h1{font-size:24px;font-weight:600;letter-spacing:-.4px}
+html.timbul .hhead .wxc{background:var(--sf);color:var(--tx);box-shadow:var(--tb-naik2)}
+html.timbul :is(.hlogo,.hicon,.tbi,.hci,.hai-i,.fno){background:var(--sf)!important;color:var(--c1)!important;border:0!important;box-shadow:var(--tb-naik2)!important}
+html.timbul :is(.hicon,.tbi){color:var(--tx)!important;width:44px;height:44px}
+html.timbul .hhead .hicon.hav .ava{width:44px;height:44px}
+html.timbul .hai-i svg{color:var(--c1)!important}
+
+/* --- permukaan timbul --- */
+html.timbul :is(main section .card,main section details.card,.hcard,.hai,#qbar,#nv){background:var(--sf)!important;border:0!important;border-radius:22px!important;box-shadow:var(--tb-naik)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.timbul main section .card{padding:16px 18px!important;margin-bottom:16px}
+html.timbul main section .lip .card.card{background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0!important}
+html.timbul main section .cc:not(.min)>h2{border-bottom:0;padding-bottom:2px}
+html.timbul main section h2 .stn{background:none!important;border:0!important;color:var(--c1)!important;padding:0;font-size:13px}
+html.timbul main section .cc.min>h2 .cch.ccv:not(.cchw){color:var(--mu);font-weight:500}
+html.timbul .fwr{background:var(--sf)!important;border-width:0 0 0 4px!important;border-color:#d97706!important;border-radius:14px;box-shadow:var(--tb-naik2)}
+
+/* --- beranda --- */
+html.timbul #home .hlist{border-radius:0;margin-top:-30px;gap:16px;min-height:0}
+html.timbul .hcard{padding:16px!important}
+html.timbul .hempty{border:0!important;background:var(--tb-cekung)!important;box-shadow:var(--tb-dalam);border-radius:22px}
+html.timbul .hchip{border:0!important;background:var(--sf)!important;color:var(--tx)!important;box-shadow:var(--tb-naik2)!important}
+html.timbul .hsec{color:var(--mu)!important}
+html.timbul .hcard .hloc,html.timbul .hcard .hloc svg{color:var(--mu)!important;font-weight:500}
+html.timbul .hprog i{height:7px;background:var(--tb-cekung);box-shadow:var(--tb-dalam2)}
+html.timbul .hprog i.on{background:var(--c1);box-shadow:none}
+html.timbul .hcard .hnum{margin:10px 0 8px}
+html.timbul .hnum>span{background:var(--tb-cekung);box-shadow:var(--tb-dalam);border-radius:14px;padding:9px 11px!important}
+html.timbul .hnum b{font-size:19px;font-weight:600;letter-spacing:-.4px;white-space:nowrap}
+html.timbul .fab{background:var(--c1)!important;color:var(--tb-atas)!important;border-radius:999px;box-shadow:var(--tb-naik)!important}
+html.timbul #aifab{background:var(--sf)!important;color:var(--c1)!important;border:0!important;box-shadow:var(--tb-naik)!important}
+html.timbul #aifab svg{color:var(--c1)!important}
+
+/* --- tombol dan isian --- */
+html.timbul main :is(.btn,.chb):not(.pri):not([aria-pressed="true"]):not(.on){background:var(--sf)!important;color:var(--tx)!important;border:0!important;border-radius:999px!important;box-shadow:var(--tb-naik2)!important;min-height:44px}
+html.timbul main .btn:not(.pri){padding-left:16px;padding-right:16px}
+html.timbul main .btn.ib:not(.pri){width:44px;padding:0!important}
+html.timbul main table .btn:not(.pri){padding-left:12px;padding-right:12px}
+html.timbul main #fakhir .btn.fnx{background:var(--c1)!important;color:var(--tb-atas)!important}
+html.timbul main :is(select,textarea,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file])){background-color:var(--tb-cekung)!important;color:var(--tx)!important;border:0!important;border-radius:14px!important;box-shadow:var(--tb-dalam)!important}
+html.timbul main table :is(select,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file])){border-radius:9px!important;box-shadow:var(--tb-dalam2)!important}
+html.timbul :is(main,#home,.gymenu) :is(select,textarea,input,button,summary):focus-visible{outline:3px solid var(--c1)!important;outline-offset:2px}
+html.timbul main section .cc.min>h2 .cch.cchw{color:var(--warn)}
+html.timbul main .sdwt{--sdk:var(--warn)}
+/* pilihan yang sedang aktif cekung, bukan bergaris */
+html.timbul main :is(.btn:not(.pri),.chb,.btn.pri,button[name^="gb"]):is([aria-pressed="true"],.on){background:var(--tb-cekung)!important;color:var(--c1)!important;border:0!important;box-shadow:var(--tb-dalam)!important;border-radius:16px!important;min-height:44px}
+html.timbul main .btn.pri:not([aria-pressed="true"]):not(.on){border:0!important;color:var(--tb-atas)!important}
+html.timbul main button[name^="gb"]:not(.btn):not([aria-pressed="true"]){background:var(--sf)!important;border:0!important;box-shadow:var(--tb-naik2)!important}
+html.timbul main :is(.tcbtn,.gbkv,.hubt,input[type=range]){border:0!important}
+html.timbul main .hubr{border:0!important;background:var(--tb-cekung)!important;box-shadow:var(--tb-dalam);border-radius:16px}
+html.timbul main .hubn{border:0!important;background:var(--sf)!important}
+html.timbul main input[type=file]{border:0!important;background:var(--sf)!important;border-radius:14px!important}
+html.timbul :is(#sheet .mgl,#sheet .mi .shi,#sheet .shi){border:0!important}
+html.timbul .hhead .hicon.hav .avi{background:var(--c1);color:var(--tb-atas)}
+/* tulisan hijau: status (dipakai) dan tombol yang memakai atau menerapkan nilai ke hitungan */
+html.timbul main :is(.dpk,.appl,.btn.applied){color:var(--tb-pakai)!important;font-weight:700}
+html.timbul main .btn:not(.pri):is([data-flow="apply"],[data-ct],[data-cn],[data-giuh],[data-sl],[data-bcmeth],[data-qmek],[data-tduse],[data-waduk],[data-dl="pakai"],[data-dl="sungai"],[data-mruse],#rst,#rg2,#cnause,#cnsend,#impsend,#tpuse,#kvuse,#bclight,#rivsend,#rivsend2){color:var(--tb-pakai)!important;font-weight:700}
+
+/* --- kotak angka: cekung, yang dipakai timbul --- */
+html.timbul main .k>div{background:var(--tb-cekung)!important;border:0!important;border-radius:16px!important;box-shadow:var(--tb-dalam)!important}
+html.timbul main .k>div::before{display:none}
+html.timbul main .k>div span{line-height:1.35}
+html.timbul main .k>div.kmx{background:var(--tb-pilih)!important;box-shadow:var(--tb-naik2)!important}
+html.timbul main .k>div.kmx b{color:var(--c1)!important}
+html.timbul main section table th{background:var(--tb-cekung);color:var(--mu)}
+
+/* --- kartu debit puncak di atas tab 5 (tampilan-gaya.js) --- */
+html.timbul #qbar{display:block;position:static;padding:16px;margin:16px 0}
+html.timbul #qbar .fld{max-width:none}
+html.timbul #qbar.gyada #hssp,html.timbul #qbar.gyada label[for="hssp"]{display:none}
+.gyseg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px;border-radius:999px;background:var(--tb-cekung);box-shadow:var(--tb-dalam)}
+.gyseg button{border:0;background:none;color:var(--mu);font:inherit;font-size:14px;font-weight:500;min-height:44px;border-radius:999px;padding:0 2px;cursor:pointer}
+.gyseg button[aria-pressed="true"]{background:var(--tb-pilih);color:var(--tx);font-weight:700;box-shadow:var(--tb-naik2)}
+.gyqp{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin:18px 4px 16px}
+.gyqp small{display:block;font-size:14px;color:var(--mu);margin-bottom:8px}
+.gyqp b{font-size:56px;line-height:.95;font-weight:300;letter-spacing:-2.5px;font-variant-numeric:tabular-nums}
+.gyqp b.pj{font-size:44px}
+.gyqp em{font-style:normal;font-size:16px;color:var(--mu);margin-left:6px}
+.gyket{display:grid;gap:3px;text-align:right;font-size:14px;color:var(--mu)}
+.gyket span:first-child{color:var(--tx);font-size:16px;font-weight:600}
+
+/* --- menu bawah dan menu samping --- */
+html.timbul #bnav{background:var(--sf)!important;border:0!important;border-radius:26px 26px 0 0!important;box-shadow:0 -6px 16px rgba(20,30,50,.14)!important}
+html.timbul #bnav .bni svg{color:var(--mu)!important}
+html.timbul #bnav button.on{background:var(--tb-cekung)!important;border:0!important;box-shadow:var(--tb-dalam)!important;border-radius:18px!important}
+html.timbul #bnav button.on::before,html.timbul #bnav button.on::after{display:none!important}
+html.timbul #bnav button.on :is(.bni,.bni svg),html.timbul #bnav button.on>span{color:var(--c1)!important}
+html.timbul #bnav .bni i{background:var(--tb-cekung)!important;color:var(--mu)!important;box-shadow:none}
+html.timbul #bnav button.done .bni i{color:var(--c1)!important}
+html.timbul #bnav button.on .bni i{background:var(--c1)!important;color:var(--tb-atas)!important}
+html.timbul #nv button.on{background:var(--tb-cekung)!important;color:var(--c1)!important;border:0!important;border-radius:14px!important;box-shadow:var(--tb-dalam)!important}
+html.timbul #nv button.on::before{display:none}
+
+/* --- halaman lain yang berkop biru --- */
+html.timbul :is(.pbh,.nph,.rph,.rah){background:#1d4ed8!important}
+
+/* --- HP dan laptop --- */
+@media (max-width:760px){
+ html.timbul .hcard .hnum:not(.n1){grid-template-columns:1fr 1fr;gap:8px}
+ html.timbul main .chtb:not(.chtt){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+ html.timbul main .chtb:not(.chtt) .chb{padding:0 4px;margin:0;justify-content:center}
+}
+@media (min-width:1100px){
+ html.timbul .hhead{padding-bottom:16px!important}html.timbul #home .hlist{margin-top:0}
+ html.timbul #qbar{display:grid;grid-template-columns:1fr 300px;gap:0 36px;align-items:end;padding:20px 24px}
+ html.timbul #qbar:not(.gyada){grid-template-columns:240px 240px}
+ .gyseg{max-width:480px;grid-column:1}.gyqp{grid-column:1;margin:20px 0 4px}.gyqp b{font-size:68px}
+}
+/* Kontras tinggi: batas kembali digaris supaya tidak hanya bergantung pada bayangan */
+html.timbul.kontras :is(main section .card,.hcard,.hai,#qbar,#nv,#bnav,main .btn,main .chb,main .k>div,main .hubr,main .tcbtn,main select,main textarea,main input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),.hnum>span,.gyseg){border:1.5px solid var(--tx)!important}
+html.timbul.kontras main section .lip .card.card{border:0!important}
+
+/* ===== Tombol dan menu pilihan tampilan (berlaku di kedua tampilan) ===== */
+.gymenu{position:absolute;z-index:30;width:min(300px,calc(100vw - 36px));background:var(--sf);color:var(--tx);border-radius:20px;padding:14px;box-shadow:0 14px 34px rgba(10,20,40,.3)}
+.gymenu>p{font-size:15px;font-weight:700;margin:0 2px 10px}
+.gymenu>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gymenu button{font:inherit;font-size:14px;color:var(--tx);background:none;border:2px solid var(--bd);border-radius:16px;padding:8px 8px 10px;display:grid;gap:8px;cursor:pointer}
+.gymenu button[aria-pressed="true"]{border-color:var(--c1);font-weight:700}
+.gymenu i{display:block;height:64px;border-radius:10px;position:relative}
+.gymenu i::after{content:"";position:absolute}
+.gymenu .gyo{background:linear-gradient(#1f56e0 38%,#eef3fa 38%)}.gymenu .gyo::after{inset:32px 10px 8px;background:#fff;border-radius:6px}
+.gymenu .gyt{background:#e4e8f0}.gymenu .gyt::after{inset:16px 14px;background:#edf0f6;border-radius:9px;box-shadow:3px 3px 7px #b9c2d2,-3px -3px 6px #fff}
+/* HP: tombol kop di baris pertama, judul di baris kedua, karena empat tombol dan judul tidak muat sebaris */
+@media (max-width:480px){
+ .hhead{flex-wrap:wrap;gap:8px!important}
+ .hhead>div:not(.hlogo):not(.wxw){order:9;flex:1 0 100%!important;margin-top:4px}
+ .hhead [data-ui="gaya"]{margin-left:auto!important}
+}
+/* menu bawah menempel ke tepi layar: jarak nav{margin:12px 0} dulu terbawa dan isi halaman mengintip di bawahnya */
+#bnav{margin:0!important}
