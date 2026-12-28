@@ -4,13 +4,18 @@
 const LAPIS={d:'Animasi',hm:'Kedalaman maks',vm:'Kecepatan maks',tb:'Waktu tiba',bh:'Tingkat bahaya',lh:'Lahan tergenang'};
 // tangga satu rona: makin gelap = makin dalam, makin cepat, atau makin awal tiba
 const DALAM={j:'Kedalaman (m)',b:[.1,.5,1,2,4],w:['#a9d6ff','#66b0fa','#2f80e8','#184fba','#0b1f63'],t:['0,1–0,5','0,5–1','1–2','2–4','> 4']};
-const KELAS={d:DALAM,hm:DALAM,vm:{j:'Kecepatan (m/s)',b:[0,.5,1,2,4],w:['#ffe9d1','#ffc07a','#f98a2b','#cf5106','#7a2500'],t:['< 0,5','0,5–1','1–2','2–4','> 4']},
+// kecepatan: warna berganti tiap 0,5 m/s dari 0 sampai ≥ 7 m/s; dipakai juga peta 3D (hulu-peta3d.js) dan gambar laporan
+const LAJU={j:'Kecepatan (m/s)',s:.5,b:Array.from({length:15},(_,i)=>i/2),w:['#30429b','#2e5cb2','#2c75c9','#2a8fe0','#27a2d0','#25b6c0','#22c9b0','#69cb88','#b0ce60','#f7d038','#edae32','#e38b2d','#d86927','#ce4622','#c4241c']};
+const KELAS={d:DALAM,hm:DALAM,vm:LAJU,
  tb:{j:'Tiba setelah (jam)',b:[0,1,3,6,12],w:['#6d0f3f','#b52166','#e7609a','#f7a5c6','#fde0ec'],t:['< 1','1–3','3–6','6–12','> 12']},
  bh:{j:'Tingkat bahaya',b:[1,2,3,4,5,6],w:['#fff3b0','#ffd166','#fb9a3c','#e2543a','#a81c4b','#4a0d4f'],t:['H1','H2','H3','H4','H5','H6']},
  // warna kelas lahan sama dengan peta tutupan lahan 10.1
  lh:{j:'Lahan tergenang',b:[],w:HidroMedan.LAHAN.map(k=>HidroPetaLahan.KELAS[k][1]),t:['Permukiman','Pertanian','Lahan terbuka','Hutan dan kebun','Bakau','Semak belukar','Padang rumput','Rawa','Sungai dan danau','Lainnya']}};
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),kelas=(k,v)=>{let i=k.b.length-1;while(i>0&&v<k.b[i])i--;return i},T=t=>plTr(t);
 const lokal=t=>LOC==='id-ID'?t:t.replace(/(\d),(\d)/g,'$1.$2'),legenda=(k,R)=>{const q=KELAS[k];return q.w.map((w,i)=>[w,lokal(T(q.t[i]))]).filter((_,i)=>k!=='lh'||R.lhAda[i])};
+// legenda kecepatan: satu bilah dengan kotak sama lebar, angka tiap 1 m/s tepat di batas kotaknya
+const angkaLaju=q=>q.b.map((v,i)=>[v,i/q.b.length]).filter(([v])=>v%1===0).map(([v,x],i,a)=>[(i===a.length-1?'≥ ':'')+v,x]);
+const bilah=q=>{const n=q.w.length,A=angkaLaju(q);return`<span class="hltg lj notr"><u style="background:linear-gradient(90deg,${q.w.map((w,i)=>`${w} ${(i/n*100).toFixed(2)}% ${((i+1)/n*100).toFixed(2)}%`).join(',')})"></u><span>${A.map(([t,x],i)=>`<em${i&&i<A.length-1?` style="left:${(x*100).toFixed(2)}%"`:''}>${t}</em>`).join('')}</span></span>`};
 // ---------- gambar air pada ketelitian layar ----------
 // Nilai antar pusat sel diinterpolasi bilinear untuk tiap piksel layar, jadi tepi genangan tetap tajam dan halus pada zum berapa pun.
 // Hanya cara menggambar: angka di tabel, info titik, dan GeoTIFF tetap nilai asli tiap sel. Tepi air = kedalaman 0,1 m.
@@ -120,7 +125,7 @@ function buat(el,saatUbah,aria='Peta genangan 2D di hilir bendungan'){el.innerHT
   rt=rt*.9+dt*.1;if(rt>.05&&dpr>1){ringan=true;ukur()}// HP lambat: kanvas 1 titik per piksel selama diputar, penuh lagi saat dijeda
   j=Math.min(n,j+dt*n/22);if(t-tg>80){tg=t;gambar()}arus(dt);if(j>=n){gambar();return setel(false)}requestAnimationFrame(putar)}
  function setel(v){if(v===jalan||!R)return;jalan=v;rt=0;if(!v){if(ringan){ringan=false;ukur()}else gambar()}main.textContent=v?'Jeda':'Putar';if(v){if(k!=='d')lapis('d');if(j>=R.F.length-1)j=0;t0=performance.now();requestAnimationFrame(putar)}}
- function lapis(q){k=q;if(R)bersih();if(q!=='d')setel(false);el.querySelectorAll('[data-gnlap]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gnlap===q));Q('.gnleg').innerHTML=`<b>${KELAS[q].j}</b>`+legenda(q,R).map(([w,t])=>`<span class="notr"><i style="background:${w}"></i>${t}</span>`).join('');gambar()}
+ function lapis(q){k=q;if(R)bersih();if(q!=='d')setel(false);el.querySelectorAll('[data-gnlap]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gnlap===q));Q('.gnleg').innerHTML=`<b>${KELAS[q].j}</b>`+(KELAS[q].s?bilah(KELAS[q]):legenda(q,R).map(([w,t])=>`<span class="notr"><i style="background:${w}"></i>${t}</span>`).join(''));gambar()}
  const zum=(q,x=W/2,y=H/2)=>{const a=m;m=Math.min(m0*24,Math.max(m0,m*q));const s=m/a;ox=x-(x-ox)*s;oy=y-(y-oy)*s;batasi();bersih();gambar();pertajam()},[zp,zm]=el.querySelectorAll('.gnzum button');zp.onclick=()=>zum(1.6);zm.onclick=()=>zum(1/1.6);
  main.onclick=()=>setel(!jalan);geser.oninput=()=>{const v=+geser.value;setel(false);if(k!=='d')lapis('d');j=v;bersih();gambar()};Q('.gnlap').onclick=e=>{const q=e.target.dataset.gnlap;if(q)lapis(q)};
  // satu jari menggulir halaman ke atas-bawah dan menggeser peta ke samping; dua jari atau tombol + memperbesar; ketuk = info titik
@@ -134,12 +139,14 @@ function buat(el,saatUbah,aria='Peta genangan 2D di hilir bendungan'){el.innerHT
 // ---------- gambar untuk unduhan dan laporan: peta, tanda, legenda, sumber ----------
 function lembar(R,k,j,dasar,judul,sumber,lebar=1600){const[a,c,b,d]=bingkai(R,k==='d'),m=lebar/((b-a)*R.dx),h=Math.round((d-c)*R.dy*m),s=Math.round(lebar/62),kaki=s*5.2,C=kanvas(lebar,h+s*2.6+kaki),g=C.getContext('2d'),q=KELAS[k];g.fillStyle='#fff';g.fillRect(0,0,C.width,C.height);g.fillStyle='#111827';g.font=`700 ${s*1.15}px system-ui,sans-serif`;g.fillText(judul,s*.6,s*1.7,lebar-s*1.2);
  g.save();g.translate(0,s*2.6);g.beginPath();g.rect(0,0,lebar,h);g.clip();g.fillStyle='#24343a';g.fillRect(0,0,lebar,h);const x=-a*R.dx*m,y=-c*R.dy*m,w=R.nx*R.dx*m,t=R.ny*R.dy*m;if(dasar)g.drawImage(dasar,x,y,w,t);const PX=v=>x+v*R.dx*m,PY=v=>y+v*R.dy*m;if(R.garis)batasDas(g,R,PX,PY,lebar,h,1.6);const L=kanvas(lebar,h),l=L.getContext('2d'),I=l.createImageData(lebar,h);piksel(R,k,j,a,c,1/(R.dx*m),lebar,h,I.data);l.putImageData(I,0,0);g.drawImage(L,0,0);alur(g,R,k,j,PX,PY,m);tanda(g,R,PX,PY,m,lebar,s*.9,k==='d'?j:-1);g.restore();
- let u=s*.6;const v=s*2.6+h+s*1.7;g.fillStyle='#111827';g.font=`600 ${s}px system-ui,sans-serif`;g.fillText(T(q.j),u,v);u+=g.measureText(T(q.j)).width+s;g.font=`${s}px system-ui,sans-serif`;for(const[w,t]of legenda(k,R)){g.fillStyle=w;g.fillRect(u,v-s*.85,s*1.3,s);g.strokeStyle='#6b7280';g.lineWidth=1;g.strokeRect(u,v-s*.85,s*1.3,s);g.fillStyle='#111827';g.fillText(t,u+s*1.6,v);u+=s*2.6+g.measureText(t).width}
+ let u=s*.6;const v=s*2.6+h+s*1.7;g.fillStyle='#111827';g.font=`600 ${s}px system-ui,sans-serif`;g.fillText(T(q.j),u,v);u+=g.measureText(T(q.j)).width+s;g.font=`${s}px system-ui,sans-serif`;
+ if(q.s){const l=s*2.4,A=angkaLaju(q);q.w.forEach((w,i)=>{g.fillStyle=w;g.fillRect(u+i*l,v-s*1.3,l+1,s*.8)});g.strokeStyle='#6b7280';g.lineWidth=1;g.strokeRect(u,v-s*1.3,l*q.w.length,s*.8);g.fillStyle='#111827';A.forEach(([t,x],i)=>{const e=g.measureText(t).width;g.fillText(t,i?i<A.length-1?u+x*l*q.w.length-e/2:u+l*q.w.length-e:u,v+s*.55)})}
+ else for(const[w,t]of legenda(k,R)){g.fillStyle=w;g.fillRect(u,v-s*.85,s*1.3,s);g.strokeStyle='#6b7280';g.lineWidth=1;g.strokeRect(u,v-s*.85,s*1.3,s);g.fillStyle='#111827';g.fillText(t,u+s*1.6,v);u+=s*2.6+g.measureText(t).width}
  g.fillStyle='#4b5563';g.font=`${s*.72}px system-ui,sans-serif`;sumber.slice(0,2).forEach((t,i)=>g.fillText(t,s*.6,v+s*(1.6+i*1.1),lebar-s*1.2));return C}
 // GeoTIFF float32 satu pita, WGS84 geografis (EPSG:4326), −9999 = tidak tergenang; dibuka langsung oleh QGIS atau ArcGIS
 function geotiff(v,nx,ny,bb){const E=[[256,4,1,nx],[257,4,1,ny],[258,3,1,32],[259,3,1,1],[262,3,1,1],[273,4,1,0],[277,3,1,1],[278,4,1,ny],[279,4,1,nx*ny*4],[339,3,1,3],[33550,12,3,[(bb[2]-bb[0])/nx,(bb[3]-bb[1])/ny,0]],[33922,12,6,[0,0,0,bb[0],bb[3],0]],[34735,3,16,[1,1,0,3,1024,0,1,2,1025,0,1,1,2048,0,1,4326]],[42113,2,6,'-9999\0']];
  const L=8+2+E.length*12+4,B=E.reduce((a,e)=>a+(Array.isArray(e[3])?e[3].length*(e[1]===12?8:2):typeof e[3]==='string'?6:0),0),awal=(L+B+7)&~7,b=new ArrayBuffer(awal+nx*ny*4),D=new DataView(b);D.setUint16(0,0x4949);D.setUint16(2,42,true);D.setUint32(4,8,true);D.setUint16(8,E.length,true);let x=L;
  E.forEach(([t,j,n,w],i)=>{const o=10+i*12;D.setUint16(o,t,true);D.setUint16(o+2,j,true);D.setUint32(o+4,n,true);if(t===273)w=awal;if(Array.isArray(w)){D.setUint32(o+8,x,true);for(const q of w){if(j===12){D.setFloat64(x,q,true);x+=8}else{D.setUint16(x,q,true);x+=2}}}else if(typeof w==='string'){D.setUint32(o+8,x,true);for(const q of w)D.setUint8(x++,q.charCodeAt(0))}else if(j===3)D.setUint16(o+8,w,true);else D.setUint32(o+8,w,true)});
  for(let i=0;i<nx*ny;i++)D.setFloat32(awal+i*4,v[i],true);return b}
-window.HidroGenanganPeta={sambung,bingkai,buat,piksel,siap,lembar,geotiff,LAPIS,KELAS,legenda,tulis,noktah,infoTitik,adaSebaran};
+window.HidroGenanganPeta={sambung,bingkai,buat,piksel,siap,lembar,geotiff,LAPIS,KELAS,legenda,bilah,tulis,noktah,infoTitik,adaSebaran};
 })();

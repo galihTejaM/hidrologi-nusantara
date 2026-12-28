@@ -42,7 +42,8 @@ window.HidroFitur={
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
  baru:[{id:'2026-12-28a',items:[
-   {i:'wave',t:'Air sampai ke laut dan pasang surut',p:'Peta banjir di hilir bendungan (kartu 10.4) kini menggambar air sampai ke laut. Muka laut di muara bisa diisi sendiri atau diperkirakan dari pasang surut menurut tanggal dan jam.'}]},
+   {i:'wave',t:'Air sampai ke laut dan pasang surut',p:'Peta banjir di hilir bendungan (kartu 10.4) kini menggambar air sampai ke laut. Muka laut di muara bisa diisi sendiri atau diperkirakan dari pasang surut menurut tanggal dan jam.'},
+   {i:'globe',t:'Warna kecepatan tiap 0,5 m/s',p:'Warna kecepatan air di peta kartu 10.4 dan 10.5 kini berganti setiap 0,5 m/s, dari 0 sampai 7 m/s ke atas, sama di peta, legenda, dan laporan.'}]},
   {id:'2026-12-27c',items:[
    {i:'wave',t:'Palung sungai di 2D keruntuhan bendungan',p:'Air kini mengalir lewat palung sungai sampai ke laut, dan waktu tiba tampil sebagai rentang (kartu 10.4).'}]},
   {id:'2026-12-27b',items:[
