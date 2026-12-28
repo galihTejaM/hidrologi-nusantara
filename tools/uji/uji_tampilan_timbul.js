@@ -53,6 +53,12 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   cek(`${nm} ${tema}: kontras ${r.n} teks di 12 tab`,r.n>1500&&!r.K.length,r.K);cek(`${nm} ${tema}: semua kotak dan tombol tanpa garis tepi`,!r.G.length,r.G);cek(`${nm} ${tema}: 12 tab tidak meluap ke samping`,!r.M.length,r.M);cek(`${nm} ${tema}: tulisan (dipakai) hijau`,r.hijau>=1,r.hijau);
   await tab(p,2);await p.evaluate(()=>scrollTo(0,0));await sleep(300);await p.screenshot({path:PT+`timbul_${nm}_${tema}.png`});await p.context().close()};
 
+ // efek tekan: ditahan dengan tetikus sungguhan, bayangan harus masuk ke dalam, lalu kembali timbul sesudah dilepas; Original tidak ikut
+ const tekan=async()=>{for(const [nm,opsi,tema] of [['HP',HP,'cerah'],['laptop',LP,'gelap']]){const p=await buka({opsi,tema,gaya:'timbul'});await tab(p,2);
+   const coba=async(q,simpan)=>{const e=p.locator(q).first();await e.scrollIntoViewIfNeeded();const b=await e.boundingBox(),b0=()=>e.evaluate(x=>getComputedStyle(x).boxShadow);const diam=await b0();await p.mouse.move(b.x+b.width/2,b.y+b.height/2);await p.mouse.down();await sleep(60);const t=await e.evaluate(x=>[getComputedStyle(x).boxShadow,getComputedStyle(x).transform]);if(simpan)await p.screenshot({path:PT+simpan});await p.mouse.move(2,300);await p.mouse.up();await sleep(400);return{q,diam:/inset/.test(diam),tekan:/inset/.test(t[0]),kecil:t[1]!=='none',lepas:(await b0())===diam}};
+   const r=[await coba('.tbi','timbul_tekan_'+nm+'.png'),await coba('#p5 .btn:visible, .fwr .btn:visible'),await coba('.gyseg button:nth-child(3)')];
+   cek(`${nm} ${tema}: tombol tenggelam saat ditekan, kembali saat dilepas`,r.every(x=>!x.diam&&x.tekan&&x.kecil&&x.lepas),r);
+   await p.evaluate(()=>HidroGaya.set('original'));await sleep(200);const o=await coba('.tbi');cek(`${nm} ${tema}: Original tanpa efek tekan baru`,!o.tekan&&!o.kecil,o);await p.context().close()}};
  const lain=async()=>{for(const b of ['en','zh','ja']){const p=await buka({bhs:b,gaya:'timbul'});await tab(p,2);const r=await p.evaluate(()=>[document.querySelector('.gyqp').innerText.replace(/\n/g,'|'),document.querySelector('.gyseg').innerText.replace(/\n/g,'|')]);
    cek(`${b}: kartu debit puncak diterjemahkan dan tidak meluap`,!/Debit|Hujan|jam|tahun/.test(r[0])&&/518[.,]9/.test(r[0])&&await lebih(p)<=0,r);await p.context().close();
    const h=await buka({bhs:b,gaya:'timbul',contoh:false});await h.click('[data-ui="gaya"]');const m=await h.evaluate(()=>document.querySelector('.gymenu').innerText);cek(`${b}: menu tampilan diterjemahkan`,!/Timbul|Tampilan/.test(m)&&await lebih(h)<=0,m);await h.context().close()}};
@@ -64,6 +70,6 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  const jam=async()=>{const p=await buka({gaya:'timbul',contoh:true,awal:"window.__sb=[];window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>'android',Plugins:{SystemBars:{setStyle:o=>{__sb.push(o.style);return Promise.resolve()}}}}"}).catch(e=>{err.push('jam: '+e.message);return null});if(!p)return;
   await p.evaluate(()=>{HidroTema.set('gelap');HidroTema.set('cerah');HidroGaya.set('original')});const s=await p.evaluate(()=>__sb);cek('APK: ikon jam gelap di Timbul cerah, terang di gelap, semula di Original',s.slice(-3).join()==='DARK,LIGHT,DEFAULT',s);await p.context().close()};
 
- await Promise.all([beranda(),angka()]);await Promise.all([dua('HP',HP,'cerah'),dua('HP',HP,'gelap')]);await Promise.all([dua('laptop',LP,'cerah'),dua('laptop',LP,'gelap')]);await Promise.all([lain(),kosong(),kontras(),jam()]);
+ await Promise.all([beranda(),angka()]);await Promise.all([dua('HP',HP,'cerah'),dua('HP',HP,'gelap')]);await Promise.all([dua('laptop',LP,'cerah'),dua('laptop',LP,'gelap')]);await Promise.all([lain(),kosong(),kontras(),jam(),tekan()]);
  cek('tidak ada galat JavaScript',!err.length,err);
  console.log(`\n${ok} lulus, ${gagal} gagal`);await br.close();process.exit(gagal?1:0)})();
