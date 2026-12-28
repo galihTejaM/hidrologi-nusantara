@@ -86,7 +86,7 @@
 'Peta DAS 2D dan 3D':['2D and 3D basin maps','二维和三维流域地图','2D・3D 流域地図'],
 'Batas DAS otomatis dari titik outlet, peta siap cetak, dan genangan 2D.':['Automatic basin boundary from an outlet point, print-ready maps and 2D inundation.','由出口点自动生成流域边界、可直接打印的地图以及二维淹没。','出口点からの流域界の自動作成、印刷用地図、2D 浸水。'],
 'Peta A4 dan A3 ke PDF, PNG, SVG':['A4 and A3 maps to PDF, PNG, SVG','A4 和 A3 地图导出为 PDF、PNG、SVG','A4・A3 地図を PDF、PNG、SVG に'],
-'2D keruntuhan bendungan dan banjir di hulu':['2D dam break and upstream flooding','二维溃坝与上游洪水','2D ダム決壊と上流の洪水'],
+'2D genangan banjir di hilir dan hulu':['2D downstream and upstream flooding','上下游二维洪水淹没','上下流の 2D 洪水浸水'],
 'Penelusuran banjir waduk sampai ketersediaan air bulanan.':['From reservoir flood routing to monthly water availability.','从水库洪水演算到逐月可用水量。','貯水池の洪水追跡から月別の利用可能水量まで。'],
 'Modified Puls, pelimpah, dan pintu':['Modified Puls, spillway and gates','Modified Puls、溢洪道和闸门','Modified Puls、洪水吐、ゲート'],
 'Q80 dan Q90, kurva durasi, prakiraan musim BMKG':['Q80 and Q90, duration curves, BMKG seasonal outlook','Q80 和 Q90、历时曲线、BMKG 季节预报','Q80・Q90、流況曲線、BMKG の季節予報'],

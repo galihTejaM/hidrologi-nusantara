@@ -1,13 +1,10 @@
-// Kartu 2D keruntuhan bendungan (tab 10)
-2D keruntuhan bendungan	2D dam break	二维溃坝	2D ダム決壊
-Lihat daerah yang tergenang di hilir bila bendungan runtuh.	See which areas downstream are flooded if the dam fails.	查看大坝溃决时下游的淹没区域。	ダムが決壊した場合に下流で浸水する範囲を確認します。
+// Kartu 2D genangan banjir (tab 10)
 Elevasi dasar bendungan (m)	Dam base elevation (m)	坝底高程 (m)	ダム底部標高 (m)
 Elevasi puncak atau muka air saat runtuh (m)	Crest or water level at failure (m)	溃决时坝顶或水位高程 (m)	決壊時の天端標高または水位 (m)
 Volume tampungan pada elevasi itu (juta m³)	Storage volume at that elevation (million m³)	该高程的库容 (百万 m³)	その標高の貯水量 (百万 m³)
 Air yang dialirkan	Water released	下泄水流	流す水
 Bendungan runtuh	Dam failure	大坝溃决	ダム決壊
 Bendungan runtuh saat banjir rencana	Dam failure during the design flood	设计洪水期间溃坝	計画洪水時のダム決壊
-Banjir rencana tanpa runtuh	Design flood without failure	设计洪水（不溃坝）	計画洪水（決壊なし）
 Isi elevasi dasar, elevasi puncak, dan volume tampungan.	Enter the base elevation, crest elevation and storage volume.	请输入坝底高程、坝顶高程和库容。	底部標高、天端標高、貯水量を入力してください。
 Elevasi puncak harus lebih tinggi dari elevasi dasar. Tulis desimal dengan koma, misalnya 53,175.	The crest must be higher than the base. Check the decimal separator.	坝顶高程必须高于坝底高程。请检查小数点。	天端標高は底部標高より高くしてください。小数点を確認してください。
 Hidrograf banjir rencana di tab 5 belum dapat dihitung.	The design flood hydrograph in tab 5 cannot be calculated yet.	第 5 页的设计洪水过程线尚无法计算。	タブ 5 の計画洪水ハイドログラフはまだ計算できません。
@@ -83,7 +80,6 @@ Hitungan belum berhasil. Periksa sambungan internet lalu coba lagi.	The calculat
 Berkas belum tersimpan. Coba lagi.	The file was not saved. Try again.	文件未保存。请重试。	ファイルを保存できませんでした。再試行してください。
 Unduh GeoTIFF kedalaman	Download depth GeoTIFF	下载水深 GeoTIFF	水深 GeoTIFF をダウンロード
 Kemajuan hitungan genangan	Flood calculation progress	淹没计算进度	浸水計算の進捗
-Peta genangan 2D di hilir bendungan	2D flood map downstream of the dam	大坝下游二维淹没图	ダム下流の 2D 浸水図
 Perbesar peta	Zoom in	放大地图	地図を拡大
 Perkecil peta	Zoom out	缩小地图	地図を縮小
 Geser waktu	Move through time	拖动时间	時刻を移動

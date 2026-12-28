@@ -1,4 +1,4 @@
-// Uji kartu 10.4 2D keruntuhan bendungan (genangan-mesin, -medan, -sumber, -peta, -kartu).
+// Uji kartu 10.4 2D genangan banjir (genangan-mesin, -medan, -sumber, -peta, -kartu).
 // 1. mesin vs acuan independen: danau diam; gelombang di bidang datar (solusi eksak de Almeida dkk. 2012, pers. 50–51); kedalaman normal Manning;
 //    neraca volume; inti JavaScript = inti WebAssembly
 //    palung sungai di dalam sel: kedalaman normal Manning, neraca, lembah bersungai sampai laut dan tidak bergantung ukuran sel
