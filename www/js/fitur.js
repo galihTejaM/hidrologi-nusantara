@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-27b',items:[
+ baru:[{id:'2026-12-27c',items:[
+   {i:'wave',t:'Palung sungai di 2D keruntuhan bendungan',p:'Air kini mengalir lewat palung sungai sampai ke laut, dan waktu tiba tampil sebagai rentang (kartu 10.4).'}]},
+  {id:'2026-12-27b',items:[
    {i:'globe',t:'Tampilan Model di peta banjir',p:'Medan abu polos dan air berwarna menurut kecepatannya. Pilih Citra satelit atau Model di bawah peta kartu 10.4 dan 10.5.'},
    {i:'globe',t:'Air yang lebih alami di peta banjir',p:'Permukaan air beriak mengikuti arah arus, muka airnya maju dan surut lebih halus, dan garis sungai tidak lagi terputus saat surut.'},
    {i:'globe',t:'Pilihan warna animasi banjir',p:'Warna air yang bergerak bisa menurut kedalaman, kecepatan, atau tingkat bahaya H1 sampai H6 di kartu 10.4 dan 10.5.'}]},

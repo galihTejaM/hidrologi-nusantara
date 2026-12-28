@@ -130,3 +130,19 @@ Lainnya	Other	其他	その他
 dalam rata-rata # m	mean depth # m	平均水深 # m	平均水深 # m
 Menurut citra satelit 2021; sawah yang sedang tidak ditanami bisa terbaca sebagai padang rumput.	From 2021 satellite imagery; fallow rice fields may be classed as grassland.	依据 2021 年卫星影像；休耕稻田可能被识别为草地。	2021 年の衛星画像による。休耕中の水田は草地と判定される場合があります。
 Membuka peta hitungan terakhir…	Opening the map from the last run…	正在打开上次计算的地图…	前回の計算の地図を開いています…
+Kedalaman palung sungai (m), opsional	River channel depth (m), optional	河槽深度 (m)，可选	河道の深さ (m)、任意
+Dari tebing sampai dasar sungai di hilir, menurut hasil ukur.	From bank to bed downstream, as surveyed.	下游从岸顶到河床的实测深度。	下流の河岸から河床までの実測値。
+ditaksir	estimated	估算	推定
+Menaksir waktu tiba tercepat…	Estimating the earliest arrival…	正在估算最早到达时间…	最も早い到達時刻を推定しています…
+paling cepat # jam	# h at the earliest	最早 # 小时	早ければ # 時間
+paling cepat # menit	# min at the earliest	最早 # 分钟	早ければ # 分
+#–# menit	#–# min	#–# 分钟	#–# 分
+Rentang waktu tiba adalah taksiran: paling cepat bila palung sungai lebih dalam dan #% lebih licin, paling lambat menurut hitungan di peta.	The arrival range is an estimate: earliest if the river channel is deeper and #% smoother, latest as computed on the map.	到达时间范围为估算值：河槽更深且糙率低 #% 时最早，按地图计算结果最晚。	到達時刻の幅は推定です。河道がより深く #% 滑らかな場合が最も早く、地図の計算が最も遅い値です。
+Rentang waktu tiba adalah taksiran: paling cepat bila sungai #% lebih licin, paling lambat menurut hitungan di peta.	The arrival range is an estimate: earliest if the river is #% smoother, latest as computed on the map.	到达时间范围为估算值：河道糙率低 #% 时最早，按地图计算结果最晚。	到達時刻の幅は推定です。川が #% 滑らかな場合が最も早く、地図の計算が最も遅い値です。
+Untuk peringatan dini pakai angka yang paling cepat.	For early warning, use the earliest figure.	用于预警时请采用最早的数值。	早期警報には最も早い値を使ってください。
+# dari # juta m³ air sudah sampai laut di akhir simulasi.	# of # million m³ of water reached the sea by the end of the simulation.	模拟结束时，# / # 百万 m³ 的水已入海。	シミュレーション終了時に、# / # 百万 m³ の水が海に達しました。
+Air banjir belum sampai laut di akhir simulasi. Pilih lama simulasi yang lebih panjang untuk melihat lanjutannya.	The flood has not reached the sea by the end of the simulation. Choose a longer simulation to see what follows.	模拟结束时洪水尚未入海。选择更长的模拟时长可查看后续过程。	シミュレーション終了時、洪水はまだ海に達していません。続きを見るには計算時間を長くしてください。
+Sungai di hilir tidak terbaca dari elevasi, jadi dihitung tanpa palung dan waktu tibanya cenderung terlalu lambat.	The downstream river could not be read from the elevation, so it was computed without a channel and arrival times tend to be too late.	无法从高程中识别下游河流，因此按无河槽计算，到达时间往往偏晚。	下流の川を標高から読み取れなかったため、河道なしで計算しました。到達時刻は遅めに出る傾向があります。
+Palung sungai selebar ±# m dan sedalam # m menurut isian Anda.	The river channel is ±# m wide and # m deep, from your input.	河槽宽约 ±# m，深 # m（按您的输入）。	河道は幅 ±# m、深さ # m（入力値）です。
+Palung sungai selebar ±# m dan sedalam ±# m, yaitu sampai muka air sungai di data elevasi.	The river channel is ±# m wide and ±# m deep, down to the river water level in the elevation data.	河槽宽约 ±# m，深约 ±# m，即到高程数据中的河流水面。	河道は幅 ±# m、深さ ±# m で、標高データの川の水面までです。
+Waktu tiba tercepat memakai palung ±# m yang tepat mengalirkan debit # tahun (# m³/s).	The earliest arrival uses a ±# m channel that just carries the #-year discharge (# m³/s).	最早到达时间采用深约 ±# m、恰好通过 # 年一遇流量（# m³/s）的河槽。	最も早い到達時刻は、深さ ±# m で # 年確率流量（# m³/s）をちょうど流す河道によります。
