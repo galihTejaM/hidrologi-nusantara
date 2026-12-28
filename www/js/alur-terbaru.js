@@ -1,4 +1,4 @@
-// ===== Pilihan "Alur sungai terbaru" di kartu 2D keruntuhan bendungan (10.4) =====
+// ===== Pilihan "Alur sungai terbaru" di kartu 2D genangan banjir (10.4) =====
 // Letak sungai dibaca dari citra Sentinel-2 (alur-citra.js) atau berkas garis pengguna, ditelusuri di Web Worker alur-kerja.js, lalu diperiksa pengguna
 // di peta. Baru sesudah "Pakai alur ini" garisnya disimpan di #gnalurdata dan ikut hitungan. Mati secara bawaan, jadi hasil lama tidak berubah.
 // #gnalurdata: {v, asal: 'citra'|'berkas', tgl: [awal, akhir], p: [bujur, lintang] bendungan, km, g dan l: garis terbaru dan garis DEM (HidroAlurSungai.ringkas), s: [geser tengah, p90, terbesar (m)], baca, cerah}
