@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layar "bukan versi resmi" dan tanda versi percobaan (MainActivity.java) -->
+<resources>
+    <string name="mod_judul">このアプリは公式版ではありません</string>
+    <string name="mod_isi">このアプリは第三者によって改変されているため、計算結果を信頼できません。アンインストールしてから、公式版(無料)をインストールしてください。</string>
+    <string name="mod_tombol">公式版をダウンロード</string>
+    <string name="nama_percobaan">試用版 Hidrologi</string>
+    <string name="tanda_percobaan">試用版です。公式リリースではありません</string>
+</resources>

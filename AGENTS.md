@@ -53,7 +53,7 @@ www/                 aplikasi web (satu sumber APK + website)
                      ExcelJS (malas)
   img/               ikon tombol halaman masuk
   version.json       placeholder lokal; versi asli ditulis workflow
-android/             proyek Capacitor (kunci tanda tangan APK hanya di Secret KUNCI_APK, tidak boleh masuk repo; SHA-1 24:58:B7…5A:FD harus tetap)
+android/             proyek Capacitor (kunci tanda tangan APK hanya di Secret KUNCI_APK, tidak boleh masuk repo; SHA-1 24:58:B7…5A:FD harus tetap). Anti-mod: `PemeriksaKunci.java` (dipanggil `MainActivity.load()`), lihat §2 Build butir 8
 assets/              sumber ikon dan splash (@capacitor/assets)
 cn-data/             ubin 1°×1° tutupan lahan (ESA WorldCover) + HSG (HYSOGs250m) untuk CN otomatis; hanya di Hosting, tidak masuk APK
 server/asisten-worker/  Cloudflare Worker perantara Asisten AI (kunci API hanya rahasia Worker)
@@ -65,7 +65,7 @@ tools/               uji dan pembangun:
   audit/             audit 4 tingkat (§3): audit.js (perintah satu pintu + laporan), daftar.js (isi tiap tingkat), cek_*.js (pemeriksaan
                      yang belum ada di uji/), bantu.js dan pencatat.js (alat bersama)
   ukur/              ukur kinerja (CPU diperlambat), ukur_buka_pekerjaan.js, ukur_penyimpanan.js
-  bangun/            buat_manifest.js (checksum aset, dipakai CI), cap_versi.js (nomor versi ke meta versi-aplikasi di index.html, dipakai CI), buat_desa.md (asal www/data/desa.txt)
+  bangun/            buat_manifest.js (checksum aset, dipakai CI), cap_versi.js (nomor versi ke meta versi-aplikasi di index.html, dipakai CI), periksa_anti_mod.js (sidik kunci resmi ada di APK, dipakai CI), buat_desa.md (asal www/data/desa.txt)
   i18n/              analisa_NN*.tsv (±49 berkas) + bangun_kamus.js → www/data/i18n-analisa.js
   excel/             uji Excel berumus (LibreOffice headless untuk hitung ulang)
   hec-hms/           uji mesin vs HEC-HMS 4.14 asli (uji_mesin.js, jalan_wayapu.py)
@@ -94,6 +94,10 @@ giliran edit 5 menit) + `data/isi`, `berkas/*`, `pesan/*`; `undangan/{KODE}`; `p
 6. Deploy rules otomatis biasanya **gagal izin** (akun layanan hanya punya izin Hosting): setiap perubahan `firestore.rules`
    harus **ditempel manual** oleh pemilik di Firebase Console > Firestore > Rules. Sebutkan ini di laporan PR.
 7. APK tidak boleh di Hosting (Spark melarang executable); APK diunduh dari rilis GitHub.
+8. **Anti-mod APK:** saat dibuka, APK mencocokkan sertifikat tanda tangannya dengan sidik yang dicatat gradle dari kunci build (di HP, tanpa internet). Beda = layar
+   "bukan versi resmi" dan aplikasi web tidak dimuat; gagal baca = tetap terbuka. Hanya mati di APK tanpa `KUNCI_APK_BERKAS`. `APK_RESMI=1` hanya di cabang utama;
+   lainnya bernama "Percobaan Hidrologi" dan menampilkan "Versi percobaan". `apk.yml` berhenti bila sidik resmi tidak ada di APK. Bila nanti memakai Play App Signing,
+   sidik kunci Google harus ditambahkan. Diuji di emulator Android 7 dan 14 oleh `uji-anti-mod.yml` (`tools/uji/uji_anti_mod_apk.js`).
 
 ## 3. Perintah penting
 

@@ -52,6 +52,7 @@ misalnya `hidrologi-nusantara-ver0.4.54-lokal.apk`.
 
 - **Kunci tanda tangan resmi tidak ada di repositori.** Tanpa kunci itu, APK hanya untuk percobaan: aplikasi resmi harus dicopot dulu,
   dan Masuk dengan Google tidak jalan. Pemilik kunci mengisi `KUNCI_APK_BERKAS` dengan letak berkas kuncinya sebelum membangun.
+- **Tanda percobaan.** APK lokal bernama "Percobaan Hidrologi" di HP dan menampilkan "Versi percobaan" saat dibuka.
 - **Nomor versi** mengikuti versi resmi terakhir, sehingga APK berkunci resmi bisa menimpa aplikasi yang ada tanpa menghapusnya.
   Bila website tidak terjangkau, tulis nomor build sendiri: `npm run bangun:apk -- --build 354`.
 - **Tidak ada yang terbit.** APK hanya tersimpan di komputer; rilis publik dan website tidak berubah.

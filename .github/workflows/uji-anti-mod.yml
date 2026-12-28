@@ -1,0 +1,110 @@
+name: Uji anti-mod APK
+
+# APK sungguhan di emulator Android 7 (API 24, cara baca tanda tangan lama) dan Android 14 (API 34):
+# APK berkunci resmi dan percobaan harus terbuka; yang dibungkus ulang dengan kunci lain harus ditolak.
+# Kunci di sini dibuat sementara, bukan kunci resmi, dan tidak ada yang diterbitkan.
+on:
+  pull_request:
+    paths:
+      - "android/**"
+      - "package-lock.json"
+      - "tools/uji/uji_anti_mod_apk.js"
+      - ".github/workflows/uji-anti-mod.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uji-anti-mod-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bangun:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Bangun APK resmi (kunci sementara), percobaan, dan dua APK yang dibungkus ulang
+        run: |
+          npm ci
+          npx cap sync android
+          H="$RUNNER_TEMP/apk"; mkdir -p "$H"; BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          for k in uji lain; do keytool -genkeypair -keystore "$RUNNER_TEMP/$k.jks" -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 30 -dname "CN=$k"; done
+          cd android; chmod +x gradlew; A=app/build/outputs/apk/release/app-release.apk
+          # APK resmi tanpa kunci harus gagal dibangun
+          if APK_RESMI=1 ./gradlew help -q; then echo "::error::APK resmi tanpa kunci tidak ditolak"; exit 1; fi
+          ./gradlew assembleRelease && cp "$A" "$H/percobaan.apk"
+          APK_RESMI=1 KUNCI_APK_BERKAS="$RUNNER_TEMP/uji.jks" ./gradlew assembleRelease && cp "$A" "$H/resmi.apk"
+          "$BT/aapt" dump badging "$H/resmi.apk" | grep "^application-label:'Hidrologi Nusantara'"
+          "$BT/aapt" dump badging "$H/percobaan.apk" | grep "^application-label:'Percobaan Hidrologi'"
+          ttd() { "$BT/apksigner" sign --ks "$RUNNER_TEMP/lain.jks" --ks-pass pass:android --out "$2" "$1"; }
+          ttd "$H/resmi.apk" "$H/kunci-lain.apk"
+          cd "$RUNNER_TEMP"; cp "$H/resmi.apk" ubah.apk; mkdir -p assets/public; echo "<h1>diubah</h1>" > assets/public/index.html
+          zip -q ubah.apk assets/public/index.html; "$BT/zipalign" -f -p 4 ubah.apk ubah2.apk; ttd ubah2.apk "$H/isi-diubah.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk-uji-anti-mod
+          path: ${{ runner.temp }}/apk/*.apk
+          retention-days: 1
+
+  emulator:
+    needs: bangun
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 24, citra: "system-images;android-24;default;x86_64" }
+          - { api: 34, citra: "system-images;android-34;google_apis;x86_64" }
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk-uji-anti-mod
+          path: ${{ runner.temp }}/apk
+
+      - name: Nyalakan emulator (layar 360 dp)
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          B="$ANDROID_HOME/cmdline-tools/latest/bin"
+          yes | "$B/sdkmanager" --install "${{ matrix.citra }}" emulator platform-tools > /dev/null
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"; export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          echo no | "$B/avdmanager" create avd -n uji -k "${{ matrix.citra }}"
+          nohup "$ANDROID_HOME/emulator/emulator" -avd uji -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 -skin 720x1520 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          timeout 600 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 2; done'
+          adb shell wm density 320
+
+      - name: Uji anti-mod
+        env:
+          UJI_TMP: ${{ runner.temp }}
+        run: node tools/uji/uji_anti_mod_apk.js "$RUNNER_TEMP/apk"
+
+      - name: Simpan tangkapan layar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: layar-anti-mod-${{ matrix.api }}
+          path: |
+            ${{ runner.temp }}/anti-mod
+            ${{ runner.temp }}/emulator.log
+          retention-days: 14
