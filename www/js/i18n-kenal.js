@@ -1,5 +1,7 @@
 // Terjemahan: layar pengenalan aplikasi dan daftar fitur (fitur.js). Kunci = teks Indonesia asli.
 (function(){if(!window.HidroI18n||!HidroI18n.add)return;HidroI18n.add({
+'Alamat website baru':['New website address','新网站地址','新しいウェブサイトアドレス'],
+'Website kini di hidrologinusantara.my.id. Alamat lama tetap bisa dibuka. Pekerjaan yang hanya tersimpan di browser tetap di alamat lama, jadi simpan ke cloud dulu.':['The website is now at hidrologinusantara.my.id. The old address still works. Projects saved only in the browser stay at the old address, so save them to the cloud first.','网站现已改用 hidrologinusantara.my.id。旧地址仍可访问。仅保存在浏览器中的项目仍留在旧地址，请先保存到云端。','ウェブサイトは hidrologinusantara.my.id になりました。旧アドレスも引き続き利用できます。ブラウザにのみ保存したプロジェクトは旧アドレスに残るため、先にクラウドへ保存してください。'],
 'Banjir kejadian nyata':['Observed flood events','实际洪水事件','実際の洪水イベント'],
 'Hidrograf dari hujan yang benar-benar terjadi, diambil otomatis dari GPM IMERG, di tab 6.':['Hydrographs from rainfall that actually occurred, fetched automatically from GPM IMERG, in tab 6.','根据实际发生的降雨计算过程线，降雨自动取自 GPM IMERG，位于第 6 步。','実際に降った雨からハイドログラフを計算。雨量は GPM IMERG から自動取得、タブ 6 にあります。'],
 'Hapus semua kejadian dan hujannya?':['Delete all events and their rainfall?','删除所有事件及其降雨？','すべてのイベントと雨量を削除しますか？'],
@@ -78,7 +80,7 @@
 ,'Ketuk tombol AI bundar untuk bertanya dari layar mana pun; geser untuk memindahkan.':['Tap the round AI button to ask from any screen; drag it to move it.','在任何界面点按圆形 AI 按钮即可提问；拖动可移动位置。','丸い AI ボタンをタップすると、どの画面からでも質問できます。ドラッグで移動できます。']
 ,'Saran langkah berikutnya dan arti tiap peringatan di setiap langkah.':['Next-step suggestions and the meaning of each warning in every step.','每一步都提供下一步建议和各项警告的含义。','各ステップで次の作業の提案と警告の意味を表示します。']
 ,'Versi website untuk laptop':['Website version for laptops','笔记本电脑网页版','ノートパソコン向けウェブ版']
-,'Buka aplikasi-hidrologi.web.app di Chrome. Pekerjaan sama dengan di HP.':['Open aplikasi-hidrologi.web.app in Chrome. Same projects as on your phone.','在 Chrome 中打开 aplikasi-hidrologi.web.app，项目与手机上相同。','Chrome で aplikasi-hidrologi.web.app を開けます。プロジェクトはスマホと共通です。']
+,'Buka hidrologinusantara.my.id di Chrome. Pekerjaan sama dengan di HP.':['Open hidrologinusantara.my.id in Chrome. Same projects as on your phone.','在 Chrome 中打开 hidrologinusantara.my.id，项目与手机上相同。','Chrome で hidrologinusantara.my.id を開けます。プロジェクトはスマホと共通です。']
 ,'Sub-DAS lebih teliti':['More accurate sub-catchments','子流域计算更精确','支流域の精度向上']
 ,'L, Lc, dan kemiringan diukur per sub-DAS dari DEM atau sungai.':['L, Lc and slope are measured per sub-catchment from the DEM or rivers.','L、Lc 和坡度按子流域由 DEM 或河流量测。','L、Lc、勾配を支流域ごとに DEM または河川から計測します。']
 ,'Statistik lanjutan hujan rencana':['Advanced design rainfall statistics','设计降雨高级统计','確率降雨量の高度な統計']

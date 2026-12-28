@@ -13,7 +13,7 @@ Ditulis dari isi branch `apk-android` per 21 Des 2026 (commit ec19f39). Hal yang
   hujan rencana, hidrograf banjir (HSS SCS, Snyder, ITB, Nakayasu, Gama I, GIUH), sub-DAS + Muskingum, penelusuran waduk,
   debit andalan. Acuan: SNI 2415:2016, Modul Balai Teknik Bendungan 2022, padanan HEC-HMS 4.14.
 - **Pengguna:** mahasiswa sampai lansia, sebagian besar memakai HP Android. Pemilik/penyusun: engineer hidrologi, berkomunikasi dalam Bahasa Indonesia.
-- **Bentuk:** satu sumber web (`www/`) dipakai untuk APK (Capacitor) dan website https://aplikasi-hidrologi.web.app (Firebase Hosting).
+- **Bentuk:** satu sumber web (`www/`) dipakai untuk APK (Capacitor) dan website https://hidrologinusantara.my.id (domain kustom Firebase Hosting; alamat bawaan https://aplikasi-hidrologi.web.app tetap aktif dan dipakai pemeriksa pembaruan APK serta ubin CN).
 - **Data contoh:** DAS Way Apu (Pulau Buru, Maluku), menjadi acuan uji angka.
 - **Sifat:** gratis dan non-komersial. Semua layanan harus paket gratis (Firebase Spark, Cloudflare Workers gratis).
 - **Bahasa tampilan:** Indonesia (bawaan), English, 中文, 日本語.
