@@ -9,7 +9,7 @@
 // Keamanan dijaga firestore.rules: hanya anggota yang bisa membaca, hanya pemegang giliran edit yang bisa
 // menulis isi (jadi dua orang tidak pernah menimpa pekerjaan secara bersamaan), dan calon anggota hanya bisa
 // "mengetuk pintu" dengan kode yang berlaku, lalu pemilik yang memutuskan.
-import {doc,getDoc,getDocs,setDoc,updateDoc,deleteDoc,collection,query,where,orderBy,limit,onSnapshot,writeBatch,serverTimestamp,deleteField,arrayUnion,Timestamp} from '../lib/firebase/firebase-firestore.js';
+import {doc,getDoc,getDocs,getDocsFromServer,setDoc,updateDoc,deleteDoc,collection,query,where,orderBy,limit,onSnapshot,writeBatch,serverTimestamp,deleteField,arrayUnion,Timestamp} from '../lib/firebase/firebase-firestore.js';
 
 const T=(s,v)=>window.T?window.T(s,v):s,L=()=>window.HidroI18n?HidroI18n.locale():'id-ID';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -21,7 +21,7 @@ const IC={tim:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><c
  key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/>',send:'<path d="M4 12l16-8-6 16-3-7z"/>',out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>',
  copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
  share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>'};
-let tims={},aktif=null,mode='',kunciAt=0,lastAct=Date.now(),tRenew=0,unTim=null,unData=null,unChat=null,versiBaru=null,mulai=false;
+let tims={},timLewat=false,aktif=null,mode='',kunciAt=0,lastAct=Date.now(),tRenew=0,unTim=null,unData=null,unChat=null,versiBaru=null,mulai=false;
 // kirim: pengiriman isi pekerjaan ke tim yang sedang berjalan {pct, gagal, lambat, jalan, t, lagi}; kosong: tim yang isinya belum ada di cloud
 // tertahan: ubahan di perangkat ini yang belum terkirim ke tim (tidak sedang memegang giliran edit)
 // masuk: undangan untuk akun ini {aid: data}; pilih: orang yang dicentang di lembar Kirim ke… {uid: nama}
@@ -54,16 +54,21 @@ const pegangLokal=()=>{const t=tims[aktif],u=me();return !!(t&&u&&t.kunci&&t.kun
 function kunciLain(t){const u=me();if(!t||!t.kunci||!u||t.kunci.uid===u.uid)return null;const at=ms(t.kunci.at);return at&&Date.now()-at<SEWA?t.kunci:null}
 
 // ---------- sinkron daftar pekerjaan bersama (dipanggil dari cloud.js saat sinkron) ----------
-async function sync(){const u=me();if(!u)return {turun:0};
- const snap=await getDocs(query(collection(db(),'tim'),where('anggota','array-contains',u.uid)));
+// Daftar wajib dari server: getDocs saat luring mengembalikan daftar kosong, sehingga salinan di perangkat ikut terhapus.
+// k (opsional) = pelapor kemajuan dari cloud.js {tambah(n), mulai(), maju(0–1), jadi(), gagal(e)}
+async function sync(k){const u=me();if(!u)return {turun:0};
+ const snap=await getDocsFromServer(query(collection(db(),'tim'),where('anggota','array-contains',u.uid)));
  const baru={};snap.forEach(d=>baru[d.id]=d.data());const lama=tims;tims=baru;simpanIds();tertahan.clear();
  let turun=0,hilang=[];const lokal={};for(const p of await P().list())lokal[p.id]=p;
  for(const p of Object.values(lokal))if(p.tim&&p.owner===u.uid&&!baru[p.id]){await P().del(p.id);if(!(lama[p.id]&&lama[p.id].pemilik===u.uid))hilang.push(p.name)}
+ const perlu=[];
  for(const id of Object.keys(baru)){const l=lokal[id];
   if(l&&!l.tim){l.tim=id;await P().put(l)}
   const d=await getDoc(doc(db(),'tim',id,'data','isi'));if(!d.exists()){kosong.add(id);continue}kosong.delete(id);const r=d.data();
-  if(!l||String(r.updated||'')>String(l.updated||'')){await C().pull(id,r,`tim/${id}/berkas`,{tim:id,hasil:r.hasil||null,maks:r.maks||0});turun++}
+  if(!l||String(r.updated||'')>String(l.updated||''))perlu.push([id,r]);
   else if(String(l.updated||'')>String(r.updated||''))tertahan.add(id)}
+ if(k)k.tambah(perlu.length);
+ for(const [id,r] of perlu){if(k)k.mulai();try{await C().pull(id,r,`tim/${id}/berkas`,{tim:id,hasil:r.hasil||null,maks:r.maks||0},k&&k.maju);turun++;if(k)k.jadi()}catch(e){if(!k)throw e;k.gagal(e)}}
  if(hilang.length)toast(T('Sesi grup sudah ditutup atau Anda dikeluarkan: {n}',{n:hilang.join(', ')}));
  dengar();bar();return {turun}}
 
@@ -175,7 +180,9 @@ function blok(e){if(mode!=='baca'||!aktif)return;const el=e.target;if(!el||!el.c
 
 // ---------- pendengar realtime (hanya saat aplikasi terlihat) ----------
 function dengar(){const u=me();if(!u||document.hidden)return;dengarAjakan(u);if(unTim)return;
- unTim=onSnapshot(query(collection(db(),'tim'),where('anggota','array-contains',u.uid)),s=>{const lama=tims;const baru={};s.forEach(d=>baru[d.id]=d.data());tims=baru;simpanIds();
+ unTim=onSnapshot(query(collection(db(),'tim'),where('anggota','array-contains',u.uid)),{includeMetadataChanges:true},s=>{if(s.metadata.fromCache){timLewat=true;return} // luring: daftar kosong bukan berarti dikeluarkan
+  if(!timLewat&&!s.docChanges().length&&Object.keys(tims).length===s.size)return;timLewat=false; // hanya metadata yang berubah
+  const lama=tims;const baru={};s.forEach(d=>baru[d.id]=d.data());tims=baru;simpanIds();
   const tambah=Object.keys(baru).some(id=>!lama[id]),kurang=Object.keys(lama).some(id=>!baru[id]);
   if(aktif&&!baru[aktif]&&lama[aktif]){toast(T('Sesi grup pekerjaan ini sudah ditutup atau Anda dikeluarkan.'));setTimeout(()=>C().syncAll().then(()=>P().open(null)),1500);return}
   if(aktif&&mode==='edit'&&kunciLain(baru[aktif])){kunciAt=0;setMode('baca')}
@@ -188,7 +195,7 @@ async function mulaiTim(id){if(mulai&&aktif===id)return;mulai=true;aktif=id;if(!
 function cekBuka(){const cur=P()&&P().current(),u=me();if(!cur||!u||!cur.tim){if(aktif&&!(cur&&cur.tim)){aktif=null;setMode('')}return}if(document.documentElement.classList.contains('restoring')){setTimeout(cekBuka,600);return}mulaiTim(cur.id)}
 document.addEventListener('hidro-bar',()=>setTimeout(cekBuka,50));
 document.addEventListener('hidro-akun',()=>{setTimeout(cekBuka,50);if(!me()||me().uid!==unAjakUid){if(unAjak){unAjak();unAjak=null}masuk={};lencanaGabung()}if(me()&&!document.hidden)dengarAjakan(me())});
-document.addEventListener('hidro-proyek-daftar',()=>setTimeout(lencanaGabung,50));
+document.addEventListener('hidro-beranda-digambar',lencanaGabung);
 // kembali ke beranda: lepas giliran agar anggota lain bisa mengedit
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-ui="home"]')&&mode==='edit')lepas()},true);
 
