@@ -43,23 +43,25 @@ function ukuran(G){const kira=[],pakai=(nm,v,t)=>{if(ada(v))return v;kira.push(n
  // muka tanah asli di sepanjang as: lembah trapesium dari puncak ke dasar
  const a=(U.S-U.lembah)/2;U.tanah=s=>{const d=Math.min(s,U.S-s);return d>=a?G.dasar:G.puncak-H*Math.max(0,d)/a};
  U.hulu=s=>U.bt/2+U.mh*(G.puncak-U.tanah(s));U.hilir=s=>U.bt/2+U.ml*(G.puncak-U.tanah(s));
- U.titik=(s,n)=>titikAs(U.L,U.B,G.cembung,s,n);
+ U.titik=(s,n)=>{const q=Math.min(U.S,Math.max(0,s)),p=titikAs(U.L,U.B,G.cembung,q,q===s?n:0);return q===s?p:[p[0]+n,p[1]-(s-q)]};// di luar sandaran: lurus
  U.air=ada(G.air)?G.air:ada(G.mercu)?G.mercu:G.puncak-H*.1;if(!ada(G.air)&&!ada(G.mercu))kira.push('air');
  // bangunan pada tubuh: pelimpah dan pintu
- const P=U.P=G.pelimpah==='tidak'||!pos(G.lebar)||!ada(G.mercu)?null:{w:G.lebar,e:G.mercu,samping:G.pelimpah==='samping',sisi:G.sisiPelimpah};
- const D=U.D=G.pintu==='tidak'||!pos(G.lebarPintu)||!pos(G.bukaan)||!ada(G.ambang)?null:{n:Math.max(1,Math.round(pos(G.jumlahPintu)?G.jumlahPintu:1)),b:G.lebarPintu,a:G.bukaan,e:G.ambang,radial:G.pintu==='radial',samping:G.letakPintu==='lengan',sisi:G.sisiPintu};
+ const P=U.P=G.pelimpah==='tidak'||!pos(G.lebar)||!ada(G.mercu)?null:{w:G.lebar,e:G.mercu,samping:G.pelimpah==='samping',pisah:G.pelimpah==='pisah',sisi:G.sisiPelimpah,jarak:G.jarakPelimpah,serong:G.serongPelimpah};
+ const D=U.D=G.pintu==='tidak'||!pos(G.lebarPintu)||!pos(G.bukaan)||!ada(G.ambang)?null:{n:Math.max(1,Math.round(pos(G.jumlahPintu)?G.jumlahPintu:1)),b:G.lebarPintu,a:G.bukaan,e:G.ambang,radial:G.pintu==='radial',samping:G.letakPintu==='lengan',pisah:G.letakPintu==='pisah',sisi:G.sisiPintu,jarak:G.jarakPintu,serong:G.serongPintu};
  if(D){D.pilar=Math.max(1,D.b*.15);D.w=D.n*D.b+(D.n+1)*D.pilar;if(D.radial)D.engsel=pakai('engsel',G.engsel,D.e+D.a*.8)}
  if(P){P.kolam=pakai('kolam',pos(G.kolam)?G.kolam:NaN,Math.max(8,H*.5));P.olak=pakai('olak',G.olak,G.dasar-Math.min(4,H*.06));P.jatuh=Math.max(.5,P.e-P.olak);
   P.peluncur=pakai('peluncur',pos(G.peluncur)?G.peluncur:NaN,Math.max(P.jatuh*(rendah(j)?.3:ur?U.ml:.8),U.ml*(P.e-G.dasar)+U.bt/2));P.m=P.peluncur/P.jatuh;
   if(P.samping){P.ws=pakai('salLebar',pos(G.salLebar)?G.salLebar:NaN,Math.max(6,P.w*.25));P.es=pakai('salDasar',G.salDasar,P.e-Math.max(3,H*.12))}}
+ // terpisah dari tubuh: di luar sandaran, s < 0 (kiri) atau s > S (kanan); serong = sudut peluncur dari arah tegak lurus as ke arah sungai
+ [P,D].forEach(o=>{if(!o)return;if(o.pisah&&o.sisi==='tengah')o.sisi='kanan';o.serong=o.pisah&&ada(o.serong)?Math.min(60,Math.max(-60,o.serong)):0;o.grup=o.sisi+(o.pisah?'-pisah':'')});
  // letak sepanjang as: u = jarak dari sandaran di sisinya; yang di lengan samping berada paling dekat sandaran
- const satu=P&&D&&P.sisi===D.sisi,jepit=v=>Math.min(U.S,Math.max(0,v)),tepi=Math.min(U.S*.08,Math.max(5,a*.35));
- const taruh=(o,mulai)=>{const w=o.samping?o.lengan:o.w;o.s0=o.sisi==='kiri'?mulai:o.sisi==='kanan'?U.S-mulai-w:mulai;o.s1=jepit(o.s0+w);o.s0=jepit(o.s0);o.s=(o.s0+o.s1)/2};
+ const satu=P&&D&&P.grup===D.grup,jepit=v=>Math.min(U.S,Math.max(0,v)),tepi=Math.min(U.S*.08,Math.max(5,a*.35));
+ const taruh=(o,mulai)=>{const w=o.samping?o.lengan:o.w;if(o.pisah){o.s0=o.sisi==='kiri'?-mulai-w:U.S+mulai;o.s1=o.s0+w;o.s=o.s0+w/2;return}o.s0=o.sisi==='kiri'?mulai:o.sisi==='kanan'?U.S-mulai-w:mulai;o.s1=jepit(o.s0+w);o.s0=jepit(o.s0);o.s=(o.s0+o.s1)/2};
  if(P)P.lengan=P.samping?P.ws+2:P.w;if(D)D.lengan=D.samping?Math.max(6,D.b*.8)+2:D.w;
- const lebar=o=>o.samping?o.lengan:o.w,jarakan=2;
- if(satu){const X=[P,D].sort((x,y)=>(y.samping?1:0)-(x.samping?1:0)||(x===D?-1:1)),tot=lebar(X[0])+jarakan+lebar(X[1]);
-  if(P.sisi==='tengah'){let m=U.S/2-tot/2;taruh(X[1],m);taruh(X[0],m+lebar(X[1])+jarakan)}else{taruh(X[0],tepi);taruh(X[1],tepi+lebar(X[0])+jarakan)}U.pakai=tot}
- else{[P,D].forEach(o=>{if(o)taruh(o,o.sisi==='tengah'?U.S/2-lebar(o)/2:tepi)});U.pakai=(P?lebar(P):0)+(D?lebar(D):0)}
+ const lebar=o=>o.samping?o.lengan:o.w,jarakan=2,awal=o=>o.pisah?pakai(o===P?'jarakPelimpah':'jarakPintu',o.jarak>=0?o.jarak:NaN,Math.max(10,U.S*.12)):o.jarak>=0?o.jarak:tepi;
+ if(satu){const X=[P,D].sort((x,y)=>(y.samping?1:0)-(x.samping?1:0)||(x===D?-1:1)*(P.pisah?-1:1)),tot=lebar(X[0])+jarakan+lebar(X[1]);
+  if(P.sisi==='tengah'){let m=U.S/2-tot/2;taruh(X[1],m);taruh(X[0],m+lebar(X[1])+jarakan)}else{const m=awal(P);D.serong=P.serong;taruh(X[0],m);taruh(X[1],m+lebar(X[0])+jarakan);if(!P.pisah&&P.jarak>=0)U.ujung=m+tot}U.pakai=P.pisah?0:tot}
+ else{[P,D].forEach(o=>{if(o)taruh(o,o.sisi==='tengah'?U.S/2-lebar(o)/2:awal(o));if(o&&!o.pisah&&o.sisi!=='tengah'&&o.jarak>=0)U.ujung=Math.max(U.ujung||0,o.jarak+lebar(o))});U.pakai=[P,D].reduce((q,o)=>q+(o&&!o.pisah?lebar(o):0),0)}
  // rekahan
  if(G.runtuh!=='tidak'){const zb=ada(G.dasarRekahan)?G.dasarRekahan:G.dasar,B=pos(G.lebarRekahan)?G.lebarRekahan:NaN;U.R={cara:G.runtuh,zb,B,z:pakai('tebing',ada(G.tebing)&&G.tebing>=0?G.tebing:NaN,ur?(G.runtuh==='limpas'?1.4:.9):0),
   s:G.sisiRekahan==='kiri'?a+U.lembah*.2:G.sisiRekahan==='kanan'?U.S-a-U.lembah*.2:U.S/2,lubang:G.runtuh==='limpas'?NaN:pakai('lubang',G.lubang,G.dasar+H*{atas:.75,tengah:.5,bawah:.2}[G.runtuh])}}
@@ -72,7 +74,7 @@ function saatRuntuh(G){const limpas=G.runtuh==='limpas'||G.runtuh==='tidak',z=ad
  if(pos(G.volume)){o.V=G.volume;o.sendiri=K}if(!pos(o.V))o.V=NaN;if(!pos(o.A))o.A=NaN;return o}
 
 // Daftar kelengkapan: {id isian, t kalimat, k: 'wajib' | 'salah' | 'kira'}. wajib = belum terisi, salah = ukuran tidak mungkin atau tidak lazim.
-const NAMA={bt:'Lebar atas',mh:'Lereng hulu',ml:'Lereng hilir',tb:'Tebal dasar',L:'Panjang antar sandaran',lengkung:'Ukuran lengkung as',lembah:'Lebar dasar lembah',air:'Muka air awal',kolam:'Panjang kolam olak',olak:'Elevasi dasar kolam olak',peluncur:'Panjang peluncur',salLebar:'Lebar saluran samping',salDasar:'Elevasi dasar saluran samping',engsel:'Elevasi engsel pintu',tebing:'Kemiringan tebing rekahan',lubang:'Elevasi awal rembesan'};
+const NAMA={bt:'Lebar atas',mh:'Lereng hulu',ml:'Lereng hilir',tb:'Tebal dasar',L:'Panjang antar sandaran',lengkung:'Ukuran lengkung as',lembah:'Lebar dasar lembah',air:'Muka air awal',kolam:'Panjang kolam olak',olak:'Elevasi dasar kolam olak',peluncur:'Panjang peluncur',salLebar:'Lebar saluran samping',salDasar:'Elevasi dasar saluran samping',engsel:'Elevasi engsel pintu',jarakPelimpah:'Jarak spillway dari sandaran',jarakPintu:'Jarak pintu dari sandaran',tebing:'Kemiringan tebing rekahan',lubang:'Elevasi awal rembesan'};
 const KE={L:'panjang',lengkung:'nilaiLengkung'};
 function periksa(G){const o=[],w=(id,t)=>o.push({id,t,k:'wajib'}),x=(id,t)=>o.push({id,t,k:'salah'}),j=G.jenis;
  if(!JENIS[j])w('jenis','Pilih jenis bangunan');
@@ -98,6 +100,7 @@ function periksa(G){const o=[],w=(id,t)=>o.push({id,t,k:'wajib'}),x=(id,t)=>o.pu
   if((G.as==='lengkung'||j==='busur')&&pos(G.nilaiLengkung)&&!lengkung(U.L,G.ukur,G.nilaiLengkung))x('nilaiLengkung','Ukuran lengkung tidak cocok dengan jarak antar sandaran');
   if(G.as==='lengkung'&&j!=='busur'&&!pos(G.nilaiLengkung))w('nilaiLengkung','Isi satu ukuran lengkung as');
   if((U.P||U.D)&&U.pakai>U.S*.9)x(U.P?'lebar':'lebarPintu','Spillway dan pintu lebih lebar dari puncak bangunan');
+  if(U.ujung>U.S)x(ada(G.jarakPelimpah)&&U.P?'jarakPelimpah':'jarakPintu','Jarak dari sandaran melewati panjang puncak');
   if(U.P&&U.P.samping&&U.P.es>=U.P.e)x('salDasar','Dasar saluran samping harus di bawah mercu');
   U.kira.forEach(k=>o.push({id:KE[k]||k,t:NAMA[k],k:'kira'}))}
  return o}

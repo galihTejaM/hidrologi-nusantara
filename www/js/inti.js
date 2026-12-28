@@ -13,7 +13,7 @@ const HUB=[{k:'gpm',t:'Data hujan GPM',n:'wajib',f:'Excel/CSV',u:'semua langkah'
  {k:'dem',t:'DEM (elevasi)',n:'opsional',f:'GeoTIFF/ASCII grid',u:'tab 3, 10',inp:'<input type="file" id="dem" accept=".tif,.tiff,.asc,.txt">',x:()=>`<select id="demmax" title="Ukuran maksimum DEM hasil potong (pilih sebelum impor)" aria-label="Ukuran maksimum DEM">${[300,600,1000,1500].map(v=>`<option value="${v}"${PG.demMax==v?' selected':''}>maks. ${v} × ${v} sel${v==600?' (disarankan)':''}</option>`).join('')}</select>`},
  {k:'lc',t:'Tutupan lahan',n:'opsional, untuk CN',f:'KML/KMZ atau shapefile dalam ZIP',u:'tab 3, 5, 10',inp:'<input type="file" id="lcf" multiple accept=".kml,.kmz,.zip,.shp,.dbf,.prj,.cpg,.shx,.json">'},
  {k:'soil',t:'Jenis tanah',n:'opsional, untuk CN',f:'KML/KMZ atau shapefile dalam ZIP',u:'tab 3, 5, 10',inp:'<input type="file" id="soilf" multiple accept=".kml,.kmz,.zip,.shp,.dbf,.prj,.cpg,.shx,.json">'}];
-function impStat(k){if(k==='hr')return hrStat();
+function impStat(k){if(k==='hr')return hrStat();if(k==='gb')return HidroTemplateGeometri.status();
  if(k==='gpm'){if(IMP.gpm&&IMP.gpm.bad)return{s:'bad',t:IMP.gpm.t};return{s:!GPMALL.length?'none':/\(bawaan\)/.test(SRC)?'def':'ok',t:(/\(bawaan\)/.test(SRC)?'Data contoh (bawaan)':esc(SRC))+' · '+GPMALL.length+' titik GPM, '+YR[0]+'–'+YR[1]}}
  if(k==='st'){if(IMP.st&&IMP.st.busy)return{s:'busy',t:'Membaca berkas…'};if(IMP.st&&IMP.st.bad)return{s:'bad',t:IMP.st.t};return GSALL.length?{s:IMP.st&&IMP.st.f?'ok':'def',t:(IMP.st&&IMP.st.f?esc(IMP.st.f):'Data contoh (bawaan)')+' · '+GSALL.length+' stasiun'}:{s:'none',t:'Belum ada'}}
  if(k in HidroBatas.ID)return HidroBatas.status(k);
