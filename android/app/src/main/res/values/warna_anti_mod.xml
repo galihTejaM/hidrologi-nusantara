@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="mod_latar">#F6F9FC</color>
+    <color name="mod_teks">#12263A</color>
+    <color name="mod_teks_lembut">#41566B</color>
+    <color name="mod_tombol_latar">#0B5CAD</color>
+    <color name="mod_tombol_teks">#FFFFFF</color>
+</resources>

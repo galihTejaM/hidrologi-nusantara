@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layar "bukan versi resmi" dan tanda versi percobaan (MainActivity.java) -->
+<resources>
+    <string name="mod_judul">此应用不是官方版本</string>
+    <string name="mod_isi">此应用已被他人修改,计算结果不可信。请先卸载,再安装官方版本(免费)。</string>
+    <string name="mod_tombol">下载官方版本</string>
+    <string name="nama_percobaan">测试版 Hidrologi</string>
+    <string name="tanda_percobaan">测试版,非官方正式版</string>
+</resources>

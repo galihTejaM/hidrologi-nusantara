@@ -77,17 +77,23 @@ jobs:
 
       - name: Bangun APK release (kunci tanda tangan sama dengan APK sebelumnya)
         working-directory: android
+        env:
+          # hanya APK cabang utama yang resmi; lainnya bertanda "versi percobaan"
+          APK_RESMI: ${{ (github.ref_name == 'apk-android' || github.ref_name == 'main') && '1' || '0' }}
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon
           # pastikan APK benar-benar release (tidak debuggable) dan tampilkan sidik jari kuncinya (SHA-1 harus sama dengan di Firebase)
           A=app/build/outputs/apk/release/app-release.apk; BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           if "$BT/aapt" dump badging "$A" | grep -q application-debuggable; then echo "APK masih debuggable"; exit 1; fi
+          if [ "$APK_RESMI" = "1" ] && ! "$BT/aapt" dump badging "$A" | grep -q "^application-label:'Hidrologi Nusantara'"; then echo "::error::APK resmi masih bertanda versi percobaan"; exit 1; fi
           "$BT/apksigner" verify --print-certs "$A" | grep -E "SHA-1|SHA-256" | tee "$RUNNER_TEMP/sertifikat.txt"
           # APK dengan kunci berbeda tidak bisa menimpa aplikasi yang sudah terpasang, jadi hentikan sebelum terbit
           if [ -n "$KUNCI_APK_BERKAS" ]; then
             rm -f "$KUNCI_APK_BERKAS"
             grep -qi "2458b74fd98107b7274914d220438b4d81df5afd" "$RUNNER_TEMP/sertifikat.txt" || { echo "::error::Sidik jari kunci APK berbeda dari APK sebelumnya"; exit 1; }
+            # anti-mod harus menyala di APK berkunci resmi
+            node ../tools/bangun/periksa_anti_mod.js "$A"
           fi
 
       - name: Beri nama APK
