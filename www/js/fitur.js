@@ -30,7 +30,7 @@ window.HidroFitur={
   {n:'5',tab:2,t:'Hidrograf banjir',items:['Waktu konsentrasi: Kirpich, Bransby Williams, NRCS, Kerby, kecepatan NRCS','Pola hujan Mononobe + ABM, Tanimoto, SCS, Huff, PSA-007, dan pola empiris','HSS SCS, Snyder, ITB-1/2, dan Nakayasu (pilihan Setara HEC-HMS)','Aliran dasar konstan atau Recession, sub-DAS dengan Muskingum']},
   {n:'6',tab:11,t:'Analisis lanjutan',items:['Kepekaan parameter, skenario CN dan lag, dan skenario otomatis','Dua pasangan metode Modul BTB: SCS-CN + SCS dan Green-Ampt + Snyder','HSS Gama I dan pembanding hujan efektif (φ, Horton, Green-Ampt)','Metode Rasional, rumus lama, dan hasil program lain','Hujan rencana per titik GPM dan pembanding stasiun']},
   {n:'7',tab:8,t:'Kalibrasi & validasi',items:['Kalibrasi HSS dengan debit atau TMA teramati (NSE, RSR, PBIAS)','Frekuensi debit tercatat','Saran HSS menurut kecocokan dengan data']},
-  {n:'8',tab:9,t:'Penelusuran waduk',items:['Penelusuran banjir waduk, banjir desain SNI 3432, dan tinggi jagaan','Keruntuhan bendungan: debit bobol dan penelusuran ke hilir']},
+  {n:'8',tab:9,t:'Penelusuran waduk',items:['Geometri bendungan, check dam, dan sabodam dengan gambar otomatis PNG dan DXF','Penelusuran banjir waduk, banjir desain SNI 3432, dan tinggi jagaan','Keruntuhan bendungan: debit bobol dan penelusuran ke hilir']},
   {n:'9',tab:10,t:'Debit andalan',items:['ET0 Penman-Monteith FAO-56, Hargreaves, atau isian sendiri','Debit bulanan F.J. Mock atau NRECA','Debit andalan Q50, Q70, Q80, Q90 per bulan','Perkiraan debit musim dari prediksi musim BMKG']},
   {n:'10',tab:7,t:'Plotting peta',items:['Peta DAS siap cetak (A4/A3, judul, skala)','Peta dasar satelit, relief, atau jalan','Animasi genangan 2D keruntuhan bendungan']},
   {n:'11',tab:3,t:'Export & laporan',items:['Naskah artikel Word dan PDF','Laporan perhitungan lengkap (PDF)','Excel hasil dan Excel analisa dengan rumus aktif','Isian HEC-HMS','Daftar cek analisa dengan lokasi dan langkah tiap butir']},
@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-28d',items:[
+ baru:[{id:'2026-12-28e',items:[
+   {i:'map',t:'Geometri bangunan dan gambar otomatis',p:'Pilih bendungan, check dam, atau sabodam di kartu 8.1, isi ukurannya, dan gambar garisnya langsung jadi. Bisa layar penuh, titiknya bisa digeser, dan diunduh sebagai PNG atau DXF.'}]},
+  {id:'2026-12-28d',items:[
    {i:'wave',t:'Gerakan air lebih alami',p:'Air di peta kartu 10.4 dan 10.5 kini bergelombang dan hanyut mengikuti arus. Kecepatan animasi, opasitas air, dan opasitas partikel bisa diatur.'}]},
   {id:'2026-12-28c',items:[
    {i:'save',t:'Daftar pekerjaan di beranda',p:'Pekerjaan dari cloud muncul satu per satu dengan kemajuannya. Bila gagal, aplikasi mencoba lagi sendiri, atau ketuk Muat ulang (tiap 2 menit).'}]},

@@ -1,5 +1,6 @@
 // Terjemahan: Setelan > Fitur yang tersedia (HidroFitur.modul di fitur.js). Kunci = teks Indonesia asli.
 (function(){if(!window.HidroI18n||!HidroI18n.add)return;HidroI18n.add({
+'Geometri bendungan, check dam, dan sabodam dengan gambar otomatis PNG dan DXF':['Dam, check dam, and sabo dam geometry with automatic PNG and DXF drawings','水坝、谷坊坝和砂防坝几何尺寸，自动生成 PNG 和 DXF 图纸','ダム・チェックダム・砂防堰堤の形状と PNG・DXF の自動作図'],
 'Peta cetak lebih rapi':['Tidier print map','打印地图更整洁','印刷用地図が見やすく'],
 'Legenda dua kolom, titik GPM bernomor, dan nama yang tidak saling menimpa di tab 10.':['Two-column legend, numbered GPM points and names that no longer overlap in tab 10.','第 10 页采用双列图例、带编号的 GPM 点，名称不再重叠。','タブ 10 は 2 列の凡例、番号付きの GPM 点、重ならない名称になりました。'],
 'Nama sub-DAS mengikuti data impor':['Sub-basin names follow the imported data','子流域名称沿用导入数据','サブ流域名はインポートしたデータに従います'],

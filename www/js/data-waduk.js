@@ -1,5 +1,5 @@
-// ===== Data waduk satu sumber: kartu Penelusuran banjir waduk (#rvbox, 8.1) =====
-// Kartu Keruntuhan bendungan (5.11) dan Banjir desain (8.2) menawarkan angka turunannya. Isian kedua kartu itu tidak berubah
+// ===== Data waduk satu sumber: kartu Geometri bangunan (#gbbox, 8.1) =====
+// Kartu Keruntuhan bendungan dan Banjir desain menawarkan angka turunannya. Isian kedua kartu itu tidak berubah
 // sebelum tombol Pakai ditekan, karena dasar bukaan dan pondasi bendungan bisa berbeda dari dasar lengkung kapasitas.
 (function(){'use strict';
 const $=id=>document.getElementById(id),MIN_SELISIH=0.005;
@@ -16,18 +16,19 @@ const st=document.createElement('style');st.textContent='.wdkt{font-size:13px;li
 window.HidroWaduk={turunan,runtuh,tinggi};
 const bulat=(v,d)=>+v.toFixed(d),angka=id=>{const e=$(id);return e&&e.value!==''?+String(e.value).replace(',','.'):NaN};
 const sama=P=>P.every(([id,v])=>Math.abs(angka(id)-v)<=MIN_SELISIH*Math.max(1,Math.abs(v)));
-const JR=[9,'Penelusuran banjir waduk','8.1'],nomor=()=>`<span class="notr sdnj" data-j="${JR[0]}|${JR[1]}">${noJ(...JR)}</span>`;
+const JR=[9,'Geometri bangunan','8.1'],nomor=()=>`<span class="notr sdnj" data-j="${JR[0]}|${JR[1]}">${noJ(...JR)}</span>`;
 let usul={};
 function tulis(id,P,isi){const el=$(id);if(!el)return;usul[id]=P;const h=!P?`<span>Data waduk belum diisi.</span> <span>Isi di</span> ${nomor()}.`
   :sama(P)?`<span>Sama dengan data waduk di</span> ${nomor()}.`:`${isi} <button type="button" class="btn sg" data-waduk="${id}">Pakai angka ini</button>`;
  if(el.__h!==h){el.__h=h;el.innerHTML=h}}
-function segarkan(){const m=$('krbmode');if(m&&$('krbwd')){const t=runtuh(m.value!=='piping');
+// sesudah jenis bangunan dipilih, geometri-kartu.js mengisi angka turunannya sendiri, jadi tawaran di sini tidak diperlukan
+function segarkan(){const ikut=!!(window.HidroGeometri&&HidroGeometri.aktif&&HidroGeometri.aktif());['krbwd','sjwd'].forEach(i=>{if($(i))$(i).hidden=ikut});if(ikut)return;const m=$('krbmode');if(m&&$('krbwd')){const t=runtuh(m.value!=='piping');
   tulis('krbwd',t&&[['krbhw',bulat(t.h,2)],['krbv',bulat(t.V,3)],['krbas',bulat(t.A,3)]],t&&`<span>Dari data waduk</span> ${nomor()} <span>pada ${t.acuan} ${f(t.E,2)} m:</span> <b><span class="notr">hw ${f(t.h,2)} m, Vw ${f(t.V,3)}</span> <span>juta m³</span><span class="notr">, ${f(t.A,3)} km²</span></b>. <span>Dasar bukaan dianggap di elevasi terendah lengkung kapasitas.</span>${t.lewat?' <span>Tampungan di atas data terakhir diperkirakan linear.</span>':''}`)}
  if($('sjwd')){const h=tinggi();tulis('sjwd',isFinite(h)&&h>0?[['sjh',bulat(h,2)]]:null,isFinite(h)&&h>0?`<span>Dari data waduk</span> ${nomor()}: <b class="notr">h ${f(h,2)} m</b>. <span>Puncak dikurangi elevasi terendah lengkung kapasitas; periksa bila pondasi lebih dalam.</span>`:'');
   // lengkung kapasitas sudah ada, hanya elevasi puncak yang kurang
   if(!usul.sjwd&&RV.ok){const e=$('sjwd'),t=`<span>Isi elevasi puncak bendungan di</span> ${nomor()}.`;if(e.__h!==t){e.__h=t;e.innerHTML=t}}}}
 let tm=0;const nanti=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{segarkan()}catch(e){console.error(e)}},150)};
-const pantau=e=>{const t=e.target;if(t&&t.closest&&t.closest('#rvbox,#krbox,#sjbox'))nanti()};
+const pantau=e=>{const t=e.target;if(t&&t.closest&&t.closest('#gbbox,#rvbox,#krbox,#sjbox'))nanti()};
 document.addEventListener('input',pantau);document.addEventListener('change',pantau);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-waduk]');if(!b)return;const P=usul[b.dataset.waduk];if(!P)return;
  P.forEach(([id,v])=>{const el=$(id);if(!el)return;el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))});nanti()});

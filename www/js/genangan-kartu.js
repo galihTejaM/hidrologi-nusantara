@@ -4,7 +4,7 @@
 // dan menulisnya ke isian kartu itu, jadi datanya tetap satu. Banjir rencana dari hidrograf tab 5 (LAST), hanya dibaca.
 // Peta hasil terlalu besar untuk ikut Pekerjaan: hitungan terakhirnya hanya disimpan di perangkat (simpanan-peta.js); ringkasan angkanya di #gndata. Kelas norc: laporan memakai kartu.laporan().
 (function(){'use strict';
-const $=id=>document.getElementById(id),g=(v,d=1)=>isFinite(v)?f(v,d):'-',KOSONG='[data perlu dilengkapi]',JR=[9,'Keruntuhan bendungan','8.3'],nomor=()=>`<span class="notr sdnj" data-j="${JR[0]}|${JR[1]}">${noJ(...JR)}</span>`;
+const $=id=>document.getElementById(id),g=(v,d=1)=>isFinite(v)?f(v,d):'-',KOSONG='[data perlu dilengkapi]',JR=[9,'Keruntuhan bendungan','8.4'],nomor=()=>`<span class="notr sdnj" data-j="${JR[0]}|${JR[1]}">${noJ(...JR)}</span>`;
 const num=id=>{const e=$(id),s=e?String(e.value).trim().replace(',','.'):'';return s===''?NaN:+s},rapi=v=>String(+v.toFixed(3));
 const SUMBER={glo30:'Copernicus DEM GLO-30 (© DLR e.V. 2010–2014 dan © Airbus Defence and Space GmbH 2014–2018, disediakan melalui Copernicus oleh Uni Eropa dan ESA)',ubin:'Terrain Tiles (Mapzen, NASA SRTM)',berkas:'berkas DEM pengguna'};
 const AIR={runtuh:'Bendungan runtuh',gabung:'Bendungan runtuh saat banjir rencana',banjir:'Banjir rencana tanpa runtuh'};
@@ -13,8 +13,8 @@ const inp=(id,lab,ph,sm)=>`<div class="fld"><label for="${id}">${lab}</label><in
 const sel=(id,lab,O,a)=>`<div class="fld"><label for="${id}">${lab}</label><select id="${id}">${O.map(([v,t])=>`<option value="${v}"${v===a?' selected':''}>${t}</option>`).join('')}</select></div>`;
 const box=document.createElement('div');box.className='card norc';box.id='gnbox';box.dataset.nilai='';
 box.innerHTML=`<h2>2D keruntuhan bendungan</h2><div class="sub kk">Lihat daerah yang tergenang di hilir bila bendungan runtuh.</div>
- <div class="g">${inp('gndas','Elevasi dasar bendungan (m)','mis. 53')}${inp('gnatas','Elevasi puncak atau muka air saat runtuh (m)','mis. 101')}${inp('gnvol','Volume tampungan pada elevasi itu (juta m³)','mis. 50')}
- ${sel('gnair','Air yang dialirkan',Object.entries(AIR),'runtuh')}</div><div class="gnket" id="gnket"></div>
+ <div class="sm mt" id="gnukur"></div>
+ <div class="g">${sel('gnair','Air yang dialirkan',Object.entries(AIR),'runtuh')}</div><div class="gnket" id="gnket"></div>
  <div class="g">${sel('gnml','Muka laut di muara',[['0','Tetap 0 m'],['isi','Isi sendiri'],['pasut','Perkiraan pasang surut']],'0')}${inp('gnmlv','Tinggi muka laut (m)','mis. 0,6','Terhadap nol elevasi.')}
  <div class="fld"><label for="gntgl"><span>Tanggal bendungan runtuh</span></label><input id="gntgl" type="date"></div><div class="fld"><label for="gnjmr"><span>Jam bendungan runtuh</span> <span class="notr"></span></label><input id="gnjmr" type="time"></div></div><div id="gnmlk" hidden></div>
  <details class="lip" id="gnopsi"><summary>Letak bendungan, ketelitian, dan DEM sendiri</summary><div class="g">
@@ -30,17 +30,19 @@ box.innerHTML=`<h2>2D keruntuhan bendungan</h2><div class="sub kk">Lihat daerah 
 // outlet DAS: sungai utama, hasil batas otomatis, lalu titik terendah batas DAS menurut DEM
 function outlet(){try{const N=PG.rivers.length?(RIV||rivNet()):null;if(N&&N.path&&N.path.length)return N.path[0]}catch(_){}
  const d=window.HidroDelin&&HidroDelin.res;if(d)return d.outlet;if(PG.dem&&PG.polys.length){let b=null,z=Infinity;PG.polys.filter(p=>p.on).forEach(p=>p.rings.forEach(r=>r.forEach(v=>{const q=demAt(v[0],v[1]);if(q<z){z=q;b=v}})));if(b)return b}return null}
-function letak(){const la=num('gnlat'),lo=num('gnlon');return isFinite(la)&&isFinite(lo)?[lo,la]:outlet()}
+// letak kosong = tengah as dari koordinat sandaran (kartu Geometri bangunan), lalu outlet DAS
+const GM=()=>window.HidroGeometri||{},asal=()=>GM().tengah&&GM().tengah()||outlet();
+function letak(){const la=num('gnlat'),lo=num('gnlon');return isFinite(la)&&isFinite(lo)?[lo,la]:asal()}
 // kartu ini → isian keruntuhan (sumber tunggal hw dan Vw); perubahan dari kartu keruntuhan dibaca balik oleh dariKrb
 function tulisKrb(id,v){const e=$(id);if(!e||Math.abs(num(id)-v)<1e-9)return;e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}
-function keKrb(id){if(id==='gnvol'){const v=num('gnvol');if(v>0)tulisKrb('krbv',v)}else{const h=num('gnatas')-num('gndas');if(h>0)tulisKrb('krbhw',rapi(h))}}
-function dariKrb(){if(terbalik())return;const a=document.activeElement,set=(id,v)=>{const e=$(id);if(e&&e!==a&&e.value!==v)e.value=v},z=num('gndas'),h=num('krbhw'),v=$('krbv');if(isFinite(z)&&h>0)set('gnatas',rapi(z+h));if(v)set('gnvol',v.value)}
+function keKrb(id){if(GM().aktif&&GM().aktif())return;if(id==='gnvol'){const v=num('gnvol');if(v>0)tulisKrb('krbv',v)}else{const h=num('gnatas')-num('gndas');if(h>0)tulisKrb('krbhw',rapi(h))}}
+function dariKrb(){if(GM().aktif&&GM().aktif()||terbalik())return;const a=document.activeElement,set=(id,v)=>{const e=$(id);if(e&&e!==a&&e.value!==v)e.value=v},z=num('gndas'),h=num('krbhw'),v=$('krbv');if(isFinite(z)&&h>0)set('gnatas',rapi(z+h));if(v)set('gnvol',v.value)}
 const L5=()=>typeof LAST!=='undefined'?LAST:null;
 // hidrograf banjir rencana tab 5: tiap jam, HSS dan kala ulang yang sedang dipakai
 function rencana(){const L=L5(),k=window.HidroHss?HidroHss.utama():'S',q=L&&L['q'+k];if(!Array.isArray(q)||!q.length)return null;return{q,nama:HidroHss.nama(k),T:L.isPMF?'PMF':f(L.Tk,L.Tk%1?2:0)+' tahun'}}
 // debit masuk {t (detik), q (m³/s)}: hidrograf segitiga bobol + debit sungai awal, atau dijumlahkan dengan banjir rencana (bukaan dimulai saat puncak banjir)
 function debit(){const m=$('gnair').value,p=HidroRuntuh.isian(),B=m==='banjir'?null:HidroRuntuh.bobol(p),H=m==='runtuh'?null:rencana();
- if(m!=='banjir'&&!B)return{kurang:`<span>Isi elevasi dasar, elevasi puncak, dan volume tampungan.</span> <b>${KOSONG}</b>`};if(m!=='runtuh'&&!H)return{kurang:`<span>Hidrograf banjir rencana di tab 5 belum dapat dihitung.</span> <b>${KOSONG}</b>`};
+ if(m!=='banjir'&&!B)return{kurang:p.tidak?'<span>Di kartu Geometri bangunan dipilih tidak runtuh. Pilih banjir rencana tanpa runtuh, atau ubah cara runtuhnya.</span>':`<span>Isi elevasi dasar, elevasi puncak, dan volume tampungan.</span> <b>${KOSONG}</b>`};if(m!=='runtuh'&&!H)return{kurang:`<span>Hidrograf banjir rencana di tab 5 belum dapat dihitung.</span> <b>${KOSONG}</b>`};
  const Q0=B&&m==='runtuh'?p.Q0:0;if(!H)return{t:[0,B.tp*3600,B.tb*3600],q:[Q0,Q0+B.Qp,Q0],B,mulai:0};
  const jp=H.q.indexOf(Math.max(...H.q)),T=new Set(H.q.map((_,i)=>i*3600));if(B)[0,B.tp,B.tb].forEach(v=>T.add((jp+v)*3600));const t=[...T].sort((a,b)=>a-b),iH=s=>{const x=s/3600,i=Math.floor(x);return i>=H.q.length-1?H.q[H.q.length-1]:H.q[i]+(H.q[i+1]-H.q[i])*(x-i)},bo=s=>{const x=s/3600-jp;return !B||x<=0||x>=B.tb?0:x<=B.tp?B.Qp*x/B.tp:B.Qp*(B.tb-x)/(B.tb-B.tp)};return{t,q:t.map(s=>iH(s)+bo(s)),B,H,mulai:B?jp:0}}
 // debit banjir 2 tahun (HSS yang dipakai di tab 5): taksiran debit penuh tebing untuk palung sungai paling dalam; 0 bila belum dapat dihitung
@@ -164,8 +166,8 @@ function keterangan(){const Q=debit(),B=Q.B,m=$('gnair').value;if(terbalik())ret
 // isian muka laut yang tampil mengikuti pilihannya
 function tampilLaut(){const m=$('gnml').value,o=isian(),z=$('gnjmr').closest('.fld').querySelector('.notr'),n=`(${NZ[zona(o.p)]})`;$('gnmlv').closest('.fld').hidden=m!=='isi';for(const i of['gntgl','gnjmr'])$(i).closest('.fld').hidden=m!=='pasut';if(z.textContent!==n)z.textContent=n;const b=$('gnair').value==='banjir'?'banjir mulai':'bendungan runtuh';for(const[i,t]of[['gntgl','Tanggal '],['gnjmr','Jam ']]){const l=$(i).closest('.fld').querySelector('label>span');if(l.dataset.t!==b){l.dataset.t=b;l.textContent=t+b}}lihatPasut(o)}
 function segarkan(){if(!box.isConnected)return;dariKrb();
- if(D&&!R&&!kerja&&tampak())buka=bukaHasil('gnbox',buka,D,n=>n===buka&&!R&&!kerja&&D&&cap(D)===n.c,r=>{if(r){R=HidroGenanganPeta.siap(r);tampil(false)}else nanti()});const k=$('gnket'),h=keterangan();if(k.__h!==h){k.__h=h;k.innerHTML=h}
- const o=outlet(),a=$('gnlat'),b=$('gnlon');a.placeholder=o?g(o[1],4):'mis. -3.55';HidroAlurTerbaru.tampil();b.placeholder=o?g(o[0],4):'mis. 126.84';tampilLaut();
+ if(D&&!R&&!kerja&&tampak())buka=bukaHasil('gnbox',buka,D,n=>n===buka&&!R&&!kerja&&D&&cap(D)===n.c,r=>{if(r){R=HidroGenanganPeta.siap(r);tampil(false)}else nanti()});{const u=$('gnukur'),z=num('gndas'),p=HidroRuntuh.isian(),h=`<span>Dasar</span> <b class="notr">${g(z,2)} m</b>, <span>tinggi air</span> <b class="notr">${g(p.hw,2)} m</b>, <span>volume</span> <b class="notr">${g(p.V/1e6,2)}</b> <span>juta m³. Diisi di</span> <span class="notr sdnj" data-j="9|Geometri bangunan">${noJ(9,'Geometri bangunan','8.1')}</span>.`;if(u.__h!==h){u.__h=h;u.innerHTML=h}}const k=$('gnket'),h=keterangan();if(k.__h!==h){k.__h=h;k.innerHTML=h}
+ const o=asal(),a=$('gnlat'),b=$('gnlon');a.placeholder=o?g(o[1],4):'mis. -3.55';HidroAlurTerbaru.tampil();b.placeholder=o?g(o[0],4):'mis. 126.84';tampilLaut();
  const e=$('gnres'),r=D?hasil(D):'';if(e.__h!==r){e.__h=r;isiUlang(e,r);pasangGrafik()}box.dataset.nilai=D?`${g(D.luas,1)} km²`:'';if(!R)$('gnpt').hidden=true;try{ccApply(7)}catch(_){}}
 // kartu atau tabnya dibuka maupun ditutup. ccApply menulis kelas yang sama berulang kali; itu bukan perubahan dan tidak boleh memicu penyegaran lagi
 const pantauKelas=(X,f)=>X.forEach(x=>new MutationObserver(M=>{if(M.some(m=>m.oldValue!==x.className))f()}).observe(x,{attributes:true,attributeFilter:['class'],attributeOldValue:true}));
@@ -185,10 +187,12 @@ function laporan(){if(!D||sidik(isian().sig)!==D.sig)return null;const d=D,T=['J
   gambar:R?['hm','tb',...(R.L?['lh']:[])].map(q=>({cap:q==='lh'?'Tutupan lahan yang tergenang di hilir bendungan':HidroGenanganPeta.LAPIS[q]==='Waktu tiba'?'Waktu tiba air di hilir bendungan':'Kedalaman maksimum genangan di hilir bendungan',c:HidroGenanganPeta.lembar(R,q,0,dasarGbr,judul(q),sumber())})):[]}}
 // ---------- pemasangan ----------
 HidroAlurTerbaru.pasang(box,{maju,kabar,isian:()=>({p:letak(),km:+$('gnjar').value,k:+$('gnsel').value,f:$('gndem').files[0]}),nilai:()=>HidroAlurTerbaru.nilai(letak(),+$('gnjar').value)});
-box.addEventListener('input',e=>{if(/^gn(das|atas|vol)$/.test(e.target.id))keKrb(e.target.id);nanti()});
-box.addEventListener('change',e=>{if(e.target.id==='gndata')return baca();if(e.target.id==='gnml')tampilLaut();if(/^gn(das|atas|vol)$/.test(e.target.id))keKrb(e.target.id);nanti()});
+// ukuran bendungan diisi di kartu Geometri bangunan (tab 8)
+['input','change'].forEach(n=>document.addEventListener(n,e=>{if(e.target&&/^gn(das|atas|vol)$/.test(e.target.id)){keKrb(e.target.id);nanti()}}));
+box.addEventListener('input',()=>nanti());
+box.addEventListener('change',e=>{if(e.target.id==='gndata')return baca();if(e.target.id==='gnml')tampilLaut();nanti()});
 box.addEventListener('click',e=>{const b=e.target.closest('[data-gn]');if(!b)return;const k=b.dataset.gn;if(k==='hitung')hitung();else if(k==='henti')henti();else if(k==='png'||k==='tif')unduh(k).catch(err=>{if(!err||err.code!=='declined')kabar('Berkas belum tersimpan. Coba lagi.','er')})});
-document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#krbox'))nanti()});document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#krbox'))nanti()});
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#krbox,#gbbox'))nanti()});document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#krbox,#gbbox'))nanti()});
 // isi #p7 ditulis ulang setiap peta berubah; kartu ini dipasang lagi sebagai kartu terakhir tanpa kehilangan isian dan hasil
 new MutationObserver(()=>[...GR,...GP||[]].forEach(q=>q.ulang())).observe(document.documentElement,{attributes:true,attributeFilter:['class','data-theme']});
 const p7=$('p7'),pasang=()=>{if(p7&&box.parentNode!==p7){p7.appendChild(box);nanti()}};if(p7){new MutationObserver(pasang).observe(p7,{childList:true});pasang();pantauKelas([p7,box],nanti)}

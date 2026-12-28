@@ -40,21 +40,22 @@ function inflow(code,key){const L=LAST;if(!L||!L.uhS)return null;let P,T;
  if(!isFinite(P))return null;const D=sdBanjir(L,P,T,[key]),qd=D.qd[key].concat(new Array(48).fill(0));return{q:qbTot(qd,L.QB),qd,P,sd:D.sd}}
 function banjir(code,key){if(code==='QX'){const a=banjir('Q1000',key),b=banjir('P50',key);if(!a)return b;if(!b)return a;const r=a.qp>=b.qp?a:b;return Object.assign({},r,{pil:r===a?'Q1000':'0,5 PMF'})}
  const I=inflow(code,key);if(!I)return null;const o={code,q:I.q,P:I.P,qp:Math.max(...I.q)};if(typeof RV!=='undefined'&&RV.ok){const r=rvRoute(I.q);o.op=Math.max(...r.O);o.em=Math.max(...r.E)}return o}
+const JG=[9,'Geometri bangunan','8.1'];
 function sjKartu(){const L=typeof LAST!=='undefined'?LAST:null,P=sjPar(),ada=!!$('sjlama');try{rvSetup()}catch(_){}
  const sel=(id,opts,v)=>`<select id="${id}">${opts.map(([a,b])=>`<option value="${a}"${a===v?' selected':''}>${b}</option>`).join('')}</select>`,inp=(id,lab,ph,sm)=>`<div class="fld"><label for="${id}">${lab}</label><input id="${id}" type="number" step="any" min="0" placeholder="${ph}">${sm?`<small>${sm}</small>`:''}</div>`;
  const form=`<div class="dg">
  <div class="fld"><label for="sjlama">Bendungan</label>${sel('sjlama',[['baru','Baru (pelimpah didesain dengan PMF, setelah SNI 3432:1994)'],['lama','Lama (direncanakan sebelum SNI 3432:1994)']],'baru')}</div>
- <div class="fld"><label for="sjtipe">Tipe bendungan</label>${sel('sjtipe',[['urukan','Urukan (termasuk komposit dan CFRD)'],['beton','Beton (gaya berat, penopang, busur, campuran)']],'urukan')}</div>
- ${inp('sjh','Tinggi bendungan h <span class="un">(m)</span>','mis. 60','Kecil: h &lt; 15 m; besar: h ≥ 15 m')}
+ ${HidroIkut.fld('sjtipe','Tipe bendungan','Urukan','urukan',JG)}${HidroIkut.fld('sjh','Tinggi bendungan h <span class="un">(m)</span>','belum diisi','',JG,'Kecil: h &lt; 15 m; besar: h ≥ 15 m')}
  <div class="fld"><label for="sjk">Tingkat konsekuensi hilir</label>${sel('sjk',[['besar','Besar (kelas bahaya sangat tinggi atau tinggi)'],['kecil','Kecil (kelas bahaya sedang atau rendah)']],'besar')}</div>
- <div class="fld"><label for="sjpintu">Pelimpah</label>${sel('sjpintu',[['auto','Ikut isian pintu di atas'],['tanpa','Tanpa pintu'],['pintu','Dengan pintu']],'auto')}</div></div><div class="wdkt norc" id="sjwd"></div>
+ <div class="fld"><label for="sjpintu">Pelimpah</label>${sel('sjpintu',[['auto','Ikut isian pintu'],['tanpa','Tanpa pintu'],['pintu','Dengan pintu']],'auto')}</div></div><div class="wdkt norc" id="sjwd"></div>
  <details class="lip" id="sjkom"><summary>Komponen tinggi jagaan (opsional)</summary><div class="dg">
  ${inp('sjHw','Tinggi gelombang angin Hw <span class="un">(m)</span>','0')}${inp('sjHs','Kenaikan muka air karena angin Hs <span class="un">(m)</span>','0')}${inp('sjHr','Rayapan gelombang Hr <span class="un">(m)</span>','0')}${inp('sjHe','Gelombang karena gempa He <span class="un">(m)</span>','0')}${inp('sjhu','Cadangan ketidakpastian hu <span class="un">(m)</span>','0.5','Biasanya 0,5–1 m')}${inp('sjhc','Cadangan konsolidasi hc <span class="un">(m)</span>','0')}</div></details>`;
  const head=`<h2>Banjir desain dan tinggi jagaan</h2><div class="sub kk">Tentukan banjir desain dan periksa tinggi jagaan bendungan.</div>`;
  if(!ada)return `<div class="card" id="sjbox">${head}${form}<div id="sjres"></div></div>`;return null}
 function sjHasil(){const el=$('sjres');if(!el)return;const L=typeof LAST!=='undefined'?LAST:null;if(!L||!L.uhS){el.innerHTML='<div class="nt mt">Hitung hidrograf terlebih dahulu.</div>';return}
  try{rvSetup()}catch(_){}const P=sjPar(),key=(typeof KV!=='undefined'&&KV.rh)||'S',hn=HN[key]==='ITB'?'ITB-'+L.itV:HN[key],code=syarat(P),rv=typeof RV!=='undefined'&&RV.ok,top=rv&&isFinite(RV.top)?RV.top:NaN;
- if(!code){el.innerHTML='<div class="nt mt">Isi tinggi bendungan untuk menentukan banjir desain.</div>';return}
+ if(!code){el.innerHTML='<div class="nt mt">Isi elevasi dasar dan puncak di kartu Geometri bangunan untuk menentukan banjir desain.</div>';return}
+ if(window.HidroGeometri&&HidroGeometri.jenis&&HidroGeometri.rendah(HidroGeometri.jenis())){el.innerHTML='<div class="nt mt">Banjir desain di kartu ini berlaku untuk bendungan, bukan check dam atau sabodam.</div>';return}
  const D=banjir(code,key),Q100=banjir('Q100',key),HX=banjir('QX',key),PM=banjir('PMF',key);
  const gated=P.pintu==='pintu'||(P.pintu!=='tanpa'&&rv&&RV.gb>0&&RV.ga>0),H1=0.75*P.Hw+P.Hs+P.Hr+P.He+P.hu+P.hc,H2=0.75*P.Hw+P.Hs+P.Hr+P.hu+P.hc,H3=gated?1.25:0.75;
  const cek=(ok,t)=>`<span class="${ok?'vok':'vng'}">${t} ${ok?'✓':'!'}</span>`,besar=P.tipe==='urukan'&&P.h>=15;
@@ -66,13 +67,13 @@ function sjHasil(){const el=$('sjres');if(!el)return;const L=typeof LAST!=='unde
  <div class="sc mt"><table><tr><th>Kondisi</th><th>Hujan (mm)</th><th>Inflow puncak (m³/s)</th><th>Outflow puncak (m³/s)</th><th>TMA maks (m)</th><th>Tinggi jagaan tersedia ≥ syarat</th></tr>
  ${rv&&isFinite(top)?`<tr><td style="text-align:left">H1 muka air normal ${g(RV.E0,2)} m</td><td>-</td><td>-</td><td>-</td><td>${g(RV.E0,2)}</td><td>${cek(top-RV.E0>=H1,g(top-RV.E0,2)+' m ≥ '+g(H1,2)+' m')}</td></tr>`:''}
  ${rowF('H2 banjir Q1000 atau 0,5 PMF'+(HX&&HX.pil?' ('+HX.pil+')':''),HX,H2)}${rowF('H3 banjir PMF (pelimpah '+(gated?'berpintu':'tanpa pintu')+')',PM,H3)}${kap}</table></div>
- ${rv?(isFinite(top)?'':'<div class="nt mt">Isi elevasi puncak bendungan di kartu penelusuran untuk menilai tinggi jagaan.</div>'):'<div class="nt mt">Isi lengkung kapasitas dan pelimpah di kartu penelusuran waduk di atas agar outflow, TMA, dan tinggi jagaan dapat dinilai.</div>'}
+ ${rv?(isFinite(top)?'':'<div class="nt mt">Isi elevasi puncak bendungan di kartu Geometri bangunan untuk menilai tinggi jagaan.</div>'):'<div class="nt mt">Isi lengkung kapasitas dan spillway di kartu Geometri bangunan agar outflow, TMA, dan tinggi jagaan dapat dinilai.</div>'}
  ${rinci(`<b>Rumus:</b> H1 = 0,75·Hw + Hs + Hr + He + hu + hc = ${g(H1,2)} m; H2 = 0,75·Hw + Hs + Hr + hu + hc = ${g(H2,2)} m; H3 &gt; ${gated?'1,25':'0,75'} m.`,'<b>Rujukan:</b> SNI 3432:2020; Modul 2 BTB 2022 bab 8, tabel 8.1 dan 8.2 (batas 80 m menurut tabel; teks Modul menulis 75 m).',`<b>Catatan:</b> hidrograf memakai HSS ${hn} dengan pola hujan, ARF, dan aliran dasar yang sama dengan tab 5; 0,5 PMF dan 0,75 PMF dari hujan 0,5 dan 0,75 PMP.`)}`}
 // kurva Creager digambar di lipatan kartu Cek kewajaran (5.6); peringatannya tampil di luar lipatan
 function crRe(){const o=$('crisi');if(!o)return;o.innerHTML=crKartu();const w=o.querySelector('#crbox>.w'),i=$('crinfo');if(i)i.innerHTML=w?`<div class="w mt">${w.innerHTML}</div>`:''}
 function sjMount(){const p9=$('p9');if(!p9)return;if(!$('sjbox')){const h=sjKartu();if(h){const rb=$('rvbox');if(rb)rb.insertAdjacentHTML('afterend',h);else p9.insertAdjacentHTML('beforeend',h)}}sjHasil()}
 let TT=0;const re=()=>{clearTimeout(TT);TT=setTimeout(()=>{try{crRe()}catch(e){console.error(e)}try{sjMount()}catch(e){console.error(e)}},60)};
 document.addEventListener('change',e=>{const t=e.target;if(t&&t.closest&&(t.closest('#p9')||t.closest('#p8')))re()});
-document.addEventListener('input',e=>{const t=e.target;if(t&&t.closest&&t.closest('#sjbox'))re()});
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.closest&&t.closest('#sjbox,#gbbox'))re()});
 const o=$('out');if(o)new MutationObserver(re).observe(o,{childList:true});re();
 window.HidroBendungan.inflow=inflow;window.HidroBendungan.syarat=syarat;window.HidroBendungan.banjir=banjir;window.HidroBendungan.sjPar=sjPar;})();
