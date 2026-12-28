@@ -55,7 +55,7 @@ function buat(G,U,F,T){if(!U.siap)return[];const K=x=>T(x).toUpperCase(),m=v=>F(
   g.tegak(a1[1],a0[1],xK,U.B?`L ${m(L)}`:`${K('Panjang puncak')} ${m(L)}`+bintang('L'),{px:0});
   if(U.B){g.teks((xK+xR)/2,-L,`${K('Panjang puncak')} ${m(U.B.S)}`+bintang('lengkung'),'ukur',{dy:37});g.teks((xK+xR)/2,-L,`R ${m(U.B.R)}  f ${m(U.B.f)}  θ ${F(U.B.sudut,1)}°`,'ukur',{dy:52})}
   if(U.dariKoordinat){const r=Math.PI/180,A=[G.loK,G.laK].map(v=>v*r),B=[G.loR,G.laR].map(v=>v*r),az=Math.atan2(Math.sin(B[0]-A[0])*Math.cos(B[1]),Math.cos(A[1])*Math.sin(B[1])-Math.sin(A[1])*Math.cos(B[1])*Math.cos(B[0]-A[0])),h=Math.PI-az;g.E.push({k:'u',x:xR,y:0,h,l:'teks'})}
-  g.bawah=U.B?6:4.6;g.box=[xK,Math.min(-L,G.arah==='lain'?-L*1.12:-L),xR,0];out.push(g)}
+  g.bawah=U.B?8:4.6;g.box=[xK,Math.min(-L,G.arah==='lain'?-L*1.12:-L),xR,0];out.push(g)}
  // ---------- potongan melintang ----------
  {const g=lembar('melintang','Potongan melintang'),b=U.bt/2,xU=-b-U.mh*H,xD=b+U.ml*H,w=U.lb,xK=xU-Math.max(w*.28,H*.7),xR=xD+Math.max(w*.24,H*.7),fd=H*.16,xa=e=>-b-U.mh*(top-e);
   g.isi([[xK,z],[xR,z],[xR,z-fd],[xK,z-fd]],'tanah',{tepi:0});g.garis([[xK,z],[xR,z]],'tanah');
