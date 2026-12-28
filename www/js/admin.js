@@ -4,6 +4,7 @@
 // menghapus publikasi atau komentar yang tidak pantas (tombol Hapus di Ruang publikasi),
 // dan memblokir akun (blokir/{uid}: akun itu ditolak di semua koleksi; data tidak dihapus).
 // memberi masa pakai + Pekerjaan baru (izin/{uid}: 1 hari sampai 3 bulan, Off = terkunci),
+// dan menyalakan pita pemeliharaan untuk semua pengguna (status/aplikasi, pemeliharaan.js).
 // Isi pekerjaan pribadi dan chat privat tetap tidak bisa dibaca admin.
 import {doc,getDoc,getDocs,setDoc,deleteDoc,serverTimestamp,collection,query,limit,getCountFromServer} from '../lib/firebase/firebase-firestore.js';
 
@@ -46,7 +47,7 @@ function render(st){const el=document.getElementById('admv');if(!el)return;
 
 let ST={};
 async function buka(){if(!aktif)return;ST={};
- sheet(`<h3 class="mhd">${T('Panel admin')}</h3><div id="admv"></div>`);render(ST);
+ sheet(`<h3 class="mhd">${T('Panel admin')}</h3><div id="adpm">${window.HidroPemeliharaan?HidroPemeliharaan.saklar():''}</div><div id="admv"></div>`);render(ST);
  const hit=async n=>{try{return (await getCountFromServer(collection(db(),n))).data().count}catch(_){return '–'}};
  Promise.all([hit('users'),hit('publik'),hit('tim')]).then(([a,b,c])=>{ST={pengguna:a,publik:b,tim:c};render(ST)});
  if(akun===null||akun===false){try{const s=await getDocs(query(collection(db(),'users'),limit(MAKS)));akun=[];s.forEach(d=>{const x=d.data();akun.push({id:d.id,nama:x.nama||'',email:x.email||'',wa:x.wa||'',dibuat:x.dibuat||null,dihapus:x.dihapus||null})});

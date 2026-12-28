@@ -23,8 +23,9 @@ const IC={tim:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><c
  share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>'};
 let tims={},aktif=null,mode='',kunciAt=0,lastAct=Date.now(),tRenew=0,unTim=null,unData=null,unChat=null,versiBaru=null,mulai=false;
 // kirim: pengiriman isi pekerjaan ke tim yang sedang berjalan {pct, gagal, lambat, jalan, t, lagi}; kosong: tim yang isinya belum ada di cloud
+// tertahan: ubahan di perangkat ini yang belum terkirim ke tim (tidak sedang memegang giliran edit)
 // masuk: undangan untuk akun ini {aid: data}; pilih: orang yang dicentang di lembar Kirim ke… {uid: nama}
-let kirim={},kosong=new Set(),masuk={},unAjak=null,unAjakUid='',pilih={},terkirim={},tCari=0;
+let kirim={},kosong=new Set(),tertahan=new Set(),masuk={},unAjak=null,unAjakUid='',pilih={},terkirim={},tCari=0;
 
 // ---------- bantu ----------
 const namaSaya=()=>{const u=me(),pf=C()&&C().profil&&C().profil();return ((pf&&pf.nama)||(u&&(u.displayName||String(u.email||'').split('@')[0]))||'?').slice(0,80)};
@@ -55,21 +56,22 @@ function kunciLain(t){const u=me();if(!t||!t.kunci||!u||t.kunci.uid===u.uid)retu
 // ---------- sinkron daftar pekerjaan bersama (dipanggil dari cloud.js saat sinkron) ----------
 async function sync(){const u=me();if(!u)return {turun:0};
  const snap=await getDocs(query(collection(db(),'tim'),where('anggota','array-contains',u.uid)));
- const baru={};snap.forEach(d=>baru[d.id]=d.data());const lama=tims;tims=baru;simpanIds();
+ const baru={};snap.forEach(d=>baru[d.id]=d.data());const lama=tims;tims=baru;simpanIds();tertahan.clear();
  let turun=0,hilang=[];const lokal={};for(const p of await P().list())lokal[p.id]=p;
  for(const p of Object.values(lokal))if(p.tim&&p.owner===u.uid&&!baru[p.id]){await P().del(p.id);if(!(lama[p.id]&&lama[p.id].pemilik===u.uid))hilang.push(p.name)}
  for(const id of Object.keys(baru)){const l=lokal[id];
   if(l&&!l.tim){l.tim=id;await P().put(l)}
   const d=await getDoc(doc(db(),'tim',id,'data','isi'));if(!d.exists()){kosong.add(id);continue}kosong.delete(id);const r=d.data();
-  if(!l||String(r.updated||'')>String(l.updated||'')){await C().pull(id,r,`tim/${id}/berkas`,{tim:id,hasil:r.hasil||null,maks:r.maks||0});turun++}}
+  if(!l||String(r.updated||'')>String(l.updated||'')){await C().pull(id,r,`tim/${id}/berkas`,{tim:id,hasil:r.hasil||null,maks:r.maks||0});turun++}
+  else if(String(l.updated||'')>String(r.updated||''))tertahan.add(id)}
  if(hilang.length)toast(T('Sesi grup sudah ditutup atau Anda dikeluarkan: {n}',{n:hilang.join(', ')}));
  dengar();bar();return {turun}}
 
 // ---------- unggah isi (dipanggil cloud.js setiap pekerjaan bersama tersimpan) ----------
 async function push(p){const u=me();if(!u)return;
  if(kirim[p.id]&&kirim[p.id].jalan){kirim[p.id].lagi=true;return}
- if(!(aktif===p.id&&pegangLokal())){status(T('Tersimpan di perangkat. Belum terkirim ke tim karena Anda tidak sedang memegang giliran edit.'));return}
- await C().pushKe(p,`tim/${p.id}/data/isi`,`tim/${p.id}/berkas`,{hasil:p.hasil||null,maks:p.maks||0,oleh:{uid:u.uid,nama:namaSaya()}})}
+ if(!(aktif===p.id&&pegangLokal())){tertahan.add(p.id);status(T('Tersimpan di perangkat. Belum terkirim ke tim karena Anda tidak sedang memegang giliran edit.'));return}
+ await C().pushKe(p,`tim/${p.id}/data/isi`,`tim/${p.id}/berkas`,{hasil:p.hasil||null,maks:p.maks||0,oleh:{uid:u.uid,nama:namaSaya()}});tertahan.delete(p.id)}
 const status=t=>{const s=document.getElementById('pjst');if(s)s.textContent=t};
 
 // ---------- jadikan pekerjaan bersama ----------
@@ -391,6 +393,6 @@ function menu(cur){if(!cur||!me())return '';const t=cur.tim&&tims[cur.id];const 
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tbm]');if(!b)return;const cur=P().current();if(!cur)return;const a=b.dataset.tbm;setTimeout(()=>a==='anggota'?anggotaSheet(cur.id):a==='chat'?chat(cur.id):a==='tutupsesi'?tutupSheet(cur.id):a==='arsip'?arsipSheet(cur):ajakSheet(cur.id),220)});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-ui="gabung"]'))gabungSheet()});
 
-window.HidroBersama={sync,push,hapus,tutupSesi,adalahTim,kartu,menu,gabungSheet,anggotaSheet,ajakSheet,kirimSheet,chat,hapusAjakan:hapusAjakanTim,bacaSaja:()=>mode==='baca'&&!!aktif,tim:id=>tims[id],
+window.HidroBersama={sync,push,hapus,tutupSesi,adalahTim,kartu,menu,gabungSheet,anggotaSheet,ajakSheet,kirimSheet,chat,hapusAjakan:hapusAjakanTim,belumTerkirim:()=>[...Object.keys(kirim),...kosong,...tertahan],bacaSaja:()=>mode==='baca'&&!!aktif,tim:id=>tims[id],
  _uji:{ambil,lepas,setujui,gabung,jadikan,kodeBaru,unggahAwal,kirimAjakan,state:()=>({aktif,mode,kunciAt,tims,kirim,masuk,pilih})}};
 if(me())cekBuka();

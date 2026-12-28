@@ -16,6 +16,8 @@ const P=window.HidroProyek;
 const CHUNK=700000,LOKAL_MAKS=25*1024*1024; // berkas > 25 MB hanya di perangkat // karakter base64 per dokumen (batas dokumen Firestore 1 MiB)
 let auth=null,db=null,user=null,busy=false;
 const pend=new Set();let tPush=0,menghapus=false;
+// dikirim: sedang diunggah; sinkronOk: seluruh pekerjaan sudah dibandingkan dengan server sejak akun ini masuk
+let dikirim=[],sinkronOk=false;
 
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const say=t=>{const s=document.getElementById('pjst');if(s)s.textContent=t};
@@ -79,10 +81,10 @@ async function tulisKe(p,docPath,chPath,extra,old,opsi){const id=p.id,maju=opsi&
  const c=P.current();if(c&&c.id===id){c.dasar=kirim;if(gab&&P.terapkan){kabarLain();await P.terapkan(Object.assign({},kirim,uq))}}}
 function kabarLain(){const m=T('Isian diperbarui dari perangkat lain');if(P.kabar)P.kabar(m);say(m)}
 function queuePush(id){if(!user||menghapus)return;pend.add(id);clearTimeout(tPush);if(navigator.onLine===false){setTimeout(()=>say(T('Tersimpan di HP · dikirim ke cloud saat ada internet')),50);return}tPush=setTimeout(flush,2500)}
-async function flush(){if(!user||busy||menghapus||!pend.size)return;busy=true;const ids=[...pend];pend.clear();
+async function flush(){if(!user||busy||menghapus||!pend.size)return;busy=true;const ids=[...pend];pend.clear();dikirim=ids;
  try{for(const id of ids)await push(id);say(tahan.size?TAHAN():T('Tersinkron ke cloud {t}',{t:new Date().toLocaleTimeString(L(),{hour:'2-digit',minute:'2-digit'})}))}
  catch(e){ids.forEach(i=>pend.add(i));say(T('Sinkron cloud gagal (akan dicoba lagi): {e}',{e:e.code||e.message}))}
- finally{busy=false;render()}}
+ finally{busy=false;dikirim=[];render();kabarSinkron()}}
 
 // ---------- unduh ----------
 async function pull(id,data,chPath,extra){chPath=chPath||pref()+'/'+id+'/chunks';
@@ -124,14 +126,22 @@ async function syncAll(){if(!user)return;busy=true;say(T('Menyinkronkan proyek d
   hpPend().forEach(k=>{const [u,id]=k.split('/');if(u===user.uid)gone.add(id)});
   for(const id of gone)delete remote[id];
   // pekerjaan bersama diurus bersama.js (sekaligus menandai salinan lokal yang sudah menjadi pekerjaan bersama)
-  let tim={turun:0};if(window.HidroBersama)try{tim=await HidroBersama.sync()}catch(e){console.warn('sinkron tim',e)}
+  let tim={turun:0},timOk=true;if(window.HidroBersama)try{tim=await HidroBersama.sync()}catch(e){timOk=false;console.warn('sinkron tim',e)}
   const local={};for(const p of await P.list()){if(p.tim)continue;if(gone.has(p.id)&&(!p.owner||p.owner===user.uid)){await P.del(p.id);continue}local[p.id]=p}let up=0,down=tim.turun||0;
   for(const id of Object.keys(remote)){const r=remote[id],l=local[id];if(window.HidroBersama&&HidroBersama.adalahTim(id))continue;if(!l||String(r.updated)>String(l.updated)){await pull(id,r);down++}}
   for(const id of Object.keys(local)){const r=remote[id],l=local[id];if(l.owner&&l.owner!==user.uid)continue;if(!l.owner){l.owner=user.uid;await P.put(l)}if(!r||String(l.updated)>String(r.updated)){if(await push(id)!==false)up++}}
-  say(tahan.size?TAHAN():down||up?[down?T('{n} pekerjaan diperbarui dari cloud',{n:down}):'',up?T('{n} pekerjaan dikirim ke cloud',{n:up}):''].filter(Boolean).join(' · '):T('Semua pekerjaan sudah tersinkron'));P.refreshList();
+  say(tahan.size?TAHAN():down||up?[down?T('{n} pekerjaan diperbarui dari cloud',{n:down}):'',up?T('{n} pekerjaan dikirim ke cloud',{n:up}):''].filter(Boolean).join(' · '):T('Semua pekerjaan sudah tersinkron'));P.refreshList();sinkronOk=timOk&&!snap.metadata.fromCache;
   const cur=P.current();if(cur&&remote[cur.id]&&String(remote[cur.id].updated)>String(cur.updated)&&down)P.open(cur.id)}
- catch(e){say(T('Sinkron cloud gagal: {e}',{e:e.code||e.message}))}
- finally{busy=false;render();pantau()}}
+ catch(e){sinkronOk=false;say(T('Sinkron cloud gagal: {e}',{e:e.code||e.message}))}
+ finally{busy=false;render();pantau();kabarSinkron()}}
+// Untuk pita pemeliharaan: pekerjaan di perangkat ini yang belum (seluruhnya) ada di cloud.
+// null = belum diketahui (belum masuk, luring sejak dibuka, atau sinkron gagal); besar = berkas > 25 MB yang memang tidak diunggah.
+const kabarSinkron=()=>document.dispatchEvent(new Event('hidro-sinkron'));
+async function belumMasuk(){const u=user;if(!u||!sinkronOk)return null;
+ const id=new Set([...pend,...tahan,...dikirim,...(window.HidroBersama?HidroBersama.belumTerkirim():[])]);let n=0,besar=0;
+ for(const p of await P.list()){if(p.owner&&p.owner!==u.uid)continue;if(id.has(p.id))n++;
+  for(const k of (p.order||[])){const r=await P.fileGet(p.id+'|'+k);if(r)besar+=r.files.filter(f=>(f.blob.size||0)>LOKAL_MAKS).length}}
+ return user===u&&sinkronOk?{n,besar}:null}
 // Hapus permanen: dokumen proyek + potongan berkas dihapus, lalu dicatat di users/{uid}/dihapus/{id}
 // supaya perangkat lain yang masih menyimpan salinan ikut menghapusnya dan tidak mengunggahnya lagi.
 const PEND='hidro-dihapus-tunda',hpPend=()=>{try{return JSON.parse(localStorage.getItem(PEND)||'[]')}catch(_){return[]}},hpSet=a=>localStorage.setItem(PEND,JSON.stringify([...new Set(a)]));
@@ -383,7 +393,7 @@ if(CFG&&P){try{const app=initializeApp(CFG);
  onAuthStateChanged(auth,u=>{
   // "Ingat saya" mati: sesi hanya boleh hidup selama aplikasi terbuka. Sisa sesi tersimpan permanen (mis. dari login lama) dibuang.
   if(u&&!fresh&&localStorage.getItem('hidro-ingat')==='0'&&!bioOn(u)&&!Object.keys(sessionStorage).some(k=>k.startsWith('firebase:authUser:'))){signOut(auth);return}
-  const was=user&&user.uid;user=u;prof=null;if(u)profLoad();render();document.dispatchEvent(new Event('hidro-akun'));if(u){if(fresh){fresh=false;toHome=true;opened();offerBio(u)}else if(unlocked||!cold&&sessionStorage.getItem(SESI))opened();else{toHome=cold;lockShow(u)}if(u.uid!==was)syncAll()}else{if(was)gMode='in';gateShow()}})}
+  const was=user&&user.uid;user=u;prof=null;if((u&&u.uid)!==was)sinkronOk=false;if(u)profLoad();render();document.dispatchEvent(new Event('hidro-akun'));if(u){if(fresh){fresh=false;toHome=true;opened();offerBio(u)}else if(unlocked||!cold&&sessionStorage.getItem(SESI))opened();else{toHome=cold;lockShow(u)}if(u.uid!==was)syncAll()}else{if(was)gMode='in';gateShow()}})}
  catch(e){console.error(e);gateHide();say(T('Firebase gagal dimulai: {e}',{e:e.message}))}}
 else gateHide();
 render();
@@ -456,5 +466,5 @@ async function hapusAkun(sandi,m){m=m||(()=>{});const u=user;if(!u)throw new Err
  m(T('Menghapus akun…'));
  await bersihLokal(uid);bersihJejak(uid);pend.clear();
  await deleteUser(u);await gLepas();location.reload()}catch(e){menghapus=false;throw e}}
-window.HidroCloud={profilWajib,profilLengkap,google:{saja:()=>gSaja(user)},keluar,hapusAkun,sandi:{on:()=>sandiOn(user),set:v=>{sandiSet(user,v);return sandiOn(user)}},kunci:{get:kunciGet,set:kunciSet,opsi:KUNCI_OPSI,web:!isNative,lebar:webLebar},syncAll,flush,user:()=>user,db:()=>db,pushKe,pull,hapusSalinanPribadi,antre:queuePush,remove:removeRemote,bio:{ada:!!BIO,on:()=>bioOn(user),set:async v=>{if(!user)return false;if(!v){localStorage.removeItem('hidro-bio');return false}
+window.HidroCloud={belumMasuk,profilWajib,profilLengkap,google:{saja:()=>gSaja(user)},keluar,hapusAkun,sandi:{on:()=>sandiOn(user),set:v=>{sandiSet(user,v);return sandiOn(user)}},kunci:{get:kunciGet,set:kunciSet,opsi:KUNCI_OPSI,web:!isNative,lebar:webLebar},syncAll,flush,user:()=>user,db:()=>db,pushKe,pull,hapusSalinanPribadi,antre:queuePush,remove:removeRemote,bio:{ada:!!BIO,on:()=>bioOn(user),set:async v=>{if(!user)return false;if(!v){localStorage.removeItem('hidro-bio');return false}
   if(!(await bioAvail()))throw new Error(T('Sidik jari belum didaftarkan di pengaturan HP.'));await bioAuth();localStorage.setItem('hidro-bio',user.uid);localStorage.removeItem('hidro-bio-tolak');try{await setPersistence(auth,browserLocalPersistence)}catch(_){}unlocked=true;return true}},normWa,profil:()=>prof||(user?profLocal(user)||{nama:user.displayName||'',foto:''}:null),simpanProfil:v=>profSave(v),namaBebas:()=>namaBebas(prof),NAMA_MAKS,ppSync:()=>user&&prof?ppSimpan(prof,user):null};
