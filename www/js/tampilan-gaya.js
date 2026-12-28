@@ -14,11 +14,17 @@ function kartu(){const q=$('qbar'),h=$('hssp');if(!q||!h)return;let s=q.querySel
  const k=timbul()?document.querySelector('#hgbox .kmx'):null,m=k&&k.querySelector('b').textContent.trim().match(/^(.*\d)\s*(\D+)$/);
  if(!m){if(s){s.remove();b.remove();q.classList.remove('gyada')}return}
  if(!s){s=document.createElement('div');s.className='gyseg notr';s.setAttribute('role','group');b=document.createElement('div');b.className='gyqp notr';q.prepend(s,b);q.classList.add('gyada')}
- const seg=[...h.options].map(o=>`<button type="button" data-gyhss="${o.value}" aria-pressed="${o.value===h.value}">${o.textContent.replace('HSS ','')}</button>`).join('');
- if(s.__h!==seg){const f=s.contains(document.activeElement);s.__h=seg;s.innerHTML=seg;s.setAttribute('aria-label',T('Hidrograf satuan (HSS)'));if(f)s.querySelector('[aria-pressed="true"]').focus({preventScroll:true})}
+ const seg=[...h.options].map(o=>`<button type="button" data-gyhss="${o.value}" aria-pressed="false">${o.textContent.replace('HSS ','')}</button>`).join('');
+ if(s.__h!==seg){const f=s.contains(document.activeElement);s.__h=seg;s.innerHTML='<i class="gypil"></i>'+seg;s.setAttribute('aria-label',T('Hidrograf satuan (HSS)'));pantau.disconnect();pantau.observe(s);if(f)setTimeout(()=>s.querySelector('[aria-pressed="true"]').focus({preventScroll:true}))}
+ if(!tunggu)pilih(s,h.value);
  const jam=(k.querySelector('span>i:last-child')||{}).textContent||'',ket=[...document.querySelectorAll('#sub>span')].slice(0,2).map(e=>e.textContent).concat(jam.replace(/^[\s,，、]+/,''));
  const isi=`<div><small>${T('Debit puncak')}</small><b${m[1].length>6?' class="pj"':''}>${m[1]}</b><em>${m[2]}</em></div><div class="gyket">${ket.filter(Boolean).map(x=>`<span>${x}</span>`).join('')}</div>`;
  if(b.__h!==isi){b.__h=isi;b.innerHTML=isi}}
+// pil menonjol menempel pada pilihan yang aktif; pantau = lebar bilah berubah (tab dibuka, layar diputar, bahasa)
+const pil=s=>{const a=s.querySelector('[aria-pressed="true"]'),i=s.querySelector('.gypil');if(!a||!i||!a.offsetWidth)return;i.style.width=a.offsetWidth+'px';i.style.transform=`translateX(${a.offsetLeft}px)`};
+const pilih=(s,v)=>{let ubah=0;s.querySelectorAll('[data-gyhss]').forEach(b=>{const p=String(b.dataset.gyhss===v);if(b.getAttribute('aria-pressed')!==p){b.setAttribute('aria-pressed',p);ubah=1}});if(ubah)pil(s)};
+const pantau=new ResizeObserver(e=>{const s=e[0].target;s.classList.remove('gyjalan');pil(s)});
+let tunggu=0; // hitungan ditunda sampai pil selesai meluncur, karena hitungan menahan gambar
 let tm=0;const nanti=()=>{clearTimeout(tm);tm=setTimeout(kartu,80)};
 
 function pakai(g){const on=g==='timbul';localStorage.setItem(KEY,on?'timbul':'original');H.classList.toggle('timbul',on);bilahSistem();kartu()}
@@ -33,7 +39,8 @@ function buka(){const t=tombol();if(!t)return;const r=t.getBoundingClientRect(),
 document.addEventListener('click',e=>{const c=q=>e.target.closest&&e.target.closest(q);let b;
  if(c('[data-ui="gaya"]'))return menu?tutup():buka();
  if((b=c('[data-gaya]'))){pakai(b.dataset.gaya);return tutup(true)}
- if((b=c('[data-gyhss]'))){const h=$('hssp');if(h&&h.value!==b.dataset.gyhss){h.value=b.dataset.gyhss;h.dispatchEvent(new Event('input',{bubbles:true}));h.dispatchEvent(new Event('change',{bubbles:true}))}return}
+ if((b=c('[data-gyhss]'))){const s=b.parentElement,v=b.dataset.gyhss;s.classList.add('gyjalan');pilih(s,v);clearTimeout(tunggu);
+  tunggu=setTimeout(()=>{tunggu=0;const h=$('hssp');if(h&&h.value!==v){h.value=v;h.dispatchEvent(new Event('input',{bubbles:true}));h.dispatchEvent(new Event('change',{bubbles:true}))}},matchMedia('(prefers-reduced-motion:reduce)').matches?0:260);return}
  if(menu&&!c('.gymenu'))tutup()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu)tutup(true)});
 document.addEventListener('hidro-beranda-digambar',()=>tutup());

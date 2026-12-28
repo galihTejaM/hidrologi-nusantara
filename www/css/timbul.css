@@ -95,9 +95,14 @@ html.timbul main section table th{background:var(--tb-cekung);color:var(--mu)}
 html.timbul #qbar{display:block;position:static;padding:16px;margin:16px 0}
 html.timbul #qbar .fld{max-width:none}
 html.timbul #qbar.gyada #hssp,html.timbul #qbar.gyada label[for="hssp"]{display:none}
-.gyseg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px;border-radius:999px;background:var(--tb-cekung);box-shadow:var(--tb-dalam)}
-.gyseg button{border:0;background:none;color:var(--mu);font:inherit;font-size:14px;font-weight:500;min-height:44px;border-radius:999px;padding:0 2px;cursor:pointer}
-.gyseg button[aria-pressed="true"]{background:var(--tb-pilih);color:var(--tx);font-weight:700;box-shadow:var(--tb-naik2)}
+.gyseg{position:relative;display:grid;grid-template-columns:repeat(4,auto);padding:4px;border-radius:999px;background:var(--tb-cekung);box-shadow:var(--tb-dalam)}
+.gyseg button{position:relative;z-index:1;border:0;background:none;color:var(--mu);font:inherit;font-size:14px;font-weight:500;min-height:44px;border-radius:999px;padding:0 2px;cursor:pointer}
+.gyseg button[aria-pressed="true"]{color:var(--tx);font-weight:700}
+/* pil yang menonjol: letak dan lebarnya diisi tampilan-gaya.js, meluncur hanya sesudah diketuk (.gyjalan) */
+.gypil{position:absolute;left:0;top:4px;bottom:4px;border-radius:999px;background:var(--tb-pilih);box-shadow:var(--tb-naik2)}
+.gyseg.gyjalan .gypil{transition:transform .25s cubic-bezier(.3,.9,.3,1),width .25s cubic-bezier(.3,.9,.3,1)}
+.gyseg.gyjalan button{transition:color .25s}
+@media (prefers-reduced-motion:reduce){.gyseg.gyjalan .gypil{transition:none}}
 .gyqp{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin:18px 4px 16px}
 .gyqp small{display:block;font-size:14px;color:var(--mu);margin-bottom:8px}
 .gyqp b{font-size:56px;line-height:.95;font-weight:300;letter-spacing:-2.5px;font-variant-numeric:tabular-nums}
@@ -142,7 +147,7 @@ html.timbul :is(.pbh,.nph,.rph,.rah){background:#1d4ed8!important}
  .gyseg{max-width:480px;grid-column:1}.gyqp{grid-column:1;margin:20px 0 4px}.gyqp b{font-size:68px}
 }
 /* Kontras tinggi: batas kembali digaris supaya tidak hanya bergantung pada bayangan */
-html.timbul.kontras :is(main section .card,.hcard,.hai,#qbar,#nv,#bnav,main .btn,main .chb,main .k>div,main .hubr,main .kgc,main .tcbtn,main select,main textarea,main input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),.hnum>span,.gyseg){border:1.5px solid var(--tx)!important}
+html.timbul.kontras :is(main section .card,.hcard,.hai,#qbar,#nv,#bnav,main .btn,main .chb,main .k>div,main .hubr,main .kgc,main .tcbtn,main select,main textarea,main input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),.hnum>span,.gyseg,.gypil){border:1.5px solid var(--tx)!important}
 html.timbul.kontras main section .lip .card.card{border:0!important}
 
 /* ===== Tombol dan menu pilihan tampilan (berlaku di kedua tampilan) ===== */
