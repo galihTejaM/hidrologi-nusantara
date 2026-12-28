@@ -55,14 +55,14 @@ function rvParse(){const t=($('#rvtab')||{}).value||'',L=t.split(/\r?\n/).filter
  const o=E.map((e,i)=>[e,S[i]]).sort((a,b)=>a[0]-b[0]);return{E:o.map(x=>x[0]),S:o.map(x=>x[1])}}
 function rvSetup(){const T=rvParse(),g=id=>kvNum(($('#'+id)||{}).value);RV.E=T.E;RV.S=T.S;RV.crest=g('rvc');RV.B=g('rvb');RV.C=g('rvcd');RV.Qo=g('rvqo')||0;RV.E0=g('rve0');RV.gz=g('rvgz');RV.gb=g('rvgb');RV.ga=g('rvga');RV.gn=g('rvgn')||1;RV.gc=g('rvgc')||0.6;RV.top=g('rvtop');RV.jm=isFinite(g('rvjm'))?g('rvjm'):1;
  // pilihan "Tidak ada" di kartu Geometri bangunan: tanpa spillway B = 0 dan air ditahan sampai puncak; tanpa pintu debit pintu 0
- const G=window.HidroGeometri,tp=!!(G&&G.tanpaPelimpah&&G.tanpaPelimpah());if(tp){RV.B=0;RV.crest=isFinite(RV.top)?RV.top:T.E[T.E.length-1]}if(G&&G.tanpaPintu&&G.tanpaPintu())RV.gz=RV.gb=RV.ga=NaN;RV.gT=G&&G.engselPintu?G.engselPintu():NaN;RV.tp=tp;
+ const G=window.HidroGeometri,tp=!!(G&&G.tanpaPelimpah&&G.tanpaPelimpah());if(tp){RV.B=0;RV.crest=isFinite(RV.top)?RV.top:T.E[T.E.length-1]}if(G&&G.tanpaPintu&&G.tanpaPintu())RV.gz=RV.gb=RV.ga=NaN;{const r=G&&G.pintuRadial?G.pintuRadial():null;RV.gT=r?r.T:NaN;RV.gr=r?r.r:NaN}RV.tp=tp;
  RV.ok=T.E.length>=2&&isFinite(RV.crest)&&(RV.B>0||tp)&&RV.C>0&&T.S.every((v,i)=>!i||v>=T.S[i-1]);if(!RV.ok)return;if(!isFinite(RV.E0))RV.E0=RV.crest;
  rvGrid()}
 function rvGrid(){const T={E:RV.E};const n=T.E.length,e0=T.E[0],e1=T.E[n-1]+Math.max(15,(T.E[n-1]-T.E[0])),K=4000;RV.g=[...Array(K+1)].map((_,i)=>e0+(e1-e0)*i/K);RV.gS=RV.g.map(e=>rvS(e)*1e6);RV.gO=RV.g.map(e=>rvO(e))}
 function rvS(e){const E=RV.E,S=RV.S,n=E.length;let i=1;while(i<n-1&&e>E[i])i++;const a=i-1;return S[a]+(S[i]-S[a])*(e-E[a])/(E[i]-E[a])}
 // Pintu/lubang (opsional): Q = n·Cd·b·a·√(2g(h − a/2)) saat muka air di atas tepi atas bukaan (h diukur dari ambang bawah);
 // di bawah tepi atas dianggap aliran ambang Q = Q_atas·(h/a)^1,5 agar menyambung (aliran bebas, tanpa pengaruh hilir).
-function rvGate(e){const z=RV.gz,b=RV.gb,a=RV.ga;if(!(isFinite(z)&&b>0&&a>0)||e<=z)return 0;const h=e-z;if(RV.gT>0)return HidroGeometri.debitRadial({n:RV.gn,C:RV.gc,W:b,T:RV.gT,B:a,Cw:RV.C},h);const qa=RV.gn*RV.gc*b*a*Math.sqrt(2*9.81*a/2);return h<a?qa*Math.pow(h/a,1.5):RV.gn*RV.gc*b*a*Math.sqrt(2*9.81*(h-a/2))}
+function rvGate(e){const z=RV.gz,b=RV.gb,a=RV.ga;if(!(isFinite(z)&&b>0&&a>0)||e<=z)return 0;const h=e-z;if(RV.gT>0)return HidroGeometri.debitRadial({n:RV.gn,b,w:a,T:RV.gT,r:RV.gr},h);const qa=RV.gn*RV.gc*b*a*Math.sqrt(2*9.81*a/2);return h<a?qa*Math.pow(h/a,1.5):RV.gn*RV.gc*b*a*Math.sqrt(2*9.81*(h-a/2))}
 function rvO(e){return(e>RV.crest?RV.C*RV.B*Math.pow(e-RV.crest,1.5):0)+rvGate(e)+(RV.Qo||0)}
 function rvRoute(I,o){const dt=3600,E0=o&&isFinite(o.E0)?o.E0:RV.E0,G=RV.g,N=RV.gS.map((s,i)=>2*s/dt+RV.gO[i]),inv=v=>{let lo=0,hi=G.length-1;if(v<=N[0])return G[0];if(v>=N[hi])return G[hi];while(hi-lo>1){const m=(lo+hi)>>1;if(N[m]<v)lo=m;else hi=m}return G[lo]+(G[hi]-G[lo])*(v-N[lo])/(N[hi]-N[lo])};
  let e=E0,S=rvS(e)*1e6,O=rvO(e);const Eo=[e],Oo=[O];for(let k=1;k<I.length;k++){const v=I[k-1]+I[k]+2*S/dt-O;e=inv(v);S=rvS(e)*1e6;O=rvO(e);Eo.push(e);Oo.push(O)}return{E:Eo,O:Oo}}

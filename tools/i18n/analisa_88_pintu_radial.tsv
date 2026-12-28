@@ -1,8 +1,11 @@
 // Debit pintu radial (kartu 8.1)
 Rumus debit pintu	Gate discharge formula	闸门流量公式	ゲート流量の式
 Rumus pintu radial	Radial gate formula	弧形闸门公式	ラジアルゲートの式
-Rumus lubang (cara lama)	Orifice formula (previous method)	孔流公式（旧方法）	オリフィス式（従来の方法）
-Tanpa elevasi engsel, tingginya dianggap # × bukaan di atas ambang.	Without a trunnion elevation, its height is taken as # × the opening above the sill.	未填写支铰高程时，其高度按底槛以上 # × 开启高度计算。	トラニオン標高がない場合、高さは敷高から開度の # 倍とみなします。
-Angka pekerjaan ini masih memakai rumus lubang. Ketuk Rumus pintu radial untuk menggantinya.	This project still uses the orifice formula. Tap Radial gate formula to change it.	此项目仍使用孔流公式。点按“弧形闸门公式”即可更换。	このプロジェクトはまだオリフィス式を使っています。変更するには「ラジアルゲートの式」をタップします。
+Rumus sluice gate (pintu sorong)	Sluice gate formula	平板闸门公式	スライドゲートの式
+Angka pekerjaan ini masih memakai rumus sluice gate (pintu sorong). Ketuk Rumus pintu radial untuk menggantinya.	This project still uses the sluice gate formula. Tap Radial gate formula to change it.	此项目仍使用平板闸门公式。点按“弧形闸门公式”即可更换。	このプロジェクトはまだスライドゲートの式を使っています。変更するには「ラジアルゲートの式」をタップします。
 Isi elevasi engsel pintu	Enter the gate trunnion elevation	请填写闸门支铰高程	ゲートのトラニオン標高を入力
 Engsel harus lebih tinggi dari ambang pintu	The trunnion must be higher than the gate sill	支铰必须高于闸门底槛	トラニオンはゲート敷高より高くする必要があります
+Sebelum elevasi engsel dan jari-jari daun diisi, debit dihitung dengan rumus sluice gate (pintu sorong).	Until the trunnion elevation and gate radius are entered, discharge uses the sluice gate formula.	填写支铰高程和面板半径之前，流量按平板闸门公式计算。	トラニオン標高と扉体半径を入力するまで、流量はスライドゲートの式で計算します。
+Jari-jari daun pintu (m)	Gate radius (m)	面板半径 (m)	扉体半径 (m)
+Isi jari-jari daun pintu	Enter the gate radius	请填写面板半径	扉体半径を入力
+Jari-jari daun harus lebih panjang dari tinggi engsel di atas ambang	The gate radius must be longer than the trunnion height above the sill	面板半径必须大于支铰在底槛以上的高度	扉体半径は敷高からのトラニオン高さより長くする必要があります

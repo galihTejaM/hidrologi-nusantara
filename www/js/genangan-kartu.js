@@ -64,7 +64,7 @@ function rekahanDesain(p,B){const G=GM().baca?GM().baca():{},U=G.jenis?GM().ukur
 function lewatWaduk(m,p,B,H){const mati=m==='limpas'&&$('gnmati').checked,w=dataWaduk(mati);if(w.kurang)return w;const G=w.G,akhir=+$('gnlama').value*3600,meter=v=>`<b class="notr">${g(v,2)} m</b>`;let R=null,h0=w.h0,e=NaN;
  if(B){const s=rekahanDesain(p,B);e=s.e;R={...s.R,picu:e};
   if(!(e>R.zb&&w.puncak>R.zb)||R.lubang<=R.zb)return{kurang:`<span>Periksa elevasi rekahan di</span> ${K81()}.`};if(m==='runtuh')h0=e}
- const k=JSON.stringify([m,mati,w.E,w.S,h0,w.puncak,w.panjang,[RV.crest,RV.B,RV.C,RV.Qo,RV.gz,RV.gb,RV.ga,RV.gn,RV.gc,RV.gT],R,H&&[H.t,H.q],akhir,p.Q0]);
+ const k=JSON.stringify([m,mati,w.E,w.S,h0,w.puncak,w.panjang,[RV.crest,RV.B,RV.C,RV.Qo,RV.gz,RV.gb,RV.ga,RV.gn,RV.gc,RV.gT,RV.gr],R,H&&[H.t,H.q],akhir,p.Q0]);
  if(DB.k!==k)DB={k,r:HidroGenanganDebit.waduk({...w,h0,masuk:H&&{t:H.t||H.q.map((_,i)=>i*3600),q:H.q},q0:p.Q0,akhir,R,saatTertinggi:!!B&&m==='gabung'&&!p.limpas})};
  const r=DB.r,W=r.W;if(B&&W.mulai===null)return{kurang:`<span>Muka air waduk tertinggi</span> ${meter(W.hm)}, <span>belum mencapai muka air saat runtuh</span> ${meter(e)}. <span>Pakai banjir yang lebih besar, atau ubah muka air saat runtuh di</span> ${K81()}.`};
  if(m==='limpas'&&W.hm<=w.puncak)return{kurang:`<span>Muka air waduk tertinggi</span> ${meter(W.hm)}, <span>masih di bawah puncak bendungan</span> ${meter(w.puncak)}, <span>jadi air tidak melimpas.</span>${mati?'':' <span>Pakai banjir yang lebih besar, atau tandai spillway dan pintu tidak berfungsi.</span>'}`};
