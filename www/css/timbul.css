@@ -35,6 +35,13 @@ html.timbul main section h2 .stn{background:none!important;border:0!important;co
 html.timbul main section .cc.min>h2 .cch.ccv:not(.cchw){color:var(--mu);font-weight:500}
 html.timbul .fwr{background:var(--sf)!important;border-width:0 0 0 4px!important;border-color:#d97706!important;border-radius:14px;box-shadow:var(--tb-naik2)}
 
+/* --- pekerjaan kosong --- */
+html.timbul main .kgc{margin-top:12px!important;background:var(--sf)!important;border:0!important;border-radius:22px!important;box-shadow:var(--tb-naik)!important}
+html.timbul main .kgc h2{display:block!important;text-align:center!important}
+html.timbul main .kgc .kgi{background:var(--sf)!important;color:var(--c1)!important;box-shadow:var(--tb-naik2)}
+html.timbul main .kgc .gbtn{background:var(--c1)!important;color:var(--tb-atas)!important;border-radius:999px;box-shadow:var(--tb-naik2)}
+html.timbul main .kdn{background:var(--sf)!important;color:var(--warn)!important;border:0!important;border-left:4px solid #d97706!important;box-shadow:var(--tb-naik2)}
+
 /* --- beranda --- */
 html.timbul #home .hlist{border-radius:0;margin-top:-30px;gap:16px;min-height:0}
 html.timbul .hcard{padding:16px!important}
@@ -74,7 +81,7 @@ html.timbul :is(#sheet .mgl,#sheet .mi .shi,#sheet .shi){border:0!important}
 html.timbul .hhead .hicon.hav .avi{background:var(--c1);color:var(--tb-atas)}
 /* tulisan hijau: status (dipakai) dan tombol yang memakai atau menerapkan nilai ke hitungan */
 html.timbul main :is(.dpk,.appl,.btn.applied){color:var(--tb-pakai)!important;font-weight:700}
-html.timbul main .btn:not(.pri):is([data-flow="apply"],[data-ct],[data-cn],[data-giuh],[data-sl],[data-bcmeth],[data-qmek],[data-tduse],[data-waduk],[data-dl="pakai"],[data-dl="sungai"],[data-mruse],#rst,#rg2,#cnause,#cnsend,#impsend,#tpuse,#kvuse,#bclight,#rivsend,#rivsend2){color:var(--tb-pakai)!important;font-weight:700}
+html.timbul main .btn:not(.pri):is([data-flow="apply"],[data-ct],[data-cn],[data-giuh],[data-sl],[data-bcmeth],[data-qmek],[data-tduse],[data-waduk],[data-dl="pakai"],[data-dl="sungai"],[data-mruse],[data-kg],#rst,#rg2,#cnause,#cnsend,#impsend,#tpuse,#kvuse,#bclight,#rivsend,#rivsend2){color:var(--tb-pakai)!important;font-weight:700}
 
 /* --- kotak angka: cekung, yang dipakai timbul --- */
 html.timbul main .k>div{background:var(--tb-cekung)!important;border:0!important;border-radius:16px!important;box-shadow:var(--tb-dalam)!important}
@@ -127,7 +134,7 @@ html.timbul :is(.pbh,.nph,.rph,.rah){background:#1d4ed8!important}
  .gyseg{max-width:480px;grid-column:1}.gyqp{grid-column:1;margin:20px 0 4px}.gyqp b{font-size:68px}
 }
 /* Kontras tinggi: batas kembali digaris supaya tidak hanya bergantung pada bayangan */
-html.timbul.kontras :is(main section .card,.hcard,.hai,#qbar,#nv,#bnav,main .btn,main .chb,main .k>div,main .hubr,main .tcbtn,main select,main textarea,main input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),.hnum>span,.gyseg){border:1.5px solid var(--tx)!important}
+html.timbul.kontras :is(main section .card,.hcard,.hai,#qbar,#nv,#bnav,main .btn,main .chb,main .k>div,main .hubr,main .kgc,main .tcbtn,main select,main textarea,main input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),.hnum>span,.gyseg){border:1.5px solid var(--tx)!important}
 html.timbul.kontras main section .lip .card.card{border:0!important}
 
 /* ===== Tombol dan menu pilihan tampilan (berlaku di kedua tampilan) ===== */
