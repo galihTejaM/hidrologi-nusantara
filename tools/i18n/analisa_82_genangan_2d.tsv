@@ -146,3 +146,37 @@ Sungai di hilir tidak terbaca dari elevasi, jadi dihitung tanpa palung dan waktu
 Palung sungai selebar ±# m dan sedalam # m menurut isian Anda.	The river channel is ±# m wide and # m deep, from your input.	河槽宽约 ±# m，深 # m（按您的输入）。	河道は幅 ±# m、深さ # m（入力値）です。
 Palung sungai selebar ±# m dan sedalam ±# m, yaitu sampai muka air sungai di data elevasi.	The river channel is ±# m wide and ±# m deep, down to the river water level in the elevation data.	河槽宽约 ±# m，深约 ±# m，即到高程数据中的河流水面。	河道は幅 ±# m、深さ ±# m で、標高データの川の水面までです。
 Waktu tiba tercepat memakai palung ±# m yang tepat mengalirkan debit # tahun (# m³/s).	The earliest arrival uses a ±# m channel that just carries the #-year discharge (# m³/s).	最早到达时间采用深约 ±# m、恰好通过 # 年一遇流量（# m³/s）的河槽。	最も早い到達時刻は、深さ ±# m で # 年確率流量（# m³/s）をちょうど流す河道によります。
+// muara dan muka laut
+Muka laut di muara	Sea level at the river mouth	河口海平面	河口の海面水位
+Tetap 0 m	Fixed at 0 m	固定为 0 m	0 m で一定
+Isi sendiri	Enter my own	自行输入	自分で入力
+Perkiraan pasang surut	Tide estimate	潮汐估算	潮汐の推定
+Tinggi muka laut (m)	Sea level (m)	海平面高度 (m)	海面水位 (m)
+Terhadap nol elevasi.	Relative to zero elevation.	相对于零高程。	標高ゼロを基準とします。
+Tanggal bendungan runtuh	Date of dam failure	溃坝日期	決壊の日付
+Jam bendungan runtuh	Time of dam failure	溃坝时间	決壊の時刻
+Isi tinggi muka laut.	Enter the sea level.	请输入海平面高度。	海面水位を入力してください。
+Tinggi muka laut harus di antara -# dan # m.	The sea level must be between -# and # m.	海平面高度须在 -# 至 # m 之间。	海面水位は -# ～ # m の範囲で入力してください。
+Isi tanggal dan jam bendungan runtuh.	Enter the date and time of the dam failure.	请输入溃坝的日期和时间。	決壊の日付と時刻を入力してください。
+Muka laut di muara (m)	Sea level at the river mouth (m)	河口海平面 (m)	河口の海面水位 (m)
+Tertinggi	Highest	最高	最高
+terendah	lowest	最低	最低
+Perkiraan dari model NOAA; angin, badai, dan gelombang tidak termasuk. # = muka laut rata-rata.	Estimate from a NOAA model; wind, storms and waves are not included. # = mean sea level.	根据 NOAA 模型估算；不含风、风暴和波浪。# = 平均海平面。	NOAA のモデルによる推定で、風、嵐、波は含みません。# = 平均海面。
+Tidak ada alat ukur dalam # km untuk memeriksa perkiraan ini.	There is no tide gauge within # km to check this estimate.	# km 内没有验潮站可检验此估算。	# km 以内にこの推定を確かめる検潮所がありません。
+Di laut dangkal perkiraan ini kurang teliti. Bila ada data pasang surut setempat, pilih Isi sendiri.	This estimate is less accurate in shallow seas. If you have local tide data, choose Enter my own.	在浅海区此估算精度较低。如有当地潮汐数据，请选择“自行输入”。	浅い海ではこの推定の精度が下がります。現地の潮汐データがあれば「自分で入力」を選んでください。
+Grafik ini di pantai terdekat dari bendungan. Saat dihitung dipakai pantai di dekat muaranya.	This chart is for the coast nearest the dam. The calculation uses the coast near the river mouth.	此图为距大坝最近的海岸。计算时采用河口附近的海岸。	このグラフはダムに最も近い海岸のものです。計算では河口付近の海岸を使います。
+Data pasang surut tidak ada di dekat muara ini. Pilih Isi sendiri untuk muka lautnya.	There is no tide data near this river mouth. Choose Enter my own for the sea level.	此河口附近没有潮汐数据。请为海平面选择“自行输入”。	この河口の近くには潮汐データがありません。海面水位は「自分で入力」を選んでください。
+Sungainya tidak sampai laut di daerah hitungan, jadi muka laut tidak dipakai. Pilih jarak sungai yang lebih panjang bila muaranya lebih jauh.	The river does not reach the sea within the calculation area, so the sea level is not used. Choose a longer river distance if the mouth is farther away.	河流在计算范围内未到达海洋，因此未使用海平面。若河口更远，请选择更长的河道距离。	河川が計算範囲内で海に達しないため、海面水位は使っていません。河口がさらに遠い場合は、より長い河川距離を選んでください。
+Muka laut di muara berubah tiap # menit menurut perkiraan pasang surut di titik pantai # km dari muara; daerah yang basah hanya karena pasang tidak dihitung tergenang.	The sea level at the mouth changes every # minutes according to the tide estimate at a coastal point # km from the mouth; areas wet only because of the tide are not counted as flooded.	河口海平面每 # 分钟按距河口 # km 的海岸点潮汐估算变化；仅因潮水而湿的区域不计为淹没。	河口の海面水位は # 分ごとに、河口から # km の海岸地点の潮汐推定に従って変わります。潮だけで濡れる区域は浸水に数えません。
+Beda muka laut rata-rata dengan nol elevasi DEM	Difference between mean sea level and the DEM zero elevation	平均海平面与 DEM 零高程之差	平均海面と DEM の標高ゼロとの差
+Muka laut di muara tetap # m menurut isian Anda; daerah yang basah hanya karena muka laut itu tidak dihitung tergenang.	The sea level at the mouth stays at # m as you entered; areas wet only because of that sea level are not counted as flooded.	河口海平面按您的输入固定为 # m；仅因该海平面而湿的区域不计为淹没。	河口の海面水位は入力どおり # m で一定です。その海面水位だけで濡れる区域は浸水に数えません。
+untuk kajian awal; dasar sungai, tanggul, jembatan, dan anak sungai tidak ada di DEM, dan air di dekat bendungan bisa tiba lebih cepat dari hitungan.	for preliminary study; riverbed, levees, bridges and tributaries are not in the DEM, and water near the dam may arrive sooner than calculated.	仅供初步研究；DEM 不含河床、堤防、桥梁和支流，坝址附近的水可能比计算更早到达。	予備検討用です。河床、堤防、橋、支川は DEM に含まれず、ダム付近の水は計算より早く到達することがあります。
+Sebaran air di laut hanya ilustrasi: luasnya volume air yang masuk dibagi tebal lapisan # m, tanpa arus, angin, dan pasang.	The spread of water in the sea is only an illustration: its area is the inflow volume divided by a # m layer thickness, without currents, wind or tides.	海中水体扩散仅为示意：其面积为流入水量除以 # m 的水层厚度，不含海流、风和潮汐。	海での水の広がりは説明用の図です。面積は流入した水量を # m の層厚で割ったもので、海流、風、潮汐は含みません。
+Ilustrasi sebaran di laut	Illustrated spread in the sea	海中扩散示意	海での広がり（説明図）
+Laut. Sebaran airnya hanya ilustrasi, bukan hitungan.	Sea. The spread of water here is only an illustration, not a calculation.	海洋。此处水体扩散仅为示意，并非计算结果。	海です。水の広がりは説明用の図で、計算値ではありません。
+Terhadap alat ukur di	Compared with the tide gauge at	与以下验潮站相比：	次の検潮所と比べると：
+perkiraannya meleset ±# cm.	the estimate is off by ±# cm.	估算误差为 ±# cm。	推定の誤差は ±# cm です。
+Ilustrasi	Illustration	示意	説明図
+Tanggal banjir mulai	Date the flood starts	洪水开始日期	洪水開始の日付
+Jam banjir mulai	Time the flood starts	洪水开始时间	洪水開始の時刻
+Isi tanggal dan jam banjir mulai.	Enter the date and time the flood starts.	请输入洪水开始的日期和时间。	洪水開始の日付と時刻を入力してください。

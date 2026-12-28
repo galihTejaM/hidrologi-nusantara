@@ -7,12 +7,12 @@ const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim
 // jarak garis bantu yang bulat: 1, 2, 5 × 10ⁿ untuk nilai; kelipatan jam yang lazim untuk waktu
 const langkah=(m,n)=>{const p=10**Math.floor(Math.log10(m/n));return[1,2,5,10].map(v=>v*p).find(v=>m/v<=n)},langkahJam=m=>[1,2,3,6,12,24].find(v=>m/v<=4.5)||24;
 const nilai=(x,y,t)=>{if(t<=x[0])return y[0];for(let i=1;i<x.length;i++)if(t<=x[i])return x[i]===x[i-1]?y[i]:y[i-1]+(y[i]-y[i-1])*(t-x[i-1])/(x[i]-x[i-1]);return y[y.length-1]};
-// o = {x (jam), y, akhir (jam), des (angka di belakang koma), ubah(jam) saat grafik disentuh, dua: {x, y} garis pembanding, batang: true bila y[i] berlaku dari x[i] sampai jam berikutnya}
-function buat(c,o){const g=c.getContext('2d'),mx=Math.max(1e-9,...o.y,...(o.dua?o.dua.y:[])),sy=langkah(mx,3.5);let L=66,A=12,B=30,K=14,kecil=false,diam=null,W=0,H=0,d=1,jam=null;
- const X=t=>L+t/o.akhir*(W-L-K),Y=v=>H-B-v/(mx*1.06)*(H-A-B);
+// o = {x (jam), y, akhir (jam), des (angka di belakang koma), ubah(jam) saat grafik disentuh, dua: {x, y} garis pembanding, batang: true bila y[i] berlaku dari x[i] sampai jam berikutnya, minus: true bila nilainya bisa di bawah nol}
+function buat(c,o){const g=c.getContext('2d'),mx=Math.max(1e-9,...o.y,...(o.dua?o.dua.y:[])),mn=o.minus?Math.min(0,...o.y)*1.06:0,sy=langkah(mx-mn,3.5);let L=66,A=12,B=30,K=14,kecil=false,diam=null,W=0,H=0,d=1,jam=null;
+ const X=t=>L+t/o.akhir*(W-L-K),Y=v=>H-B-(v-mn)/(mx*1.06-mn)*(H-A-B);
  function dasar(){W=c.clientWidth;H=c.clientHeight;if(!W)return;// sempit (tiga grafik berjajar di HP): sumbu di dalam bidang, nilai saat ini ditulis di atasnya
   kecil=W<230;[L,A,B,K]=kecil?[5,o.dua?38:22,20,5]:[66,12,H<150?22:30,14];d=Math.min(2,devicePixelRatio||1);c.width=W*d;c.height=H*d;diam=document.createElement('canvas');diam.width=c.width;diam.height=c.height;const q=diam.getContext('2d');q.scale(d,d);q.font='13px system-ui,sans-serif';q.lineWidth=1;q.strokeStyle=css('--bd');q.fillStyle=css('--mu');q.textAlign='right';q.textBaseline='middle';let atasnya=null;
-  for(let v=0;v<=mx*1.06;v+=sy){q.beginPath();q.moveTo(L,Y(v));q.lineTo(W-K,Y(v));q.stroke();if(!kecil)q.fillText(f(v,sy<1?1:0),L-8,Y(v));else if(v+sy>mx*1.06){q.font='12px system-ui,sans-serif';q.textBaseline='bottom';atasnya=[f(v,sy<1?1:0),W-K,Y(v)-1]}}
+  for(let v=Math.ceil(mn/sy)*sy;v<=mx*1.06;v+=sy){q.beginPath();q.moveTo(L,Y(v));q.lineTo(W-K,Y(v));q.stroke();if(!kecil)q.fillText(f(v,sy<1?1:0),L-8,Y(v));else if(v+sy>mx*1.06){q.font='12px system-ui,sans-serif';q.textBaseline='bottom';atasnya=[f(v,sy<1?1:0),W-K,Y(v)-1]}}
   q.textAlign='center';q.textBaseline='alphabetic';const s=kecil?o.akhir:langkahJam(o.akhir);for(let t=0;t<=o.akhir+1e-6;t+=s){const u=t+s>o.akhir+1e-6;q.textAlign=u?'right':kecil?'left':'center';q.fillText(f(t,0)+(u?' '+plTr('jam'):''),u?Math.min(W-2,X(t)+12):X(t),H-(H<150?5:8))}
   const jejak=(x,y)=>{const P=new Path2D();x.forEach((t,i)=>t<=o.akhir&&P[i?'lineTo':'moveTo'](X(t),Y(y[i])));const n=x.filter(t=>t<=o.akhir).length;if(n<x.length)P.lineTo(X(o.akhir),Y(nilai(x,y,o.akhir)));else P.lineTo(X(o.akhir),Y(y[n-1]));return P};
   q.lineWidth=2.5;q.lineJoin='round';if(o.batang){q.fillStyle=css('--c1');o.x.forEach((t,i)=>{if(o.y[i]>0&&t<o.akhir){const a=X(t)+.5,w=X(Math.min(o.akhir,t+1))-X(t)-1;q.fillRect(a,Y(o.y[i]),Math.max(1,w),Y(0)-Y(o.y[i]))}})}
