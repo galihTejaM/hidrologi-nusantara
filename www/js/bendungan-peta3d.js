@@ -25,17 +25,31 @@ function siap(R,d,G,U){if(!U||!U.siap||!d||d.air==='banjir'||!window.HidroGeomet
  const z=(x,y)=>{x=Math.max(0,Math.min(nx-1.001,x-.5));y=Math.max(0,Math.min(ny-1.001,y-.5));const c=x|0,r=y|0,u=x-c,v=y-r,i=r*nx+c;return(Z[i]*(1-u)+Z[i+1]*u)*(1-v)+(Z[i+nx]*(1-u)+Z[i+nx+1]*u)*v};
  const t=letak(G,U,{nx,ny,dx:R.dx,dy:R.dy,bb:R.bb,awal:R.awal,jalur:R.G.jalur,z});if(!t)return null;const Rk=B?{B:B[0],z:B[1],zb:B[3],...(ada(B[4])?{lubang:B[4]}:{})}:null,mulai=B?(d.wd?d.wd.mulai:d.mulai)||0:null;
  const s0=U.R?U.R.s:U.S/2,maks=ht.reduce((m,q)=>Math.max(m,q[1]),-1e9);
- // terbuka: medan peta tepat di luar sandaran lebih rendah dari muka waduk, jadi bidang waduk dibatasi melebar dari sandaran dan memudar
- const luar=[-.12,1.12].map(k=>z((t.a[0]+t.r[0]*U.L*k)/R.dx,(t.a[1]+t.r[1]*U.L*k)/R.dy)),terbuka=Math.min(...luar)<maks+t.geser-2;
- return{...t,G,U,z,terbuka,nx,ny,dx:R.dx,dy:R.dy,maks,s0,mulai,lama:B?B[2]:0,kiraMuka:!(d.wd&&d.wd.ht),tengah:[(t.a[0]+t.r[0]*U.L/2)/R.dx,(t.a[1]+t.r[1]*U.L/2)/R.dy],
+ // Celah antara ujung bendungan dan tebing: elevasi sel peta (puluhan meter) sering lebih rendah dari puncak tepat di sandaran. Celahnya ditutup tebing (sayap, hanya gambar) sepanjang as
+ // sampai medan setinggi puncak; terbuka = tebing setinggi itu tidak ditemukan sampai 1,2 kali panjang bendungan
+ const puncak=G.puncak+t.geser,cari=k=>{const m=1.2*U.L;for(let e=0;e<=m;e+=10){const q=k<0?-e:U.L+e;if(z((t.a[0]+t.r[0]*q)/R.dx,(t.a[1]+t.r[1]*q)/R.dy)>=puncak-.5)return e?e+10:0}return Infinity},cr=[cari(-1),cari(1)],terbuka=!cr.every(isFinite),
+  sayap=cr.map((w,i)=>[U.P,U.D].some(o=>o&&o.pisah&&(o.sisi==='kiri')===!i)?0:isFinite(w)?w:.6*U.L);
+ return{...t,G,U,z,jalur:R.G.jalur,terbuka,sayap,nx,ny,dx:R.dx,dy:R.dy,maks,s0,mulai,lama:B?B[2]:0,kiraMuka:!(d.wd&&d.wd.ht),tengah:[(t.a[0]+t.r[0]*U.L/2)/R.dx,(t.a[1]+t.r[1]*U.L/2)/R.dy],
   // keadaan pada jam t: h muka waduk, k bagian rekahan (0–1), X bentuk rekahan
   saat(t){const k=Rk?Math.max(0,Math.min(1,(t-mulai)/this.lama)):0;return{h:pada(ht,t),k,X:k>0?PG.rekahan(Rk,k,G.puncak):null}},mati:!!(d.wd&&d.wd.mati)}}
 // sel di hulu as yang bersambung dan lebih rendah dari muka air tertinggi: bidang waduk digambar di atasnya, tepinya dipotong medan
-function kolam(b){const{nx,ny,dx,dy,a,d}=b,m=b.maks+b.geser,N=nx*ny,T=new Uint8Array(N),n=(x,y)=>((x+.5)*dx-a[0])*d[0]+((y+.5)*dy-a[1])*d[1],q=[],ambil=i=>{const x=i%nx,y=i/nx|0;if(!T[i]&&n(x,y)<=0&&b.z(x+.5,y+.5)<m){T[i]=1;q.push(i)}};
+function selHulu(b){const{nx,ny,dx,dy,a,d}=b,m=b.maks+b.geser,N=nx*ny,T=new Uint8Array(N),n=(x,y)=>((x+.5)*dx-a[0])*d[0]+((y+.5)*dy-a[1])*d[1],q=[],ambil=i=>{const x=i%nx,y=i/nx|0;if(!T[i]&&n(x,y)<=0&&b.z(x+.5,y+.5)<m){T[i]=1;q.push(i)}};
  for(let k=0;k<6;k++){const c=[b.tengah[0]-d[0]*(b.U.lb/2+k*dx*.5)/dx,b.tengah[1]-d[1]*(b.U.lb/2+k*dy*.5)/dy];for(let y=-1;y<=1;y++)for(let x=-1;x<=1;x++){const X=(c[0]|0)+x,Y=(c[1]|0)+y;if(X>=0&&Y>=0&&X<nx&&Y<ny)ambil(Y*nx+X)}}
  while(q.length){const i=q.pop(),x=i%nx;if(x)ambil(i-1);if(x<nx-1)ambil(i+1);if(i>=nx)ambil(i-nx);if(i<N-nx)ambil(i+nx)}
+ return T}
+// segitiga bidang waduk
+function kolam(b,T=selHulu(b)){const{nx,ny}=b;
  // melebar satu sel supaya tepinya selalu masuk ke medan; sel dekat as juga ikut supaya menempel ke bendungan
  const o=[];for(let y=0;y<ny-1;y++)for(let x=0;x<nx-1;x++)if(T[y*nx+x]||T[y*nx+x+1]||T[y*nx+nx+x]||T[y*nx+nx+x+1]){const P=(p,q)=>[x+p+.5,y+q+.5,b.z(x+p+.5,y+q+.5)];o.push(...P(0,0),...P(1,0),...P(0,1),...P(1,0),...P(1,1),...P(0,1))}return new Float32Array(o)}
+// Air hasil hitungan 2D berupa sel puluhan sampai ratusan meter yang menyebar dari satu titik, jadi di dekat bendungan gambarnya melewati tubuh dan lereng. Di sekitar bendungan
+// air itu hanya digambar melebar dari tempat keluarnya (rekahan, puncak yang dilimpas, spillway, pintu); hasil hitungannya tidak diubah.
+// Tempat keluar pada keadaan K: [[letak s, setengah lebar, letak n], …], paling banyak 4
+function keluar(b,K){const{G,U}=b,{X,h}=K,o=[],kaki=U.bt/2+U.ml*U.H*.9;if(X&&h>X.zb+.05)o.push([b.s0,X.b/2+X.z*Math.min(h-X.zb,G.puncak-X.zb)*.5,kaki]);if(h>G.puncak)o.push([U.S/2,U.S/2,kaki]);
+ if(!b.mati)for(const p of[U.P,U.D])if(p&&h>p.e+.02&&o.length<4)o.push([(p.s0+p.s1)/2,Math.max(4,(p.s1-p.s0)/2),kaki]);return o}
+// bagian air 2D yang digambar (0–1) di titik peta (x, y) dalam meter; rumus yang sama dipakai shader SARING
+const lunakan=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)},jari=b=>b.U.L/2+4*Math.max(b.dx,b.dy);
+function saring(b,L,x,y){const p=x-b.a[0],q=y-b.a[1],n=p*b.d[0]+q*b.d[1],s=p*b.r[0]+q*b.r[1],R=jari(b),r=Math.hypot(n,s-b.U.L/2);if(r>=R)return 1;let m=0;for(const[c,w,k]of L){const d=n-k;if(d>-12)m=Math.max(m,lunakan(-6,14+Math.max(0,d)*.12,w+Math.max(0,d)*.9-Math.abs(s-c)))}const t=lunakan(R*.7,R,r);return m+(1-m)*t}
+const SARING=`uniform vec4 bn[4];uniform vec4 bp;uniform vec3 bq;float saring(vec2 p){if(bq.z<=0.)return 1.;p-=bp.xy;vec2 d=bp.zw;float m2=dot(d,d),n=dot(p,d)/m2,s=dot(p,vec2(-d.y,d.x))/m2,r=length(vec2(n,s-bq.x*.5));if(r>=bq.z)return 1.;float m=0.;for(int i=0;i<4;i++){if(bn[i].w<.5)continue;float e=n-bn[i].z;if(e>-12.)m=max(m,smoothstep(-6.,14.+max(0.,e)*.12,bn[i].y+max(0.,e)*.9-abs(s-bn[i].x)));}return mix(m,1.,smoothstep(bq.z*.7,bq.z,r));}`;
 const TANAH=[.5,.39,.26],BETON=[.66,.68,.69];
 // dinding dan dasar rekahan, dan air yang lewat, untuk satu keadaan. Titik: letak (3), terang (1, dinding rekahan) atau (buih, arah alir, lintang)
 function bentuk(b,XY,K){const{G,U}=b,{X,h}=K,D=[],A=[],top=G.puncak,z0=G.dasar,hb=U.bt/2,hu=Z=>-hb-U.mh*(top-Z),hi=Z=>hb+U.ml*(top-Z),titik=(s,n,z)=>[...XY(s,n),z];
@@ -54,6 +68,15 @@ function bentuk(b,XY,K){const{G,U}=b,{X,h}=K,D=[],A=[],top=G.puncak,z0=G.dasar,h
   const S=[[-hb-U.mh*.5,h+t,0],[-hb,top+H*.8+t,.2],[hb,top+H*.67+t,.6],...[1,2,3,4,5,6].map(k=>{const Z=top-U.H*k/6;return[hi(Z)+t,Z+H*.3+t,.95]})];
   R.forEach(([a,c])=>{if(c-a<1)return;const n=Math.max(2,Math.round((c-a)/U.S*24));for(let i=0;i<n;i++){const s0=a+(c-a)*i/n,s1=a+(c-a)*(i+1)/n;let u=0;for(let k=0;k+1<S.length;k++){const p=S[k],q=S[k+1],l=Math.hypot(q[0]-p[0],q[1]-p[1]),v=(s,o,u)=>[...titik(s,o[0],o[1]),o[2],u,s];segi(A,v(s0,p,u),v(s0,q,u+l),v(s1,q,u+l),v(s1,p,u));u+=l}}})}
  return{D:new Float32Array(D),A:new Float32Array(A)}}
+// saluran dari kaki spillway atau pintu ke sungai (hanya gambar): pita air di atas medan peta, dari letak s menuju alur sungai di hilir bendungan. Titik sama dengan pita air di bentuk()
+function saluran(b,o){const{U,G}=b,z=(n,s)=>b.z((b.a[0]+b.d[0]*n+b.r[0]*s)/b.dx,(b.a[1]+b.d[1]*n+b.r[1]*s)/b.dy)-b.geser,hb=U.bt/2,kaki=hb+U.ml*U.H,s0=(o.s0+o.s1)/2,w=Math.max(3,(o.s1-o.s0)*.4),keModel=i=>{const x=(i%b.nx+.5)*b.dx-b.a[0],y=((i/b.nx|0)+.5)*b.dy-b.a[1];return[x*b.d[0]+y*b.d[1],x*b.r[0]+y*b.r[1]]};let k=hb;/* mulai di tempat peluncurnya masuk ke medan peta */while(k<kaki&&o.e-(o.e-G.dasar)*(k-hb)/Math.max(1,kaki-hb)>z(k,s0)+1)k+=2;const J=b.jalur.map(keModel),q=J.find(p=>p[0]>k+Math.max(U.L*.35,Math.abs(s0-U.L/2)*.9))||[k+U.L*.6,U.L/2],h=(q[0]-k)*.5,A=[],N=20;
+ const T=[...Array(N+1)].map((_,i)=>{const t=i/N,u=1-t;return[u*u*u*k+3*u*u*t*(k+h)+3*u*t*t*(q[0]-h*.6)+t*t*t*q[0],u*u*u*s0+3*u*u*t*s0+3*u*t*t*(s0+(q[1]-s0)*.7)+t*t*t*q[1]]});let l=0;
+ const tepi=T.map((p,i)=>{const a=T[Math.max(0,i-1)],c=T[Math.min(N,i+1)],m=Math.hypot(c[0]-a[0],c[1]-a[1])||1,x=-(c[1]-a[1])/m*w,y=(c[0]-a[0])/m*w,L=[p[0]-x,p[1]-y],R=[p[0]+x,p[1]+y],e=Math.max(z(...L),z(...R),z(...p))+1.2;if(i)l+=Math.hypot(p[0]-T[i-1][0],p[1]-T[i-1][1]);const f=i<N*.6?.55:.55-1.55*(i-N*.6)/(N*.4);/* di bawah nol = memudar ke air sungai */return[[L[0],-L[1],e,f,l,-w],[R[0],-R[1],e,f,l,w]]});
+ for(let i=0;i<N;i++)for(const v of[tepi[i][0],tepi[i+1][0],tepi[i+1][1],tepi[i][0],tepi[i+1][1],tepi[i][1]])A.push(...v);return A}
+// tebing penutup celah di kedua ujung: penampang trapesium setinggi puncak, warna tanah berumput. 14 angka tiap titik seperti geometri-3d.js; s = −1e9 supaya tidak terpotong rekahan
+const TEBING=[.42,.47,.29];
+function tebing(b){const{G,U}=b,o=[],top=G.puncak,z0=G.dasar-U.H*.6,hb=U.bt/2+1;b.sayap.forEach((w,i)=>{if(!w)return;const N=Math.max(2,Math.ceil(w/12)),P=k=>{const e=k/N*w,s=i?U.L-2+e:2-e,g=k?(Math.sin(e*.11+i)+Math.sin(e*.043))*U.H*.012:0,h=top+(k?U.H*.02:0)+g,l=1.6+.09*Math.sin(e*.07+i*2),q=(n,z)=>[n,-s,z];return[q(-hb-l*(h-z0),z0),q(-hb,h),q(hb,h),q(hb+l*(h-z0),z0)]};
+  const segi=(p,q,r,t)=>{for(const v of[p,q,r,p,r,t])o.push(...v,0,0,1,...TEBING,-1e9,...TEBING,1)};for(let k=0;k<N;k++){const p=P(k),q=P(k+1);for(let m=0;m<3;m++)segi(p[m],q[m],q[m+1],p[m+1])}const p=P(0);segi(p[0],p[1],p[2],p[3])});return new Float32Array(o)}
 // ---------- WebGL2; dipanggil mesin peta 3D. o: {gl, program, zmin} ----------
 function pasang(b,o){const{BAHAN}=window.HidroGeometri3D,warnaR=`vec3(${(window.HidroGeometri.urugan(b.G.jenis)?TANAH:BETON).map(v=>v.toFixed(2)).join()})`,{gl,program,zmin}=o,M=window.HidroGeometri3D.susun(b.G,b.U,true),B=b.U.B,ry=b.dy/b.dx;
  // ruang(): model → satuan peta. Kedalaman gambar memakai tinggi paling sedikit 0,25 kali supaya bagian yang lebih tinggi tetap di atas saat peta dilihat 2D
@@ -66,24 +89,27 @@ function pasang(b,o){const{BAHAN}=window.HidroGeometri3D,warnaR=`vec3(${(window.
  // waduk: bidang datar setinggi muka air, hanya di atas tanah yang lebih rendah dan di hulu as (as melengkung: lk = (jari-jari, tinggi busur, panjang tali, arah))
  const pW=program(`layout(location=0)in vec3 a;uniform vec2 zg;uniform float h;out vec2 p;out float t;out vec3 dn;void main(){t=a.z-h;p=vec2(a.x,a.y*${ry.toFixed(6)});dn=vec3(p,(h*zg.x+zg.y)*ex);vec4 q=proj(dn),e=proj(vec3(p,(h*zg.x+zg.y)*max(ex,.25)));q.z=e.z/e.w*q.w;gl_Position=q;}`,
   `in vec2 p;in float t;in vec3 dn;uniform vec2 a0,dv,rv;uniform float buka;uniform vec4 lk;uniform vec3 eye;uniform float opa;void main(){if(t>0.)discard;float m=dot(dv,dv);vec2 q=vec2(dot(p-a0,dv),dot(p-a0,rv))/m;float x=0.;if(lk.w!=0.){float y=q.y-lk.z*.5;x=lk.w*(sqrt(max(0.,lk.x*lk.x-y*y))-lk.x+lk.y);x*=step(abs(y),lk.z*.5);}if(q.x>x)discard;
-  float f=pow(1.-max(normalize(eye-dn).z,0.),3.);vec3 c=mix(vec3(.10,.36,.52),vec3(.03,.19,.36),clamp(-t/40.,0.,1.));c=mix(c,vec3(.62,.75,.86),f*.5);c+=.10*(1.-smoothstep(0.,.8+fwidth(t),-t));float al=opa*smoothstep(0.,.4,-t);if(buka>.5)al*=1.-smoothstep(0.,lk.z*.25,abs(q.y-lk.z*.5)-lk.z*.5+q.x*.6);if(al<.01)discard;o=vec4(c,al);}`);
+  float f=pow(1.-max(normalize(eye-dn).z,0.),3.);vec3 c=mix(vec3(.10,.36,.52),vec3(.03,.19,.36),clamp(-t/40.,0.,1.));c=mix(c,vec3(.62,.75,.86),f*.5);c+=.10*(1.-smoothstep(0.,.8+fwidth(t),-t));float al=opa*smoothstep(0.,.4,-t);if(buka>.5)al*=1.-smoothstep(0.,lk.z*.05,abs(q.y-lk.z*.5)-lk.z*.5-buka+1.+q.x*.6);if(al<.01)discard;o=vec4(c,al);}`);
  // air yang lewat rekahan, melimpas puncak, dan di spillway: buihnya bergerak searah aliran
  const pA=program(`layout(location=0)in vec3 a;layout(location=1)in vec3 c;${RUANG}out vec3 C,A;void main(){A=a;C=c;gl_Position=letak(a);}`,
   `in vec3 A,C;uniform float waktu,sk,opa;float ac(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec4 h=fract(sin(vec4(dot(i,vec2(127.1,311.7)),dot(i+vec2(1,0),vec2(127.1,311.7)),dot(i+vec2(0,1),vec2(127.1,311.7)),dot(i+vec2(1,1),vec2(127.1,311.7))))*43758.5);return mix(mix(h.x,h.y,f.x),mix(h.z,h.w,f.x),f.y);}
-  void main(){vec2 p=vec2(C.y*.55-waktu*9.*(.6+C.x),C.z*1.6)/sk;float n=ac(p)*.6+ac(p*2.7+3.)*.4,b=smoothstep(.75-.62*C.x,1.05-.45*C.x,n);vec3 c=mix(vec3(.17,.42,.58),vec3(.93,.97,.99),b);o=vec4(c,opa*mix(.94,1.,C.x)*step(.001,opa));}`);
+  void main(){float bu=max(C.x,0.);vec2 p=vec2(C.y*.55-waktu*5.4,C.z*1.6)/sk;float n=ac(p)*.6+ac(p*2.7+3.)*.4,b=smoothstep(.75-.62*bu,1.05-.45*bu,n);vec3 c=mix(vec3(.17,.42,.58),vec3(.93,.97,.99),b);o=vec4(c,opa*mix(.94,1.,bu)*(1.+min(C.x,0.)));}`);
  const buf=(d,g)=>{const q=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,q);gl.bufferData(gl.ARRAY_BUFFER,d,g||gl.STATIC_DRAW);return q},vao=(q,st,L)=>{const v=gl.createVertexArray();gl.bindVertexArray(v);gl.bindBuffer(gl.ARRAY_BUFFER,q);L.forEach(([l,n,f])=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,st*4,f*4)});gl.bindVertexArray(null);return v};
- const KL=kolam(b),bB=buf(M.padat),vB=vao(bB,14,[[0,3,0],[1,3,6],[2,1,9],[3,3,10],[4,1,13]]),vW=vao(buf(KL),3,[[0,3,0]]),bD=buf(new Float32Array(6),gl.DYNAMIC_DRAW),vD=vao(bD,6,[[0,3,0],[1,3,3]]),bA=buf(new Float32Array(6),gl.DYNAMIC_DRAW),vA=vao(bA,6,[[0,3,0],[1,3,3]]);
+ const TH=selHulu(b),KL=kolam(b,TH),TB=tebing(b),padat=new Float32Array(M.padat.length+TB.length),bB=(padat.set(M.padat),padat.set(TB,M.padat.length),buf(padat)),vB=vao(bB,14,[[0,3,0],[1,3,6],[2,1,9],[3,3,10],[4,1,13]]),vW=vao(buf(KL),3,[[0,3,0]]),bD=buf(new Float32Array(6),gl.DYNAMIC_DRAW),vD=vao(bD,6,[[0,3,0],[1,3,3]]),bA=buf(new Float32Array(6),gl.DYNAMIC_DRAW),vA=vao(bA,6,[[0,3,0],[1,3,3]]);
  // air di spillway dan pintu: hanya bagian yang ambangnya lebih rendah dari muka waduk; [letak, buih, jarak alir, lintang, ambang]
- const Kp=[];for(let i=0;i<M.air.length;i+=14)Kp.push([M.air[i],M.air[i+1],M.air[i+2],M.air[i]>M.b?.75:.15,M.air[i],M.air[i+1],M.air[i+9]]);const amb=[...new Set(Kp.map(v=>v[6]))].map(e=>{const T=Kp.filter(v=>v[6]===e);return{e,n:T.length,v:vao(buf(new Float32Array(T.flatMap(v=>v.slice(0,6)))),6,[[0,3,0],[1,3,3]])}});
+ const Kp=[];for(let i=0;i<M.air.length;i+=14)Kp.push([M.air[i],M.air[i+1],M.air[i+2],M.air[i]>M.b?.75:.15,M.air[i],M.air[i+1],M.air[i+9]]);const amb=[...new Set(Kp.map(v=>v[6]))].map(e=>{const T=Kp.filter(v=>v[6]===e);const S=[b.U.P,b.U.D].filter(o=>o&&Math.abs(o.e-e)<.001).flatMap(o=>saluran(b,o));return{e,n:T.length+S.length/6,v:vao(buf(new Float32Array([...T.flatMap(v=>v.slice(0,6)),...S])),6,[[0,3,0],[1,3,3]])}});
  /* butir dibesarkan di peta supaya arsirannya terlihat dari jarak pandang bawaan */const butir=M.butir*(window.HidroGeometri.urugan(b.G.jenis)?2.2:1.5);let kunci='',nD=0,nA=0;const f=1/b.dx,umum=u=>{gl.uniform2f(u.a0,b.a[0]*f,b.a[1]*f);gl.uniform2f(u.dv,b.d[0]*f,b.d[1]*f);gl.uniform2f(u.rv,b.r[0]*f,b.r[1]*f);gl.uniform2f(u.zg,f,(b.geser-zmin)*f)};
  // digambar sesudah medan, sebelum garis sungai; t = jam simulasi, dasar = pengisi kamera
  function gambar(t,ex,waktu,opa,dasar){const K=b.saat(t),X=K.X,k=[K.h.toFixed(3),K.k.toFixed(4)].join();if(k!==kunci){kunci=k;const s=bentuk(b,M.XY,K);nD=s.D.length/6;nA=s.A.length/6;[[bD,s.D],[bA,s.A]].forEach(([q,d])=>{gl.bindBuffer(gl.ARRAY_BUFFER,q);gl.bufferData(gl.ARRAY_BUFFER,d,gl.DYNAMIC_DRAW)})}
-  gl.disable(gl.BLEND);gl.depthMask(true);dasar(pB);umum(pB.u);gl.uniform1f(pB.u.butir,butir);gl.uniform1f(pB.u.ada,X?1:0);gl.uniform1f(pB.u.z0,b.G.dasar);gl.uniform1f(pB.u.datar,ex<.2?1:0);if(X){gl.uniform4f(pB.u.Rk,b.s0,X.zb,X.b/2,X.z);gl.uniform1f(pB.u.atap,Math.min(1e6,X.atap))}gl.bindVertexArray(vB);gl.drawArrays(gl.TRIANGLES,0,M.padat.length/14);
+  gl.disable(gl.BLEND);gl.depthMask(true);dasar(pB);umum(pB.u);gl.uniform1f(pB.u.butir,butir);gl.uniform1f(pB.u.ada,X?1:0);gl.uniform1f(pB.u.z0,b.G.dasar);gl.uniform1f(pB.u.datar,ex<.2?1:0);if(X){gl.uniform4f(pB.u.Rk,b.s0,X.zb,X.b/2,X.z);gl.uniform1f(pB.u.atap,Math.min(1e6,X.atap))}gl.bindVertexArray(vB);gl.drawArrays(gl.TRIANGLES,0,padat.length/14);
   if(nD){dasar(pR);umum(pR.u);gl.uniform1f(pR.u.butir,butir);gl.bindVertexArray(vD);gl.drawArrays(gl.TRIANGLES,0,nD)}
-  gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE);dasar(pW);umum(pW.u);gl.uniform1f(pW.u.h,K.h+b.geser);gl.uniform2f(pW.u.zg,f,-zmin*f);gl.uniform1f(pW.u.buka,b.terbuka?1:0);gl.uniform4f(pW.u.lk,B?B.R:0,B?B.f:0,b.U.L,B?(b.G.cembung==='hilir'?1:-1):0);gl.uniform1f(pW.u.opa,opa);gl.bindVertexArray(vW);gl.drawArrays(gl.TRIANGLES,0,KL.length/3);
+  gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE);dasar(pW);umum(pW.u);gl.uniform1f(pW.u.h,K.h+b.geser);gl.uniform2f(pW.u.zg,f,-zmin*f);gl.uniform1f(pW.u.buka,b.terbuka?1+Math.max(...b.sayap):0);gl.uniform4f(pW.u.lk,B?B.R:0,B?B.f:0,b.U.L,B?(b.G.cembung==='hilir'?1:-1):0);gl.uniform1f(pW.u.opa,opa);gl.bindVertexArray(vW);gl.drawArrays(gl.TRIANGLES,0,KL.length/3);
   dasar(pA);umum(pA.u);gl.uniform1f(pA.u.waktu,waktu);gl.uniform1f(pA.u.sk,Math.max(2,b.U.H*.12));gl.uniform1f(pA.u.opa,Math.max(.5,opa));if(!b.mati)for(const q of amb)if(K.h>q.e+.02){gl.bindVertexArray(q.v);gl.drawArrays(gl.TRIANGLES,0,q.n)}if(nA){gl.bindVertexArray(vA);gl.drawArrays(gl.TRIANGLES,0,nA)}
   gl.bindVertexArray(null);return K}
- return{gambar,titik:M.padat.length/14,kolam:KL.length/18}}
-const API={pada,perkiraanMuka,letak,siap,kolam,bentuk,pasang};
+ // penyaring air 2D untuk shader u; TH = sel di hulu bendungan
+ const isiSaring=(u,t)=>{const L=t===null?[]:keluar(b,b.saat(t)),v=new Float32Array(16);L.forEach((q,i)=>v.set([...q,1],i*4));gl.uniform4fv(u.bn,v);gl.uniform4f(u.bp,b.a[0]*f,b.a[1]*f,b.d[0]*f,b.d[1]*f);gl.uniform3f(u.bq,b.U.L,0,t===null?0:jari(b))};
+ const saringDi=t=>{const L=keluar(b,b.saat(t));return(x,y)=>TH[(y|0)*b.nx+(x|0)]?0:saring(b,L,x*b.dx,y*b.dy)};
+ return{gambar,isiSaring,saringDi,hulu:TH,titik:M.padat.length/14,kolam:KL.length/18}}
+const API={pada,perkiraanMuka,letak,siap,selHulu,kolam,keluar,saring,SARING,saluran,tebing,bentuk,pasang};
 if(typeof window!=='undefined')window.HidroBendunganPeta=API;if(typeof module!=='undefined'&&module.exports)module.exports=API;
 })();
