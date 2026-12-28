@@ -60,7 +60,7 @@ server/asisten-worker/  Cloudflare Worker perantara Asisten AI (kunci API hanya 
 server/hujan-worker/    Cloudflare Worker perantara hujan GPM IMERG 30 menit dan elevasi/lahan genangan 2D (`GET /medan`; token NASA hanya rahasia Worker; pemasangan .github/workflows/hujan-worker.yml)
 server/bersama/         dipakai kedua Worker: penghitung kuota (Durable Object, tahan permintaan serentak) dan pemeriksaan akun terblokir. Worker hanya terpasang dari cabang apk-android
 tools/               uji dan pembangun:
-  uji/               uji_*.js (148 uji Playwright/Node, lihat §3, §6), jalankan_uji.js (npm test), acuan/angka-kunci.json,
+  uji/               uji_*.js (149 uji Playwright/Node, lihat §3, §6), jalankan_uji.js (npm test), acuan/angka-kunci.json,
                      folder.js (folder kerja uji: UJI_TMP, bawaan /tmp), banding_hasil.js, lewati_pengenalan.js (prapemuat uji puppeteer lama)
   audit/             audit 4 tingkat (§3): audit.js (perintah satu pintu + laporan), daftar.js (isi tiap tingkat), cek_*.js (pemeriksaan
                      yang belum ada di uji/), bantu.js dan pencatat.js (alat bersama)
@@ -259,6 +259,7 @@ tabel + interpretasi, akhiri dengan kesimpulan kualitas analisa yang mengikuti h
 - Simpan dikunci (`restoring`) sejak pekerjaan terbaca sampai pulih; jangan menaruh `await` sebelum kuncinya dipasang. Isian dari perangkat lain (`terapkan`) menunggu `pulih`. Uji: `uji_ketuk_saat_memuat.js`.
 - Uji simpan-pulihkan: `tools/uji/uji_pilihan_tersimpan.js`; lintas versi = sajikan `www` versi lama (`git archive`) lalu baru di origin sama via `page.route`.
 
+- Status sinkron di beranda (`sinkron-beranda.js`, `css/sinkron-beranda.css`; dijaga `uji_sinkron_beranda`): `syncAll` di cloud.js melapor lewat `hidro-status-sinkron`, mengunduh yang terakhir diubah lebih dulu, dan satu pekerjaan yang gagal tidak menghentikan yang lain. Daftar `projects`, `dihapus`, dan `tim` wajib dibaca dengan `getDocsFromServer`: `getDocs` saat luring mengembalikan daftar kosong tanpa galat, sehingga salinan di perangkat bisa ikut terhapus. Tombol Muat ulang berjeda 2 menit (`hidro-muat-ulang`); coba lagi otomatis paling banyak 5 kali dan hanya di beranda.
 - Pita pemeliharaan (`pemeliharaan.js`, `css/pemeliharaan.css`; dijaga `uji_pemeliharaan` dan `uji_aturan_pemeliharaan`): sakelar di Panel admin menulis `status/aplikasi`. Kalimat "Semua pekerjaan aman dalam cloud" hanya tampil bila `HidroCloud.belumMasuk()` = 0; jalan baru yang menahan kiriman ke cloud wajib ikut dihitung di sana.
 - Izin + Pekerjaan baru (`izin-pekerjaan.js`, `HidroIzin`; dijaga `uji_izin_pekerjaan` dan `uji_aturan_keamanan`): jalan baru untuk membuat pekerjaan wajib memeriksa `HidroIzin.terkunci()` dan ditolak juga di `firestore.rules`.
   Koleksi baru di bawah `users/{uid}/` harus ditulis satu per satu di rules (tidak ada lagi izin menyeluruh). Uji emulator memberi izin lewat `tools/uji/beri_izin.js`.

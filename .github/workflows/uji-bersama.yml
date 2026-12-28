@@ -13,6 +13,9 @@ on:
       - "tools/uji/uji_aturan_*.js"
       - "tools/uji/uji_undangan.js"
       - "www/js/pemeliharaan.js"
+      - "www/js/sinkron-beranda.js"
+      - "www/css/sinkron-beranda.css"
+      - "tools/uji/uji_sinkron_beranda.js"
       - "www/js/admin.js"
       - "www/css/pemeliharaan.css"
       - "tools/uji/uji_pemeliharaan.js"
@@ -72,6 +75,12 @@ jobs:
           NODE_PATH: /tmp/pw/node_modules
           UJI_TMP: /tmp/hasil
         run: node tools/uji/uji_pemeliharaan.js
+
+      - name: Uji daftar pekerjaan di beranda (unduh bertahap, gagal, Muat ulang)
+        env:
+          NODE_PATH: /tmp/pw/node_modules
+          UJI_TMP: /tmp/hasil
+        run: node tools/uji/uji_sinkron_beranda.js
 
       - name: Simpan tangkapan layar
         if: always()

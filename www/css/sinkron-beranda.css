@@ -1,0 +1,21 @@
+/* Status sinkron di beranda (js/sinkron-beranda.js). --hr/--hp = merah terang dan redup hitungan mundur, keduanya ≥ 4,5:1 (diukur uji_sinkron_beranda). */
+.hsk{--hr:#dc0000;--hp:#b04a4a;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;min-width:0;padding:8px 8px 8px 14px;border:1px solid var(--bd);border-radius:16px;background:var(--sf);color:var(--tx);font-size:13.5px;line-height:1.35}
+.hsk[hidden]{display:none}
+.hst{flex:1;min-width:0}
+.hsk.ggl .hst{color:var(--warn);font-weight:600}
+.hspc{font-variant-numeric:tabular-nums}.hspc:empty,.hswk:empty{display:none}
+.hsptr{flex:none;width:20px;height:20px;box-sizing:border-box;border-radius:50%;border:2.5px solid var(--bd);border-top-color:var(--c1);animation:hsputar 1s linear infinite}
+.hsk:not(.jln) :is(.hsptr,.hsbar),.hsk.jln .hsmu{display:none}
+.hsk.jln{min-height:62px;box-sizing:border-box;padding-right:14px}
+.hsbar{flex:0 0 100%;height:8px;border-radius:4px;background:var(--bd);overflow:hidden}
+.hsbar i{display:block;height:100%;width:0;border-radius:4px;background:var(--c1);transition:width .3s}
+.hsbar.tgg i{width:30%;animation:hsjalan 1.6s ease-in-out infinite alternate}
+.hsmu{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--c1);font:inherit;font-weight:700;cursor:pointer}
+.hsmu:disabled{color:var(--mu);cursor:default}
+/* hitungan mundur: merah terang di atas merah redup, hanya opacity yang bergerak */
+.hswk{position:relative;color:var(--hp);font-variant-numeric:tabular-nums}
+.hswk::after{content:attr(data-t);position:absolute;inset:0;color:var(--hr);animation:hsredup 2s ease-in-out infinite alternate}
+@keyframes hsredup{from{opacity:1}to{opacity:0}}@keyframes hsputar{to{transform:rotate(360deg)}}@keyframes hsjalan{to{margin-left:70%}}
+@media(prefers-reduced-motion:reduce){.hswk::after,.hsbar.tgg i{animation:none}.hsptr{animation-duration:2.4s}}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .hsk{--hr:#ff8a8a;--hp:#cf7f7f}}
+:root[data-theme="dark"] .hsk{--hr:#ff8a8a;--hp:#cf7f7f}

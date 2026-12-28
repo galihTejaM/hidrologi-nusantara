@@ -23,7 +23,7 @@ function dengar(){const u=me();if(unList||!u||document.hidden)return;
   const sh=document.getElementById('sheet');if(sh&&sh.classList.contains('on')&&sh.dataset.dmv==='kotak')kotak()},()=>{})}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(unList){unList();unList=null}}else dengar()});
 document.addEventListener('hidro-akun',()=>{if(unList){unList();unList=null}daftar={};if(me())dengar();lencana()});
-document.addEventListener('hidro-proyek-daftar',()=>setTimeout(lencana,50));
+document.addEventListener('hidro-beranda-digambar',lencana);
 
 // ---------- kotak masuk ----------
 const waktu=t=>{const m=ms(t);if(!m)return '';const d=new Date(m),h=new Date();return d.toDateString()===h.toDateString()?d.toLocaleTimeString(L(),{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString(L(),{day:'numeric',month:'short'})};
