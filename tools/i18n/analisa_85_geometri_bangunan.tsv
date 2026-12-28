@@ -235,3 +235,8 @@ El. puncak	Crest el.	坝顶高程	天端標高
 El. ambang	Sill el.	底槛高程	敷高
 Sungai hilir	Downstream river	下游河道	下流河川
 Tinggi tubuh	Body height	坝体高度	堤高
+Panjang bawah hulu (m)	Upstream base length (m)	上游底长 (m)	上流側の底の長さ (m)
+Panjang bawah hilir (m)	Downstream base length (m)	下游底长 (m)	下流側の底の長さ (m)
+isi elevasi dulu	enter elevations first	请先输入高程	先に標高を入力
+Hulu	Upstream	上游	上流
+Hilir	Downstream	下游	下流

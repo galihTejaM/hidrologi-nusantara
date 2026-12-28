@@ -68,7 +68,9 @@ function buat(G,U,F,T){if(!U.siap)return[];const K=x=>T(x).toUpperCase(),m=v=>F(
   if(j==='cfrd'){const t=Math.max(.3+.003*H,H*.018);g.isi([[xU,z],[-b,top],[-b+t,top],[xU+t*1.7,z]],'beton',{alas:1});g.teks(xa(z+H*.62),z+H*.62,K('Lapisan muka beton'),'beton',{a:'end',dx:-6,dy:-12})}
   if(rd){const h=ada(G.subTinggi)&&G.subTinggi>0?G.subTinggi:NaN,d=ada(G.subJarak)&&G.subJarak>0?G.subJarak:NaN;if(ada(h)&&ada(d)){g.isi([[xD+d-U.bt*.6-h*.2,z],[xD+d-U.bt*.6,z+h],[xD+d,z+h],[xD+d+h*.2,z]],'beton',{alas:1});g.teks(xD+d,z+h,K('Sub-dam'),'beton',{dy:-10})}}
   g.garis([[0,z-fd],[0,top+H*.08]],'pintu',{w:1,putus:'10 4 3 4'});
-  g.datar(-b,b,top,`${K('Lebar atas')} ${m(U.bt)}`+bintang('bt'),{py:-24});g.datar(xU,xD,z-fd,`${K('Lebar bawah')} ${m(U.lb)}`,{py:26});g.tegak(z,top,xR,m(H),{px:-10,dari:xD});
+  g.datar(-b,b,top,`${K('Lebar atas')} ${m(U.bt)}`+bintang('bt'),{py:-24});{const bh=U.mh*H,bl=U.ml*H,ada2=bh>w*.12||bl>w*.12;// panjang bawah: jarak mendatar tepi puncak ke kaki, hulu dan hilir
+   if(bh>w*.12)g.datar(xU,-b,z-fd,`${K('Hulu')} ${m(bh)}`+bintang('mh'),{py:24});if(bl>w*.12)g.datar(b,xD,z-fd,`${K('Hilir')} ${m(bl)}`+bintang(j==='busur'?'tb':'ml'),{py:24});g.datar(xU,xD,z-fd,`${K('Lebar bawah')} ${m(U.lb)}`,{py:ada2?46:26});if(ada2)g.bawah=6.4}
+  g.tegak(z,top,xR,m(H),{px:-10,dari:xD});
   g.elev(xK,Math.min(U.air,top),`${K('M.A.')} ${el(U.air)}`+bintang('air'),'air',{dx:12});g.elev(b,top,`${K('El. puncak')} ${el(top)}`,tb,{dx:22});g.elev(xD,z,`${K('Dasar')} ${el(z)}`,'tanah',{dx:16,a:'start'});
   if(U.mh>.05)g.teks(xU+U.mh*H*.62,z+H*.3,`1 : ${F(U.mh,2)}`+bintang('mh'),tb);if(U.ml>.05&&j!=='busur')g.teks(xD-U.ml*H*.62,z+H*.3,`1 : ${F(U.ml,2)}`+bintang('ml'),tb);
   g.pegang=[{id:'puncak',x:b+(xR-b)*.7,y:top,a:'y'},{id:'dasar',x:xD+(xR-xD)*.55,y:z,a:'y'},{id:'air',x:(xK+xa(Math.min(U.air,top)))/2,y:U.air,a:'y'},...(j==='busur'?[]:[{id:'mh',x:xU,y:z,a:'x',nilai:x=>(-b-x)/H},{id:'ml',x:xD,y:z,a:'x',nilai:x=>(x-b)/H}]),{id:'bt',x:b,y:top,a:'x',nilai:x=>Math.max(.5,2*x)}];
