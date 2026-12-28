@@ -1,7 +1,7 @@
 // ===== Web Worker banjir 2D di hulu bendungan: menyiapkan medan, menjatuhkan hujan, mengalirkannya, lalu menaksir rentang debitnya =====
 // Masuk: {medan (lihat hulu-medan.js), pe: hujan efektif mm tiap jam, akhir, sel (detik), q2: debit 2 tahun di titik keluar (m³/s), lebar: lebar sungai terukur (m) atau 0,
 //  gpu: true = pakai chip grafis bila lebih cepat dari prosesor di perangkat ini; 'selalu' = tanpa adu waktu, hanya untuk uji}.
-// Keluar: {tahap, p}, {b: bingkai}, {ulang: true} (GPU gagal, bingkai diulang dari awal dengan CPU), {selesai: hasil}, {r: kemajuan rentang}, lalu {rentang: [terkecil, terbesar]}.
+// Keluar: {tahap, p}, {b: bingkai}, {ulang: true} (GPU gagal, bingkai diulang dari awal dengan CPU), {selesai: hasil}, {r: kemajuan rentang}, lalu {rentang: [terkecil, terbesar]}; dua yang terakhir dilewati bila isian rentang: false.
 'use strict';
 importScripts('genangan-medan.js','hulu-medan.js','hulu-mesin.js');
 onmessage=async e=>{try{const o=e.data,U=HidroHuluMedan,X=HidroHuluMesin,G=U.susun(o.medan,p=>postMessage({tahap:'medan',p}));
@@ -21,6 +21,7 @@ onmessage=async e=>{try{const o=e.data,U=HidroHuluMedan,X=HidroHuluMesin,G=U.sus
  const z=G.z.slice(),basah=new Float32Array(hm.length).fill(1);J.i.forEach((i,a)=>{z[i]-=J.D[a];if(S.hm[i]-J.D[a]<.1)basah[i]=Math.min(1,J.w[a]*J.L[a]/(G.dx*G.dy))});
  const q=U.lima(S.q),qp=q.reduce((a,b)=>Math.max(a,b[1]),0),k=J.h.indexOf(-1);
  postMessage({selesai:{G:{...G,z,n:null,sungai:null},titik:HidroMedan.titik(G),hm,vm,tb,bh,bagianBasah:basah,H:o.H,luas,q,masuk:S.masuk,keluar:S.keluar,sisa:S.sisa,lebar:J.w[k],dalam:J.D[k],cara}});
+ if(o.rentang===false)return;
  // rentang debit: kekasaran +25% dengan sungai 0,5 kali lebih sempit, lalu −25% dengan sungai 1,5 kali lebih lebar; lebar terukur tidak diubah.
  // Dihitung sampai 3 jam sesudah debit terakhir yang masih ≥ 70% puncak, karena sesudah itu puncaknya sudah lewat
  let akhir=0;for(const v of q)if(v[1]>=.7*qp)akhir=v[0];akhir=Math.min(o.akhir,Math.ceil(akhir+3)*3600);const T=[qp];

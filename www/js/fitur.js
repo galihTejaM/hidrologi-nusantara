@@ -74,7 +74,7 @@ window.HidroFitur={
    {id:'2026-12-25f',items:[
    {i:'map',t:'Mode hitungan banjir 2D hulu',p:'Pilih Standar untuk semua HP, atau Performa tinggi yang lebih teliti untuk HP kelas atas (kartu 10.5).'}]},
   {id:'2026-12-25e',items:[
-   {i:'map',t:'Lebar sungai di banjir 2D hulu',p:'Isi lebar sungai bila ada datanya, lalu lihat debit 2D beserta rentangnya (kartu 10.5).'}]},
+   {i:'map',t:'Lebar sungai di banjir 2D hulu',p:'Isi lebar sungai bila ada datanya supaya aliran di sungainya lebih sesuai (kartu 10.5).'}]},
   {id:'2026-12-25d',items:[
    {i:'map',t:'Peta banjir hulu 3D',p:'Putar DAS dalam 3D dan lihat partikel arus mengikuti laju air (kartu 10.5).'},
    {i:'map',t:'Animasi banjir layar penuh',p:'Peta, tombol Putar, dan semua grafik berjajar dalam satu layar (kartu 10.4 dan 10.5).'}]},
