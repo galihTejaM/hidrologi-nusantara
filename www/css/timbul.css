@@ -107,7 +107,7 @@ html.timbul .fab{background:var(--c1)!important;color:var(--tb-atas)!important;b
 html.timbul #aifab{background:var(--sf)!important;color:var(--c1)!important;border:0!important;box-shadow:var(--tb-naik)!important}
 html.timbul #aifab svg{color:var(--c1)!important}
 
-html.timbul #home .ppita{border:0!important;border-radius:18px;box-shadow:var(--tb-naik2)}
+html.timbul :is(#home,main) .ppita{border:0!important;border-radius:18px;box-shadow:var(--tb-naik2)}
 html.timbul #home .hsk{border:0!important;border-radius:22px;padding:10px 10px 10px 16px;box-shadow:var(--tb-naik)}
 html.timbul #home .hsmu{border:0!important;border-radius:999px;background:var(--sf);padding:8px 16px;box-shadow:var(--tb-naik2)}
 
@@ -176,6 +176,7 @@ html.timbul #bnav .bni i{background:var(--tb-cekung)!important;color:var(--mu)!i
 html.timbul #bnav button.done .bni i{color:var(--c1)!important}
 html.timbul #bnav button.on .bni i{background:var(--c1)!important;color:var(--tb-atas)!important}
 html.timbul #nv button.on{background:var(--tb-cekung)!important;color:var(--c1)!important;border:0!important;border-radius:14px!important;box-shadow:var(--tb-dalam)!important}
+html.timbul #nv button.on svg{color:var(--c1)!important}
 html.timbul #nv button.on::before{display:none}
 
 /* --- efek tekan: tombol timbul tenggelam saat disentuh dan naik lagi saat dilepas. Bayangan ditahan 0,12 detik supaya ketukan singkat tetap terlihat.
