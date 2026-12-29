@@ -1,5 +1,7 @@
 // Terjemahan: layar pengenalan aplikasi dan daftar fitur (fitur.js). Kunci = teks Indonesia asli.
 (function(){if(!window.HidroI18n||!HidroI18n.add)return;HidroI18n.add({
+'Alamat website baru':['New website address','新网站地址','新しいウェブサイトアドレス'],
+'Website kini di hidrologinusantara.my.id. Alamat lama tetap bisa dibuka. Pekerjaan yang hanya tersimpan di browser tetap di alamat lama, jadi simpan ke cloud dulu.':['The website is now at hidrologinusantara.my.id. The old address still works. Projects saved only in the browser stay at the old address, so save them to the cloud first.','网站现已改用 hidrologinusantara.my.id。旧地址仍可访问。仅保存在浏览器中的项目仍留在旧地址，请先保存到云端。','ウェブサイトは hidrologinusantara.my.id になりました。旧アドレスも引き続き利用できます。ブラウザにのみ保存したプロジェクトは旧アドレスに残るため、先にクラウドへ保存してください。'],
 'Geometri bangunan dan gambar otomatis':['Structure geometry and automatic drawings','建筑物几何尺寸与自动制图','構造物の形状と自動作図'],
 'Pilih bendungan, check dam, atau sabodam di kartu 8.1, isi ukurannya atau unggah template Excel, dan gambarnya langsung jadi: tampak 3D yang bisa diputar serta gambar berwarna dengan ukuran.':['Choose a dam, check dam, or sabo dam in card 8.1, enter its dimensions or upload the Excel template, and the drawings are made at once: a rotatable 3D view and coloured drawings with dimensions.','在卡片 8.1 中选择水坝、谷坊坝或砂防坝，输入尺寸或上传 Excel 模板，图形即刻生成：可旋转的三维视图和带尺寸的彩色图。','カード 8.1 でダム、チェックダム、砂防堰堤を選び、寸法を入力するか Excel テンプレートをアップロードすると、回転できる 3D 表示と寸法入りのカラー図がすぐに作成されます。'],
 'Banjir kejadian nyata':['Observed flood events','实际洪水事件','実際の洪水イベント'],
@@ -80,7 +82,7 @@
 ,'Ketuk tombol AI bundar untuk bertanya dari layar mana pun; geser untuk memindahkan.':['Tap the round AI button to ask from any screen; drag it to move it.','在任何界面点按圆形 AI 按钮即可提问；拖动可移动位置。','丸い AI ボタンをタップすると、どの画面からでも質問できます。ドラッグで移動できます。']
 ,'Saran langkah berikutnya dan arti tiap peringatan di setiap langkah.':['Next-step suggestions and the meaning of each warning in every step.','每一步都提供下一步建议和各项警告的含义。','各ステップで次の作業の提案と警告の意味を表示します。']
 ,'Versi website untuk laptop':['Website version for laptops','笔记本电脑网页版','ノートパソコン向けウェブ版']
-,'Buka aplikasi-hidrologi.web.app di Chrome. Pekerjaan sama dengan di HP.':['Open aplikasi-hidrologi.web.app in Chrome. Same projects as on your phone.','在 Chrome 中打开 aplikasi-hidrologi.web.app，项目与手机上相同。','Chrome で aplikasi-hidrologi.web.app を開けます。プロジェクトはスマホと共通です。']
+,'Buka hidrologinusantara.my.id di Chrome. Pekerjaan sama dengan di HP.':['Open hidrologinusantara.my.id in Chrome. Same projects as on your phone.','在 Chrome 中打开 hidrologinusantara.my.id，项目与手机上相同。','Chrome で hidrologinusantara.my.id を開けます。プロジェクトはスマホと共通です。']
 ,'Sub-DAS lebih teliti':['More accurate sub-catchments','子流域计算更精确','支流域の精度向上']
 ,'L, Lc, dan kemiringan diukur per sub-DAS dari DEM atau sungai.':['L, Lc and slope are measured per sub-catchment from the DEM or rivers.','L、Lc 和坡度按子流域由 DEM 或河流量测。','L、Lc、勾配を支流域ごとに DEM または河川から計測します。']
 ,'Statistik lanjutan hujan rencana':['Advanced design rainfall statistics','设计降雨高级统计','確率降雨量の高度な統計']

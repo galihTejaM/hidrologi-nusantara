@@ -775,6 +775,8 @@ details.fwr>div{margin-top:4px}
 @media (prefers-color-scheme:dark){.fwr{color:#ffc46b;background:#3a2a10;border-color:#5a4116}}
 .fcc{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;margin-top:8px}.fcc:not(:has(.frb)){justify-content:flex-end}
 .fcc>span{display:flex;gap:6px;margin-left:auto}.fcc .btn{font-size:12px;padding:5px 10px;color:var(--tx)}
+/* layar lebar: tombol buka/ringkas sebaris dengan judul langkah, tidak memakan baris sendiri */
+@media (min-width:761px){.flow{position:relative}.fhd{padding-right:300px}.fcc>span{position:absolute;top:0;right:0;margin:0}.fcc:not(:has(.frb)){margin:0}}
 .frb{border:0;background:none;padding:4px 0;color:var(--c1);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 /* pindah tab di akhir halaman, sesudah hasil dilihat */
 #fakhir{display:flex;gap:10px;align-items:stretch;justify-content:space-between;margin:18px 0 0}
