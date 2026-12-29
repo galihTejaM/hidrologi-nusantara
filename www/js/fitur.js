@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-29h',items:[
+ baru:[{id:'2026-12-29i',items:[
+   {i:'doc',t:'Panduan perhitungan di website',p:'Tiga panduan dengan contoh hitungan bisa dibaca tanpa masuk akun di hidrologinusantara.my.id/panduan.'}]},
+  {id:'2026-12-29h',items:[
    {i:'map',t:'Peta cetak layar penuh',p:'Pratinjau peta di kartu 10.1 bisa dibuka memenuhi layar dan tetap bisa digeser.'}]},
   {id:'2026-12-29g',items:[
    {i:'wave',t:'Citra terbaru yang lebih tajam',p:'Peta alur sungai di kartu 10.4 punya tombol Citra terbaru (warna alami 10 m) dan Citra 2024.'}]},
