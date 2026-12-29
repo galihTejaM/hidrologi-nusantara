@@ -51,5 +51,5 @@ async function unduh(b){b.disabled=true;try{const p=window.HidroProyek&&HidroPro
 HUB.push({k:'gb',t:'Geometri bangunan',n:'opsional, untuk waduk dan 2D',f:'Excel',u:'tab 8, 10',inp:'<input type="file" name="gbberkas" aria-label="Berkas geometri bangunan" accept=".xlsx,.xls">',x:'<button type="button" class="btn sg" name="gbtemplat">Unduh template</button>'});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[name=gbtemplat]');if(b)unduh(b)});
 document.addEventListener('change',e=>{if(e.target.name==='gbberkas')unggah(e.target.files[0]);else if(e.target.id==='gbdata')hubRender()});
-window.HidroTemplateGeometri={buat,baca,status};hubRender();
+window.HidroTemplateGeometri={angka,buat,baca,status};hubRender();
 })();

@@ -28,6 +28,7 @@ const PAGAR=[
  'uji_kepekaan',           // kepekaan CN dan lag: dasar = Qp tab 5, skenario = tab 5 dengan isian diubah, hitungan terpisah
  'uji_skenario_harian',    // hujan ekstrem 1, 2, 3 hari (5.5): 1 hari = tab 5, frekuensi dan hidrograf vs hitungan terpisah, resapan minimum, simpan-pulihkan, HP 360 px, 4 bahasa
  'uji_genangan_2d',        // 2D genangan banjir (10.4): mesin dan medan vs acuan independen, GeoTIFF, simpan-pulihkan, server mati, DEM sendiri, HP 360 px, 4 bahasa
+ 'uji_penampang_sungai',   // penampang sungai dan tanggul (10.4): normal Manning, ambang tanggul, satu sisi, neraca air, kosong = hasil semula, template Excel, simpan-pulihkan, HP 360 px, 4 bahasa
  'uji_bendungan_peta',     // 10.4 bendungan desain di peta 3D: letak, muka waduk, rekahan membesar, Lihat bendungan, 4 bahasa, kinerja
  'uji_banjir_waduk',       // 10.4 banjir sungai, spillway, overtopping, runtuh: neraca waduk vs solusi analitik dan RK4, hidrograf sendiri, titik awal, isian lama tetap, 4 bahasa
  'uji_muara',              // air sampai laut dan pasang surut (10.4): ramalan vs NOAA dan 25 alat ukur, geser datum vs DEM digeser, sebaran di laut vs rumus, bawaan tetap, simpan-pulihkan, HP 360 px, 4 bahasa
