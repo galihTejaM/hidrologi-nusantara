@@ -19,6 +19,6 @@ const sk={
  'Kecil (isian saja, P24 manual)':[],
  'Sedang (GPM harian 1 titik 25 th + KML)':[{k:'fg',size:200000},{k:'kml',size:31541}],
  'Way Apu (GPM harian 8 titik 27 th + KML)':[{k:'fg',size:600487},{k:'kml',size:31541}],
- 'Besar (GPM 8 titik + KML + DEM 10 MB + tata guna lahan 2 MB + hidrograf)':[{k:'fg',size:600487},{k:'kml',size:31541},{k:'dem',size:10e6},{k:'lcf',size:2e6},{k:'hrf',size:27611}],
+ 'Besar (GPM 8 titik + KML + tata guna lahan 2 MB + hidrograf; DEM hanya di perangkat)':[{k:'fg',size:600487},{k:'kml',size:31541},{k:'lcf',size:2e6},{k:'hrf',size:27611}],
 };
 for(const [n,f] of Object.entries(sk)){const r=proyek(F,f);const raw=f.reduce((a,x)=>a+x.size,0)+F;console.log(n.padEnd(70),'HP',(raw/1024).toFixed(0).padStart(6),'KB | cloud dok',(r.doc/1024).toFixed(0).padStart(6),'KB + indeks',(r.idx/1024).toFixed(1).padStart(5),'KB = ',((r.doc+r.idx)/1024).toFixed(0).padStart(6),'KB,',r.n,'dok (tulis saat unggah)')}
