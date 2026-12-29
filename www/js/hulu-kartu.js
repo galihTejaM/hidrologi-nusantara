@@ -30,15 +30,15 @@ function hujan(){const L=L5(),k=window.HidroHss?HidroHss.utama():'S',t=$('hlkala
 const lama=(n,luas)=>24*n+Math.min(48,Math.max(12,Math.round(.56*Math.sqrt(luas))));
 // luas poligon (km²): cincin pertama dikurangi lubangnya
 const luasDas=P=>{const q=HidroMedan.derajat(P[0][0][0][1]),L=r=>{let a=0;for(let i=0,j=r.length-1;i<r.length;j=i++)a+=r[j][0]*r[i][1]-r[i][0]*r[j][1];return Math.abs(a/2)};return P.reduce((s,C)=>s+C.reduce((t,r,i)=>i?t-L(r):L(r),0),0)*q.x*q.y/1e6};
-function isian(){const P=batas(),H=P.length?hujan():{kurang:'das'},b=$('hldem').files[0],o=P.length?A.outlet():null;if(H.kurang)return{H,sig:''};
+function isian(){const P=batas(),H=P.length?hujan():{kurang:'das'},b=$('hldem').files[0],b1=b||HidroDemPerangkat.harap('hldem'),o=P.length?A.outlet():null;if(H.kurang)return{H,sig:''};
  const w=+$('hllebar').value,lebar=w>0?w:0,luas=luasDas(P),km1=Math.pow(30.87/1000,2),k=K1.find(k=>luas/(k*k*km1)<=SEL[$('hlsel').value])||30;let h=0;for(const C of P)for(const r of C)for(const v of r)h=(h*31+v[0]*1e5+v[1]*7e5)%1e9;
- return{H,P,o,b,k,luas,lebar,jam:lama(H.n,luas),sig:JSON.stringify(['m2',+H.q2.toPrecision(5),lebar,H.n,H.t,H.pe.map(v=>+v.toPrecision(4)),+H.qp.toPrecision(5),Math.round(h),o&&o.slice(0,2).map(v=>+v.toFixed(5)),$('hlsel').value,b?b.name+b.size:''])}}
+ return{H,P,o,b,k,luas,lebar,jam:lama(H.n,luas),sig:JSON.stringify(['m2',+H.q2.toPrecision(5),lebar,H.n,H.t,H.pe.map(v=>+v.toPrecision(4)),+H.qp.toPrecision(5),Math.round(h),o&&o.slice(0,2).map(v=>+v.toFixed(5)),$('hlsel').value,b1?b1.name+b1.size:''])}}
 // ---------- hitung ----------
 const catat=()=>{const e=$('hldata');e.value=JSON.stringify(D);e.dispatchEvent(new Event('change',{bubbles:true}))},selesai=()=>{kerja.terminate();kerja=null;tombol(false);kabar('')};
 const kabar=(t,k)=>A.kabar(t,k,$('hlst')),maju=(t,p)=>A.maju(t,p,$('hlst')),kurang=k=>`<span>${KURANG[k]}</span> <b>${KOSONG}</b>`;
 const tombol=v=>{box.querySelector('[data-hl=hitung]').disabled=v;box.querySelector('[data-hl=henti]').hidden=!v};
 function henti(){batal++;if(kerja){kerja.terminate();kerja=null}tombol(false);kabar('')}
-async function hitung(){const o=isian(),n=++batal,sah=()=>n===batal;if(o.H.kurang)return kabar(kurang(o.H.kurang));
+async function hitung(){if(!await HidroDemPerangkat.bolehHitung('hldem'))return;const o=isian(),n=++batal,sah=()=>n===batal;if(o.H.kurang)return kabar(kurang(o.H.kurang));
  const V=o.P.flat(2),X=V.map(v=>v[0]),Y=V.map(v=>v[1]),mn=a=>a.reduce((p,q)=>Math.min(p,q)),mx=a=>a.reduce((p,q)=>Math.max(p,q)),bb=[mn(X)-.004,mn(Y)-.004,mx(X)+.004,mx(Y)+.004];
  if((bb[2]-bb[0])*(bb[3]-bb[1])*3600*3600>MAKS_1S)return kabar('DAS ini terlalu luas untuk hitungan 2D di perangkat. Batasnya kira-kira 85 km × 85 km.','er');
  tombol(true);if(peta)peta.henti();
@@ -97,7 +97,7 @@ const tampak=()=>{const p=box.closest('section');return box.isConnected&&p&&!p.c
 // hujan hanya dihitung saat kartu terbuka, karena memerlukan semua kejadian hujan di data
 function segarkan(){if(!tampak())return;if(D&&!R&&!kerja)buka=A.bukaHasil('hlbox',buka,D,n=>n===buka&&!R&&!kerja&&D&&A.cap(D)===n.c,r=>{if(r){R=HidroGenanganPeta.siap(r);tampil(false)}else nanti()});const o=isian(),k=$('hlket'),h=keterangan(o.H);if(k.__h!==h){k.__h=h;k.innerHTML=h}$('hllbket').textContent=o.H.kurang?'Jarak antartebing sungai.':`Jarak antartebing sungai. Bila kosong dipakai taksiran ${g(HidroHuluMedan.lebar(o.H.q2),0)} m.`;
  const e=$('hlres'),r=D?hasil(D,A.sidik(o.sig)!==D.sig):'';if(e.__h!==r){e.__h=r;isiUlang(e,r);if(D)pasangGrafik();else GR=[]}box.dataset.nilai=D&&!tutup(D)?`${g(D.qp2,0)} m³/s`:'';if(!R)$('hlpt').hidden=true;try{ccApply(7)}catch(_){}}
-let tm=0;const nanti=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{segarkan()}catch(e){console.error(e)}},200)};
+let tm=0;const nanti=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{segarkan()}catch(e){console.error(e)}},200)};document.addEventListener('hidro-dem',nanti);
 function baca(){let d=null;try{d=JSON.parse($('hldata').value||'null')}catch(_){}D=d&&d.v===1&&Array.isArray(d.q2)?d:null;if(!R||!D||R.sig!==D.sig)R=null;nanti()}
 const judul=q=>[plTr(HidroGenanganPeta.LAPIS[q]==='Animasi'?'Kedalaman (m)':HidroGenanganPeta.LAPIS[q]),`${plTr('Hujan')} ${skenario(D)}, ${plTr(namaT(D.T))}`,(PG.pl&&PG.pl.das)||'DAS'].join(' · ');
 const sumber=()=>[(R.sumberPeta||'').replace(/^Peta dasar: /,''),`Elevasi ${A.SUMBER[R.sumber]}. ESA WorldCover 2021.`].filter(Boolean);

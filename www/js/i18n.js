@@ -350,6 +350,7 @@ const D={
 'Mengimpor… {p}%':['Importing… {p}%','正在导入… {p}%','インポート中… {p}%'],
 'Ekspor selesai ({n}).':['Export finished ({n}).','导出完成（{n}）。','エクスポート完了（{n}）。'],
 'Berkas .hidro.json terlalu besar untuk dibaca. Ekspor ulang dengan versi terbaru (format .hidro).':['This .hidro.json file is too large to read. Export it again with the latest version (.hidro format).','该 .hidro.json 文件过大，无法读取。请用最新版本重新导出（.hidro 格式）。','この .hidro.json は大きすぎて読み込めません。最新版で再エクスポートしてください（.hidro 形式）。'],
+'DEM disimpan di perangkat ini saja (tidak ikut ke cloud).':['The DEM is kept on this device only (not synced to the cloud).','DEM 仅保存在本设备（不同步到云端）。','DEM はこの端末のみに保存（クラウド同期なし）。'],
 '{n} berkas besar disimpan di perangkat ini saja (tidak ikut ke cloud).':['{n} large file(s) kept on this device only (not synced to the cloud).','{n} 个大文件仅保存在本设备（不同步到云端）。','{n} 件の大きなファイルはこの端末のみに保存（クラウド同期なし）。'],
 'Berkas {f} melebihi 8 GB.':['File {f} exceeds 8 GB.','文件 {f} 超过 8 GB。','ファイル {f} が 8 GB を超えています。'],
 'Berkas .hidro rusak atau tidak lengkap.':['The .hidro file is damaged or incomplete.','.hidro 文件已损坏或不完整。','.hidro ファイルが壊れているか不完全です。'],

@@ -57,7 +57,7 @@ const HP={viewport:{width:360,height:780},isMobile:true,hasTouch:true,deviceScal
  await B.evaluate(async()=>{await HidroProyek.del('tanpaizin1');document.dispatchEvent(new Event('hidro-proyek-daftar'))});v=await tunggu(B,'analisa',v=>v&&v.t===AMAN,20000);cek('sesudah dihapus: aman',v&&v.t===AMAN,v);
  // berkas > 25 MB memang tidak diunggah
  await B.evaluate(async()=>{const c=HidroProyek.current();await HidroProyek.filePut({k:c.id+'|besar',files:[{name:'dem.tif',type:'',last:0,blob:new Blob([new Uint8Array(26*1024*1024)])}]});const p=await HidroProyek.get(c.id);p.order=['besar'];await HidroProyek.put(p);document.dispatchEvent(new Event('hidro-proyek-daftar'))});
- v=await tunggu(B,'analisa',v=>v&&/kecuali 1 berkas besar/.test(v.t),15000);cek('berkas besar disebut',v&&/kecuali 1 berkas besar/.test(v.t),v);
+ v=await tunggu(B,'analisa',v=>v&&/kecuali 1 berkas DEM atau berkas besar/.test(v.t),15000);cek('berkas besar disebut',v&&/kecuali 1 berkas DEM atau berkas besar/.test(v.t),v);
 
  console.log('3. Laptop, tema gelap, bahasa, layar masuk');
  await A.evaluate(()=>{HidroUI.closeSheet();document.querySelector('[data-ho="__contoh"]').click()});await sleep(2000);
