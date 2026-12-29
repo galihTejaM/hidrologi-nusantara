@@ -41,29 +41,29 @@ const LOGO='<svg viewBox="0 1.5 24 24" fill="none" stroke="currentColor" stroke-
 
 // isi: hanya fitur yang memang ada di aplikasi (README, fitur.js)
 const LANGKAH=[['1','Data','Impor hujan GPM IMERG, stasiun hujan, batas DAS, sungai, dan DEM.'],
- ['2','Koreksi bias','Samakan hujan satelit dengan stasiun: rasio, MAE, quantile mapping.'],
+ ['2','Koreksi bias','Koreksi hujan satelit terhadap stasiun hujan: rasio, MAE, quantile mapping.'],
  ['3','DAS dan hujan wilayah','Luas, panjang, kemiringan, CN, dan hujan wilayah per sub-DAS.'],
- ['4','Hujan rencana','Uji data, uji kecocokan, dan distribusi Gumbel, LP III, GEV.'],
+ ['4','Hujan rencana','Uji kualitas data, uji kecocokan, serta distribusi Gumbel, LP III, dan GEV.'],
  ['5','Hidrograf banjir','HSS SCS, Snyder, ITB, dan Nakayasu per sub-DAS.'],
  ['8','Waduk dan debit andalan','Penelusuran waduk, banjir desain, F.J. Mock, NRECA.'],
- ['11','Laporan','Excel dengan rumus aktif, laporan Word dan PDF.']];
-const FITUR=[['rain','Hujan satelit yang terkoreksi','Hujan GPM IMERG dibandingkan dengan stasiun, lalu dikoreksi dan diuji validitasnya.',['Rasio, MAE, per interval, quantile mapping','PBIAS, r, dan KGE untuk keputusan pakai data']],
- ['chart','Hujan rencana','Seri hujan maksimum tahunan diuji dulu sebelum dicocokkan ke distribusi.',['Gumbel, Log Normal, Log Pearson III, GEV','Uji Chi-kuadrat dan Kolmogorov-Smirnov','PMP, faktor reduksi luas, dan kurva IDF']],
- ['wave','Hidrograf banjir','Empat HSS, juga per sub-DAS dengan penelusuran Muskingum.',['Pola hujan Mononobe, SCS, Huff, PSA-007','Waktu konsentrasi Kirpich, Kerby, NRCS','Cek kewajaran dan kepekaan parameter']],
- ['map','Peta DAS 2D dan 3D','Batas DAS otomatis dari titik outlet, peta siap cetak, dan genangan 2D.',['Peta A4 dan A3 ke PDF, PNG, SVG','2D genangan banjir di hilir dan hulu']],
- ['drop','Waduk dan debit andalan','Penelusuran banjir waduk sampai ketersediaan air bulanan.',['Modified Puls, pelimpah, dan pintu','Q80 dan Q90, kurva durasi, prakiraan musim BMKG']],
- ['doc','Laporan siap pakai','Hasil langsung jadi berkas yang bisa diserahkan atau diperiksa ulang.',['Excel dengan rumus aktif','Laporan perhitungan Word dan PDF','Isian untuk HEC-HMS']]];
-const NYAMAN=[['save','Tersimpan otomatis','Di HP dan di cloud, bisa dilanjutkan di perangkat lain.'],
- ['off','Tetap jalan tanpa internet','Pustaka dibundel, jadi hitungan tidak butuh sinyal.'],
- ['team','Kerja bersama','Satu Pekerjaan untuk 2–4 orang, dengan giliran edit.'],
+ ['11','Laporan','Lembar Excel dengan rumus aktif serta laporan Word dan PDF.']];
+const FITUR=[['rain','Koreksi bias hujan satelit','Data GPM IMERG dibandingkan dengan data stasiun hujan, kemudian dikoreksi dan divalidasi.',['Rasio, MAE, per interval, quantile mapping','PBIAS, r, dan KGE sebagai dasar kelayakan data']],
+ ['chart','Hujan rencana','Seri hujan harian maksimum tahunan diuji sebelum analisis distribusi frekuensi.',['Gumbel, Log Normal, Log Pearson III, GEV','Uji Chi-kuadrat dan Kolmogorov-Smirnov','PMP, faktor reduksi luas, dan kurva IDF']],
+ ['wave','Hidrograf banjir','Empat metode HSS, termasuk analisis per sub-DAS dengan penelusuran Muskingum.',['Pola hujan Mononobe, SCS, Huff, PSA-007','Waktu konsentrasi Kirpich, Kerby, NRCS','Pemeriksaan kewajaran dan analisis kepekaan parameter']],
+ ['map','Peta DAS 2D dan 3D','Delineasi DAS otomatis dari titik outlet, peta siap cetak, dan pemodelan genangan 2D.',['Peta A4 dan A3 ke PDF, PNG, SVG','Genangan banjir 2D di hilir dan hulu']],
+ ['drop','Waduk dan debit andalan','Penelusuran banjir melalui waduk dan analisis ketersediaan air bulanan.',['Modified Puls, pelimpah, dan pintu','Q80 dan Q90, kurva durasi, prakiraan musim BMKG']],
+ ['doc','Laporan perhitungan','Hasil analisis disusun menjadi dokumen yang dapat diserahkan dan diperiksa ulang.',['Excel dengan rumus aktif','Laporan perhitungan Word dan PDF','Isian untuk HEC-HMS']]];
+const NYAMAN=[['save','Tersimpan otomatis','Tersimpan di perangkat dan cloud, dapat dilanjutkan pada perangkat lain.'],
+ ['off','Perhitungan tanpa internet','Perhitungan tetap berjalan tanpa koneksi internet.'],
+ ['team','Kerja bersama','Satu Pekerjaan untuk 2–4 orang dengan penyuntingan bergiliran.'],
  ['globe','Empat bahasa','Indonesia, English, 中文, dan 日本語.'],
- ['eye','Mudah dibaca','Tema cerah atau gelap, dan huruf bisa diperbesar.'],
- ['lock','Aman','Masuk dengan sidik jari, terkunci sendiri saat ditinggal.']];
+ ['eye','Mudah dibaca','Tema cerah atau gelap dengan ukuran huruf yang dapat diperbesar.'],
+ ['lock','Aman','Autentikasi sidik jari dan penguncian otomatis.']];
 const HJ=[.18,.32,.62,1,.74,.46,.3,.2,.13,.08,.05,.03];   // bentuk hujan jam-jaman untuk ilustrasi, bukan hasil hitungan
 
 function html(){const t=s=>esc(T(s));
- const kartuAndroid=native?`<p class="lead kecil">${t('Anda sedang memakai aplikasi Android ini. Pembaruan diberitahukan otomatis.')}</p>`
-  :`<p class="lead kecil">${t('Berkas APK dari halaman rilis. Bisa dibuka dengan sidik jari dan memberi tahu bila ada versi baru.')}</p><a class="btn blue" id="mkApk" href="#" target="_blank" rel="noopener" hidden>${t('Unduh APK')}</a>`;
+ const kartuAndroid=native?`<p class="lead kecil">${t('Anda sedang menggunakan aplikasi Android. Pembaruan diberitahukan secara otomatis.')}</p>`
+  :`<p class="lead kecil">${t('Berkas APK tersedia di halaman rilis. Mendukung autentikasi sidik jari dan pemberitahuan versi baru.')}</p><a class="btn blue" id="mkApk" href="#" target="_blank" rel="noopener" hidden>${t('Unduh APK')}</a>`;
  const kartuWeb=native&&/^https:\/\//.test(window.HIDRO_WEB_URL||'')?`<button class="btn blue" type="button" data-gweb="1">${t('Buka versi website')}</button>`
   :!native?`<button class="btn blue" type="button" data-mk="in">${t('Masuk')}</button>`:'';
  return `<link rel="stylesheet" href="css/muka-isi.css">
@@ -72,36 +72,36 @@ function html(){const t=s=>esc(T(s));
  <div class="shade" aria-hidden="true"></div>
  <header><div class="nav">
   <a class="brand" href="#" data-ke="atas"><span class="logo">${LOGO}</span><span class="bnama">${t('Hidrologi Nusantara')}</span></a>
-  <nav aria-label="${t('Bagian halaman')}"><a href="#" data-ke="alur">${t('Alur kerja')}</a><a href="#" data-ke="fitur">${t('Fitur')}</a><a href="#" data-ke="acuan">${t('Acuan')}</a><a href="#" data-ke="pakai">${t('HP dan laptop')}</a></nav>
+  <nav aria-label="${t('Bagian halaman')}"><a href="#" data-ke="alur">${t('Alur kerja')}</a><a href="#" data-ke="fitur">${t('Cakupan')}</a><a href="#" data-ke="acuan">${t('Acuan')}</a><a href="#" data-ke="pakai">${t('Perangkat')}</a></nav>
   <div class="bahasa">${pilihBahasa()}</div>
   <button class="btn oren" type="button" data-mk="in">${t('Masuk')}</button>
  </div></header>
  <div class="hin">
   <div class="htext">
-   <p class="kick hn">${t('Analisa hujan dan banjir untuk DAS di Indonesia')}</p>
-   <div class="tenggelam"><h1 id="judul">${t('Dari hujan satelit sampai')} <em>${t('banjir rencana.')}</em></h1></div>
-   <p class="lead hn">${t('Hidrologi Nusantara mengolah hujan GPM IMERG menjadi hujan rencana, hidrograf banjir, penelusuran waduk, dan laporan siap pakai. Satu aplikasi untuk HP Android dan laptop.')}</p>
+   <p class="kick hn">${t('Analisis hujan dan banjir untuk DAS di Indonesia')}</p>
+   <div class="tenggelam"><h1 id="judul">${t('Analisis hujan satelit hingga')} <em>${t('debit banjir rencana.')}</em></h1></div>
+   <p class="lead hn">${t('Hidrologi Nusantara mengolah data hujan satelit GPM IMERG menjadi hujan rencana, hidrograf banjir, penelusuran banjir waduk, dan laporan perhitungan. Tersedia untuk ponsel Android dan laptop.')}</p>
    <div class="cta hn"><button class="btn oren" type="button" data-mk="in">${t('Masuk')}</button><button class="btn garis" type="button" data-mk="up">${t('Buat akun')}</button></div>
   </div>
   <dl class="stats hn">
-   <div><dt>${t('Tab analisa')}</dt><dd><span class="angka" data-n="12">12</span> ${t('langkah')}</dd></div>
+   <div><dt>${t('Tab analisis')}</dt><dd><span class="angka" data-n="12">12</span> ${t('langkah')}</dd></div>
    <div><dt>${t('Hidrograf satuan')}</dt><dd><span class="angka" data-n="4">4</span> ${t('metode HSS')}</dd></div>
    <div><dt>${t('Bahasa tampilan')}</dt><dd><span class="angka" data-n="4">4</span> ${t('bahasa')}</dd></div>
   </dl>
  </div>
 </section>
 <section class="band flow" id="alur"><div class="wrap">
- <div class="shead"><h2>${t('Satu alur, dari data sampai laporan')}</h2><p class="lead">${t('Ikuti langkahnya berurutan. Tiap tab memakai hasil tab sebelumnya, jadi angka di kartu lain ikut berubah saat data diperbarui.')}</p></div>
+ <div class="shead"><h2>${t('Tahapan analisis hidrologi')}</h2><p class="lead">${t('Analisis dilaksanakan secara berurutan. Hasil setiap tahap menjadi masukan tahap berikutnya, sehingga perubahan data memperbarui seluruh perhitungan terkait.')}</p></div>
  <div class="rail" aria-hidden="true"><ol>${LANGKAH.map(x=>`<li>${x[0]}<span> ${t(x[1])}</span></li>`).join('')}</ol><div class="trek"><i id="railBar"></i></div></div>
  <ol class="steps">${LANGKAH.map(x=>`<li><b>${x[0]}</b><h3>${t(x[1])}</h3><p>${t(x[2])}</p></li>`).join('')}</ol>
- <p class="note">${t('Mulai dengan Pekerjaan kosong, atau pakai data contoh DAS Way Apu untuk mencoba semua langkah.')}</p>
+ <p class="note">${t('Analisis dapat dimulai dari Pekerjaan kosong atau dari data contoh DAS Way Apu.')}</p>
 </div></section>
 <section class="band feat" id="fitur"><div class="wrap">
- <div class="shead"><h2>${t('Yang bisa dikerjakan')}</h2><p class="lead">${t('Metode yang biasa dipakai dalam kajian hidrologi bendungan dan sungai, lengkap dengan uji dan cek kewajarannya.')}</p></div>
+ <div class="shead"><h2>${t('Cakupan analisis')}</h2><p class="lead">${t('Metode yang lazim digunakan dalam kajian hidrologi bendungan dan sungai, disertai uji statistik dan pemeriksaan kewajaran hasil.')}</p></div>
  <div class="fgrid">${FITUR.map(f=>`<article class="f"><div class="kp"><span class="ic">${ic(P[f[0]])}</span><h3>${t(f[1])}</h3></div><p>${t(f[2])}</p><ul>${f[3].map(x=>`<li>${t(x)}</li>`).join('')}</ul></article>`).join('')}</div>
 </div></section>
 <section class="band debit"><div class="wrap dgrid">
- <div><h2>${t('Hujan menjadi debit banjir.')}</h2><p class="lead">${t('Hujan rencana dibagi per jam, lalu diubah oleh hidrograf satuan menjadi debit di titik tinjau. Dari situ terbaca debit puncak dan kapan datangnya.')}</p></div>
+ <div><h2>${t('Transformasi hujan menjadi debit banjir')}</h2><p class="lead">${t('Hujan rencana didistribusikan menjadi hujan jam-jaman, kemudian ditransformasikan dengan hidrograf satuan menjadi debit di titik tinjau. Hasilnya berupa debit puncak dan waktu puncak banjir.')}</p></div>
  <figure class="graf" aria-label="${t('Ilustrasi hujan jam-jaman di atas dan hidrograf banjir di bawahnya')}">
   <svg viewBox="0 0 640 340" aria-hidden="true">
    <g class="sumbu"><path d="M40 20V300H620"/></g>
@@ -111,11 +111,11 @@ function html(){const t=s=>esc(T(s));
    <g class="puncak"><path d="M318 92V300" stroke-dasharray="3 5"/><circle cx="318" cy="92" r="7"/><text x="332" y="88">${t('Debit puncak')}</text></g>
    <text class="ket" x="44" y="322">${t('Waktu')}</text><text class="ket" x="612" y="44" text-anchor="end">${t('Hujan jam-jaman')}</text>
   </svg>
-  <figcaption>${t('Ilustrasi bentuk, bukan hasil hitungan.')}</figcaption>
+  <figcaption>${t('Ilustrasi skematis, bukan hasil perhitungan.')}</figcaption>
  </figure>
 </div></section>
 <section class="band debit laju"><div class="wrap dgrid balik">
- <div><h2>${t('Banjir mengalir, waduk meredam.')}</h2><p class="lead">${t('Saat aliran dasar, air waduk keluar lewat bottom outlet. Saat banjir, waduk menampung sebagian air; setelah muka air mencapai mercu, air juga melimpah lewat spillway, dengan debit lebih kecil dan datang lebih lambat.')}</p></div>
+ <div><h2>${t('Redaman banjir oleh waduk')}</h2><p class="lead">${t('Pada kondisi aliran dasar, air waduk dilepaskan melalui bottom outlet. Pada saat banjir, sebagian volume tertampung di waduk; setelah muka air melampaui mercu, air melimpas melalui spillway dengan debit puncak lebih kecil dan waktu puncak lebih lambat.')}</p></div>
  <figure class="graf lajug" aria-label="${t('Peta tampak atas: aliran dasar, hujan lebat di daerah tangkapan air, banjir masuk waduk, dan air lewat spillway')}">
   <div class="adg"><svg class="adegan dasar" viewBox="0 0 640 300" aria-hidden="true"><defs>
  <linearGradient id="mkLgAirA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fb0f0"/><stop offset=".6" stop-color="#2f80cc"/><stop offset="1" stop-color="#1c5c9e"/></linearGradient>
@@ -151,37 +151,37 @@ function html(){const t=s=>esc(T(s));
    <text class="ket" x="44" y="394">${t('Waktu')}</text>
   </svg>
   <ul class="legenda"><li><i class="lm"></i>${t('Masuk waduk')}</li><li><i class="lk"></i>${t('Keluar lewat spillway')}</li></ul>
-  <figcaption>${t('Ilustrasi bentuk, bukan hasil hitungan.')}</figcaption>
+  <figcaption>${t('Ilustrasi skematis, bukan hasil perhitungan.')}</figcaption>
  </figure>
 </div></section>
 <section class="band std" id="acuan"><div class="wrap sgrid">
- <div><h2>${t('Mengikuti acuan resmi')}</h2><p class="lead">${t('Rumus dan langkah analisa mengikuti standar nasional, dengan pilihan yang hasilnya setara HEC-HMS.')}</p></div>
+ <div><h2>${t('Standar dan acuan perhitungan')}</h2><p class="lead">${t('Rumus dan tahapan analisis mengacu pada standar nasional, dengan opsi perhitungan yang setara HEC-HMS.')}</p></div>
  <div class="chips">
   <div class="chip"><strong>SNI 2415:2016</strong><span>${t('Tata cara perhitungan debit banjir rencana')}</span></div>
   <div class="chip"><strong>SNI 3432:2020</strong><span>${t('Banjir desain dan tinggi jagaan bendungan')}</span></div>
   <div class="chip"><strong>${t('Modul BTB 2022')}</strong><span>${t('Modul Balai Teknik Bendungan')}</span></div>
-  <div class="chip hl"><strong>${t('Setara HEC-HMS')}</strong><span>${t('Pilihan hitungan yang diuji terhadap HEC-HMS 4.14')}</span></div>
+  <div class="chip hl"><strong>${t('Setara HEC-HMS')}</strong><span>${t('Opsi perhitungan yang diuji terhadap HEC-HMS 4.14')}</span></div>
  </div>
 </div></section>
 <section class="band easy"><div class="wrap">
- <div class="shead"><h2>${t('Nyaman dari mahasiswa sampai ahli')}</h2><p class="lead">${t('Tampilan ringkas yang mudah dibaca di layar HP, dengan keterangan panjang dilipat agar tidak memenuhi layar.')}</p></div>
+ <div class="shead"><h2>${t('Dirancang untuk mahasiswa hingga tenaga ahli')}</h2><p class="lead">${t('Tampilan ringkas dan mudah dibaca pada layar ponsel, dengan keterangan rinci yang dapat dibuka sesuai kebutuhan.')}</p></div>
  <div class="egrid">${NYAMAN.map(e=>`<div class="e"><i>${ic(P[e[0]])}</i><div><b>${t(e[1])}</b><span>${e[0]==='globe'?esc(T('Indonesia, English, 中文, dan 日本語.')):t(e[2])}</span></div></div>`).join('')}</div>
 </div></section>
 <section class="band ways" id="pakai"><div class="wrap">
- <div class="shead"><h2>${t('Pakai di HP atau laptop')}</h2><p class="lead">${t('Satu akun untuk keduanya. Pekerjaan yang dimulai di HP bisa dilanjutkan di laptop.')}</p></div>
+ <div class="shead"><h2>${t('Tersedia untuk ponsel dan laptop')}</h2><p class="lead">${t('Satu akun berlaku untuk kedua perangkat. Pekerjaan yang dimulai di ponsel dapat dilanjutkan di laptop.')}</p></div>
  <div class="wgrid">
   <div class="w"><h3>${t('Aplikasi Android')}</h3>${kartuAndroid}</div>
-  <div class="w"><h3>${t('Website')}</h3><p class="lead kecil">${t('Langsung di Chrome, di laptop maupun HP, tanpa memasang apa pun. Di layar lebar, menu langkah pindah ke kolom kiri dan tabel muat tanpa digeser.')}</p>${kartuWeb}</div>
+  <div class="w"><h3>${t('Website')}</h3><p class="lead kecil">${t('Dapat diakses melalui Chrome di laptop maupun ponsel tanpa pemasangan. Pada layar lebar, menu tahapan berada di kolom kiri dan tabel tampil penuh.')}</p>${kartuWeb}</div>
  </div>
 </div></section>
 <section class="band end" id="akhir">
  <div class="malam" aria-hidden="true"></div><div class="bintang" aria-hidden="true"></div>
- <div class="wrap" id="akhirIsi"><h2>${t('Mulai analisa DAS-mu hari ini')}</h2><p class="lead">${t('Buat akun dengan email atau Google, lalu buka Pekerjaan pertamamu.')}</p>
+ <div class="wrap" id="akhirIsi"><h2>${t('Mulai analisis hidrologi DAS Anda')}</h2><p class="lead">${t('Buat akun dengan email atau Google, kemudian buat Pekerjaan pertama Anda.')}</p>
   <div class="cta"><button class="btn pri" type="button" data-mk="up">${t('Buat akun')}</button><button class="btn sec" type="button" data-mk="in">${t('Saya sudah punya akun')}</button></div></div>
 </section>
 <footer class="band"><div class="wrap">
  <p><b>${t('Hidrologi Nusantara')}</b>: ${t('Analisa Hujan dan Banjir')}.</p>
- <p>${t('Hasil aplikasi adalah alat bantu analisis. Verifikasi dengan data resmi dan penilaian ahli sebelum dipakai untuk desain.')}</p>
+ <p>${t('Hasil aplikasi merupakan alat bantu analisis dan wajib diverifikasi dengan data resmi serta penilaian tenaga ahli sebelum digunakan untuk desain.')}</p>
  <div class="kontak" aria-label="${t('Kontak')}">
   <p class="penyusun"><span>${t('Penyusun')}:</span> <span class="kgrup"><a href="${LINKEDIN}" target="_blank" rel="noopener noreferrer" data-luar>Galih Teja Mukti, S.T</a>
    <span class="kwa"><a class="ln" href="${LINKEDIN}" target="_blank" rel="noopener noreferrer" data-luar aria-label="${t('Profil LinkedIn Galih Teja Mukti')}" title="LinkedIn"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><rect width="24" height="24" rx="5" fill="currentColor"/><path fill="#0b1633" d="M6.9 9.6h2.6V18H6.9zM8.2 5.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM11.1 9.6h2.5v1.15h.04c.35-.66 1.2-1.36 2.47-1.36 2.64 0 3.13 1.74 3.13 4V18h-2.6v-4.1c0-.98-.02-2.24-1.36-2.24-1.37 0-1.58 1.07-1.58 2.17V18h-2.6z"/></svg></a>

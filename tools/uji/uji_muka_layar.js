@@ -24,6 +24,12 @@ const LAYAR=[
  await new Promise(r=>s.listen(0,'127.0.0.1',r));const U=`http://127.0.0.1:${s.address().port}/index.html`;
  // tanpa kata "gratis" di teks yang tampil (kode sumber halaman muka dan kamus terjemahannya)
  for(const f of ['js/muka.js','js/i18n-muka.js','css/muka-isi.css'])cek(`${f}: tanpa kata "gratis"`,!/gratis/i.test(fs.readFileSync(path.join(WWW,f),'utf8')));
+ // kalimat formal: setiap teks t('…') dan daftar LANGKAH/FITUR/NYAMAN punya terjemahan lengkap 3 bahasa; judul bagian memakai istilah teknis
+ {const sumber=fs.readFileSync(path.join(WWW,'js/muka.js'),'utf8'),kamus={};require('vm').runInNewContext(fs.readFileSync(path.join(WWW,'js/i18n-muka.js'),'utf8'),{window:{HidroI18n:1},HidroI18n:{add:o=>Object.assign(kamus,o)}});
+  const teks=[...sumber.matchAll(/\bt\('((?:\\.|[^'\\])+)'\)/g)].map(m=>m[1]);for(const n of ['LANGKAH','FITUR','NYAMAN']){const m=sumber.match(new RegExp('const '+n+'=(\\[[\\s\\S]*?\\]);\\n'));for(const x of require('vm').runInNewContext(m[1]))teks.push(...x.slice(1).flat())}
+  const kurang=[...new Set(teks)].filter(x=>!(kamus[x]&&kamus[x].length===3&&kamus[x].every(Boolean))&&!/^(Hidrologi Nusantara)$/.test(x));
+  cek(`kamus halaman muka lengkap 3 bahasa (${new Set(teks).size} teks)`,teks.length>90&&!kurang.length,kurang);
+  cek('judul bagian formal: Cakupan analisis, Tahapan analisis hidrologi, Redaman banjir oleh waduk',['Cakupan analisis','Tahapan analisis hidrologi','Redaman banjir oleh waduk'].every(x=>teks.includes(x))&&!teks.includes('Yang bisa dikerjakan'))}
  const css=fs.readFileSync(path.join(WWW,'css/muka-isi.css'),'utf8');
  cek('zona aman poni/notch iPhone (env safe-area) dan 100svh dipakai',/safe-area-inset-top/.test(css)&&/safe-area-inset-bottom/.test(css)&&/100svh/.test(css)&&/viewport-fit=cover/.test(fs.readFileSync(path.join(WWW,'index.html'),'utf8')));
  const mesin=(process.argv[2]?[process.argv[2]]:['chromium','webkit']);const ringkas=[];
@@ -94,7 +100,7 @@ const LAYAR=[
    await pg.evaluate(()=>{const m=document.getElementById('muka');m.scrollTop=(m.shadowRoot.querySelector('#fitur')||m.shadowRoot.querySelector('.fgrid')).offsetTop});await sleep(1000);await pg.screenshot({path:path.join(OUT,`${nm}-gelap-fitur.png`)});
    cek(`${nm} tema gelap: teks terang`,/rgb\((2[0-4]\d|25[0-5]|1[6-9]\d)/.test(t),t);cek(`${nm} tema gelap: tanpa galat`,!err.length,err);await c.close()}
   {const {c,pg,err}=await buka({w:412,h:915,dpr:2.625,sentuh:1,apk:1});const u=await ukur(pg);
-   const a=await pg.evaluate(()=>{const r=document.getElementById('muka').shadowRoot;return{unduh:!!r.querySelector('#mkApk'),teks:/Anda sedang memakai aplikasi Android/.test(r.textContent),web:!!r.querySelector('[data-gweb]')}});
+   const a=await pg.evaluate(()=>{const r=document.getElementById('muka').shadowRoot;return{unduh:!!r.querySelector('#mkApk'),teks:/Anda sedang menggunakan aplikasi Android/.test(r.textContent),web:!!r.querySelector('[data-gweb]')}});
    cek(`${nm} APK 412×915: tanpa tombol Unduh APK, ada keterangan aplikasi Android dan tombol versi website`,u&&!u.apk&&!a.unduh&&a.teks&&a.web&&u.geser<=1,{u,a});
    await pg.screenshot({path:path.join(OUT,`${nm}-apk-atas.png`)});cek(`${nm} APK: tanpa galat`,!err.length,err);await c.close()}
   // layar kunci (akun tersimpan) di HP: tombol Halaman muka ada, halaman muka terbuka lewat tombol itu, Masuk kembali ke layar kunci
@@ -135,7 +141,7 @@ const LAYAR=[
    cek(`${nm} pilihan bahasa di kepala halaman muka (360 px): ada, terbuka, 4 bahasa, muat di layar`,k.ada&&k.buka&&k.pilihan===4&&k.muat&&k.menu,k);
    await Promise.all([pg.waitForEvent('load'),pg.evaluate(()=>document.getElementById('muka').shadowRoot.querySelector('.bhsmenu [data-lang="ja"]').click())]).catch(()=>{});
    await pg.waitForFunction(()=>{const m=document.getElementById('muka');return m&&!m.hidden&&m.dataset.siap},null,{timeout:45000}).catch(()=>{});await sleep(1500);
-   const j=await pg.evaluate(()=>{const r=document.getElementById('muka').shadowRoot;return{judul:r.querySelector('#judul').textContent.replace(/\s+/g,' ').includes('衛星雨量から'),kode:r.querySelector('[data-bhs] span').textContent,lang:HidroI18n.lang}});
+   const j=await pg.evaluate(()=>{const r=document.getElementById('muka').shadowRoot;return{judul:r.querySelector('#judul').textContent.replace(/\s+/g,' ').includes('衛星雨量の解析から'),kode:r.querySelector('[data-bhs] span').textContent,lang:HidroI18n.lang}});
    await pg.evaluate(()=>document.getElementById('muka').shadowRoot.querySelector('[data-mk="up"]').click());await sleep(800);
    const chip=await pg.evaluate(()=>{const b=document.querySelector('#glang [data-lang="ja"]');return!!b&&b.classList.contains('on')});
    await Promise.all([pg.waitForEvent('load'),pg.evaluate(()=>document.querySelector('#glang [data-lang="en"]').click())]).catch(()=>{});
@@ -146,8 +152,8 @@ const LAYAR=[
    cek(`${nm} pilihan bahasa: tanpa galat`,!err.length,err);await c.close()}
   {const {c,pg,err}=await buka({w:390,h:844,dpr:3,sentuh:1,diam:1});const d=await pg.evaluate(()=>{const r=document.getElementById('muka').shadowRoot;return{kata:r.querySelectorAll('.kata').length,tersembunyi:[...r.querySelectorAll('p,h2,.f')].filter(e=>e.offsetParent&&+getComputedStyle(e).opacity<.9).length}});
    cek(`${nm} gerak dikurangi: tanpa animasi huruf, semua teks langsung terlihat`,d.kata===0&&d.tersembunyi===0,d);cek(`${nm} gerak dikurangi: tanpa galat`,!err.length,err);await c.close()}
-  for(const [lang,kata] of [['en','From satellite rainfall to'],['zh','从卫星降雨到'],['ja','衛星雨量から']]){const {c,pg,err}=await buka({w:360,h:800,dpr:3,sentuh:1,lang});const u=await ukur(pg);
-   const t=await pg.evaluate(k=>{const r=document.getElementById('muka').shadowRoot;return{judul:r.querySelector('#judul').textContent.replace(/\s+/g,' ').includes(k),sisa:/Dari hujan satelit|Alur kerja|Buat akun|Saya sudah punya akun/.test(r.textContent)}},kata);
+  for(const [lang,kata] of [['en','From satellite rainfall analysis to'],['zh','从卫星降雨分析到'],['ja','衛星雨量の解析から']]){const {c,pg,err}=await buka({w:360,h:800,dpr:3,sentuh:1,lang});const u=await ukur(pg);
+   const t=await pg.evaluate(k=>{const r=document.getElementById('muka').shadowRoot;return{judul:r.querySelector('#judul').textContent.replace(/\s+/g,' ').includes(k),sisa:/hujan satelit|Cakupan analisis|Tahapan analisis|Redaman banjir|Alur kerja|Buat akun|Saya sudah punya akun/.test(r.textContent)}},kata);
    cek(`${nm} ${lang} 360 px: diterjemahkan, tanpa sisa teks Indonesia, tanpa geser samping`,u&&t.judul&&!t.sisa&&u.geser<=1&&!u.luar,{u,t});
    if(lang==='ja')await pg.screenshot({path:path.join(OUT,`${nm}-ja-atas.png`)});cek(`${nm} ${lang}: tanpa galat`,!err.length,err);await c.close()}
   await br.close()}
