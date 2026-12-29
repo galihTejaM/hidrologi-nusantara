@@ -60,7 +60,7 @@ const U='http://127.0.0.1:8790/index.html';
  cek('rentang CN sub-DAS 65–88 tercatat',c1.min===65&&c1.max===88,c1);
  await tab(pg,6);await sleep(500);
  const c2=await pg.evaluate(()=>{const t=document.querySelector('#sdcn .sdcnt');return{t:t&&t.textContent,v:t&&[...new Set([...t.querySelectorAll('.cnin')].map(e=>e.value))].sort().join()}});
- cek('kartu 3.2 CN: tabel CN per sub-DAS (sumber "diketik", 65 dan 88)',c2.t&&/CN dipakai per sub-DAS/.test(c2.t)&&/diketik/.test(c2.t)&&c2.v==='65,88',c2);
+ cek('kartu 3.2 CN: tabel CN per sub-DAS (sumber "diketik", 65 dan 88)',c2.t&&/CN digunakan per sub-DAS/.test(c2.t)&&/diketik/.test(c2.t)&&c2.v==='65,88',c2);
  await pg.evaluate(()=>{SB.rows=null;calc()});await sleep(400);
  let c3=await pg.evaluate(()=>{const R=sbRows();return{cn:[...new Set(R.map(r=>r.CN))],src:[...new Set(R.map(r=>r.cnSrc))]}});await sleep(400);
  c3.warn=await pg.evaluate(()=>/data perlu dilengkapi/.test(document.querySelector('#sdcn .sdcnt').textContent));
@@ -69,7 +69,7 @@ const U='http://127.0.0.1:8790/index.html';
  console.log('4. Wajib sub-DAS: DAS satu poligon');
  const w=await pg.evaluate(async()=>{const bak=PG.polys;PG.polys=[bak[0]];pgRender();await new Promise(r=>setTimeout(r,900));const o={sd:!!LAST.sd,bar:!!document.querySelector('#sdb>.sdwj'),btn:!document.getElementById('sdb').classList.contains('min'),t5:!!document.querySelector('#out .sdw'),bagi:!!document.querySelector('[data-sdbagi]'),m:LAST.mS,lump:!!LAST.lump};
   PG.polys=bak;pgRender();await new Promise(r=>setTimeout(r,900));o.balik=!!LAST.sd;o.hilang=!document.querySelector('#sdb>.sdwj');return o});
- cek('satu poligon: hitungan DAS utuh, kotak merah Wajib sub-DAS di kartu 3.1 (terbuka) dan tab 5, tombol Bagi otomatis',!w.sd&&!w.lump&&w.bar&&w.btn&&w.t5&&w.bagi,w);
+ cek('satu poligon: perhitungan DAS utuh, kotak merah Wajib sub-DAS di kartu 3.1 (terbuka) dan tab 5, tombol Bagi otomatis',!w.sd&&!w.lump&&w.bar&&w.btn&&w.t5&&w.bagi,w);
  cek('sub-DAS dikembalikan: model sub-DAS aktif lagi, kotak wajib hilang',w.balik&&w.hilang,w);
 
  console.log('5. Tema gelap dan bahasa Inggris');

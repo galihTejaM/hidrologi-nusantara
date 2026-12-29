@@ -73,7 +73,7 @@ const sse=(t,p='gemini')=>t.match(/[\s\S]{1,60}/g).map(x=>`data: ${JSON.stringif
 
  console.log('2. Data contoh Way Apu, laptop');
  {const pg=await buka();const a0=await laporan(pg);await pg.tab11();
-  cek('tanpa draf: laporan memakai kalimat pola',/\[Ceritakan mengapa debit banjir/.test(a0.a)&&!a0.pb&&/^\[Bila memakai alat AI/.test(a0.ai));
+  cek('tanpa draf: laporan memakai kalimat pola',/\[Ceritakan mengapa debit banjir/.test(a0.a)&&!a0.pb&&/^\[Bila menggunakan alat AI/.test(a0.ai));
   cek('satu tombol AI di tab 11; tombol lama tidak ada',await pg.evaluate(()=>[...document.querySelectorAll('#p3 button')].filter(b=>/\bAI\b|Claude/.test(b.textContent)).length===1));
   await pg.susun();const q=pg.S.req[0],kirim=JSON.stringify(q.b),D=JSON.parse(await nilai(pg));
   const nama=await pg.evaluate(()=>[PG.pl&&PG.pl.das,...GSALL.map(s=>s.name),...Object.keys(GPMB||{})].filter(Boolean));
@@ -87,7 +87,7 @@ const sse=(t,p='gemini')=>t.match(/[\s\S]{1,60}/g).map(x=>`data: ${JSON.stringif
   const ab=await pg.evaluate(async()=>{const x=(await rpBuild()).find(b=>b.t==='abs');return[x.id,x.en]});
   cek('abstrak Indonesia dan Inggris dari AI, tanpa rujukan, format angka sesuai bahasa',/^Banjir rencana DAS Way Apu dihitung dari hujan satelit\. Hujan 100 tahun sebesar 190,8 mm dan debit puncaknya 1\.567 m³\/dt\.$/.test(ab[0])&&/^Design floods in the Way Apu watershed were estimated from satellite rainfall over \d+ years\. The 100-year design rainfall is 190\.8 mm and the peak discharge is 1,567 m³\/s\.$/.test(ab[1]),ab);
   cek('kesimpulan AI yang lengkap menggantikan pola',/^Distribusi GEV-Max memberi hujan 190,8 mm/.test(a1.kes),a1.kes);
-  cek('laporan: Pembahasan di 5 bagian, "kegiatan ini", rujukan masuk Lampiran A',a1.pb===5&&/Kegiatan ini memakai data tahun 1998/.test(a1.b)&&/Gupta/.test(a1.b)&&/semua angka berasal dari hasil perhitungan/.test(a1.b),a1.pb);
+  cek('laporan: Pembahasan di 5 bagian, "kegiatan ini", rujukan masuk Lampiran A',a1.pb===5&&/Kegiatan ini menggunakan data tahun 1998/.test(a1.b)&&/Gupta/.test(a1.b)&&/semua angka berasal dari hasil perhitungan/.test(a1.b),a1.pb);
   cek('semua tabel dan Qp sama dengan sebelum memakai AI (518,9 dan 636,7)',a1.tab===a0.tab&&Math.abs(a1.q1-518.94)<.05&&Math.abs(a1.l1-636.74)<.05&&a1.q0===a1.q1,[a1.q1,a1.l1,a1.tab===a0.tab?'':JSON.parse(a0.tab).map((x,i)=>[JSON.stringify(x),JSON.stringify(JSON.parse(a1.tab)[i])]).filter(x=>x[0]!==x[1]).map(x=>{let i=0;while(x[0][i]===(x[1]||'')[i])i++;return x.map(y=>(y||'').slice(Math.max(0,i-120),i+120))})]);
   await pg.evaluate(async()=>{const e=document.querySelector('[name="nr-kesimpulan"]');e.value='Kesimpulan saya sendiri 888.';e.dispatchEvent(new Event('input',{bubbles:true}));await jeda(800)});
   const a2=await laporan(pg),w=await pg.evaluate(()=>document.querySelector('[name="nr-kesimpulan"]').parentElement.querySelector('.nrw').textContent);
@@ -106,7 +106,7 @@ const sse=(t,p='gemini')=>t.match(/[\s\S]{1,60}/g).map(x=>`data: ${JSON.stringif
  {const pg=await buka();await pg.tab11();pg.S.mode='potong';await pg.susun();let D=JSON.parse(await nilai(pg));
   cek('jawaban terpotong: bab yang kurang diminta sekali lagi, lalu digabung',pg.S.req.length===2&&pg.S.req[1].b.bab.join()==='pendahuluan,kesimpulan,abstrak,abstract'&&Object.keys(D.bab).length===9&&/Gemini.* \+ DeepSeek/.test(D.model),[pg.S.req.map(x=>x.b.bab.join()),D.model]);
   pg.S.mode='potong2';await pg.susun();const st=()=>pg.evaluate(()=>[document.getElementById('nrbasi').textContent,HidroNarasi.keterangan((t,v)=>t.replace(/\{(\w)\}/g,(m,k)=>v[k])),!!document.querySelector('[data-nr="lengkapi"]')]);let s=await st();
-  cek('tetap kurang: kartu dan pratinjau menyebut jumlah bab, bab bawaan, dan tombol Lengkapi',/dipakai di 5 dari 9 bab\..*Masih kalimat bawaan: Pendahuluan, Kesimpulan, Abstrak/.test(s[0])&&/5 dari 9/.test(s[1])&&s[2],s);
+  cek('tetap kurang: kartu dan pratinjau menyebut jumlah bab, bab bawaan, dan tombol Lengkapi',/digunakan di 5 dari 9 bab\..*Masih kalimat bawaan: Pendahuluan, Kesimpulan, Abstrak/.test(s[0])&&/5 dari 9/.test(s[1])&&s[2],s);
   if(OUT){await pg.evaluate(()=>document.getElementById('nrbox').scrollIntoView({block:'center'}));await pg.screenshot({path:OUT+'/laptop-kurang.png'})}
   const h0=JSON.parse(await nilai(pg)).bab.hujan;pg.S.mode='ok';await pg.evaluate(()=>document.querySelector('[data-nr="lengkapi"]').click());await pg.waitForFunction(()=>/sudah masuk/.test(document.getElementById('nrbasi').textContent),null,{timeout:20000}).catch(()=>{});s=await st();D=JSON.parse(await nilai(pg));
   cek('Lengkapi: hanya bab yang kurang yang ditulis, bab lama tetap',/sudah masuk/.test(s[0])&&/9 dari 9/.test(s[1])&&!s[2]&&D.bab.hujan===h0&&pg.S.req[pg.S.req.length-1].b.bab.length===4,s);
@@ -142,7 +142,7 @@ const sse=(t,p='gemini')=>t.match(/[\s\S]{1,60}/g).map(x=>`data: ${JSON.stringif
   cek('saat menulis: persentase naik, lalu diganti satu tombol pratinjau',lp.length>4&&lp.every((v,i)=>!i||v>=lp[i-1])&&lp[0]<lp[lp.length-1]&&lp[lp.length-1]<100&&await pg.evaluate(()=>!document.getElementById('nrdraf').open&&!document.querySelector('.nrjl')&&/sudah masuk/.test(document.getElementById('nrbasi').textContent)&&document.querySelector('[data-nr="lihat"]').checkVisibility()),lp);
   if(OUT)await pg.screenshot({path:OUT+'/hp-selesai.png'});
   await pg.evaluate(()=>document.querySelector('[data-nr="lihat"]').click());await pg.waitForSelector('#hpv',{timeout:120000});
-  cek('"Terapkan" membuka pratinjau yang memuat narasi AI',/dihitung dari hujan satelit pada 8/.test(await pg.evaluate(async()=>(await rpBuild()).map(b=>b.x||'').join(' ')))&&await pg.evaluate(()=>document.querySelectorAll('#hpv .pvpage').length>5&&/dipakai di 9 dari 9 bab/.test(document.getElementById('hpv').textContent)));
+  cek('"Terapkan" membuka pratinjau yang memuat narasi AI',/dihitung dari hujan satelit pada 8/.test(await pg.evaluate(async()=>(await rpBuild()).map(b=>b.x||'').join(' ')))&&await pg.evaluate(()=>document.querySelectorAll('#hpv .pvpage').length>5&&/digunakan di 9 dari 9 bab/.test(document.getElementById('hpv').textContent)));
   await pg.click('#hpv [data-pvx]');await sleep(400);
   cek('dimatikan: status jelas; tombol Terapkan menyalakan lagi dan membuka pratinjau',await pg.evaluate(async()=>{const e=document.querySelector('.nrpakai'),g=v=>{e.checked=v;e.dispatchEvent(new Event('change',{bubbles:true}));return document.getElementById('nrbasi').textContent};return /tidak dipakai/.test(g(false))&&(document.querySelector('[data-nr="lihat"]').click(),e.checked)&&/sudah masuk/.test(document.getElementById('nrbasi').textContent)}));await pg.waitForSelector('#hpv',{timeout:60000});await pg.click('#hpv [data-pvx]');await sleep(400);
   pg.S.tunda=700;await pg.susun();cek('nama Pekerjaan tidak dikirim',!/Rahasia/.test(JSON.stringify(pg.S.req[0].b)));const v=await nilai(pg);
@@ -159,6 +159,6 @@ const sse=(t,p='gemini')=>t.match(/[\s\S]{1,60}/g).map(x=>`data: ${JSON.stringif
  console.log('4. Bahasa');
  for(const b of ['en','zh','ja']){const pg=await buka({},b);await pg.tab11();await pg.susun();await pg.evaluate(async()=>{const e=document.querySelector('[name="nr-hujan"]');e.value+=' Nilai 777.';e.dispatchEvent(new Event('input',{bubbles:true}));await jeda(900)});
   const t=await pg.evaluate(()=>{const c=document.getElementById('nrbox').cloneNode(true);c.querySelectorAll('.notr,textarea').forEach(e=>e.remove());return c.textContent+' '+document.getElementById('nrlap').textContent}),D=JSON.parse(await nilai(pg));
-  const m=t.match(/.{0,20}(?<![\p{L}])(yang|dan|dengan|untuk|dari|tidak|dipakai|hujan|draf|pakai|angka|kalimat|kesimpulan|kalibrasi|tulis)(?![\p{L}]).{0,20}/iu);
+  const m=t.match(/.{0,20}(?<![\p{L}])(yang|dan|dengan|untuk|dari|tidak|dipakai|digunakan|hujan|draf|pakai|gunakan|angka|kalimat|kesimpulan|kalibrasi|tulis)(?![\p{L}]).{0,20}/iu);
   cek(b.toUpperCase()+': tampilan diterjemahkan, narasi tetap Indonesia dengan angka Indonesia',!m&&/190,8 mm/.test(D.bab.kesimpulan),m&&m[0]);await pg.context().close()}
  cek('tanpa galat halaman',!err.length,err);console.log(`${ok} lulus, ${gagal} gagal`);await br.close();process.exit(gagal?1:0)})();

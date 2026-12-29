@@ -19,7 +19,7 @@ const sama=P=>P.every(([id,v])=>Math.abs(angka(id)-v)<=MIN_SELISIH*Math.max(1,Ma
 const JR=[9,'Geometri bangunan','8.1'],nomor=()=>`<span class="notr sdnj" data-j="${JR[0]}|${JR[1]}">${noJ(...JR)}</span>`;
 let usul={};
 function tulis(id,P,isi){const el=$(id);if(!el)return;usul[id]=P;const h=!P?`<span>Data waduk belum diisi.</span> <span>Isi di</span> ${nomor()}.`
-  :sama(P)?`<span>Sama dengan data waduk di</span> ${nomor()}.`:`${isi} <button type="button" class="btn sg" data-waduk="${id}">Pakai angka ini</button>`;
+  :sama(P)?`<span>Sama dengan data waduk di</span> ${nomor()}.`:`${isi} <button type="button" class="btn sg" data-waduk="${id}">Gunakan angka ini</button>`;
  if(el.__h!==h){el.__h=h;el.innerHTML=h}}
 // sesudah jenis bangunan dipilih, geometri-kartu.js mengisi angka turunannya sendiri, jadi tawaran di sini tidak diperlukan
 function segarkan(){const ikut=!!(window.HidroGeometri&&HidroGeometri.aktif&&HidroGeometri.aktif());['krbwd','sjwd'].forEach(i=>{if($(i))$(i).hidden=ikut});if(ikut)return;const m=$('krbmode');if(m&&$('krbwd')){const t=runtuh(m.value!=='piping');

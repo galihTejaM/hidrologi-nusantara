@@ -56,6 +56,6 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
   const r=await pg.evaluate(async()=>{document.querySelector('#nv button[data-i="6"]').click();await new Promise(r=>setTimeout(r,1500));const b=HidroDaftarCek.butir();return{w:document.documentElement.scrollWidth,tag:[...document.querySelectorAll('#p6 .hubt')].length,cek:b.filter(x=>x.t==='Batas DAS dan sub-DAS').map(x=>x.s).join()}});
   cek('laptop gelap: tab 3 memuat status ketiganya, daftar cek memuat perbandingan luas',r.w<=1366&&r.tag>=4&&r.cek==='ok',r);await pg.context().close()};
  const bahasa=async h=>{const pg=await buka(h);await pg.naik('kmldas',F.sub);await pg.naik('kml',F.kurang);await pg.naik('kmlriv',F.das);const t=await pg.evaluate(async()=>{await new Promise(r=>setTimeout(r,800));return[...document.querySelectorAll('#hub .hubr[data-hub^="kml"],#hub>.w')].map(e=>e.innerText).join(' ')});
-  cek(h.toUpperCase()+': kartu impor dan peringatan diterjemahkan',!/(wajib|dipakai|Belum|Sungai|Hapus|Berkas|Luas|Debit|Gagal|ruas|Batas)/.test(t)&&t.length>80,t);await pg.context().close()};
+  cek(h.toUpperCase()+': kartu impor dan peringatan diterjemahkan',!/(wajib|dipakai|digunakan|Belum|Sungai|Hapus|Berkas|Luas|Debit|Gagal|ruas|Batas)/.test(t)&&t.length>80,t);await pg.context().close()};
  await p0.context().close();await Promise.all([utama(),kosong(),gabungan()]);await Promise.all([tampil(),...['en','zh','ja'].map(bahasa)]);
  cek('tanpa galat halaman',!err.length,err);console.log(`${ok} lulus, ${gagal} gagal`);await br.close();process.exit(gagal?1:0)})();

@@ -113,7 +113,7 @@
 'Aliran dasar':['Baseflow','基流','基底流量'],
 'Hujan lebat di DTA':['Heavy rain in the catchment','集水区强降雨','集水域で豪雨'],
 'Banjir':['Flood','洪水','洪水'],
-'Lewat spillway':['Over the spillway','经溢洪道泄洪','洪水吐から越流'],
+'Lewat spillway':['Over the spillway','经溢洪道泄洪','洪水吐から越流'],'Melalui spillway':['Over the spillway','经溢洪道泄洪','洪水吐から越流'],
 'Bendungan':['Dam','大坝','ダム'],
 'Muka air naik':['Water level rises','水位上涨','水位が上昇'],
 'Titik tinjau':['Outlet','控制点','対象地点'],

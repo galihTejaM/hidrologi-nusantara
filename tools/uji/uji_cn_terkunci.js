@@ -32,7 +32,7 @@ const Pe=(P,cn)=>{const S=25400/cn-254;return P>.2*S?(P-.2*S)**2/(P+.8*S):0};
   const t=await pg.evaluate(async()=>{await ketik(2,'70');await HidroProyek.save();return st()});await pg.ulang();
   const u=await pg.evaluate(async()=>{const a=st();await ubah('iCN','80');return{a,b:st()}});
   cek('CN yang diketik pengguna tetap sesudah dibuka lagi, baris lain ikut CN DAS',t.catat==='{"2":"t"}'&&u.a.q===t.q&&u.b.cn[2]===70&&u.b.cn.every((v,i)=>i===2||v===80)&&!u.b.kabar,u);
-  cek('keterangan jumlah sub-DAS dengan CN sendiri',/tidak dipakai 1 dari 17 sub-DAS/.test(u.b.ket),u.b.ket);
+  cek('keterangan jumlah sub-DAS dengan CN sendiri',/tidak digunakan 1 dari 17 sub-DAS/.test(u.b.ket),u.b.ket);
   const r=await pg.evaluate(async()=>{document.getElementById('sbreset').click();await jeda();return st()});cek('Kembalikan nilai awal melepas CN yang diketik',r.ed===0&&r.cn.every(v=>v===80)&&r.catat==='{}',r);
   // disinkronkan dari perangkat lain
   const k=await pg.evaluate(async()=>{const f={},key=e=>e.closest('section').id+'|k=CN&sb='+e.dataset.sb;document.querySelectorAll('#sbbox [data-k="CN"]').forEach(e=>f[key(e)]=e.dataset.sb==='3'?'65':'85');f['#iCN']='85';f['#sbcned']='{"3":"t"}';await HidroProyek.terapkan(f);await jeda();const a=st();await ubah('iCN','82');return{a,b:st()}});

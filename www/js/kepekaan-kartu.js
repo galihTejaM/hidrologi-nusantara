@@ -13,17 +13,17 @@ function grafik(H,L){const Q0=L.Qb||0,atas=Q0+0.005*(Math.max(...H.r.map(x=>x.qp
  return chart({t:'Kepekaan hidrograf terhadap CN dan lag',k:'kepekaan',mode:'lin',xl:'Waktu (jam)',yl:'Debit Q (m³/s)',x:[...Array(n).keys()],xp:'Jam ke-',u:' m³/s',cap:'<span>Garis berwarna putus-putus = nilai diturunkan; garis abu tipis = kombinasi.</span>',
   s:H.r.map(x=>Object.assign({type:'line',n:nama(x),y:x.q.slice(0,n),smooth:1,pk:x.jenis==='dasar'?1:0},gaya(x)))})}
 function hasil(L,k){const H=L&&HidroKepekaan.hitung(L,k);if(!H)return '<div class="nt mt">Hidrograf tab 5 belum dapat dihitung.</div>';
- const d=H.r[0];if(!(d.vol>0))return '<div class="nt mt">Belum ada limpasan langsung pada hujan rencana ini, jadi kepekaan tidak dapat dinilai.</div>';
+ const d=H.r[0];if(!(d.vol>0))return '<div class="nt mt">Belum ada limpasan langsung pada hujan rencana ini, sehingga kepekaan tidak dapat dinilai.</div>';
  const mn=H.r.reduce((a,x)=>x.qp<a.qp?x:a),mx=H.r.reduce((a,x)=>x.qp>a.qp?x:a),rentang=j=>H.r.filter(x=>x.jenis===j).map(x=>x.dq),cn=rentang('cn'),lag=rentang('lag'),besar=a=>Math.max(...a.map(Math.abs)),peka=besar(cn)>=besar(lag);
  // data-tc: tabel.js tidak memotong tabel ini, kesembilan skenario selalu tampil
  return `<div class="k mt"><div><b>${g(d.qp)} m³/s</b><span>Qp garis dasar</span></div><div><b>${g(mn.qp)} m³/s</b><span>Qp terkecil</span></div><div class="kmx"><b>${g(mx.qp)} m³/s</b><span>Qp terbesar</span></div></div>
  <p class="kpinti"><b>${peka?'Qp lebih peka terhadap CN.':'Qp lebih peka terhadap lag.'}</b> <span class="notr">CN ±10%: Qp ${persen(cn[0])} / ${persen(cn[1])};</span> <span>lag ±20%</span><span class="notr">: Qp ${persen(lag[0])} / ${persen(lag[1])}.</span></p>
- ${H.sama?'':`<div class="w mt">Qp garis dasar tidak sama dengan tab 5 (${g(H.q5)} m³/s). Jangan pakai hasil kartu ini.</div>`}
+ ${H.sama?'':`<div class="w mt">Qp garis dasar tidak sama dengan tab 5 (${g(H.q5)} m³/s). Jangan gunakan hasil kartu ini.</div>`}
  ${grafik(H,L)}
  <div class="sc mt" data-tc="1"><table class="kptb"><tr><th style="text-align:left">Skenario</th><th>Qp (m³/s)</th><th>Selisih Qp</th><th>Volume (juta m³)</th><th>Selisih volume</th><th>Jam puncak</th></tr>
  ${H.r.map(x=>`<tr${x.jenis==='dasar'?' class="kpd"':''}><td style="text-align:left">${nama(x)}</td><td>${g(x.qp)}</td><td>${x===d?'-':persen(x.dq)}</td><td>${g(x.vol,2)}</td><td>${x===d?'-':persen(x.dv)}</td><td>${x.tp}</td></tr>`).join('')}</table></div>
- ${H.potong?`<div class="nt mt">CN dibatasi paling besar ${HidroKepekaan.CN_MAKS}, jadi kenaikan CN sebagian kurang dari 10%.</div>`:''}
- ${rinci(`<b>Cara:</b> CN dan lag (waktu respons HSS) diubah terpisah; hujan, pola hujan, dan aliran dasar tetap. ${L.isPMF&&!($('iPa')&&$('iPa').value==='2')?'Untuk PMF, CN AMC II diubah dulu lalu dijadikan AMC III.':''}`,'<b>Volume:</b> limpasan langsung tanpa aliran dasar; lag tidak mengubah volume.','<b>Catatan:</b> ±10% dan ±20% adalah rentang uji, bukan batas kesalahan; kesalahan sebenarnya perlu data debit banjir (tab 7).')}`}
+ ${H.potong?`<div class="nt mt">CN dibatasi paling besar ${HidroKepekaan.CN_MAKS}, sehingga kenaikan CN sebagian kurang dari 10%.</div>`:''}
+ ${rinci(`<b>Cara:</b> CN dan lag (waktu respons HSS) diubah terpisah; hujan, pola hujan, dan aliran dasar tetap. ${L.isPMF&&!($('iPa')&&$('iPa').value==='2')?'Untuk PMF, CN AMC II diubah terlebih dahulu lalu dijadikan AMC III.':''}`,'<b>Volume:</b> limpasan langsung tanpa aliran dasar; lag tidak mengubah volume.','<b>Catatan:</b> ±10% dan ±20% adalah rentang uji, bukan batas kesalahan; kesalahan sebenarnya perlu data debit banjir (tab 7).')}`}
 // HSS mengikuti kartu Hidrograf banjir; lihat pilihan-hss.js
 function isianHss(){const e=$('kphf'),h=HidroHss.kabar('kp','Metode HSS')+'<div class="g">'+HidroHss.fld('kp','kphss','Metode HSS')+'</div>';if(e&&e.__h!==h){e.__h=h;e.innerHTML=h}}
 let digambar=null,lapor=false;// {L,k} yang sedang tampil; lapor = laporan sedang disusun
@@ -31,7 +31,7 @@ const tampak=()=>{if(lapor)return true;const b=$('kpbox'),p=b&&b.closest('sectio
 function segarkan(){const b=$('kpbox'),e=$('kpres');if(!b||!e)return;isianHss();const L=hasilTab5(),k=HidroHss.ikut.kp.nilai();if(digambar&&digambar.L===L&&digambar.k===k)return;
  // kartu tertutup: hasil lama dibuang agar angka usang tidak tampil di kepala kartu; dihitung lagi saat dibuka
  if(!tampak()){if(digambar){digambar=null;e.innerHTML=''}return}
- digambar={L,k};try{e.innerHTML=hasil(L,k)}catch(err){console.error(err);e.innerHTML='<div class="er mt">Hitungan gagal. Periksa isian.</div>'}}
+ digambar={L,k};try{e.innerHTML=hasil(L,k)}catch(err){console.error(err);e.innerHTML='<div class="er mt">Perhitungan gagal. Periksa isian.</div>'}}
 let tm=0;const nanti=()=>{if(!tm)tm=setTimeout(()=>{tm=0;segarkan()},120)};// tidak diundur oleh pemicu berikutnya
 (function pasang(){const p2=$('p2'),o=$('out');if(!p2||!o||$('kpbox'))return;const c=document.createElement('div');c.className='card norc';c.id='kpbox';
  c.innerHTML='<h2>Sembilan skenario CN dan lag</h2><div id="kphf"></div><div id="kpres"></div>';

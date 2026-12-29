@@ -15,13 +15,13 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
 
  console.log('1. Data contoh (Cv lazim)');
  await pakai('gumbel');let d=await baca();
- cek('tidak ada lagi "sebaiknya tidak dipakai"',!/sebaiknya tidak dipakai/.test(d.sum),d.sum);
+ cek('tidak ada lagi "sebaiknya tidak dipakai"',!/sebaiknya tidak digunakan/.test(d.sum),d.sum);
  cek('patokan kasar Modul 1 BTB 2022 disebut',/patokan kasar 1,7–3,2/.test(d.sum)&&/patokan 1,7–3,2/.test(d.row),d.sum);
- cek('R100/R2 metode dipakai disebut',/Metode dipakai \(Gumbel\): R100\/R2 = \d,\d\d/.test(d.sum),d.sum);
- cek('kolom Gumbel ditandai (dipakai)',/Gumbel\(dipakai\)Gumbel SNI/.test(d.th),d.th);
+ cek('R100/R2 metode dipakai disebut',/Metode digunakan \(Gumbel\): R100\/R2 = \d,\d\d/.test(d.sum),d.sum);
+ cek('kolom Gumbel ditandai (dipakai)',/Gumbel\(digunakan\)Gumbel SNI/.test(d.th),d.th);
  cek('peringatan ekstrapolasi memakai 2n',d.w.includes(`Di atas ${2*d.n} tahun`)&&d.w.includes(`${d.n} tahun data`),d.w.slice(0,300));
  cek('4.3 tanpa catatan R100/R2 bila dalam patokan',!/patokan kasar/.test(d.mr));
- await pakai('lp3');d=await baca();cek('ganti metode: tanda (dipakai) dan kalimat ikut pindah',/Log Pearson III\(dipakai\)/.test(d.th)&&/Metode dipakai \(Log Pearson III\)/.test(d.sum),[d.th,d.sum]);
+ await pakai('lp3');d=await baca();cek('ganti metode: tanda (dipakai) dan kalimat ikut pindah',/Log Pearson III\(digunakan\)/.test(d.th)&&/Metode digunakan \(Log Pearson III\)/.test(d.sum),[d.th,d.sum]);
 
  console.log('2. Data Cv rendah (≈0,19, mirip data pengguna)');
  await pg.evaluate(()=>{const x=R.am.slice(),m=HM.mean(x),s=HM.sd(x),f=0.187*113.5/s;R.am=x.map(v=>113.5-(v-m)*f);fillQ(R);render()});await sleep(1200);

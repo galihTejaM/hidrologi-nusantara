@@ -13,7 +13,7 @@ const card=document.createElement('div');card.className='card';card.id='dasbox';
 card.innerHTML='<h2>Parameter DAS</h2><div class="sub kk">Debit banjir dihitung per sub-DAS dari nilai pada tabel ini.</div>';
 const lip=(id,judul,isi)=>{const d=document.createElement('details');d.className='lip';d.id=id;d.innerHTML=`<summary>${judul}</summary><div></div>`;d.lastChild.append(...isi);return d};
 const sb=$i('sbbox')||Object.assign(document.createElement('div'),{id:'sbbox'}),gr=document.createElement('details');gr.className='lip';gr.id='sbhasil';gr.hidden=true;
-const note=document.createElement('div');note.className='sm mt';note.id='dasnote';note.textContent='Nilai contoh Way Apu: S = 0,00971 memakai perkiraan elevasi 520 / 312 / 96 m dari nilai Z ruas sungai KMZ. Ganti dengan data DAS Anda.';
+const note=document.createElement('div');note.className='sm mt';note.id='dasnote';note.textContent='Nilai contoh Way Apu: S = 0,00971 menggunakan perkiraan elevasi 520 / 312 / 96 m dari nilai Z ruas sungai KMZ. Ganti dengan data DAS Anda.';
 // λ, kedap air, dan batas AWC berlaku untuk semua sub-DAS, jadi dipisah dari nilai DAS utuh
 const dk=document.createElement('div');dk.className='dg';['iLam','iImp','iAwc'].forEach(k=>{const e=$i(k),w=e&&e.closest('.fld');if(w)dk.appendChild(w)});
 const utuh=lip('dasutuh','Nilai DAS utuh (pembanding)',[dg,note]);
@@ -35,7 +35,7 @@ function ringkas(){const n=noJ(6,'Parameter DAS','3.3');
  if(sm.__h!==h){sm.__h=h;sm.innerHTML=h}
  const cl=$i('cnlihat'),cv=typeof HidroCnKartu!=='undefined'?HidroCnKartu.nilai():g(v('iCN'),1);if(cl&&cl.textContent!==cv)cl.textContent=cv;
  const k=typeof HidroCnSub!=='undefined'?HidroCnSub.ket():'';if(kc.__h!==k){kc.__h=k;kc.innerHTML=k}}
-const sub=sec.querySelector(':scope > .sm');if(sub)sub.textContent='Dari tab 3 (DAS & hujan wilayah). Nilai di bawah dipakai semua HSS.';
+const sub=sec.querySelector(':scope > .sm');if(sub)sub.textContent='Dari tab 3 (DAS & hujan wilayah). Nilai di bawah digunakan semua HSS.';
 // pasang kartu di tab 3; p6 dibangun ulang lewat innerHTML oleh pgRender, jadi kartu dititipkan sementara lalu dikembalikan
 const titip=document.createElement('div');titip.hidden=true;document.body.appendChild(titip);titip.appendChild(man);
 function pasang(){if(card.parentNode!==p6){p6.appendChild(card);try{flowFix(6)}catch(_){}}}

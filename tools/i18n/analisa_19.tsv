@@ -31,9 +31,9 @@ ubah metode	change method	更换方法	手法を変更
 atau periksa data	or check data	或检查数据	またはデータ確認
 Hujan wilayah	Areal rainfall	面雨量	流域平均雨量
 Bobot % luas sub-DAS terhadap sel GPM	Weight = % sub-catchment area per GPM cell	权重 = 各 GPM 网格内子流域面积 %	重み = GPM セル内の小流域面積 %
-Centang “Pakai bobot”	Tick “Use weights”	勾选“使用权重”	「重みを使用」にチェック
+Centang “Gunakan bobot”	Tick “Use weights”	勾选“使用权重”	「重みを使用」にチェック
 Ya / bersyarat: centang	Yes / conditional: tick	是 / 有条件：勾选	はい / 条件付き：チェック
-“Pakai GPM terkoreksi”	“Use corrected GPM”	“使用校正后 GPM”	「補正後 GPM を使用」
+“Gunakan GPM terkoreksi”	“Use corrected GPM”	“使用校正后 GPM”	「補正後 GPM を使用」
 Uji outlier Grubbs-Beck	Grubbs-Beck outlier test	Grubbs-Beck 异常值检验	Grubbs-Beck 外れ値検定
 Uji Chi², K-S, Lilliefors; AIC, BIC, RMSE	Chi², K-S, Lilliefors tests; AIC, BIC, RMSE	Chi²、K-S、Lilliefors 检验；AIC、BIC、RMSE	Chi²・K-S・Lilliefors 検定；AIC、BIC、RMSE
 Uji konsistensi, trend, stasioner, persistensi	Consistency, trend, stationarity, persistence tests	一致性、趋势、平稳性、持续性检验	一貫性・トレンド・定常性・持続性の検定
@@ -87,12 +87,12 @@ Parameter terkalibrasi pada kejadian lain	Calibrated parameters on other events	
 Parameter terkalibrasi pada	Calibrated parameters on	率定参数用于	較正パラメータを
 kejadian lain	other events	其他场次	他の事象に適用
 Frekuensi debit teramati (AWLR)	Observed flow frequency (AWLR)	实测流量频率（AWLR）	観測流量の頻度（AWLR）
-Pakai parameter terkalibrasi di tab 5	Use calibrated parameters in tab 5	在第 5 页使用率定参数	タブ 5 で較正パラメータを使用
+Gunakan parameter terkalibrasi di tab 5	Use calibrated parameters in tab 5	在第 5 页使用率定参数	タブ 5 で較正パラメータを使用
 Penelusuran banjir waduk	Reservoir flood routing	水库洪水演算	貯水池洪水追跡
 Outflow, TMA maksimum, semua kala ulang dan PMF	Outflow, maximum water level, all return periods and PMF	出流、最高水位、所有重现期与 PMF	放流量、最高水位、全再現期間と PMF
 Outflow, TMA maksimum,	Outflow, maximum water level,	出流、最高水位、	放流量、最高水位、
 semua kala ulang dan PMF	all return periods and PMF	所有重现期与 PMF	全再現期間と PMF
-Tidak: pakai	No: use	否：使用	いいえ：
+Tidak: gunakan	No: use	否：使用	いいえ：
 parameter awal	initial parameters	初始参数	初期パラメータ
 ET0 Penman-Monteith; F.J. Mock atau NRECA	ET0 Penman-Monteith; F.J. Mock or NRECA	ET0 Penman-Monteith；F.J. Mock 或 NRECA	ET0 Penman-Monteith；F.J. Mock または NRECA
 ET0 Penman-Monteith	ET0 Penman-Monteith	ET0 Penman-Monteith	ET0 Penman-Monteith

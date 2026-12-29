@@ -22,10 +22,10 @@ ikut diunduh bersama halaman 1.	is downloaded together with page 1.	与第 1 页
 Satelit + relief:	Satellite + relief:	卫星 + 地形阴影：	衛星 + 陰影起伏：
 citra Sentinel-2 tahun 2024 dengan ketelitian sekitar 10 m, diberi bayangan relief.	2024 Sentinel-2 imagery at about 10 m resolution, with relief shading.	2024 年 Sentinel-2 影像，分辨率约 10 m，叠加地形阴影。	2024 年の Sentinel-2 画像（解像度約 10 m）に陰影起伏を重ねています。
 Lisensi:	Licence:	许可：	ライセンス：
-boleh dipakai untuk keperluan nonkomersial; sumbernya selalu tercantum di bawah peta.	allowed for non-commercial use; the source is always stated below the map.	可用于非商业用途；来源始终标注在地图下方。	非営利目的で利用でき、出典は常に地図の下に記載されます。
-peta dasar hanya bisa dimuat saat ada sambungan internet.	the basemap can only be loaded with an internet connection.	底图仅在联网时可加载。	背景地図はインターネット接続時のみ読み込めます。
+boleh digunakan untuk keperluan nonkomersial; sumbernya selalu tercantum di bawah peta.	allowed for non-commercial use; the source is always stated below the map.	可用于非商业用途；来源始终标注在地图下方。	非営利目的で利用でき、出典は常に地図の下に記載されます。
+peta dasar hanya dapat dimuat dengan koneksi internet.	the basemap can only be loaded with an internet connection.	底图仅在联网时可加载。	背景地図はインターネット接続時のみ読み込めます。
 Memuat peta dasar…	Loading the basemap…	正在加载底图…	背景地図を読み込み中…
-Peta dasar tidak dapat dimuat. Periksa sambungan internet; peta tetap bisa diunduh tanpa peta dasar.	The basemap could not be loaded. Check the internet connection; the map can still be downloaded without it.	无法加载底图。请检查网络连接；仍可下载不含底图的地图。	背景地図を読み込めません。接続を確認してください。背景地図なしでもダウンロードできます。
+Peta dasar tidak dapat dimuat. Periksa sambungan internet; peta tetap dapat diunduh tanpa peta dasar.	The basemap could not be loaded. Check the internet connection; the map can still be downloaded without it.	无法加载底图。请检查网络连接；仍可下载不含底图的地图。	背景地図を読み込めません。接続を確認してください。背景地図なしでもダウンロードできます。
 # nama sub-DAS tidak muat; perbesar peta untuk melihatnya.	# sub-catchment names do not fit; zoom in to see them.	有 # 个子流域名称放不下；放大地图即可查看。	# 件のサブ流域名が入りません。拡大すると表示されます。
 A4 lanskap	A4 landscape	A4 横向	A4 横
 A4 potret	A4 portrait	A4 纵向	A4 縦
@@ -88,10 +88,10 @@ Luas Aᵢ (km²)	Area Aᵢ (km²)	面积 Aᵢ（km²）	面積 Aᵢ（km²）
 Rata-rata maks. (mm)	Mean max. (mm)	最大值均值（mm）	最大値の平均（mm）
 Jumlah — cara (a)	Total — method (a)	合计 — 方法 (a)	合計 — 方法 (a)
 Cara (b) seri harian wilayah	Method (b) areal daily series	方法 (b) 流域日序列	方法 (b) 流域平均の日系列
-Dipakai analisis & hidrograf: rata-rata aritmetik # titik GPM	Used in the analysis & hydrograph: arithmetic mean of # GPM points	用于分析与过程线：# 个 GPM 点的算术平均	解析とハイドログラフに使用：GPM # 地点の算術平均
-Dipakai analisis & hidrograf: hujan areal berbobot	Used in the analysis & hydrograph: weighted areal rainfall	用于分析与过程线：加权面雨量	解析とハイドログラフに使用：加重した流域平均雨量
-Bobot sudah dipakai di semua analisis.	The weights are used in every analysis.	权重已用于所有分析。	重みはすべての解析で使用されています。
-Bobot belum dipakai analisis (hidrograf masih memakai rata-rata aritmetik).	The weights are not used yet (the hydrograph still uses the arithmetic mean).	权重尚未使用（过程线仍采用算术平均）。	重みは未使用です（ハイドログラフは算術平均を使用）。
+Digunakan analisis & hidrograf: rata-rata aritmetik # titik GPM	Used in the analysis & hydrograph: arithmetic mean of # GPM points	用于分析与过程线：# 个 GPM 点的算术平均	解析とハイドログラフに使用：GPM # 地点の算術平均
+Digunakan analisis & hidrograf: hujan areal berbobot	Used in the analysis & hydrograph: weighted areal rainfall	用于分析与过程线：加权面雨量	解析とハイドログラフに使用：加重した流域平均雨量
+Bobot sudah digunakan di semua analisis.	The weights are used in every analysis.	权重已用于所有分析。	重みはすべての解析で使用されています。
+Bobot belum digunakan analisis (hidrograf masih menggunakan rata-rata aritmetik).	The weights are not used yet (the hydrograph still uses the arithmetic mean).	权重尚未使用（过程线仍采用算术平均）。	重みは未使用です（ハイドログラフは算術平均を使用）。
 Cara (b) lebih tepat: hujan maksimum di tiap titik tidak terjadi pada hari yang sama.	Method (b) is more accurate: the maxima at each point do not occur on the same day.	方法 (b) 更准确：各点的最大降雨并非同日发生。	方法 (b) の方が正確です：各地点の最大雨量は同じ日に起きません。
 Rujukan: Thiessen (1911); NPTEL Hydrology Modul 3; NWS Basic Hydrology Unit 3.	References: Thiessen (1911); NPTEL Hydrology Module 3; NWS Basic Hydrology Unit 3.	参考：Thiessen (1911)；NPTEL Hydrology 模块 3；NWS Basic Hydrology Unit 3。	参考：Thiessen (1911)、NPTEL Hydrology Module 3、NWS Basic Hydrology Unit 3。
 Isohyet: garis tiap # mm, nilai #–# mm (interpolasi IDW pangkat # dari # titik GPM).	Isohyets: a line every # mm, values #–# mm (IDW interpolation, power #, from # GPM points).	等雨量线：每 # mm 一条，数值 #–# mm（IDW 插值，幂次 #，共 # 个 GPM 点）。	等雨量線：# mm ごと、値 #～# mm（IDW 補間、べき指数 #、GPM # 地点）。

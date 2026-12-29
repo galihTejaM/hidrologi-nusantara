@@ -53,7 +53,7 @@ const med=a=>{const s=[...a].sort((p,q)=>p-q),n=s.length;return n%2?s[(n-1)/2]:(
 
  console.log('5. Cek volume HSS dan penanda Qp');
  await pg.evaluate(()=>document.querySelector('#nv button[data-i="2"]').click());await sleep(1200);
- const v=await pg.evaluate(()=>{const tr=[...document.querySelectorAll('#out tr')].find(r=>/Cek volume HSS/.test(r.textContent));const A=LAST.A,vo=u=>u.reduce((a,q)=>a+q,0)*3.6/A;
+ const v=await pg.evaluate(()=>{const tr=[...document.querySelectorAll('#out tr')].find(r=>/Pemeriksaan volume HSS/.test(r.textContent));const A=LAST.A,vo=u=>u.reduce((a,q)=>a+q,0)*3.6/A;
   return{sel:tr?[...tr.cells].slice(1).map(c=>c.textContent):null,ref:[LAST.uhS,LAST.uhN,LAST.uhI,LAST.uhK].map(vo),kmx:document.querySelectorAll('#out .k .kmx').length,qmx:document.querySelectorAll('#out td.qmx').length,nq:[...document.querySelectorAll('#out table')].find(t=>/Qp Nakayasu \(m³\/s\)/.test(t.textContent)).rows.length-1,mx:Math.max(LAST.mS,LAST.mN,LAST.mI,LAST.mK),kb:(document.querySelector('#out .k .kmx b')||{}).textContent}});
  cek('baris cek volume: 4 HSS ≈ 1,000 mm ✓',v.sel&&v.sel.length===4&&v.ref.every(x=>Math.abs(x-1)<=0.02)&&v.sel.every(s=>/✓/.test(s)),v);
  cek('satu kotak Qp ditandai, yaitu HSS yang dipakai (SCS)',v.kmx===1&&dekat(num(v.kb.split(' ')[0]),518.94,0.001),v);
