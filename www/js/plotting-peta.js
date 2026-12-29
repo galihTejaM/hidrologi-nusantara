@@ -133,7 +133,7 @@ function plotHtml(C,M){const p2=HidroTemaPeta.tema()==='hujan'?hurufAman(plPage2
  return `<div class="card" id="plbox" data-nilai="${esc(HidroTemaPeta.nama())}"><h2>Pratinjau dan unduh</h2><div class="sub kk">Peta siap cetak lengkap dengan legenda, skala, dan koordinat.</div>
  ${HidroTemaPeta.opsi()}${HidroTemaPeta.kurang()}
  <div class="sc" id="plsc">${svg}</div><div class="sm" id="plbst" role="status" hidden></div><div class="sm" id="pllewat" hidden></div>
- <div class="lyrtb">${tb('in','Perbesar','plus')}${tb('out','Perkecil','minus')}${tb('full','Tampilan penuh','full')}<button type="button" class="btn sg" data-pllebar aria-pressed="false">Perbesar pratinjau</button></div>
+ <div class="lyrtb">${tb('in','Perbesar','plus')}${tb('out','Perkecil','minus')}${tb('full','Kembali ke tampilan awal','awal')}<button type="button" class="btn sg" data-pllebar aria-pressed="false">Perbesar pratinjau</button><button type="button" class="btn sg" data-ptl="buka">Layar penuh</button></div>
  <div class="lyrtb"><button type="button" class="btn" data-plx="pdf">Unduh PDF ${P.paper}</button><button type="button" class="btn" data-plx="png">Unduh PNG</button><button type="button" class="btn" data-plx="svg">Unduh SVG</button><span class="sm" id="plst"></span></div>
  ${p2?`<details class="lip" id="plhal2"${PG.pl2?' open':''}><summary>Halaman 2: persentase luas dan bobot titik GPM</summary><div><div class="sc">${p2}</div></div></details>`:''}
  ${rinci('<b>Geser peta:</b> seret peta di dalam bingkai; skala dan koordinat tepi ikut menyesuaikan.','<b>Halaman 2</b> ikut diunduh bersama halaman 1.',`<b>Nama berkas:</b> <span id="plfn" class="notr">${esc(plFileName())}</span>`)}</div>
@@ -146,7 +146,7 @@ function plotHtml(C,M){const p2=HidroTemaPeta.tema()==='hujan'?hurufAman(plPage2
  <div class="fld"><label for="pltit">Judul peta</label><input id="pltit" value="${esc(P.title)}"></div><div class="fld"><label for="plsub">Subjudul (kosong = otomatis)</label><input id="plsub" value="${esc(P.sub)}" placeholder="${esc(plSub())}"></div>
  <div class="fld"><label for="plnm">Nama DAS (untuk nama berkas)</label><input id="plnm" value="${esc(P.das||'')}"></div>
  <div class="fld"><label for="pldpi">Resolusi unduhan</label><select id="pldpi">${[150,200,300].map(v=>`<option value="${v}"${P.dpi==v?' selected':''}>${v} dpi${v==300?' (cetak tajam)':''}</option>`).join('')}</select></div></div></div>`}
-function plBind(){const sv=document.getElementById('plhit');if(!sv)return;PG.plBase=null;PLD.n++;plDyn();plMinta();const P=PG.pl;let drag=null,geser=[0,0];
+function plBind(){window.HidroPetaLayar&&HidroPetaLayar.segar();const sv=document.getElementById('plhit');if(!sv)return;PG.plBase=null;PLD.n++;plDyn();plMinta();const P=PG.pl;let drag=null,geser=[0,0];
  if('IntersectionObserver' in window){PLD.io&&PLD.io.disconnect();PLD.io=new IntersectionObserver(e=>{if(e.some(q=>q.isIntersecting))HidroPetaLahan.siap();if(e.some(q=>q.isIntersecting)&&!PG.plBase&&(P.base||'polos')!=='polos')plMinta(100)});PLD.io.observe(document.getElementById('plsvg'))}
  const scl=()=>{const r=sv.getBoundingClientRect();return[P.lv[2]/r.width,P.lv[3]/r.height,r]};
  const lepas=()=>{if(!drag)return;drag=null;geser=[0,0];sv.style.cursor='grab';plDyn();plMinta()};
