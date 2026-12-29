@@ -649,4 +649,13 @@
 "Pengumuman terbit.":["Announcement published.", "公告已发布。", "お知らせを公開しました。"],
 "Hapus pengumuman ini dari semua APK dan website?":["Delete this announcement from all APKs and the website?", "要从所有 APK 和网站删除此公告吗？", "このお知らせをすべての APK とウェブサイトから削除しますか？"],
 "Pengumuman dihapus.":["Announcement deleted.", "公告已删除。", "お知らせを削除しました。"],
+"Penyimpanan Firebase":["Firebase storage", "Firebase 存储空间", "Firebase ストレージ"],
+"Lihat angka resmi":["View official figure", "查看官方数据", "公式の数値を見る"],
+"Pemakaian belum bisa dimuat.":["Usage could not be loaded.", "暂时无法加载使用量。", "使用量を読み込めませんでした。"],
+"Perkiraan terpakai: {a} dari 1 GB":["Estimated use: {a} of 1 GB", "估计已用：{a} / 1 GB", "推定使用量: {a} / 1 GB"],
+"Hampir penuh. Hapus pekerjaan besar yang tidak dipakai.":["Almost full. Delete large projects that are no longer used.", "即将用满。请删除不再使用的大型项目。", "まもなく満杯です。使っていない大きなプロジェクトを削除してください。"],
+"Mulai penuh. Periksa akun terbesar.":["Filling up. Check the largest accounts.", "空间渐满。请查看占用最多的账户。", "空きが減っています。使用量の多いアカウントを確認してください。"],
+"Terhitung {a} dari {b} akun. Akun lain terhitung setelah membuka versi terbaru.":["{a} of {b} accounts counted. Others are counted once they open the latest version.", "已统计 {a}/{b} 个账户。其他账户打开最新版本后才会计入。", "{b} アカウント中 {a} 件を集計済み。ほかは最新版を開いた後に集計されます。"],
+"Akun terbesar":["Largest accounts", "占用最多的账户", "使用量の多いアカウント"],
+"{n} pekerjaan":["{n} projects","{n} 个项目","プロジェクト {n} 件"],
 })})();
