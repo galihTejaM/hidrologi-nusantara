@@ -49,7 +49,7 @@ const URUT=[0,4,6,1,2,11,8,9,10,7,3];// section tab 1–11
   cek('tab 5: peringatan bobot hujan dan tc Kirpich masing-masing satu baris',r.a.length===2&&/Bobot hujan wilayah/.test(r.a[0])&&/tc Kirpich hanya untuk DAS kecil; DAS ini 451,3 km²/.test(r.a[1]),r.a);
   cek('kala ulang diganti: ringkasan ikut, lipatan yang dibuka tetap terbuka',r.buka===true&&!/^T 2 th/.test(r.s),r);
   cek('rumus tc diganti: peringatan Kirpich hilang; dikembalikan: debit tetap',r.b.length===1&&r.q,r.b);
-  cek('tab 8: hasil kalibrasi yang belum dipakai diingatkan',!r.c.length&&r.d.join()==='Hasil kalibrasi di tab 7 belum dipakai.',[r.c,r.d]);
+  cek('tab 8: hasil kalibrasi yang belum dipakai diingatkan',!r.c.length&&r.d.join()==='Hasil kalibrasi di tab 7 belum digunakan.',[r.c,r.d]);
   cek('tombol Pakai bobot: bobot dipakai, peringatan hilang',r.aw&&!r.e.length,r.e);
   cek('ringkasan untuk Asisten AI tetap lengkap (langkah 1–4 dan angka tab)',r.ai.length>=4&&/^Langkah 1: 8 titik GPM/.test(r.ai[0])&&/^Langkah 4: /.test(r.ai[3])&&r.ind.length===3,[r.ai,r.ind]);
   cek('Readme: kepala sederhana tanpa ringkasan dan tanpa tombol Lanjut',r.rd.join()==='Readme,false,0',r.rd);await tutup(pg)})();

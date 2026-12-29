@@ -7,10 +7,10 @@ const $=id=>document.getElementById(id),angka=(v,d=0)=>f(v,d),DEKAT=150;// garis
 const LAMA='#ff5a4d',BARU='#19d3ff';
 let O=null,box=null,W=null,K=null,H=null,G=null,batal=0,map=null,asal=null,latar='lama',semu=null,alami=null,siapUnduh=null,garisPeta=null,nl=0;// K = daerah pencarian, H = citra terpilih, G = garis yang sedang diperiksa; latar = latar peta yang dipilih, semu dan alami = lapisan citra di peta, siapUnduh = citra warna alami yang ditemukan
 const html=`<details class="lip" id="gnallip"><summary>Alur sungai terbaru</summary><div>
- <label class="ck"><input type="checkbox" id="gnalur"><span>Pakai alur sungai terbaru</span></label><input type="hidden" id="gnalurdata" value="">
- <div class="gnal" hidden><p class="sm">Letak sungai dibaca dari citra satelit terbaru, lalu Anda periksa sebelum dipakai.</p>
+ <label class="ck"><input type="checkbox" id="gnalur"><span>Gunakan alur sungai terbaru</span></label><input type="hidden" id="gnalurdata" value="">
+ <div class="gnal" hidden><p class="sm">Letak sungai dibaca dari citra satelit terbaru, lalu Anda periksa sebelum digunakan.</p>
  <div class="gnalst" role="status" aria-live="polite"></div><div class="gnalpt" hidden><div class="seg" role="group" aria-label="Latar peta"><button type="button" class="btn sg" data-al="baru" aria-pressed="false">Citra terbaru</button><button type="button" class="btn sg" data-al="lama" aria-pressed="true">Citra 2024</button></div><div class="gnallt" role="status" aria-live="polite"></div><p class="gnaksi" hidden><button type="button" class="btn pri" data-al="ambil"></button></p><div class="gnalpeta"></div><div class="gnalleg"><span><i style="background:${LAMA}"></i><span>alur di data elevasi</span></span><span><i style="background:${BARU}"></i><span>alur terbaru</span></span></div></div>
- <p class="gnaksi"><button type="button" class="btn pri" data-al="pakai" hidden>Pakai alur ini</button><button type="button" class="btn pri" data-al="unduh" hidden></button><button type="button" class="btn" data-al="cari">Cari di citra satelit</button><button type="button" class="btn" data-al="impor">Impor garis sungai</button><button type="button" class="btn" data-al="besar" hidden>Ke geser terbesar</button><button type="button" class="btn" data-al="lihat" hidden>Lihat di peta</button><button type="button" class="btn" data-al="buang" hidden>Batal</button><button type="button" class="btn" data-al="henti" hidden>Hentikan</button></p>
+ <p class="gnaksi"><button type="button" class="btn pri" data-al="pakai" hidden>Gunakan alur ini</button><button type="button" class="btn pri" data-al="unduh" hidden></button><button type="button" class="btn" data-al="cari">Cari di citra satelit</button><button type="button" class="btn" data-al="impor">Impor garis sungai</button><button type="button" class="btn" data-al="besar" hidden>Ke geser terbesar</button><button type="button" class="btn" data-al="lihat" hidden>Lihat di peta</button><button type="button" class="btn" data-al="buang" hidden>Batal</button><button type="button" class="btn" data-al="henti" hidden>Hentikan</button></p>
  <div class="sm">Berkas garis sungai: KML, KMZ, atau GeoJSON.</div><input type="file" accept=".kml,.kmz,.geojson,.json" hidden></div></div></details>`;
 const q=s=>box.querySelector(s),st=()=>q('.gnalst'),tb=k=>q(`[data-al=${k}]`);
 const hari=s=>new Date(s+'T00:00:00Z'),tulisTgl=new Intl.DateTimeFormat(window.HidroI18n?HidroI18n.locale():'id-ID',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}),rentang=t=>t[0]===t[1]?tulisTgl.format(hari(t[0])):tulisTgl.formatRange(hari(t[0]),hari(t[1]));
@@ -18,7 +18,7 @@ const data=()=>{try{const d=JSON.parse($('gnalurdata').value||'null');return d&&
 const jarak=(a,b)=>{const s=HidroMedan.derajat(a[1]);return Math.hypot((a[0]-b[0])*s.x,(a[1]-b[1])*s.y)};
 // yang dipakai kartu: {aktif, garis, data, sig, sebab}
 function nilai(p,km){if(!$('gnalur').checked)return{aktif:false,sig:[]};const v=$('gnalurdata').value,d=data(),cocok=d&&p&&d.km===km&&jarak(d.p,p)<=DEKAT;
- return{aktif:true,sig:['alur',v],data:d,garis:cocok?HidroAlurSungai.buka(d.g):null,sebab:!d?'Pilih dulu alur sungai terbaru, atau matikan pilihannya.':cocok?'':'Letak bendungan atau jarak sungai berubah. Cari lagi alur sungai terbaru.'}}
+ return{aktif:true,sig:['alur',v],data:d,garis:cocok?HidroAlurSungai.buka(d.g):null,sebab:!d?'Pilih terlebih dahulu alur sungai terbaru, atau matikan pilihannya.':cocok?'':'Letak bendungan atau jarak sungai berubah. Cari lagi alur sungai terbaru.'}}
 // ---------- tampilan ----------
 const uraian=(d,awal)=>`<span>${awal}</span> ${d.asal==='citra'?`<span>citra Sentinel-2</span> <span class="notr">${rentang(d.tgl)}</span>`:'<span>berkas Anda</span>'}. <span>Bergeser</span> <b class="notr">${angka(d.s[0])} m</b>, <span>terbesar</span> <b class="notr">${angka(d.s[2])} m</b>.`;
 function ragu(d){const o=[];if(d.baca<.6)o.push(d.asal==='citra'?`<span>Sungai hanya terbaca di ${angka(d.baca*100)}% panjangnya, mungkin terlalu sempit atau tertutup pohon. Sebaiknya impor garis sungai sendiri.</span>`:`<span>Garis Anda hanya mengikuti sungai ini di ${angka(d.baca*100)}% panjangnya. Periksa berkasnya.</span>`);
@@ -27,7 +27,7 @@ function ragu(d){const o=[];if(d.baca<.6)o.push(d.asal==='citra'?`<span>Sungai h
 function tampil(){const on=$('gnalur').checked,s=W!==null,d=data();q('.gnal').hidden=!on;if(!on)return;const n=O.nilai(),t=k=>v=>{tb(k).hidden=!v};
  t('henti')(s);t('cari')(!s&&!G&&!H);t('impor')(!s&&!G);t('pakai')(!s&&G);t('buang')(!s&&(G||H));t('besar')(!s&&map);t('unduh')(!s&&H&&!G);t('lihat')(!s&&!G&&d&&n.garis&&q('.gnalpt').hidden);
  if(!s&&!G)tb('cari').textContent=d?'Cari lagi di citra satelit':'Cari di citra satelit';if(s||G||H||galat)return;
- const t2=d?(n.garis?uraian(d,'Dipakai:'):`<span>${n.sebab}</span>`):'';if(st().__h!==t2||!st().firstChild){st().__h=t2;O.kabar(t2,n.garis?'ok':'w',st())}}
+ const t2=d?(n.garis?uraian(d,'Digunakan:'):`<span>${n.sebab}</span>`):'';if(st().__h!==t2||!st().firstChild){st().__h=t2;O.kabar(t2,n.garis?'ok':'w',st())}}
 let galat=false;const salah=(t,k='er')=>{galat=true;O.kabar(t,k,st())};
 let jauh=null;// titik alur lama yang paling jauh dari alur terbaru
 function tutupPeta(){nl++;if(map){map.remove();map=null}if(alami)alami.tutup();semu=alami=siapUnduh=null;q('.gnalpt').hidden=true}
@@ -39,10 +39,10 @@ function petakCitra(m,k,w){const o=L.layerGroup(),U=600,P=new Map();for(let i=0;
 // ---------- latar peta: citra terbaru (warna alami 10 m, diunduh atas tombol) atau citra 2024 ----------
 const lt=()=>q('.gnallt');
 function tandaiLatar(){for(const k of['baru','lama'])tb(k).setAttribute('aria-pressed',String(k===latar));tb('ambil').parentElement.hidden=!(latar==='baru'&&siapUnduh&&!alami);if(!map)return;for(const x of[semu,alami])if(x){const on=latar==='baru'&&x===(alami||semu);if(on!==map.hasLayer(x))on?x.addTo(map):map.removeLayer(x)}
- if(alami&&latar==='baru')O.kabar(`<span>Citra Sentinel-2</span> <span class="notr">${rentang(alami.tgl)}</span>, <span>warna alami 10 m.</span>`,'sm',lt());else if(latar==='lama')O.kabar('Letak sungai di citra 2024 bisa berbeda dari sekarang.','sm',lt())}
+ if(alami&&latar==='baru')O.kabar(`<span>Citra Sentinel-2</span> <span class="notr">${rentang(alami.tgl)}</span>, <span>warna alami 10 m.</span>`,'sm',lt());else if(latar==='lama')O.kabar('Letak sungai di citra 2024 dapat berbeda dari sekarang.','sm',lt())}
 async function pilihLatar(k){latar=k;const n=++nl,m=map,sah=()=>n===nl&&m===map;tandaiLatar();if(k==='lama'||alami)return;if(siapUnduh)return tawar();
  try{O.maju('Mencari citra tanpa awan…',0,lt());const h=await HidroAlurCitra.cariWarna(garisPeta,p=>sah()&&O.maju('Mencari citra tanpa awan…',p,lt()),sah);if(!sah())return;if(!h.petak.length)return O.kabar('Citra 12 bulan terakhir di daerah ini selalu berawan.','w',lt());siapUnduh=h;if(h.byte>1e5)tawar();else ambilLatar()}
- catch(e){if(sah()){console.error(e);O.kabar('Citra belum bisa dicari. Periksa sambungan internet lalu coba lagi.','er',lt())}}}
+ catch(e){if(sah()){console.error(e);O.kabar('Citra belum dapat dicari. Periksa sambungan internet lalu coba lagi.','er',lt())}}}
 function tawar(){tandaiLatar();const h=siapUnduh;tb('ambil').textContent=`Unduh warna alami (${angka(h.byte/1e6,h.byte<1e7?1:0)} MB)`;O.kabar(`<span>Citra terbaru yang cerah:</span> <b class="notr">${rentang(h.tgl)}</b>. <span>Setelah diunduh, citra tersimpan di perangkat ini.</span>`,'sm',lt())}
 async function ambilLatar(){const h=siapUnduh,n=++nl,m=map,sah=()=>n===nl&&m===map;siapUnduh=null;tandaiLatar();
  try{O.maju('Mengunduh citra…',0,lt());const R=await HidroAlurCitra.warna(h,p=>sah()&&O.maju(p<.9?'Mengunduh citra…':'Memperjelas warna citra…',p,lt()),sah);if(!R)return;if(!m.getPane('gnwarna'))m.createPane('gnwarna').style.zIndex=205;alami=HidroAlurCitra.lapisan(L,R,{pane:'gnwarna'});alami.tgl=h.tgl;tandaiLatar()}
@@ -64,7 +64,7 @@ async function cari(){const sah=mulai();H=G=null;tutupPeta();try{K=await siapkan
   if(!h.tgl.length||h.cerah<.3){henti();tampil();return salah('<span>Citra 12 bulan terakhir di daerah ini selalu berawan. Impor garis sungai sendiri.</span>','w')}
   H=h;W.terminate();W=null;tb('unduh').textContent=h.byte>1e5?`Unduh dan baca (${angka(h.byte/1e6,h.byte<1e7?1:0)} MB)`:'Baca citra';tampil();
   O.kabar(`<span>Citra terbaru yang cerah:</span> <b class="notr">${h.tgl.slice(-3).map(t=>tulisTgl.format(hari(t))).join(', ')}</b>. ${h.byte>1e5?'<span>Setelah diunduh, citra tersimpan di perangkat ini.</span>':'<span>Citranya sudah tersimpan di perangkat ini.</span>'}`,'nt',st())}
- catch(e){gagal(e,sah,'Citra belum bisa dicari. Periksa sambungan internet lalu coba lagi.')}}
+ catch(e){gagal(e,sah,'Citra belum dapat dicari. Periksa sambungan internet lalu coba lagi.')}}
 async function unduh(){const sah=mulai();try{const h=H,k=await siapkan(sah,.1);if(!sah())return;K=k;const c=await HidroAlurCitra.unduh(h,k.K.I.length,p=>sah()&&O.maju('Mengunduh citra…',.1+.8*p,st()),sah);if(!sah())return;O.maju('Menelusuri sungai di citra…',.93,st());periksa(await kirim({citra:c},c.flatMap(x=>[x.hijau.buffer,x.nir.buffer,x.swir.buffer,x.scl.buffer])),sah,'citra',[h.tgl[0],h.tgl[h.tgl.length-1]])}
  catch(e){gagal(e,sah,'Citra belum terunduh. Periksa sambungan internet lalu coba lagi.')}}
 // garis dari berkas: semua LineString dan MultiLineString
@@ -72,7 +72,7 @@ function garisJson(t){const o=[],ke=g=>{if(!g)return;if(g.type==='FeatureCollect
 async function bacaBerkas(F){const b=await F.arrayBuffer(),zip=new DataView(b).getUint16(0)===0x504b,t=zip?await unzipKml(b):new TextDecoder().decode(b),R=/^\s*\{/.test(t)?garisJson(t):parseKml(t).lines.map(l=>l.pts);return R.map(r=>r.map(v=>[+v[0],+v[1]]).filter(v=>Math.abs(v[0])<=180&&Math.abs(v[1])<=90)).filter(r=>r.length>1)}
 async function impor(F){let R=[];try{R=await bacaBerkas(F)}catch(_){}H=G=null;tutupPeta();if(!R.length){tampil();return salah('Tidak ada garis sungai berkoordinat bujur dan lintang di berkas itu.')}
  const sah=mulai();try{K=await siapkan(sah,.9);if(!sah())return;const r=await kirim({ruas:R});if(!sah())return;if(r.terbaca<.2){henti();tampil();return salah('Garis di berkas itu tidak berada di sungai hilir bendungan ini.')}periksa(r,sah,'berkas',null)}
- catch(e){gagal(e,sah,'Garis sungai belum bisa dibaca. Coba lagi.')}}
+ catch(e){gagal(e,sah,'Garis sungai belum dapat dibaca. Coba lagi.')}}
 function periksa(r,sah,dari,t){if(!sah())return;henti();const S=HidroAlurSungai,g=HidroMedan.derajat(asal.p[1]),s=S.geser(K.garis,r.garis,g);G={v:1,asal:dari,tgl:t,p:asal.p.map(v=>+v.toFixed(5)),km:asal.km,g:S.ringkas(r.garis,g),l:S.ringkas(K.garis.map(v=>[...v,0]),g),s:[s.tengah,s.p90,s.maks].map(Math.round),baca:+r.terbaca.toFixed(3),cerah:+r.ada.toFixed(3)};
  tampil();O.kabar(`${uraian(G,'Periksa garis biru:')}`,'nt',st());st().insertAdjacentHTML('beforeend',ragu(G));gambar(K.garis,r.garis,K.K,r.W).catch(e=>console.error(e))}
 function simpan(){const e=$('gnalurdata');e.value=JSON.stringify(G);G=H=K=null;tutupPeta();e.dispatchEvent(new Event('change',{bubbles:true}))}

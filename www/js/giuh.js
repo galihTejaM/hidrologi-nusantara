@@ -122,17 +122,17 @@ function render(paksa){const p=$('p6');if(!p||!p.innerHTML.trim())return;const e
  const src=H.cara==='dem'?`<b>Luas tiap sungai dari DEM</b> <span>(arah aliran D8: tiap sel ikut sungai pertama yang dicapainya).</span> <span>Luas yang mengalir ke jaringan sungai ${fx(c.Ad,1)} km².</span>${c.Ab?` <span>Luas batas DAS ${fx(c.Ab,1)} km².</span>`:''}`
   :H.cara==='poly'?`<b>Luas tiap sungai dari poligon Sub-DAS</b> <span>(luas poligon dibagi ke ruas sungai di dalamnya menurut panjang, lalu dijumlah ke hilir).</span>`
   :`<b>Luas tiap sungai didekati dari panjang alur di hulunya.</b> <span>Unggah batas Sub-DAS atau DEM agar lebih teliti.</span>`;
- const gagal=c.demGagal!==undefined?` <span class="w">DEM tidak dipakai: luas tangkapannya ${fx(c.demGagal*100,0)}% dari luas batas DAS. Periksa outlet atau sistem koordinat DEM.</span>`:'';
- el.innerHTML=head+`<div class="sm mt"><span>Data yang dipakai:</span> <span>${N.nE} ruas sungai</span>${PG.dem?' · DEM':''}${nSub?` · <span>${nSub} Sub-DAS</span>`:''} · <span>outlet ${N.out.v[1].toFixed(4)}, ${N.out.v[0].toFixed(4)}</span></div>
+ const gagal=c.demGagal!==undefined?` <span class="w">DEM tidak digunakan: luas tangkapannya ${fx(c.demGagal*100,0)}% dari luas batas DAS. Periksa outlet atau sistem koordinat DEM.</span>`:'';
+ el.innerHTML=head+`<div class="sm mt"><span>Data yang digunakan:</span> <span>${N.nE} ruas sungai</span>${PG.dem?' · DEM':''}${nSub?` · <span>${nSub} Sub-DAS</span>`:''} · <span>outlet ${N.out.v[1].toFixed(4)}, ${N.out.v[0].toFixed(4)}</span></div>
  <div class="sc mt"><table><tr><th>Orde</th><th>Sungai</th><th>Panjang (km)</th><th>Luas (km²)</th></tr>
- ${H.per.map(p=>`<tr><td>${p.w}</td><td>${p.n}</td><td>${fx(p.L,2)}</td><td>${fx(p.A,1)}</td></tr>`).join('')}</table></div>${gagal}
+ ${H.per.map(p=>`<tr><td>${p.w}</td><td>${p.n}</td><td>${fx(p.L,2)}</td><td>${fx(p.A,1)}</td></tr>`).join('')}</table></div>${gagal}${H.cara==='dem'?'':HidroDemPerangkat.catatan('Saran Ct dan Cp di kartu ini dihitung tanpa DEM, sehingga dapat berbeda.')}
  <div class="sm mt">Rasio Horton <b>RB ${fx(H.RB,2)}</b> · <b>RL ${fx(H.RL,2)}</b> · <b>RA ${fx(H.RA,2)}</b> · LΩ ${fx(H.LO,1)} km. ${ok(H.RB,3,5)&&ok(H.RL,1.5,3.5)&&ok(H.RA,3,6)?'<span>Dalam kisaran alami.</span>':'<b style="color:var(--warn,#b45309)">Di luar kisaran alami (RB 3–5, RL 1,5–3,5, RA 3–6); jaringan sungai mungkin kurang rinci.</b>'}</div>
  <div class="g mt"><div class="fld"><label for="gV">Kecepatan aliran saat banjir v <span class="un">(m/s)</span></label><input id="gV" type="number" step="0.1" min="0.3" max="6" value="${vu>0?vu:''}" placeholder="mis. 2"><small>Opsional. Sungai alami umumnya 1–3 m/s saat banjir</small></div></div>
  <div class="sc mt"><table><tr><th>v (m/s)</th><th>tp (jam)</th><th>Ct</th><th>Cp</th><th></th></tr>
- ${rows.map(r=>`<tr><td>${fx(r.v,1)} <small>${r.k}</small></td><td>${fx(r.tp,1)}</td><td><b>${fx(r.Ct,2)}</b></td><td><b>${fx(r.Cp,2)}</b></td><td><button class="btn" type="button" data-giuh="${r.Ct.toFixed(2)},${r.Cp.toFixed(2)}">Pakai</button></td></tr>`).join('')}</table></div>
+ ${rows.map(r=>`<tr><td>${fx(r.v,1)} <small>${r.k}</small></td><td>${fx(r.tp,1)}</td><td><b>${fx(r.Ct,2)}</b></td><td><b>${fx(r.Cp,2)}</b></td><td><button class="btn" type="button" data-giuh="${r.Ct.toFixed(2)},${r.Cp.toFixed(2)}">Gunakan</button></td></tr>`).join('')}</table></div>
  <div class="sm" id="giuhmsg" role="status"></div>
  ${beda.length?`<div class="w mt"><span>Parameter DAS berbeda dengan hasil peta:</span> <b>${beda.join(', ')}</b>. <span>Kirim A, L, Lc di kartu Batas DAS dan sungai agar sama.</span></div>`:''}
- ${rinci('<b>Rujukan:</b> Rodríguez-Iturbe dan Valdés (1979), hidrograf satuan dari jaringan sungai (GIUH).',`<b>Rumus:</b> ${src} <span>Ct memakai A ${fx(par.A,2)} km², L ${fx(par.L,2)} km, Lc ${fx(par.Lc,2)} km, F ${fx(par.F,2)}, dan n ${fx(par.n,2)}.</span>`,'<b>Cara membaca:</b> Cp sama untuk semua v; makin besar v, makin kecil Ct dan makin cepat banjir datang. Bila ragu, pakai baris "sedang".')}`}
+ ${rinci('<b>Rujukan:</b> Rodríguez-Iturbe dan Valdés (1979), hidrograf satuan dari jaringan sungai (GIUH).',`<b>Rumus:</b> ${src} <span>Ct menggunakan A ${fx(par.A,2)} km², L ${fx(par.L,2)} km, Lc ${fx(par.Lc,2)} km, F ${fx(par.F,2)}, dan n ${fx(par.n,2)}.</span>`,'<b>Cara membaca:</b> Cp sama untuk semua v; makin besar v, makin kecil Ct dan makin cepat banjir datang. Bila ragu, gunakan baris "sedang".')}`}
 let jadwal=0;const nanti=()=>{clearTimeout(jadwal);jadwal=setTimeout(()=>{try{render()}catch(e){console.warn('giuh',e)}},60)};
 // hitung ulang setelah tab DAS digambar ulang (impor KML/KMZ, DEM, Sub-DAS, ganti outlet)
 const p6=document.getElementById('p6');
@@ -141,7 +141,7 @@ document.addEventListener('change',e=>{const id=e.target&&e.target.id;if(id==='g
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-giuh],[data-giuhtab]');if(!b)return;
  if(b.dataset.giuhtab){const t=document.querySelector('#nv button[data-i="6"]');if(t)t.click();setTimeout(()=>{const g=$('giuhbox');if(!g)return;if(g.classList.contains('min')){const c=g.querySelector('h2 .ccb');if(c)c.click()}g.scrollIntoView({block:'start'});const hd=document.querySelector('#pjbar');window.scrollBy(0,-((hd&&hd.offsetHeight)||0)-8)},450);return}
  const [ct,cp]=b.dataset.giuh.split(',');if(typeof setP==='function'){setP('iCt',ct);setP('iCp',cp)}try{if(typeof calc==='function')calc()}catch(_){}
- const m=$('giuhmsg');if(m)m.innerHTML=`<span class="ok">Ct ${ct} dan Cp ${cp} dipakai di tab 5.</span>`});
+ const m=$('giuhmsg');if(m)m.innerHTML=`<span class="ok">Ct ${ct} dan Cp ${cp} digunakan di tab 5.</span>`});
 window.HidroGiuh={render,horton,hitung,akumulasi,data,VS};
 nanti();
 })();

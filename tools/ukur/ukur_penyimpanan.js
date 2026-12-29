@@ -11,7 +11,7 @@ function proyek(fieldsLen,files){ // files: [{k,size}]
  const order=files.map(f=>f.k),fs={},sig={};files.forEach(f=>{fs[f.k]=[f.k+'.csv'];sig[f.k]=f.k+'.csv:'+f.size+':1733600000000'});
  add(doc(['users',uid,'projects',pid],{meta:{lokasi:'Pulau Buru, Maluku',luas:'350'},name:'DAS Way Apu',desc:'',created:'2026-12-08T10:00:00.000Z',updated:'2026-12-08T10:00:00.000Z',tab:3,order,files:fs,fields:'x'.repeat(fieldsLen),fileSig:sig,at:1}));
  for(const f of files){if(f.size>25*1024*1024){continue}const n=Math.max(1,Math.ceil(Math.ceil(f.size/3)*4/CHUNK));let sisa=Math.ceil(f.size/3)*4;
-  for(let i=0;i<n;i++){const d=Math.min(CHUNK,sisa);sisa-=d;add(doc(['users',uid,'projects',pid,'chunks',f.k+'_'+i],{k:f.k,i:i,d:'A'.repeat(d)}))}
+  for(let i=0;i<n;i++){const d=Math.min(CHUNK,sisa);sisa-=d;add(doc(['users',uid,'projects',pid,'chunks',f.k+'_'+i],{k:f.k,i:i,d:'A'.repeat(d),at:1}))}
   add(doc(['users',uid,'projects',pid,'chunks',f.k+'_meta'],{k:f.k,meta:[{name:f.k+'.csv',type:'text/csv',last:1,n}],parts:n}))}
  return tot}
 const F=7589; // panjang JSON isian nyata (396 isian) dari HidroProyek.snapshot()
@@ -19,6 +19,6 @@ const sk={
  'Kecil (isian saja, P24 manual)':[],
  'Sedang (GPM harian 1 titik 25 th + KML)':[{k:'fg',size:200000},{k:'kml',size:31541}],
  'Way Apu (GPM harian 8 titik 27 th + KML)':[{k:'fg',size:600487},{k:'kml',size:31541}],
- 'Besar (GPM 8 titik + KML + DEM 10 MB + tata guna lahan 2 MB + hidrograf)':[{k:'fg',size:600487},{k:'kml',size:31541},{k:'dem',size:10e6},{k:'lcf',size:2e6},{k:'hrf',size:27611}],
+ 'Besar (GPM 8 titik + KML + tata guna lahan 2 MB + hidrograf; DEM hanya di perangkat)':[{k:'fg',size:600487},{k:'kml',size:31541},{k:'lcf',size:2e6},{k:'hrf',size:27611}],
 };
 for(const [n,f] of Object.entries(sk)){const r=proyek(F,f);const raw=f.reduce((a,x)=>a+x.size,0)+F;console.log(n.padEnd(70),'HP',(raw/1024).toFixed(0).padStart(6),'KB | cloud dok',(r.doc/1024).toFixed(0).padStart(6),'KB + indeks',(r.idx/1024).toFixed(1).padStart(5),'KB = ',((r.doc+r.idx)/1024).toFixed(0).padStart(6),'KB,',r.n,'dok (tulis saat unggah)')}

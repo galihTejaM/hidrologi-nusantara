@@ -36,5 +36,8 @@ function sisi(U,ki,ka,K){const A=[-K.nx,1,K.nx,-1],n=U.i.length,ke=new Map(),X=[
  const F=(q,J)=>J.from(o,v=>v[q]);return{i:F(0,Int32Array),j:F(1,Int32Array),x:F(2,Float32Array),L:F(3,Float32Array),f:F(4,Int32Array),t:F(5,Uint8Array),batas}}
 // debit di atas puncak tanggul (m³/s): ambang lebar 1,7·L·H^1,5, dikurangi bila hilirnya ikut terendam (Villemonte, 1947). Hu, Hd = tinggi air di atas puncak
 const ambang=(L,Hu,Hd)=>!(Hu>0)?0:1.7*L*Hu*Math.sqrt(Hu)*(Hd>0?Math.pow(Math.max(0,1-Math.pow(Math.min(1,Hd/Hu),1.5)),.385):1);
-const API={KOL,BATAS,periksa,nilai,tanggulDi,terapkan,sisi,ambang};if(typeof module!=='undefined'&&module.exports)module.exports=API;else akar.HidroPenampang=API;
+// Taksiran penampang dari sungai di data elevasi (P = G.palung): [km, lebar, kedalaman, elevasi tebing, null, null, null], tiap jarak bulat dan di ujungnya; nilai tengah ±1 km
+function taksiran(P){const U=P.U,n=U.i.length-1,akhir=U.jarak[n]/1000,s=[.5,1,2,5,10].find(v=>akhir/v<=8)||20,K=[];for(let k=0;k<=akhir;k+=s)K.push(k);if(akhir-K[K.length-1]>s*.3)K.push(Math.floor(akhir*10)/10);
+ const t=Array.from(U.tebing,(v,a)=>v-U.muka[a]),D=t.map((v,a)=>P.cepat.D[a]-v),w=Array.from(U.w);return K.map(km=>{let a=0;for(let q=0;q<n;q++)if(Math.abs(U.jarak[q]/1000-km)<Math.abs(U.jarak[a]/1000-km))a=q;const h=sekitar(U,t,a,1000);return[km,Math.max(1,Math.round(sekitar(U,w,a,1000))),+Math.max(.1,h+sekitar(U,D,a,1000)).toFixed(1),+(U.muka[a]+h).toFixed(1),null,null,null]})}
+const API={taksiran,KOL,BATAS,periksa,nilai,tanggulDi,terapkan,sisi,ambang};if(typeof module!=='undefined'&&module.exports)module.exports=API;else akar.HidroPenampang=API;
 })(typeof self!=='undefined'?self:this);

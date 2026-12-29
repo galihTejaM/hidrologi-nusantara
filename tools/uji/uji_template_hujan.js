@@ -89,7 +89,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  await ks.context().close();await pg.context().close();
 
  // ---- 4 bahasa, tema, laptop ----
- const INDO=/\b(titik|batas|tahun|jumlah|unduh|stasiun|sudah|dipakai|kosong|tutup|isi|satu)\b/i;
+ const INDO=/\b(titik|batas|tahun|jumlah|unduh|stasiun|sudah|dipakai|digunakan|kosong|tutup|isi|satu)\b/i;
  for(const[b,l,tm]of[['id',360,'dark'],['id',1280,'light'],['en',360,'light'],['zh',360,'light'],['ja',1280,'dark']]){const p=await buka(b,l,tm);await p.baru();await p.evaluate(()=>document.querySelector('#nv button[data-i="0"]').click());await sleep(900);const r={};
   if(FOTO&&b==='id'){await p.evaluate(()=>document.querySelector('[data-hub=gpm]').scrollIntoView({block:'start'}));await sleep(300);await p.screenshot({path:path.join(FOTO,`kartu-${l}-${tm}.png`)})}
   for(const k of['gpm','st']){await p.evaluate(k=>document.querySelector(`[data-tpl=${k}]`).click(),k);await sleep(500);if(FOTO)await p.screenshot({path:path.join(FOTO,`jendela-${k}-${b}-${l}-${tm}.png`)});

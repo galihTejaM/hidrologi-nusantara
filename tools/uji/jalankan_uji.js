@@ -2,7 +2,7 @@
 // yang tidak butuh akun Firebase atau internet. Keluar dengan kode 1 bila ada satu saja yang gagal.
 //   npm test                          semua uji pagar
 //   npm test -- uji_angka_kunci       hanya uji yang disebut
-//   npm test -- --bagian=1/4          seperempat pertama uji pagar (GitHub Actions membaginya ke 4 mesin; bersama-sama tetap semua uji)
+//   npm test -- --bagian=1/5          seperlima pertama uji pagar (GitHub Actions membaginya ke 5 mesin; bersama-sama tetap semua uji)
 // Uji tampilan dan uji yang butuh emulator Firebase tetap dijalankan terpisah (lihat README bagian Uji).
 const http=require('http'),fs=require('fs'),path=require('path'),{spawn}=require('child_process');
 const AKAR=path.join(__dirname,'..','..'),WWW=path.join(AKAR,'www'),PORT=8790;
@@ -30,6 +30,7 @@ const PAGAR=[
  'uji_genangan_2d',        // 2D genangan banjir (10.4): mesin dan medan vs acuan independen, GeoTIFF, simpan-pulihkan, server mati, DEM sendiri, HP 360 px, 4 bahasa
  'uji_penampang_sungai',   // penampang sungai dan tanggul (10.4): normal Manning, ambang tanggul, satu sisi, neraca air, kosong = hasil semula, template Excel, simpan-pulihkan, HP 360 px, 4 bahasa
  'uji_panduan',            // halaman panduan publik: angka contoh vs fungsi aplikasi, sitemap, tautan, HP 360 px dan laptop, terang dan gelap
+ 'uji_garis_batas',        // garis batas masuk dan keluar (10.4): dinding, normal Manning, dipotong = daerah utuh, pembagian debit, garis usulan, isi dari perkiraan, simpan-pulihkan, HP 360 px, 4 bahasa
  'uji_bendungan_peta',     // 10.4 bendungan desain di peta 3D: letak, muka waduk, rekahan membesar, Lihat bendungan, 4 bahasa, kinerja
  'uji_banjir_waduk',       // 10.4 banjir sungai, spillway, overtopping, runtuh: neraca waduk vs solusi analitik dan RK4, hidrograf sendiri, titik awal, isian lama tetap, 4 bahasa
  'uji_muara',              // air sampai laut dan pasang surut (10.4): ramalan vs NOAA dan 25 alat ukur, geser datum vs DEM digeser, sebaran di laut vs rumus, bawaan tetap, simpan-pulihkan, HP 360 px, 4 bahasa
@@ -91,10 +92,13 @@ function jalankan(n){return new Promise(ok=>{const t0=Date.now();const p=spawn(p
  p.on('close',kode=>{const baris=out.trim().split('\n').filter(x=>x.trim()&&!/^\[agent-proxy\]|^- |^If |^Use the/.test(x));
   ok({n,kode,detik:Math.round((Date.now()-t0)/1000),ringkas:baris.slice(-1)[0]||'',gagal:baris.filter(x=>/✗/.test(x)),ekor:baris.slice(-15)})})})}
 module.exports={PAGAR,server}; // dipakai juga oleh tools/audit/audit.js
+// uji terlama di GitHub (detik); lainnya dianggap 60. Tiap uji masuk ke bagian yang saat itu paling ringan, jadi tidak ada bagian yang melewati batas waktu
+const LAMA={uji_peta_3d:920,uji_hulu_2d:620,uji_alur_sungai:250,uji_simpanan_peta:190,uji_bendungan_peta:185,uji_excel_hitung:177,uji_narasi:175,uji_template_hujan:137,uji_geometri_bangunan:128,uji_excel_rumus:128};
+function bagi(U,n){const B=Array.from({length:n},()=>({t:0,u:[]})),L=u=>LAMA[u]||60;for(const u of[...U].sort((a,b)=>L(b)-L(a))){const b=B.reduce((x,y)=>y.t<x.t?y:x);b.t+=L(u);b.u.push(u)}return B.map(b=>b.u)}
 if(require.main===module)(async()=>{fs.mkdirSync((require('./folder').TMP+'/pt'),{recursive:true});
  const bg=/^--bagian=(\d+)\/(\d+)$/.exec(process.argv.find(x=>x.startsWith('--bagian'))||''),pilih=process.argv.slice(2).filter(x=>!x.startsWith('--')).map(x=>x.replace(/\.js$/,''));
  if(process.argv.some(x=>x.startsWith('--')&&!bg)||(bg&&!(+bg[1]>=1&&+bg[1]<=+bg[2]))){console.error('Pilihan tidak dikenal; contoh yang benar: --bagian=1/4');process.exit(1)}
- const semua=pilih.length?pilih:PAGAR,daftar=bg?semua.filter((_,i)=>i%bg[2]===bg[1]-1):semua;
+ const semua=pilih.length?pilih:PAGAR,daftar=bg?bagi(semua,+bg[2])[bg[1]-1]:semua;
  const s=await server();console.log(s?`Server www/ di http://127.0.0.1:${PORT}`:`Port ${PORT} sudah dipakai, memakai server yang ada`);
  const hasil=[];for(const n of daftar){process.stdout.write(`▶ ${n} … `);const h=await jalankan(n);hasil.push(h);
   console.log(`${h.kode===0?'LULUS':'GAGAL'} (${h.detik} dtk) ${h.ringkas.trim()}`);

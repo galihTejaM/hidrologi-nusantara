@@ -9,12 +9,18 @@ const server=()=>String((window.HIDRO_HUJAN||{}).server||'').replace(/\/+$/,'');
 const napas=()=>new Promise(r=>setTimeout(r));
 // ---------- daerah hitungan ----------
 // Jalur air ditelusuri dulu pada relief kasar supaya kotak hitungan mengikuti arah sungai, di mana pun letak bendungannya.
-async function daerah(lon,lat,km){const g=HidroMedan.derajat(lat),R=Math.min(km,SISI_KM/2+10)*1000,bb=[lon-R/g.x,lat-R/g.y,lon+R/g.x,lat+R/g.y],n=360,z=await HidroPetaDasar.kisi(bb,n,n),dx=2*R/n;
+// titik jalur [bujur, lintang, jarak (m)] sampai km (atau laut), dan pembaca elevasi kasarnya
+async function telusur(lon,lat,km){const g=HidroMedan.derajat(lat),R=Math.min(km,SISI_KM/2+10)*1000,bb=[lon-R/g.x,lat-R/g.y,lon+R/g.x,lat+R/g.y],n=360,z=await HidroPetaDasar.kisi(bb,n,n),dx=2*R/n;
  for(let i=0;i<z.length;i++)if(!isFinite(z[i]))z[i]=0;
  const laut=HidroMedan.cariLaut(z,n,n,dx*dx),m=n>>1;let a=m*n+m;for(let y=-3;y<=3;y++)for(let x=-3;x<=3;x++){const i=(m+y)*n+m+x;if(z[i]<z[a])a=i}
- const J=HidroMedan.jalur(z,laut,n,n,a),P=HidroMedan.panjang(J,n,dx,dx),t=Math.min(7e3,Math.max(3e3,km*200));let w=lon,e=lon,s=lat,u=lat;
- for(let k=0;k<J.length&&P[k]<=km*1000;k++){const x=bb[0]+(J[k]%n+.5)/n*(bb[2]-bb[0]),y=bb[3]-(((J[k]/n)|0)+.5)/n*(bb[3]-bb[1]);if((x-w)*g.x>SISI_KM*1e3-2*t||(e-x)*g.x>SISI_KM*1e3-2*t||(y-s)*g.y>SISI_KM*1e3-2*t||(u-y)*g.y>SISI_KM*1e3-2*t)break;w=Math.min(w,x);e=Math.max(e,x);s=Math.min(s,y);u=Math.max(u,y)}
- return[w-t/g.x,s-t/g.y,e+t/g.x,u+t/g.y]}
+ const J=HidroMedan.jalur(z,laut,n,n,a),P=HidroMedan.panjang(J,n,dx,dx),titik=[];
+ for(let k=0;k<J.length&&P[k]<=km*1000;k++)titik.push([bb[0]+(J[k]%n+.5)/n*(bb[2]-bb[0]),bb[3]-(((J[k]/n)|0)+.5)/n*(bb[3]-bb[1]),P[k]]);
+ return{titik,tinggi:(x,y)=>{const c=Math.floor((x-bb[0])/(bb[2]-bb[0])*n),r=Math.floor((bb[3]-y)/(bb[3]-bb[1])*n);return c<0||r<0||c>=n||r>=n?Infinity:z[r*n+c]}}}
+// garis = ujung garis batas (garis-kartu.js) yang harus ikut termuat
+async function daerah(lon,lat,km,garis=[]){const g=HidroMedan.derajat(lat),t=Math.min(7e3,Math.max(3e3,km*200));let w=lon,e=lon,s=lat,u=lat;
+ for(const[x,y]of(await telusur(lon,lat,km)).titik){if((x-w)*g.x>SISI_KM*1e3-2*t||(e-x)*g.x>SISI_KM*1e3-2*t||(y-s)*g.y>SISI_KM*1e3-2*t||(u-y)*g.y>SISI_KM*1e3-2*t)break;w=Math.min(w,x);e=Math.max(e,x);s=Math.min(s,y);u=Math.max(u,y)}
+ const o=[w-t/g.x,s-t/g.y,e+t/g.x,u+t/g.y];for(const[x,y]of garis){o[0]=Math.min(o[0],x-1e3/g.x);o[1]=Math.min(o[1],y-1e3/g.y);o[2]=Math.max(o[2],x+1e3/g.x);o[3]=Math.max(o[3],y+1e3/g.y)}
+ if((o[2]-o[0])*g.x>SISI_KM*1e3+2*t||(o[3]-o[1])*g.y>SISI_KM*1e3+2*t)throw Object.assign(new Error('Garis batas terlalu jauh. Pasang garisnya dalam 60 km.'),{jelas:1});return o}
 // Panjang sisi kelipatan 60 sel supaya kisi 1″ sama untuk semua ukuran sel.
 // kisi 1″ sejajar piksel GLO-30 (pusat piksel di kelipatan 1″); k = banyaknya sel 1″ per sel hitungan
 function kisi(bb,k){const luas=(bb[2]-bb[0])*(bb[3]-bb[1])/S/S;while(luas/k/k>SEL_MAKS||60%k)k++;const c0=Math.floor(bb[0]/S),r0=Math.ceil(bb[3]/S),q=60,nx=Math.ceil((bb[2]/S-c0)/q)*q,ny=Math.ceil((r0-bb[1]/S)/q)*q,w=(c0-.5)*S,n=(r0+.5)*S;
@@ -48,7 +54,7 @@ let EL=null,LH=null;// data daerah terakhir di memori, jadi mengganti bukaan ata
 const kunci=(K,b)=>K.bb.map(v=>v.toFixed(6)).join()+(b?'|'+b.name+b.size+b.lastModified:'');
 async function elevasi(bb,k,berkas,maju){const K=kisi(bb,k),kc=kunci(K,berkas);if(EL&&EL.kc===kc)return{...EL.o,k:K.k,z:EL.o.z.slice()};const o=await ambilElevasi(K,berkas,maju);if(o.isi!=='ubin')EL={kc,o:{...o,z:o.z.slice()}};return o}
 async function ambilElevasi(K,berkas,maju){const z=new Float32Array(K.nx*K.ny).fill(NaN);let n=0;
- if(berkas){n=await isiDariTiff(berkas,K,z);maju(.4);if(!n)throw Object.assign(new Error('Berkas DEM tidak mencakup daerah hitungan.'),{jelas:1})}
+ if(berkas){n=await isiDariTiff(berkas,K,z);maju(.4);if(!n)throw Object.assign(new Error('Berkas DEM tidak mencakup daerah perhitungan.'),{jelas:1})}
  const o={...K,z,bagian:n/z.length,sumber:berkas?'berkas':'glo30',isi:''};if(o.bagian>.999)return o;
  try{await dariServer(K,z,p=>maju(berkas?.4+.6*p:p));o.isi='glo30'}
  catch(e){const t=await HidroPetaDasar.kisi(K.bb,K.nx,K.ny);for(let i=0;i<z.length;i++)if(!(z[i]===z[i]))z[i]=isFinite(t[i])?t[i]:0;o.isi='ubin';if(!berkas)o.sumber='ubin'}
@@ -69,5 +75,5 @@ async function lahanWms(K,maju){const W=3*K.nx,H=3*K.ny,L=new Uint8Array(W*H),U=
     for(let r=0;r<h;r++)for(let q=0;q<w;q++){const i=4*(r*w+q);if(d[i+3]>127)L[(y+r)*W+x+q]=HidroPetaLahan.kelasWarna(d[i]<<16|d[i+1]<<8|d[i+2])}}catch(_){if(ke<3){await new Promise(r=>setTimeout(r,1500*(ke+1)));job.push([x,y,w,h,ke+1]);continue}gagal++}
    maju(++k/n);await napas()}};
  await Promise.all([kerja(),kerja(),kerja()]);return gagal?null:L}
-window.HidroGenanganSumber={daerah,kisi,elevasi,lahan,isiDariTiff};
+window.HidroGenanganSumber={telusur,daerah,kisi,elevasi,lahan,isiDariTiff};
 })();

@@ -90,7 +90,7 @@ function kartu(){if(BUKU&&lama()){lepas()}return `<div id="xrbox"><input type="h
 function lepas(){BUKU=KAT=null;if(!HASIL)U=null}
 function pilih(l,s){const u=uraikan(BUKU.wb,l,s);if(!u)return false;U=u;BUKU.lembar=l;const a=P.find(x=>sama(x,u)&&x.r===u.rumus);HASIL=a?{t:a.t,m:a.m,asing:angkaAsing(a.t,u)}:null;return true}
 async function buka(){if(sibuk||!LAST||!root.HidroExcel)return;sibuk='buka';galat='';gambar();const L=LAST;
- try{const maju=xlMaju(kotak().querySelector('.xrm')),h=await HidroExcel.siapkan((t,x)=>maju(t,x/HidroExcel.TAHAP.hitung[1]));if(!h.uji.lolos)throw new Error('Excel tidak lolos uji. Tekan tombol Excel analisa untuk melihat sel yang bermasalah.');
+ try{const maju=xlMaju(kotak().querySelector('.xrm')),h=await HidroExcel.siapkan((t,x)=>maju(t,x/HidroExcel.TAHAP.hitung[1]));if(!h.uji.lolos)throw new Error('Excel tidak lolos uji. Tekan tombol Excel analisis untuk melihat sel yang bermasalah.');
   if(LAST!==L)throw new Error('Hasil analisa berubah saat rumus disiapkan. Coba sekali lagi.');BUKU={wb:h.wb,L};KAT=katalog(h.wb);const w=KAT.find(x=>x.lembar==='Banjir kala ulang')||KAT[0];sel='';pilih(w.lembar,(w.isi.find(x=>/^Qp SCS/.test(x.nama))||w.isi[0]).sel)}
  catch(e){lepas();galat=e.message||String(e)}finally{sibuk='';gambar()}}
 

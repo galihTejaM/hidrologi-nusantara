@@ -25,7 +25,7 @@ function kartu(){const L=typeof LAST!=='undefined'?LAST:null;if(!L||!L.uhS||!(L.
  const vOk=C.V>=0.5&&C.V<=2,lagOk=C.lag.map(l=>isFinite(l)&&1<=0.29*l+1e-9);
  const rows=[];
  rows.push(`<tr><td style="text-align:left">Kecepatan rata-rata V = L/tc</td><td>${g(C.V,2)} m/s</td><td>0,5–2 m/s</td><td>${ok(vOk,vOk?'wajar':C.V<0.5?'lambat':'cepat')}</td></tr>`);
- HS.forEach(([k],i)=>{if(!isFinite(C.lag[i]))return;const d=Math.abs(C.dq[i]),kecil=!lagOk[i]&&d<=0.02,h=lagOk[i]?ok(true,'terpenuhi'):isFinite(d)?(kecil?`<span class="vok">Δt kasar, Qp beda ${g(100*d,1)}% (kecil) ✓</span>`:`<span class="vng">Δt terlalu kasar, Qp beda ${g(100*d,1)}% !</span>`):ok(false,'Δt terlalu kasar');
+ HS.forEach(([k],i)=>{if(!isFinite(C.lag[i]))return;const d=Math.abs(C.dq[i]),kecil=!lagOk[i]&&d<=0.02,h=lagOk[i]?ok(true,'terpenuhi'):isFinite(d)?(kecil?`<span class="vok">Δt kasar, selisih Qp ${g(100*d,1)}% (kecil) ✓</span>`:`<span class="vng">Δt terlalu kasar, selisih Qp ${g(100*d,1)}% !</span>`):ok(false,'Δt terlalu kasar');
   rows.push(`<tr><td style="text-align:left">Δt 1 jam ≤ 0,29 × lag HSS ${nm(k)} (${g(C.lag[i],2)} jam)</td><td>${g(0.29*C.lag[i],2)} jam</td><td>≥ 1 jam</td><td>${h}</td></tr>`)});
  if(C.vc&&isFinite(C.ve))C.vc.forEach(v=>{if(!v)return;const r=v.vh/C.ve,b=Math.abs(r-1)<=0.05;rows.push(`<tr><td style="text-align:left">Volume limpasan langsung Q100 HSS ${nm(v.k)} ÷ (Pe·A)</td><td>${g(r,3)}</td><td>0,95–1,05</td><td>${ok(b,b?'seimbang':'tidak seimbang')}</td></tr>`)});
  if(C.vc&&isFinite(C.ve)&&L.QB&&L.QB.m==='rec'){const x=C.vc.filter(v=>v&&isFinite(v.vt)).map(v=>(v.vt-v.vh)/C.ve);if(x.length){const lo=Math.min(...x),hi=Math.max(...x),t=Math.abs(hi-lo)<0.0005?`+${g(100*hi,0)}%`:`+${g(100*lo,0)}–${g(100*hi,0)}%`;

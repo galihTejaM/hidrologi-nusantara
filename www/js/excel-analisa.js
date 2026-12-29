@@ -649,7 +649,7 @@ function build(ExcelJS,D){
     P.hid.forEach((o,i)=>{const y=z+1+i;set(wc,'A'+y,o.src,{b:1});[o.qa,o.qb,o.ta,o.tb,o.va,o.vb,o.nse,o.pb/100].forEach((v,j)=>set(wc,col(1+j)+y,isFinite(v)?v:'-',{b:1,nf:j===6?'0.000':j===7?'0.0%':j===2||j===3?'0.00':'0.0'}))});
     set(wc,'A'+(z+2+P.hid.length),'NSE dan PBIAS dihitung aplikasi pada jam bulat (Moriasi dkk., 2007: NSE > 0,75 dan |PBIAS| < 10% sangat baik).',{mu:1});z+=P.hid.length+4}
    r=z+1}
-  if(CK.dc){sec(wc,r,'H. Daftar cek analisa (tab Export)',18);head(wc,r+1,1,['Butir','Status','Hasil'],22);CK.dc.forEach((b,i)=>{const z=r+2+i;set(wc,'A'+z,b.t,{b:1});set(wc,'B'+z,({ok:'OK',periksa:'PERIKSA',salah:'SALAH',info:'INFO'})[b.s]||b.s,{b:1});set(wc,'C'+z,b.v,{b:1});wc.mergeCells(`C${z}:R${z}`)})}}
+  if(CK.dc){sec(wc,r,'H. Daftar pemeriksaan analisis (tab Export)',18);head(wc,r+1,1,['Butir','Status','Hasil'],22);CK.dc.forEach((b,i)=>{const z=r+2+i;set(wc,'A'+z,b.t,{b:1});set(wc,'B'+z,({ok:'OK',periksa:'PERIKSA',salah:'SALAH',info:'INFO'})[b.s]||b.s,{b:1});set(wc,'C'+z,b.v,{b:1});wc.mergeCells(`C${z}:R${z}`)})}}
  // angka tanpa rumus di lembar Pemeriksaan berasal dari aplikasi: abu-abu
  {const w=wb.getWorksheet('Pemeriksaan');if(w)w.eachRow(r=>r.eachCell((c,k)=>{if(k>1&&typeof c.value==='number'&&!(c.fill&&c.fill.fgColor)&&c.border){c.fill=fill(C.ap)}}))}
  // lembar menurut langkah analisa; warna tab = kelompok langkah

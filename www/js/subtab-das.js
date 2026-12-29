@@ -12,7 +12,7 @@ function kartu(){const p=$('p6');if(!p)return null;const o=TAB.map(()=>null);
 function subDas(){try{const P=(PG.polys||[]).filter(p=>p.on!==false&&p.area>0);return{n:P.length,A:P.reduce((a,p)=>a+p.area,0)}}catch(_){return{n:0,A:0}}}
 // peringatan wajib sub-DAS di kartu 3.1 (kartu dibuka sekali bila DAS belum dibagi)
 function wajib(c){let el=c.querySelector(':scope>.sdwj');const S=subDas();
- const h=S.n<2?`<b>Wajib sub-DAS.</b> <span>${S.n===1?'Batas DAS masih satu poligon.':'Batas DAS belum ada.'}</span><div class="mt dlpil"><button type="button" class="btn pri" data-sdbagi="1">Bagi otomatis jadi sub-DAS baru</button><button type="button" class="btn" data-dl="impor">Tetap memakai sub-DAS impor 1.1</button></div>`:'';
+ const h=S.n<2?`<b>Wajib sub-DAS.</b> <span>${S.n===1?'Batas DAS masih satu poligon.':'Batas DAS belum ada.'}</span><div class="mt dlpil"><button type="button" class="btn pri" data-sdbagi="1">Bagi otomatis menjadi sub-DAS baru</button><button type="button" class="btn" data-dl="impor">Tetap menggunakan sub-DAS impor 1.1</button></div>`:'';
  if(!h){if(el)el.remove();c.__wj=0;return}
  if(!el){el=document.createElement('div');el.className='er sdwj';c.querySelector(':scope>h2').insertAdjacentElement('afterend',el)}if(el.__h!==h){el.__h=h;el.innerHTML=h}
  if(!c.__wj&&c.classList.contains('min')){c.__wj=1;buka(c)}}
@@ -27,7 +27,7 @@ function lipatTabel(c,key,sel,judul){const el=[];c.querySelectorAll(sel).forEach
  if(el.length){el[0].before(d);el.forEach(x=>d.lastChild.appendChild(x))}}
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('sdlt'))LBK[d.dataset.k]=d.open},true);
 function ringkasSungai(c){let el=c.querySelector(':scope>.sdrs');const A=num('iA'),L=num('iL'),Lc=num('iLc'),S=num('iS');
- const h=isFinite(L)?`<span>Dipakai di hidrograf:</span> <span class="notr">A</span> <b>${g(A,2)}</b> km² · <span class="notr">L</span> <b>${g(L,2)}</b> km · <span class="notr">Lc</span> <b>${g(Lc,2)}</b> km · <span class="notr">S</span> <b>${g(S,5)}</b>`:'';
+ const h=isFinite(L)?`<span>Digunakan di hidrograf:</span> <span class="notr">A</span> <b>${g(A,2)}</b> km² · <span class="notr">L</span> <b>${g(L,2)}</b> km · <span class="notr">Lc</span> <b>${g(Lc,2)}</b> km · <span class="notr">S</span> <b>${g(S,5)}</b>`:'';
  if(!h){if(el)el.remove();return}
  if(!el){el=document.createElement('div');el.className='sdrs';c.querySelector(':scope>h3').after(el)}if(el.__h!==h){el.__h=h;el.innerHTML=h}}
 function nilaiSungai(c){const A=num('iA'),L=num('iL'),v=(A>0?g(A,2)+' km²':'')+(L>0?' · L '+g(L,2)+' km':'');if(c.dataset.nilai!==v)c.dataset.nilai=v}
@@ -42,7 +42,7 @@ let DLB=null;function lipatDel(c){const el=$('delbox');if(!el||!c.contains(el))r
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('sddel')&&d.open!==d.__exp){DLB=d.open;d.__exp=d.open}},true);
 // Parameter DAS: peringatan bila Qp desain belum memakai model sub-DAS; nilai DAS utuh terbuka sendiri selama masih dipakai
 let DUB=null;function modelInfo(c){let el=c.querySelector(':scope>.sdmod');const D=typeof LAST!=='undefined'&&LAST&&LAST.sd;
- const h=D?'':SDBEDA?`<div class="w"><b>Qp desain dihitung sebagai DAS utuh:</b> <span>luas DAS ${g(SDBEDA.A,2)} km², jumlah sub-DAS ${g(SDBEDA.As,2)} km² (beda lebih dari 2%).</span></div>`
+ const h=D?'':SDBEDA?`<div class="w"><b>Qp desain dihitung sebagai DAS utuh:</b> <span>luas DAS ${g(SDBEDA.A,2)} km², jumlah sub-DAS ${g(SDBEDA.As,2)} km² (selisih lebih dari 2%).</span></div>`
   :`<div class="w">Qp desain masih dihitung sebagai DAS utuh karena DAS belum dibagi sub-DAS.</div>`;
  if(!el){el=document.createElement('div');el.className='sdmod';c.querySelector(':scope>.kk').after(el)}if(el.__h!==h){el.__h=h;el.innerHTML=h}
  const d=$('dasutuh'),buka=DUB!==null?DUB:!D;if(d&&d.open!==buka){d.__exp=buka;d.open=buka}

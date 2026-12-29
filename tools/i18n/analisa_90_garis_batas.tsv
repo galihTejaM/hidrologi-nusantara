@@ -1,0 +1,48 @@
+// Garis batas masuk dan keluar sungai, isi dari perkiraan (kartu 10.4)
+Pasang garis usulan	Place suggested lines	放置建议线	推奨の線を配置
+Hapus garis	Delete lines	删除边界线	線を削除
+Garis masuk	Inflow line	入流线	流入線
+Garis keluar	Outflow line	出流线	流出線
+di bendungan	at the dam	位于大坝处	ダムの位置
+belum ada, air masuk di titik awal	none yet, water enters at the start point	尚无，水从起点流入	未設定、水は開始点から入ります
+belum ada, air keluar di laut atau tepi daerah perhitungan	none yet, water leaves at the sea or the edge of the area	尚无，水从海边或计算区边缘流出	未設定、水は海または計算範囲の端から出ます
+Muka air di garis keluar (m), opsional	Water level at the outflow line (m), optional	出流线水位 (m)，可选	流出線の水位 (m)、任意
+dari kemiringan sungai	from the river slope	按河道坡降	川の勾配から
+Ketuk ujung garis di seberang sungai.	Tap the end of the line across the river.	点按河对岸的端点。	川の反対側の端をタップしてください。
+Ketuk ujung pertama garis di satu sisi sungai.	Tap the first end of the line on one side of the river.	在河的一侧点按线的第一个端点。	川の片側で線の最初の端をタップしてください。
+Pilih terlebih dahulu letak bendungan atau titik awal banjirnya.	Choose the dam location or the flood start point first.	请先选择大坝位置或洪水起点。	先にダムの位置または洪水の開始点を選んでください。
+Sungainya terlalu pendek untuk dipasangi garis keluar.	The river is too short for an outflow line.	河道过短，无法放置出流线。	川が短すぎるため流出線を配置できません。
+Garis usulan belum berhasil. Periksa sambungan internet lalu coba lagi.	The suggested lines could not be made. Check the internet connection and try again.	未能生成建议线。请检查网络连接后重试。	推奨の線を作成できませんでした。インターネット接続を確認してもう一度お試しください。
+(tengah garis masuk)	(middle of the inflow line)	（入流线中点）	（流入線の中央）
+Garis masuk terlalu pendek.	The inflow line is too short.	入流线过短。	流入線が短すぎます。
+Garis keluar tidak memotong sungai yang dihitung. Geser garisnya atau pilih jarak sungai yang lebih panjang.	The outflow line does not cross the calculated river. Move the line or choose a longer river distance.	出流线未与计算河道相交。请移动该线或选择更长的河道距离。	流出線が計算する川と交わっていません。線を動かすか、より長い河川距離を選んでください。
+Garis masuk dan garis keluar terlalu berdekatan.	The inflow and outflow lines are too close together.	入流线与出流线距离过近。	流入線と流出線が近すぎます。
+Garis batas terlalu jauh. Pasang garisnya dalam # km.	The boundary lines are too far apart. Place them within # km.	边界线相距过远。请放在 # km 以内。	境界線が離れすぎています。# km 以内に配置してください。
+Sungai tidak terbaca di garis ini. Geser garisnya.	No river could be read at this line. Move the line.	在此线处无法识别河道。请移动该线。	この線では川を読み取れません。線を動かしてください。
+Sungai tidak terbaca dari data elevasi.	No river could be read from the elevation data.	无法从高程数据识别河道。	標高データから川を読み取れません。
+Ujung garis masuk ikut tergenang. Perpanjang garisnya agar air tidak mengalir di sampingnya.	The end of the inflow line is flooded. Lengthen the line so water cannot pass around it.	入流线端点被淹没。请延长该线，以免水从旁边绕过。	流入線の端が浸水しています。水が脇を通らないように線を延ばしてください。
+Ujung garis keluar ikut tergenang. Perpanjang garisnya agar air tidak mengalir di sampingnya.	The end of the outflow line is flooded. Lengthen the line so water cannot pass around it.	出流线端点被淹没。请延长该线，以免水从旁边绕过。	流出線の端が浸水しています。水が脇を通らないように線を延ばしてください。
+Debit di garis keluar (m³/s)	Discharge at the outflow line (m³/s)	出流线流量 (m³/s)	流出線の流量 (m³/s)
+keluar	out	出	流出
+masuk	in	入	流入
+Garis putus-putus = debit masuk.	Dashed line = inflow.	虚线 = 入流流量。	破線 = 流入量。
+Puncak di garis keluar # m³/s pada jam ke-#.	The peak at the outflow line is # m³/s at hour #.	出流线峰值为 # m³/s，出现在第 # 小时。	流出線のピークは # m³/s、# 時間目です。
+Debit masuk dibagi sepanjang garis masuk menurut daya alir Manning.	The inflow is spread along the inflow line by Manning conveyance.	入流流量按曼宁输水能力沿入流线分配。	流入量はマニングの通水能に応じて流入線に沿って配分します。
+Muka air di garis keluar mengikuti aliran normal dengan kemiringan sungai # per #.	The water level at the outflow line follows normal flow at a river slope of # per #.	出流线水位按均匀流计算，河道坡降为 #/#。	流出線の水位は等流とし、川の勾配は #/# です。
+Muka air di garis keluar tetap # m menurut isian Anda.	The water level at the outflow line is fixed at # m as you entered.	出流线水位按您的输入固定为 # m。	流出線の水位は入力値の # m で一定です。
+Isi dari perkiraan	Fill from estimates	用估算值填写	推定値で入力
+Ganti semua penampang sungai dengan perkiraan?	Replace all river cross-sections with estimates?	用估算值替换所有河道断面？	すべての河川断面を推定値に置き換えますか？
+# penampang masih perkiraan dari data elevasi. Ganti dengan hasil ukur bila ada.	# cross-sections are still estimates from the elevation data. Replace them with surveyed values if available.	# 个断面仍为高程数据的估算值。如有实测值请替换。	# 断面はまだ標高データからの推定値です。測量値があれば置き換えてください。
+# penampang di antaranya masih perkiraan dari data elevasi.	# of these cross-sections are still estimates from the elevation data.	其中 # 个断面仍为高程数据的估算值。	このうち # 断面はまだ標高データからの推定値です。
+Kedalaman ditaksir dari debit # tahun, # m³/s. Tanggul tidak terbaca dari data elevasi, sehingga dikosongkan.	Depth is estimated from the #-year discharge, # m³/s. Levees cannot be read from the elevation data, so they are left blank.	深度由 # 年一遇流量 # m³/s 估算。高程数据无法识别堤防，故留空。	深さは # 年確率流量 # m³/s から推定しました。堤防は標高データから読み取れないため空欄です。
+Kedalaman hanya sampai muka air di data elevasi. Tanggul tidak terbaca dari data elevasi, sehingga dikosongkan.	Depth only reaches the water surface in the elevation data. Levees cannot be read from the elevation data, so they are left blank.	深度仅至高程数据中的水面。高程数据无法识别堤防，故留空。	深さは標高データの水面までです。堤防は標高データから読み取れないため空欄です。
+Perkiraan belum berhasil. Periksa sambungan internet lalu coba lagi.	The estimate could not be made. Check the internet connection and try again.	未能完成估算。请检查网络连接后重试。	推定できませんでした。インターネット接続を確認してもう一度お試しください。
+Tunggu sampai perhitungan genangan selesai.	Wait until the flood calculation finishes.	请等待淹没计算完成。	浸水計算が終わるまでお待ちください。
+Palung sungai selebar ±# m dan sedalam # m menurut perkiraan di tabel penampang.	The river channel is about # m wide and # m deep according to the estimates in the cross-section table.	河槽宽约 # m，按断面表估算值深 # m。	河道は幅約 # m、断面表の推定値による深さは # m です。
+Pilih yang mau digambar, lalu ketuk peta. Geser ujungnya untuk membetulkan.	Choose what to draw, then tap the map. Drag the ends to adjust.	选择要绘制的内容，然后点按地图。拖动端点可调整。	描くものを選んで地図をタップします。端をドラッグして調整できます。
+Geser peta dengan dua jari.	Move the map with two fingers.	用两指移动地图。	地図は 2 本の指で動かします。
+Ketik koordinat ujung garis	Type the line end coordinates	输入线端点坐标	線の端の座標を入力
+Koordinat garis belum benar. Periksa lintang dan bujurnya.	The line coordinates are not valid. Check the latitude and longitude.	线的坐标不正确。请检查经纬度。	線の座標が正しくありません。緯度と経度を確認してください。
+Peta belum dapat dibuka. Periksa sambungan internet, atau ketik koordinatnya.	The map could not be opened. Check the internet connection, or type the coordinates.	无法打开地图。请检查网络连接，或直接输入坐标。	地図を開けません。インターネット接続を確認するか、座標を入力してください。
+Lintang	Latitude	纬度	緯度
+Bujur	Longitude	经度	経度

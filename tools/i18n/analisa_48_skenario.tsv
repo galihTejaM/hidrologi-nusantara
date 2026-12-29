@@ -12,13 +12,13 @@ kosongkan	clear	清空	クリア
 Kondisi CN (AMC)	CN condition (AMC)	CN 条件（AMC）	CN 条件（AMC）
 · CN #	· CN #	· CN #	· CN #
 Metode HSS	Unit hydrograph method	单位线方法	単位図法
-Gama I (isi dulu kartu HSS Gama I)	Gama I (fill in the Gama I card first)	Gama I（请先填写 Gama I 卡片）	Gama I（先に Gama I カードを入力）
+Gama I (isi terlebih dahulu kartu HSS Gama I)	Gama I (fill in the Gama I card first)	Gama I（请先填写 Gama I 卡片）	Gama I（先に Gama I カードを入力）
 Gama I (DAS utuh)	Gama I (lumped catchment)	Gama I（整体流域）	Gama I（流域全体）
 # kombinasi	# combinations	# 个组合	# 通り
 # kombinasi, melebihi batas #. Kurangi pilihan.	# combinations, above the limit of #. Reduce the choices.	# 个组合，超过上限 #。请减少选项。	# 通りで上限 # を超えています。選択を減らしてください。
 Menghitung # dari # kombinasi…	Computing # of # combinations…	正在计算 # / # 个组合…	# / # 通りを計算中…
 Batal	Cancel	取消	キャンセル
-Hitungan dibatalkan.	Computation cancelled.	计算已取消。	計算を中止しました。
+Perhitungan dibatalkan.	Computation cancelled.	计算已取消。	計算を中止しました。
 Hitung lagi	Compute again	重新计算	再計算
 Belum ada kombinasi. Centang paling sedikit satu pilihan di setiap baris.	No combinations yet. Tick at least one option in every row.	尚无组合。请在每一行至少勾选一项。	組合せがありません。各行で少なくとも 1 つ選択してください。
 Qp terbesar:	Largest Qp:	最大 Qp：	最大 Qp：
@@ -30,7 +30,7 @@ skenario dihitung	scenarios computed	已计算情景	計算したシナリオ
 # jam (tetap)	# h (fixed)	# 小时（固定）	# 時間（固定）
 # (tetap)	# (fixed)	#（固定）	#（固定）
 Baris bertanda ★ sama dengan tab #:	Rows marked ★ equal tab #:	标 ★ 的行与第 # 步相同：	★ の行はタブ # と同じ：
-Kombinasi tab # tidak termasuk pilihan, jadi tidak ada baris ★.	The tab # combination is not among the choices, so there is no ★ row.	所选组合不含第 # 步的组合，因此没有 ★ 行。	タブ # の組合せが選択に含まれないため ★ の行はありません。
+Kombinasi tab # tidak termasuk pilihan, sehingga tidak ada baris ★.	The tab # combination is not among the choices, so there is no ★ row.	所选组合不含第 # 步的组合，因此没有 ★ 行。	タブ # の組合せが選択に含まれないため ★ の行はありません。
 Selisih DAS utuh terhadap sub-DAS	Lumped catchment versus sub-basins	整体流域与子流域之差	流域全体と小流域の差
 Positif = DAS utuh lebih besar.	Positive = lumped catchment is larger.	正值 = 整体流域较大。	正 = 流域全体の方が大きい。
 Rentang selisih Qp semua skenario: #% s.d. #%.	Qp difference range over all scenarios: #% to #%.	所有情景的 Qp 差值范围：#% 至 #%。	全シナリオの Qp 差の範囲：#%～#%。
@@ -46,7 +46,7 @@ Qp Nakayasu sub-DAS / DAS utuh (m³/s)	Qp Nakayasu sub-basins / lumped (m³/s)	Q
 Δ Qp ITB-2 (%)	Δ Qp ITB-2 (%)	Δ Qp ITB-2（%）	Δ Qp ITB-2（%）
 Δ Qp Nakayasu (%)	Δ Qp Nakayasu (%)	Δ Qp Nakayasu（%）	Δ Qp Nakayasu（%）
 Δ volume (%)	Δ volume (%)	Δ 洪量（%）	Δ 流出量（%）
-Tabel ini memakai:	This table uses:	本表采用：	この表の条件：
+Tabel ini menggunakan:	This table uses:	本表采用：	この表の条件：
 durasi # jam	duration # h	历时 # 小时	継続時間 # 時間
 (ubah di pilihan grafik di bawah).	(change it in the chart options below).	（可在下方图表选项中更改）。	（下のグラフ設定で変更）。
 Selisih timbul karena rumus SCS-CN tidak linier (CN rata-rata ≠ rata-rata hujan efektif) dan karena DAS utuh tidak menelusuri waktu tempuh tiap sub-DAS.	The difference arises because the SCS-CN equation is non-linear (average CN ≠ average effective rainfall) and because the lumped model does not route the travel time of each sub-basin.	差异源于 SCS-CN 公式的非线性（平均 CN ≠ 净雨的平均值），以及整体流域未演算各子流域的汇流时间。	差は SCS-CN 式が非線形であること（平均 CN ≠ 有効雨量の平均）と、流域全体モデルが各小流域の流下時間を追跡しないことによります。
@@ -59,9 +59,9 @@ Grafik Qp vs kala ulang perlu paling sedikit 2 kala ulang (selain PMF).	The Qp v
 Tabel semua skenario	Table of all scenarios	全部情景表	全シナリオの表
 Urutkan	Sort	排序	並べ替え
 Urutan skenario	Scenario order	情景顺序	シナリオ順
-Qp terbesar dulu	Largest Qp first	Qp 从大到小	Qp の大きい順
-Qp terkecil dulu	Smallest Qp first	Qp 从小到大	Qp の小さい順
-Volume terbesar dulu	Largest volume first	洪量从大到小	流出量の大きい順
+Qp terbesar dahulu	Largest Qp first	Qp 从大到小	Qp の大きい順
+Qp terkecil dahulu	Smallest Qp first	Qp 从小到大	Qp の小さい順
+Volume terbesar dahulu	Largest volume first	洪量从大到小	流出量の大きい順
 No	No.	序号	No.
 Model	Model	模型	モデル
 AMC (CN)	AMC (CN)	AMC（CN）	AMC（CN）

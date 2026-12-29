@@ -50,7 +50,7 @@ function bagA(L,T){if(!PB.hms)return `<div class="mt"><button type="button" clas
  <tr><td style="text-align:left">Waktu puncak (jam)</td><td>${g(cm.ta,0)}</td><td>${g(cm.tb,H.dtm<60?2:0)}</td><td>${g(cm.tb-cm.ta,2)} jam</td><td>${Math.abs(cm.tb-cm.ta)<=1+1e-9?'<span class="pbs l">Layak</span>':'<span class="pbs c">Perlu dicek</span>'}</td></tr>
  <tr><td style="text-align:left">Volume (juta m³)</td><td>${g(cm.va,2)}</td><td>${g(cm.vb,2)}</td><td>${sg(pct(cm.vb,cm.va))}</td><td>${stD(pct(cm.vb,cm.va),T)}</td></tr>
  <tr><td style="text-align:left">NSE, PBIAS</td><td colspan="2">${g(cm.nse,3)}; ${sg(cm.pb)}</td><td>${cm.n} jam</td><td>${stH(cm.nse,cm.pb,T)}</td></tr></table></div>`:''}
- ${rinci(`<b>Rumus:</b> cara HEC-HMS 4.14 yang ditulis ulang di aplikasi, bukan keluaran resmi HEC-HMS; hujan tiap jam dibagi rata ke tiap Δt, HSS SCS memakai kurva NEH-4, dan Snyder dibentuk lewat Clark.${C.ns>1&&L.Qb>0?' <span>Aliran dasar dibagi ke sub-DAS menurut luas.</span>':''}`,'<b>Catatan:</b> diuji dengan HEC-HMS 4.14 asli pada 17 kasus: selisih Qp ≤ 0,7%, waktu puncak sama, NSE ≥ 0,9999.')}
+ ${rinci(`<b>Rumus:</b> cara HEC-HMS 4.14 yang ditulis ulang di aplikasi, bukan keluaran resmi HEC-HMS; hujan tiap jam dibagi rata ke tiap Δt, HSS SCS menggunakan kurva NEH-4, dan Snyder dibentuk melalui Clark.${C.ns>1&&L.Qb>0?' <span>Aliran dasar dibagi ke sub-DAS menurut luas.</span>':''}`,'<b>Catatan:</b> diuji dengan HEC-HMS 4.14 asli pada 17 kasus: selisih Qp ≤ 0,7%, waktu puncak sama, NSE ≥ 0,9999.')}
  <div class="mt"><button type="button" class="btn sg" id="pbhmsadd">Simpan sebagai data pembanding</button> <button type="button" class="btn sg" id="pboff">Sembunyikan</button></div>`}
 // ---------- B. hasil software lain ----------
 const MON={jan:0,feb:1,mar:2,apr:3,may:4,mei:4,jun:5,jul:6,aug:7,agu:7,agt:7,sep:8,oct:9,okt:9,nov:10,dec:11,des:11};
@@ -80,7 +80,7 @@ function kartuE(e,i,T,Q){const k=e.k||'S',hdr=`<div class="pbe mt"><div class="p
   const r=U.rows.map(o=>{const[a,ta]=nilaiApp(Q,o.T,e.j,k),d=pct(o.v,a);return{o,a,ta,d}}),bad=r.filter(x=>!(Math.abs(x.d)<=T.a+1e-9)).length,u=e.j==='R'?'mm':'m³/s';
   return hdr+`<div class="sc mt"><table><tr><th>Kala ulang</th><th>Aplikasi (${u})</th><th>Pembanding (${u})</th><th>Selisih</th>${e.j==='Q'?'<th>Jam aplikasi</th><th>Jam pembanding</th>':''}<th>Hasil</th></tr>
   ${r.map(x=>`<tr><td>${tTxt(x.o.T)}</td><td>${g(x.a)}</td><td>${g(x.o.v)}</td><td>${sg(x.d)}</td>${e.j==='Q'?`<td>${g(x.ta,0)}</td><td>${g(x.o.t,isFinite(x.o.t)&&x.o.t%1?2:0)}</td>`:''}<td>${isFinite(x.a)?stD(x.d,T):'<span class="sm">kala ulang tidak ada di aplikasi</span>'}</td></tr>`).join('')}</table></div>
-  <div class="sm"><span>${bad?`${bad} baris berselisih lebih dari ${g(T.a,0)}% atau tidak dapat dibandingkan.`:`Semua baris berselisih ≤ ${g(T.a,0)}%.`}</span> <span>${e.j==='R'?'Aplikasi: R24 hujan rencana yang dipakai hidrograf (metode terpilih, sudah dikali ARF).':'Aplikasi: debit puncak tabel semua kala ulang (tab 5).'}</span></div></div>`}
+  <div class="sm"><span>${bad?`${bad} baris berselisih lebih dari ${g(T.a,0)}% atau tidak dapat dibandingkan.`:`Semua baris berselisih ≤ ${g(T.a,0)}%.`}</span> <span>${e.j==='R'?'Aplikasi: R24 hujan rencana yang digunakan hidrograf (metode terpilih, sudah dikali ARF).':'Aplikasi: debit puncak tabel semua kala ulang (tab 5).'}</span></div></div>`}
  if(U.x.length<3)return hdr+'<div class="w mt">Hidrograf tidak terbaca. Format: waktu (jam, atau tanggal dan jam) lalu debit per baris.</div></div>';
  const app=appSeri(e.T,k),cm=cmpH(app,U.x,U.y);if(!cm)return hdr+'<div class="w mt">Hidrograf aplikasi untuk kala ulang ini tidak tersedia.</div></div>';
  return hdr+chart({t:'Hidrograf aplikasi dan '+(e.nm||'pembanding'),k:'pb-e'+e.id,mode:'lin',xl:'Waktu (jam)',yl:'Debit Q (m³/s)',x:app.map((_,i)=>i),xp:'Jam ke-',u:' m³/s',s:[{type:'line',c:'c1',n:'Aplikasi, HSS '+HSN[k],tn:'Aplikasi',y:app,smooth:1,area:1},{type:'line',c:'c2',n:e.nm||'Pembanding',y:U.y,x:U.x,dash:1}]})+
@@ -100,7 +100,7 @@ function bagB(T,Q){const Ts=(typeof R!=='undefined'&&R.T?R.T:[]).map(t=>`<option
  <div class="fld pbh"><label for="pbT">Kala ulang hidrograf</label><select id="pbT">${Ts}</select></div>
  <div class="fld pbh"><label for="pbo">Jam awal data</label><input id="pbo" type="number" step="0.25" value="0"><small>Waktu baris pertama pada sumbu jam aplikasi.</small></div></div>
  <div class="fld mt"><label for="pbtx">Tempel tabel (salin dari Excel atau HEC-HMS)</label><textarea id="pbtx" rows="6" placeholder="2\t710\n100\t2032\n1000\t2451"></textarea>
- <small>Hujan/debit: kala ulang lalu nilai (jam puncak boleh di kolom ketiga). Hidrograf: waktu (jam, atau tanggal dan jam) lalu debit; tabel HEC-HMS bisa ditempel langsung.</small></div>
+ <small>Hujan/debit: kala ulang lalu nilai (jam puncak boleh di kolom ketiga). Hidrograf: waktu (jam, atau tanggal dan jam) lalu debit; tabel HEC-HMS dapat ditempel langsung.</small></div>
  <div class="mt"><label class="btn sg">Unggah CSV/XLSX<input type="file" id="pbfile" accept=".csv,.txt,.tsv,.xlsx,.xls" hidden></label> <button type="button" class="btn" id="pbadd">Tambahkan</button>${contohWa()?' <button type="button" class="btn sg" id="pbcontoh">Isi contoh Excel HEC-HMS Way Apu</button>':''} <span class="sm" id="pbst" role="status"></span></div></details>`}
 function kartu(){const L=typeof LAST!=='undefined'?LAST:null;if(!L||!L.uhS)return '';const T=tol(),Q=qA();
  return `<h2>Hasil program lain</h2><div class="sub kk">Bandingkan hasil aplikasi dengan hasil program lain.</div>
@@ -128,12 +128,12 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  if(b.id==='pboff'){PB.hms=0;simpan();re(1);return}
  if(b.id==='pbcontoh'){const j=($('pbj')||{}).value;$('pbnm').value='Excel HEC-HMS Way Apu (Banjir Rencana SCS - HMS Param v6)';if(j==='H'){$('pbj').value='Q'}
   $('pbtx').value=($('pbj').value==='R')?'2\t96.3\n100\t193.0\n1000\t221.9':'2\t710\n100\t2032\n1000\t2451';jenis();say('Contoh terisi. Tekan Tambahkan.');return}
- if(b.id==='pbadd'){const tx=String(($('pbtx')||{}).value||'');if(!tx.trim()){say('Tempel tabel atau unggah berkas dulu.');return}if(tx.length>MAXTX){say('Data terlalu panjang.');return}
+ if(b.id==='pbadd'){const tx=String(($('pbtx')||{}).value||'');if(!tx.trim()){say('Tempel tabel atau unggah berkas terlebih dahulu.');return}if(tx.length>MAXTX){say('Data terlalu panjang.');return}
   const j=$('pbj').value,ent={id:Date.now().toString(36),nm:String($('pbnm').value||'').trim().slice(0,60)||'Software lain',j,k:j==='R'?'S':$('pbk').value,T:j==='H'?($('pbT').value==='PMF'?'PMF':+$('pbT').value):null,o:j==='H'?+$('pbo').value||0:0,tx};
   const U=urai(Object.assign({},ent,{o:0}));if(j==='H'?U.x.length<3:!U.rows.length){say('Tabel tidak terbaca. Periksa format.');return}
   // disimpan dalam bentuk ringkas (angka hasil baca), bukan teks asli, agar data pekerjaan tetap kecil
   ent.tx=j==='H'?U.x.map((x,i)=>+x.toFixed(4)+'\t'+ +U.y[i].toFixed(4)).join('\n'):U.rows.map(o=>[o.T,o.v].concat(isFinite(o.t)?[o.t]:[]).join('\t')).join('\n');
-  if(JSON.stringify(PB).length+ent.tx.length>300000){say('Data pembanding sudah terlalu banyak. Hapus sebagian dulu.');return}
+  if(JSON.stringify(PB).length+ent.tx.length>300000){say('Data pembanding sudah terlalu banyak. Hapus sebagian terlebih dahulu.');return}
   PB.e.push(ent);simpan();$('pbtx').value='';re(1);return}
  if(b.id==='pbhmsadd'){const L=LAST;let H;try{H=hmsAll(L)}catch(_){H=null}if(!H)return;const dt=H.dtm;
   PB.e.push({id:Date.now().toString(36),nm:'Cara HEC-HMS (Δt '+dt+' menit, '+HSN[H.k]+')',j:'Q',k:H.k,T:null,o:0,tx:H.rows.filter(r=>r.T!=='PMF').map(r=>[r.T,r.qh.toFixed(2),r.th.toFixed(2)].join('\t')).join('\n')});simpan();re(1);return}

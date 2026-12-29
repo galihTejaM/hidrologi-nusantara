@@ -82,7 +82,7 @@ function banding(){if(!PG.das||PG.polyAsal==='das')return null;const P=PG.polys.
 let IK={};const dalam=()=>{if(IK.p!==PG.polys)IK={p:PG.polys,i:PG.polyAsal==='kml'?induk(PG.polys,.1):-1};return IK.i<0?null:PG.polys[IK.i]};
 let CK=null;
 function cek(){const k=[PG.polys,PG.das,PG.rivers,PG.polys.map(p=>p.on?1:0).join('')];if(CK&&CK.k.every((v,i)=>v===k[i]))return CK.v;const w=[];
- const d=dalam();if(d&&d.on!==false)w.push(S('Satu poligon memuat semua sub-DAS lain, jadi luas terhitung ganda:')+' '+N(esc(d.name))+'. '+S('Hilangkan centangnya di tabel sub-DAS (tab 3).'));
+ const d=dalam();if(d&&d.on!==false)w.push(S('Satu poligon memuat semua sub-DAS lain, sehingga luas terhitung ganda:')+' '+N(esc(d.name))+'. '+S('Hilangkan centangnya di tabel sub-DAS (tab 3).'));
  else{const b=banding();if(b&&!b.ok)w.push(S(`Luas batas DAS ${f(b.A,2)} km², jumlah sub-DAS ${f(b.As,2)} km² (selisih ${f(b.d*100,1)}%).`)+' '+S('Debit tetap dihitung dari sub-DAS; periksa kedua berkas.'))}
  if(PG.das&&PG.das.n>1)w.push(S(`Berkas batas DAS berisi ${PG.das.n} poligon dan digabung menjadi satu DAS.`)+' '+S('Bila isinya sub-DAS, impor di kolom Sub-DAS.'));
  if(PG.rivAsal==='riv'&&!HidroDasOto.sungaiCocok())w.push(S('Garis sungai berada di luar batas DAS; periksa berkasnya.'));

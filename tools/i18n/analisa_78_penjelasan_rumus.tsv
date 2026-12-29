@@ -17,10 +17,13 @@ Periksa lagi, angka ini tidak ada di rumus atau nilainya:	Check again, these num
 Ikut ke Excel: # penjelasan	Included in Excel: # explanations	将写入 Excel：# 条讲解	Excel に含める解説：# 件
 Sel ini tidak berisi rumus.	This cell has no formula.	此单元格没有公式。	このセルには数式がありません。
 Paling banyak # penjelasan. Hapus salah satu dulu.	At most # explanations. Delete one first.	最多 # 条讲解，请先删除一条。	解説は最大 # 件です。先に 1 件削除してください。
+Paling banyak # penjelasan. Hapus salah satu terlebih dahulu.	At most # explanations. Delete one first.	最多 # 条讲解，请先删除一条。	解説は最大 # 件です。先に 1 件削除してください。
 Hasil analisa berubah saat rumus disiapkan. Coba sekali lagi.	The results changed while the formulas were being prepared. Try again.	准备公式时分析结果已改变，请重试。	数式の準備中に結果が変わりました。もう一度お試しください。
-Excel tidak lolos uji. Tekan tombol Excel analisa untuk melihat sel yang bermasalah.	Excel did not pass the test. Tap the Excel analysis button to see the cells with problems.	Excel 未通过检验。点按 Excel 分析按钮可查看有问题的单元格。	Excel は検査に不合格でした。Excel 解析ボタンを押すと問題のあるセルを確認できます。
+Hasil analisis berubah saat rumus disiapkan. Coba sekali lagi.	The results changed while the formulas were being prepared. Try again.	准备公式时分析结果已改变，请重试。	数式の準備中に結果が変わりました。もう一度お試しください。
+Excel tidak lolos uji. Tekan tombol Excel analisis untuk melihat sel yang bermasalah.	Excel did not pass the test. Tap the Excel analysis button to see the cells with problems.	Excel 未通过检验。点按 Excel 分析按钮可查看有问题的单元格。	Excel は検査に不合格でした。Excel 解析ボタンを押すと問題のあるセルを確認できます。
 AI sedang membaca rumus…	AI is reading the formula…	AI 正在读取公式…	AI が数式を読み取り中…
 AI sedang menulis penjelasan…	AI is writing the explanation…	AI 正在撰写讲解…	AI が解説を作成中…
 AI belum tersedia.	AI is not available yet.	AI 尚不可用。	AI はまだ利用できません。
 AI sedang tidak bisa dihubungi. Coba lagi sebentar.	AI cannot be reached right now. Try again shortly.	暂时无法连接 AI，请稍后再试。	現在 AI に接続できません。しばらくしてからお試しください。
+AI sedang tidak dapat dihubungi. Coba lagi sebentar.	AI cannot be reached right now. Try again shortly.	暂时无法连接 AI，请稍后再试。	現在 AI に接続できません。しばらくしてからお試しください。
 # penjelasan rumus tidak ikut karena rumusnya sudah berubah. Buka selnya lalu terapkan lagi.	# formula explanations were left out because the formulas have changed. Open the cell and apply again.	有 # 条公式讲解因公式已改变而未写入。请打开该单元格并重新应用。	数式が変わったため、# 件の解説は含まれませんでした。セルを開いて再度適用してください。

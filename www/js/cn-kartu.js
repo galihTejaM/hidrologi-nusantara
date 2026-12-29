@@ -13,7 +13,7 @@ const seg=(k,o)=>`<div class="seg cnseg">${o.map(([v,t])=>`<button type="button"
 const A=document.createElement('section');A.className='dsec';A.id='cnlkh1';
 A.innerHTML=`<h3><span class="dn">1</span><span>Sumber CN</span></h3>${seg('cnsrc',[['man','Isi manual'],['imp','Data impor']])}<input type="hidden" id="cnsrc" value=""><input type="hidden" id="cnuse" value=""><div class="cnpan" data-p="man"></div><div class="cnpan" data-p="imp"></div>`;
 const B=document.createElement('section');B.className='dsec';B.id='cnlkh2';
-B.innerHTML=`<h3><span class="dn">2</span><span>Pemakaian CN</span></h3>${seg('cnuse',[['das','CN-DAS'],['sub','CN-sub-DAS']])}<div class="cnhasil" role="status"></div><div class="sdcnt"></div>`;
+B.innerHTML=`<h3><span class="dn">2</span><span>Penggunaan CN</span></h3>${seg('cnuse',[['das','CN-DAS'],['sub','CN-sub-DAS']])}<div class="cnhasil" role="status"></div><div class="sdcnt"></div>`;
 A.querySelector('[data-p="man"]').appendChild(man);
 const isi=B.querySelector('.sdcnt'),hasil=B.querySelector('.cnhasil'),titip=document.createElement('div');titip.hidden=true;document.body.appendChild(titip);
 
@@ -33,18 +33,18 @@ const tulis=(el,h)=>{if(el.__h!==h){el.__h=h;el.innerHTML=h;return true}return f
 function tabel(K){const ket=K.filter(o=>!punya(o)).length,ketik=K.filter(o=>o.r.cnEd&&!o.r.cnLama).length;
  const baru=tulis(isi,`<div class="cnkt"></div><div class="sc mt"><table><tr><th style="text-align:left">Sub-DAS</th><th>Luas (km²)</th><th>CN</th><th>Sumber</th></tr>${K.map(o=>`<tr><td style="text-align:left">${esc(o.r.nm)}</td><td>${g(o.r.A,2)}</td><td><input type="number" inputmode="decimal" step="any" min="1" max="100" class="cnin" aria-label="CN ${esc(o.r.nm)}"></td><td></td></tr>`).join('')}</table></div><div class="cnkb"></div>`);
  if(baru)isi.__i=K.map(o=>o.i);
- tulis(isi.querySelector('.cnkt'),`<div class="sm"><b>CN dipakai per sub-DAS</b> <span>(AMC II; hujan efektif dihitung di tiap sub-DAS).</span>${ket?` <span class="sdwt">${ket} sub-DAS belum punya CN sendiri dan memakai CN DAS ${g(cnDas())} [data perlu dilengkapi].</span>`:''}</div>${HidroCnSub.html(K.map(o=>o.r))}`);
+ tulis(isi.querySelector('.cnkt'),`<div class="sm"><b>CN digunakan per sub-DAS</b> <span>(AMC II; hujan efektif dihitung di tiap sub-DAS).</span>${ket?` <span class="sdwt">${ket} sub-DAS belum punya CN sendiri dan menggunakan CN DAS ${g(cnDas())} [data perlu dilengkapi].</span>`:''}</div>${HidroCnSub.html(K.map(o=>o.r))}`);
  [...isi.querySelectorAll('.cnin')].forEach((e,k)=>{const r=K[k].r,v=String(r.CN);if(e!==document.activeElement&&e.value!==v)e.value=v;const s=e.closest('tr').cells[3],t=asal(r);if(s.__t!==t){s.__t=t;s.textContent=t}});
  tulis(isi.querySelector('.cnkb'),ketik?`<button type="button" class="btn sg mt" data-cnlepas="1">Hapus CN yang diketik (${ketik})</button>`:'')}
 function perbarui(){const S=sumber(),K=baris(),U=pakai(K),imp=S==='imp',kc=$('sdcn'),kv=nilai();if(kc){const ada=kv!=='-';kc.dataset.nilai=ada?kv+(U==='sub'?' (tiap sub-DAS)':' (CN DAS)'):'CN belum diisi';if(ada)delete kc.dataset.nilaiW;else kc.dataset.nilaiW='1'}
  A.querySelectorAll('.cnpan').forEach(e=>{e.hidden=e.dataset.p!==S});
  document.querySelectorAll('#cnlkh1 [data-cnpilih],#cnlkh2 [data-cnpilih]').forEach(b=>{const [k,v]=b.dataset.cnpilih.split('|'),on=v===(k==='cnsrc'?S:U);if(b.getAttribute('aria-pressed')!==String(on))b.setAttribute('aria-pressed',on);if(k==='cnuse'&&v==='sub'&&b.disabled!==K.length<2)b.disabled=K.length<2});
  if(U==='sub')tabel(K);
- else tulis(isi,K.length<2?'<div class="sm"><span>DAS belum dibagi sub-DAS, jadi satu CN dipakai untuk seluruh DAS.</span></div>'
-  :`<div class="sm"><span>Satu CN dipakai untuk ${K.length} sub-DAS.</span>${HidroCnSub.pakai()?'':' <span>Beda CN antar sub-DAS belum terwakili [data perlu dilengkapi].</span>'}</div>`);
+ else tulis(isi,K.length<2?'<div class="sm"><span>DAS belum dibagi sub-DAS, sehingga satu CN digunakan untuk seluruh DAS.</span></div>'
+  :`<div class="sm"><span>Satu CN digunakan untuk ${K.length} sub-DAS.</span>${HidroCnSub.pakai()?'':' <span>Beda CN antar sub-DAS belum terwakili [data perlu dilengkapi].</span>'}</div>`);
  const L=typeof LAST!=='undefined'?LAST:null,c=nilai();
  tulis(hasil,c==='-'?'<div class="w">CN belum diisi [data perlu dilengkapi].</div>'
-  :`<span>CN dipakai:</span> <b class="notr">${c}</b> <span>${U==='sub'?'(tiap sub-DAS)':imp&&isFinite(petaCN())&&Math.abs(cnDas()-petaCN())<0.06?'(rata-rata peta)':'(CN DAS)'}</span>${L&&isFinite(L.mS)?`<br><span>Qp desain HSS SCS,</span> <span class="notr">${L.isPMF?'PMF':'T = '+f(L.Tk,L.Tk%1?2:0)}</span>${L.isPMF?'':' <span>tahun:</span>'} <b class="notr">${g(L.mS)} m³/s</b>`:''}${imp&&!isFinite(petaCN())?'<div class="w mt">CN dari data impor belum dapat dihitung, sementara memakai CN yang diisi manual.</div>':''}`)}
+  :`<span>CN digunakan:</span> <b class="notr">${c}</b> <span>${U==='sub'?'(tiap sub-DAS)':imp&&isFinite(petaCN())&&Math.abs(cnDas()-petaCN())<0.06?'(rata-rata peta)':'(CN DAS)'}</span>${L&&isFinite(L.mS)?`<br><span>Qp desain HSS SCS,</span> <span class="notr">${L.isPMF?'PMF':'T = '+f(L.Tk,L.Tk%1?2:0)}</span>${L.isPMF?'':' <span>tahun:</span>'} <b class="notr">${g(L.mS)} m³/s</b>`:''}${imp&&!isFinite(petaCN())?'<div class="w mt">CN dari data impor belum dapat dihitung, sementara menggunakan CN yang diisi manual.</div>':''}`)}
 
 // p6 digambar ulang lewat innerHTML oleh pgRender: panel dititipkan dulu, lalu dipasang lagi di kartu yang baru
 function pasang(){const c=$('sdcn'),a=c&&c.querySelector('#cnl1'),b=c&&c.querySelector('#cnl2');

@@ -28,7 +28,7 @@ const HP={viewport:{width:360,height:780},isMobile:true,hasTouch:true};
   await Promise.all([pg.waitForNavigation({waitUntil:'commit'}),pg.evaluate(m=>{HidroProyek.create({name:'Uji CN',meta:m})},meta)]);await sleep(1500);await pg.siap();await pg.evaluate(async()=>{document.querySelector('#nv button[data-i="6"]').click();await jeda()});return pg};
 
  const manual=(async()=>{const pg=await buka();const a=await pg.evaluate(()=>st());
-  cek('bawaan Way Apu: Isi manual + CN-DAS, Qp 518,9 dan DAS utuh 636,7 m³/s',a.on==='cnsrc|man,cnuse|das'&&dekat(a.q,518.94)&&dekat(a.u,636.74)&&/CN dipakai: 75,0/.test(a.h)&&/518,9/.test(a.h),a);
+  cek('bawaan Way Apu: Isi manual + CN-DAS, Qp 518,9 dan DAS utuh 636,7 m³/s',a.on==='cnsrc|man,cnuse|das'&&dekat(a.q,518.94)&&dekat(a.u,636.74)&&/CN digunakan: 75,0/.test(a.h)&&/518,9/.test(a.h),a);
   const b=await pg.evaluate(async()=>{await pilih('cnuse|sub');const s=st();await isiCN(2,'88');await isiCN(5,'60');return{s,b:st(),id:[...document.querySelectorAll('.cnin')].some(e=>e.id||Object.keys(e.dataset).length)}});
   cek('memilih CN-sub-DAS saja tidak mengubah angka',b.s.q===a.q,b.s);
   cek('CN diketik di dua sub-DAS: hujan efektif = hitungan terpisah tertimbang luas',b.b.cn[2]===88&&b.b.cn[5]===60&&dekat(b.b.Pe,PeSub(b.b),1e-9)&&/60,0–88,0/.test(b.b.h),b.b);
@@ -63,6 +63,6 @@ const HP={viewport:{width:360,height:780},isMobile:true,hasTouch:true};
   const t=await kon();await pg.evaluate(async()=>{HidroTema.set('gelap');await jeda()});const g=await kon();cek('kontras teks ≥ 4,5:1 di tema terang dan gelap',t>=4.5&&g>=4.5,[t,g])})();
 
  const bahasa=Promise.all(['en','zh','ja'].map(async b=>{const pg=await buka(b);const t=await pg.evaluate(async()=>{const T=()=>document.getElementById('sdcn').innerText+document.querySelector('#cnlkh2').textContent+document.querySelector('#dasbox .cnv').parentElement.textContent;let a=T();await pilih('cnsrc|imp');a+=T();await pilih('cnuse|sub');await isiCN(1,'80');await jeda();return a+T()});
-  const s=t.match(/.{0,40}\b(yang|dan|dipakai|belum|tiap|Isi|Ubah|diketik|Hapus|tahun|desain|Sumber|Pemakaian|Nilai|Berkas|memakai)\b.{0,40}/g);cek('kartu diterjemahkan: '+b,!s,s)}));
+  const s=t.match(/.{0,40}\b(yang|dan|dipakai|digunakan|belum|tiap|Isi|Ubah|diketik|Hapus|tahun|desain|Sumber|Pemakaian|Nilai|Berkas|memakai|menggunakan)\b.{0,40}/g);cek('kartu diterjemahkan: '+b,!s,s)}));
  await Promise.all([manual,impor,kosong,layar,bahasa]);
  cek('tidak ada galat JavaScript',!err.length,err);console.log(`\n${ok} lulus, ${gagal} gagal`);await br.close();process.exit(gagal?1:0)})();

@@ -37,7 +37,7 @@ function tampung(A,nx,ny,sel){const{u,ind}=A,a=new Float64Array(nx*ny);for(const
 // o = {z (nx×ny, 1″), L (3nx×3ny kelas lahan), nx, ny, k (sel 1″ per sel hitungan), bb, batas: [[cincin [lon, lat]…]…], keluar: [lon, lat] atau null}
 function susun(o,lapor=()=>{}){const{nx,ny,k,bb}=o,g=D.derajat((bb[1]+bb[3])/2),dx=(bb[2]-bb[0])/nx*g.x*k,dy=(bb[3]-bb[1])/ny*g.y*k,mx=nx/k|0,my=ny/k|0,N=mx*my,W=3*nx,J=D.LAHAN.length;
  const rata=new Float32Array(N),dasar=new Float32Array(N),n=new Float32Array(N),tani=new Float32Array(N),bangun=new Float32Array(N),lh=new Uint16Array(N*J);
- const{m,sel}=daerah(o.batas,bb,mx,my);if(sel<50)throw new Error('Batas DAS terlalu kecil atau tidak terbaca untuk hitungan 2D.');lapor(.1);
+ const{m,sel}=daerah(o.batas,bb,mx,my);if(sel<50)throw new Error('Batas DAS terlalu kecil atau tidak terbaca untuk perhitungan 2D.');lapor(.1);
  for(let r=0;r<my;r++)for(let c=0;c<mx;c++){const i=r*mx+c;let s=0,b=Infinity;for(let y=0;y<k;y++)for(let x=0;x<k;x++){const v=o.z[(r*k+y)*nx+c*k+x];s+=v;if(v<b)b=v}rata[i]=s/k/k;dasar[i]=b;
   let q=0,t=0,h=0;for(let y=0;y<3*k;y++)for(let x=0;x<3*k;x++){const v=o.L[(r*3*k+y)*W+c*3*k+x];q+=D.MANNING[v]||.04;if(D.KE[v]>=0)lh[i*J+D.KE[v]]++;if(v===40)t++;else if(v===50)h++}n[i]=q/9/k/k;tani[i]=t/9/k/k;bangun[i]=h/9/k/k}
  lapor(.4);

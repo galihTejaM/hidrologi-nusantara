@@ -77,7 +77,7 @@ const LIPAT=[['snbox','p11','kppbox'],['rsbox','p11','rsgbox'],['snibox','p11','
   const lp=await buka('id'),b=await ukur(lp,false);cek('laptop: tidak melebar, kontras ≥ 4,5:1 tema cerah dan gelap',b.lebar.every(v=>v<=0)&&!b.k.length&&b.alat.every(v=>v===0),[b.lebar,b.alat,b.k.slice(0,8)]);await lp.context().close()})();
 
  const bahasa=Promise.all(['en','zh','ja'].map(async b=>{const pg=await buka(b);const s=await pg.evaluate(async()=>{const o=[];for(const p of [11,8,9,10,3]){await ke(p);document.querySelectorAll(`#p${p} .kk,#p${p} .rin,#p${p} .lip>summary,#p${p} .cc>h2,#p${p} .k`).forEach(e=>{const k=e.cloneNode(true);k.querySelectorAll('.notr').forEach(x=>x.remove());o.push(k.textContent.replace(/\s+/g,' '))})}return o});
-  const m=s.filter(t=>/(^|[^\p{L}])(yang|dan|dengan|untuk|dari|tidak|belum|atau|dipakai|hujan|luas|durasi|jam|tahun|debit|rumus|kurva|semua|hasil)(?!\p{L})/iu.test(t));
+  const m=s.filter(t=>/(^|[^\p{L}])(yang|dan|dengan|untuk|dari|tidak|belum|atau|dipakai|digunakan|hujan|luas|durasi|jam|tahun|debit|rumus|kurva|semua|hasil)(?!\p{L})/iu.test(t));
   cek(b.toUpperCase()+': judul, kalimat, Rincian, dan kotak angka tab 6–11 diterjemahkan',s.length>60&&!m.length,m.map(t=>t.slice(0,160)));await pg.context().close()}));
  await Promise.all([contoh,simpan,kosong,layar,bahasa].map(x=>x.catch(e=>cek('uji berjalan sampai selesai',false,e.message))));
  cek('tanpa galat halaman',!err.length,err);console.log(`${ok} lulus, ${gagal} gagal`);await br.close();process.exit(gagal?1:0)})();

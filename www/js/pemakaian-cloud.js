@@ -15,12 +15,13 @@ const BATAS=1073741824,CHUNK=700000,LOKAL_MAKS=25*1024*1024; // CHUNK dan LOKAL_
 // Ukuran dokumen Firestore = nama + isi + 32 byte, ditambah dua entri indeks per isian yang teksnya dipotong 1500 byte
 // (firebase.google.com/docs/firestore/storage-size). Tetapan di bawah = bagian selain isi, dihitung dengan rumus itu
 // di tools/ukur/ukur_penyimpanan.js dan dibandingkan oleh tools/uji/uji_pemakaian_cloud.js.
-const DOK=5895,POTONG=3929,META=2070;
+const DOK=5895,POTONG=4214,META=2070;
 const panjang=s=>new Blob([s]).size;
 function ukuran(d){let b=DOK+panjang(typeof d.fields==='string'?d.fields:JSON.stringify(d.fields||{}));
  for(const x of [d.diskusi,d.hasil])if(x)b+=panjang(JSON.stringify(x));
+ // d.lokal = {k:1}: berkas yang memang hanya di perangkat, tidak punya potongan di cloud
  // fileSig: "nama:ukuran:waktu" per berkas, dipisah "|"; berkas disimpan sebagai base64 (4/3 kali)
- for(const s of Object.values(d.fileSig||{})){b+=META;for(const f of String(s).split('|')){const m=/:(\d+):\d+$/.exec(f);if(!m||+m[1]>LOKAL_MAKS)continue;
+ for(const [k,s] of Object.entries(d.fileSig||{})){if((d.lokal||{})[k])continue;b+=META;for(const f of String(s).split('|')){const m=/:(\d+):\d+$/.exec(f);if(!m||+m[1]>LOKAL_MAKS)continue;
   const p=Math.ceil(+m[1]/3)*4;b+=p+POTONG*Math.max(1,Math.ceil(p/CHUNK))}}
  return b}
 
