@@ -12,7 +12,7 @@ Pola:	Pattern:	雨型：	パターン：
 # jam	# h	# 小时	# 時間
 A. Masukan dan parameter	A. Inputs and parameters	A. 输入与参数	A. 入力とパラメータ
 Parameter DAS	Catchment parameters	流域参数	流域パラメータ
-Nilai awal A, L, dan Lc dihitung dari batas DTA Hulu Bendungan dan sungai Way Apu (KMZ bawaan di tab #). S = # (Taylor–Schwarz) memakai perkiraan elevasi # / # / # m dari nilai Z ruas sungai pada KMZ; unggah DEM di tab # untuk nilai yang lebih teliti. CN, Ct, Cp, F, n, dan durasi hujan masih contoh: ganti dengan data DAS Anda.	Initial A, L and Lc are computed from the Way Apu dam upstream catchment boundary and rivers (built-in KMZ in tab #). S = # (Taylor–Schwarz) uses estimated elevations # / # / # m from the Z values of river reaches in the KMZ; upload a DEM in tab # for more accurate values. CN, Ct, Cp, F, n and rainfall duration are still examples: replace them with your catchment data.	A、L 和 Lc 初值由 Way Apu 坝上游集水区边界与河流（第 # 页内置 KMZ）计算。S = #（Taylor–Schwarz）采用 KMZ 中河段 Z 值估计的高程 # / # / # m；在第 # 页上传 DEM 可获得更精确的值。CN、Ct、Cp、F、n 和降雨历时仍为示例：请替换为您的流域数据。	A、L、Lc の初期値は Way Apu ダム上流域境界と河川（タブ # の組み込み KMZ）から計算。S = #（Taylor–Schwarz）は KMZ の河道 Z 値から推定した標高 # / # / # m を使用。より正確な値にはタブ # で DEM をアップロードしてください。CN、Ct、Cp、F、n、降雨継続時間はまだ例なので、対象流域のデータに置き換えてください。
+Nilai awal A, L, dan Lc dihitung dari batas DTA Hulu Bendungan dan sungai Way Apu (KMZ bawaan di tab #). S = # (Taylor–Schwarz) menggunakan perkiraan elevasi # / # / # m dari nilai Z ruas sungai pada KMZ; unggah DEM di tab # untuk nilai yang lebih teliti. CN, Ct, Cp, F, n, dan durasi hujan masih contoh: ganti dengan data DAS Anda.	Initial A, L and Lc are computed from the Way Apu dam upstream catchment boundary and rivers (built-in KMZ in tab #). S = # (Taylor–Schwarz) uses estimated elevations # / # / # m from the Z values of river reaches in the KMZ; upload a DEM in tab # for more accurate values. CN, Ct, Cp, F, n and rainfall duration are still examples: replace them with your catchment data.	A、L 和 Lc 初值由 Way Apu 坝上游集水区边界与河流（第 # 页内置 KMZ）计算。S = #（Taylor–Schwarz）采用 KMZ 中河段 Z 值估计的高程 # / # / # m；在第 # 页上传 DEM 可获得更精确的值。CN、Ct、Cp、F、n 和降雨历时仍为示例：请替换为您的流域数据。	A、L、Lc の初期値は Way Apu ダム上流域境界と河川（タブ # の組み込み KMZ）から計算。S = #（Taylor–Schwarz）は KMZ の河道 Z 値から推定した標高 # / # / # m を使用。より正確な値にはタブ # で DEM をアップロードしてください。CN、Ct、Cp、F、n、降雨継続時間はまだ例なので、対象流域のデータに置き換えてください。
 Karakteristik DAS	Catchment characteristics	流域特征	流域特性
 Diukur dari peta DAS sampai titik tinjau.	Measured from the catchment map to the point of interest.	由流域图量至控制断面。	流域図で対象地点まで計測。
 Luas DAS	Catchment area	流域面积	流域面積
@@ -35,13 +35,14 @@ Pada ½ L dari hilir	At ½ L from downstream	距下游 ½ L 处	下流から ½ 
 Elevasi hilir	Downstream elevation	下游高程	下流端標高
 Titik tinjau (outlet)	Point of interest (outlet)	控制断面（出口）	対象地点（流域出口）
 Cara	Method	方法	方法
-Hitungan (m/m)	Computed (m/m)	计算值 (m/m)	計算値 (m/m)
+Perhitungan (m/m)	Computed (m/m)	计算值 (m/m)	計算値 (m/m)
 Kemiringan rata-rata (hulu − hilir) / L	Mean slope (upstream − downstream) / L	平均坡度（上游 − 下游）/ L	平均勾配（上流 − 下流）/ L
 Pakai	Use	使用	使う
+Gunakan	Use	使用	使用
 Ruas hilir (hilir → tengah)	Lower reach (downstream → middle)	下游河段（下游 → 中点）	下流区間（下流 → 中間）
 Ruas hulu (tengah → hulu)	Upper reach (middle → upstream)	上游河段（中点 → 上游）	上流区間（中間 → 上流）
 Kemiringan ekivalen (Taylor–Schwarz)	Equivalent slope (Taylor–Schwarz)	等效坡度（Taylor–Schwarz）	等価勾配（Taylor–Schwarz）
-Disarankan memakai kemiringan ekivalen bila profil sungai cekung (hulu jauh lebih curam): ruas hulu #× ruas hilir. Kemiringan rata-rata sederhana cenderung terlalu curam sehingga tc lebih pendek dan debit puncak lebih besar.	Use the equivalent slope when the river profile is concave (much steeper upstream): upper reach #× the lower reach. The simple mean slope tends to be too steep, giving a shorter tc and a larger peak.	当河道纵剖面下凹（上游陡得多）时建议采用等效坡度：上游河段为下游河段的 #×。简单平均坡度往往偏陡，使 tc 偏短、洪峰偏大。	河川縦断が凹形（上流がはるかに急）なら等価勾配を推奨：上流区間は下流区間の #×。単純平均勾配は急すぎて tc が短く、ピーク流量が大きくなりがちです。
+Disarankan menggunakan kemiringan ekivalen bila profil sungai cekung (hulu jauh lebih curam): ruas hulu #× ruas hilir. Kemiringan rata-rata sederhana cenderung terlalu curam sehingga tc lebih pendek dan debit puncak lebih besar.	Use the equivalent slope when the river profile is concave (much steeper upstream): upper reach #× the lower reach. The simple mean slope tends to be too steep, giving a shorter tc and a larger peak.	当河道纵剖面下凹（上游陡得多）时建议采用等效坡度：上游河段为下游河段的 #×。简单平均坡度往往偏陡，使 tc 偏短、洪峰偏大。	河川縦断が凹形（上流がはるかに急）なら等価勾配を推奨：上流区間は下流区間の #×。単純平均勾配は急すぎて tc が短く、ピーク流量が大きくなりがちです。
 Informasi dari peta: KMZ dan DEM	Information from maps: KMZ and DEM	地图信息：KMZ 与 DEM	地図からの情報：KMZ と DEM
 Sungai utama = jalur terpanjang dari outlet ke hulu pada jaringan # ruas (total # km). Elevasi sementara diambil dari nilai Z tiap ruas sungai pada KMZ; unggah DEM untuk nilai yang lebih teliti.	Main river = longest path from outlet to source in a network of # reaches (total # km). Provisional elevations come from the Z values of each river reach in the KMZ; upload a DEM for more accurate values.	干流 = # 段河网中从出口到源头的最长路径（共 # km）。暂用 KMZ 中各河段 Z 值作为高程；上传 DEM 可获得更精确的值。	本川 = # 区間の河川網で流域出口から源頭までの最長経路（計 # km）。標高は暫定的に KMZ の各河道の Z 値を使用。より正確にするには DEM をアップロードしてください。
 Outlet: #, # (ubah di tab #).	Outlet: #, # (change in tab #).	出口：#, #（在第 # 页修改）。	流域出口：#, #（タブ # で変更）。
@@ -61,15 +62,15 @@ Dari elevasi hulu, tengah, hilir	From upstream, middle and downstream elevations
 Kemiringan ekivalen dari profil (# ruas)	Equivalent slope from profile (# reaches)	由纵剖面得到的等效坡度（# 段）	縦断からの等価勾配（# 区間）
 Perlu DEM	Needs DEM	需要 DEM	DEM が必要
 Profil memanjang sungai utama (perkiraan dari nilai Z ruas sungai pada KMZ). Garis biru: kurva interpolasi; garis putus: nilai Z per ruas.	Main river longitudinal profile (estimated from KMZ river-reach Z values). Blue line: interpolated curve; dashed line: Z value per reach.	干流纵剖面（由 KMZ 河段 Z 值估计）。蓝线：插值曲线；虚线：各河段 Z 值。	本川の縦断図（KMZ の河道 Z 値から推定）。青線：補間曲線、破線：区間ごとの Z 値。
-Pakai A, L, Lc, elevasi, dan S untuk parameter di atas	Use A, L, Lc, elevations and S for the parameters above	将 A、L、Lc、高程和 S 用于上方参数	A、L、Lc、標高、S を上のパラメータに使う
-Catatan: jaringan sungai hasil delineasi biasanya berawal dari ambang luas tertentu, sehingga L bisa lebih pendek dari jarak sampai batas DAS. Periksa jalurnya di peta (garis biru tebal).	Note: a delineated river network usually starts at a certain area threshold, so L can be shorter than the distance to the catchment divide. Check the path on the map (thick blue line).	注：提取的河网通常始于一定面积阈值，因此 L 可能短于至流域分水岭的距离。请在地图上检查路径（粗蓝线）。	注：抽出した河川網は通常ある集水面積しきい値から始まるため、L は流域界までの距離より短くなることがあります。地図上の経路（太い青線）を確認してください。
+Gunakan A, L, Lc, elevasi, dan S untuk parameter di atas	Use A, L, Lc, elevations and S for the parameters above	将 A、L、Lc、高程和 S 用于上方参数	A、L、Lc、標高、S を上のパラメータに使う
+Catatan: jaringan sungai hasil delineasi biasanya berawal dari ambang luas tertentu, sehingga L dapat lebih pendek dari jarak sampai batas DAS. Periksa jalurnya di peta (garis biru tebal).	Note: a delineated river network usually starts at a certain area threshold, so L can be shorter than the distance to the catchment divide. Check the path on the map (thick blue line).	注：提取的河网通常始于一定面积阈值，因此 L 可能短于至流域分水岭的距离。请在地图上检查路径（粗蓝线）。	注：抽出した河川網は通常ある集水面積しきい値から始まるため、L は流域界までの距離より短くなることがあります。地図上の経路（太い青線）を確認してください。
 Hujan rencana	Design rainfall	设计暴雨	計画降雨
 Hujan harian rencana yang diubah menjadi hujan jam-jaman.	Design daily rainfall converted to hourly rainfall.	将设计日降雨转换为逐时降雨。	計画日雨量を時間雨量に変換します。
 Metode hujan rencana	Design rainfall method	设计暴雨方法	計画降雨の手法
 Distribusi dari tab #	Distribution from tab #	第 # 页的分布	タブ # の分布
 Kappa κ	Kappa κ	Kappa κ	Kappa κ
 Hanya untuk GEV kappa specified	Only for GEV kappa specified	仅用于指定 kappa 的 GEV	kappa 指定 GEV のみ
-Pilihan hujan rencana dipindah supaya dekat dengan hasilnya:	Design rainfall options were moved closer to their results:	设计暴雨选项已移至靠近其结果的位置：	計画降雨の選択肢は結果の近くに移動しました：
+Pilihan hujan rencana dipindah agar dekat dengan hasilnya:	Design rainfall options were moved closer to their results:	设计暴雨选项已移至靠近其结果的位置：	計画降雨の選択肢は結果の近くに移動しました：
 metode hujan rencana	design rainfall method	设计暴雨方法	計画降雨の手法
 di kartu # (tab #),	in card # (tab #),	在卡片 #（第 # 页），	はカード #（タブ #）、
 kala ulang	return period	重现期	再現期間
@@ -91,7 +92,7 @@ Untuk NRCS lag; kosong = kemiringan sungai × #	For NRCS lag; empty = river slop
 Bentuk kurva	Curve shape	曲线形状	曲線の形
 Segitiga (Tb = # Tp)	Triangular (Tb = # Tp)	三角形（Tb = # Tp）	三角形（Tb = # Tp）
 Kurvilinier SCS (Tb = # Tp)	SCS curvilinear (Tb = # Tp)	SCS 曲线形（Tb = # Tp）	SCS 曲線形（Tb = # Tp）
-Volume dijaga tepat # mm. Kurvilinier memakai tabel SCS lama; kurva NEH-4 lewat Setara HEC-HMS	Volume kept exactly # mm. Curvilinear uses the older SCS table; the NEH-4 curve is under HEC-HMS equivalent	体积严格保持 # mm。曲线形采用旧版 SCS 表；NEH-4 曲线见“等同 HEC-HMS”	体積はちょうど # mm に保持。曲線形は旧版 SCS 表を使用。NEH-4 曲線は「HEC-HMS 相当」で選択
+Volume dijaga tepat # mm. Kurvilinier menggunakan tabel SCS lama; kurva NEH-4 melalui Setara HEC-HMS	Volume kept exactly # mm. Curvilinear uses the older SCS table; the NEH-4 curve is under HEC-HMS equivalent	体积严格保持 # mm。曲线形采用旧版 SCS 表；NEH-4 曲线见“等同 HEC-HMS”	体積はちょうど # mm に保持。曲線形は旧版 SCS 表を使用。NEH-4 曲線は「HEC-HMS 相当」で選択
 HSS Snyder	Snyder unit hydrograph	Snyder 单位线	Snyder 単位図
 tp = F·Ct·(L·Lc)^n; Ct dan Cp perlu dikalibrasi.	tp = F·Ct·(L·Lc)^n; Ct and Cp need calibration.	tp = F·Ct·(L·Lc)^n；Ct 和 Cp 需率定。	tp = F·Ct·(L·Lc)^n、Ct と Cp はキャリブレーションが必要。
 Koefisien Ct	Coefficient Ct	系数 Ct	係数 Ct
@@ -127,7 +128,7 @@ HSS Nakayasu	Nakayasu unit hydrograph	Nakayasu 单位线	中安単位図
 Parameter α	Parameter α	参数 α	パラメータ α
 # (naik lambat, turun cepat) – # (naik cepat, turun lambat); bawaan #	# (slow rise, fast fall) – # (fast rise, slow fall); default #	#（涨慢落快）– #（涨快落慢）；默认 #	#（上昇遅く下降速い）– #（上昇速く下降遅い）、既定 #
 Satuan waktu hujan tr	Rainfall time unit tr	降雨时段 tr	降雨単位時間 tr
-Bawaan # jam = langkah hyetograf; sebagian buku memakai #–#·tg	Default # h = hyetograph step; some textbooks use #–#·tg	默认 # 小时 = 雨量过程线步长；部分教材用 #–#·tg	既定 # 時間 = ハイエトグラフの刻み、#–#·tg とする教科書もある
+Bawaan # jam = langkah hyetograf; sebagian buku menggunakan #–#·tg	Default # h = hyetograph step; some textbooks use #–#·tg	默认 # 小时 = 雨量过程线步长；部分教材用 #–#·tg	既定 # 時間 = ハイエトグラフの刻み、#–#·tg とする教科書もある
 Aliran dasar	Baseflow	基流	基底流量
 Debit dasar konstan yang ditambahkan pada semua hidrograf banjir rencana dan PMF.	Constant baseflow added to all design flood hydrographs and the PMF.	叠加到所有设计洪水过程线和 PMF 上的恒定基流。	すべての計画洪水ハイドログラフと PMF に加える一定の基底流量。
 Aliran dasar Qb	Baseflow Qb	基流 Qb	基底流量 Qb

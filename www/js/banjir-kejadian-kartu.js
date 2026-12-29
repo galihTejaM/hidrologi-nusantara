@@ -25,7 +25,7 @@ const kerangka=()=>`<h2>Banjir kejadian nyata</h2><div class="sub kk">Hitung hid
  <div class="fld"><label for="bkm">Tanggal mulai</label><input id="bkm" type="date" min="1998-01-01"></div><div class="fld"><label for="bks">Tanggal selesai</label><input id="bks" type="date" min="1998-01-01"></div></div>
  <div id="bksr"></div><p class="bkaksi"><button type="button" class="btn" id="bkadd">Ambil hujan dan hitung</button></p><div id="bkst" role="status" aria-live="polite"></div>
  <div class="g"><div class="fld"><label for="bkah">Tanah sebelum hujan</label><select id="bkah"><option value="kering">Kering (AMC I)</option><option value="normal" selected>Normal (AMC II)</option><option value="basah">Basah (AMC III)</option></select></div>
- <label class="ck"><input type="checkbox" id="bkbias"><span>Pakai koreksi bias tab 2 (hanya untuk hujan GPM)</span></label></div>
+ <label class="ck"><input type="checkbox" id="bkbias"><span>Gunakan koreksi bias tab 2 (hanya untuk hujan GPM)</span></label></div>
  <input type="hidden" id="bkdata" value=""><div id="bkres"></div>`;
 const kabar=(t,k)=>{const e=$('bkst');if(e)e.innerHTML=t?`<div class="${k||'nt'} mt">${t}</div>`:''};
 // kemajuan pengambilan: ikon berputar, tahap, persen titik yang sudah terbaca; sebelum titik pertama terbaca tampil waktu tunggu
@@ -35,7 +35,7 @@ function mulai(){const e=$('bkst'),t0=Date.now();henti();e.innerHTML='<div class
 function maju(i,n){const e=$('bkst'),b=e&&e.querySelector('.bkbar');if(!b||!i)return;const p=Math.round(100*i/n);b.classList.remove('jalan');b.firstChild.style.width=p+'%';b.setAttribute('aria-valuenow',p);e.querySelector('.bkpc').textContent=p+'%';e.querySelector('.bkth').textContent=i<n?`Mengambil hujan titik ${i} dari ${n}…`:'Menghitung hidrograf…'}
 const tulis=(id,h)=>{const e=$(id);if(e.__h!==h){e.__h=h;e.innerHTML=h}};// tidak menulis ulang isi yang sama agar pengamat halaman tidak berputar
 function isian(){const s=$('bksrc');if(!s)return;const berkas=s.value==='berkas',ada=berkas?berkasAda():HidroImerg.aktif();$('bkjf').hidden=!berkas;
- tulis('bksk',berkas?(ada?`<span class="notr">${esc(HR.file)}: ${waktu(HR.t0)} – ${waktu(HR.t1)}</span>`:'Impor dulu berkas hujan jam-jaman di kartu 1.1.'):ada?'Tersedia sejak 1998 untuk seluruh Indonesia.':'Pengambilan otomatis belum aktif. Pakai berkas hujan jam-jaman.');
+ tulis('bksk',berkas?(ada?`<span class="notr">${esc(HR.file)}: ${waktu(HR.t0)} – ${waktu(HR.t1)}</span>`:'Impor terlebih dahulu berkas hujan jam-jaman di kartu 1.1.'):ada?'Tersedia sejak 1998 untuk seluruh Indonesia.':'Pengambilan otomatis belum aktif. Gunakan berkas hujan jam-jaman.');
  // rentang lebih dari satu kejadian (atau kosong) = daerah pencarian hujan langka; rentang ≤ 10 hari diambil langsung
  const cari=!berkas&&panjang(),r=cari?saran():{S:[]},b=$('bkadd');b.disabled=sibuk||!ada||D.e.length>=K.MAKS||(cari&&!r.S.length);const t=berkas?'Tambah kejadian':cari?'Ambil yang paling langka':'Ambil hujan dan hitung';if(b.dataset.t!==t){b.dataset.t=t;b.textContent=t}
  tulis('bksr',!cari?'':r.S.length?`<div class="sm mt">Hujan paling langka di rentang ini (T = kala ulang, tahun):</div><div class="bkpil notr">${r.S.map(([t,v,T])=>`<button type="button" class="btn" data-bktgl="${K.iso(t)}" aria-pressed="${D.e.some(e=>e.src!=='berkas'&&e.m===K.iso(t-HARI)&&e.s===K.iso(t+HARI))}"${ada?'':' disabled'}>${waktu(t)} · ${g(v,0)} mm${T?' · T '+T:''}</button>`).join('')}</div>`
@@ -50,8 +50,8 @@ async function dariGpm(m,s,segar){const z=zona(),e={m,s,z},n=K.banyakJam(e),T=GP
 // t0 = hari hujan langka yang diketuk: diambil sehari sebelum sampai sehari sesudahnya; isian rentang tidak diubah
 async function tambah(t0){const berkas=$('bksrc').value==='berkas';if(sibuk)return;if(!berkas&&!t0&&panjang())t0=(saran().S[0]||[])[0];
  const m=t0?K.iso(t0-HARI):$('bkm').value,s=t0?K.iso(t0+HARI):$('bks').value,salah=K.periksa(m,s);if(salah)return kabar(salah,'er');
- const ada=berkas?-1:D.e.findIndex(e=>e.src!=='berkas'&&e.m===m&&e.s===s);if(ada>=0){D.pil=ada;simpan();kabar('Kejadian ini sudah ada. Pakai Ambil ulang hujan untuk memperbaruinya.');return segarkan()}
- if(D.e.length>=K.MAKS)return kabar('Paling banyak empat kejadian. Hapus salah satu dulu.','er');
+ const ada=berkas?-1:D.e.findIndex(e=>e.src!=='berkas'&&e.m===m&&e.s===s);if(ada>=0){D.pil=ada;simpan();kabar('Kejadian ini sudah ada. Gunakan Ambil ulang hujan untuk memperbaruinya.');return segarkan()}
+ if(D.e.length>=K.MAKS)return kabar('Paling banyak empat kejadian. Hapus salah satu terlebih dahulu.','er');
  if(!berkas&&K.tgl(s)>=Math.floor(Date.now()/HARI)*HARI)return kabar('Data GPM tersedia sekitar sehari sesudah hujan. Pilih tanggal sebelum hari ini.','er');
  const p0=window.HidroProyek&&HidroProyek.current&&HidroProyek.current();sibuk=true;isian();if(berkas)kabar('');else mulai();
  try{const e=berkas?dariBerkas(m,s):await dariGpm(m,s);if(!e)throw new Error('Berkas tidak memuat hujan pada tanggal ini.');
@@ -63,7 +63,7 @@ async function tambah(t0){const berkas=$('bksrc').value==='berkas';if(sibuk)retu
 async function ulang(){const e0=D.e[D.pil];if(sibuk||!e0||e0.src==='berkas')return;const p0=window.HidroProyek&&HidroProyek.current&&HidroProyek.current();sibuk=true;isian();mulai();$('bkst').scrollIntoView({block:'center'});
  try{const e=await dariGpm(e0.m,e0.s,true),p1=window.HidroProyek&&HidroProyek.current&&HidroProyek.current(),i=D.e.indexOf(e0);if((p0&&p0.id)!==(p1&&p1.id)||i<0)return kabar('');
   D.e[i]=e;simpan();$('bkdata').dispatchEvent(new Event('change',{bubbles:true}));digambar=null;kabar('Hujan sudah diambil ulang.')}
- catch(err){henti();kabar(`<span>${esc(err.message)}</span> <span>Hujan yang lama tetap dipakai.</span>`,'er')}
+ catch(err){henti();kabar(`<span>${esc(err.message)}</span> <span>Hujan yang lama tetap digunakan.</span>`,'er')}
  finally{henti();sibuk=false;isian();segarkan()}}
 // ---------- hasil ----------
 const kBias=(t,v)=>{if(getA().has(t)||!/^(bin|qm)$/.test(BC.meth))return coefAt(t);return BC.meth==='bin'?kBin(v):qmK(v)};
@@ -92,15 +92,15 @@ function hasil(L,k){if(!D.e.length)return '<div class="nt mt">Belum ada kejadian
  <div class="sc mt" data-tc="1"><table class="bktb"><tr><th style="text-align:left">Kejadian</th><th>Tanggal</th><th>Hujan (mm)</th><th>Hujan terlebat (mm/jam)</th><th>Hujan efektif (mm)</th><th>Debit puncak (m³/s)</th><th>Volume (juta m³)</th><th>Sumber hujan</th><th></th></tr>
  ${H.map((y,i)=>`<tr><td style="text-align:left">${HURUF[i]}</td><td class="notr">${rentang(y.e)}</td><td>${g(y.hujan)}</td><td>${g(y.lebat)}</td><td>${g(y.Pe)}</td><td><b>${g(y.qp)}</b></td><td>${g(y.vol,2)}</td><td>${SRC_[y.e.src]||'-'}</td><td><button type="button" class="btn" data-bkdel="${i}" aria-label="Hapus kejadian ${HURUF[i]}">Hapus</button></td></tr>`).join('')}</table></div>
  ${hil.length?`<div class="w mt">${hil.join(' ')}</div>`:''}${late?'<div class="nt mt">GPM IMERG Late adalah versi cepat yang belum disesuaikan dengan stasiun hujan; angkanya dapat berubah pada versi Final.</div>':''}
- ${$('bkbias').checked&&!biasSiap()?'<div class="w mt">Koreksi bias tab 2 belum tersedia, jadi hujan asli yang dipakai.</div>':''}
- ${KV.pakai?'<div class="nt mt">Parameter memakai hasil kalibrasi tab 7.</div>':'<div class="nt mt"><span>Hasil ini simulasi yang belum dicocokkan dengan debit terukur.</span> <b>[data perlu dilengkapi]</b></div>'}
- ${rinci('<b>Cara:</b> hujan per jam dikurangi resapan (SCS-CN), lalu diubah menjadi debit dengan HSS, model sub-DAS, dan aliran dasar yang sama dengan hidrograf banjir rencana.','<b>Batas:</b> hujan 30 menit dijumlahkan per jam; metode SCS-CN tidak memulihkan daya resap tanah selama jeda kering, jadi pisahkan hujan yang berjarak beberapa hari.','<b>Rujukan:</b> NRCS NEH-630 bab 10 dan 16; Huffman dkk. (2023), IMERG V07. Hujan IMERG per jam di Indonesia berkorelasi rendah dengan pos hujan (0,03–0,28; Ramadhan dkk., 2022), jadi jam puncaknya adalah perkiraan.')}`}
+ ${$('bkbias').checked&&!biasSiap()?'<div class="w mt">Koreksi bias tab 2 belum tersedia, sehingga hujan asli yang digunakan.</div>':''}
+ ${KV.pakai?'<div class="nt mt">Parameter menggunakan hasil kalibrasi tab 7.</div>':'<div class="nt mt"><span>Hasil ini simulasi yang belum dicocokkan dengan debit terukur.</span> <b>[data perlu dilengkapi]</b></div>'}
+ ${rinci('<b>Cara:</b> hujan per jam dikurangi resapan (SCS-CN), lalu diubah menjadi debit dengan HSS, model sub-DAS, dan aliran dasar yang sama dengan hidrograf banjir rencana.','<b>Batas:</b> hujan 30 menit dijumlahkan per jam; metode SCS-CN tidak memulihkan daya resap tanah selama jeda kering; pisahkan hujan yang berjarak beberapa hari.','<b>Rujukan:</b> NRCS NEH-630 bab 10 dan 16; Huffman dkk. (2023), IMERG V07. Hujan IMERG per jam di Indonesia berkorelasi rendah dengan pos hujan (0,03–0,28; Ramadhan dkk., 2022), sehingga jam puncaknya adalah perkiraan.')}`}
 const tampak=()=>{if(lapor)return true;const b=$('bkbox'),p=b&&b.closest('section');return !!(p&&!p.classList.contains('hid')&&!b.closest('.min'))};
 const kunci=L=>JSON.stringify([HidroHss.utama(),$('bkah').value,$('bkbias').checked,D.pil,BC.meth,AWm]);
 function segarkan(){const b=$('bkbox'),e=$('bkres');if(!b||!e)return;const nl=D.e.length?D.e.length+' kejadian':'belum ada kejadian';if(b.dataset.nilai!==nl){b.dataset.nilai=nl;if(b.classList.contains('min')&&typeof ccApply==='function')ccApply(11)}
  if(!tampak()){if(digambar){digambar=null;e.innerHTML=''}return}
  isian();const L=L5(),s=kunci(L);if(digambar&&digambar.L===L&&digambar.s===s&&digambar.e===D.e.length&&digambar.CF===CF)return;digambar={L,s,e:D.e.length,CF};
- try{e.innerHTML=hasil(L,HidroHss.utama())}catch(err){console.error(err);e.innerHTML='<div class="er mt">Hitungan gagal. Periksa isian.</div>'}}
+ try{e.innerHTML=hasil(L,HidroHss.utama())}catch(err){console.error(err);e.innerHTML='<div class="er mt">Perhitungan gagal. Periksa isian.</div>'}}
 let tm=0;const nanti=()=>{if(!tm)tm=setTimeout(()=>{tm=0;segarkan()},120)};
 // isi #bkdata dari pekerjaan tersimpan; bentuk yang tidak dikenal diabaikan
 function baca(){let o=null;try{o=JSON.parse($('bkdata').value||'null')}catch(_){}

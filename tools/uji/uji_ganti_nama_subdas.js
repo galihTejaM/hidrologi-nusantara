@@ -54,7 +54,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
   const a=await pg.evaluate(()=>{const o=st();document.querySelector('#nv button[data-i="6"]').click();return o});
   await pg.evaluate(async()=>{HidroDelin.res={ring:sampul(DEFGIS.polys.flatMap(p=>p.rings.flat())),G:{sumber:'dem'}};const p=HidroDelineasi.pakai();HidroDelin.res=null;await p;await jeda(3000);await HidroProyek.save()});await pg.reload();await sleep(1000);await pg.siap();
   const k=await pg.evaluate(async()=>{document.querySelector('#nv button[data-i="6"]').click();await jeda(1200);const e=document.querySelector('.sdwj'),b=[...e.querySelectorAll('button')],k=b.map(x=>x.getBoundingClientRect());return{n:PG.polys.length,t:b.map(x=>x.textContent),teks:e.innerText.length,susun:k[1].top>=k[0].bottom&&Math.abs(k[1].width-k[0].width)<1,tinggi:Math.min(...k.map(x=>x.height)),lebar:document.documentElement.scrollWidth,q:LAST.mS}});
-  cek('satu batas DAS, dibuka lagi: dua tombol bersusun sama lebar, bisa disentuh, teks ringkas',k.n===1&&k.t.join('|')==='Bagi otomatis jadi sub-DAS baru|Tetap memakai sub-DAS impor 1.1'&&k.susun&&k.tinggi>=44&&k.teks<130&&k.lebar<=360,k);
+  cek('satu batas DAS, dibuka lagi: dua tombol bersusun sama lebar, bisa disentuh, teks ringkas',k.n===1&&k.t.join('|')==='Bagi otomatis menjadi sub-DAS baru|Tetap menggunakan sub-DAS impor 1.1'&&k.susun&&k.tinggi>=44&&k.teks<130&&k.lebar<=360,k);
   const b=await pg.evaluate(async()=>{document.querySelector('.sdwj [data-dl="impor"]').click();await jeda(3500);return st()});
   cek('"Tetap memakai sub-DAS impor 1.1": 17 sub-DAS W…, Parameter DAS, dan Qp kembali sama persis',b.nama===a.nama&&b.das===a.das&&b.isi===a.isi&&b.q===a.q,[a,b]);
   // pekerjaan lama tidak menyimpan sub-DAS impornya: pemilih berkas 1.1 terbuka
@@ -63,6 +63,6 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
   const[f]=await Promise.all([pg.waitForEvent('filechooser'),pg.evaluate(()=>{document.querySelector('.sdwj [data-dl="impor"]').click()})]);await f.setFiles({name:'w.kml',mimeType:'text/xml',buffer:Buffer.from(w)});await sleep(3500);
   const d=await pg.evaluate(()=>({n:PG.polys.map(p=>p.name).join(),p:!!document.querySelector('.sdwj')}));cek('sub-DAS impor tidak tersimpan: pemilih berkas terbuka, hasil impor 17 sub-DAS',d.n===a.nama&&!d.p,d);await pg.context().close()};
  const bahasa=async h=>{const pg=await buka(h);await pg.sd();const t=await pg.evaluate(async()=>{const e=()=>document.getElementById('nmbox').innerText+' ';document.querySelector('#nv button[data-i="6"]').click();await jeda(1200);let o=e();await klik('contoh',900);o+=e();await klik('pakai');o+=document.getElementById('nmbox').textContent;return o});
-  cek(h.toUpperCase()+': semua teks diterjemahkan',t.length>80&&!/Nama|Ambil|Pakai|Samakan|Letak|Hanya|Batal|Kembalikan|adalah/.test(t),t);await pg.context().close()};
+  cek(h.toUpperCase()+': semua teks diterjemahkan',t.length>80&&!/Nama|Ambil|Pakai|Gunakan|Samakan|Letak|Hanya|Batal|Kembalikan|adalah/.test(t),t);await pg.context().close()};
  await Promise.all([utama(),belah(),pilihan()]);await Promise.all(['en','zh','ja'].map(bahasa));
  cek('tanpa galat halaman',!err.length,err);console.log(`${ok} lulus, ${gagal} gagal`);await br.close();process.exit(gagal?1:0)})();

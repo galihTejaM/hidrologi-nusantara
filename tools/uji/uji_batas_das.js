@@ -84,7 +84,7 @@ const kartu31=async pg=>{await pg.evaluate(()=>document.querySelector('#nv butto
  if(online){await pg.evaluate(()=>document.querySelector('#nv button[data-i="6"]').click());await sleep(1200);await pg.click('[data-dl="buat"]');await pg.waitForFunction(()=>!HidroDelin.busy,null,{timeout:180000})}
  const s4=await angka(pg);
  const J=await pg.evaluate(async()=>{const I=await rpBuild0(),L=await rcIR(),cap=X=>X.filter(b=>b.t==='tbl').map(b=>b.cap),txt=X=>X.filter(b=>b.t==='p').map(b=>b.x).join('\n');
-  const tb=(X,re)=>X.find(b=>b.t==='tbl'&&re.test(b.cap));const g=tb(I,/koreksi otomatis/),h=tb(I,/tinggalkan-satu-titik/),d=tb(I,/Daftar cek/),dl=tb(L,/Daftar cek/);
+  const tb=(X,re)=>X.find(b=>b.t==='tbl'&&re.test(b.cap));const g=tb(I,/koreksi otomatis/),h=tb(I,/tinggalkan-satu-titik/),d=tb(I,/Daftar pemeriksaan/),dl=tb(L,/Daftar pemeriksaan/);
   return{gen:g&&{rows:g.rows.length,head:g.head.length,best:GEN.best.nm,sc:GEN.rows.map(c=>String(c.sc)),tsc:g.rows.map(r=>r[r.length-1])},hw:h&&h.rows.length,hwB:HidroHW.get()&&HidroHW.get().B.length,dc:d&&d.rows.length,dcL:dl&&dl.rows.length,nB:HidroDaftarCek.butir().length,
    pJ:txt(I),pL:txt(L),capL:cap(L),hwL:cap(L).some(c=>/Uji metode hujan wilayah|tinggalkan/.test(c)),genL:L.some(b=>b.t==='tbl'&&b.head&&b.head.some(h=>/Jumlah peringkat/.test(h))),delL:cap(L).some(c=>/Batas DAS otomatis/.test(c)),refs:I.filter(b=>b.t==='ref').map(b=>b.x).join('\n')}});
  cek('jurnal: tabel pemilihan koreksi otomatis (7 kandidat, 6 ukuran, jumlah peringkat sama dengan aplikasi)',J.gen&&J.gen.rows===7&&J.gen.head===8&&JSON.stringify(J.gen.sc)===JSON.stringify(J.gen.tsc),J.gen);
@@ -133,7 +133,7 @@ print(json.dumps(o))`;
  for(const lang of ['en','zh','ja']){const p2=await buka(lang);
   await p2.evaluate(()=>{const d=document.querySelector('.sddel');if(d)d.open=true});await sleep(300);
   if(online){await kartu31(p2);await p2.click('[data-dl="buat"]');await p2.waitForFunction(()=>!HidroDelin.busy,null,{timeout:180000});await sleep(600)}
-  const sisa=await p2.evaluate(()=>{const ID=/\b(dan|yang|dari|untuk|dengan|sel|luas|batas|Batas|Pakai|aliran|sungai|Buat|Pilih|Unduh|Simpan|Jangkauan|Lintang|Bujur|Sumber|pekerjaan|kualitas|terpanjang|Rincian)\b/,o=[];
+  const sisa=await p2.evaluate(()=>{const ID=/\b(dan|yang|dari|untuk|dengan|sel|luas|batas|Batas|Pakai|Gunakan|aliran|sungai|Buat|Pilih|Unduh|Simpan|Jangkauan|Lintang|Bujur|Sumber|pekerjaan|kualitas|terpanjang|Rincian)\b/,o=[];
    const w=document.createTreeWalker(document.getElementById('delbox'),NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode()){if(x.parentElement.closest('.notr'))continue;const t=x.nodeValue.trim();if(t&&ID.test(t))o.push(t)}return o});
   cek(lang.toUpperCase()+': tidak ada teks Indonesia tersisa di kartu',!sisa.length,sisa);
   if(lang==='en'&&online){await p2.$eval('#delbox',e=>e.scrollIntoView());await sleep(300);await p2.screenshot({path:(require('./folder').TMP+'/uji_batas_das_en.png')})}

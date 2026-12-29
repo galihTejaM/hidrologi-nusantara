@@ -115,7 +115,7 @@ print(json.dumps({'d':d,'ly':ly,'m':ws.cell(m,2).value,'w1':ws.cell(w,5).value})
  console.log('9. Terjemahan EN/ZH/JA');
  for(const lang of ['en','zh','ja']){const T=await buat(lang);await T.buka(11);await T.kartu();
   const s=await T.pg.evaluate(()=>{const b=document.getElementById('stlbox');if(b.classList.contains('min'))b.querySelector('.ccb').click();b.querySelectorAll('details').forEach(d=>d.open=true);
-   const ID=/\b(dan|yang|tidak|dengan|pencilan|metode|sebaran|taksiran|layak|bawah|lolos|kombinasi|dipakai|sampel|rumus|Rincian|Distribusi|Penaksiran|Tahun|Hasil|dipilih|Bukan|Momen)\b/i,o=[];
+   const ID=/\b(dan|yang|tidak|dengan|pencilan|metode|sebaran|taksiran|layak|bawah|lolos|kombinasi|dipakai|digunakan|sampel|rumus|Rincian|Distribusi|Penaksiran|Tahun|Hasil|dipilih|Bukan|Momen)\b/i,o=[];
    const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentElement.closest('.notr'))continue;const t=n.nodeValue.trim();if(ID.test(t))o.push(t)}return{o,num:document.querySelector('#ujlbox h2 .stn').textContent}});
   cek(lang.toUpperCase()+': kartu 6.11 tanpa sisa teks Indonesia',s.o.length===0&&s.num==='6.11',s);await T.c.close();if(T.err.length)err.push(...T.err)}
 

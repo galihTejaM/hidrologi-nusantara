@@ -40,7 +40,7 @@ const FLOW=[{p:0,n:1,t:'Data',k:'Masukkan berkas hujan harian dan batas DAS, lal
  {p:11,n:6,t:'Analisis lanjutan',k:'Membandingkan hasil dengan metode lain dan menguji kepekaannya.'},
  {p:8,n:7,t:'Kalibrasi & validasi',k:'Mencocokkan hidrograf dengan banjir yang pernah diukur.'},
  {p:9,n:8,t:'Penelusuran waduk',k:'Menghitung muka air dan debit keluar waduk saat banjir.'},
- {p:10,n:9,t:'Debit andalan',k:'Memperkirakan debit sungai bulanan yang bisa diandalkan.'},
+ {p:10,n:9,t:'Debit andalan',k:'Memperkirakan debit sungai bulanan yang dapat diandalkan.'},
  {p:7,n:10,t:'Plotting peta',k:'Menyusun peta DAS siap cetak.'},
  {p:3,n:11,t:'Export & laporan',k:'Mengunduh hasil dan menyusun laporan.'},
  {p:5,n:12,t:'Readme',k:'Panduan, rujukan, dan uji acuan aplikasi.'}];
@@ -60,17 +60,17 @@ function flowStatus(p){const S=FLOW.find(s=>s.p==p),o=[];if(!S)return o;
   if(m&&t)o.push('Langkah 4: '+(ML[m.value]||m.value)+', T = '+(t.options[t.selectedIndex]?t.options[t.selectedIndex].text:'')+' th');
   if(B.das!==null)o.push('Parameter DAS '+beda(B.das));if(B.cn)o.push('CN '+beda(B.cn.ok)+' ('+f(B.cn.v,1)+')')}
  if(S.n>=6&&LAST&&LAST.mS!=null)o.push('Langkah 5: Qp '+f(LAST.mS,0)+' / '+f(LAST.mN,0)+' / '+f(LAST.mI,0)+' m³/s (SCS/Snyder/ITB), '+(LAST.isPMF?'PMF':'T = '+f(LAST.Tk,LAST.Tk%1?2:0)+' th'));
- if(S.n>=8&&typeof KV!=='undefined'){const c=KV.pakai;o.push('Langkah 7: '+(c?KVN[c.hss]+' terkalibrasi, CN '+f(c.cn,1)+', kT '+f(c.kt,2):KV.cn!=null?'hasil kalibrasi belum dipakai':'parameter belum dikalibrasi'))}
+ if(S.n>=8&&typeof KV!=='undefined'){const c=KV.pakai;o.push('Langkah 7: '+(c?KVN[c.hss]+' terkalibrasi, CN '+f(c.cn,1)+', kT '+f(c.kt,2):KV.cn!=null?'hasil kalibrasi belum digunakan':'parameter belum dikalibrasi'))}
  return o}
 // hal yang perlu diperhatikan: satu baris jingga per butir
 function flowIngat(S){const o=[],baris=(t,b='')=>o.push(`<div class="fwr"><span>${IKW}${t}</span>${b}</div>`);
- if(S.n>=4&&S.n<=5&&!AW&&PG.polys.length)baris('Bobot hujan wilayah dari tab 3 belum dipakai.','<button type="button" class="btn fbtn" data-flow="apply">Pakai bobot</button>');
+ if(S.n>=4&&S.n<=5&&!AW&&PG.polys.length)baris('Bobot hujan wilayah dari tab 3 belum digunakan.','<button type="button" class="btn fbtn" data-flow="apply">Gunakan bobot</button>');
  if(S.p==2){const B=flowBeda(),C=LAST&&LAST.TCA;
   if(B.das===false)baris('Parameter DAS berbeda dari hasil ukur di tab 3.');
   if(B.cn&&!B.cn.ok)baris(`CN berbeda dari CN otomatis di tab 3 (${f(B.cn.v,1)}).`);
   // Kirpich (1940): data asal 0,4–45 ha
   if(C&&LAST.A>0.45&&($('#iTc')||{}).value==='kir')o.push(`<details class="fwr"><summary>${IKW}tc Kirpich hanya untuk DAS kecil; DAS ini ${f(LAST.A,1)} km².</summary><div>Pembanding tc: Kirpich ${f(C.kir,1)} jam, Bransby-Williams ${f(C.bw,1)} jam, NRCS lag ${f(C.nrcs,1)} jam. Rumus tc dipilih di 5.2.</div></details>`)}
- if([7,8].includes(S.n)&&typeof KV!=='undefined'&&KV.cn!=null&&!KV.pakai)baris('Hasil kalibrasi di tab 7 belum dipakai.');
+ if([7,8].includes(S.n)&&typeof KV!=='undefined'&&KV.cn!=null&&!KV.pakai)baris('Hasil kalibrasi di tab 7 belum digunakan.');
  return o.join('')}
 function flowHtml(p){const S=FLOW.find(s=>s.p==p);if(!S)return '';
  return `<div class="flow"><div class="fhd"><span class="fno">${S.n}</span><div><b>${S.t}</b><p class="fkt">${S.k}</p></div></div>

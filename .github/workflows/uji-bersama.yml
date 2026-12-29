@@ -23,6 +23,9 @@ on:
       - "tools/uji/uji_pemakaian_cloud.js"
       - "www/js/sisa-cloud.js"
       - "tools/uji/uji_sisa_cloud.js"
+      - "www/js/dem-cloud.js"
+      - "www/js/dem-perangkat.js"
+      - "tools/uji/uji_dem_perangkat.js"
       - "www/js/sinkron-beranda.js"
       - "www/css/sinkron-beranda.css"
       - "tools/uji/uji_sinkron_beranda.js"
@@ -111,6 +114,12 @@ jobs:
           NODE_PATH: /tmp/pw/node_modules
           UJI_TMP: /tmp/hasil
         run: node tools/uji/uji_sisa_cloud.js
+
+      - name: Uji DEM hanya di perangkat (dua perangkat, pekerjaan bersama)
+        env:
+          NODE_PATH: /tmp/pw/node_modules
+          UJI_TMP: /tmp/hasil
+        run: node tools/uji/uji_dem_perangkat.js
 
       - name: Uji daftar pekerjaan di beranda (unduh bertahap, gagal, Muat ulang)
         env:

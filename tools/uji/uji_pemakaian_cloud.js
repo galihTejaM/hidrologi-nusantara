@@ -44,7 +44,7 @@ const kontras=(pg,s)=>pg.evaluate(s=>{const L=c=>{const a=c.match(/[\d.]+/g).sli
  const akar='users/'+uB+'/projects/';
  await buat('ujikecil01',{});let c=await tunggu(uB,c=>c.n===1),n=await nyata(akar+'ujikecil01',akar+'ujikecil01/chunks');cek('isian saja: selisih < 15% dari dokumen tersimpan',c.n===1&&Math.abs(c.b/n-1)<.15,[c,n]);
  await buat('ujiwayapu1',{fg:[['gpm 8 titik.csv',600486]],kml:[['das.kml',31540],['sungai.kml',12000]]});c=await tunggu(uB,c=>c.n===2);n+=await nyata(akar+'ujiwayapu1',akar+'ujiwayapu1/chunks');cek('seukuran Way Apu: selisih < 2%',c.n===2&&Math.abs(c.b/n-1)<.02,[c,n,c.b/n-1]);
- await buat('ujibesar01',{dem:[['dem.tif',6000000]],lebih:[['raksasa.tif',26*1024*1024]]});c=await tunggu(uB,c=>c.n===3);n+=await nyata(akar+'ujibesar01',akar+'ujibesar01/chunks');cek('DEM 6 MB, berkas > 25 MB tidak dihitung: selisih < 2%',c.n===3&&Math.abs(c.b/n-1)<.02,[c,n,c.b/n-1]);
+ await buat('ujibesar01',{lcf:[['lahan.zip',6000000]],dem:[['dem.tif',3000000]],lebih:[['raksasa.tif',26*1024*1024]]});c=await tunggu(uB,c=>c.n===3);n+=await nyata(akar+'ujibesar01',akar+'ujibesar01/chunks');cek('tutupan lahan 6 MB dihitung, DEM dan berkas > 25 MB tidak: selisih < 2%',c.n===3&&Math.abs(c.b/n-1)<.02,[c,n,c.b/n-1]);
  const sebelum=c,wkt=(await baca('users/'+uB)).fields.cloud.mapValue.fields.at.timestampValue;
  const B2=await buka('budi@uji.id');await B2.waitForFunction(()=>HidroCloud.keadaanSinkron().tahap==='selesai',null,{timeout:60000});await sleep(9500);cek('masuk di perangkat lain: angka sama, tidak ditulis ulang',(await baca('users/'+uB)).fields.cloud.mapValue.fields.at.timestampValue===wkt);
  cek('profil lain di users/{uid} tetap',(await baca('users/'+uB)).fields.nama.stringValue==='Budi');await B2.context().close();

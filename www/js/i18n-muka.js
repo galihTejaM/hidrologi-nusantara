@@ -113,7 +113,7 @@
 'Aliran dasar':['Baseflow','基流','基底流量'],
 'Hujan lebat di DTA':['Heavy rain in the catchment','集水区强降雨','集水域で豪雨'],
 'Banjir':['Flood','洪水','洪水'],
-'Lewat spillway':['Over the spillway','经溢洪道泄洪','洪水吐から越流'],
+'Lewat spillway':['Over the spillway','经溢洪道泄洪','洪水吐から越流'],'Melalui spillway':['Over the spillway','经溢洪道泄洪','洪水吐から越流'],
 'Bendungan':['Dam','大坝','ダム'],
 'Muka air naik':['Water level rises','水位上涨','水位が上昇'],
 'Titik tinjau':['Outlet','控制点','対象地点'],
@@ -132,6 +132,11 @@
 'Hubungi lewat WhatsApp':['Contact via WhatsApp','通过 WhatsApp 联系','WhatsApp で連絡'],
 'WhatsApp sedang offline':['WhatsApp is offline','WhatsApp 当前离线','WhatsApp は現在オフラインです'],
 'Bisa dihubungi 09.00–19.00 WIT':['Available 09:00–19:00 WIT (UTC+9)','联系时间 09:00–19:00 WIT（UTC+9）','連絡可能 09:00–19:00 WIT（UTC+9）'],
+'Panduan perhitungan':['Calculation guides','计算指南','計算ガイド'],
+'Langkah, rumus, dan contoh hitungan yang dapat dibaca tanpa masuk akun. Tersedia dalam Bahasa Indonesia.':['Steps, formulas, and worked examples you can read without signing in. Available in Indonesian.','无需登录即可阅读的步骤、公式和算例。目前提供印尼语版本。','ログインせずに読める手順・計算式・計算例です。インドネシア語で提供しています。'],
+'Banjir rencana metode SCS-CN':['Design flood by the SCS-CN method','SCS-CN 法设计洪水','SCS-CN 法による計画洪水'],
+'Koreksi bias hujan GPM IMERG':['Bias correction of GPM IMERG rainfall','GPM IMERG 降雨偏差校正','GPM IMERG 降雨のバイアス補正'],
+'Hujan rencana Gumbel dan Log Pearson III':['Design rainfall by Gumbel and Log Pearson III','Gumbel 与 Log Pearson III 设计降雨','Gumbel 分布と対数ピアソン III 型分布による計画降雨'],
 'Aman':['Secure','安全','安全'],
 'Autentikasi sidik jari dan penguncian otomatis.':['Fingerprint authentication and automatic locking.','指纹认证和自动锁定。','指紋認証と自動ロック。']
 })})();

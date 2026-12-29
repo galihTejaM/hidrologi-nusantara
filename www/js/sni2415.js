@@ -41,13 +41,13 @@ function kartu(){const L=typeof LAST!=='undefined'?LAST:null;if(!L||!L.uhS||!(L.
  <div class="g"><div class="fld"><label for="sna">Koefisien aliran Melchior α</label><input id="sna" type="number" step="0.01" min="0.42" max="0.62" value="${SN.a}"><small>SNI: 0,42–0,62, disarankan 0,52</small></div></div>
  <div class="sc mt"><table><tr><th>Kala ulang</th><th>R24 (mm)</th><th>Melchior (m³/s)</th><th>Der Weduwen (m³/s)</th><th>Haspers (m³/s)</th><th>Jepang (m³/s)</th><th>Qp SCS (m³/s)</th></tr>
  ${rows.map(r=>`<tr><td>${r.T} tahun</td><td>${g(r.R24)}</td><td>${g(r.m.Q)}</td><td>${g(r.w.Q)}</td><td>${g(r.h.Q)}</td><td>${g(r.j.Q)}</td><td>${g(r.q.S)}</td></tr>`).join('')}</table></div>
- <details class="nrc mt" id="snrinci"><summary>Rincian hitungan T = ${r100.T} tahun</summary><div class="sc"><table><tr><th>Metode</th><th>t (jam)</th><th>α atau C</th><th>β</th><th>q (m³/s/km²)</th><th>Q (m³/s)</th></tr>
+ <details class="nrc mt" id="snrinci"><summary>Rincian perhitungan T = ${r100.T} tahun</summary><div class="sc"><table><tr><th>Metode</th><th>t (jam)</th><th>α atau C</th><th>β</th><th>q (m³/s/km²)</th><th>Q (m³/s)</th></tr>
  <tr><td style="text-align:left">Melchior</td><td>${g(r100.m.t,2)}</td><td>${g(r100.m.a,2)}</td><td>${g(r100.m.b,3)}</td><td>${g(r100.m.q,3)}</td><td>${g(r100.m.Q)}</td></tr>
  <tr><td style="text-align:left">Der Weduwen</td><td>${g(r100.w.t,2)}</td><td>${g(r100.w.a,3)}</td><td>${g(r100.w.b,3)}</td><td>${g(r100.w.q,3)}</td><td>${g(r100.w.Q)}</td></tr>
  <tr><td style="text-align:left">Haspers</td><td>${g(r100.h.t,2)}</td><td>${g(r100.h.a,3)}</td><td>${g(r100.h.b,3)}</td><td>${g(r100.h.q,3)}</td><td>${g(r100.h.Q)}</td></tr>
  <tr><td style="text-align:left">Jepang</td><td>${g(r100.j.t,2)}</td><td>${g(r100.j.C,3)}</td><td>-</td><td>${g(r100.j.r/3.6,3)}</td><td>${g(r100.j.Q)}</td></tr></table></div>
  <ul class="sm"><li><b>Melchior:</b> f = 1970/(β − 0,12) − 3960 + 1720β; V = 1,31·(β·q·f·i²)^0,2; t = L/(3,6V); q = R/(3,6t) seperti contoh lampiran D.1, tanpa persentase hujan Gambar 5, sehingga cenderung besar.</li>
- <li><b>Der Weduwen:</b> α = 1 − 4,1/(βq + 7); β = (120 + (t+1)/(t+9)·f)/(120 + f); q = (R/240)·67,65/(t + 1,45); t = 0,25·L·Q^−0,125·i^−0,25 (SNI pers. 50 menulis 0,125; dipakai 0,25 sesuai rumus asli), untuk t 1/6–12 jam.</li>
+ <li><b>Der Weduwen:</b> α = 1 − 4,1/(βq + 7); β = (120 + (t+1)/(t+9)·f)/(120 + f); q = (R/240)·67,65/(t + 1,45); t = 0,25·L·Q^−0,125·i^−0,25 (SNI pers. 50 menulis 0,125; digunakan 0,25 sesuai rumus asli), untuk t 1/6–12 jam.</li>
  <li><b>Haspers:</b> α = (1 + 0,012f^0,7)/(1 + 0,075f^0,7); 1/β = 1 + (t + 3,7·10^−0,4t)/(t² + 15)·f^0,75/12; t = 0,1·L^0,8·i^−0,3; q = Rt/(3,6t).</li>
  <li><b>Jepang:</b> V = 72·i^0,6 km/jam; t = L/V; r = R/24·(24/t)^(2/3); Q = C·r·f/3,6, C sama dengan metode Rasional di atas.</li></ul></details>
  <h3>Banjir rata-rata tahunan (MAF) dan faktor pembesar IOH</h3>

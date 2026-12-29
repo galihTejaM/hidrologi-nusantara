@@ -6,7 +6,7 @@ const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout
 let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{gagal++;console.log('  ✗',n,info===undefined?'':JSON.stringify(info).slice(0,900))}};
 const dekat=(a,b,t=0.05)=>Math.abs(a-b)<=t,HP={viewport:{width:360,height:780},isMobile:true,hasTouch:true};
 const SUSUN={1:['Hujan maksimum tahunan','Pemeriksaan data','Pilihan distribusi','Hujan rencana','Hujan maksimum boleh jadi (PMP)','Faktor reduksi luas (ARF)','Kurva IDF'],
- 2:['Hujan jam-jaman','Parameter hidrograf','Hasil hidrograf','Debit semua kala ulang dan PMF','Skenario HSS 1, 2, 3 harian hujan ekstrem','Cek kewajaran']};
+ 2:['Hujan jam-jaman','Parameter hidrograf','Hasil hidrograf','Debit semua kala ulang dan PMF','Skenario HSS 1, 2, 3 harian hujan ekstrem','Pemeriksaan kewajaran']};
 // kartu lama → tempat barunya: [id, bagian, kartu induk atau kosong]
 const PINDAH=[['tpbox','p2','jjbox'],['tdbox','p2','jjbox'],['hyout','p2','jjbox'],['tcout','p2','parbox'],['ctbox','p2','parbox'],['ckbox','p2','cwbox'],['crbox','p2','cwbox'],['fqbox','p1','hrbox'],['rtb','p1','hrbox'],['iPa','p2','parbox'],
  ['pmbox','p11'],['kpbox','p11'],['pbbox','p11'],['sjthn','p11'],['cibox','p11'],['ksbox','p11'],['mlebox','p11'],['stlbox','p11'],['krbox','p9'],['hmsbox','p3']];
@@ -41,7 +41,7 @@ const PINDAH=[['tpbox','p2','jjbox'],['tdbox','p2','jjbox'],['hyout','p2','jjbox
   cek('Qp Way Apu tetap 518,9 dan 636,7 m³/s; Q100 1.567,0; hujan 2 tahun 96,4 mm',dekat(q.s,518.94)&&dekat(q.l,636.74)&&/518,9 m³\/s pada jam ke-8/.test(q.kk)&&/^518,9/.test(q.k)&&q.q100&&q.q100.includes('1.567,0')&&/PMF 9\.280/.test(q.nilai)&&/96,4/.test(q.r2),q);
   const h=await pg.evaluate(async()=>{const o={};for(const i of ['tdlip','hylip','tcband','hhpar','crlip'])document.getElementById(i).open=true;await ubah('hssp','N');o.kk=document.querySelector('#hgbox .kk').textContent;o.k=document.querySelector('#hgbox .kmx').textContent;
    await ubah('iTd','9');o.td=document.getElementById('tdinfo').textContent;o.buka=['tdlip','hylip','tcband','hhpar','crlip'].filter(i=>!document.getElementById(i).open);o.hy=document.querySelectorAll('#hyout svg').length;o.td9=[LAST.Td,document.getElementById('jjbox').dataset.nilai];await ubah('iTd','6');await ubah('hssp','S');o.q=LAST.mS;return o});
-  cek('HSS diganti di bilah atas: kalimat dan kotak hasil ikut (Snyder 516,2)',/516,2 m³\/s/.test(h.kk)&&/Snyder \(dipakai\)/.test(h.k),h);
+  cek('HSS diganti di bilah atas: kalimat dan kotak hasil ikut (Snyder 516,2)',/516,2 m³\/s/.test(h.kk)&&/Snyder \(digunakan\)/.test(h.k),h);
   cek('lipatan yang dibuka tetap terbuka sesudah hitung ulang; durasi 9 jam dikenali sebagai durasi kritis',!h.buka.length&&h.hy>0&&/sudah durasi kritis/.test(h.td)&&h.td9[0]===9&&h.td9[1]==='Durasi 9 jam'&&dekat(h.q,518.94),h);
   // masukan salah: hasil lama tidak boleh tertinggal di 5.1, 5.2, 5.3, dan 5.4
   const e=await pg.evaluate(async()=>{await ubah('iCp','0');const o={er:!!document.querySelector('#out .er'),sisa:['hgbox','qabox'].filter(i=>document.getElementById(i)),hy:document.getElementById('hyout').textContent,tc:document.getElementById('tcout').textContent};await ubah('iCp','0.6');o.q=LAST&&LAST.mS;return o});
@@ -75,7 +75,7 @@ const PINDAH=[['tpbox','p2','jjbox'],['tdbox','p2','jjbox'],['hyout','p2','jjbox
   const lp=await buka('id'),b=await ukur(lp,false);cek('laptop: tidak melebar, kontras ≥ 4,5:1 tema cerah dan gelap',b.lebar.every(v=>v<=0)&&!b.k.length&&b.alat.every(v=>v===0),[b.lebar,b.alat,b.k.slice(0,8)]);await lp.context().close()})();
 
  const bahasa=Promise.all(['en','zh','ja'].map(async b=>{const pg=await buka(b);const s=await pg.evaluate(async()=>{const o=[];for(const p of [1,2]){await ke(p);document.querySelectorAll(`#p${p} .kk,#p${p} .rin,#p${p} .lip>summary,#p${p} .cc>h2,#p${p} .k,#tdinfo,#hrbox .ingat`).forEach(e=>{const k=e.cloneNode(true);k.querySelectorAll('.notr').forEach(x=>x.remove());o.push(k.textContent.replace(/\s+/g,' '))})}return o});
-  const m=s.filter(t=>/(^|[^\p{L}])(yang|dan|dengan|untuk|dari|tidak|belum|atau|dipakai|hujan|luas|durasi|jam|tahun|debit|rumus|kurva|semua|hasil)(?!\p{L})/iu.test(t));
+  const m=s.filter(t=>/(^|[^\p{L}])(yang|dan|dengan|untuk|dari|tidak|belum|atau|dipakai|digunakan|hujan|luas|durasi|jam|tahun|debit|rumus|kurva|semua|hasil)(?!\p{L})/iu.test(t));
   cek(b.toUpperCase()+': judul, kalimat, Rincian, dan kotak angka tab 4 dan 5 diterjemahkan',s.length>46&&!m.length,m.map(t=>t.slice(0,160)));await pg.context().close()}));
  await Promise.all([contoh,simpan,kosong,layar,bahasa].map(x=>x.catch(e=>cek('uji berjalan sampai selesai',false,e.message))));
  cek('tanpa galat halaman',!err.length,err);console.log(`${ok} lulus, ${gagal} gagal`);await br.close();process.exit(gagal?1:0)})();

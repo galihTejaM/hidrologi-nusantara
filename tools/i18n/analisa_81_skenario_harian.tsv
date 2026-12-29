@@ -6,7 +6,7 @@ Hujan # hari memberi debit puncak terbesar,	#-day rainfall gives the largest pea
 # kali hujan # hari.	# times that of #-day rainfall.	为 # 倍（相对于 # 日降雨）。	# 倍（# 日降雨に対して）です。
 Volume banjir # hari # kali volume # hari.	The #-day flood volume is # times the #-day volume.	# 日洪量为 # 倍（相对于 # 日洪量）。	# 日の洪水量は # 倍（# 日の洪水量に対して）です。
 Hujan rencana # atau # hari lebih kecil dari hujan yang lebih pendek. Periksa distribusi di tab #.	The #- or #-day design rainfall is smaller than that of a shorter duration. Check the distribution in tab #.	# 日或 # 日设计降雨小于更短历时的降雨。请在第 # 页检查分布。	# 日または # 日の計画降雨が、より短い期間の降雨を下回っています。タブ # で分布を確認してください。
-Kala ulang # tahun jauh di luar # tahun data, jadi angka ini perkiraan.	The #-year return period is far beyond the # years of data, so these figures are estimates.	重现期 # 年远超 # 年的数据长度，因此这些数值为估算值。	再現期間 # 年は # 年分のデータを大きく超えるため、この数値は推定です。
+Kala ulang # tahun jauh di luar # tahun data, sehingga angka ini perkiraan.	The #-year return period is far beyond the # years of data, so these figures are estimates.	重现期 # 年远超 # 年的数据长度，因此这些数值为估算值。	再現期間 # 年は # 年分のデータを大きく超えるため、この数値は推定です。
 Kartu ini untuk DAS lebih dari # ha; luas DAS ini # ha.	This card is meant for watersheds larger than # ha; this watershed covers # ha.	本卡片适用于大于 # 公顷的流域；本流域面积为 # 公顷。	このカードは # ha を超える流域向けです。この流域の面積は # ha です。
 Hidrograf hujan #, #, dan # hari	Hydrographs for #-, #- and #-day rainfall	#、#、# 日降雨的洪水过程线	#・#・# 日降雨のハイドログラフ
 # hari	# days	# 日	# 日
@@ -20,17 +20,17 @@ Pembagian hujan per hari mengikuti kejadian nyata	The daily split of rainfall fo
 tahun # (# hari)	year # (# days)	# 年（# 日）	# 年（# 日）
 dan tahun # (# hari).	and year # (# days).	和 # 年（# 日）。	と # 年（# 日）。
 Debit terkecil (m³/s)	Smallest discharge (m³/s)	最小流量（m³/s）	最小流量（m³/s）
-Debit tengah, dipakai (m³/s)	Median discharge, used (m³/s)	中位流量，采用（m³/s）	中央値の流量、採用（m³/s）
+Debit tengah, digunakan (m³/s)	Median discharge, used (m³/s)	中位流量，采用（m³/s）	中央値の流量、採用（m³/s）
 Debit terbesar (m³/s)	Largest discharge (m³/s)	最大流量（m³/s）	最大流量（m³/s）
 Total hujannya sama; yang berbeda hanya pembagian hujan antarhari pada tiap kejadian.	The total rainfall is the same; only its split between days differs from event to event.	总降雨量相同；不同的只是各事件的逐日分配。	総雨量は同じで、事例ごとに異なるのは日ごとの配分だけです。
-Pola PSA # atau # jam di #.# diganti PSA # jam per hari di kartu ini, supaya hujan berhari-hari tidak dihitung dua kali.	In this card the #- or #-hour PSA pattern from #.# is replaced by the #-hour PSA pattern for each day, so multi-day rainfall is not counted twice.	本卡片将 # 或 # 小时 PSA 雨型（见 #.#）改为逐日 # 小时 PSA 雨型，以免多日降雨被重复计算。	このカードでは # または # 時間の PSA パターン（#.#）を、日ごとの # 時間 PSA パターンに置き換え、複数日の降雨が二重に計算されないようにしています。
+Pola PSA # atau # jam di #.# diganti PSA # jam per hari di kartu ini, agar hujan berhari-hari tidak dihitung dua kali.	In this card the #- or #-hour PSA pattern from #.# is replaced by the #-hour PSA pattern for each day, so multi-day rainfall is not counted twice.	本卡片将 # 或 # 小时 PSA 雨型（见 #.#）改为逐日 # 小时 PSA 雨型，以免多日降雨被重复计算。	このカードでは # または # 時間の PSA パターン（#.#）を、日ごとの # 時間 PSA パターンに置き換え、複数日の降雨が二重に計算されないようにしています。
 Laju resapan minimum tanah	Minimum soil infiltration rate	土壤最小下渗率	土壌の最小浸透能
 Laju resapan minimum	Minimum infiltration rate	最小下渗率	最小浸透能
 Dari jenis tanah:	From the soil type:	根据土壤类型：	土壌の種類から：
 , rata-rata # mm/jam. Ini taksiran, belum diuji di lapangan.	, average # mm/h. This is an estimate, not tested in the field.	，平均 # mm/h。此为估计值，未经现场试验。	、平均 # mm/h。これは推定値で、現地試験は行っていません。
-Jenis tanah belum diimpor di tab #, jadi laju dianggap # mm/jam bila kotak ini kosong.	The soil type has not been imported in tab #, so the rate is taken as # mm/h when this box is empty.	第 # 页尚未导入土壤类型，此框为空时下渗率按 # mm/h 计。	タブ # で土壌の種類が取り込まれていないため、この欄が空の場合は # mm/h とします。
+Jenis tanah belum diimpor di tab #, sehingga laju dianggap # mm/jam bila kotak ini kosong.	The soil type has not been imported in tab #, so the rate is taken as # mm/h when this box is empty.	第 # 页尚未导入土壤类型，此框为空时下渗率按 # mm/h 计。	タブ # で土壌の種類が取り込まれていないため、この欄が空の場合は # mm/h とします。
 hujan terbesar # dan # hari berturut-turut tiap tahun dihitung dengan distribusi tab #; tanah makin jenuh dari hari ke hari, tetapi air tetap meresap sebesar laju minimum.	the largest rainfall of # and # consecutive days in each year is analysed with the distribution of tab #; the soil becomes wetter day by day, but water keeps infiltrating at the minimum rate.	每年连续 # 日和 # 日最大降雨按第 # 页的分布计算；土壤逐日趋于饱和，但水仍以最小下渗率下渗。	毎年の連続 # 日・# 日最大雨量をタブ # の分布で計算します。土壌は日ごとに飽和に近づきますが、水は最小浸透能で浸透し続けます。
-kartu ini pembanding; debit desain di kartu lain tetap memakai hujan # hari.	this card is a comparison; the design discharge in the other cards still uses #-day rainfall.	本卡片仅供比较；其他卡片的设计流量仍采用 # 日降雨。	このカードは比較用です。他のカードの計画流量は引き続き # 日降雨を使います。
+kartu ini pembanding; debit desain di kartu lain tetap menggunakan hujan # hari.	this card is a comparison; the design discharge in the other cards still uses #-day rainfall.	本卡片仅供比较；其他卡片的设计流量仍采用 # 日降雨。	このカードは比較用です。他のカードの計画流量は引き続き # 日降雨を使います。
 [data perlu dilengkapi] Hujan # dan # hari memerlukan data hujan harian dari tab #.	[data to be completed] #- and #-day rainfall needs daily rainfall data from tab #.	[数据待补充] # 日和 # 日降雨需要第 # 页的逐日降雨数据。	[データ要補完] # 日・# 日降雨にはタブ # の日雨量データが必要です。
 [data perlu dilengkapi] Hujan # dan # hari memerlukan data hujan harian sedikitnya # tahun.	[data to be completed] #- and #-day rainfall needs at least # years of daily rainfall data.	[数据待补充] # 日和 # 日降雨至少需要 # 年的逐日降雨数据。	[データ要補完] # 日・# 日降雨には少なくとも # 年分の日雨量データが必要です。
 [data perlu dilengkapi] Distribusi yang dipilih tidak dapat dihitung untuk hujan # atau # hari. Pilih distribusi lain di tab #.	[data to be completed] The chosen distribution cannot be computed for #- or #-day rainfall. Choose another distribution in tab #.	[数据待补充] 所选分布无法用于 # 日或 # 日降雨。请在第 # 页选择其他分布。	[データ要補完] 選択した分布は # 日または # 日降雨では計算できません。タブ # で別の分布を選んでください。
@@ -54,23 +54,28 @@ Kelompok "tanah kering lagi" hanya pembanding.	The "soil dry again" group is onl
 Semua kejadian di data	All events in the data	数据中的所有事件	データ内のすべてのイベント
 Hidrograf # kejadian tercatat, hujan # hari	Hydrographs of # recorded events, #-day rainfall	# 次记录事件的过程线，# 日降雨	記録された # イベントのハイドログラフ、# 日降雨
 Tiap kejadian	Each event	每次事件	各イベント
-Kejadian tengah, dipakai	Median event, used	中位事件（采用）	中央値のイベント（採用）
+Kejadian tengah, digunakan	Median event, used	中位事件（采用）	中央値のイベント（採用）
 Debit puncak # hari (m³/s)	#-day peak discharge (m³/s)	# 日洪峰流量 (m³/s)	# 日降雨のピーク流量 (m³/s)
 Pengaruh urutan hari	Effect of the order of days	日序的影响	日の順序の影響
 Pengaruh urutan hari, hujan # hari	Effect of the order of days, #-day rainfall	日序的影响，# 日降雨	日の順序の影響、# 日降雨
-Hujan kecil dulu	Smaller rain first	小雨在前	少ない雨が先
-Hujan besar dulu	Larger rain first	大雨在前	多い雨が先
+Hujan kecil dahulu	Smaller rain first	小雨在前	少ない雨が先
+Hujan besar dahulu	Larger rain first	大雨在前	多い雨が先
 Kecil dulu (m³/s)	Smaller first (m³/s)	小雨在前 (m³/s)	少ない雨が先 (m³/s)
+Kecil terlebih dahulu (m³/s)	Smaller first (m³/s)	小雨在前 (m³/s)	少ない雨が先 (m³/s)
 Besar dulu (m³/s)	Larger first (m³/s)	大雨在前 (m³/s)	多い雨が先 (m³/s)
+Besar terlebih dahulu (m³/s)	Larger first (m³/s)	大雨在前 (m³/s)	多い雨が先 (m³/s)
 Dipakai (m³/s)	Used (m³/s)	采用 (m³/s)	採用 (m³/s)
-Hujan besar di hari terakhir jatuh pada tanah yang sudah jenuh, jadi debitnya paling besar.	Heavy rain on the last day falls on saturated soil, so its discharge is the largest.	最后一日的大雨落在已饱和的土壤上，因此流量最大。	最終日の大雨は飽和した土壌に降るため、流量が最大になります。
+Digunakan (m³/s)	Used (m³/s)	采用 (m³/s)	採用 (m³/s)
+Hujan besar di hari terakhir jatuh pada tanah yang sudah jenuh, sehingga debitnya paling besar.	Heavy rain on the last day falls on saturated soil, so its discharge is the largest.	最后一日的大雨落在已饱和的土壤上，因此流量最大。	最終日の大雨は飽和した土壌に降るため、流量が最大になります。
 Parameter yang memengaruhi hujan # hari	Parameters affecting #-day rainfall	影响 # 日降雨的参数	# 日降雨に影響するパラメータ
 Parameter yang memengaruhi debit puncak hujan # hari	Parameters affecting the #-day peak discharge	影响 # 日降雨洪峰流量的参数	# 日降雨のピーク流量に影響するパラメータ
 Meresap hari ke-# (mm)	Infiltrated on day # (mm)	第 # 日入渗 (mm)	# 日目の浸透 (mm)
 Kondisi awal tanah	Initial soil condition	土壤初始状态	土壌の初期状態
 Urutan hari	Order of days	日序	日の順序
 besar dulu	larger first	大雨在前	多い雨が先
+besar dahulu	larger first	大雨在前	多い雨が先
 kecil dulu	smaller first	小雨在前	少ない雨が先
+kecil dahulu	smaller first	小雨在前	少ない雨が先
 Hujan # hari, rentang #%	#-day rainfall, #% range	# 日降雨，#% 区间	# 日降雨、#% 範囲
 Rasio hujan # hari/# hari	Ratio of #-day to #-day rainfall	# 日与 # 日降雨之比	# 日/# 日降雨比
 Lama hujan per hari	Rain duration per day	每日降雨历时	1 日の降雨時間
@@ -92,8 +97,8 @@ Hujan terbesar tercatat (mm)	Largest recorded rainfall (mm)	最大实测降雨 (
 Rata-rata terkoreksi (mm)	Adjusted mean (mm)	修正后均值 (mm)	補正後の平均 (mm)
 Simpangan baku terkoreksi (mm)	Adjusted standard deviation (mm)	修正后标准差 (mm)	補正後の標準偏差 (mm)
 Faktor jam tetap	Fixed-interval factor	固定时段系数	固定時間間隔係数
-PMP yang dipakai (mm)	PMP used (mm)	采用的 PMP (mm)	使用する PMP (mm)
+PMP yang digunakan (mm)	PMP used (mm)	采用的 PMP (mm)	使用する PMP (mm)
 [data perlu dilengkapi] PMP tidak dapat dihitung dari data hujan ini. Pilih kala ulang lain di bilah atas.	[data to be completed] PMP cannot be calculated from this rainfall data. Choose another return period in the top bar.	[数据待补充] 无法根据此降雨数据计算 PMP。请在顶部栏选择其他重现期。	[データ要補完] この降雨データから PMP を計算できません。上部バーで別の再現期間を選んでください。
 PMP #, #, dan # jam tidak dikalikan ARF.	No ARF is applied to the #-, #- and #-hour PMP.	#、# 和 # 小时 PMP 未乘以 ARF。	#・#・# 時間の PMP に ARF は掛けていません。
-ARF PMP dari tab # dipakai sama untuk #, #, dan # jam:	The PMP ARF from tab # is applied equally to #, # and # hours:	标签 # 中的 PMP ARF 同样用于 #、# 和 # 小时：	タブ # の PMP 用 ARF を #・#・# 時間に同じ値で適用：
+ARF PMP dari tab # digunakan sama untuk #, #, dan # jam:	The PMP ARF from tab # is applied equally to #, # and # hours:	标签 # 中的 PMP ARF 同样用于 #、# 和 # 小时：	タブ # の PMP 用 ARF を #・#・# 時間に同じ値で適用：
 ARF PMP mengikuti lama hujan #, #, dan # jam (ARR #):	The PMP ARF follows the rainfall duration of #, # and # hours (ARR #):	PMP ARF 随降雨历时 #、# 和 # 小时变化（ARR #）：	PMP の ARF は降雨継続時間 #・#・# 時間に応じて変化（ARR #）：

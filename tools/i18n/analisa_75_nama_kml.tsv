@@ -3,7 +3,7 @@ Nama baru	New name	新名称	新しい名称
 Letak cocok (%)	Location match (%)	位置匹配 (%)	位置の一致 (%)
 Hanya nama yang diganti. Batas, luas, CN, dan debit tetap.	Only the names change. Boundaries, areas, CN, and discharge stay the same.	仅更改名称。边界、面积、CN 和流量保持不变。	名称のみ変更します。境界、面積、CN、流量は変わりません。
 Akhiran -2, -3 berarti beberapa bagian berada di sub-DAS impor yang sama.	The suffixes -2, -3 mean several parts lie in the same imported sub-basin.	后缀 -2、-3 表示多个部分位于同一导入子流域内。	末尾の -2、-3 は、複数の部分が同じインポート済みサブ流域内にあることを示します。
-Pakai nama ini	Use these names	使用这些名称	この名称を使う
+Gunakan nama ini	Use these names	使用这些名称	この名称を使う
 Samakan dengan sub-DAS Way Apu	Match the Way Apu sub-basins	与 Way Apu 子流域一致	Way Apu のサブ流域に合わせる
 Ambil nama dari KML/KMZ	Take names from KML/KMZ	从 KML/KMZ 获取名称	KML/KMZ から名称を取得
 Kembalikan nama semula	Restore original names	恢复原名称	元の名称に戻す

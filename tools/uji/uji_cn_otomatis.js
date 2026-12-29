@@ -62,7 +62,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  const ref=await pg.evaluate(async()=>{const s=document.getElementById('cnref');s.value=s.value==='id'?'tr55':'id';s.dispatchEvent(new Event('change',{bubbles:true}));await new Promise(r=>setTimeout(r,400));return{st:CNA.st,cn:HidroCNA.hitung().tot.cn}});
  cek('ganti acuan TR-55/Indonesia tetap pratinjau',ref.st==='siap'&&isFinite(ref.cn),ref);
  const amc=await pg.evaluate(async()=>{const s=document.getElementById('cnaamc');s.value='3';s.dispatchEvent(new Event('change',{bubbles:true}));await new Promise(r=>setTimeout(r,300));return document.getElementById('cnause').textContent});
- cek('tombol Pakai memakai CN AMC III',/Pakai CN/.test(amc),amc);
+ cek('tombol Pakai memakai CN AMC III',/Gunakan CN/.test(amc),amc);
 
  console.log('4. Pakai → lapisan terpasang + iCN terisi; Kembalikan → semula');
  const pk=await pg.evaluate(async()=>{const R=HidroCNA.hitung(),c2=R.slope?R.tot.cns:R.tot.cn,v=Math.min(100,23*c2/(10+0.13*c2));document.getElementById('cnause').click();
@@ -111,10 +111,10 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
 
  console.log('6. Bahasa Inggris: tidak ada sisa teks Indonesia di kartu CN otomatis');
  const pe=await buka('en');await pe.evaluate(()=>document.getElementById('cnaget').click());await pe.waitForFunction(()=>CNA.st==='siap',null,{timeout:60000});await sleep(1500);
- const sisa=await pe.evaluate(()=>{const el=document.querySelector('.cna');const t=[];const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const s=n.textContent.trim();if(s&&/\b(dan|yang|tidak|dari|belum|luas|tanah|lahan|Pakai|Hitung|Kembalikan|Peringatan|Tutup|kelas)\b/i.test(s))t.push(s)}return t});
+ const sisa=await pe.evaluate(()=>{const el=document.querySelector('.cna');const t=[];const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const s=n.textContent.trim();if(s&&/\b(dan|yang|tidak|dari|belum|luas|tanah|lahan|Pakai|Gunakan|Hitung|Kembalikan|Peringatan|Tutup|kelas)\b/i.test(s))t.push(s)}return t});
  cek('kartu CN otomatis terjemah EN',!sisa.length,sisa);await pe.close();
  for(const lg of ['zh','ja']){const p2=await buka(lg);await p2.evaluate(()=>document.getElementById('cnaget').click());await p2.waitForFunction(()=>CNA.st==='siap',null,{timeout:60000});await sleep(1500);
-  const s2=await p2.evaluate(()=>{const el=document.querySelector('.cna'),t=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const s=n.textContent.trim();if(s&&!n.parentElement.closest('.notr')&&/\b(dan|yang|tidak|dari|belum|luas|tanah|lahan|Pakai|Hitung|Kembalikan|Peringatan|Tutup|kelas)\b/i.test(s))t.push(s)}return t});
+  const s2=await p2.evaluate(()=>{const el=document.querySelector('.cna'),t=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const s=n.textContent.trim();if(s&&!n.parentElement.closest('.notr')&&/\b(dan|yang|tidak|dari|belum|luas|tanah|lahan|Pakai|Gunakan|Hitung|Kembalikan|Peringatan|Tutup|kelas)\b/i.test(s))t.push(s)}return t});
   cek('kartu CN otomatis terjemah '+lg.toUpperCase(),!s2.length,s2);await p2.close()}
 
  console.log(`\nHasil: ${ok} lulus, ${gagal} gagal (${ambil} permintaan cn-data)`);await br.close();process.exit(gagal?1:0)})();

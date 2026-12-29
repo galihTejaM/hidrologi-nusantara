@@ -86,7 +86,7 @@ const ID=['iA','iL','iLc','iS','eH','eM','eD'];
   const lp=await buka('id'),b=await ukur(lp,false);cek('laptop: tidak melebar, kontras ≥ 4,5:1 tema cerah dan gelap',b.lebar.every(v=>v<=0)&&!b.k.length,[b.lebar,b.k.slice(0,8)]);await lp.context().close()})();
 
  const bahasa=Promise.all(['en','zh','ja'].map(async b=>{const pg=await buka(b);const s=await pg.evaluate(async()=>{const o=[];for(const p of [0,4,6]){await ke(p);document.querySelectorAll(`#p${p} .kk,#p${p} .rin,#p${p} .lip>summary,#p${p} .hubo>summary,#p${p} section>h3`).forEach(e=>o.push(e.textContent.replace(/\s+/g,' ')))}return o});
-  const m=s.filter(t=>/(^|[^\p{L}])(yang|dan|dengan|untuk|dari|tidak|belum|atau|dipakai|hujan|luas|bobot|sungai|berkas)(?!\p{L})/iu.test(t.replace(/Data bawaan:[^]*?menggantinya\./,'')));
+  const m=s.filter(t=>/(^|[^\p{L}])(yang|dan|dengan|untuk|dari|tidak|belum|atau|dipakai|digunakan|hujan|luas|bobot|sungai|berkas)(?!\p{L})/iu.test(t.replace(/Data bawaan:[^]*?menggantinya\./,'')));
   cek(b.toUpperCase()+': kalimat, Rincian, dan judul lipatan tab 1–3 diterjemahkan',s.length>25&&!m.length,m.map(t=>t.slice(0,160)));
   const h=await pg.evaluate(()=>[0,4,6].map(p=>document.querySelectorAll(`#p${p} .card>h2`).length).join());cek(b.toUpperCase()+': jumlah kartu sama',h==='3,3,6',h);await pg.context().close()}));
  await Promise.all([contoh,kosong,lama,layar,bahasa].map(x=>x.catch(e=>cek('uji berjalan sampai selesai',false,e.message))));

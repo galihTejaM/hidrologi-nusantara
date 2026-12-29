@@ -71,7 +71,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  console.log('5. Terjemahan EN');
  const E=await buat('en');await E.buka(3);await sleep(700);
  const en=await E.pg.evaluate(()=>{const b=document.getElementById('dcbox'),d=document.getElementById('dcok');if(d)d.open=true;return b?b.innerText:''});
- cek('Daftar cek dalam bahasa Inggris',/Analysis checklist/.test(en)&&/Length of the annual maximum rainfall record/.test(en)&&!/Panjang data|belum dipakai|Lihat/.test(en),en.slice(0,300));
+ cek('Daftar cek dalam bahasa Inggris',/Analysis checklist/.test(en)&&/Length of the annual maximum rainfall record/.test(en)&&!/Panjang data|belum digunakan|Lihat/.test(en),en.slice(0,300));
  await E.buka(6);await E.pg.evaluate(()=>{const b=document.getElementById('hwbox');const k=b.closest('.card');if(k.classList.contains('min'))k.querySelector('h2').click();b.open=true;document.querySelector('[data-hwuji]').click()});await sleep(3500);
  const hen=await E.pg.evaluate(()=>document.getElementById('hwbox').innerText);
  cek('Uji metode hujan wilayah dalam bahasa Inggris',/Areal rainfall method test/.test(hen)&&/Leave-one-out test/.test(hen)&&!/tinggalkan|Alasan|cakupan/.test(hen),hen.slice(0,300));

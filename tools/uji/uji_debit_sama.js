@@ -62,7 +62,7 @@ const HUJAN=[0,2,8,20,35,18,9,4,1,...Array(26).fill(0)];
   const b=await pg.evaluate(async t=>{await ubah({kv1:t});const ev=kvGetEv('kv1'),sim=kvSim(ev,82,1.4,12).q,F=kvCepat(ev,12),d=Math.max(...F(77,1.15).map((v,i)=>Math.abs(v-kvSim(ev,77,1.15,12).q[i])));const t0=performance.now();document.getElementById('kvrun').click();while(KV.cn==null)await jeda(50);return{sim,d,ms:performance.now()-t0,cn:KV.cn,kt:KV.kt}},teks(Q82));
   cek('simulasi kejadian memakai model sub-DAS = hitungan terpisah (±0,01 m³/s)',b.sim.every((v,i)=>Math.abs(v-Q82[i])<.01),[maks(b.sim),maks(Q82)]);
   cek('cara cepat pencarian = hitungan penuh',b.d<1e-9,b.d);cek('kalibrasi menemukan CN 82 dan kT 1,4',Math.abs(b.cn-82)<.06&&Math.abs(b.kt-1.4)<.005,b);
-  const c=await chip();cek('hasil kalibrasi yang belum dipakai tidak disebut terkalibrasi; debit tab 5 tetap',/belum dipakai/.test(c.l8)&&/Belum dikalibrasi/.test(c.s8)&&!/terkalibrasi/.test(c.frp)&&c.mS===a.mS,c);
+  const c=await chip();cek('hasil kalibrasi yang belum dipakai tidak disebut terkalibrasi; debit tab 5 tetap',/belum digunakan/.test(c.l8)&&/Belum dikalibrasi/.test(c.s8)&&!/terkalibrasi/.test(c.frp)&&c.mS===a.mS,c);
   const d=await pg.evaluate(async()=>{const ev=kvGetEv('kv1'),q=kvSim(ev,KV.cn,KV.kt,12).q;document.getElementById('kvuse').click();await jeda(1200);const r=kvSim(ev,LAST.CN,1,12).q;return{beda:Math.max(...q.map((v,i)=>Math.abs(v-r[i]))),apl:!!document.getElementById('kvapl')}});
   const e=await chip();cek('setelah dipakai: tab 5 menghasilkan hidrograf yang sama dengan hasil kalibrasi',d.beda<.5&&d.apl,d);
   cek('setelah dipakai: semua label menyebut terkalibrasi',/HSS SCS terkalibrasi, CN 82,0, kT 1,40/.test(e.l8)&&/HSS terkalibrasi/.test(e.s8)&&/terkalibrasi/.test(e.frp),e);

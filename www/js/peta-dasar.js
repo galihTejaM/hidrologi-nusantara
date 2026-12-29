@@ -87,12 +87,15 @@ function lapisRelief(L,warnai){const K=L.GridLayer.extend({createTile(c,selesai)
   HidroSimpananPeta.gambar(TER(c.z,((c.x%n)+n)%n,c.y)).then(im=>{const z=pikselTinggi(im),lat=Math.atan(Math.sinh(Math.PI*(1-2*(c.y+.5)/n)))/rad,d=kmBujur(lat)*360/n/256,s=bayangan(z,256,256,d,d,2),g=e.getContext('2d'),I=g.createImageData(256,256),q=I.data;
    for(let i=0;i<65536;i++){const w=warnai?(z[i]<=0?[150,180,205]:warna(z[i]/1200)):[255,255,255],m=warnai?.45+.75*s[i]:.4+.85*s[i];for(let j=0;j<3;j++)q[4*i+j]=w[j]*m;q[4*i+3]=255}g.putImageData(I,0,0);selesai(null,e)}).catch(er=>selesai(er,e));return e}});
  return new K({maxNativeZoom:13,maxZoom:17,attribution:warnai?TERS:''})}
-function keLeaflet(L,m,jenis,gagal){const pane=(n,z,css)=>{const p=m.getPane(n)||m.createPane(n);p.style.zIndex=z;Object.assign(p.style,css||{});return n};
+// lapisan petak yang memakai simpanan perangkat: dibuka lagi tanpa unduhan
+function lapisSimpan(L,u,o){const K=L.GridLayer.extend({createTile(c,selesai){const e=kanvas(256,256),n=lebarX(c.z);e.className='leaflet-tile';HidroSimpananPeta.gambar(L.Util.template(u,{z:c.z,y:c.y,x:((c.x%n)+n)%n})).then(i=>{e.getContext('2d').drawImage(i,0,0,256,256);selesai(null,e)},g=>selesai(g,e));return e}});return new K(o)}
+// simpan = petak citra dan jalan ikut simpanan perangkat (peta isian kartu 10.4, yang selalu tampil)
+function keLeaflet(L,m,jenis,gagal,simpan){const petak=(l,o)=>simpan?lapisSimpan(L,l,o):L.tileLayer(l,o);const pane=(n,z,css)=>{const p=m.getPane(n)||m.createPane(n);p.style.zIndex=z;Object.assign(p.style,css||{});return n};
  if(jenis==='relief'){lapisRelief(L,true).on('tileerror',gagal).addTo(m);return}
  const u=(l,f)=>`${WMTS}${l}_3857/default/g/{z}/{y}/{x}.${f}`;
- L.tileLayer(u('s2cloudless-2024','jpg'),{maxNativeZoom:14,maxZoom:17,attribution:EOXS+', '+TERS+', © kontributor OpenStreetMap',pane:pane('hnsat',201,{filter:'brightness(1.6) saturate(.9)'})}).on('tileerror',gagal).addTo(m);
+ petak(u('s2cloudless-2024','jpg'),{maxNativeZoom:14,maxZoom:17,attribution:EOXS+', '+TERS+', © kontributor OpenStreetMap',pane:pane('hnsat',201,{filter:'brightness(1.6) saturate(.9)'})}).on('tileerror',gagal).addTo(m);
  const r=lapisRelief(L,false);r.options.pane=pane('hnrel',202,{mixBlendMode:'multiply',pointerEvents:'none'});r.addTo(m);
- ['hydrography','streets'].forEach(l=>L.tileLayer(u(l,'png'),{maxNativeZoom:16,maxZoom:17,pane:pane('hnjal',203,{pointerEvents:'none'})}).addTo(m))}
+ ['hydrography','streets'].forEach(l=>petak(u(l,'png'),{maxNativeZoom:16,maxZoom:17,pane:pane('hnjal',203,{pointerEvents:'none'})}).addTo(m))}
 // bidang di luar batas DAS: dunia dikurangi semua sub-DAS (aturan ganjil-genap)
 function tirai(L,m,cincin,luar){if(luar==='warna'||!cincin.length)return;const p=m.getPane('hntirai')||m.createPane('hntirai');p.style.zIndex=350;p.style.pointerEvents='none';
  L.polygon([[[-85,-180],[85,-180],[85,180],[-85,180]],...cincin.map(r=>r.map(v=>[v[1],v[0]]))],{pane:'hntirai',stroke:false,fillColor:luar==='putih'?'#fff':'#b4b8be',fillOpacity:luar==='putih'?.85:.72,interactive:false}).addTo(m)}

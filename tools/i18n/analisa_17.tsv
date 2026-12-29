@@ -1,6 +1,6 @@
 // Perkiraan debit musim dari prediksi musim BMKG (tab 8, js/musim.js)
 Perkiraan debit musim #/# (prakiraan BMKG)	Seasonal discharge outlook #/# (BMKG forecast)	#/# 季节流量展望（BMKG 预报）	#/# 季節流量見通し（BMKG 予報）
-Memakai sifat hujan Zona Musim (ZOM) dari buku BMKG dan debit bulanan di atas.	Uses the rainfall category of BMKG Seasonal Zones (ZOM) from the BMKG outlook book and the monthly discharge above.	采用 BMKG 预报手册中季节区（ZOM）的降雨属性及上方的月流量。	BMKG 予報冊子の季節区（ZOM）の降雨区分と上記の月流量を使用します。
+Menggunakan sifat hujan Zona Musim (ZOM) dari buku BMKG dan debit bulanan di atas.	Uses the rainfall category of BMKG Seasonal Zones (ZOM) from the BMKG outlook book and the monthly discharge above.	采用 BMKG 预报手册中季节区（ZOM）的降雨属性及上方的月流量。	BMKG 予報冊子の季節区（ZOM）の降雨区分と上記の月流量を使用します。
 #. ZOM yang menutupi DAS	#. Seasonal zones (ZOM) covering the catchment	#. 覆盖流域的季节区（ZOM）	#. 流域を覆う季節区（ZOM）
 Sifat hujan	Rainfall category	降雨属性	降雨区分
 Awal musim	Season onset	雨季开始	雨季開始
@@ -39,7 +39,7 @@ Gabungan ZOM:	Combined ZOM:	ZOM 组合：	ZOM の組み合わせ：
 Hujan musim mulai	Seasonal rainfall from	季节降雨始于	季節雨量の開始
 (# bulan) diperkirakan > # % dari normal.	(# months) is expected to be > # % of normal.	（# 个月）预计为正常值的 > # %。	（# か月）は平年の > # % と見込まれます。
 (# bulan) diperkirakan #–# % dari normal.	(# months) is expected to be #–# % of normal.	（# 个月）预计为正常值的 #–# %。	（# か月）は平年の #–# % と見込まれます。
-Normal = rata-rata hujan musim GPM #–# = # mm (BMKG memakai normal #–#).	Normal = mean GPM seasonal rainfall #–# = # mm (BMKG uses the #–# normal).	正常值 = GPM 季节降雨平均 #–# = # mm（BMKG 采用 #–# 正常值）。	平年値 = GPM 季節雨量の平均 #–# = # mm（BMKG は #–# 平年値を使用）。
+Normal = rata-rata hujan musim GPM #–# = # mm (BMKG menggunakan normal #–#).	Normal = mean GPM seasonal rainfall #–# = # mm (BMKG uses the #–# normal).	正常值 = GPM 季节降雨平均 #–# = # mm（BMKG 采用 #–# 正常值）。	平年値 = GPM 季節雨量の平均 #–# = # mm（BMKG は #–# 平年値を使用）。
 Rasio hujan musim tiap tahun	Seasonal rainfall ratio per year	各年季节降雨比	各年の季節雨量比
 (garis bawah = tahun analog):	(underlined = analogue year):	（下划线 = 相似年）：	（下線 = 類似年）：
 Hampir semua tahun masuk rentang karena ZOM yang dipilih berbeda sifat atau rentangnya lebar. Hasilnya mendekati kondisi rata-rata. Periksa bobot luas tiap ZOM.	Almost every year falls in the range because the selected ZOM have different categories or the range is wide. The result is close to average conditions. Check the area weight of each ZOM.	由于所选 ZOM 属性不同或范围较宽，几乎所有年份都在范围内。结果接近平均状况。请检查各 ZOM 的面积权重。	選択した ZOM の区分が異なるか範囲が広いため、ほぼ全ての年が範囲に入ります。結果は平均的な状態に近くなります。各 ZOM の面積重みを確認してください。

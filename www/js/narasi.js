@@ -85,18 +85,18 @@ function siap(){if(!D||D.pakai===0||!Object.values(D.bab).some(t=>t.trim())||kos
 const kurang=X=>X.bab.filter(k=>!String(D.bab[k]||'').trim());
 const daftarBab=a=>a.map(k=>`<span>${JUDUL[k]}</span>`).join(', ');
 // keterangan di layar pratinjau, supaya jelas naskah yang dibuka memakai AI atau tidak
-function keterangan(T){if(!D)return T('Naskah ini belum memakai narasi AI.');if(D.pakai===0)return T('Narasi AI tidak dipakai di laporan.');if(!siap())return T('Narasi AI belum ikut karena hasil analisa berubah. Ketuk Susun ulang di kartu Naskah artikel.');
- const X=fakta(),n=kurang(X).length;return T('Narasi AI dipakai di {n} dari {m} bab.',{n:X.bab.length-n,m:X.bab.length})}
+function keterangan(T){if(!D)return T('Naskah ini belum menggunakan narasi AI.');if(D.pakai===0)return T('Narasi AI tidak digunakan di laporan.');if(!siap())return T('Narasi AI belum ikut karena hasil analisis berubah. Ketuk Susun ulang di kartu Naskah artikel.');
+ const X=fakta(),n=kurang(X).length;return T('Narasi AI digunakan di {n} dari {m} bab.',{n:X.bab.length-n,m:X.bab.length})}
 
 // ---------- pilihan model ----------
 // '' = otomatis (urutan server, pindah ke cadangan bila gagal); selain itu hanya model tersebut yang dipakai
 const MODEL={'':'Otomatis',gemini:'Gemini',hostlinku:'DeepSeek','workers-ai':'Gemma'},KUNCI_MODEL='hn-narasi-model';
 let pilih='';try{const x=localStorage.getItem(KUNCI_MODEL);if(x&&MODEL[x])pilih=x}catch(_){}
-function sebabGagal(p,r){const m=MODEL[p];return/\b(402|429)\b|[qk]uota|neuron|3036/i.test(r)?`Jatah ${m} sedang habis. Coba lagi nanti atau pilih model lain.`:/\b5\d\d\b|batas tunggu/.test(r)?`${m} sedang sibuk atau tidak menjawab. Coba lagi sebentar atau pilih model lain.`:`${m} tidak bisa dipakai saat ini. Pilih model lain.`}
+function sebabGagal(p,r){const m=MODEL[p];return/\b(402|429)\b|[qk]uota|neuron|3036/i.test(r)?`Jatah ${m} sedang habis. Coba lagi nanti atau pilih model lain.`:/\b5\d\d\b|batas tunggu/.test(r)?`${m} sedang sibuk atau tidak menjawab. Coba lagi sebentar atau pilih model lain.`:`${m} tidak dapat digunakan saat ini. Pilih model lain.`}
 
 // ---------- panggilan server ----------
 async function minta(X,sesudah,saatTeks,saatPindah){const A=window.HidroAsisten,C=window.HidroCloud,u=C&&C.user&&C.user();
- if(!A||!A.aktif())throw new Error('AI belum tersedia. Laporan tetap memakai kalimat yang ada.');if(!u)throw new Error('Masuk ke akun dulu untuk memakai AI.');
+ if(!A||!A.aktif())throw new Error('AI belum tersedia. Laporan tetap menggunakan kalimat yang ada.');if(!u)throw new Error('Masuk ke akun terlebih dahulu untuk menggunakan AI.');
  henti=new AbortController();
  // server mengirim tanda hidup tiap 5 detik: diam 30 detik = sambungan putus; keseluruhan paling lama 6 menit
  let t=0,putus=false,ke=0;const jaga=ms=>{clearTimeout(t);t=setTimeout(()=>{putus=true;if(henti)henti.abort()},ms)},habis=setTimeout(()=>henti&&henti.abort(),360000);jaga(45000);
@@ -106,7 +106,7 @@ async function minta(X,sesudah,saatTeks,saatPindah){const A=window.HidroAsisten,
   const res=await fetch(A.server()+'/narasi',{method:'POST',signal:henti.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({bab:X.bab,fakta:f,pustaka,...(pilih?{penyedia:pilih}:{sesudah})})});
   if(res.status===429)throw new Error('Kuota harian Anda sudah habis. Coba lagi besok.');
   if(res.status===403)throw new Error('Akun Anda diblokir');
-  if(!res.ok||!res.body||!/event-stream/.test(res.headers.get('Content-Type')||''))throw new Error('AI sedang tidak bisa dihubungi. Laporan tetap memakai kalimat yang ada.');
+  if(!res.ok||!res.body||!/event-stream/.test(res.headers.get('Content-Type')||''))throw new Error('AI sedang tidak dapat dihubungi. Laporan tetap menggunakan kalimat yang ada.');
   const rd=res.body.getReader(),dek=new TextDecoder();let sisa='',teks='',akhir=null;
   for(;;){const {value,done}=await rd.read();jaga(30000);sisa+=done?dek.decode():dek.decode(value,{stream:true});const blok=sisa.split('\n\n');sisa=done?'':blok.pop();
    for(const b of blok){const m=b.match(/^data:\s?(.*)$/m);let d=null;if(m)try{d=JSON.parse(m[1])}catch(_){}if(!d)continue;
@@ -115,11 +115,11 @@ async function minta(X,sesudah,saatTeks,saatPindah){const A=window.HidroAsisten,
   if(!akhir)throw new Error('AI berhenti sebelum selesai. Coba lagi.');
   if(pilih&&akhir.penyedia!==pilih)throw new Error(sebabGagal(pilih,''));
   return{teks,model:akhir.model||'AI',penyedia:akhir.penyedia||''}}
- catch(e){if(e&&e.name==='AbortError')throw new Error(putus?'Sambungan internet terputus saat AI bekerja. Coba lagi, dan biarkan aplikasi tetap terbuka.':'AI terlalu lama menjawab. Coba lagi sebentar.');if(e instanceof TypeError)throw new Error('AI sedang tidak bisa dihubungi. Laporan tetap memakai kalimat yang ada.');throw e}
+ catch(e){if(e&&e.name==='AbortError')throw new Error(putus?'Sambungan internet terputus saat AI bekerja. Coba lagi, dan biarkan aplikasi tetap terbuka.':'AI terlalu lama menjawab. Coba lagi sebentar.');if(e instanceof TypeError)throw new Error('AI sedang tidak dapat dihubungi. Laporan tetap menggunakan kalimat yang ada.');throw e}
  finally{clearTimeout(t);clearTimeout(habis);henti=null}}
 
 // lengkapi = true: hanya bab yang belum berisi yang diminta, tulisan yang sudah ada tetap
-async function jalan(lengkapi){if(sibuk)return;if(kosong()){kabar('Impor data hujan dulu di tab 1.',1);return}
+async function jalan(lengkapi){if(sibuk)return;if(kosong()){kabar('Impor data hujan terlebih dahulu di tab 1.',1);return}
  sibuk=true;maju={p:null,t0:Date.now()};kabar('AI sedang membaca ringkasan hasil…');gambar();const jam=setInterval(putar,1000),s0=$i('nrpr');
  // tombol "Tulis ulang" ada di bawah draf: bawa kemajuan ke layar
  if(s0){const r=s0.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-130)s0.scrollIntoView({block:'center'})}
@@ -131,8 +131,8 @@ async function jalan(lengkapi){if(sibuk)return;if(kosong()){kabar('Impor data hu
   await tulis(sisa(),lengkapi||!D?undefined:D.penyedia);
   // jawaban bisa berhenti di tengah atau satu bab ditolak seluruhnya: bab itu diminta sekali lagi, gagal pun tulisan pertama tetap dipakai
   if(!lengkapi&&Object.keys(bab).length&&sisa().length)try{await tulis(sisa())}catch(e){console.warn('narasi',e)}
-  if(!Object.keys(bab).some(k=>!dasar||!dasar.bab[k]))throw new Error('Tulisan AI tidak lolos pemeriksaan. Coba lagi, atau pakai kalimat yang ada.');
-  if(sidik(fakta())!==sig)throw new Error('Hasil analisa berubah saat AI menulis. Susun sekali lagi.');
+  if(!Object.keys(bab).some(k=>!dasar||!dasar.bab[k]))throw new Error('Tulisan AI tidak lolos pemeriksaan. Coba lagi, atau gunakan kalimat yang ada.');
+  if(sidik(fakta())!==sig)throw new Error('Hasil analisis berubah saat AI menulis. Susun sekali lagi.');
   LAMA=D;D={v:1,bab,tolak:tolak.slice(-20).map(x=>({bab:x.bab,kal:x.kal.slice(0,400),sebab:x.sebab.slice(0,4)})),model:model.join(' + '),penyedia,sig,pakai:1};simpan();kabar('')}
  catch(e){kabar(String(e.message).replace('Jatah AI gratis hari ini','Jatah AI hari ini'),1,e.rinci)}
  finally{clearInterval(jam);sibuk=false;maju=null;gambar()}}
@@ -161,7 +161,7 @@ function isiBox(){const nB=D?Object.keys(D.bab).length:0;
  ${D?`<div id="nrbasi"></div>
  ${lip('nrdraf','Baca atau ubah narasi',`${URUT.filter(k=>D.bab[k]!=null).map(k=>`<div class="fld nrf"><label>${JUDUL[k]}</label><textarea class="nrt notr" aria-label="${JUDUL[k]}" name="nr-${k}" rows="7">${esc(D.bab[k])}</textarea><div class="w nrw" hidden></div></div>`).join('')}
  ${D.tolak.length?`<details class="nrc nrtol"><summary>Kalimat yang ditolak: ${D.tolak.length}</summary><div><ul>${D.tolak.map(x=>`<li><span class="notr">${esc(x.kal)}</span><br><small>${sebab(x.sebab)}</small></li>`).join('')}</ul></div></details>`:''}
- <label class="ck mt"><input type="checkbox" class="nrpakai"${D.pakai===0?'':' checked'}> <span>Pakai narasi AI di naskah artikel dan laporan</span></label>
+ <label class="ck mt"><input type="checkbox" class="nrpakai"${D.pakai===0?'':' checked'}> <span>Gunakan narasi AI di naskah artikel dan laporan</span></label>
  <div class="nrh mt">${LAMA?TOMBOL('lama','Kembalikan draf sebelumnya'):''}${TOMBOL('hapus','Hapus draf')}</div><div class="sm mt"><span>Ditulis oleh</span> <span class="notr">${esc(D.model)}</span></div>`)}
  <div class="mt">${pilihan()}<div class="nrh">${TOMBOL('susun',pilih?'Tulis ulang':'Tulis ulang dengan model lain')}</div></div>`
  :'<div class="sm">Yang dikirim ke AI hanya ringkasan angka hasil, tanpa nama Pekerjaan, nama DAS, dan data harian.</div>'}`}
@@ -170,10 +170,10 @@ function kartu(){setTimeout(segar,0);return `<div id="nrbox"><input type="hidden
 function gambar(){const b=$i('nrisi');if(!b)return;isiUlang(b,isiBox());putar();segar()}
 // status terhadap hasil terbaru: dijalankan saat tab 11 dibuka
 function segar(){const X=D&&!kosong()?coba(fakta):null,basi=!!(D&&(!X||sidik(X)!==D.sig)),b=$i('nrbasi'),kr=X&&!basi?kurang(X):[];
- if(b)b.innerHTML=basi?`<div class="w mt"><span>Hasil analisa berubah sejak draf ini disusun, jadi draf tidak dipakai di laporan.</span><div class="nrh mt">${TOMBOL('susun','Susun ulang')}${X?TOMBOL('tetap','Tetap pakai draf ini'):''}</div></div>`
-  :D.pakai===0?`<p class="sm">Narasi AI tidak dipakai di laporan.</p><div class="nrh">${TOMBOL('lihat','Terapkan narasi AI ke pratinjau',1)}</div>`:`<p class="nrok">${kr.length?`Narasi AI dipakai di ${X.bab.length-kr.length} dari ${X.bab.length} bab.`:'Narasi AI sudah masuk ke naskah artikel dan laporan.'}</p>${kr.length?`<p class="sm"><span>Masih kalimat bawaan:</span> ${daftarBab(kr)}</p>`:''}<p class="sm">Baca dan ubah seperlunya; AI bisa keliru menafsirkan hasil.</p><div class="nrh">${TOMBOL('lihat','Terapkan narasi AI ke pratinjau',1)}${kr.length?TOMBOL('lengkapi','Lengkapi dengan AI'):''}</div>`;
+ if(b)b.innerHTML=basi?`<div class="w mt"><span>Hasil analisis berubah sejak draf ini disusun, sehingga draf tidak digunakan di laporan.</span><div class="nrh mt">${TOMBOL('susun','Susun ulang')}${X?TOMBOL('tetap','Tetap gunakan draf ini'):''}</div></div>`
+  :D.pakai===0?`<p class="sm">Narasi AI tidak digunakan di laporan.</p><div class="nrh">${TOMBOL('lihat','Terapkan narasi AI ke pratinjau',1)}</div>`:`<p class="nrok">${kr.length?`Narasi AI digunakan di ${X.bab.length-kr.length} dari ${X.bab.length} bab.`:'Narasi AI sudah masuk ke naskah artikel dan laporan.'}</p>${kr.length?`<p class="sm"><span>Masih kalimat bawaan:</span> ${daftarBab(kr)}</p>`:''}<p class="sm">Baca dan ubah seperlunya; AI dapat keliru menafsirkan hasil.</p><div class="nrh">${TOMBOL('lihat','Terapkan narasi AI ke pratinjau',1)}${kr.length?TOMBOL('lengkapi','Lengkapi dengan AI'):''}</div>`;
  if(X)URUT.forEach(k=>{if(D.bab[k]!=null)tandai(k,X)});
- const l=$i('nrlap');if(l)l.textContent=D&&D.pakai!==0&&!basi?'Narasi AI dari Naskah artikel ikut dipakai di laporan ini.':''}
+ const l=$i('nrlap');if(l)l.textContent=D&&D.pakai!==0&&!basi?'Narasi AI dari Naskah artikel ikut digunakan di laporan ini.':''}
 document.addEventListener('click',e=>{const m=e.target.closest&&e.target.closest('[data-nrm]');if(!m||sibuk)return;pilih=m.dataset.nrm;try{localStorage.setItem(KUNCI_MODEL,pilih)}catch(_){}
  // draf yang sedang dibuka tetap terbuka: hanya tombolnya yang diperbarui
  document.querySelectorAll('[data-nrm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.nrm===pilih));const u=document.querySelector('.nrm+.nrh [data-nr="susun"]');if(D&&u)u.textContent=pilih?'Tulis ulang':'Tulis ulang dengan model lain'});

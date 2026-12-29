@@ -3,7 +3,7 @@
 //   node tools/audit/cek_bahasa.js --kamus    ditambah pencarian teks Indonesia yang tersisa di EN/ZH/JA
 const {chromium,pencatat,buka,jumlahTab,tab}=require('./bantu'),{cek,info,selesai}=pencatat(),KAMUS=process.argv.includes('--kamus');
 // Kata tugas khas Indonesia: bila ada di node teks yang tampil, teks itu belum diterjemahkan.
-const KATA='yang|dan|dengan|untuk|tidak|dari|adalah|belum|sudah|pada|atau|dihitung|dipakai|karena|lebih|setiap|semua|bila|agar|oleh|sesuai|berdasarkan|pilih|unggah|isikan';
+const KATA='yang|dan|dengan|untuk|tidak|dari|adalah|belum|sudah|pada|atau|dihitung|dipakai|digunakan|karena|lebih|setiap|semua|bila|agar|oleh|sesuai|berdasarkan|pilih|unggah|isikan';
 (async()=>{const br=await chromium.launch(),patokan={};
  const periksa=async b=>{const {c,pg,galat}=await buka(br,{bahasa:b}),n=await jumlahTab(pg),sisa=new Map();
   for(let i=0;i<n;i++){await tab(pg,i);if(!KAMUS||b==='id')continue;

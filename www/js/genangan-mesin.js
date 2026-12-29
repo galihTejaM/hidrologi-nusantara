@@ -6,6 +6,7 @@
 (function(akar){'use strict';
 const Palung=typeof module!=='undefined'&&module.exports?require('./genangan-palung.js'):akar.HidroPalung;
 const Tepi=typeof module!=='undefined'&&module.exports?require('./penampang-sungai.js'):akar.HidroPenampang;
+const Garis=typeof module!=='undefined'&&module.exports?require('./garis-batas.js'):akar.HidroGarisBatas;
 const G=9.81;
 // akar pangkat tiga lewat tabel: akar3(x) = f(akar x), f(s) = s^(2/3), interpolasi linier selang 1/512 (galat relatif < 0,02% untuk x >= 1 mm)
 const TB=new Float64Array(8194);for(let i=0;i<TB.length;i++)TB[i]=Math.pow(i/512,2/3);
@@ -13,6 +14,7 @@ const akar3s=s=>{const u=s*512,k=u|0;return k<8192?TB[k]+(TB[k+1]-TB[k])*(u-k):M
 const AG=Math.sqrt(G);
 // p: {nx,ny,dx,dy,z,n (Manning per sel),laut (1 = muka air tetap 0),sumber:[indeks sel],debit:t(detik)->m3/s,theta,alfa,h0,
 //  palung (opsional): {U, D, n, laut (1 = ujungnya di laut), naik (m, pasang tertinggi)} dari genangan-palung.js, tanggul (opsional): sisi sel bertanggul dari penampang-sungai.js; z sel sungai = tinggi tebing dan debit masuk ke simpul pertama,
+//  garis (opsional): garis masuk dan keluar dari garis-batas.js; tanpa garis masuk debit masuk seluruhnya ke simpul pertama,
 //  acuan (opsional): hitungan kedua tanpa banjir dengan pasang surut yang sama (genangan-muara.js); sel yang basah karena pasang baru tercatat tergenang bila airnya ≥ 0,1 m di atasnya,
 //  pesisir (opsional): [sel laut, sel darat di sebelahnya, …]; bila daratnya di bawah muka laut, air laut ikut dihitung masuk walau di sekitarnya masih kering}
 // Hasil: h kedalaman kini, hm kedalaman maks (m), vm kuadrat kecepatan maks, bm kuadrat (kedalaman x kecepatan) maks, tiba (detik, -1 = tidak tiba)
@@ -27,13 +29,16 @@ function Genangan(p){
  for(let i=0;i<N;i++){n2[i]=p.n[i]*p.n[i];if(LT[i]){if(z[i]>-3)z[i]=-3;h[i]=-z[i]}else if(p.h0)h[i]=p.h0[i]}
  const hm=new Float32Array(N),vm=new Float32Array(N),bm=new Float32Array(N),tib=new Float32Array(N).fill(-1),AC=p.acuan||null,H0=AC&&AC.h,PS=p.pesisir||null;
  const lo=buat(ny,Int32Array),hi=buat(ny,Int32Array),kel=W?new Float64Array(mem.buffer,(ptr+7)&~7,1):null,lb=new Int32Array(ny),hb=new Int32Array(ny);
- let kb=0;const S={t:0,langkah:0,sel:0,masuk:0,get keluar(){return kb+(SG?SG.keluar:0)},batasFr:0,sisi:0,h,z,qx,qy,fx,fy,hm,vm,bm,tiba:tib,lo,hi,dt:0};
- const PL=p.palung||null,src=PL?[]:p.sumber||[],AS=dx*dy;
- const SG=PL?Palung.Palung({U:PL.U,D:PL.D,n:PL.n,laut:PL.laut,naik:PL.naik,b:h,z,dx,dy,Q0:p.debit(0)}):null,ci=PL?PL.U.i:[],nc=ci.length-1;const TG=PL&&PL.tanggul||null,lewat=TG?new Float32Array(ci.length).fill(-1):null;if(PL)Palung.sisa(PL.U,nx,dx,dy,fx,fy);if(TG)for(let e=0;e<TG.f.length;e++)(TG.t[e]?fy:fx)[TG.f[e]]=0;S.palung=SG;S.sungai=PL&&PL.U;S.acuan=AC;S.lewat=lewat;
+ let kb=0,kg=0;const S={t:0,langkah:0,sel:0,masuk:0,get keluar(){return kb+kg+(SG?SG.keluar:0)},batasFr:0,sisi:0,h,z,qx,qy,fx,fy,hm,vm,bm,tiba:tib,lo,hi,dt:0};
+ const PL=p.palung||null,GB=PL&&PL.garis||{},GM=GB.masuk,GK=GB.keluar,src=PL?[]:p.sumber||[],AS=dx*dy;
+ const SG=PL?Palung.Palung({U:PL.U,D:PL.D,n:PL.n,laut:PL.laut,naik:PL.naik,batas:GK,b:h,z,dx,dy,Q0:p.debit(0)}):null,ci=PL?PL.U.i:[],nc=ci.length-1;const TG=PL&&PL.tanggul||null,lewat=TG?new Float32Array(ci.length).fill(-1):null;if(PL)Palung.sisa(PL.U,nx,dx,dy,fx,fy);if(TG)for(let e=0;e<TG.f.length;e++)(TG.t[e]?fy:fx)[TG.f[e]]=0;
+ // garis batas: aliran 2D lewat sisi selnya ditutup; LK = panjang tiap sisi garis keluar di luar palung sungainya
+ const LK=GK&&GK.L.map((L,e)=>L*(GK.t[e]?fy:fx)[GK.f[e]]),mati=TG&&(GM||GK)?new Uint8Array(TG.f.length):null;for(const g of[GM,GK])if(g)for(let e=0;e<g.f.length;e++){(g.t[e]?fy:fx)[g.f[e]]=0;if(mati)for(let k=0;k<TG.f.length;k++)if(TG.f[k]===g.f[e]&&TG.t[k]===g.t[e])mati[k]=1}
+ S.lepas=()=>kg+(SG?SG.keluar:0);S.palung=SG;S.sungai=PL&&PL.U;S.acuan=AC;S.lewat=lewat;
  // rentang kolom basah tiap baris (hanya di dalam rentang lama); sel laut tidak dihitung kecuali disentuh aliran
  const l0=new Int32Array(ny),h0=new Int32Array(ny);
  function rentang(awal){for(let r=0;r<ny;r++){let a=nx,b=-1;const o=r*nx,p0=l0[r]=awal?0:lo[r],p1=h0[r]=awal?nx-1:hi[r];for(let c=p0;c<=p1;c++)if(h[o+c]>0&&!LT[o+c]){if(a===nx)a=c;b=c}lo[r]=a;hi[r]=b}
-  const ikut=i=>{const r=(i/nx)|0,c=i%nx;if(c<lo[r])lo[r]=c;if(c>hi[r])hi[r]=c};for(const i of src)ikut(i);for(let a=0;a<nc;a++)if(h[ci[a]]>0)ikut(ci[a]);if(PS)for(let k=0;k<PS.length;k+=2)if(z[PS[k+1]]<0)ikut(PS[k])}
+  const ikut=i=>{const r=(i/nx)|0,c=i%nx;if(c<lo[r])lo[r]=c;if(c>hi[r])hi[r]=c};for(const i of src)ikut(i);for(let a=0;a<nc;a++)if(h[ci[a]]>0)ikut(ci[a]);if(PS)for(let k=0;k<PS.length;k+=2)if(z[PS[k+1]]<0)ikut(PS[k]);if(GM)for(const j of GM.j)ikut(j);if(GK&&GK.muka!==null)for(const i of GK.i)ikut(i)}
  function lebar(){for(let r=0;r<ny;r++){let a=lo[r],b=hi[r];if(b>=0){a--;b++}if(r>0&&hi[r-1]>=0){if(lo[r-1]<a)a=lo[r-1];if(hi[r-1]>b)b=hi[r-1]}if(r<ny-1&&hi[r+1]>=0){if(lo[r+1]<a)a=lo[r+1];if(hi[r+1]>b)b=hi[r+1]}
    lb[r]=a<0?0:a;hb[r]=b>nx-1?nx-1:b}lo.set(lb);hi.set(hb)}
  // debit lama di luar rentang basah dinolkan
@@ -48,9 +53,16 @@ function Genangan(p){
  const tiba=new Uint8Array(ci.length);S.tibaPalung=tiba;
  rentang(true);catat();
  // tanggul: tidak ada aliran 2D lewat sisi ini; air hanya lewat di atas puncaknya. Yang dipindah tiap langkah paling banyak seperempat beda muka airnya, supaya tidak berayun
- function tanggul(dt){for(let e=0;e<TG.i.length;e++){const i=TG.i[e],j=TG.j[e],p=z[i]+TG.x[e],a=z[i]+h[i],b=z[j]+h[j],A=TG.t[e]?qy:qx,f=TG.f[e];if(a<=p&&b<=p){A[f]=0;continue}
+ function tanggul(dt){for(let e=0;e<TG.i.length;e++){if(mati&&mati[e])continue;const i=TG.i[e],j=TG.j[e],p=z[i]+TG.x[e],a=z[i]+h[i],b=z[j]+h[j],A=TG.t[e]?qy:qx,f=TG.f[e];if(a<=p&&b<=p){A[f]=0;continue}
    const k=a>b,u=k?i:j,v=k?j:i,H=Math.abs(a-b),d=Math.min(Tepi.ambang(TG.L[e],(k?a:b)-p,(k?b:a)-p)*dt/AS,h[u],H/4);h[u]-=d;h[v]+=d;A[f]=(u===f?-d:d)*AS/dt/TG.L[e]}}
- function isi(dt){if(TG)tanggul(dt);if(SG){const V=p.debit(S.t+dt/2)*dt;S.masuk+=V;SG.V[0]+=V;SG.maju(dt)}else if(src.length){const V=p.debit(S.t+dt/2)*dt;S.masuk+=V;for(const i of src)h[i]+=V/src.length/AS}}
+ // garis masuk: selama sungainya meluap, debit dibagi ke sungai dan bantaran di garis itu menurut daya alirnya pada muka air sungai di garis
+ function masuk(V){const i0=ci[0],e=z[i0]+h[i0];if(!(h[i0]>0)){SG.V[0]+=V;return}const y=SG.kedalaman(0),w=PL.U.w[0],n0=typeof PL.n==='object'?PL.n[0]:PL.n||Palung.N0,K0=w*y*Math.pow(w*y/(w+2*Math.min(y,PL.D[0])),2/3)/n0;let s=K0;
+  for(let q=0;q<GM.j.length;q++)s+=KM[q]=GM.j[q]===i0?0:GM.L[q]*Garis.manning(e-z[GM.j[q]],p.n[GM.j[q]],1);SG.V[0]+=V*K0/s;for(let q=0;q<GM.j.length;q++)if(KM[q])h[GM.j[q]]+=V*KM[q]/s/AS}
+ const KM=GM?new Float64Array(GM.j.length):null;
+ // garis keluar di bantaran: aliran normal Manning, atau menurut beda muka air terhadap muka air isian (air juga bisa masuk). Paling banyak setengah isi sel atau seperempat beda muka air tiap langkah
+ function keluar(dt){for(let e=0;e<GK.i.length;e++){const i=GK.i[e],n=p.n[i];let d;if(GK.muka===null){if(!(h[i]>0))continue;d=Math.min(Garis.manning(h[i],n,GK.S)*LK[e]*dt/AS,h[i]/2)}
+   else{const b=z[i]+h[i]-GK.muka,hf=Math.max(z[i]+h[i],GK.muka)-z[i];if(hf<=HM||b>0&&!(h[i]>0))continue;d=Math.min(Garis.manning(hf,n,Math.abs(b)/dx)*LK[e]*dt/AS,Math.abs(b)/4);d=b>0?Math.min(d,h[i]):-d}h[i]-=d;kg+=d*AS}}
+ function isi(dt){if(TG)tanggul(dt);if(GK)keluar(dt);if(SG){const V=p.debit(S.t+dt/2)*dt;S.masuk+=V;if(GM)masuk(V);else SG.V[0]+=V;SG.maju(dt)}else if(src.length){const V=p.debit(S.t+dt/2)*dt;S.masuk+=V;for(const i of src)h[i]+=V/src.length/AS}}
  function maju(tAkhir){while(S.t<tAkhir-1e-9){
   if(S.langkah%4===0){rentang();lebar();bersih()}else lebar();
   if(S.langkah%8===0)catat();
@@ -83,7 +95,7 @@ function Genangan(p){
  // muka laut naik d meter: laut di mesin tetap 0, jadi daratlah yang diturunkan; kedalaman air di tiap sel tidak berubah
  S.geser=d=>{for(let i=0;i<N;i++)if(!LT[i])z[i]-=d;if(SG)SG.geser(d)};
  // mulai dari keadaan air hitungan lain di medan yang sama (elevasi, kedalaman, dan debit sisinya), dengan catatan volume dari nol
- S.salin=A=>{z.set(A.z);h.set(A.h);qx.set(A.qx);qy.set(A.qy);if(SG)SG.salin(A.palung);kb=0;if(kel)kel[0]=0;S.masuk=0;hm.fill(0);vm.fill(0);bm.fill(0);tib.fill(-1);tiba.fill(0);rentang(true);catat()};
+ S.salin=A=>{z.set(A.z);h.set(A.h);qx.set(A.qx);qy.set(A.qy);if(SG)SG.salin(A.palung);kb=kg=0;if(kel)kel[0]=0;S.masuk=0;hm.fill(0);vm.fill(0);bm.fill(0);tib.fill(-1);tiba.fill(0);rentang(true);catat()};
  return S}
 // interpolasi linier hidrograf {t (detik), q}
 function debitDari(t,q){let k=0;return x=>{if(x<=t[0])return q[0];if(x>=t[t.length-1])return q[q.length-1];if(t[k]>x)k=0;while(t[k+1]<x)k++;return q[k]+(q[k+1]-q[k])*(x-t[k])/(t[k+1]-t[k])}}

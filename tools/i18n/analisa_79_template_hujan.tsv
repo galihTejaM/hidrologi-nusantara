@@ -17,7 +17,7 @@ Periksa template stasiun	Check the station template	请检查雨量站模板	観
 # kolom berisi kurang dari # hari dan tidak dibaca:	# columns hold fewer than # days and were not read:	# 列数据少于 # 天，未读取：	# 列はデータが # 日未満のため読み込まれませんでした：
 Isi yang bukan angka dianggap tidak ada data (jumlah, tanggal pertama):	Non-numeric entries are treated as no data (count, first date):	非数字内容按无数据处理（数量、首个日期）：	数値でない入力は欠測として扱います（件数、最初の日付）：
 Angka negatif, #, atau # dianggap tidak ada data (jumlah hari):	Negative values, #, or # are treated as no data (number of days):	负数、# 或 # 按无数据处理（天数）：	負の値、#、# は欠測として扱います（日数）：
-# tanggal ganda; hanya baris pertama yang dipakai:	# duplicate dates; only the first row is used:	# 个重复日期；仅使用第一行：	重複した日付 # 件。最初の行だけを使用します：
+# tanggal ganda; hanya baris pertama yang digunakan:	# duplicate dates; only the first row is used:	# 个重复日期；仅使用第一行：	重複した日付 # 件。最初の行だけを使用します：
 # baris tanpa tanggal yang benar tidak dibaca:	# rows without a valid date were not read:	# 行日期无效，未读取：	日付が正しくない # 行は読み込まれませんでした：
 Nama kolom yang sama diberi nomor:	Columns with the same name were numbered:	同名列已加编号：	同じ名前の列に番号を付けました：
 Kolom bernama GPM di template stasiun diabaikan:	Columns named GPM in the station template are ignored:	雨量站模板中名为 GPM 的列已忽略：	観測所テンプレート内の GPM という名前の列は無視します：
@@ -38,7 +38,7 @@ Stasiun #	Station #	雨量站 #	観測所 #
 Nama stasiun	Station name	雨量站名称	観測所名
 Nama stasiun # dan # sama.	Stations # and # have the same name.	雨量站 # 与 # 名称相同。	観測所 # と # の名前が同じです。
 Batas DAS menyentuh # titik GPM; koordinatnya terisi di sheet Koordinat.	The catchment boundary touches # GPM points; their coordinates are filled in on the Koordinat sheet.	流域边界与 # 个 GPM 点相交；坐标已填入 Koordinat 工作表。	流域境界に # 個の GPM 点がかかっています。座標は Koordinat シートに入力済みです。
-Batas DAS belum diimpor, jadi koordinat diisi di sheet Koordinat pada Excel.	No catchment boundary imported yet, so enter the coordinates in the Koordinat sheet of the Excel file.	尚未导入流域边界，请在 Excel 的 Koordinat 工作表中填写坐标。	流域境界が未読み込みのため、座標は Excel の Koordinat シートに入力してください。
+Batas DAS belum diimpor, sehingga koordinat diisi di sheet Koordinat pada Excel.	No catchment boundary imported yet, so enter the coordinates in the Koordinat sheet of the Excel file.	尚未导入流域边界，请在 Excel 的 Koordinat 工作表中填写坐标。	流域境界が未読み込みのため、座標は Excel の Koordinat シートに入力してください。
 Gulir daftar untuk mengisi # nama.	Scroll the list to fill in # names.	滚动列表以填写 # 个名称。	リストをスクロールして # 件の名前を入力してください。
 Boleh kosong	Optional	可留空	空欄可
 Koordinat yang belum benar tidak dibaca:	Invalid coordinates were not read:	无效坐标未读取：	正しくない座標は読み込まれませんでした：
