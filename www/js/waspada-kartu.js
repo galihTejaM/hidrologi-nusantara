@@ -24,12 +24,15 @@ function butir(L){const o=[],v=SB.v,q=sekarang(L),rows=SB.rows;
    o.push(`${j==='beda'?`<b class="notr">${NM[k]}</b> <b>berbeda lebih dari 25% dari hasil ukur peta.</b>`:`<b>${JUDUL[j]}</b> <span>${ALASAN[j]}</span>`} ${nama(x,w=>`${ang(k,w.v)} → ${ang(k,w.u)}`)}.${akibat(qp(L,R2,v),q)} ${j==='beda'?HidroLokasi.isi('batas','','Periksa petanya di'):HidroLokasi.isi('cn','','Periksa di')}`);return}
   o.push(`${j==='nol'?`<b class="notr">${NM[k]}:</b> `:''}<b>${JUDUL[j]}</b> ${nama(x,w=>ang(k,w.v)+(w.b>0&&j!=='Ssatuan'?(j==='Lpendek'?' < ':' > ')+ang(k,w.b):''))}. <span>${ALASAN[j]}</span>${j==='CN'?' '+HidroLokasi.isi('cn','','Periksa di'):''}`)});
  return o}
+// dasar taksiran ditulis di Rincian kartu yang sudah ada (satu Rincian per kartu): butir Rumus dan Catatan
+function keterangan(x){const li=[...document.querySelectorAll('#dasbox details.rin li')];[li[0],li[2]].forEach((e,i)=>{if(!e)return;let s=e.querySelector('.wdk');if(!s){s=document.createElement('span');s.className='wdk';e.append(s)}if(s._h!==x[i]){s._h=x[i];s.innerHTML=x[i]}})}
 let lama=null,tm=0;
-function gambar(){tm=0;const L=typeof LAST!=='undefined'?LAST:null,p=document.getElementById('p6');if(!p||p.classList.contains('hid'))return;let h='';
+function gambar(){tm=0;const L=typeof LAST!=='undefined'?LAST:null,p=document.getElementById('p6');if(!p||p.classList.contains('hid'))return;let h='',ket=['',''];
  if(L&&L.sd&&SB.rows&&SB.rows.length){const o=butir(L),r=SB.m==='v'?rentang():null;
   h=o.length?`<div class="w utuh mt"><b>Perlu diperiksa untuk DAS ini (${o.length})</b><ul class="wdu">${o.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'<div class="ok mt">Parameter sub-DAS sesuai dengan kondisi DAS ini.</div>';
-  h+=rinci(r&&!r.kurang?`<b>Taksiran v:</b> <span>kecepatan rambat c = dQ/dA (Cunge, 1969) dari rumus Manning, lebar sungai ${g(r.B,0)} m = 7,2·√Q2 (Andreadis dkk., 2013), ${r.landai?'n 0,030–0,050 (Chow, 1959)':'n menurut Jarrett (1984) ±25%'}, dan debit ½·Q2 sampai Q2.</span>`:'','<b>Batas aplikasi, bukan patokan baku:</b> <span>beda 25% dari hasil ukur peta, beda CN 10%, dan L 6·√A.</span>','<b>Catatan:</b> <span>taksiran tidak menggantikan kalibrasi dengan debit terukur, dan isian Anda tidak diubah.</span>')}
- if(h===lama)return;lama=h;const b=lipBuka(kotak);kotak.innerHTML=h;b()}
+  ket=[r&&!r.kurang?` <b>Taksiran v:</b> <span>kecepatan rambat c = dQ/dA (Cunge, 1969) dari rumus Manning, lebar sungai ${g(r.B,0)} m = 7,2·√Q2 (Andreadis dkk., 2013), ${r.landai?'n 0,030–0,050 (Chow, 1959)':'n menurut Jarrett (1984) ±25%'}, dan debit ½·Q2 sampai Q2.</span>`:'',' <b>Batas aplikasi, bukan patokan baku:</b> <span>beda 25% dari hasil ukur peta, beda CN 10%, dan L 6·√A.</span> <span>Taksiran tidak menggantikan kalibrasi dengan debit terukur, dan isian Anda tidak diubah.</span>']}
+ keterangan(ket);
+ if(h===lama)return;lama=h;kotak.innerHTML=h}
 const nanti=()=>{if(!tm)tm=setTimeout(()=>{try{gambar()}catch(e){console.error(e)}},120)};
 const asli=window.calc;if(typeof asli==='function')window.calc=function(){const r=asli.apply(this,arguments);nanti();return r};
 document.addEventListener('change',e=>{if(e.target.id==='kvcal')nanti()});const nv=document.getElementById('nv');if(nv)nv.addEventListener('click',nanti);
