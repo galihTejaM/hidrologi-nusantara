@@ -33,7 +33,7 @@ function gambar(){if(!box||!box.isConnected)return;const{T,baris,salah}=mentah()
  if(O&&baris.some(v=>v[0]>O.km))P.push(['nt',`<span>Penampang yang lebih jauh dari ${m(O.km,0)} km tidak dipakai. Pilih jarak sungai yang lebih panjang.</span>`]);
  isiHtml(box.querySelector('.gnps'),P.map(([k,t])=>`<div class="${k} mt">${t}</div>`).join(''));
  const gb=box.querySelector('.gnpg'),g=r&&!salah.some(s=>s.i===aktif)&&ada(r[0])?potongan(r,baris,hitungan(r[0])):null;
- if(g){const W=Math.max(280,Math.round(gb.clientWidth||320));isiHtml(gb,HidroGambarBangunan.svg(g,{W,awal:'gnp',judul:tr(g.judul),nama:x=>x,huruf:W>560?12:11,tinggi:W>560?320:undefined,kelas:'gnpsvg'}).s+`<div class="sm"><span>Dilihat menghadap hilir.</span>${g.vx>1?` <span>Skala tegak ${m(g.vx,1)} kali skala mendatar.</span>`:''}</div>`)}
+ if(g){const W=Math.max(280,Math.round(gb.clientWidth||320));isiHtml(gb,HidroGambarBangunan.svg(g,{W,awal:'gnarsir',judul:tr(g.judul),nama:x=>x,huruf:W>560?12:11,tinggi:W>560?320:undefined,kelas:'gnpsvg'}).s+`<div class="sm"><span>Dilihat menghadap hilir.</span>${g.vx>1?` <span>Skala tegak ${m(g.vx,1)} kali skala mendatar.</span>`:''}</div>`)}
  else isiHtml(gb,r&&r.slice(1).some(ada)?'<div class="sm">Isi lebar dan kedalaman untuk melihat gambarnya.</div>':'');
  isiHtml(box.querySelector('.gnpt'),baris.length>1?`<div class="sc"><table><tr>${PENDEK.map(t=>`<th>${t}</th>`).join('')}</tr>${baris.map(r=>`<tr>${r.map((v,q)=>`<td>${ada(v)?m(v,DES[q]):'-'}</td>`).join('')}</tr>`).join('')}</table></div>`:'')}
 // ---------- template Excel ----------
