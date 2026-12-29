@@ -2,6 +2,7 @@
 // CSV GPM harian 17 titik 2000–2024 + KML 17 sub-DAS + 16 isian diubah di berbagai tab, lalu muat ulang.
 // Mencetak waktu buka dan memeriksa angka hasil (R, LAST, Qp semua kala ulang) dan semua isian sama sebelum/sesudah buka.
 // ACUAN=berkas.json membandingkan dengan hasil versi lain (mis. kode lama lewat git stash), termasuk daftar id kartu.
+// BANYAK=1 mengubah hampir semua isian angka; PETA=800 meniru petak peta dari internet dengan jeda ±800 ms.
 // PROF=1 mencetak profil CPU. Siapkan: npx http-server www -p 8790 -s   lalu: node tools/ukur/ukur_buka_pekerjaan.js [lambat=4] [keluaran.json]
 const D=(require('../uji/folder').TMP+'/ukur-buka');require('fs').mkdirSync(D,{recursive:true});
 (()=>{const fs=require('fs');if(fs.existsSync(D+'/gpm17.csv'))return;
@@ -20,12 +21,14 @@ const {chromium}=require('playwright');const fs=require('fs');const sleep=ms=>ne
 const RATE=+(process.argv[2]||4),OUT=process.argv[3]||D+'/hasil.json';const WWW=process.env.WWW||require('path').join(__dirname,'..','..','www');const PORT=process.env.PORT||8790;
 (async()=>{const br=await chromium.launch(),c=await br.newContext({viewport:{width:412,height:860},isMobile:true,hasTouch:true});
  await c.route('**/js/firebase-config.js',r=>r.fulfill({contentType:'application/javascript',body:'window.HIDRO_FIREBASE=null;'}));
+ // PETA=ms: petak peta luar dijawab gambar kosong sesudah jeda acak, seperti saat ada internet
+ if(process.env.PETA){const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==','base64');await c.route(u=>u.hostname!=='127.0.0.1',async r=>{await sleep(+process.env.PETA*(.3+Math.random()));r.fulfill({status:200,contentType:'image/png',headers:{'access-control-allow-origin':'*'},body:png}).catch(()=>{})})}
  await c.route('**/js/project.js',r=>{let s=fs.readFileSync(WWW+'/js/project.js','utf8');const M=(t)=>`(window.__m=window.__m||[]).push([${t},performance.now()]);`;
   s=s.replace("async function restore(p){","async function restore(p){"+M("'mulai'"));
   s=s.replace(/(finally\{restoring=false;)/,"$1"+M("'selesai'"));
   s=s.replace("el.dispatchEvent(new Event('change',{bubbles:true}));await idle(600)}","el.dispatchEvent(new Event('change',{bubbles:true}));await idle(600);"+M("'berkas '+id")+"}");
   s=s.replace("tabs.forEach(b=>b.click());goal();await idle(200);\n  const want","tabs.forEach(b=>b.click());goal();await idle(200);"+M("'klik semua tab'")+"\n  const want");
-  s=s.replace("   if(!n)break}","   "+M("'putaran '+pass+' isian='+n")+"if(!n)break}");
+  s=s.replace(/(gambar\(\);await idle\(200\);)(const jejak|if\(!n\)break)/,"$1"+M("'putaran '+pass+' isian='+n")+"$2");
   r.fulfill({contentType:'application/javascript',body:s})});
  await c.addInitScript(()=>{localStorage.setItem('hidro-bahasa','id');localStorage.setItem('hidro-kenal','1');localStorage.setItem('hidro-kenal-baru','9999');
   window.__lt=[];new PerformanceObserver(l=>l.getEntries().forEach(e=>window.__lt.push([e.startTime,e.duration]))).observe({type:'longtask',buffered:true})});
@@ -36,13 +39,18 @@ const RATE=+(process.argv[2]||4),OUT=process.argv[3]||D+'/hasil.json';const WWW=
  await tenang();await sleep(1500);
  await pg.setInputFiles('#fl',D+'/gpm17.csv');await sleep(5000);await pg.setInputFiles('#kml',D+'/das17.kml');await sleep(5000);
  // ubah ±12 isian di berbagai tab
- const ub=await pg.evaluate(async()=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));const log=[];
+ const ub=await pg.evaluate(async banyak=>{const sl=ms=>new Promise(r=>setTimeout(r,ms));const log=[];
   const tabs=[...document.querySelectorAll('#nv button')];
   const ganti=(id,fn)=>{const e=document.getElementById(id);if(!e)return log.push(id+':-');const v0=e.value;fn(e);if(e.value===v0)return log.push(id+':=');e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));log.push(id+':'+v0+'→'+e.value)};
   const opsi=k=>e=>{const o=[...e.options].map(x=>x.value);e.value=o[Math.min(k,o.length-1)]};
   for(const [t,id,fn] of [[2,'iA',e=>e.value='250'],[2,'iL',e=>e.value='25'],[2,'iS',e=>e.value='0.012'],[2,'iLc',e=>e.value='11'],[1,'bcmeth',opsi(1)],[1,'bcmode',opsi(1)],[3,'iCN',e=>e.value='78'],[3,'iK',e=>e.value='0.85'],[2,'pgm',opsi(1)],[3,'mrM',opsi(1)],[3,'pmpm',opsi(1)],[3,'arfm',opsi(1)],[4,'iQbM',opsi(1)],[4,'sbm',opsi(1)],[0,'yr0',opsi(2)]]){
    tabs[t]&&tabs[t].click();await sl(300);ganti(id,fn);await sl(1500)}
-  tabs[0].click();await sl(1500);await HidroProyek.save();return log});
+  // BANYAK=1: hampir semua isian angka ikut diubah, seperti pekerjaan yang sudah lama diisi
+  if(banyak)for(const b of tabs){b.click();await sl(600);const K=new Set([...document.querySelectorAll('main input[id],main select[id]')].filter(e=>e.closest('section:not(.hid)')&&!/^(checkbox|radio|file|hidden)$/.test(e.type)).map(e=>e.id));
+   for(const id of K){const e=document.getElementById(id);if(!e||e.disabled||/^(iA|iL|iS|iLc|iCN|yr\d|demmax)$/.test(id))continue;
+    if(e.tagName==='SELECT'){if(e.options.length>1&&!/^(ph|iHy|iM$|iT)/.test(id))ganti(id,opsi(1));await sl(150);continue}
+    const x=parseFloat(String(e.value).replace(',','.'));if(!(x>0))continue;const st=+e.step||0;ganti(id,q=>q.value=st?+(x+st).toFixed(6):+(x*1.03).toPrecision(4));await sl(150)}}
+  tabs[0].click();await sl(1500);await HidroProyek.save();return log},!!process.env.BANYAK);
  console.log('isian diubah:',ub.join(' | '));
  const sidik=()=>pg.evaluate(()=>{try{window.HidroLancar&&HidroLancar.flush()}catch(_){}const r=x=>Array.isArray(x)?x.map(v=>+(+v).toFixed(6)):x;
   const L=typeof LAST!=='undefined'&&LAST?{mS:LAST.mS,mN:LAST.mN,mI:LAST.mI,mK:LAST.mK,P24:LAST.P24,A:LAST.A,CN:LAST.CN,Tk:LAST.Tk}:null;
