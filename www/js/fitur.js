@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-29e',items:[
+ baru:[{id:'2026-12-29f',items:[
+   {i:'globe',t:'Alamat website baru',p:'Website kini di hidrologinusantara.my.id. Alamat lama tetap bisa dibuka. Pekerjaan yang hanya tersimpan di browser tetap di alamat lama, jadi simpan ke cloud dulu.'}]},
+  {id:'2026-12-29e',items:[
    {i:'wave',t:'Penampang sungai dan tanggul',p:'Isi lebar, kedalaman, dan tinggi tanggul sungai di kartu 10.4 atau unggah template Excel; gambarnya langsung jadi, dan tanggul menahan air sampai dilimpasi.'}]},
   {id:'2026-12-29d',items:[
    {i:'lock',t:'Kode redeem masa pakai',p:'Punya kode dari admin? Aktifkan sendiri di Setelan, Kode redeem.'}]},
@@ -243,7 +245,7 @@ window.HidroFitur={
  {id:'2026-12-16',items:[
   {i:'ai',t:'Tombol Asisten AI melayang',p:'Ketuk tombol AI bundar untuk bertanya dari layar mana pun; geser untuk memindahkan.'}]},
  {id:'2026-12-15',items:[
-  {i:'globe',t:'Versi website untuk laptop',p:'Buka aplikasi-hidrologi.web.app di Chrome. Pekerjaan sama dengan di HP.'},
+  {i:'globe',t:'Versi website untuk laptop',p:'Buka hidrologinusantara.my.id di Chrome. Pekerjaan sama dengan di HP.'},
   {i:'wave',t:'Sub-DAS lebih teliti',p:'L, Lc, dan kemiringan diukur per sub-DAS dari DEM atau sungai.'},
   {i:'map',t:'Peta dasar Globe 3D',p:'Pilih Sentinel-2, citra atau topografi Esri, OpenStreetMap, atau OpenTopoMap.'},
   {i:'lock',t:'Kunci otomatis bisa diatur',p:'Di Setelan: 10 detik sampai 15 menit, atau mati.'},

@@ -3,8 +3,9 @@
 // Ganti dengan null untuk menjalankan aplikasi tanpa login (proyek hanya tersimpan di perangkat).
 // Akun penyusun aplikasi untuk tombol "Chat penyusun" di Tentang aplikasi (ID akun dari layar Profil).
 window.HIDRO_PENYUSUN = { uid: "ZIp9P7VxHJXraPC9Xl5mgk6aBaw2", nama: "Galih Teja Mukti" };
-// Alamat website aplikasi (tombol "Buka versi website" di halaman masuk APK). Ganti di sini bila alamat berubah.
-window.HIDRO_WEB_URL = "https://aplikasi-hidrologi.web.app";
+// Alamat resmi website (tombol "Buka versi website" di APK), domain kustom di Firebase Hosting. Ganti di sini bila alamat berubah.
+// Pemeriksa pembaruan (updater.js) dan ubin CN (cn-otomatis.js) sengaja tetap memakai aplikasi-hidrologi.web.app.
+window.HIDRO_WEB_URL = "https://hidrologinusantara.my.id";
 window.HIDRO_FIREBASE = {
   apiKey: "AIzaSyCTmPuY6oKREJn2vRUM7xrLy3co7Yvb83c",
   authDomain: "aplikasi-hidrologi.firebaseapp.com",
