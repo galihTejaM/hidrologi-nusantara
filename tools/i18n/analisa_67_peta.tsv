@@ -98,3 +98,4 @@ Isohyet: garis tiap # mm, nilai #–# mm (interpolasi IDW pangkat # dari # titik
 Peta belum dapat dibuat. Lengkapi tab # (DAS & hujan wilayah): unggah batas DAS (KML/KMZ) dan isi koordinat sel GPM.	The map cannot be made yet. Complete tab # (Catchment & areal rainfall): upload the catchment boundary (KML/KMZ) and fill in the GPM cell coordinates.	尚无法生成地图。请完成第 # 页（流域与面雨量）：上传流域边界（KML/KMZ）并填写 GPM 网格坐标。	まだ地図を作成できません。タブ #（流域と流域平均雨量）で流域境界（KML/KMZ）をアップロードし、GPM セルの座標を入力してください。
 Dibuat	Created	制作日期	作成日
 Luas DAS # km²	Catchment area # km²	流域面积 # km²	流域面積 # km²
+Kembali ke tampilan awal	Back to the initial view	恢复初始视图	初期表示に戻す
