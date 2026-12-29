@@ -7,9 +7,9 @@ const kartu=document.getElementById('dasbox'),dg=document.getElementById('dasutu
 const kotak=document.createElement('div');kotak.id='alurbox';document.getElementById('sbhasil').before(kotak);
 const isi=(id,label,un,v,st,ket)=>`<div class="fld"><label for="${id}">${label}${un?` <span class="un">(${un})</span>`:''}</label><input id="${id}" type="number" step="${st}" min="${id==='sbv'?0.1:0}" value="${v}">${ket?`<small>${ket}</small>`:''}</div>`;
 // v tetap perkiraan sampai hidrografnya dicocokkan dengan debit terukur di 7.1; mengubah angkanya saja tidak menghapus peringatan
-const KET={'':['sdwt','v belum dikalibrasi dengan debit terukur [data perlu dilengkapi].','Lengkapi di'],lama:['sdwt','Nilai v saat kalibrasi belum tercatat.','Kalibrasi ulang di'],
+const KET={'':['sdwt','v belum dikalibrasi dengan debit terukur',''],lama:['sdwt','Nilai v saat kalibrasi belum tercatat.','Kalibrasi ulang di'],
  berubah:['sdwt','v berubah sesudah kalibrasi.','Kalibrasi ulang di'],kurang:['sdwt','Kalibrasi dengan v ini belum memenuhi batas kecocokan.','Periksa di'],cocok:['sdok','v ini digunakan dalam kalibrasi dengan debit terukur.','Lihat di']};
-function ketV(){const [k,t,a]=KET[KV.alur];return `<span class="${k}">${t}</span> ${HidroLokasi.isi('kalib','kv1',a)}`}
+function ketV(){const [k,t,a]=KET[KV.alur];return `<span class="${k}">${t}</span> ${a?HidroLokasi.isi('kalib','kv1',a):`<span class="${k}">${HidroLokasi.data('kalib','kv1')}</span>`}`}
 function html(){if(typeof LAST==='undefined'||!LAST||!SB.rows||!SB.rows.length)return '';
  const S0=SB.S0>0?SB.S0:LAST.S;
  return `<div class="g mt">

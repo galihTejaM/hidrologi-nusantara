@@ -56,7 +56,7 @@ const dekat=(n,a,b,tol)=>cek(`${n}: ${(+a).toPrecision(5)} vs acuan ${b}`,Math.a
  await ke5(pg);const kunci=()=>pg.evaluate(()=>JSON.stringify([LAST.mS,LAST.mN,LAST.mI,LAST.mK,LAST.lump&&LAST.lump.mS,qAll(LAST)])),K0=await kunci();
  const qk=await pg.evaluate(()=>[LAST.mS,LAST.lump.mS]);cek(`Qp Way Apu 518,9 dan 636,7 m³/s (${qk.map(v=>v.toFixed(2))})`,Math.abs(qk[0]-518.9)<.05&&Math.abs(qk[1]-636.7)<.05,qk);
  const L=await pg.evaluate(()=>{const b=document.getElementById('krbox');return{h:b.querySelector('h2').textContent,t:document.getElementById('krbres').textContent,n:b.classList.contains('norc'),p:b.previousElementSibling.className,p2:!!b.closest('#p9')}});
- cek('kartu 8.4 di tab 8, kosong ditandai, tidak masuk laporan',/^8\.4/.test(L.h)&&/\[data perlu dilengkapi\]/.test(L.t)&&L.n&&L.p2,L);
+ cek('kartu 8.4 di tab 8, kosong ditandai, tidak masuk laporan',/^8\.4/.test(L.h)&&/\[data perlu dilengkapi 8\.1 Geometri bangunan\]/.test(L.t)&&L.n&&L.p2,L);
  const lapor=()=>pg.evaluate(async()=>{const I=await rcIR();return{h:I.filter(b=>b.t==='h2c'&&/Keruntuhan/.test(b.x)).length,tb:I.filter(b=>b.t==='tbl'&&/Perbandingan rumus|Debit dan muka air di hilir|Data masukan .*Keruntuhan/.test(b.cap)).map(b=>({c:b.cap,n:b.rows.length,r:JSON.stringify(b.rows)})),im:I.filter(b=>b.t==='img'&&/keruntuhan/i.test(b.cap)).length}});
  cek('laporan tanpa data bendungan tidak memuat bab ini',(await lapor()).h===0);
  await isiSemua(pg);
@@ -97,6 +97,6 @@ const dekat=(n,a,b,tol)=>cek(`${n}: ${(+a).toPrecision(5)} vs acuan ${b}`,Math.a
   await (await q.$('#krbox')).screenshot({path:`${TMP}/uji-keruntuhan-${lb}-${w}.png`});await q.context().close()}
  console.log('9. Pekerjaan kosong');
  {const q=await buat('id',360,'light');await q.goto('http://127.0.0.1:8790/index.html');await siap(q);await Promise.all([q.waitForNavigation({waitUntil:'commit'}),q.evaluate(()=>{HidroProyek.create({name:'Uji kosong',meta:{awal:'kosong'}})})]);await sleep(1500);await q.waitForFunction(()=>window.HidroKosong&&HidroKosong.aktif()&&document.getElementById('krbox')&&!document.documentElement.classList.contains('restoring'),null,{timeout:60000});await sleep(1500);
-  const r=await q.evaluate(()=>({v:document.getElementById('krbhw').value+document.getElementById('krbv').value,t:/\[data perlu dilengkapi\]/.test(document.getElementById('krbres').textContent),n:document.getElementById('krbox').classList.contains('norc'),k:HidroKosong.aktif()}));
+  const r=await q.evaluate(()=>({v:document.getElementById('krbhw').value+document.getElementById('krbv').value,t:/\[data perlu dilengkapi 8\.1 Geometri bangunan\]/.test(document.getElementById('krbres').textContent),n:document.getElementById('krbox').classList.contains('norc'),k:HidroKosong.aktif()}));
   cek('pekerjaan kosong: kartu tanpa isian, ditandai, tidak masuk laporan, tanpa galat',r.k&&!r.v&&r.t&&r.n&&!q.err.length,{r,e:q.err});await q.context().close()}
  console.log(`\n${ok} lulus, ${gagal} gagal`);await br.close();process.exit(gagal?1:0)})().catch(e=>{console.error(e);process.exit(1)});

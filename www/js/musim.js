@@ -82,7 +82,7 @@ function musimDari(M,p){const ix={};M.forEach(r=>ix[r.y*12+r.mo]=r);const ys=[..
  for(const y of ys){const k0=y*12+p.s,rs=[];for(let j=0;j<p.L;j++){const r=ix[k0+j];if(!r)break;rs.push(r)}if(rs.length===p.L)out.push({y,P:rs.reduce((s,r)=>s+r.P,0),Q:rs.map(r=>r.Q)})}
  return out}
 function hitung(){if(typeof daQ!=='function')return{er:'Modul debit andalan belum siap.'};const sel=pilihan();if(!sel.length)return null;
- let M;try{M=daQ()}catch(e){return{er:'Debit bulanan belum dapat dihitung: '+e.message}}if(daKurang().length)return{er:'Luas atau lintang DAS belum diisi. [data perlu dilengkapi]',lok:daKurang().map(k=>k==='A'?['das','iA','Isi luas DAS di']:['evap','','Isi lintang DAS di'])};if(!M||!M.length)return{er:'Data hujan harian DAS belum ada atau belum cukup untuk neraca air bulanan.'};
+ let M;try{M=daQ()}catch(e){return{er:'Debit bulanan belum dapat dihitung: '+e.message}}if(daKurang().length)return{er:'Luas atau lintang DAS belum diisi. [data perlu dilengkapi]',lok:daKurang().map(k=>k==='A'?['das','iA']:['evap'])};if(!M||!M.length)return{er:'Data hujan harian DAS belum ada atau belum cukup untuk neraca air bulanan.'};
  const p=periode(sel),W=sel.reduce((s,x)=>s+Math.max(0,+x.o.w||0),0),w=x=>W>0?Math.max(0,+x.o.w||0)/W:1/sel.length;
  let lo=0,hi=0;sel.forEach(x=>{const S=SIFAT[sifatOf(x.z)]||SIFAT.N;lo+=w(x)*S.lo;hi+=w(x)*S.hi});if(!isFinite(hi))hi=Infinity;
  const ms=musimDari(M,p);if(ms.length<3)return{er:`Data GPM hanya mencakup ${ms.length} musim lengkap (${BLN[p.s]}, ${p.L} bulan). Perlu minimal 3 tahun.`,p};
@@ -106,7 +106,7 @@ function zRow(x){const z=x.z,one=satuMusim(z);return `<tr><td style="text-align:
  <td><button class="btn" type="button" data-mshapus="${esc(z.k)}" aria-label="Hapus ${esc(z.k)}">✕</button></td></tr>`}
 function daftar(list,ada){return list.length?`<div style="display:flex;flex-direction:column;gap:6px">${list.map(z=>`<button class="btn" type="button" data-mstambah="${esc(z.k)}" style="text-align:left;display:flex;gap:8px;align-items:center;flex-wrap:wrap"${ada.has(z.k)?' disabled':''}><b class="notr">${ada.has(z.k)?'✓':'+'} ${esc(z.k)}</b>${chip(sifatOf(z))}<span class="sm notr" style="flex:1 1 180px">${esc(z.daerah)}</span></button>`).join('')}</div>`:''}
 function cariList(){if(!Z||CARI.trim().length<2)return[];const q=CARI.trim().toLowerCase();return Z.d.filter(z=>z.k.toLowerCase().includes(q)||z.daerah.toLowerCase().includes(q)).slice(0,10)}
-function hasilHtml(R){if(!R)return '<div class="sm mt">Tambahkan ZOM yang menutupi DAS untuk melihat perkiraan debit.</div>';if(R.er)return `<div class="er mt"><span>${esc(R.er)}</span> ${(R.lok||[]).map(x=>HidroLokasi.isi(...x)).join(' ')}</div>`;
+function hasilHtml(R){if(!R)return '<div class="sm mt">Tambahkan ZOM yang menutupi DAS untuk melihat perkiraan debit.</div>';if(R.er)return `<div class="er mt"><span>${esc(R.lok?R.er.replace(' [data perlu dilengkapi]',''):R.er)}</span> ${(R.lok||[]).map(x=>HidroLokasi.data(...x)).join(' ')}</div>`;
  const p=R.p,lab=R.bln.map((mo,j)=>bul(mo,p.y+Math.floor((p.s+j)/12))),mod=typeof DA!=='undefined'&&DA.mod==='nreca'?'NRECA':'F.J. Mock',avg=a=>a.reduce((s,v)=>s+v,0)/a.length;
  const ys=R.ms.map(m=>`<span title="${m.kat}" style="display:inline-block;margin:2px 6px 2px 0;${m.ok?'font-weight:700;text-decoration:underline':'opacity:.65'}">${m.y}/${String(m.y+1).slice(2)} ${fx(m.r*100,0)}%</span>`).join('');
  const ch=typeof chart==='function'?chart({t:'Perkiraan debit bulanan musim '+(Z?Z.judul.replace(/^.*Musim Hujan\s*/,''):''),xl:'Bulan',yl:'Debit (m³/s)',x:lab,u:' m³/s',td:2,s:[

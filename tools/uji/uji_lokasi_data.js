@@ -16,7 +16,7 @@ const HP={viewport:{width:360,height:780},deviceScaleFactor:2,isMobile:true,hasT
  const status=(async()=>{const pg=await buka();
   const a=await pg.evaluate(async()=>{const o={qp:LAST.mS,awal:ket(),kecil:kecil()};await ubah('#sbv','1.8');o.v18=ket();await ubah('#sbv','1.5');o.qp1=LAST.mS;return o});
   cek('Qp contoh tetap 518,9 m³/s',Math.abs(a.qp-518.94)<.05&&Math.abs(a.qp1-a.qp)<1e-9,[a.qp,a.qp1]);
-  cek('belum dikalibrasi: peringatan menyebut 7.1 Kalibrasi',/v belum dikalibrasi dengan debit terukur \[data perlu dilengkapi\]\. Lengkapi di 7\.1 Kalibrasi/.test(a.awal),a.awal);
+  cek('belum dikalibrasi: peringatan menyebut 7.1 Kalibrasi',/v belum dikalibrasi dengan debit terukur \[data perlu dilengkapi 7\.1 Kalibrasi\]/.test(a.awal),a.awal);
   cek('mengubah angka v saja tidak menghapus peringatan',/v belum dikalibrasi/.test(a.v18),a.v18);
   // kejadian buatan (bukan data lapangan): debit dari model sendiri dengan CN dan waktu lain, supaya kalibrasi pasti cocok
   const b=await pg.evaluate(async()=>{const P=[0,5,12,25,18,8,3,...Array(20).fill(0)],isi=async f=>{const q=kvSim({P,n:P.length},LAST.CN+3,1.2,10).q;await ubah('#kv1',P.map((p,i)=>[i+1,p,f(q[i],i).toFixed(3)].join('\t')).join('\n'))},o={};
@@ -34,7 +34,7 @@ const HP={viewport:{width:360,height:780},deviceScaleFactor:2,isMobile:true,hasT
   cek('sub-DAS sangat kecil: menyebut 3.1, dan hilang bila centang Ikut dihapus',/W1010.*W1100.*Periksa batasnya di 3\.1/.test(a.kecil)&&d.n===2&&!/W1010/.test(d.satu)&&/W1100/.test(d.satu)&&d.nol===''&&d.tanda===0&&/W1010/.test(d.lagi),[a.kecil,d])})();
 
  const tujuan=(async()=>{const pg=await buka('id',HP);
-  const r=await pg.evaluate(async()=>{const o=[];for(const k of ['impor','batas','cn','das','dist','rencana','kalib','bangunan','evap']){await ke(6);const w=document.createElement('div');w.innerHTML=HidroLokasi.isi(k,k==='kalib'?'kv1':'');document.querySelector('main').append(w);const b=w.querySelector('button'),no=b.querySelector('.sdnj').textContent;b.click();w.remove();
+  const r=await pg.evaluate(async()=>{const o=[];for(const k of ['impor','batas','cn','das','dist','rencana','kalib','bangunan','evap']){await ke(6);const w=document.createElement('div');w.innerHTML=HidroLokasi.data(k,k==='kalib'?'kv1':'');document.querySelector('main').append(w);const b=w.querySelector('button'),no=b.querySelector('.sdnj').textContent;b.click();w.remove();
     let e=null;for(let q=0;q<30&&!e;q++){await jeda(150);e=document.querySelector('.dcsorot')}await jeda(700);const c=e&&e.closest('.cc'),s=c&&c.querySelector('.stn').textContent,t=e&&e.getBoundingClientRect();o.push([k,no,s,!!c&&!c.classList.contains('min')&&t.bottom>0&&t.top<innerHeight]);if(e)e.classList.remove('dcsorot')}return o});
   cek('tombol lokasi membuka kartu dengan nomor yang sama dan terlihat (HP)',r.every(x=>x[1]===x[2]&&x[3]),r)})();
 
@@ -48,10 +48,10 @@ const HP={viewport:{width:360,height:780},deviceScaleFactor:2,isMobile:true,hasT
   await pg.screenshot({path:`${TMP}/lokasi_${nm}.png`});cek(`${nm}: kontras ≥ 4,5, tombol ≥ 40 px, tidak melebar`,r.n>=2&&r.k.every(x=>x>=4.5)&&r.t.every(x=>x>=39.9)&&r.lebar&&r.dlm,r);await pg.context().close()};
  const tampil=(async()=>{await Promise.all([layar('hp_terang',HP,'light'),layar('laptop_terang',{},'light')]);await Promise.all([layar('hp_timbul_gelap',HP,'dark',1),layar('laptop_gelap',{},'dark')])})();
 
- const bahasa=(async()=>{for(const b of ['en','zh','ja']){const pg=await buka(b);const r=await pg.evaluate(async()=>{await ke(6);return[...document.querySelectorAll('#alurbox small,#sbbox .w')].map(e=>e.textContent).join(' ')});cek(b+': peringatan diterjemahkan',!/Lengkapi|belum|Biasanya|Kalibrasi|Periksa|Batas DAS/.test(r)&&/7\.1/.test(r)&&/3\.1/.test(r),r);await pg.context().close()}})();
+ const bahasa=(async()=>{for(const b of ['en','zh','ja']){const pg=await buka(b);const r=await pg.evaluate(async()=>{await ke(6);return[...document.querySelectorAll('#alurbox small,#sbbox .w')].map(e=>e.textContent).join(' ')});cek(b+': peringatan diterjemahkan',!/dilengkapi|Lengkapi|belum|Biasanya|Kalibrasi|Periksa|Batas DAS/.test(r)&&/7\.1/.test(r)&&/3\.1/.test(r),r);await pg.context().close()}})();
 
  const kosong=(async()=>{const pg=await buka();await Promise.all([pg.waitForNavigation({waitUntil:'commit'}),pg.evaluate(()=>{HidroProyek.create({name:'Uji kosong',meta:{awal:'kosong'}})})]);
   await pg.waitForFunction(()=>window.HidroProyek&&HidroProyek.current()&&window.HidroLokasi&&!document.documentElement.classList.contains('booting')&&!document.documentElement.classList.contains('restoring'),null,{timeout:60000});await pg.waitForTimeout(2500);
-  const r=await pg.evaluate(async()=>{await ke(10);return document.getElementById('p10').textContent.replace(/\s+/g,' ')});cek('pekerjaan kosong: tab 9 menunjuk 1.1, 3.3, dan 9.1',/1\.1 Impor data/.test(r)&&/Isi luas DAS di 3\.3 Parameter DAS/.test(r)&&/Isi lintang DAS di 9\.1/.test(r),r.slice(0,700))})();
+  const r=await pg.evaluate(async()=>{await ke(10);return document.getElementById('p10').textContent.replace(/\s+/g,' ')});cek('pekerjaan kosong: tab 9 menunjuk 1.1, 3.3, dan 9.1',/perlu dilengkapi 1\.1 Impor data\]/.test(r)&&/Luas DAS belum diisi \[data perlu dilengkapi 3\.3 Parameter DAS\]/.test(r)&&/Lintang DAS belum diisi \[data perlu dilengkapi 9\.1 Evapotranspirasi\]/.test(r),r.slice(0,700))})();
  for(const x of [status,tujuan,tampil,bahasa,kosong])try{await x}catch(e){cek('uji berjalan sampai selesai',false,e.message)}
  cek('tanpa galat halaman',!err.length,err);await br.close();console.log(`Lulus ${ok}, gagal ${gagal}`);process.exit(gagal?1:0)})();

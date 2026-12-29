@@ -1,5 +1,5 @@
 // ===== Lokasi kartu: satu daftar tujuan untuk Daftar cek (tab 11) dan peringatan [data perlu dilengkapi] =====
-// HidroLokasi.isi('kalib','kv1') = "Lengkapi di [7.1 Kalibrasi]"; tombolnya membuka tab, kartu, dan lipatan tujuan lalu menandai bagiannya.
+// HidroLokasi.data('kalib','kv1') = "[data perlu dilengkapi 7.1 Kalibrasi]"; isi(…,'Periksa di') = kalimat lain dengan tombol yang sama. Tombolnya membuka tab, kartu, dan lipatan tujuan lalu menandai bagiannya.
 (function(){'use strict';
 const $=id=>document.getElementById(id);
 // kartu tujuan: [data-i tab, awal judul kartu, nomor cadangan]
@@ -11,6 +11,8 @@ const no=k=>{try{return noJ(...K[k])}catch(_){return K[k][2]}},kartu=k=>[...docu
 // nomor memakai kelas sdnj agar ikut diperbarui bila urutan kartu berubah (subtab-das.js)
 const tombol=(k,id)=>`<button type="button" class="lokd" data-dck="${k}" data-dci="${id||''}"><span class="notr sdnj" data-j="${K[k][0]}|${K[k][1]}">${no(k)}</span> <span>${K[k][1]}</span></button>`;
 const isi=(k,id,awal)=>`<span class="lokb"><span>${awal||'Lengkapi di'}</span> ${tombol(k,id)}</span>`;
+// bentuk baku (pengguna, 30 Des 2026): "[data perlu dilengkapi 7.1 Kalibrasi]" dengan nama kartu yang dapat diketuk
+const data=(k,id)=>`<b class="lokb"><span>[data perlu dilengkapi</span> ${tombol(k,id)}<span>]</span></b>`;
 // buka tab, kartu, dan lipatan tujuan, lalu tandai bagiannya beberapa detik
 function menuju(k,id){const t=document.querySelector(`#nv button[data-i="${K[k][0]}"]`);if(!t)return;t.click();let n=0;const cari=()=>{const c=kartu(k);let el=id&&$(id)||c;if(!el||!c){if(++n<12)setTimeout(cari,250);return}
   if(c.classList.contains('min')&&!c.classList.contains('tunggu'))c.querySelector(':scope>h2').click();for(let d=el.closest('details');d;d=d.parentElement.closest('details'))d.open=true;if(el.tagName==='DETAILS')el.open=true;
@@ -18,5 +20,5 @@ function menuju(k,id){const t=document.querySelector(`#nv button[data-i="${K[k][
    // kartu bisa digambar ulang sesudah tab terbuka (lipatan tertutup lagi, isi di atasnya bertambah): periksa sekali lagi
    setTimeout(()=>{let ubah=false;for(let d=el.tagName==='DETAILS'?el:el.closest('details');d;d=d.parentElement.closest('details'))if(!d.open)ubah=d.open=true;const r=el.getBoundingClientRect();if(ubah||r.top<0||r.top>innerHeight*.75)gulir()},300);setTimeout(()=>el.classList.remove('dcsorot'),4000)})};setTimeout(cari,350)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dck]');if(b)menuju(b.dataset.dck,b.dataset.dci)});
-window.HidroLokasi={K,no,kartu,tombol,isi,menuju};
+window.HidroLokasi={K,no,kartu,tombol,isi,data,menuju};
 })();

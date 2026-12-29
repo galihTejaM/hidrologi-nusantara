@@ -173,7 +173,7 @@ function sbCnPmf(cn){const e=$('#iPa');return e&&e.value==='2'?cn:cn3(cn)}
 function sbAlur(r,Qp,Qb,S0){const mc=SB.m==='mc'&&r.Lr>0?mcKX(r.Lr,(Qb+Qp)/2,SB.B,SB.z,S0,SB.n):null;if(mc)return{mc,K:mc.K,X:mc.X,ns:mc.ns,Kt:mc.K*mc.ns};const K=r.Lr>0?r.Lr/(3.6*SB.v):0;return{mc:null,K,X:r.X,ns:1,Kt:K}}
 // semua sub-DAS berjarak alur 0 = jaringan sungai belum ada: hidrograf dijumlahkan tanpa penelusuran, Qp cenderung terlalu tinggi
 function sbTanpaAlur(rows){const on=(rows||[]).filter(r=>r.on&&r.A>0);return on.length>=2&&on.every(r=>!(r.Lr>0))}
-function sbAlurHtml(rows){return sbTanpaAlur(rows)?`<div class="w sdlr mt"><b>Jarak alur semua sub-DAS masih 0.</b> <span>Banjir dijumlahkan tanpa penelusuran sungai, Qp dapat jauh terlalu tinggi.</span> <span>[data perlu dilengkapi] Lengkapi jaringan sungai di</span> <span class="notr">${noJ(6,'Batas DAS dan sungai','3.1')}</span>.</div>`:''}
+function sbAlurHtml(rows){return sbTanpaAlur(rows)?`<div class="w sdlr mt"><b>Jarak alur semua sub-DAS masih 0.</b> <span>Banjir dijumlahkan tanpa penelusuran sungai, Qp dapat jauh terlalu tinggi.</span> <span>Lengkapi jaringan sungai</span> ${HidroLokasi.data('batas')}</div>`:''}
 function sbCard(){const L=LAST;if(!L||!L.uhS)return '';sbRows();
  if(!SB.rows.length){SB.grafik='';return `<div id="sbbox"><div class="nt">Batas sub-DAS belum ada. Impor KML/KMZ sub-DAS di 1.1.</div></div>`}
  const g=(v,d=1)=>isFinite(v)?f(v,d):'-',k=SB.hss,it='ITB-'+L.itV,P=L.P24,base=uhPar({Td:L.Td,hy:L.hy,Qb:0}),N=400;let tot=new Array(N).fill(0);

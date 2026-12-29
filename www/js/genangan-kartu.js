@@ -53,7 +53,7 @@ function dataWaduk(mati){rvSetup();const G=GM().baca?GM().baca():{},U=G.jenis?GM
 // debit masuk {t (detik), q (m³/s)}: hidrograf segitiga bobol + debit sungai awal, atau dijumlahkan dengan banjir (bukaan dimulai saat puncak banjir)
 let DB={};// neraca waduk cukup dihitung sekali untuk isian yang sama
 function debit(){const m=cara(),p=HidroRuntuh.isian(),B=RUNTUH(m)?HidroRuntuh.bobol(p):null,H=m==='runtuh'?null:banjir();
- if(RUNTUH(m)&&!B)return{kurang:p.tidak?'<span>Di kartu Geometri bangunan dipilih tidak runtuh. Pilih salah satu banjir tanpa runtuh, atau ubah cara runtuhnya.</span>':`<span>Isi elevasi dasar, elevasi puncak, dan volume tampungan.</span> <b>${KOSONG}</b> ${HidroLokasi.isi('bangunan')}`};if(m!=='runtuh'&&!H)return{kurang:`<span>Hidrograf banjir rencana di tab 5 belum dapat dihitung.</span> <b>${KOSONG}</b> ${HidroLokasi.isi('das')}`};if(H&&H.kurang)return H;
+ if(RUNTUH(m)&&!B)return{kurang:p.tidak?'<span>Di kartu Geometri bangunan dipilih tidak runtuh. Pilih salah satu banjir tanpa runtuh, atau ubah cara runtuhnya.</span>':`<span>Isi elevasi dasar, elevasi puncak, dan volume tampungan.</span> ${HidroLokasi.data('bangunan')}`};if(m!=='runtuh'&&!H)return{kurang:`<span>Hidrograf banjir rencana di tab 5 belum dapat dihitung.</span> ${HidroLokasi.data('das')}`};if(H&&H.kurang)return H;
  if(m==='spillway'||m==='limpas'||RUNTUH(m)&&$('gnrun').value==='waduk')return lewatWaduk(m,p,B,H);const o=masukkan(m,p,B,H);if(B)o.rb=rekahanDesain(p,B);return o}
 function masukkan(m,p,B,H){
  const Q0=B&&m==='runtuh'?p.Q0:0;if(!H)return{t:[0,B.tp*3600,B.tb*3600],q:[Q0,Q0+B.Qp,Q0],B,mulai:0};
@@ -98,7 +98,7 @@ const tombol=v=>{const a=box.querySelector('[data-gn=hitung]'),b=box.querySelect
 function henti(){batal++;if(kerja){kerja.terminate();kerja=null}tombol(false);kabar('')}
 // ---------- hitung ----------
 // letak yang belum benar: pesan yang harus ditampilkan, atau null
-function salahLetak(o){if(!o.p)return[`<span>${cara()==='banjir'?'Titik awal banjir belum dipilih. Pilih di peta atau isi lintang dan bujurnya.':'Letak bendungan belum diketahui. Impor batas DAS di tab 1 atau isi lintang dan bujurnya.'}</span> <b>${KOSONG}</b>${cara()==='banjir'?'':' '+HidroLokasi.isi('impor')}`];
+function salahLetak(o){if(!o.p)return[`<span>${cara()==='banjir'?'Titik awal banjir belum dipilih. Pilih di peta atau isi lintang dan bujurnya.':'Letak bendungan belum diketahui. Impor batas DAS di tab 1 atau isi lintang dan bujurnya.'}</span> ${cara()==='banjir'?`<b>${KOSONG}</b>`:HidroLokasi.data('impor')}`];
  if(!(o.p[1]>=-12&&o.p[1]<=8&&o.p[0]>=94&&o.p[0]<=142))return[cara()==='banjir'?'Titik awal banjir di luar wilayah Indonesia. Periksa lintang dan bujur.':'Letak bendungan di luar wilayah Indonesia. Periksa lintang dan bujur.','er'];return null}
 // elevasi dan tutupan lahan daerah hitungan; null bila dihentikan
 async function siapkan(o,sah,maju){maju('Mencari arah aliran ke hilir…',0);const bb=await HidroGenanganSumber.daerah(o.p[0],o.p[1],o.km,o.gb?[...(o.gb.masuk||[]),...(o.gb.keluar||[])]:[]);if(!sah())return null;
