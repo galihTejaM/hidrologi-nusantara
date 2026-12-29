@@ -55,7 +55,7 @@ function phCard(){const L=LAST;if(!L||!L.uhS)return `<div class="card" id="phbox
  ${dec}
  ${lip('phA','Kecocokan dengan data tercatat',`${tA}
  <div class="mt" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" id="phrun">Nilai semua HSS dengan data kalibrasi</button></div>`,!!A)}
- ${lip('phB','Kewajaran bila belum ada data',` <div class="g"><div class="fld"><label for="phv">Kecepatan aliran banjir teramati <span class="un">(m/s)</span></label><input id="phv" type="number" step="0.1" min="0" value="${esc(PH.vobs)}" placeholder="opsional"><small>Dari pengukuran atau pelampung saat banjir</small></div>
+ ${lip('phB','Kewajaran bila belum ada data',` <div class="g rata"><div class="fld"><label for="phv">Kecepatan aliran banjir teramati <span class="un">(m/s)</span></label><input id="phv" type="number" step="0.1" min="0" value="${esc(PH.vobs)}" placeholder="opsional"><small>Dari pengukuran atau pelampung saat banjir</small></div>
  <div class="fld"><label for="phq">Debit spesifik regional <span class="un">(m³/s/km²)</span></label><input id="phq" type="number" step="0.01" min="0" value="${esc(PH.qreg)}" placeholder="opsional"><small>q100 DAS tetangga yang berdata</small></div>
  <div class="fld"><label for="phf">Debit banjir lapangan <span class="un">(m³/s)</span></label><input id="phf" type="number" step="any" min="0" value="${esc(PH.qf)}" placeholder="opsional"><small>Hitung balik bekas muka air (Manning)</small></div>
  <div class="fld"><label for="pht">Kala ulang kejadian itu <span class="un">(tahun)</span></label><input id="pht" type="number" step="1" min="2" value="${esc(PH.Tf)}" placeholder="perkiraan"><small>Perkiraan dari catatan banjir</small></div></div>

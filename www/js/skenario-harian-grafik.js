@@ -25,7 +25,7 @@ const kalaTabel=(A,j,Tk)=>`<div class="sc" data-tc="1"><table><tr><th>Kala ulang
 const kalaRingkas=(A,Tk)=>`<div class="sc mt" data-tc="1"><table class="hdqt"><tr><th>Kala ulang (tahun)</th>${[1,2,3].map(n=>`<th>Debit puncak ${JAM(n)} jam (m³/s)</th>`).join('')}</tr>${A.map(a=>`<tr${a.T===Tk?' class="hdq"':''}><td>${Tt(a.T)}</td>${a.r.map(x=>`<td>${g(x.qp)}</td>`).join('')}</tr>`).join('')}</table></div>`;
 
 // ---------- hujan jam-jaman dan hidrograf 1, 2, 3 hari ----------
-function simulasi(H,L){const W=CW(),ML=48,MR=10,n=Math.max(72,panjang(H.r.map(x=>x.q),L.Qb||0)),pw=W-ML-MR,xx=t=>ML+t/n*pw,pm=Math.max(...H.r.flatMap(x=>x.jamP)),st=nice(Math.max(...H.r.map(x=>x.qp))/3),qm=st*Math.ceil(Math.max(...H.r.map(x=>x.qp))*1.04/st),HP=46,HQ=108,JD=20,T0=JD+HP+HQ+26;let s='';
+function simulasi(H,L){const W=CW(),ML=48,MR=10,n=Math.max(72,panjang(H.r.map(x=>x.q),L.Qb||0)),pw=W-ML-MR,xx=t=>ML+t/n*pw,pm=Math.max(...H.r.flatMap(x=>x.jamP)),st=nice(Math.max(...H.r.map(x=>x.qp))/3),qm=st*Math.ceil(Math.max(...H.r.map(x=>x.qp))*1.04/st),[HP,HQ]=W>=640?[36,68]:[46,108],JD=20,T0=JD+HP+HQ+26;let s='';
  H.r.forEach((x,i)=>{const y0=i*T0+JD,yb=y0+HP+HQ+4,yy=v=>yb-v/qm*HQ,bw=Math.max(1.5,pw/n-1);
   s+=tx(ML,y0-7,`${x.n} hari`,{s:12,b:700,c:'tx'})+tx(W-MR,y0-7,`${g(x.P)} mm · Qp ${g(x.qp)} m³/s`,{a:'end'});
   for(let v=0;v<=qm+1e-9;v+=st)s+=gr(ML,yy(v),W-MR,yy(v),{c:v?'bd':'mu'})+tx(ML-6,yy(v)+4,g(v,0),{a:'end'});

@@ -10,7 +10,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  async function orang(nama,email,skala){const ctx=await br.newContext({viewport:{width:390,height:844},deviceScaleFactor:skala||1,isMobile:true,hasTouch:true});
   await ctx.route('**/js/firebase-config.js',r=>r.fulfill({contentType:'application/javascript',body:CFG}));
   await ctx.addInitScript(()=>{localStorage.setItem('hidro-bahasa','id');localStorage.setItem('hidro-kenal','1');localStorage.setItem('hidro-kenal-baru','9999')});
-  const pg=await ctx.newPage();pg.on('pageerror',e=>console.log('  [ERR '+nama+']',e.message));pg.on('dialog',d=>d.accept());
+  const pg=await ctx.newPage();pg.on('pageerror',e=>console.log('  [ERR '+nama+']',e.message));
   await pg.goto(U);await pg.waitForSelector('#gform',{timeout:20000});await pg.click('[data-g="up"]');
   await pg.fill('#gnm',nama);await pg.fill('#gem',email);await pg.fill('#gwa','081234567890');await pg.fill('#gpw','rahasia123');await pg.fill('#gpw2','rahasia123');await pg.click('#gsub');
   await pg.waitForSelector('[data-g="vcek"]',{timeout:20000});{let c=null;for(let i=0;i<20&&!c;i++){const r=await (await fetch('http://127.0.0.1:9099/emulator/v1/projects/demo-hidro/oobCodes')).json();c=(r.oobCodes||[]).filter(x=>x.email===email&&x.requestType==='VERIFY_EMAIL').pop();if(!c)await sleep(300)}await fetch(c.oobLink.replace('localhost','127.0.0.1'))}await pg.click('[data-g="vcek"]');await require('./beri_izin').beriIzin(email);
@@ -173,7 +173,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  const milik=await B.evaluate(()=>[...document.querySelectorAll('.pbc')].findIndex(c=>c.textContent.includes('milik Anda')));
  await B.locator('.pbc .pbt').nth(milik).click();await sleep(800);await B.screenshot({path:(require('./folder').TMP+'/pt/bersama_18_detail_milik.png')});
  cek('pembuat melihat tombol Hapus publikasi',!!await B.$('[data-pv="hapus"]'));
- await B.click('[data-pv="hapus"]');await sleep(2000);cek('publikasi terhapus',(await B.$$('.pbc')).length===1,(await B.$$('.pbc')).length);
+ await B.click('[data-pv="hapus"]');await B.click('#apdlg [data-apd="ok"]');await sleep(2000);cek('publikasi terhapus',(await B.$$('.pbc')).length===1,(await B.$$('.pbc')).length);
  const sisa=await C2.evaluate(async()=>{const {collection,getDocs}=await import('./lib/firebase/firebase-firestore.js');return (await getDocs(collection(HidroCloud.db(),'publik'))).size});
  cek('Citra kini hanya melihat 1 publikasi',sisa===1,sisa);
  const bacaTim=await C2.evaluate(async id=>{try{const {doc,getDoc}=await import('./lib/firebase/firebase-firestore.js');await getDoc(doc(HidroCloud.db(),'tim',id,'data','isi'));return 'terbaca'}catch(e){return e.code}},pid);
