@@ -1,6 +1,6 @@
 // ===== Pusat impor data (1.1) dengan indikator status =====
 const IMP={gpm:null,st:null,kml:''};
-const HICO={ok:'<svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="10" fill="#16a34a"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+const HICO={jauh:'<svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="10" fill="#b45309"/><path d="M12 6.8v6.4M12 16.8v.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>',ok:'<svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="10" fill="#16a34a"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  bad:'<svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="10" fill="#dc2626"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>',
  none:'<svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="3 2.4"/><path d="M8 12h8" stroke="#9ca3af" stroke-width="2" stroke-linecap="round"/></svg>',
  def:'<svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#9ca3af" stroke-width="1.6"/><circle cx="12" cy="12" r="3" fill="#9ca3af"/></svg>',
@@ -17,17 +17,17 @@ function impStat(k){if(k==='hr')return hrStat();if(k==='gb')return HidroTemplate
  if(k==='gpm'){if(IMP.gpm&&IMP.gpm.bad)return{s:'bad',t:IMP.gpm.t};return{s:!GPMALL.length?'none':/\(bawaan\)/.test(SRC)?'def':'ok',t:(/\(bawaan\)/.test(SRC)?'Data contoh (bawaan)':esc(SRC))+' · '+GPMALL.length+' titik GPM, '+YR[0]+'–'+YR[1]}}
  if(k==='st'){if(IMP.st&&IMP.st.busy)return{s:'busy',t:'Membaca berkas…'};if(IMP.st&&IMP.st.bad)return{s:'bad',t:IMP.st.t};return GSALL.length?{s:IMP.st&&IMP.st.f?'ok':'def',t:(IMP.st&&IMP.st.f?esc(IMP.st.f):'Data contoh (bawaan)')+' · '+GSALL.length+' stasiun'}:{s:'none',t:'Belum ada'}}
  if(k in HidroBatas.ID)return HidroBatas.status(k);
- if(k==='dem'){const m=PG.demMsg||'';if(/^Memproses/.test(m))return{s:'busy',t:m};if(/^Gagal/.test(m))return{s:'bad',t:m};return PG.dem?{s:'ok',t:esc(PG.dem.name)+' · '+PG.dem.nx+' × '+PG.dem.ny+' sel'}:{s:'none',t:'Belum ada'}}
+ if(k==='dem'){const m=PG.demMsg||'';if(/^Memproses/.test(m))return{s:'busy',t:m};if(/^Gagal/.test(m))return{s:'bad',t:m};return PG.dem?{s:'ok',t:esc(PG.dem.name)+' · '+PG.dem.nx+' × '+PG.dem.ny+' sel'}:HidroDemPerangkat.kurang('dem')?{s:'jauh',t:HidroDemPerangkat.ket('dem')}:{s:'none',t:'Belum ada'}}
  const m=PG[k+'Msg']||'',L=PG[k];if(/^Membaca/.test(m))return{s:'busy',t:m};if(/^Gagal/.test(m))return{s:'bad',t:m};return L?{s:'ok',t:esc(L.file)+' · '+L.lyrs[L.li].feats.length.toLocaleString(LOC)+' poligon'}:{s:'none',t:'Belum ada'}}
-const HUBLBL={def:'Menggunakan data bawaan (belum ada berkas diunggah)',ok:'Berhasil dibaca',bad:'Gagal dibaca',none:'Belum diimpor',busy:'Sedang dibaca'};
+const HUBLBL={def:'Menggunakan data bawaan (belum ada berkas diunggah)',ok:'Berhasil dibaca',bad:'Gagal dibaca',none:'Belum diimpor',jauh:'Berkas ada di perangkat lain',busy:'Sedang dibaca'};
 // berkas wajib tampil lebih dulu; berkas tambahan dilipat dan buka/tutupnya diingat selama sesi (terbuka sendiri bila ada yang gagal dibaca)
 const HUBW=['gpm','kml','kmldas','kmlriv'];let HUBO=null;
 const hubBaris=r=>{const S=impStat(r.k);const i=S.s==='ok'?S.t.indexOf(' · '):-1,st=i>0?`<span class="hubfn" title="${S.t.slice(0,i)}">${S.t.slice(0,i)}</span><span class="hubd">${S.t.slice(i+3)}</span>`:S.t;return `<div class="hubr ${S.s}" data-hub="${r.k}"><div class="hubi" title="${HUBLBL[S.s]}" role="img" aria-label="${HUBLBL[S.s]}">${HICO[S.s]}</div><div class="hubm"><div class="hubh"><b>${r.t}</b><span class="hubn">${r.n}</span></div><div class="sm hubf">${r.f} · digunakan di ${r.u}</div><div class="hubs">${st}</div></div><div class="hubc">${r.inp}${typeof r.x==='function'?r.x():(r.x||'')}</div></div>`};
-function hubRender(){const el=document.getElementById('hub');if(!el)return;try{const W=HUB.filter(r=>HUBW.includes(r.k)),O=HUB.filter(r=>!HUBW.includes(r.k)),st=O.map(r=>impStat(r.k).s),ada=st.filter(s=>s==='ok'||s==='def').length,gagal=st.includes('bad');
+function hubRender(){const el=document.getElementById('hub');if(!el)return;try{const W=HUB.filter(r=>HUBW.includes(r.k)),O=HUB.filter(r=>!HUBW.includes(r.k)),st=O.map(r=>impStat(r.k).s),ada=st.filter(s=>s==='ok'||s==='def').length,gagal=st.includes('bad')||st.includes('jauh');
   el.innerHTML=`<div class="hub">${W.map(hubBaris).join('')}</div>${HidroTemplate.pesan()}${HidroBatas.pesan()}<details class="nrc hubo"${gagal||HUBO?' open':''}><summary><span>Data tambahan (opsional)</span> <span class="hubo-n">${ada} dari ${O.length} terisi</span></summary><div><div class="hub">${O.map(hubBaris).join('')}</div></div></details>`}catch(_){return}
  if(window.subInfo)subInfo();
  const fl=document.getElementById('fl');if(fl&&typeof HUBFL==='function')fl.onchange=HUBFL;const rs=document.getElementById('rst');if(rs&&typeof HUBRST==='function')rs.onclick=HUBRST}
-function hubTag(k,short){let S;try{S=impStat(k)}catch(_){S={s:'none',t:''}}const t=short&&(S.s==='ok'||S.s==='def')&&S.t.includes(' · ')?S.t.split(' · ').pop():S.t;return `<div class="hubt ${S.s}"><span class="hubi">${HICO[S.s]}</span><span class="hubx"><small>${t}</small></span><small class="hubg"><span>Diimpor di</span> <span class="notr">1.1</span></small></div>`}
+function hubTag(k,short){let S;try{S=impStat(k)}catch(_){S={s:'none',t:''}}const t=S.s==='jauh'?'<span>DEM ada di perangkat lain.</span>':short&&(S.s==='ok'||S.s==='def')&&S.t.includes(' · ')?S.t.split(' · ').pop():S.t;return `<div class="hubt ${S.s}"><span class="hubi">${HICO[S.s]}</span><span class="hubx"><small>${t}</small></span><small class="hubg"><span>Diimpor di</span> <span class="notr">1.1</span></small></div>`}
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('hubo'))HUBO=d.open},true);
 document.addEventListener('change',e=>{const el=e.target;if(!el.closest||!el.closest('#hub')||el.type!=='file'||!el.files.length)return;
  const row=el.closest('.hubr');if(row){row.className='hubr busy';const i=row.querySelector('.hubi');if(i)i.innerHTML=HICO.busy;const s=row.querySelector('.hubs');if(s)s.textContent='Sedang membaca '+[...el.files].map(f=>f.name).join(', ')+'…'}
@@ -54,7 +54,7 @@ const nrmK=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
 const parea=r=>{let a=0;for(let i=0;i<r.length;i++){const p=r[i],q=r[(i+1)%r.length];a+=p[0]*q[1]-q[0]*p[1]}return Math.abs(a)/2};
 
 PG.iv=PG.iv||'design';
-const ICO={plus:'<path d="M8 3v10M3 8h10"/>',minus:'<path d="M3 8h10"/>',full:'<path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/>',zoom:'<circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14M5 7h4M7 5v4"/>'};
+const ICO={plus:'<path d="M8 3v10M3 8h10"/>',minus:'<path d="M3 8h10"/>',full:'<path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/>',awal:'<path d="M3 8a5 5 0 1 0 1.6-3.7L3 5.8M3 2.6v3.2h3.2"/>',zoom:'<circle cx="7"cy="7" r="4.5"/><path d="M10.5 10.5 14 14M5 7h4M7 5v4"/>'};
 const ico=(k,t)=>`<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">${ICO[k]}</svg>`;
 // Batas luar DAS = tepi sub-DAS yang tidak dipakai bersama (tepi bersama saling meniadakan); dipakai lapisan "Batas DAS"
 const SBW='#be123c';let DLC=null;

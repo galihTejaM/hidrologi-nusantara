@@ -23,7 +23,11 @@ const pAll=()=>tx('p','readonly',s=>req(s.getAll()));
 const pPut=p=>tx('p','readwrite',s=>{s.put(p)});
 const fGet=k=>tx('f','readonly',s=>req(s.get(k)));
 const fPut=o=>tx('f','readwrite',s=>{s.put(o)});
-async function pDel(id){const p=await pGet(id);await tx('p','readwrite',s=>{s.delete(id)});if(p&&p.files)await tx('f','readwrite',s=>{Object.keys(p.files).forEach(i=>s.delete(id+'|'+i))});if(window.HidroSimpananPeta)await HidroSimpananPeta.hapusHasil(id)}
+const DEMK=['dem','gndem','hldem'];
+// dem = true: berkas DEM pekerjaan ini tetap disimpan, karena DEM tidak punya salinan di cloud
+async function pDel(id,dem){const p=await pGet(id);await tx('p','readwrite',s=>{s.delete(id)});if(p&&p.files)await tx('f','readwrite',s=>{Object.keys(p.files).forEach(i=>{if(!(dem&&DEMK.includes(i)))s.delete(id+'|'+i)})});if(window.HidroSimpananPeta)await HidroSimpananPeta.hapusHasil(id)}
+// DEM yang ditinggal pDel(id, true) milik pekerjaan yang kemudian dihapus permanen; ids = Set
+async function buangDem(ids){if(!ids.size)return;const ada=await tx('f','readonly',s=>req(s.getAllKeys())),L=ada.filter(k=>{const [id,i]=String(k).split('|');return ids.has(id)&&DEMK.includes(i)});if(L.length)await tx('f','readwrite',s=>{L.forEach(k=>s.delete(k))})}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const now=()=>new Date().toISOString();
 
@@ -243,7 +247,7 @@ async function hapusDlg(id){const p=await pGet(id);if(!p)return;const sh=documen
  d.showModal();setTimeout(()=>inp.focus(),80)}
 function pesan(){const m=sessionStorage.getItem('hidro-pesan');if(!m)return;sessionStorage.removeItem('hidro-pesan');let t=document.getElementById('hptoast');if(!t){t=document.createElement('div');t.id='hptoast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),4500)}
 setTimeout(pesan,600);
-window.HidroProyek={segera,terapkan,memulihkan:()=>restoring,kabar,status,hapusDlg,importP,save,snapshot,list:pAll,get:pGet,put:pPut,del:pDel,fileGet:fGet,filePut:fPut,current:()=>cur,open:go,refreshList:()=>{const d=document.getElementById('pjdlg');if(d&&d.open)listDlg();document.dispatchEvent(new Event('hidro-proyek-daftar'))},newP,create,updateMeta,saveAs,exportP,listDlg,bar:()=>bar(),ready:null};
+window.HidroProyek={segera,terapkan,memulihkan:()=>restoring,kabar,status,hapusDlg,importP,save,snapshot,list:pAll,get:pGet,put:pPut,del:pDel,buangDem,fileGet:fGet,filePut:fPut,current:()=>cur,open:go,refreshList:()=>{const d=document.getElementById('pjdlg');if(d&&d.open)listDlg();document.dispatchEvent(new Event('hidro-proyek-daftar'))},newP,create,updateMeta,saveAs,exportP,listDlg,bar:()=>bar(),ready:null};
 (async()=>{try{db=await openDb();const id=localStorage.getItem(CURK);cur=id?await pGet(id):null;if(id&&!cur)localStorage.removeItem(CURK);if(!cur&&!sessionStorage.getItem('hidro-contoh'))document.documentElement.classList.add('home');bar();document.dispatchEvent(new Event('hidro-proyek-daftar'));if(cur){document.documentElement.classList.add('restoring');
   // Kunci simpan sejak pekerjaan terbaca: layar masih berisi nilai bawaan, jadi menu yang diketuk sebelum pemulihan
   // selesai tidak boleh memicu simpan yang menimpa isian tersimpan (uji_ketuk_saat_memuat.js).

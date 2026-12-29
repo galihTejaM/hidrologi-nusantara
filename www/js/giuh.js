@@ -125,7 +125,7 @@ function render(paksa){const p=$('p6');if(!p||!p.innerHTML.trim())return;const e
  const gagal=c.demGagal!==undefined?` <span class="w">DEM tidak digunakan: luas tangkapannya ${fx(c.demGagal*100,0)}% dari luas batas DAS. Periksa outlet atau sistem koordinat DEM.</span>`:'';
  el.innerHTML=head+`<div class="sm mt"><span>Data yang digunakan:</span> <span>${N.nE} ruas sungai</span>${PG.dem?' · DEM':''}${nSub?` · <span>${nSub} Sub-DAS</span>`:''} · <span>outlet ${N.out.v[1].toFixed(4)}, ${N.out.v[0].toFixed(4)}</span></div>
  <div class="sc mt"><table><tr><th>Orde</th><th>Sungai</th><th>Panjang (km)</th><th>Luas (km²)</th></tr>
- ${H.per.map(p=>`<tr><td>${p.w}</td><td>${p.n}</td><td>${fx(p.L,2)}</td><td>${fx(p.A,1)}</td></tr>`).join('')}</table></div>${gagal}
+ ${H.per.map(p=>`<tr><td>${p.w}</td><td>${p.n}</td><td>${fx(p.L,2)}</td><td>${fx(p.A,1)}</td></tr>`).join('')}</table></div>${gagal}${H.cara==='dem'?'':HidroDemPerangkat.catatan('Saran Ct dan Cp di kartu ini dihitung tanpa DEM, sehingga dapat berbeda.')}
  <div class="sm mt">Rasio Horton <b>RB ${fx(H.RB,2)}</b> · <b>RL ${fx(H.RL,2)}</b> · <b>RA ${fx(H.RA,2)}</b> · LΩ ${fx(H.LO,1)} km. ${ok(H.RB,3,5)&&ok(H.RL,1.5,3.5)&&ok(H.RA,3,6)?'<span>Dalam kisaran alami.</span>':'<b style="color:var(--warn,#b45309)">Di luar kisaran alami (RB 3–5, RL 1,5–3,5, RA 3–6); jaringan sungai mungkin kurang rinci.</b>'}</div>
  <div class="g mt"><div class="fld"><label for="gV">Kecepatan aliran saat banjir v <span class="un">(m/s)</span></label><input id="gV" type="number" step="0.1" min="0.3" max="6" value="${vu>0?vu:''}" placeholder="mis. 2"><small>Opsional. Sungai alami umumnya 1–3 m/s saat banjir</small></div></div>
  <div class="sc mt"><table><tr><th>v (m/s)</th><th>tp (jam)</th><th>Ct</th><th>Cp</th><th></th></tr>

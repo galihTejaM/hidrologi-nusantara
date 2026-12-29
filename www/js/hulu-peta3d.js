@@ -263,6 +263,7 @@ function buat(el,saatUbah,aria){if(!bisa())return P0.buat(el,saatUbah,aria);
    // titik di balik tombol tidak digambar; namanya di kanan, atau di kiri bila kanannya tertutup tombol, tepi layar, atau nama lain
    if(tabrak(p[0]-5,p[1]-5,p[0]+5,p[1]+5))return;let a=null,ki=false;if(t){for(ki of p[0]>W-l-20?[true,false]:[false,true]){const x=ki?p[0]-l-10:p[0]+10;if(x<2||x+l>W-2||tabrak(x-2,p[1]-10,x+l+2,p[1]+10)||isi.some(q=>x<q[0]+q[2]+6&&q[0]<x+l+6&&Math.abs(p[1]-q[1])<19))continue;a=x;break}if(a===null)return;isi.push([a,p[1],l])}
    P0.noktah(g2,p[0],p[1],w,5);if(t)P0.tulis(g2,t,ki?p[0]-10:a,p[1]+5,ki,14)},kr=i=>[i%R.nx+.5,(i/R.nx|0)+.5];
+  P0.garisBatas(g2,R,(x,y)=>M.layar(x,y));for(const q of R.gb||[])if(q.n!==R.tanda)nama(T(q.n),...q.g[1],q.w);
   if(!dekatBend())nama(T(R.tanda||'Bendungan'),...kr(R.awal),'#ffd21f');for(const p of R.titik)nama(p.km+' km',...kr(p.i),'#fff');if(pilih)nama('',...pilih,'#ff4fa3');
   // nama sebaran di laut, selama tempatnya sudah tercapai
   if(k==='d'&&P0.adaSebaran(R,j)){const p=M.layar(...kr(R.namaLaut));if(p[2]>0&&p[0]>0&&p[0]<W&&p[1]>0&&p[1]<H){g2.font='600 13px system-ui,sans-serif';const muat=(t,l,x,y)=>{if(x<2||y<20||y>H-8||halang.some(q=>x<q[2]&&x+l>q[0]&&y-14<q[3]&&y+6>q[1])||isi.some(q=>x<q[0]+q[2]+6&&q[0]<x+l+6&&Math.abs(y-q[1])<19))return false;isi.push([x,y,l]);P0.tulis(g2,t,x,y+4,false,13);return true};

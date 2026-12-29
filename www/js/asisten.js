@@ -124,14 +124,14 @@ function gelembung(){return RIWAYAT.map(r=>r.role==='user'||r.galat?`<div class=
 const CEPAT=['Apa langkah berikutnya?','Jelaskan peringatan di langkah ini','Metode mana yang cocok untuk DAS saya?'];
 function layarChat(){const P=window.HidroProyek,cur=P&&P.current&&P.current();
  sheet(`<div class="ais" data-ais="chat">${kepala(PEMANDU?T('Pemandu langkah {n}',{n:esc(PEMANDU.langkah)}):cur?T('Membaca Pekerjaan: {n}',{n:esc(cur.name)}):subJudul())}
-  <div id="aisl" class="ais-cl" aria-live="polite">${RIWAYAT.length?gelembung():`<p class="ais-p">${T('Tanya jawab seputar analisa hidrologi, langsung di dalam aplikasi.')}</p>${daftarBisa()}`}</div>
+  <div id="aisl" class="ais-cl${RIWAYAT.length?'':' ais-awal'}" aria-live="polite">${RIWAYAT.length?gelembung():`<p class="ais-p">${T('Tanya jawab seputar analisa hidrologi, langsung di dalam aplikasi.')}</p>${daftarBisa()}`}</div>
   <p class="ais-nt">${T('Jawaban AI bisa keliru. Periksa kembali sebelum dipakai dalam laporan.')}</p>
   ${uji()?`<p class="ais-nt ais-priv">${T('Mode uji coba memakai layanan AI umum. Pertanyaan dapat dipakai Google untuk meningkatkan produknya, jadi jangan menulis data pribadi.')}</p>`:''}
   ${PEMANDU?`<div class="ais-q">${CEPAT.map(q=>`<button type="button" class="ais-qb" data-aisq="${esc(q)}">${T(q)}</button>`).join('')}</div>`:''}
   <form id="aisf" class="tcf"><textarea id="aist" rows="1" maxlength="2000" placeholder="${T('Tulis pertanyaan…')}" aria-label="${T('Tulis pertanyaan…')}"></textarea><button class="tsend" aria-label="${T('Kirim')}">${SVG(IK.kirim,20)}</button></form>
- </div>`);gulir()}
+ </div>`);if(RIWAYAT.length)gulir()}
 const gulir=()=>{const l=document.getElementById('aisl');if(l)l.scrollTop=l.scrollHeight};
-function gambar(){const l=document.getElementById('aisl');if(!l)return;l.innerHTML=gelembung()+(sibuk?`<div class="ais-m ais-ld"><p><span></span><span></span><span></span></p></div>`:'');gulir()}
+function gambar(){const l=document.getElementById('aisl');if(!l)return;l.classList.remove('ais-awal');l.innerHTML=gelembung()+(sibuk?`<div class="ais-m ais-ld"><p><span></span><span></span><span></span></p></div>`:'');gulir()}
 // Jawaban tampil bertahap seperti diketik: server mengalirkan potongan (SSE); teks yang sudah tiba ditampilkan
 // beberapa huruf per bingkai agar mengalir halus. Server lama (JSON sekaligus) tetap ditampilkan dengan efek yang sama.
 const halus=()=>!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);

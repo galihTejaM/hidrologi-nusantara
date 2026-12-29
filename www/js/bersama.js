@@ -61,7 +61,7 @@ async function sync(k){const u=me();if(!u)return {turun:0};const isi={};
  const snap=await getDocsFromServer(query(collection(db(),'tim'),where('anggota','array-contains',u.uid)));
  const baru={};snap.forEach(d=>baru[d.id]=d.data());const lama=tims;tims=baru;simpanIds();tertahan.clear();
  let turun=0,hilang=[];const lokal={};for(const p of await P().list())lokal[p.id]=p;
- for(const p of Object.values(lokal))if(p.tim&&p.owner===u.uid&&!baru[p.id]){await P().del(p.id);if(!(lama[p.id]&&lama[p.id].pemilik===u.uid))hilang.push(p.name)}
+ for(const p of Object.values(lokal))if(p.tim&&p.owner===u.uid&&!baru[p.id]){/* DEM hanya ada di perangkat: tetap disimpan bila sesi grup ditutup oleh pemiliknya sendiri */await P().del(p.id,!(lama[p.id]&&lama[p.id].pemilik!==u.uid));if(!(lama[p.id]&&lama[p.id].pemilik===u.uid))hilang.push(p.name)}
  const perlu=[];
  for(const id of Object.keys(baru)){const l=lokal[id];
   if(l&&!l.tim){l.tim=id;await P().put(l)}
@@ -401,6 +401,6 @@ function menu(cur){if(!cur||!me())return '';const t=cur.tim&&tims[cur.id];const 
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tbm]');if(!b)return;const cur=P().current();if(!cur)return;const a=b.dataset.tbm;setTimeout(()=>a==='anggota'?anggotaSheet(cur.id):a==='chat'?chat(cur.id):a==='tutupsesi'?tutupSheet(cur.id):a==='arsip'?arsipSheet(cur):ajakSheet(cur.id),220)});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-ui="gabung"]'))gabungSheet()});
 
-window.HidroBersama={sync,push,hapus,tutupSesi,adalahTim,milikSaya:id=>pemilikSaya(tims[id]),kartu,menu,gabungSheet,anggotaSheet,ajakSheet,kirimSheet,chat,hapusAjakan:hapusAjakanTim,belumTerkirim:()=>[...Object.keys(kirim),...kosong,...tertahan],bacaSaja:()=>mode==='baca'&&!!aktif,tim:id=>tims[id],
+window.HidroBersama={sync,push,hapus,tutupSesi,adalahTim,milikSaya:id=>pemilikSaya(tims[id]),kartu,menu,gabungSheet,anggotaSheet,ajakSheet,kirimSheet,chat,hapusAjakan:hapusAjakanTim,belumTerkirim:()=>[...Object.keys(kirim),...kosong,...tertahan],pegang:id=>aktif===id&&mode==='edit'&&pegangLokal(),bacaSaja:()=>mode==='baca'&&!!aktif,tim:id=>tims[id],
  _uji:{ambil,lepas,setujui,gabung,jadikan,kodeBaru,unggahAwal,kirimAjakan,state:()=>({aktif,mode,kunciAt,tims,kirim,masuk,pilih})}};
 if(me())cekBuka();

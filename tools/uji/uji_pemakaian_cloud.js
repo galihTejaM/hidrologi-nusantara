@@ -44,7 +44,7 @@ const kontras=(pg,s)=>pg.evaluate(s=>{const L=c=>{const a=c.match(/[\d.]+/g).sli
  const akar='users/'+uB+'/projects/';
  await buat('ujikecil01',{});let c=await tunggu(uB,c=>c.n===1),n=await nyata(akar+'ujikecil01',akar+'ujikecil01/chunks');cek('isian saja: selisih < 15% dari dokumen tersimpan',c.n===1&&Math.abs(c.b/n-1)<.15,[c,n]);
  await buat('ujiwayapu1',{fg:[['gpm 8 titik.csv',600486]],kml:[['das.kml',31540],['sungai.kml',12000]]});c=await tunggu(uB,c=>c.n===2);n+=await nyata(akar+'ujiwayapu1',akar+'ujiwayapu1/chunks');cek('seukuran Way Apu: selisih < 2%',c.n===2&&Math.abs(c.b/n-1)<.02,[c,n,c.b/n-1]);
- await buat('ujibesar01',{dem:[['dem.tif',6000000]],lebih:[['raksasa.tif',26*1024*1024]]});c=await tunggu(uB,c=>c.n===3);n+=await nyata(akar+'ujibesar01',akar+'ujibesar01/chunks');cek('DEM 6 MB, berkas > 25 MB tidak dihitung: selisih < 2%',c.n===3&&Math.abs(c.b/n-1)<.02,[c,n,c.b/n-1]);
+ await buat('ujibesar01',{lcf:[['lahan.zip',6000000]],dem:[['dem.tif',3000000]],lebih:[['raksasa.tif',26*1024*1024]]});c=await tunggu(uB,c=>c.n===3);n+=await nyata(akar+'ujibesar01',akar+'ujibesar01/chunks');cek('tutupan lahan 6 MB dihitung, DEM dan berkas > 25 MB tidak: selisih < 2%',c.n===3&&Math.abs(c.b/n-1)<.02,[c,n,c.b/n-1]);
  const sebelum=c,wkt=(await baca('users/'+uB)).fields.cloud.mapValue.fields.at.timestampValue;
  const B2=await buka('budi@uji.id');await B2.waitForFunction(()=>HidroCloud.keadaanSinkron().tahap==='selesai',null,{timeout:60000});await sleep(9500);cek('masuk di perangkat lain: angka sama, tidak ditulis ulang',(await baca('users/'+uB)).fields.cloud.mapValue.fields.at.timestampValue===wkt);
  cek('profil lain di users/{uid} tetap',(await baca('users/'+uB)).fields.nama.stringValue==='Budi');await B2.context().close();
@@ -69,7 +69,8 @@ const kontras=(pg,s)=>pg.evaluate(s=>{const L=c=>{const a=c.match(/[\d.]+/g).sli
  const bar=await A2.evaluate(()=>{const b=document.querySelector('.fbkb'),i=b.querySelector('i'),s=getComputedStyle(i);return {isi:i.getBoundingClientRect().width/b.getBoundingClientRect().width*100,latar:s.backgroundImage,now:b.getAttribute('aria-valuenow'),teks:b.getAttribute('aria-valuetext')}});
  cek('bar terisi 10,5% dan bergradasi hijau, oranye, merah',Math.abs(bar.isi-10.5)<.1&&/16, 185, 129.*251, 146, 60.*225, 29, 72/.test(bar.latar)&&bar.now==='10.5'&&bar.teks==='10,5%',bar);
  await A2.click('.fbkd summary');const urut=await A2.$$eval('.fbkd li',l=>l.map(x=>x.innerText.split('\n')[0]).join());cek('lima akun terbesar berurutan',urut==='Citra,Dewi,Eko,Fajar,Budi',urut);
- cek('tautan angka resmi ke Firebase',(await A2.$eval('.fbkl',e=>e.href))==='https://console.firebase.google.com/project/demo-hidro/usage');
+ // halaman ini memuat kuota baca, tulis, dan Hosting, bukan penyimpanan database, jadi tombol tidak boleh menjanjikan angka resmi
+ cek('tombol kuota membuka halaman pemakaian Firebase',(await A2.$eval('.fbkl',e=>e.textContent+'|'+e.href))==='Lihat kuota Firebase|https://console.firebase.google.com/project/demo-hidro/usage');
  cek('HP 360 px tidak melebar',await lebar(A2)<=0,await lebar(A2));cek('tombol minimal 44 px',(await A2.$$eval('.fbkl,.fbkd summary',e=>Math.min(...e.map(x=>x.offsetHeight))))>=44);
  await sleep(3500);await A2.screenshot({path:PT+'pemakaian_hp.png'});
  for(const [p,kls,teks] of [[75,'fbkw','Mulai penuh'],[95.2,'fbkm','Hampir penuh'],[130,'fbkm','Hampir penuh'],[.02,'','<0,1%']]){await A2.evaluate(p=>{const b=p/100*HidroPakai.BATAS;document.getElementById('adpk').innerHTML=HidroPakai.kartu([{nama:'A',cloud:{b:b/2,n:1}},{nama:'B',cloud:{b:b/2,n:1}}])},p);

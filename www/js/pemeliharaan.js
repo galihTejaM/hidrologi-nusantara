@@ -18,7 +18,7 @@ let nyala=null,sejak=0,galat='',lepas=null,ket=null;
 // ---------- isi pita ----------
 function kalimat(k){if(!k)return [AMAN,T('Pekerjaan yang sudah tersinkron aman dalam cloud.')];
  if(k.n)return [BELUM,T('{n} pekerjaan belum masuk cloud, tersimpan di perangkat ini.',{n:k.n})];
- if(k.besar)return [BELUM,T('Pekerjaan aman dalam cloud, kecuali {n} berkas besar yang hanya ada di perangkat ini.',{n:k.besar})];
+ if(k.besar)return [BELUM,T('Pekerjaan aman dalam cloud, kecuali {n} berkas DEM atau berkas besar yang hanya ada di perangkat ini.',{n:k.besar})];
  return [AMAN,T('Semua pekerjaan aman dalam cloud.')]}
 // kedip merah = salinan tulisan di atas tulisan dasar, hanya opacity yang dianimasikan; salinannya tidak dibaca pembaca layar
 const isi=k=>{const j=esc(T('Sedang pemeliharaan.')),[ik,t]=kalimat(k);return `<span>${SVG(KUNCI)}<b>${j}<i aria-hidden="true">${j}</i></b></span><span>${SVG(ik)}<span>${esc(t)}</span></span>`};

@@ -72,6 +72,6 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
  if(t.dataset.boot==='go')return done();
  if(t.dataset.boot==='ulang')return location.reload();
  if(t.dataset.boot==='rel'){const u='https://github.com/galihTejaM/analisa-hidrologi-rilis/releases/latest';const c=window.Capacitor,br=c&&c.registerPlugin?c.registerPlugin('Browser'):null;if(br&&c.isNativePlatform())br.open({url:u});else window.open(u,'_blank');return}
- if(t.dataset.bootDel&&window.HidroProyek){window.HidroProyek.del(t.dataset.bootDel).then(()=>{t.closest('li').innerHTML='<i>'+T('salinan lokal dihapus')+'</i>'})}});
+ if(t.dataset.bootDel&&window.HidroProyek){window.HidroProyek.del(t.dataset.bootDel,true).then(()=>{t.closest('li').innerHTML='<i>'+T('salinan lokal dihapus')+'</i>'})}});
 if(document.readyState==='complete')run();else window.addEventListener('load',run);
 })();

@@ -53,8 +53,9 @@ function jalur(z,laut,nx,ny,awal){const N=nx*ny,F=new Float32Array(N),ind=new In
 function panjang(J,nx,dx,dy){const X=J.map(i=>i%nx),Y=J.map(i=>(i/nx)|0),h=A=>A.map((_,k)=>{let s=0,n=0;for(let q=Math.max(0,k-2);q<=Math.min(A.length-1,k+2);q++){s+=A[q];n++}return s/n}),x=h(X),y=h(Y);let d=0;return J.map((_,k)=>k?d+=Math.hypot((x[k]-x[k-1])*dx,(y[k]-y[k-1])*dy):0)}
 // ---------- kisi hitungan ----------
 // o = {z (nx×ny, 1″), L (3nx×3ny kelas lahan), nx, ny, k (berapa sel 1″ per sel hitungan), bb [barat, selatan, timur, utara], koreksi, titik [lon, lat], alur (opsional) garis alur sungai terbaru, alur-sungai.js,
-//  palung (opsional) {ukur: kedalaman terukur (m), q2: debit 2 tahun (m³/s), q0: debit sungai awal (m³/s), tabel: penampang isian, penampang-sungai.js}: sungai mendapat palung sendiri di dalam sel, genangan-palung.js}
-function susun(o,lapor=()=>{}){const {nx,ny,k}=o,g=derajat((o.bb[1]+o.bb[3])/2),bx=(o.bb[2]-o.bb[0])/nx*g.x,by=(o.bb[3]-o.bb[1])/ny*g.y,laut=cariLaut(o.z,nx,ny,bx*by);lapor(.3);
+//  palung (opsional) {ukur: kedalaman terukur (m), q2: debit 2 tahun (m³/s), q0: debit sungai awal (m³/s), tabel: penampang isian, penampang-sungai.js,
+//  garis: {masuk, keluar, muka}, garis-batas.js}: sungai mendapat palung sendiri di dalam sel, genangan-palung.js}
+function susun(o,lapor=()=>{}){const GB=o.palung&&o.palung.garis;if(GB&&GB.masuk)o={...o,titik:(akar.HidroGarisBatas||require('./garis-batas.js')).terendah(GB.masuk,o.z,o.nx,o.ny,o.bb)||o.titik};const {nx,ny,k}=o,g=derajat((o.bb[1]+o.bb[3])/2),bx=(o.bb[2]-o.bb[0])/nx*g.x,by=(o.bb[3]-o.bb[1])/ny*g.y,laut=cariLaut(o.z,nx,ny,bx*by);lapor(.3);
  const T=o.koreksi?tajuk(o.z,o.L,laut,nx,ny):{z:o.z,tinggi:0,rata:0};lapor(.7);
  // alur sungai terbaru: alur lama di DEM ditimbun, alur baru digali; kekasaran bagian sel yang menjadi sungai = air
  let baru=null,ganti=null,zj;if(o.alur){const S=akar.HidroAlurSungai||require('./alur-sungai.js'),A=S.alurDem(o.z,laut,nx,ny,o.bb,o.titik);if(!A)throw new Error('Letak bendungan berada di laut atau di luar daerah perhitungan.');const H=S.koreksi(T.z,A,o.alur);T.z=H.z;baru=H.baru;zj=H.z.slice();for(const i of H.jejak)if(!laut[i])zj[i]-=1e3;ganti=[H.pindah,H.tolak]}lapor(.8);
@@ -73,7 +74,8 @@ function susun(o,lapor=()=>{}){const {nx,ny,k}=o,g=derajat((o.bb[1]+o.bb[3])/2),
  G.jalur=jalur(z,lepas,mx,my,b);G.jarak=panjang(G.jalur,mx,G.dx,G.dy);G.z0=z[b];if(o.palung)G.palung=palung(o,G,T.z,laut,zj);lapor(1);return G}
 // palung sungai: letaknya dari elevasi asli (muka air sungainya datar), atau dari elevasi yang alurnya sudah diperbarui. G.jalur dan jarak titik km mengikuti garis sungainya
 function palung(o,G,z1,laut,zj){const S=akar.HidroAlurSungai||require('./alur-sungai.js'),P=akar.HidroPalung||require('./genangan-palung.js'),A=S.alurDem(o.alur?z1:o.z,laut,o.nx,o.ny,o.bb,o.titik,zj),
-  U0=A&&P.susun(A,z1,o.k,{nx:G.nx,ny:G.ny,dx:G.dx,dy:G.dy,z:G.z,laut:G.laut},i=>jalur(G.z,G.laut,G.nx,G.ny,i));if(!U0)return null;
+  U1=A&&P.susun(A,z1,o.k,{nx:G.nx,ny:G.ny,dx:G.dx,dy:G.dy,z:G.z,laut:G.laut},i=>jalur(G.z,G.laut,G.nx,G.ny,i)),gb=o.palung.garis;if(!U1){if(gb)throw new Error('Sungai tidak terbaca di garis ini. Geser garisnya.');return null}
+ const batas=gb?(akar.HidroGarisBatas||require('./garis-batas.js')).pasang(U1,gb,G):null,U0=batas?batas.U:U1;
  const c=o.palung,T=c.tabel&&c.tabel.length?akar.HidroPenampang||require('./penampang-sungai.js'):null,X=T&&T.terapkan(U0,c.tabel),U=X?X.U:U0,tg=a=>X?Math.min(X.ki[a],X.ka[a]):0;
  // sungai yang melebar ke sel tetangga sudah dihitung di palungnya, jadi petak airnya tidak ikut merendahkan bantaran di sel itu
  // rupa = elevasi rata-rata sel untuk gambar 3D; tanpa ini palung sempit tampak sebagai parit selebar sel yang menghalangi sungainya
@@ -82,7 +84,7 @@ function palung(o,G,z1,laut,zj){const S=akar.HidroAlurSungai||require('./alur-su
  // cepat = palung sedalam debit 2 tahun dan kekasaran 25% lebih kecil, untuk waktu tiba tercepat
  // lebar dan n isian dipakai saat menaksir kedalaman; dasar isian menggantikan taksiran, lalu tinggi tanggul terendah ditambahkan ke tinggi tebing
  const n=U.n||P.N0,ukuran=p=>{const D=P.dalam({...U,tebing:U0.tebing},p);return X?D.map((d,a)=>{const z=X.dasar(a);return Math.max(.05,U.tebing[a]-(z===null?U0.tebing[a]-d:z))+tg(a)}):D};
- return{U,laut:!!G.air[akhir],n,D:ukuran({ukur:c.ukur,q0:c.q0}),cepat:{n:U.n?U.n.map(v=>.75*v):.75*P.N0,D:ukuran(c)},...(X?{tg:Float32Array.from(U.i,(_,a)=>tg(a)),tanggul:X.ki.some(v=>v>0)||X.ka.some(v=>v>0)?T.sisi(U,X.ki,X.ka,{nx:G.nx,ny:G.ny,dx:G.dx,dy:G.dy,z:G.z,laut:G.laut}):null}:{})}}
+ return{U,...(batas?{garis:batas.garis}:{}),laut:!(batas&&batas.garis.keluar)&&!!G.air[akhir],n,D:ukuran({ukur:c.ukur,q0:c.q0}),cepat:{n:U.n?U.n.map(v=>.75*v):.75*P.N0,D:ukuran(c)},...(X?{tg:Float32Array.from(U.i,(_,a)=>tg(a)),tanggul:X.ki.some(v=>v>0)||X.ka.some(v=>v>0)?T.sisi(U,X.ki,X.ka,{nx:G.nx,ny:G.ny,dx:G.dx,dy:G.dy,z:G.z,laut:G.laut}):null}:{})}}
 // titik tinjau tiap jarak bulat (1, 2, 5, 10, … km) di sepanjang jalur, paling banyak 6
 function titik(G){const L=G.jarak[G.jarak.length-1]/1000,s=[.5,1,2,5,10,20,50].find(v=>L/v<=6.99)||100,o=[];for(let km=s;km<=L;km+=s)o.push({km,i:G.jalur[G.jarak.findIndex(d=>d>=km*1000)]});return o}
 // ---------- kelas bahaya H1–H6 dari kedalaman D (m), kecepatan V (m/s), dan D·V maksimum ----------

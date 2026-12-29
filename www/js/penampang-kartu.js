@@ -4,13 +4,16 @@
 const PS=HidroPenampang,$=id=>document.getElementById(id),tr=t=>plTr(t),KOSONG='[data perlu dilengkapi]',ada=v=>typeof v==='number'&&isFinite(v),m=(v,d=2)=>f(v,d);
 const ISI=[['km','Jarak dari bendungan (km)'],['b','Lebar sungai (m)'],['d','Kedalaman dari tebing (m)'],['e','Elevasi tebing (m)'],['n','Kekasaran Manning'],['ki','Tinggi tanggul kiri (m)'],['ka','Tinggi tanggul kanan (m)']],PENDEK=['Jarak (km)','Lebar (m)','Kedalaman (m)','El. tebing (m)','Manning','Tanggul kiri (m)','Tanggul kanan (m)'],DES=[2,1,2,2,3,2,2];
 const html=`<details class="lip" id="gnpn"><summary><span>Penampang sungai dan tanggul (opsional)</span></summary><div class="sm">Isi ukuran sungai di beberapa jarak. Yang kosong menggunakan data elevasi.</div>
+ <p class="gnaksi"><button type="button" class="btn" data-gnp="taksir">Isi dari perkiraan</button></p><div class="gnpts" role="status"></div>
  <div class="gnpc" role="group" aria-label="Penampang sungai"></div><div class="gnpf" hidden><div class="g">${ISI.map(([k,t])=>`<div class="fld"><label>${t}</label><input name="gnp_${k}" aria-label="${t}" type="number" step="any" inputmode="decimal"></div>`).join('')}</div>
  <button type="button" class="btn" data-gnp="hapus">Hapus penampang ini</button></div><div class="gnps" role="status"></div><div class="gnpg"></div><div class="gnpt"></div>
  <details class="lip"><summary>Cara mengisi</summary><div class="sm"><span>Kiri dan kanan menurut arah menghadap hilir. Tinggi tanggul diukur dari tebing.</span> <span>Di antara dua penampang ukurannya diinterpolasi. Tanggul hanya ada di antara dua penampang yang sama-sama bertanggul.</span> <span>Elevasi tebing harus menggunakan nol yang sama dengan data elevasi.</span></div></details>
- <p class="gnaksi"><button type="button" class="btn" name="gnptemplat">Unduh template Excel</button></p><div class="sm">Template yang sudah diisi diunggah di kartu 1.1, bagian Data tambahan.</div></details><input type="hidden" id="gnpen" value="">`;
+ <p class="gnaksi"><button type="button" class="btn" name="gnptemplat">Unduh template Excel</button></p><div class="sm">Template yang sudah diisi diunggah di kartu 1.1, bagian Data tambahan.</div></details><input type="hidden" id="gnpen" value=""><input type="hidden" id="gnpkr" value="">`;
 const st=document.createElement('style');st.textContent=`.gnpc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.gnpc .btn{margin:0;min-height:44px}.gnpc .btn[aria-pressed=true]{border-color:var(--c1);background:var(--ac);font-weight:600}.gnpc .btn.salah{border-color:#dc2626}.gnpf .g{align-items:end}.gnpf .btn{margin-top:10px;min-height:44px}.gnpg svg{display:block;border:1px solid var(--bd);border-radius:10px}.gnpg{margin-top:12px}@media (max-width:599px){.gnpf .g{grid-template-columns:repeat(2,minmax(0,1fr))}}`;document.head.appendChild(st);
 let box=null,aktif=0,C={},O=null;
 function mentah(){const s=$('gnpen')?$('gnpen').value:'';if(C.s!==s){let T=[];try{const v=JSON.parse(s||'[]');if(Array.isArray(v))T=v.filter(Array.isArray).map(r=>ISI.map((_,q)=>ada(r[q])?r[q]:null))}catch(_){}C={s,T,...PS.periksa(T)}}return C}
+// baris yang masih sama persis dengan perkiraan dari data elevasi (#gnpkr); begitu diubah, baris itu milik pengguna
+const taksiran=()=>{try{return new Set(JSON.parse($('gnpkr').value||'[]').map(r=>JSON.stringify(r)))}catch(_){return new Set()}},kira=()=>{const K=taksiran();return K.size?mentah().baris.filter(r=>K.has(JSON.stringify(r))).length:0};
 const punya=q=>mentah().baris.some(r=>ada(r[q]));
 function tulis(T){const e=$('gnpen');e.value=T.length?JSON.stringify(T):'';for(const n of['input','change'])e.dispatchEvent(new Event(n,{bubbles:true}));gambar()}
 // ---------- gambar potongan melintang, menghadap hilir ----------
@@ -31,11 +34,18 @@ function gambar(){if(!box||!box.isConnected)return;const{T,baris,salah}=mentah()
  const P=[];if(salah.length){const s=salah.find(s=>s.i===aktif)||salah[0],q=ISI.findIndex(v=>v[0]===s.k),v=T[s.i][q],B=PS.BATAS[s.k];P.push(['er',s.k==='km'?(ada(v)&&v>=B[0]&&v<=B[1]?'<span>Ada dua penampang di jarak yang sama.</span>':'<span>Isi jarak penampangnya, 0 sampai 500 km.</span>'):`<span>${PENDEK[q]}</span>: <span>isi antara ${m(B[0],B[0]%1?2:0)} dan ${m(B[1],B[1]%1?1:0)}.</span>`])}
  const putus=[5,6].some(q=>baris.some((v,i)=>v[q]>0&&!((baris[i-1]||[])[q]>0||(baris[i+1]||[])[q]>0)));if(putus)P.push(['w','<span>Isi tanggul di dua penampang berurutan; tanggul di satu penampang saja tidak digunakan.</span>']);
  if(O&&baris.some(v=>v[0]>O.km))P.push(['nt',`<span>Penampang yang lebih jauh dari ${m(O.km,0)} km tidak digunakan. Pilih jarak sungai yang lebih panjang.</span>`]);
+ const kr=kira();if(kr)P.push(['nt',`<span>${kr} penampang masih perkiraan dari data elevasi. Ganti dengan hasil ukur bila ada.</span>`]);
  isiHtml(box.querySelector('.gnps'),P.map(([k,t])=>`<div class="${k} mt">${t}</div>`).join(''));
  const gb=box.querySelector('.gnpg'),g=r&&!salah.some(s=>s.i===aktif)&&ada(r[0])?potongan(r,baris,hitungan(r[0])):null;
  if(g){const W=Math.max(280,Math.round(gb.clientWidth||320));isiHtml(gb,HidroGambarBangunan.svg(g,{W,awal:'gnarsir',judul:tr(g.judul),nama:x=>x,huruf:W>560?12:11,tinggi:W>560?320:undefined,kelas:'gnpsvg'}).s+`<div class="sm"><span>Dilihat menghadap hilir.</span>${g.vx>1?` <span>Skala tegak ${m(g.vx,1)} kali skala mendatar.</span>`:''}</div>`)}
  else isiHtml(gb,r&&r.slice(1).some(ada)?'<div class="sm">Isi lebar dan kedalaman untuk melihat gambarnya.</div>':'');
  isiHtml(box.querySelector('.gnpt'),baris.length>1?`<div class="sc"><table><tr>${PENDEK.map(t=>`<th>${t}</th>`).join('')}</tr>${baris.map(r=>`<tr>${r.map((v,q)=>`<td>${ada(v)?m(v,DES[q]):'-'}</td>`).join('')}</tr>`).join('')}</table></div>`:'')}
+// ---------- isi dari perkiraan ----------
+const pesan=(t,k)=>{box.querySelector('.gnpts').innerHTML=t?`<div class="${k||'nt'} mt">${t}</div>`:''};
+async function isiPerkiraan(b){if(b.disabled)return;if(mentah().T.length&&!await HidroDialog.tanya(tr('Ganti semua penampang sungai dengan perkiraan?'),{ok:tr('Ganti')}))return;b.disabled=true;
+ try{const h=await LUAR.taksir((t,p)=>HidroGenanganKartu.alat.maju(t,p,box.querySelector('.gnpts')));if(h.salah)return pesan(...h.salah);const e=$('gnpkr');e.value=JSON.stringify(h.T);for(const n of['input','change'])e.dispatchEvent(new Event(n,{bubbles:true}));aktif=0;U={};tulis(h.T);
+  pesan(h.q2?`<span>Kedalaman ditaksir dari debit 2 tahun, ${m(h.q2,0)} m³/s. Tanggul tidak terbaca dari data elevasi, sehingga dikosongkan.</span>`:'<span>Kedalaman hanya sampai muka air di data elevasi. Tanggul tidak terbaca dari data elevasi, sehingga dikosongkan.</span>')}
+ catch(e){pesan(`<span>${e.jelas?esc(e.message):'Perkiraan belum berhasil. Periksa sambungan internet lalu coba lagi.'}</span>`,'er')}finally{b.disabled=false}}
 // ---------- template Excel ----------
 const PETUNJUK=['Isi sheet Penampang, satu baris satu penampang, urut dari hulu ke hilir.','Kolom jarak wajib diisi. Kolom lain boleh kosong; yang kosong menggunakan data elevasi.','Kiri dan kanan menurut arah menghadap hilir. Tinggi tanggul diukur dari tebing; kosong berarti tanpa tanggul.','Angka desimal boleh menggunakan koma atau titik.','Simpan sebagai .xlsx, lalu unggah di tab 1, kartu Impor data, baris Penampang sungai.'];
 async function buat(){const X=await HidroExcel.lib(),wb=new X.Workbook(),d=wb.addWorksheet('Penampang',{views:[{state:'frozen',ySplit:1}]}),p=wb.addWorksheet('Petunjuk');wb.creator='Hidrologi Nusantara';
@@ -57,11 +67,11 @@ async function unduh(b){b.disabled=true;try{const p=window.HidroProyek&&HidroPro
 HUB.push({k:'ps',t:'Penampang sungai',n:'opsional, untuk 2D',f:'Excel/CSV',u:'tab 10',inp:'<input type="file" name="gnpberkas" aria-label="Berkas penampang sungai" accept=".xlsx,.xls,.csv,.txt">',x:'<button type="button" class="btn sg" name="gnptemplat">Unduh template</button>'});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[name=gnptemplat]');if(b)unduh(b)});
 document.addEventListener('change',e=>{if(e.target.name==='gnpberkas')unggah(e.target.files[0]);else if(e.target.id==='gnpen')hubRender()});
-function pasang(b){box=b;const d=box.querySelector('#gnpn');d.addEventListener('toggle',()=>gambar());
+let LUAR={};function pasang(b,o){box=b;LUAR=o||{};const d=box.querySelector('#gnpn');d.addEventListener('toggle',()=>gambar());
  d.addEventListener('input',e=>{const q=ISI.findIndex(v=>'gnp_'+v[0]===e.target.name);if(q<0)return;const T=mentah().T.map(r=>[...r]),v=e.target.value;if(!T[aktif])return;T[aktif][q]=v===''||!isFinite(+v)?null:+v;tulis(T)});
  d.addEventListener('click',e=>{const t=e.target.closest('[data-gnp]');if(!t)return;const k=t.dataset.gnp,T=mentah().T.map(r=>[...r]);
-  if(k==='tambah'){const a=T.map(r=>r[0]).filter(ada);T.push([a.length?Math.max(...a)+5:0,null,null,null,null,null,null]);aktif=T.length-1;tulis(T)}else if(k==='hapus'){T.splice(aktif,1);tulis(T)}else{aktif=+k;gambar()}});hubRender()}
+  if(k==='taksir')return isiPerkiraan(t);if(k==='tambah'){const a=T.map(r=>r[0]).filter(ada);T.push([a.length?Math.max(...a)+5:0,null,null,null,null,null,null]);aktif=T.length-1;tulis(T)}else if(k==='hapus'){T.splice(aktif,1);tulis(T)}else{aktif=+k;gambar()}});hubRender()}
 // o = {km: jarak sungai yang dihitung, titik: dihitung dari titik awal banjir, pn: hasil penampang dari hitungan yang masih berlaku}
 const tampil=o=>{O=o;gambar()};
-window.HidroPenampangKartu={html,pasang,tampil,status,baris:()=>mentah().baris,salah:()=>mentah().salah.length>0,punya,buat,baca};
+window.HidroPenampangKartu={html,pasang,tampil,status,baris:()=>mentah().baris,salah:()=>mentah().salah.length>0,kira,punya,buat,baca};
 })();
