@@ -135,7 +135,7 @@ function muskingum(I,K,X,dt){if(!(K>0))return I.slice();const n=Math.max(1,Math.
 // baris sub-DAS (dipakai tabel 6.x, hidrograf desain tab 5, HEC-HMS). Dibuat ulang bila batas/sungai/DEM/outlet berubah.
 // CN baris yang belum diubah pengguna selalu mengikuti CN sub-DAS terbaru dari analisis tutupan lahan.
 const sbSig=()=>PG.polys.map(p=>p.name+p.on).join('|')+'#'+(PG.rivers?PG.rivers.length:0)+(PG.dem?'d':'')+(PG.outlet||'');
-function sbRows(){const sig=sbSig();if(!SB.rows||SB.sig!==sig){SB.rows=sbDefault();SB.sig=sig}
+function sbRows(){const sig=sbSig();if(!SB.rows||SB.sig!==sig){SB.rows=sbDefault();SB.ukur=SB.rows.map(r=>({nm:r.nm,L:r.L,Lc:r.Lc,S:r.S,sL:r.sL,sS:r.sS}));/* hasil ukur peta, pembanding di waspada-das.js */SB.sig=sig}
  const c0=+(($('#iCN')||{}).value),pulih=HidroCnSub.pulih();SB.rows.forEach((r,i)=>{if(r.cnDas){r.CN=r.cnSub;r.cnDas=false}const v=sbCnOf(r.nm),w=v!=null?v:c0,ot=isFinite(w)&&w>0?+w.toFixed(1):NaN,m=HidroCnSub.muat[i];r.cnSrc=v!=null?'peta':'DAS';
   if(pulih&&m&&!r.cnEd){r.cnEd=true;r.cnLama=m==='l'}if(r.cnEd&&r.cnLama&&r.CN===ot)r.cnEd=r.cnLama=false;if(!r.cnEd&&ot>0)r.CN=ot;
   if(HidroCnSub.pakai()==='das'&&c0>0){r.cnSub=r.CN;r.cnDas=true;r.CN=+c0.toFixed(1);r.cnSrc='DAS'}});HidroCnSub.catat();sbIkutDas();return SB.rows}

@@ -179,6 +179,8 @@
 "Ketuk ikon palet di kiri ikon info di beranda; Timbul memakai kartu dan tombol yang lembut di semua tab.":["Tap the palette icon to the left of the info icon on the home screen; Soft 3D uses soft cards and buttons in every tab.", "点按首页信息图标左侧的调色板图标；浮雕外观在所有标签页使用柔和的卡片和按钮。", "ホームの情報アイコンの左にあるパレットをタップします。立体では全タブのカードとボタンが柔らかな表示になります。"],
 "Panduan perhitungan di website":["Calculation guides on the website", "网站上的计算指南", "ウェブサイトの計算ガイド"],
 "Tiga panduan dengan contoh hitungan bisa dibaca tanpa masuk akun di hidrologinusantara.my.id/panduan.":["Three guides with worked examples can be read without signing in at hidrologinusantara.my.id/panduan (in Indonesian).", "三篇带算例的指南无需登录即可阅读：hidrologinusantara.my.id/panduan（印尼语）。", "計算例つきの 3 つのガイドをログインせずに読めます：hidrologinusantara.my.id/panduan（インドネシア語）。"],
+"Peringatan sesuai kondisi DAS":["Warnings that fit your catchment", "警告贴合流域实际", "流域の条件に合わせた警告"],
+"Kartu 3.3 kini membandingkan v, L, Lc, S, dan CN dengan kondisi DAS Anda dan menunjukkan pengaruhnya pada debit.":["Card 3.3 now compares v, L, Lc, S and CN with your catchment and shows the effect on discharge.", "卡片 3.3 现在会将 v、L、Lc、S 和 CN 与您的流域实际情况比较，并显示对流量的影响。", "カード 3.3 で v、L、Lc、S、CN を流域の条件と比べ、流量への影響を表示します。"],
 "Peringatan menunjukkan lokasinya":["Warnings show where to go", "警告会指明位置", "警告に入力場所を表示"],
 "Peringatan data kini menyebut nomor kartunya; ketuk untuk langsung membuka tempat isiannya.":["Data warnings now name the card number; tap to open the input directly.", "数据警告现在会注明卡片编号，点按即可直接打开输入位置。", "データの警告にカード番号を表示。タップすると入力場所が直接開きます。"],
 "DEM disimpan di perangkat":["DEM stays on your device", "DEM 保存在本设备", "DEM は端末に保存"],

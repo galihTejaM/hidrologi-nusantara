@@ -57,6 +57,7 @@ const PAGAR=[
  'uji_kontras_label',      // kontras ≥ 4,5:1 dan label isian di 12 tab (cerah/gelap, laptop/HP), sisa teks Indonesia di EN/ZH/JA
  'uji_peta_lahan',         // gambar tutupan lahan 10 m + relief di tab 10, cadangan tanpa internet, unduhan
  'uji_peta_tanah',         // peta jenis tanah: HSG ganda digabung ke kelompok hitungan CN, luas dan CN tetap, 4 bahasa, HP 360 px
+ 'uji_waspada_das',        // peringatan 3.3 menurut kondisi DAS: rentang v vs hitungan terpisah, batas geometri, pengaruh Qp, isian tidak berubah
  'uji_lokasi_data',        // lokasi pada peringatan data: status v 3.3 mengikuti kalibrasi 7.1, centang Ikut, tombol membuka kartunya, 4 bahasa, HP 360 px
  'uji_daftar_cek',         // Daftar cek analisa: lokasi tiap butir benar, Lihat membuka bagiannya, nilai vs hitungan terpisah, 4 bahasa
  'uji_tema_peta',          // tema dan opacity lapisan peta tab 10: legenda, judul, luas kelas, unduhan, simpan-pulihkan, HP 360 px, 4 bahasa
