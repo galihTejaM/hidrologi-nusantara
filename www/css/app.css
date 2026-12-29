@@ -681,7 +681,7 @@ details:not(.pbgl)[open]>summary::after{transform:translateY(-25%) rotate(-135de
 details:not(.pbgl):not([open])>summary{color:var(--c1)}
 /* teks yang dulu terpotong "…" kini turun ke baris berikutnya */
 .fld label,.mtx>span,.pct b,.pct span,.lyr .ck,.ais-ht small,.updc span{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
-@supports (grid-template-rows:subgrid){.dg>.fld{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start}.dg>.fld>label{align-self:end}}
+@supports (grid-template-rows:subgrid){.g.rata{align-items:start}.g.rata>div:not([hidden]){display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start}.g.rata>div>label{align-self:end}.dg>.fld{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start}.dg>.fld>label{align-self:end}}
 /* keterangan ringkas: inti tampil, rumus/rujukan disimpan di "Rincian" yang bisa dibuka */
 details.nrc{margin-top:6px}
 details.nrc>summary{display:inline-flex;align-items:center;font-size:12px;font-weight:600;color:var(--c1);cursor:pointer;padding:3px 26px 3px 0}
@@ -867,7 +867,7 @@ input.angka-salah{border-color:var(--err)!important;box-shadow:0 0 0 2px color-m
 /* kartu 5.5: garis tiap kala ulang (kecil ke besar) dan abu-abu untuk data pendukung */
 :root{--kt0:#2f9488;--kt1:#26859a;--kt2:#2b7596;--kt3:#2f669b;--kt4:#35579b;--kt5:#434a98;--kt6:#533f95;--kt7:#633890;--kt8:#732f87;--kt9:#821f72;--kt10:#8c1650;--kt11:#6b0f2e;--kr:#a3afc0}:root[data-theme="dark"]{--kt0:#3e9c92;--kt1:#3f9faf;--kt2:#4aa0c6;--kt3:#5c9fdd;--kt4:#7a9fef;--kt5:#949cf5;--kt6:#ab97f4;--kt7:#c192f2;--kt8:#d98fe6;--kt9:#ed92cd;--kt10:#f79db4;--kt11:#ffb8a8;--kr:#66758c}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--kt0:#3e9c92;--kt1:#3f9faf;--kt2:#4aa0c6;--kt3:#5c9fdd;--kt4:#7a9fef;--kt5:#949cf5;--kt6:#ab97f4;--kt7:#c192f2;--kt8:#d98fe6;--kt9:#ed92cd;--kt10:#f79db4;--kt11:#ffb8a8;--kr:#66758c}}
-#hdbox .sc th{white-space:normal}#hdbox svg.tinggi{max-height:none;max-width:680px}#hdbox .hdh{margin:18px 0 6px;font-size:15px}#hdbox tr.hdq td{background:var(--ac)}#hdbox .lip svg.ch{margin-top:6px}#hdbox .lip .lg{margin:6px 0 10px}
+#hdbox .sc th{white-space:normal}#hdbox svg.tinggi{max-height:none;max-width:620px}#hdbox .hdh{margin:18px 0 6px;font-size:15px}#hdbox tr.hdq td{background:var(--ac)}#hdbox .lip svg.ch{margin-top:6px}#hdbox .lip .lg{margin:6px 0 10px}
 
 /* kartu 2D keruntuhan bendungan (tab 10) */
 :is(#gnbox,#hlbox) .gnket{font-size:13.5px;line-height:1.6;color:var(--mu);margin-top:10px}:is(#gnbox,#hlbox) .gnket b{color:var(--tx)}:is(#gnbox,#hlbox) .gnket .gnsalah{color:var(--err)}:is(#gnbox,#hlbox) .gnh{font-size:15px;margin:18px 0 6px}:is(#gnbox,#hlbox) .gnaksi{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}:is(#gnbox,#hlbox) .gnaksi .btn,:is(#gnbox,#hlbox) .gnput .btn,:is(#gnbox,#hlbox) .gnlap .btn{min-height:44px}

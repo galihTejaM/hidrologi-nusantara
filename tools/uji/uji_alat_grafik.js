@@ -110,5 +110,11 @@ const TABS=[0,4,6,1,2,11,8,9,10,7,3,5];
  const en=await pg.evaluate(()=>document.querySelector('#fqbox .chtb').textContent);
  cek('label tombol dalam bahasa Inggris',/Linear scale/.test(en)&&/Copy image/.test(en)&&/Copy data/.test(en),en);
  await c.close();
+ console.log('9. Contoh Way Apu dibuka langsung dari beranda (tanpa memuat ulang)');
+ {const c=await br.newContext({viewport:{width:1366,height:800}});await c.route('**/js/firebase-config.js',r=>r.fulfill({contentType:'application/javascript',body:'window.HIDRO_FIREBASE=null;'}));await c.route(/tile\.openstreetmap|arcgisonline|tile\./,r=>r.abort());
+  await c.addInitScript(()=>{localStorage.setItem('hidro-bahasa','id');localStorage.setItem('hidro-kenal','1');localStorage.setItem('hidro-kenal-baru','9999')});
+  const pg=await c.newPage();pg.on('pageerror',e=>err.push(e.message));await pg.goto(U);await pg.waitForSelector('#home .hcard',{timeout:60000});await sleep(1000);
+  await pg.evaluate(()=>[...document.querySelectorAll('#home .hcard')].find(e=>/Way Apu/.test(e.textContent)).click());await sleep(2500);
+  const n=await pg.evaluate(()=>document.querySelectorAll('main .chtb').length);cek('tombol PNG dan Salin data langsung ada',n>100,n);await c.close()}
  cek('tidak ada galat halaman',!err.length,err.slice(0,5));
  await br.close();console.log(`\nHasil: ${ok} lolos, ${gagal} gagal`);process.exit(gagal?1:0)})();
