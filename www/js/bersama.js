@@ -56,7 +56,8 @@ function kunciLain(t){const u=me();if(!t||!t.kunci||!u||t.kunci.uid===u.uid)retu
 // ---------- sinkron daftar pekerjaan bersama (dipanggil dari cloud.js saat sinkron) ----------
 // Daftar wajib dari server: getDocs saat luring mengembalikan daftar kosong, sehingga salinan di perangkat ikut terhapus.
 // k (opsional) = pelapor kemajuan dari cloud.js {tambah(n), mulai(), maju(0–1), jadi(), gagal(e)}
-async function sync(k){const u=me();if(!u)return {turun:0};
+// isi = dokumen pekerjaan bersama milik akun ini {alamat: data}, untuk perkiraan pemakaian cloud (pemakaian-cloud.js)
+async function sync(k){const u=me();if(!u)return {turun:0};const isi={};
  const snap=await getDocsFromServer(query(collection(db(),'tim'),where('anggota','array-contains',u.uid)));
  const baru={};snap.forEach(d=>baru[d.id]=d.data());const lama=tims;tims=baru;simpanIds();tertahan.clear();
  let turun=0,hilang=[];const lokal={};for(const p of await P().list())lokal[p.id]=p;
@@ -64,13 +65,13 @@ async function sync(k){const u=me();if(!u)return {turun:0};
  const perlu=[];
  for(const id of Object.keys(baru)){const l=lokal[id];
   if(l&&!l.tim){l.tim=id;await P().put(l)}
-  const d=await getDoc(doc(db(),'tim',id,'data','isi'));if(!d.exists()){kosong.add(id);continue}kosong.delete(id);const r=d.data();
+  const d=await getDoc(doc(db(),'tim',id,'data','isi'));if(!d.exists()){kosong.add(id);continue}kosong.delete(id);const r=d.data();if(baru[id].pemilik===u.uid)isi[`tim/${id}/data/isi`]=r;
   if(!l||String(r.updated||'')>String(l.updated||''))perlu.push([id,r]);
   else if(String(l.updated||'')>String(r.updated||''))tertahan.add(id)}
  if(k)k.tambah(perlu.length);
  for(const [id,r] of perlu){if(k)k.mulai();try{await C().pull(id,r,`tim/${id}/berkas`,{tim:id,hasil:r.hasil||null,maks:r.maks||0},k&&k.maju);turun++;if(k)k.jadi()}catch(e){if(!k)throw e;k.gagal(e)}}
  if(hilang.length)toast(T('Sesi grup sudah ditutup atau Anda dikeluarkan: {n}',{n:hilang.join(', ')}));
- dengar();bar();return {turun}}
+ dengar();bar();return {turun,isi}}
 
 // ---------- unggah isi (dipanggil cloud.js setiap pekerjaan bersama tersimpan) ----------
 async function push(p){const u=me();if(!u)return;
@@ -145,7 +146,7 @@ async function hapusAjakanTim(id){try{const q=await getDocs(query(collection(db(
 // hapus dari beranda: pemilik menghapus untuk semua anggota, anggota hanya keluar
 async function hapus(id){const u=me();if(!u)return true;try{let t=tims[id];if(!t){const s=await getDoc(doc(db(),'tim',id));t=s.exists()?s.data():null}if(!t)return true;
  if(t.pemilik===u.uid){await hapusAjakanTim(id);for(const sub of ['berkas','pesan','data']){const cs=await getDocs(collection(db(),'tim',id,sub)),r=[];cs.forEach(d=>r.push(d.ref));for(let i=0;i<r.length;i+=400){const b=writeBatch(db());r.slice(i,i+400).forEach(x=>b.delete(x));await b.commit()}}
-  if(t.kode&&t.kode.id)try{await deleteDoc(doc(db(),'undangan',t.kode.id))}catch(_){}await deleteDoc(doc(db(),'tim',id))}
+  if(t.kode&&t.kode.id)try{await deleteDoc(doc(db(),'undangan',t.kode.id))}catch(_){}await deleteDoc(doc(db(),'tim',id));if(window.HidroPakai)HidroPakai.lepas(`tim/${id}/data/isi`)}
  else{const v={anggota:(t.anggota||[]).filter(x=>x!==u.uid),['nama.'+u.uid]:deleteField()};if(t.kunci&&t.kunci.uid===u.uid)v.kunci=null;await updateDoc(doc(db(),'tim',id),v)}
  delete tims[id];simpanIds();return true}catch(e){status(T('Gagal: {e}',{e:e.code||e.message}));return false}}
 
@@ -400,6 +401,6 @@ function menu(cur){if(!cur||!me())return '';const t=cur.tim&&tims[cur.id];const 
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tbm]');if(!b)return;const cur=P().current();if(!cur)return;const a=b.dataset.tbm;setTimeout(()=>a==='anggota'?anggotaSheet(cur.id):a==='chat'?chat(cur.id):a==='tutupsesi'?tutupSheet(cur.id):a==='arsip'?arsipSheet(cur):ajakSheet(cur.id),220)});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-ui="gabung"]'))gabungSheet()});
 
-window.HidroBersama={sync,push,hapus,tutupSesi,adalahTim,kartu,menu,gabungSheet,anggotaSheet,ajakSheet,kirimSheet,chat,hapusAjakan:hapusAjakanTim,belumTerkirim:()=>[...Object.keys(kirim),...kosong,...tertahan],bacaSaja:()=>mode==='baca'&&!!aktif,tim:id=>tims[id],
+window.HidroBersama={sync,push,hapus,tutupSesi,adalahTim,milikSaya:id=>pemilikSaya(tims[id]),kartu,menu,gabungSheet,anggotaSheet,ajakSheet,kirimSheet,chat,hapusAjakan:hapusAjakanTim,belumTerkirim:()=>[...Object.keys(kirim),...kosong,...tertahan],bacaSaja:()=>mode==='baca'&&!!aktif,tim:id=>tims[id],
  _uji:{ambil,lepas,setujui,gabung,jadikan,kodeBaru,unggahAwal,kirimAjakan,state:()=>({aktif,mode,kunciAt,tims,kirim,masuk,pilih})}};
 if(me())cekBuka();

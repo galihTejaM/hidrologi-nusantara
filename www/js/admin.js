@@ -5,6 +5,7 @@
 // dan memblokir akun (blokir/{uid}: akun itu ditolak di semua koleksi; data tidak dihapus).
 // memberi masa pakai + Pekerjaan baru (izin/{uid}: 1 hari sampai 3 bulan, Off = terkunci),
 // dan menyalakan pita pemeliharaan untuk semua pengguna (status/aplikasi, pemeliharaan.js),
+// melihat perkiraan pemakaian penyimpanan cloud (pemakaian-cloud.js),
 // serta menulis pengumuman berkedaluwarsa untuk semua pengguna (status/pengumuman, pengumuman.js).
 // Isi pekerjaan pribadi dan chat privat tetap tidak bisa dibaca admin.
 import {doc,getDoc,getDocs,setDoc,deleteDoc,serverTimestamp,collection,query,limit,getCountFromServer} from '../lib/firebase/firebase-firestore.js';
@@ -15,9 +16,9 @@ const C=()=>window.HidroCloud,db=()=>C().db(),me=()=>C()&&C().user&&C().user();
 const SVG=(d,w)=>`<svg viewBox="0 0 24 24" width="${w||20}" height="${w||20}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const sheet=h=>window.HidroUI&&HidroUI.sheet&&HidroUI.sheet(h);
 const IC='<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2 2 4-4"/>';
-const MAKS=500;
+const MAKS=500,SEGAR=3e5; // daftar akun yang lebih lama dari 5 menit dibaca ulang saat panel dibuka
 
-let aktif=false,cekUid=null,akun=null,cari='',BLK=null,IZ=null;
+let aktif=false,cekUid=null,akun=null,akunAt=0,cari='',BLK=null,IZ=null;
 async function cek(paksa){const u=me();if(!u){aktif=false;cekUid=null;akun=null;return}if(cekUid===u.uid&&!paksa)return;cekUid=u.uid;
  try{const d=await getDoc(doc(db(),'admin',u.uid));if(me()&&me().uid===u.uid)aktif=d.exists()}catch(_){aktif=false}
  if(aktif)document.dispatchEvent(new Event('hidro-profil'))}
@@ -47,12 +48,13 @@ function render(st){const el=document.getElementById('admv');if(!el)return;
  const c=document.getElementById('adcari');if(c&&st.fokus){c.focus();c.setSelectionRange(c.value.length,c.value.length)}}
 
 let ST={};
-async function buka(){if(!aktif)return;ST={};
- sheet(`<h3 class="mhd">${T('Panel admin')}</h3><div id="adpm">${window.HidroPemeliharaan?HidroPemeliharaan.saklar():''}</div><div id="adpg">${window.HidroPengumuman?HidroPengumuman.baris():''}</div>${window.HidroKode?HidroKode.kartu():''}<div id="admv"></div>`);render(ST);
+const pakai=()=>{const e=document.getElementById('adpk');if(e&&window.HidroPakai)e.innerHTML=HidroPakai.kartu(akun)};
+async function buka(){if(!aktif)return;ST={};if(akun&&Date.now()-akunAt>SEGAR)akun=null;
+ sheet(`<h3 class="mhd">${T('Panel admin')}</h3><div id="adpm">${window.HidroPemeliharaan?HidroPemeliharaan.saklar():''}</div><div id="adpg">${window.HidroPengumuman?HidroPengumuman.baris():''}</div>${window.HidroKode?HidroKode.kartu():''}<div id="adpk"></div><div id="admv"></div>`);render(ST);pakai();
  const hit=async n=>{try{return (await getCountFromServer(collection(db(),n))).data().count}catch(_){return '–'}};
  Promise.all([hit('users'),hit('publik'),hit('tim')]).then(([a,b,c])=>{ST={pengguna:a,publik:b,tim:c};render(ST)});
- if(akun===null||akun===false){try{const s=await getDocs(query(collection(db(),'users'),limit(MAKS)));akun=[];s.forEach(d=>{const x=d.data();akun.push({id:d.id,nama:x.nama||'',email:x.email||'',wa:x.wa||'',dibuat:x.dibuat||null,dihapus:x.dihapus||null})});
-  akun.sort((a,b)=>ms(b.dibuat)-ms(a.dibuat)||String(a.nama).localeCompare(String(b.nama)))}catch(_){akun=false}}
+ if(akun===null||akun===false){try{const s=await getDocs(query(collection(db(),'users'),limit(MAKS)));akun=[];s.forEach(d=>{const x=d.data();akun.push({id:d.id,nama:x.nama||'',email:x.email||'',wa:x.wa||'',dibuat:x.dibuat||null,dihapus:x.dihapus||null,cloud:x.cloud||null,foto:String(x.foto||'').length})});akunAt=Date.now();
+  akun.sort((a,b)=>ms(b.dibuat)-ms(a.dibuat)||String(a.nama).localeCompare(String(b.nama)))}catch(_){akun=false}pakai()}
  if(BLK===null){try{const s=await getDocs(collection(db(),'blokir'));BLK={};s.forEach(d=>{BLK[d.id]=d.data()})}catch(_){BLK={}}}
  if(IZ===null){try{const s=await getDocs(collection(db(),'izin'));IZ={};s.forEach(d=>{IZ[d.id]=d.data()})}catch(_){IZ=null}}
  render(ST)}
