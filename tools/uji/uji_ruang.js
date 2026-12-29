@@ -21,7 +21,7 @@ const tahan=async(pg,sel,ms)=>{const b=await pg.$(sel);await b.evaluate(e=>e.scr
  const br=await chromium.launch();
  const buka=async(nama,email,lang)=>{const c=await br.newContext({viewport:{width:390,height:844},deviceScaleFactor:2});await c.route('**/js/firebase-config.js',r=>r.fulfill({contentType:'application/javascript',body:CFG}));
   await c.addInitScript(l=>{localStorage.setItem('hidro-bahasa',l);localStorage.setItem('hidro-kenal','1');localStorage.setItem('hidro-kenal-baru','9999')},lang||'id');
-  const pg=await c.newPage();pg.err=[];pg.on('pageerror',e=>pg.err.push(e.message));pg.on('dialog',d=>d.accept());await pg.goto(U);await pg.waitForSelector('#gform',{timeout:20000});
+  const pg=await c.newPage();pg.err=[];pg.on('pageerror',e=>pg.err.push(e.message));await pg.goto(U);await pg.waitForSelector('#gform',{timeout:20000});
   await pg.click('[data-g="up"]');await pg.fill('#gnm',nama);await pg.fill('#gwa','081234567890');await pg.fill('#gem',email);await pg.fill('#gpw','rahasia123');await pg.fill('#gpw2','rahasia123');await pg.click('#gsub');await verif(pg,email);
   await pg.waitForFunction(()=>!document.documentElement.classList.contains('locked')&&window.HidroCloud.user(),null,{timeout:20000});await sleep(1500);pg.uid=await pg.evaluate(()=>HidroCloud.user().uid);return pg};
  const A=await buka('Ani Hidro','ani@uji.id'),B=await buka('Budi Santoso','budi@uji.id'),M=await buka('Galih Admin','admin@uji.id');const E=await buka('Eve English','eve@uji.id','en');
@@ -94,7 +94,7 @@ const tahan=async(pg,sel,ms)=>{const b=await pg.$(sel);await b.evaluate(e=>e.scr
  await tahan(A,'.rm.me',2200);await A.waitForSelector('#rpop.on');
  const it2=await A.$$eval('#rpop .rpi [data-rp]',b=>b.map(x=>x.textContent.trim()));
  cek('pesan sendiri: popup hanya Hapus pesan',it2.join('|')==='Hapus pesan',it2);
- await A.click('[data-rp="hapus"]');await B.waitForFunction(()=>!/GPM IMERG/.test(document.getElementById('rgl').textContent),null,{timeout:10000});
+ await A.click('[data-rp="hapus"]');await A.click('#apdlg [data-apd="ok"]');await B.waitForFunction(()=>!/GPM IMERG/.test(document.getElementById('rgl').textContent),null,{timeout:10000});
  cek('pesan terhapus juga hilang di layar B',true);
  await M.evaluate(async()=>{await HidroAdmin.cek(true);HidroRuang.buka()});await M.waitForSelector('.rm:not(.me)');await sleep(800);
  await tahan(M,'.rm:not(.me)',2200);await M.waitForSelector('#rpop.on');

@@ -76,7 +76,7 @@ function siap(){if(!D||D.pakai===0||!Object.values(D.bab).some(t=>t.trim())||kos
  const par=k=>String(D.bab[k]||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
  URUT.forEach(k=>par(k).forEach(t=>sit(t,(a,m)=>{a.forEach(x=>pakai.add(x));return m})));
  const nilai=k=>{const x=X.F.find(y=>y.k===k);return x?x.v:null};
- return{jurnal:k=>par(k).map(t=>sit(t,a=>a.map(x=>'⟦'+x+'⟧').join('')).replace(/m³\/s/g,k==='abstract'?'m³/s':'m³/dt')),laporan:par,rujukan:[...pakai],model:D.model,
+ return{jurnal:k=>par(k).map(t=>sit(t,a=>a.map(x=>'⟦'+x+'⟧').join(''))),laporan:par,rujukan:[...pakai],model:D.model,
   // kesimpulan AI dianggap lengkap bila memuat distribusi, hujan 100 tahun, PMP, debit 100 tahun keempat HSS, dan PMF
   lengkap:(()=>{const t=par('kesimpulan').join(' ');return['distribusi','hujan_100','pmp',...HSS.flatMap(([k])=>['q100_'+nama(k),'pmf_'+nama(k)])].every(k=>{const v=nilai(k);return v==null||t.includes(v)})})(),
   pernyataan:`Kalimat pendahuluan, pembahasan, dan kesimpulan disusun dengan bantuan AI (${String(D.model).replace(/ · .*/,'')}); semua angka berasal dari hasil perhitungan, bukan dari AI.`}}
