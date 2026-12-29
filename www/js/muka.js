@@ -61,6 +61,12 @@ const NYAMAN=[['save','Tersimpan otomatis','Tersimpan di perangkat dan cloud, da
  ['lock','Aman','Autentikasi sidik jari dan penguncian otomatis.']];
 const HJ=[.18,.32,.62,1,.74,.46,.3,.2,.13,.08,.05,.03];   // bentuk hujan jam-jaman untuk ilustrasi, bukan hasil hitungan
 
+// halaman panduan publik (www/panduan/, Bahasa Indonesia). Hanya di website: di APK tautannya akan meninggalkan aplikasi.
+const PANDUAN=[['banjir-rencana-scs-cn.html','Banjir rencana metode SCS-CN'],['koreksi-bias-gpm-imerg.html','Koreksi bias hujan GPM IMERG'],['hujan-rencana-gumbel-log-pearson-iii.html','Hujan rencana Gumbel dan Log Pearson III']];
+const bagianPanduan=t=>native?'':`<section class="band pand" id="panduan"><div class="wrap">
+ <div class="shead"><h2>${t('Panduan perhitungan')}</h2><p class="lead">${t('Langkah, rumus, dan contoh hitungan yang dapat dibaca tanpa masuk akun. Tersedia dalam Bahasa Indonesia.')}</p></div>
+ <ul class="plist">${PANDUAN.map(p=>`<li><a href="panduan/${p[0]}">${ic(P.doc)}<span>${t(p[1])}</span></a></li>`).join('')}</ul>
+</div></section>`;
 function html(){const t=s=>esc(T(s));
  const kartuAndroid=native?`<p class="lead kecil">${t('Anda sedang menggunakan aplikasi Android. Pembaruan diberitahukan secara otomatis.')}</p>`
   :`<p class="lead kecil">${t('Berkas APK tersedia di halaman rilis. Mendukung autentikasi sidik jari dan pemberitahuan versi baru.')}</p><a class="btn blue" id="mkApk" href="#" target="_blank" rel="noopener" hidden>${t('Unduh APK')}</a>`;
@@ -163,6 +169,7 @@ function html(){const t=s=>esc(T(s));
   <div class="chip hl"><strong>${t('Setara HEC-HMS')}</strong><span>${t('Opsi perhitungan yang diuji terhadap HEC-HMS 4.14')}</span></div>
  </div>
 </div></section>
+${bagianPanduan(t)}
 <section class="band easy"><div class="wrap">
  <div class="shead"><h2>${t('Dirancang untuk mahasiswa hingga tenaga ahli')}</h2><p class="lead">${t('Tampilan ringkas dan mudah dibaca pada layar ponsel, dengan keterangan rinci yang dapat dibuka sesuai kebutuhan.')}</p></div>
  <div class="egrid">${NYAMAN.map(e=>`<div class="e"><i>${ic(P[e[0]])}</i><div><b>${t(e[1])}</b><span>${e[0]==='globe'?esc(T('Indonesia, English, 中文, dan 日本語.')):t(e[2])}</span></div></div>`).join('')}</div>

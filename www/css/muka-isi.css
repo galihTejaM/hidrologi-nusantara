@@ -269,6 +269,9 @@ header{position:relative;z-index:2;padding-top:env(safe-area-inset-top,0px)}
 
 /* dua cara */
 .ways{background:var(--soft)}
+.plist{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.plist a{display:flex;align-items:center;gap:12px;min-height:64px;height:100%;padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;font-weight:700;line-height:1.35}
+.plist svg{width:24px;height:24px;flex:none;color:var(--b3)}
 .wgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:30px}
 .w{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:12px;align-content:start}
 .w .btn{justify-self:start;margin-top:6px}

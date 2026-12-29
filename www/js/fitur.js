@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-29j',items:[
+ baru:[{id:'2026-12-29k',items:[
+   {i:'doc',t:'Panduan perhitungan di website',p:'Tiga panduan dengan contoh hitungan bisa dibaca tanpa masuk akun di hidrologinusantara.my.id/panduan.'}]},
+  {id:'2026-12-29j',items:[
    {i:'lock',t:'DEM disimpan di perangkat',p:'Berkas DEM tidak lagi dikirim ke cloud. Di perangkat lain angkanya tetap ada, dan berkas DEM bisa dimasukkan lagi di kartu 1.1.'}]},
   {id:'2026-12-29i',items:[
    {i:'wave',t:'Garis batas sungai',p:'Gambar garis masuk dan garis keluar melintang sungai di kartu 10.4, atau pasang garis usulan; grafik debit di garis keluar ikut tampil.'},
