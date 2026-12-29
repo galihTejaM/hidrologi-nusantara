@@ -1,0 +1,23 @@
+// Lokasi kartu pada peringatan [data perlu dilengkapi] (lokasi-data.js) dan status v pada kartu 3.3
+Lengkapi di	Complete in	请在此补充：	入力先：
+Kalibrasi ulang di	Recalibrate in	请重新率定：	再検定：
+Periksa di	Check in	请查看：	確認先：
+Periksa batasnya di	Check the boundary in	请检查边界：	境界の確認先：
+Lihat di	See	查看：	参照：
+Pilih di	Choose in	请选择：	選択先：
+Isi luas DAS di	Enter the catchment area in	请填写流域面积：	流域面積の入力先：
+Isi lintang DAS di	Enter the catchment latitude in	请填写流域纬度：	流域の緯度の入力先：
+Nilai v saat kalibrasi belum tercatat.	The v used in the calibration was not recorded.	未记录率定时使用的 v 值。	検定時の v の値は記録されていません。
+v berubah sesudah kalibrasi.	v was changed after the calibration.	率定后 v 已更改。	検定後に v が変更されました。
+Kalibrasi dengan v ini belum memenuhi batas kecocokan.	The calibration with this v does not meet the goodness-of-fit limits yet.	使用此 v 的率定尚未达到拟合标准。	この v での検定は適合基準を満たしていません。
+v ini digunakan dalam kalibrasi dengan debit terukur.	This v was used in the calibration against measured discharge.	此 v 已用于实测流量率定。	この v は実測流量による検定で使用されました。
+Biasanya ini sisa potongan poligon. Bila bukan sub-DAS, hapus centang Ikut pada tabel di atas.	These are usually leftover polygon slivers. If they are not sub-basins, untick Include in the table above.	这通常是多边形裁剪残片。如果不是子流域，请在上表取消勾选“计入”。	通常はポリゴンの切れ端です。小流域でない場合は、上の表で「含める」のチェックを外してください。
+Isi kolom CN pada tabel di bawah.	Fill in the CN column in the table below.	请填写下表的 CN 列。	下の表の CN 列に入力してください。
+Pilih CN-sub-DAS pada kartu ini.	Choose sub-basin CN in this card.	请在本卡片选择子流域 CN。	このカードで小流域 CN を選択してください。
+Isi CN pada kartu ini.	Enter the CN in this card.	请在本卡片填写 CN。	このカードで CN を入力してください。
+Isi lintang DAS pada kartu ini, atau impor batas DAS.	Enter the catchment latitude in this card, or import the catchment boundary.	请在本卡片填写流域纬度，或导入流域边界。	このカードで流域の緯度を入力するか、流域界を取り込んでください。
+Nilainya berasal dari pengukuran lapangan dan belum memiliki kotak isian.	The value comes from field survey and has no input box yet.	该值来自现场测量，目前没有输入框。	この値は現地測量によるもので、入力欄はまだありません。
+Penampang dan DEM diisi pada kartu ini.	Cross-sections and the DEM are entered in this card.	断面和 DEM 在本卡片填写。	断面と DEM はこのカードで入力します。
+Isi pada tabel penampang di kartu ini.	Enter it in the cross-section table in this card.	请在本卡片的断面表中填写。	このカードの断面表に入力してください。
+Isi pada kartu ini.	Enter it in this card.	请在本卡片填写。	このカードで入力してください。
+PMP resmi berasal dari kajian instansi berwenang dan belum memiliki kotak isian.	The official PMP comes from a study by the competent authority and has no input box yet.	官方 PMP 来自主管机构的研究，目前没有输入框。	公式の PMP は所管機関の検討によるもので、入力欄はまだありません。

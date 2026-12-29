@@ -12,7 +12,7 @@ const KURANG={hss:'Hidrograf tab 5 belum dapat dihitung.',harian:'[data perlu di
 const GH=HidroGrafikHarian,ULANG=1000;// banyaknya pengambilan ulang untuk rentang 90%, sama dengan kartu Selang kepercayaan
 const grafik=(H,L)=>GH.garis({t:'Hidrograf hujan 1, 2, dan 3 hari',k:'skenario-harian'},L,H.r.map((x,i)=>({q:x.q,c:WARNA[i],n:x.n+' hari',smooth:1,sw:2.4,dash:x.n===2?'7 5':'',z:x.n===2?1:0})));
 const baris=(nm,H,fn)=>`<tr><td>${nm}</td>${H.r.map(x=>`<td>${fn(x)}</td>`).join('')}</tr>`;
-function hasil(L,k,F){const H=HidroBerurutan.hitung(L,k,F.v);if(H.kurang)return{h:`<div class="nt mt">${KURANG[H.kurang]}</div>`,n:''};
+function hasil(L,k,F){const H=HidroBerurutan.hitung(L,k,F.v);if(H.kurang)return{h:`<div class="nt open mt"><span>${KURANG[H.kurang]}</span> ${H.kurang==='pmp'?'':HidroLokasi.isi(...({hss:['das'],distribusi:['dist','','Pilih di']}[H.kurang]||['impor']))}</div>`,n:''};
  const [a,b,c]=H.r,A=HidroBerurutan.semuaKala(H.B),M=HidroBerurutan.pmf(H.B),AM=M?[...A,M]:A,kering=HidroBerurutan.keringLagi(H.B,b,H.T),U=[b,c].map(x=>[x,HidroBerurutan.urutan(H.B,x,H.T)]),K=HidroBerurutan.kepekaan(H.B,b,a,H.T,ULANG),m=H.r.reduce((x,y)=>y.qp>x.qp?y:x),T=GH.Tt(H.T),TJ=GH.nmT(H.T),kali=(x,y)=>y>0?g(x/y,2):'-';
  const inti=m===a?'<b>Hujan 1 hari memberi debit puncak terbesar.</b>':`<b>Hujan ${m.n} hari memberi debit puncak terbesar,</b> <span>${kali(m.qp,a.qp)} kali hujan 1 hari.</span>`;
  const h=`<p class="hdinti">${inti} <span>Volume banjir 3 hari ${kali(c.vol,a.vol)} kali volume 1 hari.</span></p>
@@ -26,7 +26,7 @@ function hasil(L,k,F){const H=HidroBerurutan.hitung(L,k,F.v);if(H.kurang)return{
  ${GH.kalaRingkas(AM,H.T)}
  ${[0,1,2].map(j=>`<h3 class="hdh">Hidrograf hujan ${(j+1)*24} jam, semua kala ulang</h3>${GH.kala(A,j,L)}${lip('hdkala'+(j+1),`Rincian hujan ${(j+1)*24} jam, semua kala ulang`,GH.kalaTabel(AM,j,H.T))}`).join('')}
  <div class="sm open mt">Bentuk kurva 48 dan 72 jam dapat berbeda antar kala ulang karena kejadian tengahnya berbeda; tahunnya ada di tabel.</div>
- ${M?`<h3 class="hdh">Hidrograf PMF hujan 24, 48, dan 72 jam</h3>${GH.pmf(M,L)}<div class="nt open mt">PMP 48 dan 72 jam adalah taksiran karena faktor Km dibuat untuk hujan 24 jam. Desain akhir memerlukan PMP resmi [data perlu dilengkapi].</div><div class="sm open mt" id="hdarf">${GH.arfPmp(H.B)}</div>${lip('hdpmp','Perhitungan PMP 24, 48, dan 72 jam',GH.pmpTabel(H.B,M))}`:''}
+ ${M?`<h3 class="hdh">Hidrograf PMF hujan 24, 48, dan 72 jam</h3>${GH.pmf(M,L)}<div class="nt open mt">PMP 48 dan 72 jam adalah taksiran karena faktor Km dibuat untuk hujan 24 jam. Desain akhir memerlukan PMP resmi [data perlu dilengkapi]. <span>PMP resmi berasal dari kajian instansi berwenang dan belum memiliki kotak isian.</span></div><div class="sm open mt" id="hdarf">${GH.arfPmp(H.B)}</div>${lip('hdpmp','Perhitungan PMP 24, 48, dan 72 jam',GH.pmpTabel(H.B,M))}`:''}
  <h3 class="hdh"><span>Rincian ${TJ}</span></h3>
  ${lip('hdjam','Hujan tiap jam dan hidrograf',GH.simulasi(H,L))}
  ${lip('hdhari','Hujan dan resapan tiap hari',`${GH.resapan(H,kering)}<div class="sc" data-tc="1"><table><tr><th>Skenario</th><th>Hari ke-</th><th>Hujan (mm)</th><th>Meresap (mm)</th><th>Meresap (%)</th></tr>${[...H.r.map(x=>[x.n+' hari',x.hari]),['2 hari, tanah kering lagi',kering]].map(([nm,h])=>h.map((d,i)=>`<tr><td>${nm}</td><td>${i+1}</td><td>${g(d.P)}</td><td>${g(d.P-d.Pe)}</td><td>${d.P>0?g((d.P-d.Pe)/d.P*100,0):'-'}</td></tr>`).join('')).join('')}</table></div>
@@ -38,7 +38,7 @@ function hasil(L,k,F){const H=HidroBerurutan.hitung(L,k,F.v);if(H.kurang)return{
  ${H.tetap?'<div class="sm mt">Pola PSA 48 atau 72 jam di 5.1 diganti PSA 24 jam per hari di kartu ini, agar hujan berhari-hari tidak dihitung dua kali.</div>':''}`;
  return{h,n:H.r.map(x=>g(x.qp,0)).join(' / ')+' m³/s'}}
 function ketLaju(F){const e=$('hdfcket');if(!e)return;const h=F.t?`<span>Dari jenis tanah:</span> <span class="notr">${Object.keys(F.t.luas).sort().map(k=>`HSG ${k} ${f(F.t.luas[k]/F.t.A*100,1)}%`).join(', ')}</span><span>, rata-rata ${g(F.t.fc,2)} mm/jam. Ini taksiran, belum diuji di lapangan.</span>`
-  :'<span>[data perlu dilengkapi]</span> <span>Jenis tanah belum diimpor di tab 3, sehingga laju dianggap 0 mm/jam bila kotak ini kosong.</span>';
+  :'<span>[data perlu dilengkapi]</span> <span>Jenis tanah belum diimpor di tab 3, sehingga laju dianggap 0 mm/jam bila kotak ini kosong.</span> '+HidroLokasi.isi('impor');
  if(e.__h!==h){e.__h=h;e.innerHTML=h}const i=$('hdfc'),p=f(F.t?F.t.fc:0,2);if(i&&i.placeholder!==p)i.placeholder=p}
 window.HidroSkenarioHarian={laju};// dipakai ekspor Excel
 let digambar=null,lapor=false;const tampak=()=>{if(lapor)return true;const b=$('hdbox'),p=b&&b.closest('section');return !!(p&&!p.classList.contains('hid')&&!b.closest('.min'))};
