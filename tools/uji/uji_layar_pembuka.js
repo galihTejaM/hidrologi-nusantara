@@ -22,10 +22,11 @@ const MIME={'.html':'text/html; charset=utf-8','.js':'application/javascript; ch
    return pg.evaluate(()=>({a:HidroBoot.assets,l:HidroBoot.libs,s:HidroBoot.summary,warn:!!document.querySelector('#boot.warn'),teks:(document.getElementById('bres')||{}).innerText||'',tombol:[...document.querySelectorAll('#bres [data-boot]')].map(b=>b.dataset.boot),lebar:document.documentElement.scrollWidth<=innerWidth}))};
   pg.tutup=()=>c.close();return pg};
  // version.json (173 byte) memang ditanyakan berkala oleh updater.js
+ const BESAR=['/data/desa.txt','/data/wilayah-nama.txt','/data/zom-pmh.json','/data/pasut.bin','/data/i18n-analisa.js','/lib/exceljs.min.js'];
  const dua=()=>minta.filter((x,i)=>minta.indexOf(x)!==i&&x!=='/version.json');
  const kotak=pg=>pg.evaluate(()=>window.KOTAK||{});
  for(const [i,nm,o] of [[1,'Website, HP 360 px',{}],[2,'Website, laptop',{laptop:true}],[3,'APK',{apk:true}]]){console.log(i+'. '+nm);
-  const pg=await layar(o),a=await pg.buka(),k=await kotak(pg),b=await pg.buka(),k2=await kotak(pg);
+  const pg=await layar(o),a=await pg.buka(),awal=[...minta],k=await kotak(pg),b=await pg.buka(),k2=await kotak(pg);
   cek('pertama dibuka: semua aset dipindai dan utuh',a.a.n>100&&!a.a.bad.length&&!a.warn,a.a);
   cek('kotak di bawah garis: nama berkas dan persennya, paling banyak 5 baris, tidak keluar layar',k.n>3&&k.maks<=5&&k.baris.every(x=>/^\S+\.\w+ \d+%$/.test(x))&&k.baris.some(x=>/ 100%$/.test(x))&&k.bawah&&k.muat,k);
   cek('persen keseluruhan naik terus sampai 100%',k.p.every((x,i)=>!i||x>=k.p[i-1])&&k.p.at(-1)===100,k.p);
@@ -33,10 +34,12 @@ const MIME={'.html':'text/html; charset=utf-8','.js':'application/javascript; ch
   if(i===2){await pg.waitForFunction(()=>!document.getElementById('boot')&&typeof LAST!=='undefined'&&LAST&&LAST.sd&&window.HidroProyek,null,{timeout:60000});const q=await pg.evaluate(()=>[LAST.mS,LAST.lump.mS]);cek('Qp Way Apu tetap 518,9 dan 636,7 m³/s',Math.abs(q[0]-518.94)<.05&&Math.abs(q[1]-636.74)<.05,q);
    minta.length=0;await Promise.all([pg.waitForNavigation({waitUntil:'commit'}),pg.evaluate(()=>{HidroProyek.create({name:'Uji',meta:{awal:'kosong'}})})]);await pg.waitForFunction(()=>window.HidroBoot,null,{timeout:60000});
    cek('membuka Pekerjaan tidak memindai lagi',await pg.evaluate(()=>HidroBoot.assets.why==='utuh')&&!dua().length,dua())}
+  cek(o.apk?'APK memindai juga berkas besar yang jarang dipakai':'berkas besar yang jarang dipakai tidak ikut diunduh saat pertama dibuka',BESAR.every(x=>awal.includes(x)===!!o.apk),BESAR.filter(x=>awal.includes(x)!==!!o.apk));
+  const rusak=o.apk?'data/desa.txt':'css/app.css';
   if(i!==2){await new Promise(r=>setTimeout(r,5));manifest();const c=await pg.buka();cek('versi baru: dipindai sekali lagi',c.a.n===a.a.n&&!c.a.bad.length,c.a);
-   await new Promise(r=>setTimeout(r,5));manifest();fs.appendFileSync(path.join(dir,'data/desa.txt'),'x');const d=await pg.buka(),e=await pg.buka();
-   cek('berkas rusak: diperingatkan, juga saat dibuka lagi; tindakannya sesuai',[d,e].every(x=>x.warn&&/data\/desa\.txt/.test(x.teks)&&x.tombol.includes(o.apk?'rel':'ulang')),[d.a.bad,e.a,e.tombol]);
-   fs.copyFileSync(path.join(AKAR,'www/data/desa.txt'),path.join(dir,'data/desa.txt'));const f=await pg.buka();cek('berkas sudah benar: peringatan hilang',!f.warn&&!f.a.bad.length,f.a)}
+   await new Promise(r=>setTimeout(r,5));manifest();fs.appendFileSync(path.join(dir,rusak),' ');const d=await pg.buka(),e=await pg.buka();
+   cek('berkas rusak: diperingatkan, juga saat dibuka lagi; tindakannya sesuai',[d,e].every(x=>x.warn&&x.teks.includes(rusak)&&x.tombol.includes(o.apk?'rel':'ulang')),[d.a.bad,e.a,e.tombol]);
+   fs.copyFileSync(path.join(AKAR,'www',rusak),path.join(dir,rusak));const f=await pg.buka();cek('berkas sudah benar: peringatan hilang',!f.warn&&!f.a.bad.length,f.a)}
   await pg.tutup()}
  console.log('4. Skrip gagal dimuat di website');
  fs.rmSync(path.join(dir,'asset-manifest.json'));hilang.add('/js/giuh.js');const KATA={id:/Muat ulang halaman ini/,en:/Reload this page/,zh:/请重新加载/,ja:/再読み込みしてください/};

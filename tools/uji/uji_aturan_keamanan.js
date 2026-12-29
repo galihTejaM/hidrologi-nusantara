@@ -36,6 +36,13 @@ async function cek(nama,p){try{await p;ok++;console.log('  ✓',nama)}catch(e){g
  await cek('komentar > 500 huruf ditolak',assertFails(setDoc(doc(B,'publik/maling_abcd/komentar/k1'),{uid:'budi',nama:'B',teks:'x'.repeat(501),at:ts})));
  await cek('komentar atas nama uid lain ditolak',assertFails(setDoc(doc(B,'publik/maling_abcd/komentar/k2'),{uid:'ani',nama:'Ani',teks:'x',at:ts})));
  await cek('emoji di luar daftar ditolak',assertFails(setDoc(doc(B,'publik/maling_abcd/reaksi/budi'),{e:'💩',at:ts})));
+ console.log('Potongan berkas');
+ await env.withSecurityRulesDisabled(c=>setDoc(doc(c.firestore(),'users/ani/projects/pot'),{name:'x'}));
+ const pot=(n,v)=>setDoc(doc(A,'users/ani/projects/pot/chunks/'+n),v);
+ await cek('potongan biasa dan daftar berkasnya diterima',assertSucceeds((async()=>{await pot('fl_0',{k:'fl',i:0,d:'x'.repeat(700000),at:ts});await pot('fl_meta',{k:'fl',meta:[{name:'a.csv',n:1}],parts:1})})()));
+ await cek('potongan lebih dari 720.000 karakter ditolak',assertFails(pot('fl_1',{k:'fl',i:1,d:'x'.repeat(720001),at:ts})));
+ await cek('potongan dengan isian lain ditolak',assertFails(pot('fl_1',{k:'fl',i:1,d:'x',sampah:'y'})));
+ await cek('nama potongan di luar pola ditolak',assertFails(pot('sampah',{d:'x'})));
  console.log('Izin + Pekerjaan baru');
  const S=ctx('super'),hari=864e5,izin=(uid,h,lalu)=>env.withSecurityRulesDisabled(c=>setDoc(doc(c.firestore(),'izin/'+uid),{hari:h,oleh:'super',at:Timestamp.fromMillis(Date.now()-lalu)}));
  await env.withSecurityRulesDisabled(async c=>{const f=c.firestore();await setDoc(doc(f,'admin/super'),{peran:'super'});await setDoc(doc(f,'users/dono/projects/lama'),{name:'lama'});
