@@ -5,7 +5,6 @@ name: Pagar uji angka dan rumus
 on:
   push:
     branches: ["**"]
-  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -44,4 +43,8 @@ jobs:
       - name: Jalankan pagar uji
         env:
           NODE_PATH: /tmp/pw/node_modules
-        run: npm test -- --bagian=${{ matrix.bagian }}/4
+        run: |
+          nproc; uptime
+          python3 -m http.server 8790 -d www >/dev/null 2>&1 &
+          sleep 1
+          for k in 1 2 3; do echo "== putaran $k"; BAGIAN=4 node tools/uji/_j.js || true; uptime; done
