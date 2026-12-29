@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layar "bukan versi resmi" dan tanda versi percobaan (MainActivity.java) -->
+<resources>
+    <string name="mod_judul">Aplikasi ini bukan versi resmi</string>
+    <string name="mod_isi">Isi aplikasi ini sudah diubah orang lain, jadi hasil hitungannya tidak bisa dipercaya. Hapus aplikasi ini, lalu pasang versi resmi. Gratis.</string>
+    <string name="mod_tombol">Unduh versi resmi</string>
+    <string name="nama_percobaan">Percobaan Hidrologi</string>
+    <string name="tanda_percobaan">Versi percobaan, bukan rilis resmi</string>
+</resources>

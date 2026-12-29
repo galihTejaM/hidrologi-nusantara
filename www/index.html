@@ -15,11 +15,11 @@
 <script src="js/dialog-aplikasi.js"></script>
 <script>if(window.HidroI18n&&HidroI18n.lang!=="id")document.write('<script src="data/i18n-analisa.js"><\/script><script src="js/i18n-dom.js"><\/script>')</script>
 <script src="js/angka-lokal.js"></script>
-<script src="js/tema.js"></script>
+<script src="js/tema.js"></script><script src="js/tampilan-gaya.js"></script>
 <script>if(window.HIDRO_FIREBASE)document.documentElement.classList.add("locked")</script>
 <script src="data/wayapu.js"></script>
 <script src="js/platform.js"></script>
-<link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/bersama.css"><link rel="stylesheet" href="css/asisten.css"><link rel="stylesheet" href="css/desktop.css" media="(min-width:1100px)"><link rel="stylesheet" href="css/rapi.css"><link rel="stylesheet" href="css/dialog-aplikasi.css"><link rel="stylesheet" href="css/muka.css"><link rel="stylesheet" href="css/peta-banjir.css"><link rel="stylesheet" href="css/pemeliharaan.css"></head><body>
+<link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/bersama.css"><link rel="stylesheet" href="css/asisten.css"><link rel="stylesheet" href="css/desktop.css" media="(min-width:1100px)"><link rel="stylesheet" href="css/rapi.css"><link rel="stylesheet" href="css/dialog-aplikasi.css"><link rel="stylesheet" href="css/muka.css"><link rel="stylesheet" href="css/peta-banjir.css"><link rel="stylesheet" href="css/pemeliharaan.css"><link rel="stylesheet" href="css/pengumuman.css"><link rel="stylesheet" href="css/sinkron-beranda.css"><link rel="stylesheet" href="css/timbul.css"></head><body>
 <div id="boot" role="status" aria-live="polite"><div class="bwrap"><div class="glogo"><svg viewBox="0 1.5 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 6.5a3.5 3.5 0 0 1 .5 7"/><path d="M8.6 16.6l-.6 1.4M12.3 16.2l-.6 1.8M16 16.6l-.6 1.4"/><path d="M4 21.8c1.3-1 2.7-1 4 0s2.7 1 4 0 2.7-1 4 0 2.7 1 4 0"/></svg></div><h1 data-i18n>Hidrologi Nusantara</h1><p class="gtag" data-i18n>Analisa Hujan dan Banjir</p>
 <div class="btrack"><div id="bbar"></div></div><div class="bst"><p id="bstep" data-i18n>Menyiapkan aplikasi…</p><b id="bpersen" aria-hidden="true"></b></div><div id="bfile" class="notr" aria-hidden="true" hidden></div><p id="bsum" class="bsum"></p><div id="bres"></div><p id="bver" class="bver"></p></div></div>
 <script>(function(){var v=document.querySelector('meta[name="versi-aplikasi"]').content;if(v)document.getElementById("bver").textContent=window.T?T("Versi {v}",{v:v}):"Versi "+v})()</script>
@@ -64,7 +64,8 @@
 <script src="js/inti.js"></script>
 <script src="js/kartu-ringkas.js"></script>
 <script src="js/hujan-jam-jaman.js"></script>
-<script src="js/kalibrasi-waduk.js"></script>
+<script src="js/kalibrasi-waduk.js"></script><script src="js/geometri-bangunan.js"></script><script src="js/geometri-gambar.js"></script>
+<script src="js/geometri-3d.js"></script><script src="js/geometri-kartu.js"></script><script src="js/template-geometri.js"></script>
 <script src="js/selang-kepercayaan.js"></script>
 <script src="js/sensitivitas-subdas.js"></script>
 <script src="js/idf-rasional.js"></script>
@@ -76,7 +77,7 @@
 <script src="js/saran-distribusi.js"></script>
 <script src="js/bilah-tab5.js"></script>
 <script src="js/laporan-perhitungan.js"></script><script src="js/pratinjau.js"></script>
-<script src="js/hec-hms.js"></script><script src="js/hms-mesin.js"></script><script src="js/pembanding.js"></script><script src="js/keruntuhan.js"></script><script src="js/keruntuhan-kartu.js"></script><script src="js/hujan-berurutan.js"></script><script src="js/skenario-harian-grafik.js"></script><script src="js/skenario-harian-kartu.js"></script><script src="js/kepekaan.js"></script><script src="js/kepekaan-kartu.js"></script><script src="js/hujan-config.js"></script><script src="js/hujan-imerg.js"></script><script src="js/banjir-kejadian.js"></script><script src="js/banjir-kejadian-kartu.js"></script><script src="js/genangan-medan.js"></script><script src="js/pasang-surut.js"></script><script src="js/genangan-sumber.js"></script><script src="js/genangan-peta.js"></script><script src="js/genangan-grafik.js"></script><script src="js/layar-penuh.js"></script><script src="js/alur-sungai.js"></script><script src="js/alur-citra.js"></script><script src="js/alur-terbaru.js"></script><script src="js/genangan-kartu.js"></script><script src="js/hulu-medan.js"></script><script src="js/hulu-peta3d.js"></script><script src="js/hulu-kartu.js"></script>
+<script src="js/hec-hms.js"></script><script src="js/hms-mesin.js"></script><script src="js/pembanding.js"></script><script src="js/keruntuhan.js"></script><script src="js/keruntuhan-kartu.js"></script><script src="js/hujan-berurutan.js"></script><script src="js/skenario-harian-grafik.js"></script><script src="js/skenario-harian-kartu.js"></script><script src="js/kepekaan.js"></script><script src="js/kepekaan-kartu.js"></script><script src="js/hujan-config.js"></script><script src="js/hujan-imerg.js"></script><script src="js/banjir-kejadian.js"></script><script src="js/banjir-kejadian-kartu.js"></script><script src="js/pengosongan-waduk.js"></script><script src="js/genangan-debit.js"></script><script src="js/genangan-medan.js"></script><script src="js/pasang-surut.js"></script><script src="js/genangan-sumber.js"></script><script src="js/genangan-peta.js"></script><script src="js/genangan-grafik.js"></script><script src="js/layar-penuh.js"></script><script src="js/alur-sungai.js"></script><script src="js/alur-citra.js"></script><script src="js/alur-terbaru.js"></script><script src="js/genangan-asal.js"></script><script src="js/genangan-kartu.js"></script><script src="js/hulu-medan.js"></script><script src="js/air-bergerak.js"></script><script src="js/bendungan-peta3d.js"></script><script src="js/hulu-peta3d.js"></script><script src="js/hulu-kartu.js"></script>
 <script src="js/giuh.js"></script><script src="js/delineasi.js"></script><script src="js/nama-subdas.js"></script><script src="js/cn-otomatis.js"></script><script src="js/gama.js"></script><script src="js/musim.js"></script><script src="js/sajian.js"></script><script src="js/kehilangan.js"></script><script src="js/pasangan.js"></script><script src="js/tata.js"></script><script src="js/das-otomatis.js"></script>
 <script src="js/cn-kartu.js"></script><script src="js/subtab-das.js"></script><script src="js/alur-kartu.js"></script>
 <script src="js/skenario.js"></script>
@@ -104,7 +105,7 @@
 <script src="js/kosong.js"></script><script src="js/project.js"></script>
 <script src="js/form-proyek.js"></script>
 <script src="js/pilih.js"></script>
-<script src="js/ui.js"></script>
+<script src="js/sinkron-beranda.js"></script><script src="js/ui.js"></script>
 <script src="js/indikator.js"></script>
 <script src="js/globe.js"></script>
 <script src="js/cuaca.js"></script>
@@ -126,4 +127,5 @@
 <script type="module" src="js/pesan.js"></script>
 <script type="module" src="js/ruang.js"></script>
 <script type="module" src="js/pemeliharaan.js"></script>
-<script type="module" src="js/admin.js"></script><script type="module" src="js/izin-pekerjaan.js"></script><script>/* SheetJS (impor/ekspor Excel) dimuat setelah halaman siap agar pembukaan pertama lebih cepat */addEventListener("load",function(){if(window.XLSX)return;var s=document.createElement("script");s.src="lib/xlsx.full.min.js";document.head.appendChild(s)})</script></body></html>
+<script type="module" src="js/pengumuman.js"></script>
+<script type="module" src="js/admin.js"></script><script type="module" src="js/izin-pekerjaan.js"></script><script type="module" src="js/kode-redeem.js"></script><script>/* SheetJS (impor/ekspor Excel) dimuat setelah halaman siap agar pembukaan pertama lebih cepat */addEventListener("load",function(){if(window.XLSX)return;var s=document.createElement("script");s.src="lib/xlsx.full.min.js";document.head.appendChild(s)})</script></body></html>

@@ -1,0 +1,12 @@
+// Bendungan hasil desain di peta banjir 3D (kartu 10.4)
+Lihat bendungan	View dam	查看大坝	ダムを見る
+Lihat semua	View all	查看全部	全体を見る
+Muka waduk	Reservoir level	水库水位	貯水位
+Lebar rekahan	Breach width	溃口宽度	決壊幅
+Melimpas	Overtopping	漫顶	越流
+Bendungan digambar dari kartu Geometri bangunan; hanya tampilan, bukan hitungan.	The dam is drawn from the Structure geometry card; it is for display only, not a calculation.	大坝根据“建筑物几何尺寸”卡片绘制，仅供显示，不参与计算。	ダムは「構造物の形状」カードから描画しています。表示のみで、計算ではありません。
+Letak dan arahnya diperkirakan dari bentuk lembah. Isi koordinat kedua sandaran supaya tepat.	Its position and direction are estimated from the valley shape. Enter both abutment coordinates to make them exact.	位置和方向根据河谷形状估计。请输入两岸坝肩坐标以准确定位。	位置と向きは谷の形から推定しています。両岸の取付部の座標を入力すると正確になります。
+Medan peta di dekat sandaran lebih rendah dari muka waduk. Periksa koordinat sandaran.	The map terrain near the abutments is lower than the reservoir level. Check the abutment coordinates.	坝肩附近的地图地形低于水库水位。请检查坝肩坐标。	取付部付近の地形が貯水位より低くなっています。取付部の座標を確認してください。
+Elevasi dasarnya berbeda # m dari peta, jadi gambarnya didudukkan di dasar sungai.	Its base elevation differs from the map by # m, so the drawing is placed on the river bed.	其底部高程与地图相差 # m，因此图形放置在河床上。	底部標高が地図と # m 異なるため、図は河床に合わせています。
+Muka waduk diperkirakan dari air yang sudah keluar.	The reservoir level is estimated from the water already released.	水库水位根据已流出的水量估计。	貯水位はすでに流出した水量から推定しています。
+Isi kartu Geometri bangunan supaya bendungannya ikut tergambar.	Fill in the Structure geometry card to have the dam drawn too.	填写“建筑物几何尺寸”卡片后，大坝也会显示在图中。	「構造物の形状」カードに入力すると、ダムも描画されます。

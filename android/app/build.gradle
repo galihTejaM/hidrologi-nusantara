@@ -9,6 +9,10 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode((System.getenv("BUILD_NO") ?: "1").toInteger())
         versionName(System.getenv("VER") ?: "0.1.0") // 0.M.P, dihitung di apk.yml (tiap 100 build naik satu)
+        manifestPlaceholders = [namaAplikasi: "@string/app_name"]
+        // Anti-mod (PemeriksaKunci.java): kosong = tidak diperiksa. Diisi hanya pada build release berkunci, di buildTypes.
+        buildConfigField "String", "SIDIK_KUNCI", '""'
+        buildConfigField "boolean", "PERCOBAAN", "true"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -20,6 +24,18 @@ android {
     // (di GitHub Actions dibuat dari Secret KUNCI_APK). Kunci harus selalu sama agar APK baru bisa menimpa APK lama
     // dan Masuk dengan Google tetap jalan. Tanpa variabel itu, build memakai kunci debug bawaan komputer (hanya percobaan).
     def kunciApk = System.getenv("KUNCI_APK_BERKAS")
+    // APK_RESMI=1 hanya diisi apk.yml di cabang utama. Selain itu APK bertanda "versi percobaan".
+    def apkResmi = System.getenv("APK_RESMI") == "1"
+    if (apkResmi && !kunciApk) throw new GradleException("APK resmi harus memakai kunci tanda tangan resmi (KUNCI_APK_BERKAS), supaya anti-mod menyala.")
+    // Sidik SHA-256 sertifikat dibaca dari kunci yang dipakai menandatangani, jadi APK selalu mengenali tanda tangannya sendiri.
+    def sidikKunci = ""
+    if (kunciApk) {
+        def toko = java.security.KeyStore.getInstance(file(kunciApk), "android".toCharArray())
+        sidikKunci = java.security.MessageDigest.getInstance("SHA-256").digest(toko.getCertificate("androiddebugkey").encoded).encodeHex().toString()
+    }
+    buildFeatures {
+        buildConfig = true
+    }
     signingConfigs {
         if (kunciApk) {
             resmi {
@@ -33,6 +49,9 @@ android {
     buildTypes {
         release {
             signingConfig kunciApk ? signingConfigs.resmi : signingConfigs.debug
+            buildConfigField "String", "SIDIK_KUNCI", "\"${sidikKunci}\""
+            buildConfigField "boolean", "PERCOBAAN", apkResmi ? "false" : "true"
+            if (!apkResmi) manifestPlaceholders = [namaAplikasi: "@string/nama_percobaan"]
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

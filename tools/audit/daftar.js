@@ -23,7 +23,7 @@ const TINGKAT={
  {n:'cek_lintas_versi',p:'audit/cek_lintas_versi.js',k:'Simpan dan pulihkan',parah:'Kritis'},
  {n:'cek_layar',p:'audit/cek_layar.js',k:'Tampilan',parah:'Sedang',perlu:'axe'},
  {n:'cek_bahasa --kamus',p:'audit/cek_bahasa.js',a:['--kamus'],k:'Galat dan bahasa',parah:'Sedang',ganti:'cek_bahasa'},
- ...uji('Tampilan','Sedang',['uji_tampilan_bersih','uji_tata_letak','uji_subtab_subdas','uji_hp_sederhana','uji_kursor_grafik','uji_urutan_bahasa','uji_versi_website','uji_dialog_aplikasi']),
+ ...uji('Tampilan','Sedang',['uji_tampilan_bersih','uji_tata_letak','uji_subtab_subdas','uji_hp_sederhana','uji_kursor_grafik','uji_urutan_bahasa','uji_versi_website','uji_dialog_aplikasi','uji_tampilan_timbul']),
 ]},
 3:{nama:'Mendalam',kapan:'setiap rilis',isi:[
  {n:'cek_das_acak',p:'audit/cek_das_acak.js',k:'Angka dan rumus',parah:'Kritis'},
@@ -42,8 +42,8 @@ const TINGKAT={
  {n:'cek_kode --keamanan',p:'audit/cek_kode.js',a:['--keamanan'],k:'Keamanan',parah:'Tinggi'},
  {n:'uji_hujan_server',p:'uji/uji_hujan_server.mjs',k:'Keamanan',parah:'Tinggi'},
  {n:'uji_asisten_server',p:'uji/uji_asisten_server.mjs',k:'Keamanan',parah:'Tinggi',perlu:'worker'},
- ...uji('Keamanan','Kritis',['uji_aturan_keamanan','uji_aturan_bersama','uji_aturan_ajakan','uji_aturan_pemeliharaan','uji_keamanan_login'],{perlu:'emulator'}),
- ...uji('Akun dan cloud','Tinggi',['uji_ruang','uji_blokir','uji_izin_pekerjaan','uji_pemeliharaan','uji_foto_publik'],{perlu:'emulator'}),
+ ...uji('Keamanan','Kritis',['uji_aturan_keamanan','uji_aturan_bersama','uji_aturan_ajakan','uji_aturan_pemeliharaan','uji_aturan_pengumuman','uji_keamanan_login'],{perlu:'emulator'}),
+ ...uji('Akun dan cloud','Tinggi',['uji_ruang','uji_blokir','uji_izin_pekerjaan','uji_kode_redeem','uji_pemeliharaan','uji_pengumuman','uji_sinkron_beranda','uji_foto_publik'],{perlu:'emulator'}),
  {n:'uji_aksesibilitas',p:'uji/uji_aksesibilitas.js',k:'Tampilan',parah:'Sedang',perlu:'emulator',buruk:/- \[(critical|serious)\]|geser samping YA/},
  // menghapus semua akun dan dokumen emulator, jadi paling akhir
  ...uji('Keamanan','Kritis',['uji_xss_lanjut'],{perlu:'emulator'}),

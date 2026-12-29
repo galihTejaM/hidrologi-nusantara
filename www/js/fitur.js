@@ -30,9 +30,9 @@ window.HidroFitur={
   {n:'5',tab:2,t:'Hidrograf banjir',items:['Waktu konsentrasi: Kirpich, Bransby Williams, NRCS, Kerby, kecepatan NRCS','Pola hujan Mononobe + ABM, Tanimoto, SCS, Huff, PSA-007, dan pola empiris','HSS SCS, Snyder, ITB-1/2, dan Nakayasu (pilihan Setara HEC-HMS)','Aliran dasar konstan atau Recession, sub-DAS dengan Muskingum']},
   {n:'6',tab:11,t:'Analisis lanjutan',items:['Kepekaan parameter, skenario CN dan lag, dan skenario otomatis','Dua pasangan metode Modul BTB: SCS-CN + SCS dan Green-Ampt + Snyder','HSS Gama I dan pembanding hujan efektif (φ, Horton, Green-Ampt)','Metode Rasional, rumus lama, dan hasil program lain','Hujan rencana per titik GPM dan pembanding stasiun']},
   {n:'7',tab:8,t:'Kalibrasi & validasi',items:['Kalibrasi HSS dengan debit atau TMA teramati (NSE, RSR, PBIAS)','Frekuensi debit tercatat','Saran HSS menurut kecocokan dengan data']},
-  {n:'8',tab:9,t:'Penelusuran waduk',items:['Penelusuran banjir waduk, banjir desain SNI 3432, dan tinggi jagaan','Keruntuhan bendungan: debit bobol dan penelusuran ke hilir']},
+  {n:'8',tab:9,t:'Penelusuran waduk',items:['Geometri bendungan, check dam, dan sabodam dengan gambar otomatis PNG dan DXF','Penelusuran banjir waduk, banjir desain SNI 3432, dan tinggi jagaan','Keruntuhan bendungan: debit bobol dan penelusuran ke hilir']},
   {n:'9',tab:10,t:'Debit andalan',items:['ET0 Penman-Monteith FAO-56, Hargreaves, atau isian sendiri','Debit bulanan F.J. Mock atau NRECA','Debit andalan Q50, Q70, Q80, Q90 per bulan','Perkiraan debit musim dari prediksi musim BMKG']},
-  {n:'10',tab:7,t:'Plotting peta',items:['Peta DAS siap cetak (A4/A3, judul, skala)','Peta dasar satelit, relief, atau jalan','Animasi genangan 2D keruntuhan bendungan']},
+  {n:'10',tab:7,t:'Plotting peta',items:['Peta DAS siap cetak (A4/A3, judul, skala)','Peta dasar satelit, relief, atau jalan','Animasi genangan 2D banjir dan keruntuhan bendungan']},
   {n:'11',tab:3,t:'Export & laporan',items:['Naskah artikel Word dan PDF','Laporan perhitungan lengkap (PDF)','Excel hasil dan Excel analisa dengan rumus aktif','Isian HEC-HMS','Daftar cek analisa dengan lokasi dan langkah tiap butir']},
   {n:'12',tab:5,t:'Readme',items:['Penjelasan rumus, padanan HEC-HMS, dan referensi','Uji acuan perhitungan (benchmark)']},
   {n:'',tab:-1,t:'Aplikasi',items:['Akun, ingat saya, sidik jari, kunci otomatis saat ditinggal','Simpan otomatis di HP dan cloud, bisa dipakai luring','Pekerjaan bersama 2–4 orang, diskusi, dan Ruang publikasi','Ekspor dan impor pekerjaan (.hidro)','Tema cerah/gelap, kontras tinggi, ukuran huruf, 4 bahasa','Prakiraan cuaca BMKG di beranda dan pembaruan aplikasi']}],
@@ -41,8 +41,28 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-28b',items:[
+ baru:[{id:'2026-12-29e',items:[
    {i:'globe',t:'Alamat website baru',p:'Website kini di hidrologinusantara.my.id. Alamat lama tetap bisa dibuka. Pekerjaan yang hanya tersimpan di browser tetap di alamat lama, jadi simpan ke cloud dulu.'}]},
+  {id:'2026-12-29d',items:[
+   {i:'lock',t:'Kode redeem masa pakai',p:'Punya kode dari admin? Aktifkan sendiri di Setelan, Kode redeem.'}]},
+  {id:'2026-12-29c',items:[
+   {i:'chat',t:'Pengumuman di halaman awal',p:'Kabar penting dari pengelola aplikasi tampil di halaman muka dan beranda, lalu hilang sendiri setelah masa berlakunya.'}]},
+  {id:'2026-12-29b',items:[
+   {i:'wave',t:'Rumus debit pintu radial',p:'Pintu radial di kartu 8.1 kini punya rumus sendiri; pekerjaan lama tetap memakai angkanya sampai Anda menggantinya.'}]},
+  {id:'2026-12-29a',items:[
+   {i:'lock',t:'Pemeriksaan keaslian APK',p:'Aplikasi Android menolak dibuka bila isinya sudah diubah orang lain.'}]},
+  {id:'2026-12-28h',items:[
+   {i:'wave',t:'Bendungan runtuh di peta 3D',p:'Ketuk Lihat bendungan di peta kartu 10.4: desain dari kartu 8.1 tampil di lokasinya, rekahannya membesar, dan muka waduknya turun.'}]},
+  {id:'2026-12-28g',items:[
+   {i:'eye',t:'Pilihan tampilan Original dan Timbul',p:'Ketuk ikon palet di kiri ikon info di beranda; Timbul memakai kartu dan tombol yang lembut di semua tab.'}]},
+  {id:'2026-12-28f',items:[
+   {i:'wave',t:'2D genangan banjir',p:'Kartu 10.4 kini juga menghitung banjir sungai, banjir lewat spillway, dan banjir overtopping. Debitnya dari tab 5 atau data Anda sendiri.'}]},
+  {id:'2026-12-28e',items:[
+   {i:'map',t:'Geometri bangunan dan gambar otomatis',p:'Pilih bendungan, check dam, atau sabodam di kartu 8.1, isi ukurannya atau unggah template Excel, dan gambarnya langsung jadi: tampak 3D yang bisa diputar serta gambar berwarna dengan ukuran.'}]},
+  {id:'2026-12-28d',items:[
+   {i:'wave',t:'Gerakan air lebih alami',p:'Air di peta kartu 10.4 dan 10.5 kini bergelombang dan hanyut mengikuti arus. Kecepatan animasi, opasitas air, dan opasitas partikel bisa diatur.'}]},
+  {id:'2026-12-28c',items:[
+   {i:'save',t:'Daftar pekerjaan di beranda',p:'Pekerjaan dari cloud muncul satu per satu dengan kemajuannya. Bila gagal, aplikasi mencoba lagi sendiri, atau ketuk Muat ulang (tiap 2 menit).'}]},
   {id:'2026-12-28a',items:[
    {i:'wave',t:'Air sampai ke laut dan pasang surut',p:'Peta banjir di hilir bendungan (kartu 10.4) kini menggambar air sampai ke laut. Muka laut di muara bisa diisi sendiri atau diperkirakan dari pasang surut menurut tanggal dan jam.'},
    {i:'globe',t:'Warna kecepatan tiap 0,5 m/s',p:'Warna kecepatan air di peta kartu 10.4 dan 10.5 kini berganti setiap 0,5 m/s, dari 0 sampai 7 m/s ke atas, sama di peta, legenda, dan laporan.'}]},
@@ -68,7 +88,7 @@ window.HidroFitur={
    {id:'2026-12-25f',items:[
    {i:'map',t:'Mode hitungan banjir 2D hulu',p:'Pilih Standar untuk semua HP, atau Performa tinggi yang lebih teliti untuk HP kelas atas (kartu 10.5).'}]},
   {id:'2026-12-25e',items:[
-   {i:'map',t:'Lebar sungai di banjir 2D hulu',p:'Isi lebar sungai bila ada datanya, lalu lihat debit 2D beserta rentangnya (kartu 10.5).'}]},
+   {i:'map',t:'Lebar sungai di banjir 2D hulu',p:'Isi lebar sungai bila ada datanya supaya aliran di sungainya lebih sesuai (kartu 10.5).'}]},
   {id:'2026-12-25d',items:[
    {i:'map',t:'Peta banjir hulu 3D',p:'Putar DAS dalam 3D dan lihat partikel arus mengikuti laju air (kartu 10.5).'},
    {i:'map',t:'Animasi banjir layar penuh',p:'Peta, tombol Putar, dan semua grafik berjajar dalam satu layar (kartu 10.4 dan 10.5).'}]},

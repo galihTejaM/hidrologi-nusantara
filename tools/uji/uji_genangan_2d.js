@@ -1,9 +1,9 @@
-// Uji kartu 10.4 2D keruntuhan bendungan (genangan-mesin, -medan, -sumber, -peta, -kartu).
+// Uji kartu 10.4 2D genangan banjir (genangan-mesin, -medan, -sumber, -peta, -kartu).
 // 1. mesin vs acuan independen: danau diam; gelombang di bidang datar (solusi eksak de Almeida dkk. 2012, pers. 50–51); kedalaman normal Manning;
 //    neraca volume; inti JavaScript = inti WebAssembly
 //    palung sungai di dalam sel: kedalaman normal Manning, neraca, lembah bersungai sampai laut dan tidak bergantung ukuran sel
 // 2. medan: panjang derajat WGS84, isi celah, koreksi tajuk, laut, jalur air, tingkat bahaya ARR 2019
-// 3. kartu dengan lembah buatan: debit bobol vs rumus Froehlich, neraca, tabel = GeoTIFF unduhan, simpan-pulihkan, laporan, sinkron dengan 8.3, Qp tetap
+// 3. kartu dengan lembah buatan: debit bobol vs rumus Froehlich, neraca, tabel = GeoTIFF unduhan, simpan-pulihkan, laporan, sinkron dengan 8.4, Qp tetap
 // 4. server elevasi mati, DEM pengguna, DAS di luar Maluku, tepi air saat diperbesar, pekerjaan kosong, 4 bahasa, HP 360 px, laptop, kontras, CPU 4x/6x
 // Semua layanan (elevasi, tutupan lahan, citra) ditiru di sini, tanpa internet.
 // Siapkan: python3 -m http.server 8790 -d www   lalu: node tools/uji/uji_genangan_2d.js
@@ -113,7 +113,7 @@ const HIJAU=png(8,8,()=>[40,120,60]),UB=new Map(),ubin=(z,x,y)=>{const k=[z,x,y]
   const lj=await pg.evaluate(()=>{const R=HidroGenanganKartu.hasil(),K=HidroGenanganPeta.KELAS.vm,h=K.w.map(w=>[1,3,5].map(i=>parseInt(w.slice(i,i+2),16)).join()),p=new Uint8ClampedArray(R.nx*R.ny*4);HidroGenanganPeta.piksel(R,'vm',0,0,0,1,R.nx,R.ny,p);let n=0,s=0;const A=new Set();for(let i=0;i<R.nx*R.ny;i++)if(p[4*i+3]&&R.hm[i]>=10){n++;const k=Math.min(14,Math.floor(R.vm[i]/50));A.add(k);if(h.indexOf([p[4*i],p[4*i+1],p[4*i+2]].join())!==k)s++}return{b:K.b.join(),u:new Set(h).size,n,s,k:A.size}});cek(`warna kecepatan berganti tiap 0,5 m/s sampai ≥ 7 (15 warna, ${lj.k} terpakai di ${lj.n} sel)`,lj.b==='0,0.5,1,1.5,2,2.5,3,3.5,4,4.5,5,5.5,6,6.5,7'&&lj.u===15&&lj.n>50&&!lj.s&&lj.k>2,lj);
   const L=await pg.evaluate(async()=>{const I=await rcIR();return{h:I.filter(b=>b.t==='h2c'&&/Genangan 2D/.test(b.x)).length,t:I.filter(b=>b.t==='tbl'&&/Waktu tiba dan kedalaman/.test(b.cap)).map(b=>b.rows.length),l:I.filter(b=>b.t==='tbl'&&/menurut tutupan lahan/.test(b.cap)).map(b=>b.rows.length)[0],g:I.filter(b=>b.t==='img'&&/di hilir bendungan/.test(b.cap)&&/genangan|tiba|tergenang/.test(b.cap)).length,k:I.filter(b=>/tidak menghitung tinggi muka air sungai, luas/.test(b.x||'')).length}});cek('laporan 11.2 memuat bagian genangan, 2 tabel, dan 3 peta, tanpa kalimat yang bertentangan',L.h===1&&L.t[0]===d.titik.length&&L.l===d.lh.length&&L.g===3&&!L.k,L);
   cek('debit banjir rencana tidak berubah',await kunci(pg)===K0);await ke10(pg);
-  await isi(pg,{krbhw:'40'});cek('hw diubah di 8.3: elevasi puncak ikut (93,175 m), hasil ditandai isiannya berubah, laporan tidak memakai hasil lama',await pg.evaluate(()=>gnatas.value==='93.175'&&/Isian berubah/.test(gnres.textContent)&&HidroGenanganKartu.laporan()===null));await isi(pg,{gnatas:'101'});
+  await isi(pg,{krbhw:'40'});cek('hw diubah di 8.4: elevasi puncak ikut (93,175 m), hasil ditandai isiannya berubah, laporan tidak memakai hasil lama',await pg.evaluate(()=>gnatas.value==='93.175'&&/Isian berubah/.test(gnres.textContent)&&HidroGenanganKartu.laporan()===null));await isi(pg,{gnatas:'101'});
   // simpan-pulihkan
   await pg.evaluate(async()=>{await HidroProyek.save()});await sleep(900);const F=await pg.evaluate(async()=>{const c=HidroProyek.current();return c?(await HidroProyek.get(c.id)).fields:null});
   cek('tersimpan: isian dan ringkasan saja (< 4 KB)',F&&F['#gndas']==='53.175'&&F['#gndata']&&F['#gndata'].length<4000,F&&Object.keys(F).filter(k=>/gn/.test(k)).map(k=>[k,String(F[k]).length]));

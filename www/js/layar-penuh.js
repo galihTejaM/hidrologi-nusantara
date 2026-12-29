@@ -1,4 +1,4 @@
-// ===== Layar penuh untuk peta animasi banjir (kartu 2D keruntuhan bendungan dan 2D banjir di hulu bendungan) =====
+// ===== Layar penuh untuk peta animasi banjir (kartu 2D genangan banjir dan 2D banjir di hulu bendungan) =====
 // Peta beserta tombolnya dipindahkan sementara ke dialog setinggi layar, dengan semua grafik waktu berjajar mendatar di bawahnya.
 // Dialog dipasang di dalam kartu supaya gaya dan penerjemah kartu tetap berlaku. Di website layar perangkat ikut penuh; di APK dialognya sudah menutup layar.
 // HP mendatar: peta mengisi seluruh layar, semua tombol melayang di atasnya, dan grafik dibuka dengan tombol Grafik (gaya di css/peta-banjir.css).

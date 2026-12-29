@@ -1,4 +1,4 @@
-// ===== Peta animasi genangan 2D (kanvas) untuk kartu 2D keruntuhan bendungan, tab 10 =====
+// ===== Peta animasi genangan 2D (kanvas) untuk kartu 2D genangan banjir, tab 10 =====
 // Hanya tampilan: data dari genangan-kerja.js. Kedalaman bingkai disimpan sebagai uint8 berskala akar, kecepatan int8 berskala akar.
 (function(){'use strict';
 const LAPIS={d:'Animasi',hm:'Kedalaman maks',vm:'Kecepatan maks',tb:'Waktu tiba',bh:'Tingkat bahaya',lh:'Lahan tergenang'};
@@ -15,7 +15,8 @@ const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),kelas=(k,v)=>{let i=k.b
 const lokal=t=>LOC==='id-ID'?t:t.replace(/(\d),(\d)/g,'$1.$2'),legenda=(k,R)=>{const q=KELAS[k];return q.w.map((w,i)=>[w,lokal(T(q.t[i]))]).filter((_,i)=>k!=='lh'||R.lhAda[i])};
 // legenda kecepatan: satu bilah dengan kotak sama lebar, angka tiap 1 m/s tepat di batas kotaknya
 const angkaLaju=q=>q.b.map((v,i)=>[v,i/q.b.length]).filter(([v])=>v%1===0).map(([v,x],i,a)=>[(i===a.length-1?'≥ ':'')+v,x]);
-const bilah=q=>{const n=q.w.length,A=angkaLaju(q);return`<span class="hltg lj notr"><u style="background:linear-gradient(90deg,${q.w.map((w,i)=>`${w} ${(i/n*100).toFixed(2)}% ${((i+1)/n*100).toFixed(2)}%`).join(',')})"></u><span>${A.map(([t,x],i)=>`<em${i&&i<A.length-1?` style="left:${(x*100).toFixed(2)}%"`:''}>${t}</em>`).join('')}</span></span>`};
+// mulus = warna menerus, tiap warna tepat di tengah kelasnya (animasi di peta 2D/3D)
+const bilah=(q,mulus)=>{const n=q.w.length,A=angkaLaju(q);return`<span class="hltg lj notr"><u style="background:linear-gradient(90deg,${q.w.map((w,i)=>mulus?`${w} ${((i+.5)/n*100).toFixed(2)}%`:`${w} ${(i/n*100).toFixed(2)}% ${((i+1)/n*100).toFixed(2)}%`).join(',')})"></u><span>${A.map(([t,x],i)=>`<em${i&&i<A.length-1?` style="left:${(x*100).toFixed(2)}%"`:''}>${t}</em>`).join('')}</span></span>`};
 // ---------- gambar air pada ketelitian layar ----------
 // Nilai antar pusat sel diinterpolasi bilinear untuk tiap piksel layar, jadi tepi genangan tetap tajam dan halus pada zum berapa pun.
 // Hanya cara menggambar: angka di tabel, info titik, dan GeoTIFF tetap nilai asli tiap sel. Tepi air = kedalaman 0,1 m.

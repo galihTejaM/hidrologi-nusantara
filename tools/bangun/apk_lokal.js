@@ -5,7 +5,7 @@
 // Semua dikerjakan pada salinan di bangun-lokal/kerja, jadi berkas repositori tidak berubah.
 // Kunci tanda tangan resmi tidak ada di repo: tunjuk berkasnya lewat KUNCI_APK_BERKAS, atau APK memakai kunci percobaan komputer ini.
 // Skrip ini sengaja TIDAK bisa menerbitkan apa pun: tidak ada rilis GitHub, website, atau token.
-const fs=require('fs'),os=require('os'),path=require('path'),crypto=require('crypto'),{spawnSync}=require('child_process');
+const fs=require('fs'),os=require('os'),path=require('path'),crypto=require('crypto'),{spawnSync}=require('child_process'),{menyala}=require('./periksa_anti_mod');
 const AKAR=path.join(__dirname,'..','..'),KELUAR=path.join(AKAR,'bangun-lokal'),KERJA=path.join(KELUAR,'kerja'),WIN=process.platform==='win32';
 const SITUS='https://aplikasi-hidrologi.web.app/version.json';
 const XLSX={versi:'0.20.3',url:'https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz',sha256:'8dc73fc3b00203e72d176e85b50938627c7b086e607c682e8d3c22c02bb99fe8'};
@@ -75,6 +75,7 @@ function cekApk(apk,sdk,env){
  if(!ttd.ok)berhenti('Tanda tangan APK tidak sah: '+ttd.teks);
  const resmi=ttd.teks.includes(SHA1_KUNCI);
  if(env.KUNCI_APK_BERKAS&&!resmi)berhenti('Kunci tanda tangan APK berbeda dari APK sebelumnya, tidak akan bisa menimpa aplikasi yang ada.');
+ if(resmi&&!menyala(apk))berhenti('Anti-mod mati: sidik kunci resmi tidak ada di APK.');
  return resmi}
 
 async function bangun(){
@@ -87,7 +88,7 @@ async function bangun(){
  node('tools/bangun/cap_versi.js');node('tools/bangun/buat_manifest.js');
  node('node_modules/@capacitor/cli/bin/capacitor','sync','android');
  node('tools/bangun/cap_versi.js','--periksa','android/app/src/main/assets/public');
- const A=path.join(KERJA,'android'),env={...process.env,ANDROID_HOME:p.sdk,BUILD_NO:String(n),VER};
+ const A=path.join(KERJA,'android'),env={...process.env,ANDROID_HOME:p.sdk,BUILD_NO:String(n),VER,APK_RESMI:'0'};
  if(WIN)jalan('.\\gradlew.bat',['assembleRelease','--no-daemon'],{cwd:A,env,shell:true});else jalan('sh',['./gradlew','assembleRelease','--no-daemon'],{cwd:A,env});
  const asal=path.join(A,'app','build','outputs','apk','release','app-release.apk'),resmi=cekApk(asal,p.sdk,env);
  const hasil=path.join(KELUAR,`hidrologi-nusantara-ver${VER}.apk`);fs.copyFileSync(asal,hasil);

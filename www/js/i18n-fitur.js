@@ -1,5 +1,6 @@
 // Terjemahan: Setelan > Fitur yang tersedia (HidroFitur.modul di fitur.js). Kunci = teks Indonesia asli.
 (function(){if(!window.HidroI18n||!HidroI18n.add)return;HidroI18n.add({
+'Geometri bendungan, check dam, dan sabodam dengan gambar otomatis PNG dan DXF':['Dam, check dam, and sabo dam geometry with automatic PNG and DXF drawings','水坝、谷坊坝和砂防坝几何尺寸，自动生成 PNG 和 DXF 图纸','ダム・チェックダム・砂防堰堤の形状と PNG・DXF の自動作図'],
 'Peta cetak lebih rapi':['Tidier print map','打印地图更整洁','印刷用地図が見やすく'],
 'Legenda dua kolom, titik GPM bernomor, dan nama yang tidak saling menimpa di tab 10.':['Two-column legend, numbered GPM points and names that no longer overlap in tab 10.','第 10 页采用双列图例、带编号的 GPM 点，名称不再重叠。','タブ 10 は 2 列の凡例、番号付きの GPM 点、重ならない名称になりました。'],
 'Nama sub-DAS mengikuti data impor':['Sub-basin names follow the imported data','子流域名称沿用导入数据','サブ流域名はインポートしたデータに従います'],
@@ -156,6 +157,7 @@
 'Kalibrasi & validasi':['Calibration & validation','率定与验证','キャリブレーションと検証'],
 'Penelusuran waduk':['Reservoir routing','水库调洪演算','貯水池洪水追跡'],
 'Debit andalan':['Dependable flow','可靠流量','渇水流量（信頼流量）'],
+'Animasi genangan 2D banjir dan keruntuhan bendungan':['2D flood and dam-break animation','洪水与溃坝二维淹没动画','洪水とダム決壊の2次元氾濫アニメーション'],
 'Animasi genangan 2D keruntuhan bendungan':['2D dam-break flood animation','溃坝二维淹没动画','ダム決壊の2次元氾濫アニメーション'],
 'Plotting peta':['Map plotting','地图绘制','地図作成'],
 'Export & laporan':['Export & reports','导出与报告','エクスポートとレポート'],

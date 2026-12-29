@@ -1,4 +1,4 @@
-// Uji satu debit di semua tempat: penelusuran waduk (8.1), banjir desain (8.2), Ruang publikasi, kartu pembanding (5.6, 6.1, 6.4), Excel,
+// Uji satu debit di semua tempat: penelusuran waduk (8.2), banjir desain (8.3), Ruang publikasi, kartu pembanding (5.6, 6.1, 6.4), Excel,
 // dan kalibrasi (7.1) memakai model yang sama dengan tab 5, baik saat DAS dibagi sub-DAS maupun DAS utuh.
 // Acuan: tabel semua kala ulang tab 5, dan hitungan terpisah di berkas ini (SCS-CN, konvolusi, Muskingum ditulis ulang, tidak memakai fungsi aplikasi).
 const {chromium}=require('playwright');const ExcelJS=require('../../www/lib/exceljs.min.js');const sleep=ms=>new Promise(r=>setTimeout(r,ms));

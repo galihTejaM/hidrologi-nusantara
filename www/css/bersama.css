@@ -293,6 +293,14 @@ html.kgt #kgk{display:block}
 .izbt{margin-left:auto;flex:none}
 #pkunci .pkb button:only-child{grid-column:1/-1}
 html.izk .fab{filter:saturate(.45)}
+.pkkd{display:block;width:100%;min-height:44px;margin-top:6px;border:0;background:none;color:var(--tx);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* kode redeem: isian di Setelan dan daftar kode di Panel admin */
+.kdkt{margin:0 0 12px}.kdj{font-size:14px;font-weight:500}
+.pfl .kdin{text-transform:uppercase;letter-spacing:.06em;font-weight:600}.kdin::placeholder{font-weight:400}
+.kdk{font-variant-numeric:tabular-nums;letter-spacing:.04em;white-space:nowrap}
+.kdbr{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid var(--bd);border-radius:14px}.kdbr .kdk{font-size:18px}.kdbr .tbs,.kdb .tbs{min-height:44px;justify-content:center}
+.kdr{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--bd)}.kdr .ttx{display:grid;gap:2px;min-width:0}.kdr small{color:var(--mu)}.kdr.off .kdk{color:var(--mu);text-decoration:line-through}
+.kdb{display:grid;gap:6px;flex:none}
 .iznp{display:block;font-weight:600}
 @media (prefers-color-scheme:dark){.izst.on,.adr .adiz.on{color:#4ade80}}
 :root[data-theme="dark"] :is(.izst.on,.adr .adiz.on){color:#4ade80}:root[data-theme="light"] :is(.izst.on,.adr .adiz.on){color:#15803d}

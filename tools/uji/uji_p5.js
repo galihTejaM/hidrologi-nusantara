@@ -53,7 +53,7 @@ const creagerSI=(C,Akm)=>{const mi=Akm/2.589988,cfs=46*C*Math.pow(mi,0.894*Math.
  console.log('4. Bahasa Inggris');
  await pg.evaluate(()=>sessionStorage.setItem('uji-bhs','en'));await pg.reload();
  await pg.waitForFunction(()=>typeof LAST!=='undefined'&&LAST,null,{timeout:60000});await sleep(2500);
- const en=await pg.evaluate(()=>({c:document.querySelector('#crbox h2').textContent,s:document.querySelector('#sjbox h2').textContent,l:document.querySelector('label[for="sjtipe"]').textContent,o:[...document.querySelectorAll('#sjtipe option')].map(x=>x.textContent).join('|')}));
- cek('judul, label, pilihan diterjemahkan',/Creager curve/.test(en.c)&&/Design flood/.test(en.s)&&en.l==='Dam type'&&!/Urukan|Beton/.test(en.o),en);
+ const en=await pg.evaluate(()=>({c:document.querySelector('#crbox h2').textContent,s:document.querySelector('#sjbox h2').textContent,l:document.getElementById('sjtipe').closest('div').textContent,o:[...document.querySelectorAll('#sjtipe option')].map(x=>x.textContent).join('|')}));
+ cek('judul, label, pilihan diterjemahkan',/Creager curve/.test(en.c)&&/Design flood/.test(en.s)&&/Dam type/.test(en.l)&&!/Urukan|Beton/.test(en.o+en.l),en);
  cek('tanpa galat halaman',!err.length,err);
  console.log(`\n${ok} lulus, ${gagal} gagal`);await br.close();process.exit(gagal?1:0)})();

@@ -46,6 +46,8 @@ hujan efektif di DAS	effective rainfall in the watershed	流域有效降雨	流�
 Puncak model 2D #% lebih rendah dari hidrograf tab #.	The 2D model peak is #% lower than the tab # hydrograph.	二维模型洪峰比第 #2 页过程线低 #1%。	2Dモデルのピークはタブ#2より#1%低い値です。
 Puncak model 2D #% lebih tinggi dari hidrograf tab #.	The 2D model peak is #% higher than the tab # hydrograph.	二维模型洪峰比第 #2 页过程线高 #1%。	2Dモデルのピークはタブ#2より#1%高い値です。
 Debit desain tetap memakai hidrograf tab 5.	The design discharge still uses the tab 5 hydrograph.	设计流量仍采用第 5 页过程线。	設計流量は引き続きタブ5を使用します。
+Untuk melihat pola aliran, belum dikalibrasi.	For viewing the flow pattern; not yet calibrated.	仅用于查看水流形态，尚未率定。	流れの様子を見るためのもので、まだ検定していません。
+Luas DAS di peta # km², sedangkan luas di tab # # km².	The mapped watershed area is # km² but tab # uses # km².	地图流域面积为 # km²，而第 # 页为 # km²。	地図の流域面積は # km²、タブ#は # km² です。
 Debit di titik keluar DAS (m³/s)	Discharge at the watershed outlet (m³/s)	流域出口流量 (m³/s)	流域出口の流量 (m³/s)
 Hujan efektif (mm/jam)	Effective rainfall (mm/h)	有效降雨 (mm/h)	有効雨量 (mm/h)
 Di sepanjang sungai utama	Along the main river	沿主河道	本川に沿って
@@ -58,8 +60,14 @@ Debit banjir terukur untuk kalibrasi	Measured flood discharge for calibration	�
 Partikel arus	Flow particles	水流粒子	流れの粒子
 Riak air (hiasan, bukan hitungan)	Water ripples (visual effect, not computed)	水面波纹（视觉效果，非计算结果）	水面のさざ波（見た目の効果で、計算結果ではありません）
 Garis sungai tetap disambung ke hilir saat airnya tipis.	River lines stay connected downstream when the water is shallow.	水很浅时，河线仍向下游保持连续。	水が浅いときも、川の線は下流までつながって表示されます。
-Kerapatan	Density	密度	密度
-Kecepatan	Speed	速度	速さ
+Kerapatan partikel	Particle density	粒子密度	粒子の密度
+Kecepatan	Velocity	流速	流速
+Kecepatan gerak	Motion speed	运动速度	動きの速さ
+Kecepatan animasi	Animation speed	动画速度	アニメーション速度
+Air	Water	水体	水
+Partikel	Particles	粒子	粒子
+Opasitas partikel	Particle opacity	粒子不透明度	粒子の不透明度
+Opasitas air	Water opacity	水体不透明度	水の不透明度
 Tinggi medan	Terrain height	地形高度	地形の高さ
 Tampilan 3D	3D view	三维视图	3D表示
 Tampilan 2D	2D view	二维视图	2D表示

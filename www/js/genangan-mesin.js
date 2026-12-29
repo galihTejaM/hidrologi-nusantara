@@ -82,14 +82,18 @@ function Genangan(p){
  return S}
 // interpolasi linier hidrograf {t (detik), q}
 function debitDari(t,q){let k=0;return x=>{if(x<=t[0])return q[0];if(x>=t[t.length-1])return q[q.length-1];if(t[k]>x)k=0;while(t[k+1]<x)k++;return q[k]+(q[k+1]-q[k])*(x-t[k])/(t[k+1]-t[k])}}
+// Simpul sungai yang digambar berair banjir. Di dekat muara muka laut menahan muka air, jadi debit banjir sudah lewat walau airnya belum naik 0,1 m (batas waktu tiba);
+// simpul itu ikut digambar begitu tambahan debitnya terasa (> 1 m³/s dan > 2% debit awal), berurutan dari hulu. Hanya gambar: luas, kedalaman maks, dan waktu tiba tidak berubah.
+function sampai(S){const P=S.palung,n=S.sungai.i.length,t=S.tampil||(S.tampil=new Uint8Array(n)),A=S.acuan&&S.acuan.palung,b=Math.max(1,.02*P.Q0);let sambung=true;
+ for(let a=0;a+1<n;a++){if(S.tibaPalung[a])t[a]=1;else if(sambung&&!t[a]&&P.Q[a]-(A?A.Q[a]:P.Q0)>b)t[a]=1;sambung=sambung&&t[a]===1}return t}
 // ---------- bingkai animasi: kedalaman uint8 (skala akar, H = kedalaman penuh) dan kecepatan int8 (skala akar, 20 m/s) tiap 2 sel ----------
-function bingkai(S,G,H){const {nx,ny}=G,N=nx*ny,d=new Uint8Array(N),nvx=nx>>1,nvy=ny>>1,v=new Int8Array(nvx*nvy*2),P=S.palung,U=P&&S.sungai,K=new Map(),H0=S.acuan&&S.acuan.h,pasang=i=>H0&&H0[i]>0&&S.h[i]-H0[i]<.1;let n=0;
+function bingkai(S,G,H){const {nx,ny}=G,N=nx*ny,d=new Uint8Array(N),nvx=nx>>1,nvy=ny>>1,v=new Int8Array(nvx*nvy*2),P=S.palung,U=P&&S.sungai,K=new Map(),H0=S.acuan&&S.acuan.h,pasang=i=>H0&&H0[i]>0&&S.h[i]-H0[i]<.1,terlihat=P&&sampai(S);let n=0;
  // sel sungai yang sudah dicapai air: kedalaman dari dasar palung; selama belum meluap hanya selebar sungainya yang dihitung basah
- if(P)for(let a=0;a+1<U.i.length;a++){const i=U.i[a],q=S.tibaPalung[a]?P.kedalaman(a):0,A=G.dx*G.dy;K.set(i,a);if(q>=.05)d[i]=Math.max(1,Math.min(255,Math.round(Math.sqrt(q/H)*255)));if(q>=.1)n+=S.h[i]>=.1?1:Math.min(1,U.w[a]*U.L[a]/A)}
+ if(P)for(let a=0;a+1<U.i.length;a++){const i=U.i[a],q=terlihat[a]?P.kedalaman(a):0,A=G.dx*G.dy;K.set(i,a);if(q>=.05)d[i]=Math.max(1,Math.min(255,Math.round(Math.sqrt(q/H)*255)));if(q>=.1&&S.tibaPalung[a])n+=S.h[i]>=.1?1:Math.min(1,U.w[a]*U.L[a]/A)}
 
  for(let i=0;i<N;i++){const h=S.h[i];if(G.laut[i]||h<0.05||K.has(i)||pasang(i))continue;if(h>=0.1)n++;d[i]=Math.max(1,Math.min(255,Math.round(Math.sqrt(h/H)*255)))}
  const kod=w=>{const a=Math.min(127,Math.round(Math.sqrt(Math.abs(w)/20)*127));return w<0?-a:a};
- for(let r=0;r<nvy;r++)for(let c=0;c<nvx;c++){let u=0,w=0,m=0;for(let a=0;a<2;a++)for(let b=0;b<2;b++){const R=r*2+a,C=c*2+b,i=R*nx+C,h=S.h[i];const s=K.get(i);if(s!==undefined&&S.tibaPalung[s]){const q=P.kedalaman(s),j=U.i[s+1]-i,g=P.laju(s)*q*4;if(q>=.1){m+=q*4;if(j===1||j===-1)u+=g*j;else w+=j>0?g:-g}}if(h<0.1||G.laut[i]||pasang(i))continue;const x=(S.qx[i]+(C<nx-1?S.qx[i+1]:0))/2,y=(S.qy[i]+S.qy[i+nx])/2;u+=x;w+=y;m+=h}
+ for(let r=0;r<nvy;r++)for(let c=0;c<nvx;c++){let u=0,w=0,m=0;for(let a=0;a<2;a++)for(let b=0;b<2;b++){const R=r*2+a,C=c*2+b,i=R*nx+C,h=S.h[i];const s=K.get(i);if(s!==undefined&&terlihat[s]){const q=P.kedalaman(s),j=U.i[s+1]-i,g=P.laju(s)*q*4;if(q>=.1){m+=q*4;if(j===1||j===-1)u+=g*j;else w+=j>0?g:-g}}if(h<0.1||G.laut[i]||pasang(i))continue;const x=(S.qx[i]+(C<nx-1?S.qx[i+1]:0))/2,y=(S.qy[i]+S.qy[i+nx])/2;u+=x;w+=y;m+=h}
   if(m>0){v[(r*nvx+c)*2]=kod(u/m);v[(r*nvx+c)*2+1]=kod(w/m)}}
  return{d,v,luas:n*G.dx*G.dy/1e6}}
 function perekam(S,G,s){const H=s.H||36,M=Math.round(s.akhir/s.sel)+1,F=[],luas=[];let j=0;return{H,M,F,luas,nvx:G.nx>>1,nvy:G.ny>>1,langkah(){if(j>=M)return false;S.maju(j*s.sel);const b=bingkai(S,G,H);F.push(b);luas.push(+b.luas.toFixed(2));j++;return j<M}}}

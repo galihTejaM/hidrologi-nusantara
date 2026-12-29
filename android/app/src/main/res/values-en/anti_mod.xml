@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layar "bukan versi resmi" dan tanda versi percobaan (MainActivity.java) -->
+<resources>
+    <string name="mod_judul">This is not the official app</string>
+    <string name="mod_isi">Someone has altered this app, so its results cannot be trusted. Uninstall it, then install the official version. It is free.</string>
+    <string name="mod_tombol">Get the official version</string>
+    <string name="nama_percobaan">Trial Hidrologi</string>
+    <string name="tanda_percobaan">Trial version, not an official release</string>
+</resources>

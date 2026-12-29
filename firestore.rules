@@ -17,11 +17,20 @@ service cloud.firestore {
     }
     // status/aplikasi {pemeliharaan, at}: pita "Sedang pemeliharaan" di APK dan website. Boleh dibaca siapa pun, juga sebelum
     // masuk (isinya hanya nyala/mati dan waktunya); hanya superadmin yang bisa mengubah.
+    // status/pengumuman {judul, isi, habis, at}: pengumuman superadmin di halaman muka dan beranda. Sesudah habis (waktu server)
+    // tidak terbaca lagi selain oleh admin, dan siapa pun yang membuka aplikasi boleh menghapusnya (terhapus otomatis).
     match /status/{d} {
-      allow get: if d == 'aplikasi';
+      allow get: if d == 'aplikasi'
+        || (d == 'pengumuman' && (resource == null || resource.data.habis > request.time || admin()));
       allow create, update: if d == 'aplikasi' && admin()
         && baru().keys().hasOnly(['pemeliharaan','at']) && baru().keys().hasAll(['pemeliharaan','at'])
         && baru().pemeliharaan is bool && baru().at == request.time;
+      allow create, update: if d == 'pengumuman' && admin()
+        && baru().keys().hasOnly(['judul','isi','habis','at']) && baru().keys().hasAll(['judul','isi','habis','at'])
+        && teks(baru().judul, 80) && baru().judul.size() >= 3 && teks(baru().isi, 300) && baru().isi.size() >= 1
+        && baru().habis is timestamp && baru().habis > request.time && baru().habis < request.time + duration.value(367, 'd')
+        && baru().at == request.time;
+      allow delete: if d == 'pengumuman' && (admin() || resource.data.habis <= request.time);
     }
     // blokir/{uid}: dibuat/dihapus superadmin. Pemilik akun boleh membaca alasannya.
     // Admin tidak bisa memblokir dirinya sendiri atau admin lain.
@@ -61,6 +70,46 @@ service cloud.firestore {
       allow create, update: if admin() && baru().keys().hasOnly(['hari','oleh','at'])
         && baru().hari is int && baru().hari in [1, 3, 7, 30, 90] && baru().oleh == saya() && baru().at == request.time;
       allow delete: if admin();
+      // pengguna mengaktifkan kode redeem untuk dirinya: harus satu transaksi dengan kode/{kode}/pakai/{uid} yang belum ada.
+      // Izin yang masih aktif ditambah (at tetap, hari bertambah); yang sudah habis atau belum ada mulai dari waktu server.
+      function tukarSah() {
+        let d = baru();
+        return masuk() && saya() == uid && !admin()
+          && d.keys().hasOnly(['hari','oleh','at','kode']) && d.keys().hasAll(['hari','oleh','at','kode'])
+          && d.oleh == uid && d.hari is int && kodeBentuk(d.kode) && kodeBerlaku(d.kode)
+          && !exists(/databases/$(database)/documents/kode/$(d.kode)/pakai/$(uid))
+          && existsAfter(/databases/$(database)/documents/kode/$(d.kode)/pakai/$(uid));
+      }
+      function hariKode() { return get(/databases/$(database)/documents/kode/$(baru().kode)).data.hari; }
+      function masihAktif() { return resource.data.at + duration.value(resource.data.hari, 'd') > request.time; }
+      allow create: if tukarSah() && baru().at == request.time && baru().hari == hariKode();
+      allow update: if tukarSah() && (masihAktif()
+        ? baru().at == resource.data.at && baru().hari == resource.data.hari + hariKode()
+        : baru().at == request.time && baru().hari == hariKode());
+    }
+    // kode/{KODE} {hari, sampai, aktif, oleh, at}: kode redeem masa pakai buatan superadmin, berlaku untuk semua pengguna sampai
+    // waktu "sampai". Pengguna hanya bisa membaca kode yang sudah ia ketahui (tidak bisa melihat daftarnya).
+    function kodeBentuk(k) { return k is string && k.matches('[A-HJKMNP-Z2-9]{8}'); }
+    function kodeBerlaku(k) {
+      let p = /databases/$(database)/documents/kode/$(k);
+      return exists(p) && get(p).data.aktif == true && get(p).data.sampai > request.time;
+    }
+    match /kode/{k} {
+      allow get: if masuk();
+      allow list: if admin();
+      allow create: if admin() && kodeBentuk(k) && baru().keys().hasOnly(['hari','sampai','aktif','oleh','at'])
+        && baru().hari is int && baru().hari in [1, 3, 7, 30, 90] && baru().aktif == true && baru().oleh == saya() && baru().at == request.time
+        && baru().sampai is timestamp && baru().sampai > request.time && baru().sampai < request.time + duration.value(368, 'd');
+      allow update: if admin() && ubahHanya(['aktif']) && baru().aktif is bool;
+      // pakai/{uid}: tanda akun itu sudah memakai kode ini; tidak bisa diubah atau dihapus agar tidak dipakai dua kali.
+      // Hanya sah bila izin/{uid} ikut ditulis dari kode yang sama.
+      match /pakai/{uid} {
+        allow get: if masuk() && (saya() == uid || admin());
+        allow list: if admin();
+        allow create: if masuk() && saya() == uid && !admin() && baru().keys().hasOnly(['at']) && baru().at == request.time
+          && kodeBentuk(k) && kodeBerlaku(k)
+          && getAfter(/databases/$(database)/documents/izin/$(uid)).data.get('kode', '') == k;
+      }
     }
     function izinSaya() { return /databases/$(database)/documents/izin/$(saya()); }
     function izinAktif() {

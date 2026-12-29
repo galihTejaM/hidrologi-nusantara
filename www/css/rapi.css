@@ -37,6 +37,7 @@ html.rapi main .k>div.kmx{box-shadow:inset 0 0 0 2px var(--c3)}
 
 /* --- tabel rapat --- */
 html.rapi main section table th{font-size:11.5px;font-weight:700;color:var(--mu);background:color-mix(in srgb,var(--c1) 5%,var(--sf));border-bottom:1px solid var(--bd)}
+html.rapi main section table.tsk th:first-child{background:color-mix(in srgb,var(--c1) 5%,var(--sf))}
 html.rapi main section table td,html.rapi main section table th{padding:6px 9px}
 html.rapi main section table tbody tr:hover td{background:color-mix(in srgb,var(--c1) 5%,transparent)}
 
