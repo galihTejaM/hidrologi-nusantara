@@ -59,6 +59,32 @@ async function cek(nama,p){try{await p;ok++;console.log('  ✓',nama)}catch(e){g
  await cek('izin aktif: pekerjaan baru diterima',assertSucceeds(setDoc(doc(D,'users/dono/projects/n2'),{name:'x'})));
  for(const h of [1,3,7,30,90]){await izin('dono',h,h*hari-6e4);await cek(h+' hari: 1 menit sebelum habis masih diterima',assertSucceeds(setDoc(doc(D,'users/dono/projects/a'+h),{name:'x'})));
   await izin('dono',h,h*hari+1e3);await cek(h+' hari: setelah habis ditolak',assertFails(setDoc(doc(D,'users/dono/projects/b'+h),{name:'x'})))}
+ console.log('Kode redeem masa pakai');
+ {const K='7K4MQ2XP',K2='ABCDEFGH',hr=h=>Timestamp.fromMillis(Date.now()+h*hari),kd=(F,k,x)=>setDoc(doc(F,'kode/'+k),Object.assign({hari:7,sampai:hr(30),aktif:true,oleh:'super',at:ts},x||{}));
+ // satu tulisan bersama: tanda pakai + izin
+ const tukar=(F,uid,k,iz,tanpaPakai)=>{const b=writeBatch(F);if(!tanpaPakai)b.set(doc(F,`kode/${k}/pakai/${uid}`),{at:ts});if(iz)b.set(doc(F,'izin/'+uid),Object.assign({oleh:uid,kode:k},iz));return b.commit()};
+ const bersih=()=>env.withSecurityRulesDisabled(async c=>{for(const p of ['izin/dono','kode/'+K+'/pakai/dono','kode/'+K2+'/pakai/dono'])await deleteDoc(doc(c.firestore(),p))}),taruh=(k,x)=>env.withSecurityRulesDisabled(c=>setDoc(doc(c.firestore(),'kode/'+k),Object.assign({hari:7,sampai:hr(30),aktif:true,oleh:'super',at:Timestamp.now()},x||{})));
+ await bersih();
+ await cek('pengguna tidak bisa membuat kode',assertFails(kd(D,K,{oleh:'dono'})));await cek('admin membuat kode',assertSucceeds(kd(S,K)));
+ await cek('kode: lama di luar pilihan ditolak',assertFails(kd(S,K2,{hari:365})));await cek('kode: batas akhir lewat ditolak',assertFails(kd(S,K2,{sampai:hr(-1)})));await cek('kode: batas akhir lebih dari 1 tahun ditolak',assertFails(kd(S,K2,{sampai:hr(400)})));
+ await cek('kode: bentuk salah ditolak',assertFails(kd(S,'abc')));await cek('kode: lamanya tidak bisa diubah',assertFails(updateDoc(doc(S,'kode/'+K),{hari:90})));
+ await cek('pengguna membaca kode yang diketahui',assertSucceeds(getDoc(doc(D,'kode/'+K))));await cek('pengguna tidak bisa melihat daftar kode',assertFails(getDocs(collection(D,'kode'))));await cek('admin melihat daftar kode',assertSucceeds(getDocs(collection(S,'kode'))));
+ await cek('izin dari kode tanpa tanda pakai ditolak',assertFails(tukar(D,'dono',K,{hari:7,at:ts},true)));await cek('tanda pakai tanpa izin ditolak',assertFails(tukar(D,'dono',K,null)));
+ await cek('hari lebih dari isi kode ditolak',assertFails(tukar(D,'dono',K,{hari:90,at:ts})));await cek('waktu mulai palsu ditolak',assertFails(tukar(D,'dono',K,{hari:7,at:hr(20)})));
+ await cek('mengaktifkan untuk orang lain ditolak',assertFails(tukar(B,'dono',K,{hari:7,at:ts})));await cek('kode yang tidak ada ditolak',assertFails(tukar(D,'dono',K2,{hari:7,at:ts})));
+ await cek('admin tidak memakai kode',assertFails(tukar(S,'super',K,{hari:7,at:ts})));
+ await cek('kode sah diterima',assertSucceeds(tukar(D,'dono',K,{hari:7,at:ts})));await cek('setelah kode aktif: pekerjaan baru diterima',assertSucceeds(setDoc(doc(D,'users/dono/projects/k1'),{name:'x'})));
+ await cek('pengguna lain memakai kode yang sama',assertSucceeds(tukar(B,'budi',K,{hari:7,at:ts})));
+ const z=(await getDoc(doc(D,'izin/dono'))).data();
+ await cek('kode yang sama kedua kali ditolak',assertFails(tukar(D,'dono',K,{hari:14,at:z.at})));await cek('tanda pakai tidak bisa dihapus',assertFails(deleteDoc(doc(D,`kode/${K}/pakai/dono`))));
+ await taruh(K2,{hari:30});await cek('izin aktif: jumlah hari salah ditolak',assertFails(tukar(D,'dono',K2,{hari:67,at:z.at})));await cek('izin aktif: mulai ulang dari sekarang dengan jumlah ditambah ditolak',assertFails(tukar(D,'dono',K2,{hari:37,at:ts})));
+ await cek('izin aktif: sisa hari ditambah',assertSucceeds(tukar(D,'dono',K2,{hari:37,at:z.at})));await cek('pengguna tidak bisa menambah hari sendiri',assertFails(updateDoc(doc(D,'izin/dono'),{hari:90})));
+ await bersih();await izin('dono',3,4*hari);const l=(await getDoc(doc(D,'izin/dono'))).data();
+ await cek('izin habis: menyambung waktu lama ditolak',assertFails(tukar(D,'dono',K2,{hari:33,at:l.at})));await cek('izin habis: mulai dari waktu server',assertSucceeds(tukar(D,'dono',K2,{hari:30,at:ts})));
+ await bersih();await cek('admin mematikan kode',assertSucceeds(updateDoc(doc(S,'kode/'+K),{aktif:false})));await cek('kode dimatikan ditolak',assertFails(tukar(D,'dono',K,{hari:7,at:ts})));
+ await taruh(K,{sampai:hr(-0.001)});await cek('kode lewat batas akhir ditolak',assertFails(tukar(D,'dono',K,{hari:7,at:ts})));
+ await taruh(K);await env.withSecurityRulesDisabled(c=>setDoc(doc(c.firestore(),'blokir/dono'),{alasan:'uji'}));await cek('akun terblokir ditolak',assertFails(tukar(D,'dono',K,{hari:7,at:ts})));await env.withSecurityRulesDisabled(c=>deleteDoc(doc(c.firestore(),'blokir/dono')));
+ await bersih()}
  await izin('dono',7,0);await cek('admin menekan Off',assertSucceeds(deleteDoc(doc(S,'izin/dono'))));await cek('setelah Off: pekerjaan baru ditolak',assertFails(setDoc(doc(D,'users/dono/projects/n3'),{name:'x'})));
  await cek('admin tidak ikut terkunci',assertSucceeds(setDoc(doc(S,'users/super/projects/p'),{name:'x'})));
  // arsip Ruang chat: tanda Admin hanya dari superadmin, sama dengan pesan aslinya
