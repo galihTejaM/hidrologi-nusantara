@@ -1,5 +1,7 @@
 // Terjemahan: layar pengenalan aplikasi dan daftar fitur (fitur.js). Kunci = teks Indonesia asli.
 (function(){if(!window.HidroI18n||!HidroI18n.add)return;HidroI18n.add({
+'Alamat website baru':['New website address','新网站地址','新しいウェブサイトアドレス'],
+'Website kini di hidrologinusantara.my.id. Alamat lama tetap bisa dibuka. Pekerjaan yang hanya tersimpan di browser tetap di alamat lama, jadi simpan ke cloud dulu.':['The website is now at hidrologinusantara.my.id. The old address still works. Projects saved only in the browser stay at the old address, so save them to the cloud first.','网站现已改用 hidrologinusantara.my.id。旧地址仍可访问。仅保存在浏览器中的项目仍留在旧地址，请先保存到云端。','ウェブサイトは hidrologinusantara.my.id になりました。旧アドレスも引き続き利用できます。ブラウザにのみ保存したプロジェクトは旧アドレスに残るため、先にクラウドへ保存してください。'],
 'Geometri bangunan dan gambar otomatis':['Structure geometry and automatic drawings','建筑物几何尺寸与自动制图','構造物の形状と自動作図'],
 'Pilih bendungan, check dam, atau sabodam di kartu 8.1, isi ukurannya atau unggah template Excel, dan gambarnya langsung jadi: tampak 3D yang bisa diputar serta gambar berwarna dengan ukuran.':['Choose a dam, check dam, or sabo dam in card 8.1, enter its dimensions or upload the Excel template, and the drawings are made at once: a rotatable 3D view and coloured drawings with dimensions.','在卡片 8.1 中选择水坝、谷坊坝或砂防坝，输入尺寸或上传 Excel 模板，图形即刻生成：可旋转的三维视图和带尺寸的彩色图。','カード 8.1 でダム、チェックダム、砂防堰堤を選び、寸法を入力するか Excel テンプレートをアップロードすると、回転できる 3D 表示と寸法入りのカラー図がすぐに作成されます。'],
 'Banjir kejadian nyata':['Observed flood events','实际洪水事件','実際の洪水イベント'],
@@ -80,7 +82,7 @@
 ,'Ketuk tombol AI bundar untuk bertanya dari layar mana pun; geser untuk memindahkan.':['Tap the round AI button to ask from any screen; drag it to move it.','在任何界面点按圆形 AI 按钮即可提问；拖动可移动位置。','丸い AI ボタンをタップすると、どの画面からでも質問できます。ドラッグで移動できます。']
 ,'Saran langkah berikutnya dan arti tiap peringatan di setiap langkah.':['Next-step suggestions and the meaning of each warning in every step.','每一步都提供下一步建议和各项警告的含义。','各ステップで次の作業の提案と警告の意味を表示します。']
 ,'Versi website untuk laptop':['Website version for laptops','笔记本电脑网页版','ノートパソコン向けウェブ版']
-,'Buka aplikasi-hidrologi.web.app di Chrome. Pekerjaan sama dengan di HP.':['Open aplikasi-hidrologi.web.app in Chrome. Same projects as on your phone.','在 Chrome 中打开 aplikasi-hidrologi.web.app，项目与手机上相同。','Chrome で aplikasi-hidrologi.web.app を開けます。プロジェクトはスマホと共通です。']
+,'Buka hidrologinusantara.my.id di Chrome. Pekerjaan sama dengan di HP.':['Open hidrologinusantara.my.id in Chrome. Same projects as on your phone.','在 Chrome 中打开 hidrologinusantara.my.id，项目与手机上相同。','Chrome で hidrologinusantara.my.id を開けます。プロジェクトはスマホと共通です。']
 ,'Sub-DAS lebih teliti':['More accurate sub-catchments','子流域计算更精确','支流域の精度向上']
 ,'L, Lc, dan kemiringan diukur per sub-DAS dari DEM atau sungai.':['L, Lc and slope are measured per sub-catchment from the DEM or rivers.','L、Lc 和坡度按子流域由 DEM 或河流量测。','L、Lc、勾配を支流域ごとに DEM または河川から計測します。']
 ,'Statistik lanjutan hujan rencana':['Advanced design rainfall statistics','设计降雨高级统计','確率降雨量の高度な統計']
@@ -173,6 +175,8 @@
 "Pekerjaan dari cloud muncul satu per satu dengan kemajuannya. Bila gagal, aplikasi mencoba lagi sendiri, atau ketuk Muat ulang (tiap 2 menit).":["Cloud projects appear one by one with their progress. If it fails, the app retries by itself, or tap Reload (every 2 minutes).", "云端项目会逐个显示并附带进度。如果失败，应用会自动重试，也可点按“重新加载”（每 2 分钟一次）。", "クラウドのプロジェクトは進捗とともに順番に表示されます。失敗した場合は自動で再試行され、「再読み込み」（2 分ごと）も使えます。"],
 "Pilihan tampilan Original dan Timbul":["Choose the Original or Soft 3D look", "可选原始或浮雕外观", "オリジナルと立体の外観を選択"],
 "Ketuk ikon palet di kiri ikon info di beranda; Timbul memakai kartu dan tombol yang lembut di semua tab.":["Tap the palette icon to the left of the info icon on the home screen; Soft 3D uses soft cards and buttons in every tab.", "点按首页信息图标左侧的调色板图标；浮雕外观在所有标签页使用柔和的卡片和按钮。", "ホームの情報アイコンの左にあるパレットをタップします。立体では全タブのカードとボタンが柔らかな表示になります。"],
+"Citra terbaru yang lebih tajam":["Sharper latest imagery", "更清晰的最新影像", "より鮮明な最新画像"],
+"Peta alur sungai di kartu 10.4 punya tombol Citra terbaru (warna alami 10 m) dan Citra 2024.":["The river course map in card 10.4 has buttons for Latest image (10 m natural colour) and 2024 image.", "卡片 10.4 的河道地图新增“最新影像”（10 米自然色）和“2024 年影像”按钮。", "カード 10.4 の河道地図に「最新画像」（自然色 10 m）と「2024年の画像」のボタンを追加しました。"],
 "Pengumuman di halaman awal":["Announcements on the start page", "首页公告", "最初の画面のお知らせ"],
 "Kabar penting dari pengelola aplikasi tampil di halaman muka dan beranda, lalu hilang sendiri setelah masa berlakunya.":["Important news from the app team appears on the landing page and home screen, then disappears when it expires.", "应用管理方的重要消息会显示在欢迎页和首页，到期后自动消失。", "アプリ運営からの重要なお知らせがトップページとホームに表示され、期限が過ぎると自動で消えます。"],
 })})();

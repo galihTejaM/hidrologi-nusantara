@@ -24,6 +24,8 @@ const LARANG=new RegExp('so'+'baie','i'),kena=teks.filter(f=>!['AGENTS.md','tool
 cek('tidak ada nama software pembanding di tampilan atau kode',!kena.length,kena,'Sedang');
 // 4. sisa pengembangan (aturan D2)
 const sisa=[];js.forEach(f=>baca(f).split('\n').forEach((l,i)=>{const m=l.match(/console\.log\(|\bTODO\b|\bFIXME\b/);if(m)sisa.push(`${f}:${i+1} ${m[0]}`)}));
+const resmi=(baca('www/index.html').match(/<link rel="canonical" href="([^"]+)\/">/)||[])[1],tombol=(baca('www/js/firebase-config.js').match(/HIDRO_WEB_URL = "([^"]+)"/)||[])[1];
+cek('alamat resmi untuk mesin pencari (canonical) sama dengan HIDRO_WEB_URL',!!resmi&&resmi===tombol,`canonical ${resmi}, HIDRO_WEB_URL ${tombol}`,'Sedang');
 cek('tidak ada sisa console.log, TODO, atau FIXME di www/js',!sisa.length,sisa,'Rendah');
 // 4b. jendela bawaan peramban ("… says"): tidak mengikuti tema, bahasa, dan bentuk aplikasi; pakai HidroDialog (js/dialog-aplikasi.js)
 const bawaan=[];js.forEach(f=>baca(f).split('\n').forEach((l,i)=>{const m=l.match(/(?<![\w.$])(?:window\.)?(alert|confirm|prompt)\s*\(/);if(m)bawaan.push(`${f}:${i+1} ${m[1]}`)}));
