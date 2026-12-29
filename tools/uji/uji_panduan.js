@@ -45,6 +45,7 @@ const hitung=()=>{const o={},set=(k,v)=>{const e=document.getElementById(k);if(e
   const putus=[...h.matchAll(/href="(?!https?:|#)([^"]+)"/g)].map(m=>m[1]).filter(u=>{const p=path.join(DIR,u);return !fs.existsSync(p)||(fs.statSync(p).isDirectory()&&!fs.existsSync(path.join(p,'index.html')))}),jangkar=[...h.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]).filter(i=>!h.includes(`id="${i}"`));
   cek(`${f}: tautan dan jangkar tidak putus, tanpa kata "gratis"`,!putus.length&&!jangkar.length&&!/gratis/i.test(h),{putus,jangkar})}
  // tampilan
+ let giliran=Promise.resolve();
  for(const [n,w,hh,sentuh] of [['hp',360,800,true],['laptop',1366,768,false]])for(const tema of ['light','dark'])await Promise.all(berkas.map(async f=>{
   const c=await br.newContext({viewport:{width:w,height:hh},hasTouch:sentuh,colorScheme:tema}),pg=await c.newPage(),err=[];pg.on('pageerror',e=>err.push(e.message));pg.on('requestfailed',r=>err.push(r.url()));
   await pg.goto(`${U}/panduan/${f}`);await pg.evaluate(()=>document.fonts.ready);
@@ -54,7 +55,8 @@ const hitung=()=>{const o={},set=(k,v)=>{const e=document.getElementById(k);if(e
     const kecil=[...document.querySelectorAll('header a,.tb,.isi a,.lain a,.kartu a,summary')].filter(e=>e.getBoundingClientRect().height<44).map(e=>e.textContent.slice(0,30));
     return{geser:document.documentElement.scrollWidth-innerWidth,min,di,kecil}});
   cek(`${f} ${n} ${tema}: tanpa geser samping, kontras ≥ 4,5 (${u.min.toFixed(1)}), sasaran sentuh ≥ 44 px, tanpa galat`,u.geser<=0&&u.min>=4.5&&!u.kecil.length&&!err.length,{...u,err});
-  await pg.screenshot({path:path.join(OUT,`${f.replace('.html','')}-${n}-${tema}.png`),fullPage:true});await c.close()}));
+  // halaman panjang difoto bergantian: beberapa foto penuh sekaligus bisa ditolak peramban di mesin tanpa kartu grafis
+  await (giliran=giliran.then(()=>pg.screenshot({path:path.join(OUT,`${f.replace('.html','')}-${n}-${tema}.png`),fullPage:true})));await c.close()}));
  // bagian "Panduan perhitungan" di halaman muka: efek muncul saat digulir sama dengan kartu Cakupan analisis, dan tetap terbaca bila gerak dikurangi
  for(const [n,w,hh,tema,diam] of [['HP',360,800,'gelap'],['HP',360,800,'cerah'],['laptop',1366,768,'gelap'],['laptop',1366,768,'cerah'],['HP gerak dikurangi',360,800,'cerah',1]]){
   const c=await br.newContext({viewport:{width:w,height:hh},hasTouch:w<500,colorScheme:tema==='gelap'?'dark':'light',reducedMotion:diam?'reduce':'no-preference'}),pg=await c.newPage(),err=[];pg.on('pageerror',e=>err.push(e.message));
