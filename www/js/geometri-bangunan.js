@@ -81,7 +81,10 @@ function periksa(G){const o=[],w=(id,t)=>o.push({id,t,k:'wajib'}),x=(id,t)=>o.pu
  if(!ada(G.dasar))w('dasar','Isi elevasi dasar bangunan');if(!ada(G.puncak))w('puncak','Isi elevasi puncak bangunan');
  if(G.E.length<2&&!pos(G.volume))w('kurva','Isi lengkung tampungan atau volume tampungan');
  if(G.pelimpah&&G.pelimpah!=='tidak'){if(!ada(G.mercu))w('mercu','Isi elevasi mercu spillway');if(!pos(G.lebar))w('lebar','Isi lebar spillway')}
- if(G.pintu&&G.pintu!=='tidak'){if(!ada(G.ambang))w('ambang','Isi elevasi ambang pintu');if(!pos(G.lebarPintu))w('lebarPintu','Isi lebar pintu');if(!pos(G.bukaan))w('bukaan','Isi tinggi bukaan pintu')}
+ if(G.pintu&&G.pintu!=='tidak'){if(!ada(G.ambang))w('ambang','Isi elevasi ambang pintu');if(!pos(G.lebarPintu))w('lebarPintu','Isi lebar pintu');if(!pos(G.bukaan))w('bukaan','Isi tinggi bukaan pintu');
+  // rumus pintu radial memerlukan tinggi engsel dan jari-jari daun; selama belum lengkap dipakai rumus sluice gate
+  if(G.pintu==='radial'&&ada(G.ambang)){if(G.rumusPintu==='radial'&&!ada(G.engsel))w('engsel','Isi elevasi engsel pintu');if(G.rumusPintu==='radial'&&!pos(G.jariPintu))w('jariPintu','Isi jari-jari daun pintu');
+   if(ada(G.engsel)&&G.engsel<=G.ambang)x('engsel','Engsel harus lebih tinggi dari ambang pintu');else if(pos(G.jariPintu)&&G.jariPintu<=G.engsel-G.ambang)x('jariPintu','Jari-jari daun harus lebih panjang dari tinggi engsel di atas ambang')}}
  if(kel(j)==='beton'&&G.runtuh!=='tidak'){if(!pos(G.lebarRekahan))w('lebarRekahan','Isi lebar rekahan; rumus bawaan hanya untuk urugan');if(!pos(G.waktuRekahan))w('waktuRekahan','Isi waktu runtuh; rumus bawaan hanya untuk urugan')}
  if(ada(G.dasar)&&ada(G.puncak)){if(G.puncak<=G.dasar)x('puncak','Elevasi puncak harus di atas elevasi dasar');else{
   const di=(id,v,nm)=>{if(ada(v)&&(v<G.dasar||v>G.puncak))x(id,nm+' di luar tubuh bangunan')};
@@ -105,12 +108,21 @@ function periksa(G){const o=[],w=(id,t)=>o.push({id,t,k:'wajib'}),x=(id,t)=>o.pu
   U.kira.forEach(k=>o.push({id:KE[k]||k,t:NAMA[k],k:'kira'}))}
  return o}
 
+// Debit pintu radial, aliran bebas: Q = n·δ·w·b·√(2g·(H − δ·w)); b lebar, w bukaan, H tinggi air dari ambang.
+// δ = 1,001 − 0,2349θ − 0,1843θ² + 0,1133θ³ (penyusutan pancaran), θ = arccos((T − w)/r) radian = sudut bibir daun; T tinggi engsel dari ambang, r jari-jari daun.
+// Rujukan: Clemmens, Strelkoff & Replogle (2003), J. Hydraul. Eng. 129(9), dan USBR PAP-1063. Kehilangan energi (1–12% di laboratorium, mengecil pada pintu besar) tidak dihitung.
+// θ dibatasi 90° (bibir di atas engsel). Air di bawah tepi bukaan: Q(w)·(H/w)^1,5, sama dengan cara pintu sorong, jadi menyambung tepat di H = w.
+const penyusutan=(T,w,r)=>{const a=Math.acos(Math.max(0,Math.min(1,(T-w)/r)));return 1.001-.2349*a-.1843*a*a+.1133*a**3};
+const debitRadial=(p,H)=>{if(!(H>0))return 0;const d=penyusutan(p.T,p.w,p.r),q=h=>p.n*d*p.w*p.b*Math.sqrt(2*9.81*(h-d*p.w));return H<p.w?q(p.w)*Math.pow(H/p.w,1.5):q(H)};
+// T dan r pintu radial, atau null bila datanya belum lengkap atau tidak mungkin (hitungan memakai rumus sluice gate)
+const dataRadial=G=>{const T=G.engsel-G.ambang;return G.pintu==='radial'&&G.rumusPintu==='radial'&&T>0&&G.jariPintu>T?{T,r:G.jariPintu}:null};
+
 // contoh isian tiap kelompok, angka rekaan untuk belajar (bukan bangunan nyata)
 const kurva=(z,h,V)=>[0,.2,.4,.6,.8,1].map(k=>`${+(z+h*k).toFixed(2)}\t${+(V*k**2.5).toFixed(4)}`).join('\n');
 const CONTOH={urugan:{jenis:'zonal',dasar:50,puncak:100,bt:10,mh:3,ml:2.5,panjang:400,lembah:120,pelimpah:'samping',sisiPelimpah:'kanan',mercu:94,lebar:60,cd:2.1,pintu:'sorong',letakPintu:'as',sisiPintu:'kanan',jumlahPintu:2,lebarPintu:6,bukaan:4,ambang:86,runtuh:'limpas',kurva:kurva(50,52,60)},
- beton:{jenis:'gaya',dasar:50,puncak:110,bt:8,mh:0,ml:.8,panjang:260,lembah:80,pelimpah:'as',sisiPelimpah:'tengah',mercu:102,lebar:60,cd:2.1,pintu:'radial',letakPintu:'as',sisiPintu:'kanan',jumlahPintu:2,lebarPintu:6,bukaan:6,ambang:80,runtuh:'tidak',kurva:kurva(50,62,45)},
+ beton:{jenis:'gaya',dasar:50,puncak:110,bt:8,mh:0,ml:.8,panjang:260,lembah:80,pelimpah:'as',sisiPelimpah:'tengah',mercu:102,lebar:60,cd:2.1,pintu:'radial',letakPintu:'as',sisiPintu:'kanan',jumlahPintu:2,lebarPintu:6,bukaan:6,ambang:80,engsel:86.5,jariPintu:8,rumusPintu:'radial',runtuh:'tidak',kurva:kurva(50,62,45)},
  checkdam:{jenis:'checkdam',dasar:100,puncak:107,bt:2,mh:.4,ml:.2,panjang:45,lembah:20,pelimpah:'as',sisiPelimpah:'tengah',mercu:105,lebar:18,cd:1.8,pintu:'tidak',runtuh:'tidak',kurva:kurva(100,8,.05)},
  sabo:{jenis:'sabo',dasar:200,puncak:212,bt:3,mh:.5,ml:.2,panjang:70,lembah:30,pelimpah:'as',sisiPelimpah:'tengah',mercu:209,lebar:26,cd:1.8,pintu:'tidak',runtuh:'tidak',kurva:kurva(200,13,.2)}};
-const API={KEL,JENIS,NAMA,CONTOH,kel,urugan,rendah,jarak,lengkung,titikAs,tampung,sahKurva,ukuran,saatRuntuh,periksa};
+const API={KEL,JENIS,NAMA,CONTOH,kel,urugan,rendah,jarak,lengkung,titikAs,tampung,sahKurva,ukuran,saatRuntuh,periksa,penyusutan,debitRadial,dataRadial};
 if(typeof window!=='undefined')window.HidroGeometri=API;if(typeof module!=='undefined'&&module.exports)module.exports=API;
 })();
