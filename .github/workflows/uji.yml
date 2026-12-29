@@ -19,11 +19,11 @@ jobs:
   uji:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    # seluruh pagar melebihi 30 menit bila berurutan, jadi dibagi ke 4 mesin; semua uji tetap dijalankan
+    # seluruh pagar melebihi 30 menit bila berurutan, jadi dibagi ke 5 mesin; semua uji tetap dijalankan
     strategy:
       fail-fast: false
       matrix:
-        bagian: [1, 2, 3, 4]
+        bagian: [1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
 
@@ -44,4 +44,4 @@ jobs:
       - name: Jalankan pagar uji
         env:
           NODE_PATH: /tmp/pw/node_modules
-        run: npm test -- --bagian=${{ matrix.bagian }}/4
+        run: npm test -- --bagian=${{ matrix.bagian }}/5
