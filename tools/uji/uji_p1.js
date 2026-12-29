@@ -45,8 +45,8 @@ const D=(r,t)=>{if(t>=24)return 1;let i=0;while(t>H[i+1])i++;return (r[i]+(r[i+1
  await set({iHy:'psa72'});await sleep(800);
  const m3=await pg.evaluate(()=>({s:LAST.ord.reduce((a,b)=>a+b,0),P:LAST.P24,n:LAST.ord.length}));
  cek('PSA 72 jam: 72 blok, total 2 × R24',m3.n===72&&dekat(m3.s/m3.P,2,1e-9),m3);
- const ex=await pg.evaluate(()=>{const d=HidroExcel.data();return{hy:d.hy,Td:d.Td,n:d.emp&&d.emp.length,pot:d.empPot}});
- cek('Excel: pola 72 jam diisi ke kolom Empiris (24 jam pertama) dan diberi catatan',ex.hy==='emp'&&ex.Td===24&&ex.n===24&&ex.pot===72,ex);
+ const ex=await pg.evaluate(()=>{const d=HidroExcel.data();return{hy:d.hy,Td:d.Td,n:d.emp&&d.emp.length}});
+ cek('Excel: pola 72 jam diisi utuh ke kolom Empiris',ex.hy==='emp'&&ex.Td===72&&ex.n===72,ex);
 
  console.log('4. Hitung utama dengan reduksi WMO');
  await set({iHy:'unif',iTd:'6',iRd:'wmo'});await sleep(800);
