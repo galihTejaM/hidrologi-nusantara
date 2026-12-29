@@ -91,6 +91,8 @@ function chip(){const s=state();if(s==='off')return '';
  if(s!=='on')return `<button type="button" class="wxc wxa" data-wx="tanya" aria-label="${T('Tampilkan cuaca dan suhu')}">${svg('pin',14)}<span>${T('Cuaca')}</span></button>`;
  const k=kini();if(!k)return `<button type="button" class="wxc" data-wx="detail" aria-label="${T('Cuaca')}">${svg('cloud',15)}<span>${busy?'…':'--'}°C</span></button>`;
  return `<button type="button" class="wxc" data-wx="detail" title="${esc(ket(k.kode))}" aria-label="${esc(ket(k.kode))}, ${Math.round(k.suhu)}°C">${svg(jenis(k.kode,malam(k.t)),15)}<span>${Math.round(k.suhu)}°C</span></button>`}
+// angka hujan memakai tanda desimal bahasa yang dipilih
+const mm=v=>v.toLocaleString(window.HidroI18n?HidroI18n.locale():'id-ID',{minimumFractionDigits:1,maximumFractionDigits:1});
 function draw(){document.querySelectorAll('.hhead').forEach(h=>{let w=h.querySelector('.wxw');if(!w){w=document.createElement('div');w.className='wxw';h.appendChild(w)}w.innerHTML=chip();h.classList.toggle('wxon',!!w.innerHTML)})}
 new MutationObserver(()=>{const h=document.querySelector('.hhead');if(h&&!h.querySelector('.wxw'))draw()}).observe(document.body,{childList:true,subtree:true});
 
@@ -104,7 +106,7 @@ function rinci(){const k=kini();const lok=data&&data.lok&&data.lok.length?[...ne
  const pj=kisiJam();
  UI().sheet(`<div class="wxs" id="wxs">${k?`<div class="wxnow"><span class="wxi">${svg(jenis(k.kode,malam(k.t)),44)}</span><div><b class="wxt">${Math.round(k.suhu)}°C</b><span>${esc(ket(k.kode))}</span></div></div>
   ${lok?`<p class="wxloc">${svg('pin',14)} ${esc(lok)}</p>`:''}
-  <div class="wxg"><div><small>${T('Kelembapan')}</small><b>${isFinite(k.rh)?Math.round(k.rh)+'%':'–'}</b></div><div><small>${T('Angin')}</small><b>${isFinite(k.angin)?Math.round(k.angin)+' km/j':'–'}</b></div><div><small>${W('Hujan')}</small><b>${k.hujan!=null&&isFinite(k.hujan)?(+k.hujan).toFixed(1)+' mm':'–'}</b></div></div>
+  <div class="wxg"><div><small>${T('Kelembapan')}</small><b>${isFinite(k.rh)?Math.round(k.rh)+'%':'–'}</b></div><div><small>${T('Angin')}</small><b>${isFinite(k.angin)?Math.round(k.angin)+' km/j':'–'}</b></div><div><small>${W('Hujan')}</small><b>${k.hujan!=null&&isFinite(k.hujan)?mm(+k.hujan)+' mm':'–'}</b></div></div>
   ${pj}
   <p class="wxsrc">${T('Sumber: {s} · diperbarui {j}',{s:data.src==='BMKG'?'BMKG (Badan Meteorologi, Klimatologi, dan Geofisika)':'Open-Meteo.com (CC BY 4.0)',j:jamTxt(data.at)})}${data.jam&&data.jam.length&&data.src==='BMKG'?'<br>'+T('Prakiraan per jam: Open-Meteo.com (CC BY 4.0)'):''}</p>`
   :`<p class="wxp">${busy?T('Mengambil data cuaca…'):esc(err||T('Data cuaca belum tersedia.'))}</p>`}
@@ -121,7 +123,7 @@ function kisiJam(){if(!data)return '';const h0=new Date();h0.setMinutes(0,0,0);c
  const rows=[];for(let i=0;i<a.length;i+=8)rows.push(a.slice(i,i+8));
  return `<p class="wxh">${tiap===1?T('Prakiraan per jam'):T('Prakiraan per 3 jam')}</p><div class="wxhr">${rows.map(r=>{const d1=hari(r[0].t),d2=hari(r[r.length-1].t);
   return `<div class="wxrw"><small class="wxdy">${esc(d1===d2?d1:d1+' – '+d2)}</small><div class="wx8">${r.map(x=>{const hj=x.hujan!=null&&isFinite(x.hujan)?+x.hujan:null,ada=hj!=null&&hj>=0.1;
-   return `<div${x.t===a[0].t&&tiap===1?' class="wxkini"':''} title="${esc(ket(x.kode))}"><small>${hr(x.t)}</small>${svg(jenis(x.kode,malam(x.t)),20)}<b>${Math.round(x.suhu)}°</b><i class="${ada?'wxr':''}">${hj==null?'–':hj.toFixed(1)}</i>${x.pp!=null&&isFinite(x.pp)?`<em>${Math.round(x.pp)}%</em>`:''}</div>`}).join('')}</div></div>`}).join('')}</div>
+   return `<div${x.t===a[0].t&&tiap===1?' class="wxkini"':''} title="${esc(ket(x.kode))}"><small>${hr(x.t)}</small>${svg(jenis(x.kode,malam(x.t)),20)}<b>${Math.round(x.suhu)}°</b><i class="${ada?'wxr':''}">${hj==null?'–':mm(hj)}</i>${x.pp!=null&&isFinite(x.pp)?`<em>${Math.round(x.pp)}%</em>`:''}</div>`}).join('')}</div></div>`}).join('')}</div>
   <p class="wxleg">${T('Baris: jam · cuaca · suhu (°C) · hujan (mm)')}${a.some(x=>x.pp!=null)?' · '+T('peluang hujan (%)'):''}</p>`}
 function refreshSheet(){if(document.getElementById('wxs')&&document.querySelector('#sheet.on'))rinci()}
 async function nyalakan(){localStorage.setItem(KS,'on');draw();await muat(true);if(state()!=='on'&&err&&UI().sheet)UI().sheet(`<div class="wxs"><h3 class="mhd">${T('Cuaca')}</h3><p class="wxp">${esc(err)}</p><p class="wxnote">${T('Izin lokasi bisa diberikan lewat Pengaturan HP › Aplikasi › Hidrologi Nusantara › Izin.')}</p></div>`)}

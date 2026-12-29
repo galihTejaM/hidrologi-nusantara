@@ -82,7 +82,8 @@ capacitor.config.json        appId, webDir www, plugin SocialLogin (Google)
 `users/{uid}` (profil; `wa` privat) + `users/{uid}/projects/*` (Pekerjaan, dipecah chunk), `tim/{id}` (kerja bersama 2–4 orang,
 giliran edit 5 menit) + `data/isi`, `berkas/*`, `pesan/*`; `undangan/{KODE}`; `publik/{uid}_{id}` + `detail/isi`, `reaksi`, `komentar`;
 `ruang/` (chat umum); `dm/{uidA}_{uidB}`; `profilPublik/{uid}`; `admin/{uid}` (dibuat manual di Console); `status/aplikasi` {pemeliharaan, at} (pita pemeliharaan; dibaca siapa pun, diubah admin); `status/pengumuman` {judul, isi, habis, at} (pengumuman; dibaca siapa pun sampai `habis`); `blokir/{uid}`; `izin/{uid}` {hari, oleh, at}
-(masa pakai + Pekerjaan baru dari Panel admin; tanpa izin aktif, dokumen `projects` baru ditolak, yang lama tetap bisa diubah).
+(masa pakai + Pekerjaan baru dari Panel admin; tanpa izin aktif, dokumen `projects` baru ditolak, yang lama tetap bisa diubah); `kode/{KODE}` {hari, sampai, aktif, oleh, at} + `pakai/{uid}`
+(kode redeem masa pakai, kode-redeem.js: satu kode untuk semua pengguna, sekali per akun; penukaran menulis `izin/{uid}` dalam satu transaksi).
 
 ### Build dan rilis (`.github/workflows/apk.yml`)
 1. Jalan pada **push ke cabang mana pun**: `npm ci` → pasang SheetJS 0.20.3 dari cdn.sheetjs.com (npm 0.18.5 kena CVE) →
