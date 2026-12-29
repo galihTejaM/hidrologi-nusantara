@@ -709,6 +709,10 @@ td.qmx,span.qmx{background:rgba(13,148,136,.18);background:color-mix(in srgb,var
  table.tkv td.tpj::before{display:none}
  table.tkv tbody tr:nth-child(even) td{background:none}
  table.tsk th:first-child,table.tsk td:first-child{position:sticky;left:0;z-index:1;background:var(--sf);max-width:42vw;white-space:normal;box-shadow:1px 0 0 var(--bd)}
+ /* latar kolom yang diam harus pekat: baris yang disentuh (hover) dulu tembus pandang sehingga teks di bawahnya bertumpuk */
+ main section table.tsk tbody tr:nth-child(even)>td:first-child{background:color-mix(in srgb,var(--c1) 4%,var(--sf))}
+ main section table.tsk tbody tr:hover>td:first-child:first-child{background:color-mix(in srgb,var(--c1) 5%,var(--sf))}
+ main section table.tsk tbody tr[style*="background"]>td:first-child:first-child{background:color-mix(in srgb,#2563eb 8%,var(--sf))}
 }
 /* 5.1 Pengaturan lanjutan per HSS dan gelembung arti singkatan (sederhana.js, Des 2026) */
 details.dadv{margin-top:8px;border-top:1px dashed var(--bd);padding-top:4px}
