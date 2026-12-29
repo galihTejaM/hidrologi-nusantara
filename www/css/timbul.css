@@ -108,6 +108,10 @@ html.timbul .hnum b{font-size:19px;font-weight:600;letter-spacing:-.4px;white-sp
 html.timbul .fab{background:var(--c1)!important;color:var(--tb-atas)!important;border-radius:999px;box-shadow:var(--tb-naik)!important}
 html.timbul #aifab{background:var(--sf)!important;color:var(--c1)!important;border:0!important;box-shadow:var(--tb-naik)!important}
 html.timbul #aifab svg{color:var(--c1)!important}
+/* letak #aifab diatur lewat transform oleh ai-melayang.js: saat ditekan jangan diberi transform, cukup bayangan cekung dan ikonnya */
+html.timbul #aifab:active{background:var(--tb-cekung)!important;box-shadow:var(--tb-dalam)!important}
+html.timbul #aifab.seret{background:var(--sf)!important;box-shadow:var(--tb-naik)!important}
+html.timbul #aifab:active svg{transform:scale(.9)}
 
 html.timbul :is(#home,main) .ppita{border:0!important;border-radius:18px;box-shadow:var(--tb-naik2)}
 html.timbul #home .hsk{border:0!important;border-radius:22px;padding:10px 10px 10px 16px;box-shadow:var(--tb-naik)}
@@ -183,11 +187,11 @@ html.timbul #nv button.on::before{display:none}
 
 /* --- efek tekan: tombol timbul tenggelam saat disentuh dan naik lagi saat dilepas. Bayangan ditahan 0,12 detik supaya ketukan singkat tetap terlihat.
    :not(#_) hanya menaikkan bobot aturan di atas gaya diamnya --- */
-html.timbul :is(main .btn,main .chb,main .tcbtn,main button[name^="gb"],.gbtn,.hicon,.tbi,.hchip,.wxc,.hsmu,.fab,#aifab,.hcard,.hai,.gyseg button,#bnav button,#nv button){transition:transform .16s ease-out,box-shadow 0s .12s,background-color 0s .12s;-webkit-tap-highlight-color:transparent}
-html.timbul :is(main .btn,main .chb,main .tcbtn,main button[name^="gb"],.gbtn,.hicon,.tbi,.hchip,.wxc,.hsmu,.fab,#aifab,.hcard:not(:has(button:active)),.hai,.gyseg button,#bnav button,#nv button):not(#_):not(:disabled):active{transform:scale(.96)!important;background-color:var(--tb-cekung)!important;box-shadow:var(--tb-dalam)!important;transition:none}
+html.timbul :is(main .btn,main .chb,main .tcbtn,main button[name^="gb"],.gbtn,.hicon,.tbi,.hchip,.wxc,.hsmu,.fab,.hcard,.hai,.gyseg button,#bnav button,#nv button){transition:transform .16s ease-out,box-shadow 0s .12s,background-color 0s .12s;-webkit-tap-highlight-color:transparent}
+html.timbul :is(main .btn,main .chb,main .tcbtn,main button[name^="gb"],.gbtn,.hicon,.tbi,.hchip,.wxc,.hsmu,.fab,.hcard:not(:has(button:active)),.hai,.gyseg button,#bnav button,#nv button):not(#_):not(:disabled):active{transform:scale(.96)!important;background-color:var(--tb-cekung)!important;box-shadow:var(--tb-dalam)!important;transition:none}
 html.timbul :is(.hcard:not(:has(button:active)),.hai):not(#_):active{transform:scale(.985)!important}
 html.timbul :is(main .btn.pri,main .btn.fnx,main .gbtn,.fab):not(#_):not(:disabled):active{background-color:var(--c1)!important;box-shadow:inset 4px 4px 9px rgba(0,0,0,.45),inset -2px -2px 6px rgba(255,255,255,.22)!important}
-@media (prefers-reduced-motion:reduce){html.timbul :is(.btn,.chb,.tcbtn,button,.hcard,.hai):not(#_):not(:disabled):active{transform:none!important}}
+@media (prefers-reduced-motion:reduce){html.timbul :is(.btn,.chb,.tcbtn,button:not(#aifab),.hcard,.hai):not(#_):not(:disabled):active{transform:none!important}}
 
 /* --- halaman lain yang berkop biru --- */
 html.timbul :is(.pbh,.nph,.rph,.rah){background:#1d4ed8!important}
