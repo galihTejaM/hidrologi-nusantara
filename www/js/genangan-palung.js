@@ -38,22 +38,22 @@ function susun(A,z1,k,K,hilir){const{J,S,muka,nx}=A,n=J.length;if(n<8)return nul
 // jadi dasar paling dangkal = muka air itu dikurangi kedalaman normal q0.
 // Tebing tiap sel naik turun, jadi yang dibandingkan adalah tinggi tebing median ±2 km; kekurangannya digali di bawah muka air DEM. Hasil: D per simpul
 function dalam(U,o={}){const n=U.i.length,t=Array.from(U.tebing,(v,a)=>v-U.muka[a]),D=new Float32Array(n);
- for(let a=0;a<n;a++){let g=0;if(o.ukur>0||o.q2>0){const B=[];for(let q=a;q>=0&&U.jarak[a]-U.jarak[q]<2000;q--)B.push(t[q]);for(let q=a+1;q<n&&U.jarak[q]-U.jarak[a]<2000;q++)B.push(t[q]);g=Math.max(0,(o.ukur>0?o.ukur:normal(o.q2,U.w[a],U.s[a]))-median(B))}D[a]=Math.max(.05,t[a]+Math.max(g,normal(o.q0,U.w[a],U.s[a])))}return D}
+ for(let a=0;a<n;a++){let g=0;if(o.ukur>0||o.q2>0){const B=[];for(let q=a;q>=0&&U.jarak[a]-U.jarak[q]<2000;q--)B.push(t[q]);for(let q=a+1;q<n&&U.jarak[q]-U.jarak[a]<2000;q++)B.push(t[q]);g=Math.max(0,(o.ukur>0?o.ukur:normal(o.q2,U.w[a],U.s[a]))-median(B))}D[a]=Math.max(.05,t[a]+Math.max(g,normal(o.q0,U.w[a],U.s[a],U.n?U.n[a]:N0)))}return D}
 // ---------- hitungan palung ----------
 // Muka air di sepanjang sungai diselesaikan implisit (tridiagonal), sama dengan sungai di hulu-mesin.js. b = kedalaman di atas tebing (larik h mesin 2D).
-// p = {U, D, n, b, z (tebing, per sel), dx, dy, laut (1 = ujungnya di laut, muka air 0), naik (m, pasang tertinggi: dasar di laut dibuat sedalam itu di bawah muara supaya tidak menjadi ambang), Q0}
-function Palung(p){const{U,D,b,z,dx,dy}=p,n=U.i.length,A=dx*dy,kn=p.n||N0,F=()=>new Float64Array(n),V=F(),hc=F(),Q=F(),e=F(),ou=F(),C=F(),dg=F(),rh=F(),zc=F(),vb=F(),ao=F(),y0=F(),ci=U.i,w=U.w,L=U.L,ujung=n-1;
+// p = {U, D, n (satu nilai atau per simpul), b, z (tebing, per sel), dx, dy, laut (1 = ujungnya di laut, muka air 0), naik (m, pasang tertinggi: dasar di laut dibuat sedalam itu di bawah muara supaya tidak menjadi ambang), Q0}
+function Palung(p){const{U,D,b,z,dx,dy}=p,n=U.i.length,A=dx*dy,F=()=>new Float64Array(n),kn=typeof p.n==='object'?Float64Array.from(p.n):F().fill(p.n||N0),V=F(),hc=F(),Q=F(),e=F(),ou=F(),C=F(),dg=F(),rh=F(),zc=F(),vb=F(),ao=F(),y0=F(),ci=U.i,w=U.w,L=U.L,ujung=n-1;
  for(let a=0;a<n;a++){zc[a]=z[ci[a]]-D[a];vb[a]=w[a]*L[a]*D[a];ao[a]=Math.max(A,w[a]*L[a])}
  // ujung sungai: muka air laut 0, atau jatuh bebas bila sungai keluar lewat tepi kisi
  zc[ujung]=p.laut?Math.min(zc[ujung-1]-(p.naik||0),-.5):zc[ujung-1]-1;const ve=p.laut?-zc[ujung]*w[ujung]*L[ujung]:0;vb[ujung]=Infinity;
  // taksiran keadaan awal: kedalaman normal untuk debit awal Q0; lubuk di dasar sungai terisi sampai ambang hilirnya dan hilir sungai sampai muka laut
- {let ambang=p.laut?0:-Infinity;for(let a=ujung-1;a>=0;a--){ambang=Math.max(ambang,zc[a]);V[a]=Math.min(D[a],Math.max(normal(p.Q0,w[a],U.s[a],kn),p.Q0>0||ambang===0?ambang-zc[a]:0))*w[a]*L[a]}}V[ujung]=ve;
+ {let ambang=p.laut?0:-Infinity;for(let a=ujung-1;a>=0;a--){ambang=Math.max(ambang,zc[a]);V[a]=Math.min(D[a],Math.max(normal(p.Q0,w[a],U.s[a],kn[a]),p.Q0>0||ambang===0?ambang-zc[a]:0))*w[a]*L[a]}}V[ujung]=ve;
  const S={V,Q,D,Q0:p.Q0||0,awal:0,keluar:0};S.volume=()=>{let v=0;for(let a=0;a<ujung;a++)v+=V[a];return v};
  S.muka=a=>V[a]<=vb[a]?zc[a]+V[a]/(w[a]*L[a]):zc[a]+D[a]+(V[a]-vb[a])/ao[a];S.kedalaman=a=>S.muka(a)-zc[a];S.naik=a=>S.kedalaman(a)-y0[a];
  S.laju=a=>{if(a===ujung)return 0;const f=Math.max(e[a],e[a+1])-Math.max(zc[a],zc[a+1]);return f>.02?Q[a]/((w[a]+w[a+1])/2*f):0};
  S.maju=dt=>{for(let a=0;a<n;a++){const v=V[a]=a===ujung?V[a]:Math.max(0,V[a]+(b[ci[a]]-hc[a])*A),l=w[a]*L[a],k=v<=vb[a];e[a]=k?zc[a]+v/l:zc[a]+D[a]+(v-vb[a])/ao[a];dg[a]=k?l:ao[a];rh[a]=C[a]=ou[a]=0}
   for(let a=0;a<ujung;a++){const j=a+1,hf=Math.max(e[a],e[j])-Math.max(zc[a],zc[j]);if(hf<=HM){Q[a]=0;continue}
-   const l=(w[a]+w[j])/2,s=l*hf,r=s/(l+2*Math.min(hf,D[a])),c=G*s*dt/L[a],v=Q[a]-c*(e[j]-e[a]),B=2/(1+Math.sqrt(1+4*G*dt*kn*kn*Math.abs(v)/(s*r*Math.cbrt(r))));
+   const l=(w[a]+w[j])/2,nn=(kn[a]+kn[j])/2,s=l*hf,r=s/(l+2*Math.min(hf,D[a])),c=G*s*dt/L[a],v=Q[a]-c*(e[j]-e[a]),B=2/(1+Math.sqrt(1+4*G*dt*nn*nn*Math.abs(v)/(s*r*Math.cbrt(r))));
    Q[a]=v*B;C[a]=c*B;const x=dt*c*B,q=dt*v*B;dg[a]+=x;dg[j]+=x;rh[a]-=q;rh[j]+=q}
   for(let a=0;a<ujung;a++){const x=dt*C[a]/dg[a];dg[a+1]-=x*dt*C[a];rh[a+1]+=x*rh[a]}
   rh[ujung]=0;for(let a=ujung-1;a>=0;a--)rh[a]=(rh[a]+dt*C[a]*rh[a+1])/dg[a];
@@ -64,7 +64,9 @@ function Palung(p){const{U,D,b,z,dx,dy}=p,n=U.i.length,A=dx*dy,kn=p.n||N0,F=()=>
   // yang tersimpan di larik h berketelitian tunggal, jadi pembandingnya juga dibaca dari sana
   for(let a=0;a<ujung;a++)hc[a]=b[ci[a]]};
  // sungai dijalankan dulu dengan debit tetap Q0 sampai muka airnya tenang, supaya kenaikan air di hitungan hanya berasal dari banjirnya
- const asli=b.slice();for(let k=0,m=1;k<4320&&m>1e-4;k++){if(k%60===0){m=0;for(let a=0;a<ujung;a++){const y=S.kedalaman(a);m=Math.max(m,Math.abs(y-y0[a]));y0[a]=y}if(!k)m=1}V[0]+=(p.Q0||0)*60;S.maju(60)}
+ const asli=b.slice(),tenangkan=(dt,K)=>{for(let k=0,m=1;k<K&&m>1e-4;k++){if(k%60===0){m=0;for(let a=0;a<ujung;a++){const y=S.kedalaman(a);m=Math.max(m,Math.abs(y-y0[a]));y0[a]=y}if(!k)m=1}V[0]+=(p.Q0||0)*dt;S.maju(dt)}};tenangkan(60,4320);
+ // dengan penampang isian, langkah 60 detik bisa berayun di ruas pendek yang curam; diteruskan dengan langkah sebesar hitungan utama
+ if(U.isian)tenangkan(10,4320);
  b.set(asli);for(let a=0;a<ujung;a++){V[a]=Math.min(V[a],vb[a]);hc[a]=b[ci[a]];y0[a]=S.kedalaman(a)}S.keluar=0;S.awal=S.volume();
  // pasang surut (lihat S.geser dan S.salin di genangan-mesin.js)
  S.geser=d=>{for(let a=0;a<ujung;a++)zc[a]-=d;S.geserke+=d};S.geserke=0;

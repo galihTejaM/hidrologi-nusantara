@@ -22,6 +22,8 @@ const LAYAR=[{n:'HP cerah',o:HP,jam:JAM,tema:'cerah'},{n:'HP gelap',o:HP,jam:JAM
     hh:k('#home .hhead'),nv:k('#nv'),ai:k('#aifab'),warna:getComputedStyle(document.body,'::before').backgroundColor}});
   // beranda
   const b0=await ukur(),l0=await lajur();cek(`${n}: lajur jam terbaca ${jam} px dan kop beranda mulai tepat di bawahnya`,b0.env===jam&&b0.hh&&Math.abs(b0.hh.a-jam)<1,b0);
+  // isi kop paling atas (tombol di HP; judul dua baris di layar lebar) dekat di bawah jam (dulu lajur jam terhitung dua kali sehingga kop turun), di kedua tampilan
+  for(const g of ['original','timbul']){const t=await pg.evaluate(g=>{const h=document.documentElement,l=h.classList.contains('timbul');h.classList.toggle('timbul',g==='timbul');const y=Math.min(...[...document.querySelectorAll('#home .hhead>*')].filter(e=>e.offsetHeight).map(e=>e.getBoundingClientRect().top));h.classList.toggle('timbul',l);return y},g);cek(`${n} ${g}: isi kop beranda 6–16 px di bawah jam`,t-jam>=6&&t-jam<=16,t-jam)}
   await pg.evaluate(()=>{const d=document.createElement('div');d.style.height='1500px';document.getElementById('home').appendChild(d)});await gulir(500);const b1=await ukur();
   cek(`${n}: beranda digulir, isi tidak lewat di belakang jam`,b1.y>=400&&await lajur()===l0,b1);
   if(o.viewport.width>760)cek(`${n}: kop beranda menempel di bawah lajur jam`,Math.abs(b1.hh.a-jam)<1,b1);

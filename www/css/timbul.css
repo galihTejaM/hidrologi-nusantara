@@ -217,7 +217,8 @@ html.timbul.kontras main section .lip .card.card{border:0!important}
 .gymenu .gyo{background:linear-gradient(#1f56e0 38%,#eef3fa 38%)}.gymenu .gyo::after{inset:32px 10px 8px;background:#fff;border-radius:6px}
 .gymenu .gyt{background:#e4e8f0}.gymenu .gyt::after{inset:16px 14px;background:#edf0f6;border-radius:9px;box-shadow:3px 3px 7px #b9c2d2,-3px -3px 6px #fff}
 /* Kop beranda: logo dan tombol sebaris; cuaca duduk di dalam susunan (dulu melayang di atas foto) dengan jarak tombol yang sama */
-.hhead,.hhead.wxon{gap:8px!important;padding-left:16px;padding-right:16px;padding-top:calc(14px + env(safe-area-inset-top,0px))!important}
+/* jarak jam sudah dari :root (app.css); menambah env(safe-area-inset-top) di sini membuat kop turun dua kali di HP */
+.hhead,.hhead.wxon{gap:8px!important;padding-left:16px;padding-right:16px;padding-top:10px!important}
 .hhead .hicon+.hicon{margin-left:0}
 .hhead .hicon{order:2}
 .hhead .wxw{position:static;order:1;flex:none!important}

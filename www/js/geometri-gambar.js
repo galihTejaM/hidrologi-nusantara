@@ -188,6 +188,6 @@ function dxf(V){const o=[],w=(...a)=>{for(let i=0;i<a.length;i+=2)o.push(a[i],a[
   letakTeks(v,k,11,.95).forEach(e=>{if(e.tunjuk)ln([bx(e.ke[0]),by(e.ke[1])],[bx(e.tunjuk[0]),by(e.tunjuk[1])],e.l);t(bx(e.x),by(e.y),e.s,e.l,e.a,e.r?90:0)})
   gy-=(y1-y0)+u*20}
  w(0,'ENDSEC',0,'EOF');return o.join('\n')+'\n'}
-const API={LAP,buat,tata,letakTeks,svg,lembarSvg,arsir,dxf};
+const API={LAP,lembar,buat,tata,letakTeks,svg,lembarSvg,arsir,dxf};
 if(typeof window!=='undefined')window.HidroGambarBangunan=API;if(typeof module!=='undefined'&&module.exports)module.exports=API;
 })();
