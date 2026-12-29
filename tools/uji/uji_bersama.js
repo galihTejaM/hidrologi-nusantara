@@ -5,7 +5,8 @@ const {chromium}=require('playwright');const fs=require('fs');fs.mkdirSync((requ
 const U='http://127.0.0.1:8790/index.html',sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const CFG='window.HIDRO_FIREBASE={apiKey:"demo-key",authDomain:"demo-hidro.firebaseapp.com",projectId:"demo-hidro",appId:"1:1:web:1",emulator:true};';
 let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{gagal++;console.log('  ✗',n,info===undefined?'':JSON.stringify(info))}};
-(async()=>{await fetch('http://127.0.0.1:8080/emulator/v1/projects/demo-hidro:securityRules',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({rules:{files:[{name:'firestore.rules',content:require('fs').readFileSync(__dirname+'/../../firestore.rules','utf8')}]}})});await fetch('http://127.0.0.1:8080/emulator/v1/projects/demo-hidro/databases/(default)/documents',{method:'DELETE'});await fetch('http://127.0.0.1:9099/emulator/v1/projects/demo-hidro/accounts',{method:'DELETE'});
+const aturan=(ubah=x=>x)=>fetch('http://127.0.0.1:8080/emulator/v1/projects/demo-hidro:securityRules',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({rules:{files:[{name:'firestore.rules',content:ubah(require('fs').readFileSync(__dirname+'/../../firestore.rules','utf8'))}]}})});
+(async()=>{await aturan();await fetch('http://127.0.0.1:8080/emulator/v1/projects/demo-hidro/databases/(default)/documents',{method:'DELETE'});await fetch('http://127.0.0.1:9099/emulator/v1/projects/demo-hidro/accounts',{method:'DELETE'});
  const br=await chromium.launch();
  async function orang(nama,email,skala){const ctx=await br.newContext({viewport:{width:390,height:844},deviceScaleFactor:skala||1,isMobile:true,hasTouch:true});
   await ctx.route('**/js/firebase-config.js',r=>r.fulfill({contentType:'application/javascript',body:CFG}));
@@ -96,7 +97,11 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  await Promise.all([B.waitForNavigation(),B.evaluate(()=>HidroProyek.create({name:'DAS Pembanding Budi',meta:{prov:'Jawa Timur',lokasi:'Kab. Malang, Sungai Brantas hulu'}}))]);
  await B.waitForFunction(()=>HidroProyek.current()&&!document.documentElement.classList.contains('restoring'),null,{timeout:30000});await sleep(1500);
  await keTab(B,4);await isi(B,'iCN','65');await isi(B,'iA',String(+(await nilai(B,'iA'))*0.6));await sleep(2500);
- await B.click('[data-ui="menu"]');await sleep(400);await B.click('[data-pbm]');await sleep(1200);await B.check('input[name="pbjn"][value="dummy"]');await B.click('[data-pb="kirim"]');await sleep(1500);
+ await B.click('[data-ui="menu"]');await sleep(400);await B.click('[data-pbm]');await sleep(1200);await B.check('input[name="pbjn"][value="dummy"]');
+ // aturan server lama (belum mengenal nilai): detail tetap terkirim, hanya tanpa kesimpulan
+ await aturan(x=>x.replace(",'nilai']","]"));await B.click('[data-pb="kirim"]');await sleep(2500);
+ {const d=await B.evaluate(async()=>{const {doc,getDoc}=await import('./lib/firebase/firebase-firestore.js'),x=await getDoc(doc(HidroCloud.db(),'publik',HidroCloud.user().uid+'_'+HidroProyek.current().id,'detail','isi'));return x.exists()?{qT:x.data().qT.length,nilai:'nilai' in x.data()}:null});
+  cek('aturan server lama: detail publikasi tetap terkirim tanpa kesimpulan',d&&d.qT>=6&&!d.nilai,d)}await aturan();
  const asing=await B.evaluate(async()=>{try{const {doc,setDoc}=await import('./lib/firebase/firebase-firestore.js');await setDoc(doc(HidroCloud.db(),'publik',HidroCloud.user().uid+'_x1234'),{uid:'orang-lain',judul:'x'});return 'lolos'}catch(e){return e.code}});
  cek('publikasi palsu ditolak aturan',asing==='permission-denied',asing);
  await B.click('[data-ui="home"]');await sleep(1200);await B.click('[data-ui="publik"]');await B.waitForSelector('.pbc',{timeout:10000});await sleep(500);
@@ -106,7 +111,8 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  cek('pengguna lain (Citra) melihat publikasi',(await C2.$$('.pbc')).length===2);
  await C2.locator('.pbc .pbt').nth(1).click();await sleep(600);await C2.screenshot({path:(require('./folder').TMP+'/pt/bersama_16_detail.png')});
  await C2.waitForSelector('#pbdet .pbt2',{timeout:10000}).catch(()=>{});
- const dt=await C2.evaluate(()=>{const e=document.getElementById('pbdet');if(!e)return {};const t=e.querySelector('.pbt2');return {baris:t?t.querySelectorAll('tr').length-1:0,chip:e.querySelectorAll('[data-pdt]').length,garis:e.querySelectorAll('svg polyline').length,uji:/Smirnov/.test(e.innerText),cs:/Cv · Cs · Ck/.test(e.innerText),on:(e.querySelector('[data-pdt].on')||{}).dataset?.pdt}});
+ const dt=await C2.evaluate(()=>{const e=document.getElementById('pbdet');if(!e)return {};const t=e.querySelector('.pbt2:not(.pbkv)');return {nilai:/Kesimpulan hasil/.test(e.innerText)&&/HSS yang digunakan/.test(e.innerText)&&/Kewajaran PMF/.test(e.innerText)&&/Mutu analisis/.test(e.innerText),baris:t?t.querySelectorAll('tr').length-1:0,chip:e.querySelectorAll('[data-pdt]').length,garis:e.querySelectorAll('svg polyline').length,uji:/Smirnov/.test(e.innerText),cs:/Cv · Cs · Ck/.test(e.innerText),on:(e.querySelector('[data-pdt].on')||{}).dataset?.pdt}});
+ cek('detail: kesimpulan hasil (HSS, cara hitung, distribusi, Creager, mutu)',dt.nilai,dt);
  cek('detail: tabel debit 6 kala ulang (+PMF bila ada) × 4 HSS',dt.baris>=6,dt);cek('detail: grafik hidrograf 4 garis, tombol per kala ulang',dt.garis===4&&dt.chip>=6,dt);cek('detail: statistik Cs/Ck dan uji kecocokan',dt.cs&&dt.uji,dt);
  await C2.click('#pbdet [data-pdt="2"]');await sleep(300);cek('ganti kala ulang 2 th',await C2.evaluate(()=>document.querySelector('#pbdet [data-pdt].on').dataset.pdt==='2'));
  await C2.evaluate(()=>document.getElementById('pbdet').scrollIntoView());await sleep(300);await C2.screenshot({path:(require('./folder').TMP+'/pt/bersama_17_detail_hasil.png')});
@@ -124,7 +130,7 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
   cek('kala ulang 200, 500, 1000 tahun ada di detail',await C2.$$eval('.pbch button',b=>['200','500','1000'].every(k=>b.some(x=>x.dataset.pdt===k))));
   {const r=await C2.evaluate(()=>{const num=t=>+String(t).replace(/\./g,'').replace(',','.');const out={};
    for(const tr of document.querySelectorAll('.pbtab tr')){const th=tr.querySelector('th');const m=th&&th.firstChild&&String(th.firstChild.textContent).trim().match(/^R(\d+)$/);if(m)out['a'+m[1]]=num(tr.querySelector('td').textContent)}
-   for(const tr of document.querySelectorAll('#pbdet .pbt2')[0].querySelectorAll('tr')){const td=tr.querySelectorAll('td');if(td.length&&/^\d+ th$/.test(td[0].textContent.trim()))out['d'+parseInt(td[0].textContent)]=num(td[1].textContent)}return out});
+   for(const tr of document.querySelectorAll('#pbdet .pbt2:not(.pbkv)')[0].querySelectorAll('tr')){const td=tr.querySelectorAll('td');if(td.length&&/^\d+ th$/.test(td[0].textContent.trim()))out['d'+parseInt(td[0].textContent)]=num(td[1].textContent)}return out});
    const ks=[2,5,10,25,50,100,200,500,1000];cek('grafik/tabel R_T sama dengan R24 tabel debit (ARF 1) untuk 2–1000 th',ks.every(k=>Math.abs(r['a'+k]-r['d'+k])<=0.6)&&ks.every((k,i)=>!i||r['a'+k]>r['a'+ks[i-1]]),r)}
   {const g=await C2.$eval('.pbhuj',e=>({li:e.querySelectorAll('.pblgd li').length,k:(e.querySelector('.pbket')||{}).textContent||''}));cek('grafik hujan rencana punya legenda + keterangan rumus',g.li>0&&g.k.includes('1/T'),g)}
   cek('tabel pembanding punya R200, R500, R1000',/R200[\s\S]*R500[\s\S]*R1000/.test(await C2.textContent('.pbtab')));
