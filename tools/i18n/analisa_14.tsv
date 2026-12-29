@@ -18,12 +18,12 @@ sedang	moderate	中等	中程度
 cepat	fast	快	速い
 isian Anda	your input	您的输入	入力値
 Cara membaca.	How to read.	阅读方法。	読み方。
-Cp hanya dari bentuk jaringan sungai, jadi sama untuk semua v. Kecepatan v hanya mengubah Ct: makin cepat aliran, makin cepat banjir datang. Bila ragu, pakai baris "sedang" dan bandingkan dengan HSS SCS, Nakayasu, dan ITB.	Cp comes only from the river network's shape, so it is the same for every v. Velocity v only changes Ct: the faster the flow, the sooner the flood arrives. If unsure, use the "moderate" row and compare with the SCS, Nakayasu, and ITB unit hydrographs.	Cp 只取决于河网形态，因此对所有 v 都相同。流速 v 只改变 Ct：流速越快，洪水来得越早。如不确定，请用“中等”一行，并与 SCS、Nakayasu、ITB 单位线比较。	Cp は河川網の形だけで決まるため、どの v でも同じです。流速 v は Ct だけを変えます。流れが速いほど洪水は早く到達します。迷ったら「中程度」の行を使い、SCS・Nakayasu・ITB 単位図と比較してください。
-Luas tiap sungai didekati dari panjang alur di hulunya. Ct memakai F # dan n # yang sedang dipakai.	Each stream's area is approximated from the channel length upstream of it. Ct uses the current F # and n #.	各河流的汇水面积按其上游河道长度近似。Ct 采用当前的 F # 和 n #。	各河川の集水面積は上流の水路長から近似。Ct は現在の F # と n # を使用。
+Cp hanya dari bentuk jaringan sungai, sehingga sama untuk semua v. Kecepatan v hanya mengubah Ct: makin cepat aliran, makin cepat banjir datang. Bila ragu, gunakan baris "sedang" dan bandingkan dengan HSS SCS, Nakayasu, dan ITB.	Cp comes only from the river network's shape, so it is the same for every v. Velocity v only changes Ct: the faster the flow, the sooner the flood arrives. If unsure, use the "moderate" row and compare with the SCS, Nakayasu, and ITB unit hydrographs.	Cp 只取决于河网形态，因此对所有 v 都相同。流速 v 只改变 Ct：流速越快，洪水来得越早。如不确定，请用“中等”一行，并与 SCS、Nakayasu、ITB 单位线比较。	Cp は河川網の形だけで決まるため、どの v でも同じです。流速 v は Ct だけを変えます。流れが速いほど洪水は早く到達します。迷ったら「中程度」の行を使い、SCS・Nakayasu・ITB 単位図と比較してください。
+Luas tiap sungai didekati dari panjang alur di hulunya. Ct menggunakan F # dan n # yang sedang digunakan.	Each stream's area is approximated from the channel length upstream of it. Ct uses the current F # and n #.	各河流的汇水面积按其上游河道长度近似。Ct 采用当前的 F # 和 n #。	各河川の集水面積は上流の水路長から近似。Ct は現在の F # と n # を使用。
 mis. #	e.g. #	例如 #	例：#
 // GIUH di tab DAS: sumber luas (DEM, Sub-DAS, panjang alur), sinkron data impor
 Perlu garis sungai lengkap dengan anak-anak sungainya (KML/KMZ) di 1.1 Impor data.	Requires river lines including tributaries (KML/KMZ) in 1.1 Import data.	需要在 1.1 导入数据中导入含支流的河流线（KML/KMZ）。	1.1 データ取込で支流を含む河川ライン（KML/KMZ）が必要です。
-Data yang dipakai:	Data used:	所用数据：	使用データ：
+Data yang digunakan:	Data used:	所用数据：	使用データ：
 # ruas sungai	# river reaches	# 段河流	河川 # 区間
 # Sub-DAS	# sub-catchments	# 个子流域	サブ流域 #
 outlet #, #	outlet #, #	出口 #, #	流出口 #, #
@@ -35,11 +35,11 @@ Luas tiap sungai dari poligon Sub-DAS	Stream areas from the sub-catchment polygo
 (luas poligon dibagi ke ruas sungai di dalamnya menurut panjang, lalu dijumlah ke hilir).	(each polygon's area is split among the reaches inside it by length, then summed downstream).	（多边形面积按长度分配给其中的河段，再向下游累加）。	（ポリゴン面積を内部の河川区間に長さで配分し、下流へ累積）。
 Luas tiap sungai didekati dari panjang alur di hulunya.	Each stream's area is approximated from the channel length upstream of it.	各河流面积按其上游河道长度近似。	各河川の面積は上流の河道長から近似。
 Unggah batas Sub-DAS atau DEM agar lebih teliti.	Upload sub-catchment boundaries or a DEM for better accuracy.	上传子流域边界或 DEM 可提高精度。	サブ流域境界または DEM を取り込むと精度が上がります。
-DEM tidak dipakai: luas tangkapannya #% dari luas batas DAS. Periksa outlet atau sistem koordinat DEM.	DEM not used: its catchment area is #% of the boundary area. Check the outlet or the DEM coordinate system.	未使用 DEM：其汇水面积为流域边界面积的 #%。请检查出口或 DEM 坐标系。	DEM は不使用：集水面積が流域境界の #% です。流出口または DEM の座標系を確認してください。
-Tombol Pakai mengisi Ct dan Cp di Parameter DAS (tab #). Ct memakai A # km², L # km, Lc # km, F #, dan n #.	The Use button fills Ct and Cp in the catchment parameters (tab #). Ct uses A # km², L # km, Lc # km, F # and n #.	“采用”按钮会把 Ct 和 Cp 填入流域参数（第 # 页）。Ct 使用 A # km²、L # km、Lc # km、F # 和 n #。	「使用」ボタンで Ct と Cp を流域パラメータ（タブ #）に入力します。Ct は A # km²、L # km、Lc # km、F #、n # を使用。
+DEM tidak digunakan: luas tangkapannya #% dari luas batas DAS. Periksa outlet atau sistem koordinat DEM.	DEM not used: its catchment area is #% of the boundary area. Check the outlet or the DEM coordinate system.	未使用 DEM：其汇水面积为流域边界面积的 #%。请检查出口或 DEM 坐标系。	DEM は不使用：集水面積が流域境界の #% です。流出口または DEM の座標系を確認してください。
+Tombol Gunakan mengisi Ct dan Cp di Parameter DAS (tab #). Ct menggunakan A # km², L # km, Lc # km, F #, dan n #.	The Use button fills Ct and Cp in the catchment parameters (tab #). Ct uses A # km², L # km, Lc # km, F # and n #.	“采用”按钮会把 Ct 和 Cp 填入流域参数（第 # 页）。Ct 使用 A # km²、L # km、Lc # km、F # 和 n #。	「使用」ボタンで Ct と Cp を流域パラメータ（タブ #）に入力します。Ct は A # km²、L # km、Lc # km、F #、n # を使用。
 Parameter DAS berbeda dengan hasil peta:	Catchment parameters differ from the map results:	流域参数与地图结果不同：	流域パラメータが地図の結果と異なります：
 Ketuk tombol Kirim A, L, Lc di atas agar sama.	Tap the Send A, L, Lc button above to match them.	点击上方“发送 A、L、Lc”按钮使其一致。	上の「A, L, Lc を送る」ボタンで一致させてください。
-Ct # dan Cp # dipakai di Parameter DAS.	Ct # and Cp # applied to the catchment parameters.	Ct # 和 Cp # 已用于流域参数。	Ct # と Cp # を流域パラメータに適用しました。
+Ct # dan Cp # digunakan di Parameter DAS.	Ct # and Cp # applied to the catchment parameters.	Ct # 和 Cp # 已用于流域参数。	Ct # と Cp # を流域パラメータに適用しました。
 Tanpa data debit?	No discharge data?	没有流量资料？	流量データがない場合
 Perkiraan Ct dan Cp dari jaringan sungai (GIUH) ada di tab #. DAS & hujan wilayah.	Ct and Cp estimates from the river network (GIUH) are in tab #. Catchment & areal rainfall.	由河网估算的 Ct 和 Cp（GIUH）位于第 # 页“流域与面雨量”。	河川網による Ct・Cp の推定（GIUH）はタブ #「流域と流域平均雨量」にあります。
 Buka GIUH	Open GIUH	打开 GIUH	GIUH を開く

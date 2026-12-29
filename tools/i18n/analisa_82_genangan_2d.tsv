@@ -29,18 +29,18 @@ rumus dan bukaannya diatur di	formula and breach are set in	公式和溃口在�
 Banjir rencana # tahun	#-year design flood	# 年一遇设计洪水	# 年確率の計画洪水
 Banjir rencana PMF	PMF design flood	PMF 设计洪水	PMF 計画洪水
 Isian berubah.	Inputs changed.	输入已更改。	入力が変わりました。
-Hasil di bawah memakai isian sebelumnya; tekan Hitung genangan untuk memperbaruinya.	The results below use the previous inputs; press Calculate flooding to update them.	以下结果基于先前的输入；点击“计算淹没”更新。	以下は以前の入力による結果です。「浸水を計算」で更新してください。
-Ringkasan hitungan terakhir. Tekan Hitung genangan untuk menampilkan petanya lagi.	Summary of the last run. Press Calculate flooding to show the map again.	上次计算的摘要。点击“计算淹没”再次显示地图。	前回の計算の要約です。「浸水を計算」で地図を再表示します。
+Hasil di bawah menggunakan isian sebelumnya; tekan Hitung genangan untuk memperbaruinya.	The results below use the previous inputs; press Calculate flooding to update them.	以下结果基于先前的输入；点击“计算淹没”更新。	以下は以前の入力による結果です。「浸水を計算」で更新してください。
+Ringkasan perhitungan terakhir. Tekan Hitung genangan untuk menampilkan petanya lagi.	Summary of the last run. Press Calculate flooding to show the map again.	上次计算的摘要。点击“计算淹没”再次显示地图。	前回の計算の要約です。「浸水を計算」で地図を再表示します。
 debit puncak masuk	peak inflow	入流洪峰流量	流入ピーク流量
 permukiman tergenang	built-up area flooded	淹没居民地	浸水した市街地
 lahan pertanian tergenang	cropland flooded	淹没农田	浸水した農地
-DEM Anda menutup #% daerah hitungan; sisanya memakai Terrain Tiles yang di dataran rendah bisa beberapa meter lebih tinggi.	Your DEM covers #% of the area; the rest uses Terrain Tiles, which can be several metres too high in lowlands.	您的 DEM 覆盖计算区域的 #%；其余使用 Terrain Tiles，低地可能偏高数米。	独自 DEM は計算範囲の #% を覆い、残りは低地で数 m 高くなり得る Terrain Tiles を使います。
-DEM Anda menutup #% daerah hitungan; sisanya memakai Copernicus GLO-30.	Your DEM covers #% of the area; the rest uses Copernicus GLO-30.	您的 DEM 覆盖计算区域的 #%；其余使用 Copernicus GLO-30。	独自 DEM は計算範囲の #% を覆い、残りは Copernicus GLO-30 を使います。
-Tutupan lahan belum bisa diambil, jadi kekasaran memakai satu nilai (n #) tanpa koreksi tajuk; luas genangan cenderung terlalu kecil. Coba hitung lagi.	Land cover could not be loaded, so one roughness value (n #) is used without canopy correction; the flooded area tends to be too small. Try again.	无法获取土地覆盖，因此使用单一糙率 (n #) 且无树冠校正；淹没面积可能偏小。请重试。	土地被覆を取得できないため、単一の粗度 (n #) を使い樹冠補正はしていません。浸水面積は過小になりがちです。再計算してください。
+DEM Anda menutup #% daerah perhitungan; sisanya menggunakan Terrain Tiles yang di dataran rendah dapat beberapa meter lebih tinggi.	Your DEM covers #% of the area; the rest uses Terrain Tiles, which can be several metres too high in lowlands.	您的 DEM 覆盖计算区域的 #%；其余使用 Terrain Tiles，低地可能偏高数米。	独自 DEM は計算範囲の #% を覆い、残りは低地で数 m 高くなり得る Terrain Tiles を使います。
+DEM Anda menutup #% daerah perhitungan; sisanya menggunakan Copernicus GLO-30.	Your DEM covers #% of the area; the rest uses Copernicus GLO-30.	您的 DEM 覆盖计算区域的 #%；其余使用 Copernicus GLO-30。	独自 DEM は計算範囲の #% を覆い、残りは Copernicus GLO-30 を使います。
+Tutupan lahan belum dapat diambil, sehingga kekasaran menggunakan satu nilai (n #) tanpa koreksi tajuk; luas genangan cenderung terlalu kecil. Coba hitung lagi.	Land cover could not be loaded, so one roughness value (n #) is used without canopy correction; the flooded area tends to be too small. Try again.	无法获取土地覆盖，因此使用单一糙率 (n #) 且无树冠校正；淹没面积可能偏小。请重试。	土地被覆を取得できないため、単一の粗度 (n #) を使い樹冠補正はしていません。浸水面積は過小になりがちです。再計算してください。
 Elevasi dasar isian # m, sedangkan DEM di titik itu # m.	The base elevation entered is # m, while the DEM gives # m there.	输入的坝底高程为 # m，而该处 DEM 为 # m。	入力した底部標高は # m、同地点の DEM は # m です。
 Periksa letak bendungan dan acuan elevasinya.	Check the dam location and the vertical datum.	请检查坝址和高程基准。	ダムの位置と標高基準を確認してください。
-Daerahnya luas, jadi sel diperbesar menjadi ±# m.	The area is large, so cells were enlarged to ±# m.	区域较大，网格已放大至 ±# m。	範囲が広いため、セルを ±# m に拡大しました。
-Genangan mencapai tepi daerah hitungan. Pilih jarak sungai yang lebih panjang.	Flooding reaches the edge of the area. Choose a longer river distance.	淹没已到达计算区域边缘。请选择更长的河道距离。	浸水が計算範囲の端に達しました。より長い河川距離を選んでください。
+Daerahnya luas, sehingga sel diperbesar menjadi ±# m.	The area is large, so cells were enlarged to ±# m.	区域较大，网格已放大至 ±# m。	範囲が広いため、セルを ±# m に拡大しました。
+Genangan mencapai tepi daerah perhitungan. Pilih jarak sungai yang lebih panjang.	Flooding reaches the edge of the area. Choose a longer river distance.	淹没已到达计算区域边缘。请选择更长的河道距离。	浸水が計算範囲の端に達しました。より長い河川距離を選んでください。
 Kapan air tiba	When the water arrives	洪水到达时间	水の到達時刻
 Jarak di sungai	River distance	河道距离	河川距離
 Air tiba	Arrival	到达	到達
@@ -63,10 +63,10 @@ Semua jenis bangunan dapat runtuh	All building types may collapse	各类建筑�
 aliran 2D inersia lokal, sel ±# m, # jam; kekasaran Manning menurut tutupan lahan.	2D local-inertia flow, ±# m cells, # h; Manning roughness from land cover.	二维局部惯性水流，±# m 网格，# 小时；曼宁糙率取自土地覆盖。	2D 局所慣性流れ、±# m セル、# 時間。マニング粗度は土地被覆による。
 Selisih neraca air #%.	Water balance error #%.	水量平衡误差 #%。	水収支誤差 #%。
 Batasan:	Limits:	局限：	制限：
-untuk kajian awal; dasar sungai, tanggul, jembatan, anak sungai, dan pasang laut tidak ada di DEM, dan air di dekat bendungan bisa tiba lebih cepat dari hitungan.	for preliminary study; riverbed, levees, bridges, tributaries and tides are not in the DEM, and water near the dam may arrive sooner than calculated.	仅供初步研究；DEM 不含河床、堤防、桥梁、支流和潮汐，坝址附近的水可能比计算更早到达。	予備検討用です。河床、堤防、橋、支川、潮位は DEM に含まれず、ダム付近では計算より早く到達する可能性があります。
+untuk kajian awal; dasar sungai, tanggul, jembatan, anak sungai, dan pasang laut tidak ada di DEM, dan air di dekat bendungan dapat tiba lebih cepat dari perhitungan.	for preliminary study; riverbed, levees, bridges, tributaries and tides are not in the DEM, and water near the dam may arrive sooner than calculated.	仅供初步研究；DEM 不含河床、堤防、桥梁、支流和潮汐，坝址附近的水可能比计算更早到达。	予備検討用です。河床、堤防、橋、支川、潮位は DEM に含まれず、ダム付近では計算より早く到達する可能性があります。
 Penampang sungai ukur dan DEM rinci	Surveyed river cross-sections and a detailed DEM	实测河道断面和精细 DEM	実測の河川断面と詳細な DEM
 Elevasi cadangan.	Backup elevation.	备用高程。	予備の標高。
-Server elevasi belum bisa dihubungi, jadi dipakai Terrain Tiles yang di dataran rendah bisa beberapa meter lebih tinggi; luas genangan cenderung terlalu kecil.	The elevation server could not be reached, so Terrain Tiles are used, which can be several metres too high in lowlands; the flooded area tends to be too small.	无法连接高程服务器，因此使用 Terrain Tiles，低地可能偏高数米；淹没面积可能偏小。	標高サーバーに接続できないため、低地で数 m 高くなり得る Terrain Tiles を使いました。浸水面積は過小になりがちです。
+Server elevasi belum dapat dihubungi, sehingga digunakan Terrain Tiles yang di dataran rendah dapat beberapa meter lebih tinggi; luas genangan cenderung terlalu kecil.	The elevation server could not be reached, so Terrain Tiles are used, which can be several metres too high in lowlands; the flooded area tends to be too small.	无法连接高程服务器，因此使用 Terrain Tiles，低地可能偏高数米；淹没面积可能偏小。	標高サーバーに接続できないため、低地で数 m 高くなり得る Terrain Tiles を使いました。浸水面積は過小になりがちです。
 Mencari arah aliran ke hilir…	Finding the downstream path…	正在寻找下游流向…	下流の流路を探しています…
 Mengambil elevasi hilir…	Loading downstream elevation…	正在获取下游高程…	下流の標高を取得中…
 Mengambil tutupan lahan…	Loading land cover…	正在获取土地覆盖…	土地被覆を取得中…
@@ -74,12 +74,12 @@ Menyiapkan medan…	Preparing terrain…	正在准备地形…	地形を準備�
 Mengalirkan air, jam ke-# dari #…	Routing water, hour # of #…	正在演算水流，第 # / # 小时…	水を流しています、# / # 時間…
 Letak bendungan belum diketahui. Impor batas DAS di tab # atau isi lintang dan bujurnya.	The dam location is unknown. Import the catchment boundary in tab # or enter its latitude and longitude.	坝址未知。请在第 # 页导入流域边界或输入经纬度。	ダムの位置が不明です。タブ # で流域界を取り込むか、緯度と経度を入力してください。
 Letak bendungan di luar wilayah Indonesia. Periksa lintang dan bujur.	The dam location is outside Indonesia. Check the latitude and longitude.	坝址不在印度尼西亚境内。请检查经纬度。	ダムの位置がインドネシア国外です。緯度と経度を確認してください。
-Letak bendungan berada di laut atau di luar daerah hitungan.	The dam location is in the sea or outside the area.	坝址位于海中或计算区域之外。	ダムの位置が海上または計算範囲外です。
-Berkas DEM tidak mencakup daerah hitungan.	The DEM file does not cover the modelled area.	DEM 文件未覆盖计算区域。	DEM ファイルが計算範囲を含んでいません。
-Hitungan belum berhasil. Periksa sambungan internet lalu coba lagi.	The calculation did not finish. Check the internet connection and try again.	计算未完成。请检查网络连接后重试。	計算できませんでした。インターネット接続を確認して再試行してください。
+Letak bendungan berada di laut atau di luar daerah perhitungan.	The dam location is in the sea or outside the area.	坝址位于海中或计算区域之外。	ダムの位置が海上または計算範囲外です。
+Berkas DEM tidak mencakup daerah perhitungan.	The DEM file does not cover the modelled area.	DEM 文件未覆盖计算区域。	DEM ファイルが計算範囲を含んでいません。
+Perhitungan belum berhasil. Periksa sambungan internet lalu coba lagi.	The calculation did not finish. Check the internet connection and try again.	计算未完成。请检查网络连接后重试。	計算できませんでした。インターネット接続を確認して再試行してください。
 Berkas belum tersimpan. Coba lagi.	The file was not saved. Try again.	文件未保存。请重试。	ファイルを保存できませんでした。再試行してください。
 Unduh GeoTIFF kedalaman	Download depth GeoTIFF	下载水深 GeoTIFF	水深 GeoTIFF をダウンロード
-Kemajuan hitungan genangan	Flood calculation progress	淹没计算进度	浸水計算の進捗
+Kemajuan perhitungan genangan	Flood calculation progress	淹没计算进度	浸水計算の進捗
 Perbesar peta	Zoom in	放大地图	地図を拡大
 Perkecil peta	Zoom out	缩小地图	地図を縮小
 Geser waktu	Move through time	拖动时间	時刻を移動
@@ -124,8 +124,8 @@ Rawa	Wetland	湿地	湿地
 Sungai dan danau	Rivers and lakes	河流和湖泊	河川・湖沼
 Lainnya	Other	其他	その他
 dalam rata-rata # m	mean depth # m	平均水深 # m	平均水深 # m
-Menurut citra satelit 2021; sawah yang sedang tidak ditanami bisa terbaca sebagai padang rumput.	From 2021 satellite imagery; fallow rice fields may be classed as grassland.	依据 2021 年卫星影像；休耕稻田可能被识别为草地。	2021 年の衛星画像による。休耕中の水田は草地と判定される場合があります。
-Membuka peta hitungan terakhir…	Opening the map from the last run…	正在打开上次计算的地图…	前回の計算の地図を開いています…
+Menurut citra satelit 2021; sawah yang sedang tidak ditanami dapat terbaca sebagai padang rumput.	From 2021 satellite imagery; fallow rice fields may be classed as grassland.	依据 2021 年卫星影像；休耕稻田可能被识别为草地。	2021 年の衛星画像による。休耕中の水田は草地と判定される場合があります。
+Membuka peta perhitungan terakhir…	Opening the map from the last run…	正在打开上次计算的地图…	前回の計算の地図を開いています…
 Kedalaman palung sungai (m), opsional	River channel depth (m), optional	河槽深度 (m)，可选	河道の深さ (m)、任意
 Dari tebing sampai dasar sungai di hilir, menurut hasil ukur.	From bank to bed downstream, as surveyed.	下游从岸顶到河床的实测深度。	下流の河岸から河床までの実測値。
 ditaksir	estimated	估算	推定
@@ -133,15 +133,15 @@ Menaksir waktu tiba tercepat…	Estimating the earliest arrival…	正在估算�
 paling cepat # jam	# h at the earliest	最早 # 小时	早ければ # 時間
 paling cepat # menit	# min at the earliest	最早 # 分钟	早ければ # 分
 #–# menit	#–# min	#–# 分钟	#–# 分
-Rentang waktu tiba adalah taksiran: paling cepat bila palung sungai lebih dalam dan #% lebih licin, paling lambat menurut hitungan di peta.	The arrival range is an estimate: earliest if the river channel is deeper and #% smoother, latest as computed on the map.	到达时间范围为估算值：河槽更深且糙率低 #% 时最早，按地图计算结果最晚。	到達時刻の幅は推定です。河道がより深く #% 滑らかな場合が最も早く、地図の計算が最も遅い値です。
-Rentang waktu tiba adalah taksiran: paling cepat bila sungai #% lebih licin, paling lambat menurut hitungan di peta.	The arrival range is an estimate: earliest if the river is #% smoother, latest as computed on the map.	到达时间范围为估算值：河道糙率低 #% 时最早，按地图计算结果最晚。	到達時刻の幅は推定です。川が #% 滑らかな場合が最も早く、地図の計算が最も遅い値です。
-Untuk peringatan dini pakai angka yang paling cepat.	For early warning, use the earliest figure.	用于预警时请采用最早的数值。	早期警報には最も早い値を使ってください。
+Rentang waktu tiba adalah taksiran: paling cepat bila palung sungai lebih dalam dan #% lebih licin, paling lambat menurut perhitungan di peta.	The arrival range is an estimate: earliest if the river channel is deeper and #% smoother, latest as computed on the map.	到达时间范围为估算值：河槽更深且糙率低 #% 时最早，按地图计算结果最晚。	到達時刻の幅は推定です。河道がより深く #% 滑らかな場合が最も早く、地図の計算が最も遅い値です。
+Rentang waktu tiba adalah taksiran: paling cepat bila sungai #% lebih licin, paling lambat menurut perhitungan di peta.	The arrival range is an estimate: earliest if the river is #% smoother, latest as computed on the map.	到达时间范围为估算值：河道糙率低 #% 时最早，按地图计算结果最晚。	到達時刻の幅は推定です。川が #% 滑らかな場合が最も早く、地図の計算が最も遅い値です。
+Untuk peringatan dini gunakan angka yang paling cepat.	For early warning, use the earliest figure.	用于预警时请采用最早的数值。	早期警報には最も早い値を使ってください。
 # dari # juta m³ air sudah sampai laut di akhir simulasi.	# of # million m³ of water reached the sea by the end of the simulation.	模拟结束时，# / # 百万 m³ 的水已入海。	シミュレーション終了時に、# / # 百万 m³ の水が海に達しました。
 Air banjir belum sampai laut di akhir simulasi. Pilih lama simulasi yang lebih panjang untuk melihat lanjutannya.	The flood has not reached the sea by the end of the simulation. Choose a longer simulation to see what follows.	模拟结束时洪水尚未入海。选择更长的模拟时长可查看后续过程。	シミュレーション終了時、洪水はまだ海に達していません。続きを見るには計算時間を長くしてください。
-Sungai di hilir tidak terbaca dari elevasi, jadi dihitung tanpa palung dan waktu tibanya cenderung terlalu lambat.	The downstream river could not be read from the elevation, so it was computed without a channel and arrival times tend to be too late.	无法从高程中识别下游河流，因此按无河槽计算，到达时间往往偏晚。	下流の川を標高から読み取れなかったため、河道なしで計算しました。到達時刻は遅めに出る傾向があります。
+Sungai di hilir tidak terbaca dari elevasi, sehingga dihitung tanpa palung dan waktu tibanya cenderung terlalu lambat.	The downstream river could not be read from the elevation, so it was computed without a channel and arrival times tend to be too late.	无法从高程中识别下游河流，因此按无河槽计算，到达时间往往偏晚。	下流の川を標高から読み取れなかったため、河道なしで計算しました。到達時刻は遅めに出る傾向があります。
 Palung sungai selebar ±# m dan sedalam # m menurut isian Anda.	The river channel is ±# m wide and # m deep, from your input.	河槽宽约 ±# m，深 # m（按您的输入）。	河道は幅 ±# m、深さ # m（入力値）です。
 Palung sungai selebar ±# m dan sedalam ±# m, yaitu sampai muka air sungai di data elevasi.	The river channel is ±# m wide and ±# m deep, down to the river water level in the elevation data.	河槽宽约 ±# m，深约 ±# m，即到高程数据中的河流水面。	河道は幅 ±# m、深さ ±# m で、標高データの川の水面までです。
-Waktu tiba tercepat memakai palung ±# m yang tepat mengalirkan debit # tahun (# m³/s).	The earliest arrival uses a ±# m channel that just carries the #-year discharge (# m³/s).	最早到达时间采用深约 ±# m、恰好通过 # 年一遇流量（# m³/s）的河槽。	最も早い到達時刻は、深さ ±# m で # 年確率流量（# m³/s）をちょうど流す河道によります。
+Waktu tiba tercepat menggunakan palung ±# m yang tepat mengalirkan debit # tahun (# m³/s).	The earliest arrival uses a ±# m channel that just carries the #-year discharge (# m³/s).	最早到达时间采用深约 ±# m、恰好通过 # 年一遇流量（# m³/s）的河槽。	最も早い到達時刻は、深さ ±# m で # 年確率流量（# m³/s）をちょうど流す河道によります。
 // muara dan muka laut
 Muka laut di muara	Sea level at the river mouth	河口海平面	河口の海面水位
 Tetap 0 m	Fixed at 0 m	固定为 0 m	0 m で一定
@@ -160,16 +160,16 @@ terendah	lowest	最低	最低
 Perkiraan dari model NOAA; angin, badai, dan gelombang tidak termasuk. # = muka laut rata-rata.	Estimate from a NOAA model; wind, storms and waves are not included. # = mean sea level.	根据 NOAA 模型估算；不含风、风暴和波浪。# = 平均海平面。	NOAA のモデルによる推定で、風、嵐、波は含みません。# = 平均海面。
 Tidak ada alat ukur dalam # km untuk memeriksa perkiraan ini.	There is no tide gauge within # km to check this estimate.	# km 内没有验潮站可检验此估算。	# km 以内にこの推定を確かめる検潮所がありません。
 Di laut dangkal perkiraan ini kurang teliti. Bila ada data pasang surut setempat, pilih Isi sendiri.	This estimate is less accurate in shallow seas. If you have local tide data, choose Enter my own.	在浅海区此估算精度较低。如有当地潮汐数据，请选择“自行输入”。	浅い海ではこの推定の精度が下がります。現地の潮汐データがあれば「自分で入力」を選んでください。
-Grafik ini di pantai terdekat dari bendungan. Saat dihitung dipakai pantai di dekat muaranya.	This chart is for the coast nearest the dam. The calculation uses the coast near the river mouth.	此图为距大坝最近的海岸。计算时采用河口附近的海岸。	このグラフはダムに最も近い海岸のものです。計算では河口付近の海岸を使います。
+Grafik ini di pantai terdekat dari bendungan. Saat dihitung digunakan pantai di dekat muaranya.	This chart is for the coast nearest the dam. The calculation uses the coast near the river mouth.	此图为距大坝最近的海岸。计算时采用河口附近的海岸。	このグラフはダムに最も近い海岸のものです。計算では河口付近の海岸を使います。
 Data pasang surut tidak ada di dekat muara ini. Pilih Isi sendiri untuk muka lautnya.	There is no tide data near this river mouth. Choose Enter my own for the sea level.	此河口附近没有潮汐数据。请为海平面选择“自行输入”。	この河口の近くには潮汐データがありません。海面水位は「自分で入力」を選んでください。
-Sungainya tidak sampai laut di daerah hitungan, jadi muka laut tidak dipakai. Pilih jarak sungai yang lebih panjang bila muaranya lebih jauh.	The river does not reach the sea within the calculation area, so the sea level is not used. Choose a longer river distance if the mouth is farther away.	河流在计算范围内未到达海洋，因此未使用海平面。若河口更远，请选择更长的河道距离。	河川が計算範囲内で海に達しないため、海面水位は使っていません。河口がさらに遠い場合は、より長い河川距離を選んでください。
+Sungainya tidak sampai laut di daerah perhitungan, sehingga muka laut tidak digunakan. Pilih jarak sungai yang lebih panjang bila muaranya lebih jauh.	The river does not reach the sea within the calculation area, so the sea level is not used. Choose a longer river distance if the mouth is farther away.	河流在计算范围内未到达海洋，因此未使用海平面。若河口更远，请选择更长的河道距离。	河川が計算範囲内で海に達しないため、海面水位は使っていません。河口がさらに遠い場合は、より長い河川距離を選んでください。
 Muka laut di muara berubah tiap # menit menurut perkiraan pasang surut di titik pantai # km dari muara; daerah yang basah hanya karena pasang tidak dihitung tergenang.	The sea level at the mouth changes every # minutes according to the tide estimate at a coastal point # km from the mouth; areas wet only because of the tide are not counted as flooded.	河口海平面每 # 分钟按距河口 # km 的海岸点潮汐估算变化；仅因潮水而湿的区域不计为淹没。	河口の海面水位は # 分ごとに、河口から # km の海岸地点の潮汐推定に従って変わります。潮だけで濡れる区域は浸水に数えません。
 Beda muka laut rata-rata dengan nol elevasi DEM	Difference between mean sea level and the DEM zero elevation	平均海平面与 DEM 零高程之差	平均海面と DEM の標高ゼロとの差
 Muka laut di muara tetap # m menurut isian Anda; daerah yang basah hanya karena muka laut itu tidak dihitung tergenang.	The sea level at the mouth stays at # m as you entered; areas wet only because of that sea level are not counted as flooded.	河口海平面按您的输入固定为 # m；仅因该海平面而湿的区域不计为淹没。	河口の海面水位は入力どおり # m で一定です。その海面水位だけで濡れる区域は浸水に数えません。
-untuk kajian awal; dasar sungai, tanggul, jembatan, dan anak sungai tidak ada di DEM, dan air di dekat bendungan bisa tiba lebih cepat dari hitungan.	for preliminary study; riverbed, levees, bridges and tributaries are not in the DEM, and water near the dam may arrive sooner than calculated.	仅供初步研究；DEM 不含河床、堤防、桥梁和支流，坝址附近的水可能比计算更早到达。	予備検討用です。河床、堤防、橋、支川は DEM に含まれず、ダム付近の水は計算より早く到達することがあります。
+untuk kajian awal; dasar sungai, tanggul, jembatan, dan anak sungai tidak ada di DEM, dan air di dekat bendungan dapat tiba lebih cepat dari perhitungan.	for preliminary study; riverbed, levees, bridges and tributaries are not in the DEM, and water near the dam may arrive sooner than calculated.	仅供初步研究；DEM 不含河床、堤防、桥梁和支流，坝址附近的水可能比计算更早到达。	予備検討用です。河床、堤防、橋、支川は DEM に含まれず、ダム付近の水は計算より早く到達することがあります。
 Sebaran air di laut hanya ilustrasi: luasnya volume air yang masuk dibagi tebal lapisan # m, tanpa arus, angin, dan pasang.	The spread of water in the sea is only an illustration: its area is the inflow volume divided by a # m layer thickness, without currents, wind or tides.	海中水体扩散仅为示意：其面积为流入水量除以 # m 的水层厚度，不含海流、风和潮汐。	海での水の広がりは説明用の図です。面積は流入した水量を # m の層厚で割ったもので、海流、風、潮汐は含みません。
 Ilustrasi sebaran di laut	Illustrated spread in the sea	海中扩散示意	海での広がり（説明図）
-Laut. Sebaran airnya hanya ilustrasi, bukan hitungan.	Sea. The spread of water here is only an illustration, not a calculation.	海洋。此处水体扩散仅为示意，并非计算结果。	海です。水の広がりは説明用の図で、計算値ではありません。
+Laut. Sebaran airnya hanya ilustrasi, bukan perhitungan.	Sea. The spread of water here is only an illustration, not a calculation.	海洋。此处水体扩散仅为示意，并非计算结果。	海です。水の広がりは説明用の図で、計算値ではありません。
 Terhadap alat ukur di	Compared with the tide gauge at	与以下验潮站相比：	次の検潮所と比べると：
 perkiraannya meleset ±# cm.	the estimate is off by ±# cm.	估算误差为 ±# cm。	推定の誤差は ±# cm です。
 Ilustrasi	Illustration	示意	説明図

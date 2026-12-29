@@ -53,11 +53,11 @@ async function rangkaian(nama,isi){const log=['Rangkaian '+nama],bab=t=>log.push
   await tab(B,0);await sleep(500);const h=B.locator('[data-hub=dem]');cek('kartu 1.1 menyebut DEM ada di perangkat lain, langsung terlihat',await h.isVisible()&&/DEM ada di perangkat lain/.test(await h.innerText()),await h.innerText());
   cek('halaman tidak melebar di 360 px',await B.evaluate(()=>document.documentElement.scrollWidth<=360));
   if(GBR){await h.scrollIntoViewIfNeeded();await B.screenshot({path:GBR+'/1.1.png'})}
-  const lab=await B.evaluate(()=>{const e=document.getElementById('sbbox');return e?e.textContent:''});cek('kartu sub-DAS: sumber "tersimpan" dan catatan',/tersimpan/.test(lab)&&/Angka sub-DAS yang tersimpan tetap dipakai/.test(lab),lab.slice(0,300));
+  const lab=await B.evaluate(()=>{const e=document.getElementById('sbbox');return e?e.textContent:''});cek('kartu sub-DAS: sumber "tersimpan" dan catatan',/tersimpan/.test(lab)&&/Angka sub-DAS yang tersimpan tetap digunakan/.test(lab),lab.slice(0,300));
   const gi=await B.evaluate(()=>(document.getElementById('giuhbox')||{}).textContent||'');cek('kartu 3.6 menyebut saran tanpa DEM',/dihitung tanpa DEM/.test(gi),gi.slice(0,300));
   await B.evaluate(()=>document.getElementById('sbreset').click());await B.waitForSelector('#apdlg[open]');cek('Kembalikan nilai awal meminta persetujuan',/Tanpa DEM/.test(await B.locator('#apdlg').innerText()));
   await B.click('#apdlg [data-apd=batal]');await sleep(600);cek('batal: angka tetap',await angka(B)===a0);
-  await B.setInputFiles('#dem',asc(120,40));await B.waitForSelector('#apdlg[open]');cek('berkas DEM lain ditanyakan dulu',/bukan DEM yang dipakai/.test(await B.locator('#apdlg').innerText()));await B.click('#apdlg [data-apd=batal]');await sleep(500);
+  await B.setInputFiles('#dem',asc(120,40));await B.waitForSelector('#apdlg[open]');cek('berkas DEM lain ditanyakan dulu',/bukan DEM yang digunakan/.test(await B.locator('#apdlg').innerText()));await B.click('#apdlg [data-apd=batal]');await sleep(500);
   a=await dem(B,id);cek('batal: catatan DEM tetap',a.kurang===1&&!a.n&&await angka(B)===a0,a);
   await Promise.all([B.waitForNavigation({timeout:60000}),B.setInputFiles('#dem',d1)]);await siap(B);a=await dem(B,id);
   cek('DEM yang sama terpasang di HP',a.h[0]===h0&&await B.evaluate(()=>!!PG.dem&&!HidroDemPerangkat.kurang('dem')),a);cek('angka tetap sama sesudah DEM dipasang',await angka(B)===a0,[a0,await angka(B)]);

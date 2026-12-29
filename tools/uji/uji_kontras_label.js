@@ -24,7 +24,7 @@ const TAB=[0,4,6,1,2,11,8,9,10,7,3,5],HP={viewport:{width:360,height:780},isMobi
 
  const bahasa=async b=>{const p=await buka(b,LAP);const r=await p.evaluate(async TAB=>{const o=new Set();
    // daftar pustaka, judul baku (SNI, modul), dan istilah kode ditulis dalam bahasa aslinya
-   const ID=/\b(yang|tidak|dengan|untuk|dari|bila|hujan|tahun|jam|pada|dipakai|luas|menit|bulan|kosong|sama|skala|titik|debit|kumulatif|stasiun|elevasi|tampungan|sedang|lalu)\b/i,PUSTAKA=/\(\d{4}\)|SNI \d+:\d+ Tata cara|Direktorat Jenderal|Analisis Curah Hujan|^Hidrologi untuk|^\.? ?[A-Z][a-z]+, [A-Z]\./;
+   const ID=/\b(yang|tidak|dengan|untuk|dari|bila|hujan|tahun|jam|pada|dipakai|digunakan|luas|menit|bulan|kosong|sama|skala|titik|debit|kumulatif|stasiun|elevasi|tampungan|sedang|lalu)\b/i,PUSTAKA=/\(\d{4}\)|SNI \d+:\d+ Tata cara|Direktorat Jenderal|Analisis Curah Hujan|^Hidrologi untuk|^\.? ?[A-Z][a-z]+, [A-Z]\./;
    const ambil=t=>{const s=document.getElementById('p'+t),w=document.createTreeWalker(s,4);let q;while(q=w.nextNode()){const e=q.parentElement,x=q.nodeValue.replace(/\s+/g,' ').trim();if(!x||e.closest('.notr,script,style')||e.tagName==='TEXTAREA'||e.closest('li')&&t===5&&/\(\d{4}\)/.test(e.closest('li').textContent))continue;if(ID.test(x)&&!PUSTAKA.test(x))o.add(t+' '+x.slice(0,110))}
     s.querySelectorAll('[placeholder]').forEach(e=>{const x=e.placeholder.replace(/\s+/g,' ');if(ID.test(x)&&!e.closest('.notr'))o.add(t+' @'+x.slice(0,110))})};
    for(const t of TAB){await bukaTab(t);ambil(t)}

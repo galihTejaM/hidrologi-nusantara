@@ -62,7 +62,7 @@ Elevasi dasar saluran samping (m)	Side channel floor elevation (m)	侧槽底高�
 Air dialirkan	Water goes	水流去向	水の行き先
 Kembali ke sungai	Back to the river	回到河道	河川に戻す
 Ke saluran lain	To another channel	到其他渠道	別の水路へ
-Peluncur, kolam olak, saluran samping, dan arah aliran baru dipakai di gambar.	The chute, stilling basin, side channel, and flow direction are used only in the drawing for now.	陡槽、消力池、侧槽和水流去向目前仅用于图纸。	シュート、減勢池、側水路、水の行き先は、今のところ図だけに使われます。
+Peluncur, kolam olak, saluran samping, dan arah aliran baru digunakan di gambar.	The chute, stilling basin, side channel, and flow direction are used only in the drawing for now.	陡槽、消力池、侧槽和水流去向目前仅用于图纸。	シュート、減勢池、側水路、水の行き先は、今のところ図だけに使われます。
 Pintu air	Gates	闸门	ゲート
 Jenis pintu	Gate type	闸门类型	ゲートの種類
 Pintu sorong	Sluice gate	平板闸门	スライドゲート
@@ -91,7 +91,7 @@ Tebing rekahan, mendatar per 1 tegak	Breach side slope, horizontal per 1 vertica
 Elevasi awal rembesan (m)	Initial seepage elevation (m)	初始渗漏高程 (m)	浸透開始標高 (m)
 lebar bawah = lebar atas + (lereng hulu + lereng hilir) × tinggi; as melengkung R = L²/(8f) + f/2, sudut = 2·arcsin(L/2R), panjang puncak = R × sudut (radian). Debit pintu radial = δ·w·b·√(2g·(H − δ·w)), δ = 1,001 − 0,2349θ − 0,1843θ² + 0,1133θ³, θ = arccos((T − w)/r) radian (b lebar, w bukaan, H tinggi air, T tinggi engsel, r jari-jari daun).	base width = crest width + (upstream slope + downstream slope) × height; curved axis R = L²/(8f) + f/2, angle = 2·arcsin(L/2R), crest length = R × angle (radians). Radial gate discharge = δ·w·b·√(2g·(H − δ·w)), δ = 1.001 − 0.2349θ − 0.1843θ² + 0.1133θ³, θ = arccos((T − w)/r) radians (b width, w opening, H water depth, T trunnion height, r gate radius).	底宽 = 顶宽 +（上游坡比 + 下游坡比）× 高度；弧形轴线 R = L²/(8f) + f/2，角度 = 2·arcsin(L/2R)，坝顶长 = R × 角度（弧度）。弧形闸门流量 = δ·w·b·√(2g·(H − δ·w)), δ = 1.001 − 0.2349θ − 0.1843θ² + 0.1133θ³, θ = arccos((T − w)/r) 弧度（b 宽度，w 开启高度，H 水深，T 支铰高度，r 面板半径）。	底幅 = 天端幅 +（上流勾配 + 下流勾配）× 高さ。曲線の堤軸 R = L²/(8f) + f/2、角度 = 2·arcsin(L/2R)、天端長 = R × 角度（ラジアン）。ラジアルゲートの流量 = δ·w·b·√(2g·(H − δ·w)), δ = 1.001 − 0.2349θ − 0.1843θ² + 0.1133θ³, θ = arccos((T − w)/r) ラジアン（b 幅、w 開度、H 水深、T トラニオン高さ、r 扉体半径）。
 geometri tali busur; taksiran lebar atas urugan #·H^(#/#) − # (Sosrodarsono & Takeda); debit pintu radial menurut Clemmens dkk. (#) dan USBR PAP-1063; jarak sandaran dihitung di permukaan bumi berbentuk bola.	chord geometry; estimated embankment crest width #·H^(#/#) − # (Sosrodarsono & Takeda); radial gate discharge after Clemmens et al. (#) and USBR PAP-1063; abutment distance is calculated on a spherical Earth.	弦弧几何；土石坝顶宽估算 #·H^(#/#) − #（Sosrodarsono & Takeda）；弧形闸门流量依据 Clemmens 等 (#) 和 USBR PAP-1063；坝肩距离按球形地球计算。	弦と弧の幾何。フィルダム天端幅の目安 #·H^(#/#) − #（Sosrodarsono & Takeda）。ラジアルゲートの流量は Clemmens ほか (#) と USBR PAP-1063 による。袖部間の距離は球形の地球で計算。
-tanda * berarti taksiran, hanya untuk gambar dan tidak dipakai di hitungan debit; stabilitas lereng tidak dihitung.	the * mark means an estimate, used only in the drawing and not in discharge calculations; slope stability is not calculated.	* 表示估算值，仅用于图纸，不用于流量计算；不计算边坡稳定。	* は推定値で、図だけに使い流量計算には使いません。斜面の安定は計算しません。
+tanda * berarti taksiran, hanya untuk gambar dan tidak digunakan di perhitungan debit; stabilitas lereng tidak dihitung.	the * mark means an estimate, used only in the drawing and not in discharge calculations; slope stability is not calculated.	* 表示估算值，仅用于图纸，不用于流量计算；不计算边坡稳定。	* は推定値で、図だけに使い流量計算には使いません。斜面の安定は計算しません。
 Pilih gambar	Choose a drawing	选择图纸	図を選ぶ
 sama dengan puncak	same as the crest	与坝顶相同	天端と同じ
 sama dengan tinggi air	same as water depth	与水深相同	水深と同じ
@@ -107,12 +107,12 @@ Isi lengkung kapasitas dan spillway di kartu Geometri bangunan agar outflow, TMA
 Banjir desain di kartu ini berlaku untuk bendungan, bukan check dam atau sabodam.	The design flood in this card applies to dams, not check dams or sabo dams.	本卡片的设计洪水适用于水坝，不适用于谷坊坝或砂防坝。	このカードの設計洪水はダム用で、チェックダムや砂防堰堤には使えません。
 Perkirakan debit di hilir bila bendungan runtuh.	Estimate the downstream discharge if the dam fails.	估算大坝溃决时的下游流量。	ダムが決壊した場合の下流の流量を推定します。
 Kosong = #·Vw/hw	Empty = #·Vw/hw	留空 = #·Vw/hw	空欄 = #·Vw/hw
-Debit awal dan rumus yang dipakai	Initial flow and formula used	初始流量和所用公式	初期流量と使用する式
+Debit awal dan rumus yang digunakan	Initial flow and formula used	初始流量和所用公式	初期流量と使用する式
 Keruntuhan tidak dihitung karena di kartu Geometri bangunan dipilih tidak runtuh.	Failure is not calculated because “No failure” is chosen in the Structure geometry card.	未计算溃决，因为“建筑物几何尺寸”卡片中选择了不溃决。	「構造物の形状」カードで「決壊しない」が選ばれているため、決壊は計算しません。
 Isi lebar rekahan dan waktu runtuh di kartu Geometri bangunan; rumus bawaan hanya untuk bendungan urugan.	Enter the breach width and failure time in the Structure geometry card; the default formula is only for embankment dams.	请在“建筑物几何尺寸”卡片中输入溃口宽度和溃决历时；默认公式仅适用于土石坝。	「構造物の形状」カードで決壊口の幅と決壊時間を入力してください。既定の式はフィルダム専用です。
 Bendungan beton: debit dihitung dari lebar dan waktu runtuh isian, tanpa pembanding Froehlich.	Concrete dam: discharge is calculated from the entered breach width and time, without the Froehlich comparison.	混凝土坝：流量按输入的溃口宽度和历时计算，不与 Froehlich 公式比较。	コンクリートダム：流量は入力した決壊口の幅と時間から計算し、Froehlich 式とは比較しません。
 Di kartu Geometri bangunan dipilih tidak runtuh. Pilih banjir rencana tanpa runtuh, atau ubah cara runtuhnya.	“No failure” is chosen in the Structure geometry card. Choose the design flood without failure, or change the failure mode.	“建筑物几何尺寸”卡片中选择了不溃决。请选择不溃决的设计洪水，或更改溃决方式。	「構造物の形状」カードで「決壊しない」が選ばれています。決壊なしの計画洪水を選ぶか、決壊の仕方を変えてください。
-hanya penapisan awal; bantaran, jembatan, dan aliran balik tidak dihitung, jadi peta genangan perlu model 2D dan data survei.	initial screening only; floodplains, bridges, and backwater are not calculated, so inundation maps need a 2D model and survey data.	仅用于初步筛查；未计算河漫滩、桥梁和回水，因此淹没图需要 2D 模型和测量数据。	初期スクリーニング専用です。氾濫原・橋・背水は計算しないため、浸水図には 2D モデルと測量データが必要です。
+hanya penapisan awal; bantaran, jembatan, dan aliran balik tidak dihitung, sehingga peta genangan perlu model 2D dan data survei.	initial screening only; floodplains, bridges, and backwater are not calculated, so inundation maps need a 2D model and survey data.	仅用于初步筛查；未计算河漫滩、桥梁和回水，因此淹没图需要 2D 模型和测量数据。	初期スクリーニング専用です。氾濫原・橋・背水は計算しないため、浸水図には 2D モデルと測量データが必要です。
 Dasar	Base	底部	底部
 tinggi air	water depth	水深	水深
 volume	volume	体积	体積
@@ -184,9 +184,9 @@ Jarak antar sandaran tidak wajar	The distance between abutments is unusual	两�
 Ukuran lengkung tidak cocok dengan jarak antar sandaran	The curve dimension does not fit the distance between abutments	弧形参数与两坝肩间距不符	曲線の寸法が袖部間の距離に合いません
 Spillway dan pintu lebih lebar dari puncak bangunan	The spillway and gates are wider than the crest	溢洪道和闸门宽于坝顶	洪水吐とゲートが天端より広くなっています
 Dasar saluran samping harus di bawah mercu	The side channel floor must be below the spillway crest	侧槽底须低于堰顶	側水路の底は越流頂より低くしてください
-Tanda * berarti taksiran: hanya untuk gambar, tidak dipakai di hitungan debit.	The * mark means an estimate: for the drawing only, not used in discharge calculations.	* 表示估算值：仅用于图纸，不用于流量计算。	* は推定値です。図だけに使い、流量計算には使いません。
+Tanda * berarti taksiran: hanya untuk gambar, tidak digunakan di perhitungan debit.	The * mark means an estimate: for the drawing only, not used in discharge calculations.	* 表示估算值：仅用于图纸，不用于流量计算。	* は推定値です。図だけに使い、流量計算には使いません。
 Skala tegak # kali skala mendatar.	Vertical scale is # times the horizontal scale.	垂直比例为水平比例的 # 倍。	縦の縮尺は横の # 倍です。
-Nilai lama berbeda dan masih dipakai.	The old value differs and is still used.	旧值不同，仍在使用。	以前の値が異なり、そのまま使われています。
+Nilai lama berbeda dan masih digunakan.	The old value differs and is still used.	旧值不同，仍在使用。	以前の値が異なり、そのまま使われています。
 menurut geometri	by geometry	按几何尺寸	形状による値
 Samakan dengan geometri	Match the geometry	与几何尺寸一致	形状に合わせる
 Tinggi bendungan	Dam height	坝高	ダムの高さ
@@ -236,7 +236,7 @@ Sungai hilir	Downstream river	下游河道	下流河川
 Tinggi tubuh	Body height	坝体高度	堤高
 Panjang bawah hulu (m)	Upstream base length (m)	上游底长 (m)	上流側の底の長さ (m)
 Panjang bawah hilir (m)	Downstream base length (m)	下游底长 (m)	下流側の底の長さ (m)
-isi elevasi dulu	enter elevations first	请先输入高程	先に標高を入力
+isi elevasi terlebih dahulu	enter elevations first	请先输入高程	先に標高を入力
 Hulu	Upstream	上游	上流
 Hilir	Downstream	下游	下流
 Tampak 3D	3D view	三维视图	3D表示
@@ -258,13 +258,13 @@ Diisi di kartu #	Filled in on card #	已在卡片#填写	カード#で入力済�
 Tidak terbaca:	Not read:	未能读取：	読み取れない項目:
 Jenis bangunan belum dipilih	Structure type not selected	尚未选择建筑物类型	構造物の種類が未選択
 Ganti semua isian geometri dengan isi berkas?	Replace all geometry inputs with the file contents?	用文件内容替换所有几何输入？	形状の入力をすべてファイルの内容に置き換えますか？
-Ini bukan template geometri. Unduh templatenya dulu.	This is not a geometry template. Download the template first.	这不是几何模板，请先下载模板。	形状テンプレートではありません。先にテンプレートを保存してください。
+Ini bukan template geometri. Unduh templatenya terlebih dahulu.	This is not a geometry template. Download the template first.	这不是几何模板，请先下载模板。	形状テンプレートではありません。先にテンプレートを保存してください。
 Template geometri belum berisi data.	The geometry template has no data yet.	几何模板尚无数据。	形状テンプレートにデータがありません。
 Sheet Geometri tidak ditemukan di template.	The Geometri sheet was not found in the template.	模板中未找到Geometri工作表。	テンプレートにGeometriシートがありません。
-Berkas Excel tidak bisa dibaca.	The Excel file could not be read.	无法读取Excel文件。	Excelファイルを読み取れません。
+Berkas Excel tidak dapat dibaca.	The Excel file could not be read.	无法读取Excel文件。	Excelファイルを読み取れません。
 Pustaka pembaca Excel gagal dimuat. Periksa koneksi internet lalu muat ulang halaman.	The Excel reader failed to load. Check your internet connection, then reload the page.	Excel读取组件加载失败。请检查网络后重新加载页面。	Excel読み取り機能を読み込めません。接続を確認してページを再読み込みしてください。
 Membaca berkas…	Reading file…	正在读取文件…	ファイルを読み込み中…
 Sisi spillway	Spillway side	溢洪道位置	洪水吐きの側
 Sisi pintu	Gate side	闸门位置	ゲートの側
 Tampungan	Storage	库容	貯水容量
-Excel · dipakai di tab #, #	Excel · used in tabs #, #	Excel · 用于第 #、# 页	Excel · タブ #、# で使用
+Excel · digunakan di tab #, #	Excel · used in tabs #, #	Excel · 用于第 #、# 页	Excel · タブ #、# で使用

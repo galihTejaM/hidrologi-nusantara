@@ -23,7 +23,7 @@ const tengah=()=>{const m=nilai().m;return m?[(m[0][0]+m[1][0])/2,(m[0][1]+m[1][
 // Tegak lurus arah sungai (±1,5 km), memanjang ke dua sisi sampai tanahnya 10 m di atas sungai, paling jauh 3 km
 function melintang(J,s){const T=J.titik,ke=d=>{let k=0;while(k<T.length-1&&T[k][2]<d)k++;return T[k]},p=ke(s),a=ke(Math.max(0,s-1500)),b=ke(s+1500),g=HidroMedan.derajat(p[1]),x=(b[0]-a[0])*g.x,y=(b[1]-a[1])*g.y,l=Math.hypot(x,y)||1,z0=J.tinggi(p[0],p[1]);
  return[1,-1].map(q=>{let r=300;while(r<3000&&J.tinggi(p[0]-q*y/l*r/g.x,p[1]+q*x/l*r/g.y)<z0+10)r+=100;return[p[0]-q*y/l*r/g.x,p[1]+q*x/l*r/g.y]})}
-async function usul(){const o=O.isian();if(!o.p)return kabar('<span>Pilih dulu letak bendungan atau titik awal banjirnya.</span>','w');if(sibuk)return;sibuk=true;HidroGenanganKartu.alat.maju('Mencari arah aliran ke hilir…',.3,box.querySelector('.gngbs'));
+async function usul(){const o=O.isian();if(!o.p)return kabar('<span>Pilih terlebih dahulu letak bendungan atau titik awal banjirnya.</span>','w');if(sibuk)return;sibuk=true;HidroGenanganKartu.alat.maju('Mencari arah aliran ke hilir…',.3,box.querySelector('.gngbs'));
  try{const J=await HidroGenanganSumber.telusur(o.p[0],o.p[1],o.km),n=J.titik[J.titik.length-1][2],v={...nilai()},s=Math.min(o.km*1000,n-1000);if(s<2000)throw Object.assign(new Error('Sungainya terlalu pendek untuk dipasangi garis keluar.'),{jelas:1});if(o.sungai)v.m=melintang(J,0);v.k=melintang(J,s);kabar('');tulis(v);pas()}
  catch(e){kabar(`<span>${e.jelas?esc(e.message):'Garis usulan belum berhasil. Periksa sambungan internet lalu coba lagi.'}</span>`,'er')}finally{sibuk=false}}
 const kabar=(t,k)=>{box.querySelector('.gngbs').innerHTML=t?`<div class="${k||'nt'} mt">${t}</div>`:''};
@@ -47,10 +47,10 @@ async function buka(){if(map||muat)return;muat=true;const e=box.querySelector('.
   // layar sentuh: satu jari menggulir halaman, dua jari menggeser peta; tetikus: roda baru memperbesar sesudah peta diklik
   const m=map=L.map(e,{dragging:!jari(),scrollWheelZoom:false});m.attributionControl.setPrefix('');box.querySelector('.gngbj').hidden=!jari();HidroPetaDasar.keLeaflet(L,m,'satelit',()=>{},true);HidroGenanganAsal.garisDas(L,m);
   m.on('click',c=>{m.scrollWheelZoom.enable();ketuk(c)});e.addEventListener('mouseleave',()=>m.scrollWheelZoom.disable());pas();lalu=JSON.stringify(O.isian().p);gambarUlang();new ResizeObserver(()=>{if(e.offsetWidth)m.invalidateSize()}).observe(e);kabar('')}
- catch(_){kabar('<span>Peta belum bisa dibuka. Periksa sambungan internet, atau ketik koordinatnya.</span>','w')}finally{muat=false}}
+ catch(_){kabar('<span>Peta belum dapat dibuka. Periksa sambungan internet, atau ketik koordinatnya.</span>','w')}finally{muat=false}}
 // ---------- kartu ----------
 const angka=p=>`${f(p[1],5)}; ${f(p[0],5)}`;
-function tampil(){if(!box)return;const v=nilai(),o=O.isian(),s=o.sungai,L1=k=>`<div><i style="background:${WARNA[k]}"></i><span>${NAMA[k]}</span>: ${k==='m'&&!s?'<span>di bendungan</span>':v[k]?`<b class="notr">${f(meter(v[k]),0)} m</b><small class="notr">${v[k].map(angka).join(' – ')}</small>`:`<span>${k==='m'?'belum ada, air masuk di titik awal':'belum ada, air keluar di laut atau tepi daerah hitungan'}</span>`}</div>`,e=box.querySelector('.gngbt'),h=L1('m')+L1('k');if(e.__h!==h){e.__h=h;e.innerHTML=h}
+function tampil(){if(!box)return;const v=nilai(),o=O.isian(),s=o.sungai,L1=k=>`<div><i style="background:${WARNA[k]}"></i><span>${NAMA[k]}</span>: ${k==='m'&&!s?'<span>di bendungan</span>':v[k]?`<b class="notr">${f(meter(v[k]),0)} m</b><small class="notr">${v[k].map(angka).join(' – ')}</small>`:`<span>${k==='m'?'belum ada, air masuk di titik awal':'belum ada, air keluar di laut atau tepi daerah perhitungan'}</span>`}</div>`,e=box.querySelector('.gngbt'),h=L1('m')+L1('k');if(e.__h!==h){e.__h=h;e.innerHTML=h}
  for(const k of['t','m'])box.querySelector(`[data-gngb=${k}]`).hidden=!s;box.querySelector('.gngbu[data-k=m]').hidden=!s;if(!s&&(gambar==='m'||gambar==='t'))pilih(gambar);
  // belum ada letak sama sekali: ketukan pertama langsung menjadi titik awal
  if(s&&!o.p&&!gambar&&!pernah){pernah=true;pilih('t')}

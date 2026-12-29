@@ -1,6 +1,6 @@
 // Kartu Cek kewajaran hidrograf: perkiraan selisih Qp akibat Δt dan tambahan volume ekor Recession (2026-12-16)
-Δt kasar, Qp beda #% (kecil) ✓	Δt coarse, Qp differs #% (small) ✓	Δt 偏粗，Qp 相差 #%（很小）✓	Δt が粗い、Qp の差 #%（小さい）✓
-Δt terlalu kasar, Qp beda #% !	Δt too coarse, Qp differs #% !	Δt 过粗，Qp 相差 #% !	Δt が粗すぎる、Qp の差 #% !
+Δt kasar, selisih Qp #% (kecil) ✓	Δt coarse, Qp differs #% (small) ✓	Δt 偏粗，Qp 相差 #%（很小）✓	Δt が粗い、Qp の差 #%（小さい）✓
+Δt terlalu kasar, selisih Qp #% !	Δt too coarse, Qp differs #% !	Δt 过粗，Qp 相差 #% !	Δt が粗すぎる、Qp の差 #% !
 Tambahan volume dari ekor Recession (aliran dasar), Q100	Extra volume from the Recession tail (baseflow), Q100	Recession 退水尾部（基流）增加的水量，Q100	Recession 逓減部（基底流量）による追加量、Q100
 informasi	information	信息	情報
 tidak mengubah Qp ✓	does not change Qp ✓	不改变 Qp ✓	Qp は変わらない ✓

@@ -288,6 +288,7 @@ tabel + interpretasi, akhiri dengan kesimpulan kualitas analisa yang mengikuti h
 **Terjemahan**
 - Teks UI pendek: `T('teks Indonesia')` dengan kamus di `i18n*.js`. Kata "proyek" diganti otomatis menjadi "Pekerjaan" (`ISTILAH` di i18n.js) hanya di tampilan Indonesia.
 - Teks bab analisa: tambahkan baris `kunci<TAB>English<TAB>中文<TAB>日本語` ke TSV baru `tools/i18n/analisa_NN_<topik>.tsv`; angka ditulis `#` (`#1`..`#9` untuk urutan); komentar `//`. Lalu `node tools/i18n/bangun_kamus.js`.
+- Kalimat tab 1–11, Readme, dan halaman muka memakai ragam baku: digunakan, menggunakan, perhitungan, dapat, sehingga, melalui, analisis, pemeriksaan (bukan dipakai, hitungan, bisa, jadi, lewat, analisa, cek). Beranda, Setelan, dan pesan tetap sederhana.
 - Excel dan laporan Word/PDF tetap bahasa Indonesia. Kode yang membaca angka harus memakai angka mentah, bukan teks berformat bahasa (desimal koma vs titik).
 
 **Slide Pembaruan fitur**: tambah entri di atas `baru:[…]` di `www/js/fitur.js`: `{id:'YYYY-MM-DD<huruf>',items:[{i:'ikon',t:'judul',p:'satu kalimat'}]}`

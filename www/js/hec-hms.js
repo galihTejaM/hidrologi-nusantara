@@ -21,7 +21,7 @@ function hmsCard(){const D=hmsData();if(!D)return '';const L=D.L,it='ITB-'+L.itV
  const hd='<tr><th style="text-align:left">Isian HEC-HMS</th><th style="text-align:left">Nilai</th><th style="text-align:left">Keterangan</th></tr>';
  return `<h2>Isian HEC-HMS</h2><div class="sub kk">Salin nilai ini untuk menghitung ulang di HEC-HMS.</div>
  <div class="mt"><button type="button" class="btn" id="hmsdl">Unduh isian HEC-HMS (.xlsx)</button> <button type="button" class="btn sg" id="hmscp">Salin hyetograf</button> <span class="sm" id="hmsst"></span></div>
- ${D.warnDt?`<div class="w mt">Lag ${g(D.lagMin,0)} menit terlalu pendek untuk Δt 1 jam; pakai Δt lebih kecil dan bandingkan debit puncaknya saja.</div>`:''}
+ ${D.warnDt?`<div class="w mt">Lag ${g(D.lagMin,0)} menit terlalu pendek untuk Δt 1 jam; gunakan Δt lebih kecil dan bandingkan debit puncaknya saja.</div>`:''}
  ${lip('hms1','Basin Model dan Subbasin',`<div class="sc"><table>${hd}
  ${row('Area (KM2)','Luas DAS',g(L.A,2))}
  ${row('Canopy','Intersepsi sudah termasuk dalam Ia','None')}
@@ -51,7 +51,7 @@ function hmsCard(){const D=hmsData();if(!D)return '';const L=D.L,it='ITB-'+L.itV
  ${D.sub.map(s=>`<tr><td style="text-align:left">${esc(s.nm)}</td><td>${g(s.A,2)}</td><td>${g(s.cn,1)}</td><td>${g(s.Ia,2)}</td><td>${g(s.lag,1)}</td><td>${g(s.tp,3)}</td><td>${s.K>0?g(s.K,2):'-'}</td><td>${s.K>0?g(s.X,2):'-'}</td><td>${s.K>0?s.n:'-'}</td></tr>`).join('')}</table></div>`):''}
  ${lip('hms6','Hasil aplikasi untuk dibandingkan',`<div class="sc"><table><tr><th style="text-align:left">HSS</th><th>Qp (m³/s)</th><th>Waktu puncak</th></tr>
  ${[['SCS'+(L.shS==='hms'?' (setara HEC-HMS)':L.shS==='curv'?' (kurvilinier)':' (segitiga)'),L.mS,L.tS],['Snyder'+(L.shN==='hms'?' (setara HEC-HMS)':''),L.mN,L.tN],[it,L.mI,L.tI],['Nakayasu',L.mK,L.tK]].map(r=>`<tr><td style="text-align:left">${r[0]}</td><td>${g(r[1],1)}</td><td>${D.tstr(r[2])}</td></tr>`).join('')}</table></div>`)}
- ${rinci('<b>Langkah waktu:</b> pakai Δt 1 jam di HEC-HMS 4.x dengan satuan Metric agar sama dengan aplikasi.','<b>HSS SCS dan Snyder:</b> centang “Setara HEC-HMS” di tab 5, karena HEC-HMS memakai kurva SCS tak berdimensi (PRF 484) dan membentuk Snyder dari model Clark.','<b>Hujan:</b> isikan hujan total, bukan hujan efektif, karena HEC-HMS menghitung sendiri kehilangan SCS-CN.')}`}
+ ${rinci('<b>Langkah waktu:</b> gunakan Δt 1 jam di HEC-HMS 4.x dengan satuan Metric agar sama dengan aplikasi.','<b>HSS SCS dan Snyder:</b> centang “Setara HEC-HMS” di tab 5, karena HEC-HMS menggunakan kurva SCS tak berdimensi (PRF 484) dan membentuk Snyder dari model Clark.','<b>Hujan:</b> isikan hujan total, bukan hujan efektif, karena HEC-HMS menghitung sendiri kehilangan SCS-CN.')}`}
 function hmsBook(){const D=hmsData();if(!D||typeof XLSX==='undefined')return null;const L=D.L,it='ITB-'+L.itV,r=v=>isFinite(v)?+(+v).toFixed(4):'';
  const wb=XLSX.utils.book_new(),add=(n,a,w)=>{const ws=XLSX.utils.aoa_to_sheet(a);ws['!cols']=(w||a[0].map(()=>22)).map(x=>({wch:x}));XLSX.utils.book_append_sheet(wb,ws,n)};
  add('Subbasin',[['Komponen','Isian HEC-HMS','Nilai','Satuan'],['Area','Area',r(L.A),'KM2'],['Canopy','None','',''],['Surface','None','',''],['Loss','SCS Curve Number: Initial Abstraction',r(D.Ia),'MM'],['Loss','Curve Number',r(D.CNh),''],['Loss','Impervious',r(D.K.imp),'%'],
@@ -68,7 +68,7 @@ function namaHms(){const pj=window.HidroProyek&&HidroProyek.current&&HidroProyek
  return `isian_HEC-HMS_${nm}_${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}.xlsx`}
 let TM=0;function re(){clearTimeout(TM);TM=setTimeout(()=>{const el=document.getElementById('hmsbox');if(el&&el.isConnected){try{isiUlang(el,hmsCard())}catch(err){console.error(err)}}},60)}
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('#hmsdl,#hmscp');if(!b)return;const st=document.getElementById('hmsst'),say=t=>{if(st)st.textContent=t};
- if(b.id==='hmscp'){const L=LAST;if(!L)return;const txt=L.ord.map(p=>p.toFixed(2)).join('\n');try{await navigator.clipboard.writeText(txt);say('Hyetograf disalin ('+L.ord.length+' jam).')}catch(_){say('Gagal menyalin. Pakai tombol unduh.')}return}
+ if(b.id==='hmscp'){const L=LAST;if(!L)return;const txt=L.ord.map(p=>p.toFixed(2)).join('\n');try{await navigator.clipboard.writeText(txt);say('Hyetograf disalin ('+L.ord.length+' jam).')}catch(_){say('Gagal menyalin. Gunakan tombol unduh.')}return}
  const wb=hmsBook();if(!wb){say('Pustaka Excel belum dimuat.');return}const name=namaHms();
  try{const d=typeof claude!=='undefined'?await claude.use('downloads'):null;if(!d){say('Unduhan tidak tersedia di tampilan ini.');return}
   await d.save({filename:name,data:new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})])});say('Tersimpan: '+name)}catch(err){say(err&&err.code==='declined'?'Penyimpanan dibatalkan.':'Gagal menyimpan'+(err&&err.message?': '+err.message:'.'))}});

@@ -1,7 +1,7 @@
 // ===== Tanda centang pada tombol saran yang sudah dipakai =====
 (function(){const st=document.createElement('style');st.textContent=`.btn.applied{border-color:var(--c3)!important;color:var(--c3)!important;font-weight:600}
 .btn.applied::before,.appl::before{content:"✓";display:inline-block;width:16px;height:16px;line-height:16px;text-align:center;border-radius:50%;background:var(--c3);color:#fff;font-size:10px;font-weight:700;margin-right:6px;vertical-align:1px}
-.btn.applied::after{content:" · sudah dipakai";font-weight:400;opacity:.85}
+.btn.applied::after{content:" · sudah digunakan";font-weight:400;opacity:.85}
 .appl{display:inline-flex;align-items:center;color:var(--c3);font-weight:600;font-size:12px;white-space:nowrap}`;document.head.appendChild(st)})();
 function aplEq(a,b,t){a=+a;b=+b;return isFinite(a)&&isFinite(b)&&Math.abs(a-b)<=(t||1e-6)*Math.max(1,Math.abs(b))}
 function aplVal(id){const e=document.getElementById(id);return e?e.value:''}
@@ -18,9 +18,9 @@ const APLR=[
   return ok('iA',N.A,2)&&ok('iL',N.L,2)&&ok('iLc',N.Lc,2)&&(!(isFinite(S)&&S>0)||aplEq(aplVal('iS'),S.toPrecision(4),1e-9))}],
  ['[data-mruse]',b=>aplVal('iM')===b.dataset.mruse],
  ['[data-tduse]',b=>+aplVal('iTd')===+b.dataset.tduse&&!['tani','scs2'].includes(aplVal('iHy'))]];
-function aplSync(){APLR.forEach(([sel,fn])=>document.querySelectorAll(sel).forEach(b=>{let on=false;try{on=!!fn(b)}catch(_){}if(b.classList.contains('applied')!==on){b.classList.toggle('applied',on);b.setAttribute('aria-pressed',on?'true':'false');if(on)b.title='Saran ini sudah dipakai';else b.removeAttribute('title')}}));
+function aplSync(){APLR.forEach(([sel,fn])=>document.querySelectorAll(sel).forEach(b=>{let on=false;try{on=!!fn(b)}catch(_){}if(b.classList.contains('applied')!==on){b.classList.toggle('applied',on);b.setAttribute('aria-pressed',on?'true':'false');if(on)b.title='Saran ini sudah digunakan';else b.removeAttribute('title')}}));
  const kr=document.getElementById('kvres'),ok=typeof KV!=='undefined'&&KV.pakai,ex=document.getElementById('kvapl');
- if(kr&&ok&&!ex)kr.insertAdjacentHTML('afterbegin',`<div class="ok" id="kvapl">Parameter terkalibrasi sudah dipakai di parameter tab 5 (CN ${f(ok.cn,1)}${ok.hss==='K'?'':ok.hss==='S'?', tc diisi manual':', Ct terkalibrasi'}).</div>`);else if(ex&&!ok)ex.remove()}
+ if(kr&&ok&&!ex)kr.insertAdjacentHTML('afterbegin',`<div class="ok" id="kvapl">Parameter terkalibrasi sudah digunakan di parameter tab 5 (CN ${f(ok.cn,1)}${ok.hss==='K'?'':ok.hss==='S'?', tc diisi manual':', Ct terkalibrasi'}).</div>`);else if(ex&&!ok)ex.remove()}
 let APLT=0;function aplRe(){clearTimeout(APLT);APLT=setTimeout(aplSync,30)}
 ['click','change','input'].forEach(ev=>document.addEventListener(ev,aplRe));
 new MutationObserver(aplRe).observe(document.body,{childList:true,subtree:true});aplRe();

@@ -10,7 +10,7 @@ const PETUNJUK=['Isi kolom Nilai di sheet Geometri. Untuk pilihan, klik selnya l
  'Isi sheet Tampungan dengan elevasi (m) dan tampungan (juta m³), dari yang terendah ke yang tertinggi.',
  'Kiri dan kanan menurut arah menghadap hilir. Lintang selatan bertanda minus.',
  'Lereng dan panjang bawah cukup diisi salah satu: panjang bawah = lereng × tinggi.',
- 'Angka desimal boleh memakai koma atau titik. Jangan mengubah kolom Kode.',
+ 'Angka desimal boleh menggunakan koma atau titik. Jangan mengubah kolom Kode.',
  'Simpan sebagai .xlsx, lalu unggah di tab 1, kartu Impor data, baris Geometri bangunan.'];
 const angka=v=>{if(typeof v==='number')return v;const s=String(v).trim().replace(/\s/g,'');return/^-?\d{1,3}(\.\d{3})+,\d+$/.test(s)?+s.replace(/\./g,'').replace(',','.'):/^-?\d+([.,]\d+)?$/.test(s)?+s.replace(',','.'):NaN};
 
@@ -43,7 +43,7 @@ let G={};// keadaan unggah selama halaman terbuka: sibuk, galat, catatan
 function status(){if(G.sibuk)return{s:'busy',t:'Membaca berkas…'};if(G.galat)return{s:'bad',t:esc(G.galat)};const r=HG.ringkas();if(!r)return{s:'none',t:'Belum ada'};
  const c=G.catatan&&G.catatan.length?`<br><span>Tidak terbaca:</span> <span class="notr">${G.catatan.slice(0,6).map(x=>esc(tr(x[0])+' = '+x[1])).join('; ')}</span>`:'';return r.berkas?{s:'ok',t:esc(r.berkas)+' · '+`<span>${r.jenis}</span>${c}`}:{s:'ok',t:'Diisi di kartu 8.1'}}
 async function unggah(f){if(!f)return;G={sibuk:1};hubRender();try{if(typeof XLSX==='undefined')throw new Error('Pustaka pembaca Excel gagal dimuat. Periksa koneksi internet lalu muat ulang halaman.');
-  let wb;try{wb=XLSX.read(await f.arrayBuffer(),{type:'array'})}catch(_){throw new Error('Berkas Excel tidak bisa dibaca.')}const r=baca(wb);if(!r)throw new Error('Ini bukan template geometri. Unduh templatenya dulu.');
+  let wb;try{wb=XLSX.read(await f.arrayBuffer(),{type:'array'})}catch(_){throw new Error('Berkas Excel tidak dapat dibaca.')}const r=baca(wb);if(!r)throw new Error('Ini bukan template geometri. Unduh templatenya terlebih dahulu.');
   if(HG.terisi()&&!await HidroDialog.tanya(tr('Ganti semua isian geometri dengan isi berkas?'),{ok:tr('Ganti')}))G={};else{HG.terapkan(r.nilai,r.kurva,f.name);G={catatan:r.catatan}}}
  catch(e){G={galat:e.message}}hubRender()}
 async function unduh(b){b.disabled=true;try{const p=window.HidroProyek&&HidroProyek.current&&HidroProyek.current(),n=String(p&&p.name||'').replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim().slice(0,60);await HidroSimpan.save({filename:['template_GEOMETRI',n].filter(Boolean).join('_')+'.xlsx',data:await buat()})}

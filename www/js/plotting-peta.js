@@ -116,7 +116,7 @@ async function plDasar(halus){const P=PG.pl,bb=PG.plBB,G=PG.plG,im=document.getE
  if(jenis==='polos'){plKet('');pasang('',null);return}
  plKet('Memuat peta dasar…');const w=halus||innerWidth>=700?1600:1000,h=Math.round(w*G.fh/G.fw);
  try{const r=await HidroPetaDasar.susun({bb,w,h,jenis,luar:PG.luar,cincin:HidroBatas.poligon().flatMap(p=>p.rings),kunci:HidroBatas.poligon().map(p=>p.name+p.rings.map(q=>q.length)).join()});if(n!==PLD.n)return;plKet('');pasang(r.url,{jenis,zmn:r.zmn,zmx:r.zmx,a:r.a})}
- catch(_){if(n!==PLD.n)return;plKet('Peta dasar tidak dapat dimuat. Periksa sambungan internet; peta tetap bisa diunduh tanpa peta dasar.');pasang('',null)}}
+ catch(_){if(n!==PLD.n)return;plKet('Peta dasar tidak dapat dimuat. Periksa sambungan internet; peta tetap dapat diunduh tanpa peta dasar.');pasang('',null)}}
 function plMinta(ms=500){clearTimeout(PLD.t);PLD.t=setTimeout(()=>{const e=document.getElementById('plsvg');if(e&&e.getClientRects().length)PLD.p=plDasar()},ms)}
 // dipanggil sebelum lembar diubah menjadi gambar; paling lama 15 detik, setelah itu peta dipakai tanpa peta dasar
 async function plSiap(){clearTimeout(PLD.t);await Promise.race([Promise.all([plDasar(true),HidroPetaLahan.siap()]),new Promise(r=>setTimeout(r,15000))]).catch(()=>{})}
@@ -139,7 +139,7 @@ function plotHtml(C,M){const p2=HidroTemaPeta.tema()==='hujan'?hurufAman(plPage2
  ${rinci('<b>Geser peta:</b> seret peta di dalam bingkai; skala dan koordinat tepi ikut menyesuaikan.','<b>Halaman 2</b> ikut diunduh bersama halaman 1.',`<b>Nama berkas:</b> <span id="plfn" class="notr">${esc(plFileName())}</span>`)}</div>
  <div class="card" id="plset" data-nilai="${esc(plNilai())}"><h2>Lapisan dan peta dasar</h2><div class="sub kk">Pilih peta dasar dan lapisan yang tampil di peta.</div>
  <div class="g"><div class="fld"><label for="plbase">Peta dasar</label><select id="plbase">${Object.entries(HidroPetaDasar.JENIS).map(([k,q])=>`<option value="${k}"${(P.base||'polos')===k?' selected':''}>${q.t}</option>`).join('')}</select></div>${plLuar('plluar')}</div>${lyrPanel(C)}
- ${rinci('<b>Satelit + relief:</b> citra Sentinel-2 tahun 2024 dengan ketelitian sekitar 10 m, diberi bayangan relief.','<b>Lisensi:</b> boleh dipakai untuk keperluan nonkomersial; sumbernya selalu tercantum di bawah peta.','<b>Internet:</b> peta dasar hanya bisa dimuat saat ada sambungan internet.')}</div>
+ ${rinci('<b>Satelit + relief:</b> citra Sentinel-2 tahun 2024 dengan ketelitian sekitar 10 m, diberi bayangan relief.','<b>Lisensi:</b> boleh digunakan untuk keperluan nonkomersial; sumbernya selalu tercantum di bawah peta.','<b>Internet:</b> peta dasar hanya dapat dimuat dengan koneksi internet.')}</div>
  <div class="card" id="plktr" data-nilai="${esc(P.paper)} · ${P.dpi} dpi"><h2>Kertas dan judul</h2><div class="sub kk">Atur ukuran kertas, judul, dan ketajaman unduhan.</div>
  <div class="g"><div class="fld"><label for="plpap">Ukuran kertas</label><select id="plpap"><option${P.paper==='A4'?' selected':''}>A4</option><option${P.paper==='A3'?' selected':''}>A3</option></select></div>
  <div class="fld"><label for="plori">Orientasi</label><select id="plori"><option value="L"${P.ori==='L'?' selected':''}>Lanskap</option><option value="P"${P.ori==='P'?' selected':''}>Potret</option></select></div>

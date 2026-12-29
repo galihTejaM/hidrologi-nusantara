@@ -31,7 +31,7 @@ const PETUNJUK={gpm:['Isi sheet GPM: satu kolom untuk tiap titik (sel) GPM, satu
   'Satu berkas ini berlaku untuk semua sub-DAS. Aplikasi menghitung sendiri bobot tiap titik untuk setiap sub-DAS.'],
  st:['Isi sheet Stasiun: satu kolom untuk tiap stasiun, satu baris untuk tiap hari. Nama stasiun boleh diganti di baris pertama.',
   'Satu berkas ini berlaku untuk seluruh DAS. Kolom stasiun boleh ditambah atau dihapus.']};
-const UMUM=['Satuan: hujan harian dalam mm/hari. Angka desimal boleh memakai koma atau titik.','Sel kosong berarti tidak ada data. Angka 0 berarti tidak hujan. Jangan mengisi 0 untuk hari tanpa data.',
+const UMUM=['Satuan: hujan harian dalam mm/hari. Angka desimal boleh menggunakan koma atau titik.','Sel kosong berarti tidak ada data. Angka 0 berarti tidak hujan. Jangan mengisi 0 untuk hari tanpa data.',
  'Kolom Tanggal sudah terisi. Tempel data mulai dari baris dengan tanggal yang sama.','Simpan sebagai .xlsx, lalu impor di tab 1, kartu Impor data.'];
 function susun(ExcelJS,jenis,o){const J=JENIS[jenis],wb=new ExcelJS.Workbook();wb.creator='Hidrologi Nusantara';
  const kepala=r=>{r.eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF1D4ED8'}};c.alignment={horizontal:'center',vertical:'middle',wrapText:true}});r.height=30};
@@ -73,7 +73,7 @@ function baca(wb){const isi=n=>XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,r
  if(!S.length)throw new Error('Template belum berisi data hujan. Isi sheet '+J.sheet+' minimal '+MIN_HARI+' hari, lalu impor lagi.');
  if(hampa.length)lapor(hampa.length+' kolom kosong tidak dibaca:',hampa);if(pendek.length)lapor(pendek.length+' kolom berisi kurang dari '+MIN_HARI+' hari dan tidak dibaca:',pendek);
  if(aneh.length)lapor('Isi yang bukan angka dianggap tidak ada data (jumlah, tanggal pertama):',aneh);if(kodeNol.length)lapor('Angka negatif, 8888, atau 9999 dianggap tidak ada data (jumlah hari):',kodeNol);
- if(ganda.length)lapor(ganda.length+' tanggal ganda; hanya baris pertama yang dipakai:',ganda);if(salah.length)lapor(salah.length+' baris tanpa tanggal yang benar tidak dibaca:',salah);if(sama.length)lapor('Nama kolom yang sama diberi nomor:',sama);
+ if(ganda.length)lapor(ganda.length+' tanggal ganda; hanya baris pertama yang digunakan:',ganda);if(salah.length)lapor(salah.length+' baris tanpa tanggal yang benar tidak dibaca:',salah);if(sama.length)lapor('Nama kolom yang sama diberi nomor:',sama);
  if(jenis==='st'){const g=S.filter(s=>/gpm/i.test(s.name)).map(s=>s.name);if(g.length)lapor('Kolom bernama GPM di template stasiun diabaikan:',g)}
  return{jenis,S,koor:jenis==='gpm'?koordinat(wb,isi,namai,S,lapor):{},cek}}
 // Sheet Koordinat (titik pusat sel) atau Grid (batas sel, template 0.6.30). Nama dicocokkan persis, tidak ditebak dari nomornya.
@@ -97,7 +97,7 @@ const tombol=k=>`<button type="button" class="btn sg" data-tpl="${k}">Unduh temp
 let D=null;const q=s=>D.querySelector(s),JM=()=>{const n=Math.round(+q('#tpn').value);return n>=1&&n<=MAKS[D.jenis]?n:0},TAMPIL={gpm:5,st:4};// baris yang tampil sebelum daftar bergulir
 function gambar(){const n=JM(),k=D.jenis,el=q('#tpls'),kt=q('#tpket');el.hidden=!n;if(!n){kt.innerHTML='';return}while(D.baris.length<n)D.baris.push('');
  el.className=k+(n>TAMPIL[k]?' gulir':'');el.innerHTML=D.baris.slice(0,n).map((b,i)=>`<label class="tpbr"><span>${k==='st'?'Stasiun':'GPM'} ${i+1}</span><input data-tpi="${i}" value="${esc(b)}" maxlength="60" placeholder="${k==='st'?'Nama stasiun':'Boleh kosong'}" autocomplete="off" enterkeyhint="next"></label>`).join('');
- const c=D.sel.length;kt.innerHTML=(k==='st'?(n>TAMPIL.st?`<span>Gulir daftar untuk mengisi ${n} nama.</span>`:'<span>Nama boleh dikosongkan.</span>'):!c?'<span>Batas DAS belum diimpor, jadi koordinat diisi di sheet Koordinat pada Excel.</span>':
+ const c=D.sel.length;kt.innerHTML=(k==='st'?(n>TAMPIL.st?`<span>Gulir daftar untuk mengisi ${n} nama.</span>`:'<span>Nama boleh dikosongkan.</span>'):!c?'<span>Batas DAS belum diimpor, sehingga koordinat diisi di sheet Koordinat pada Excel.</span>':
   `<span>Batas DAS menyentuh ${c} titik GPM; koordinatnya terisi di sheet Koordinat.</span> `+(n<c?`<span>${c-n} titik dengan luas terkecil tidak ikut.</span>`:n>c?`<span>${n-c} titik tambahan berada di luar batas DAS.</span>`:''))}
 function buka(k){if(!D){D=document.createElement('dialog');D.id='tpdlg';document.body.appendChild(D);D.addEventListener('click',e=>{if(e.target===D||e.target.closest('[data-tptutup]'))D.close()});D.addEventListener('submit',e=>{e.preventDefault();unduh()});
   D.addEventListener('input',e=>{const t=e.target;if(t.id==='tpn')gambar();else if(t.dataset.tpi)D.baris[+t.dataset.tpi]=t.value});

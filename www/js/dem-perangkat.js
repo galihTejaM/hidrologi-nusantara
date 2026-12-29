@@ -26,7 +26,7 @@ async function bolehHitung(k){if($(k).files.length||!harap(k))return true;
  localStorage.setItem(LEPAS,JSON.stringify(lepasan().concat(cap(k)).slice(-50)));return true}
 
 // ---------- tampilan ----------
-const ket=k=>{const x=kurang(k);return x?`<span>${ADA}</span> <span>Pilih berkasnya di sini bila ingin memakainya di perangkat ini:</span> <b class="notr demnm">${esc(x.name)}</b>`:''};
+const ket=k=>{const x=kurang(k);return x?`<span>${ADA}</span> <span>Pilih berkasnya di sini bila ingin menggunakannya di perangkat ini:</span> <b class="notr demnm">${esc(x.name)}</b>`:''};
 function gambar(){for(const k of ['gndem','hldem']){const f=$(k)&&$(k).closest('.fld');if(!f)continue;let e=f.querySelector('.demkt');const h=ket(k);
   if(!e){if(!h)continue;e=document.createElement('div');e.className='w demkt';f.appendChild(e)}e.hidden=!h;e.innerHTML=h;if(h){const d=f.closest('details');if(d)d.open=true}}
  document.dispatchEvent(new Event('hidro-dem'));
@@ -42,13 +42,13 @@ window.addEventListener('change',e=>{const t=e.target,k=t&&t.id;if(!KUNCI.includ
 async function terima(t,k,x){const f=t.files[0],p=P().current();
  if(f.name===x.name&&(x.size===undefined||f.size===x.size)){
   await P().save();await P().filePut({k:p.id+'|'+k,files:[{name:f.name,type:f.type||x.type,last:x.last||f.lastModified,blob:f}]});P().open(p.id);return}
- if(await HidroDialog.tanya('Berkas ini bukan DEM yang dipakai pekerjaan ini. Angka sub-DAS dan hasil hitungan bisa berubah. Tetap pakai?',{ok:'Tetap pakai'})){
+ if(await HidroDialog.tanya('Berkas ini bukan DEM yang digunakan pekerjaan ini. Angka sub-DAS dan hasil perhitungan dapat berubah. Tetap gunakan?',{ok:'Tetap gunakan'})){
   lewat=k;delete H[k];t.dispatchEvent(new Event('change',{bubbles:true}));gambar()}
  else t.value=''}
 // "Kembalikan nilai awal" menghitung ulang L, Lc, S sub-DAS; tanpa DEM hasilnya lain dari nilai semula
 let setuju=false;
 window.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('#sbreset');if(!b||setuju||!kurang('dem'))return;e.stopImmediatePropagation();e.preventDefault();
- if(!await HidroDialog.tanya('DEM ada di perangkat lain. Tanpa DEM, nilai awal sub-DAS akan berbeda dari semula dan Qp bisa berubah. Lanjutkan?',{ok:'Lanjutkan',bahaya:true}))return;
+ if(!await HidroDialog.tanya('DEM ada di perangkat lain. Tanpa DEM, nilai awal sub-DAS akan berbeda dari semula dan Qp dapat berubah. Lanjutkan?',{ok:'Lanjutkan',bahaya:true}))return;
  const c=$('sbreset');if(!c)return;setuju=true;try{c.click()}finally{setuju=false}setTimeout(()=>P().save(),400)},true);
 
 document.addEventListener('hidro-bar',periksa);

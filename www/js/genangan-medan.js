@@ -58,7 +58,7 @@ function panjang(J,nx,dx,dy){const X=J.map(i=>i%nx),Y=J.map(i=>(i/nx)|0),h=A=>A.
 function susun(o,lapor=()=>{}){const GB=o.palung&&o.palung.garis;if(GB&&GB.masuk)o={...o,titik:(akar.HidroGarisBatas||require('./garis-batas.js')).terendah(GB.masuk,o.z,o.nx,o.ny,o.bb)||o.titik};const {nx,ny,k}=o,g=derajat((o.bb[1]+o.bb[3])/2),bx=(o.bb[2]-o.bb[0])/nx*g.x,by=(o.bb[3]-o.bb[1])/ny*g.y,laut=cariLaut(o.z,nx,ny,bx*by);lapor(.3);
  const T=o.koreksi?tajuk(o.z,o.L,laut,nx,ny):{z:o.z,tinggi:0,rata:0};lapor(.7);
  // alur sungai terbaru: alur lama di DEM ditimbun, alur baru digali; kekasaran bagian sel yang menjadi sungai = air
- let baru=null,ganti=null,zj;if(o.alur){const S=akar.HidroAlurSungai||require('./alur-sungai.js'),A=S.alurDem(o.z,laut,nx,ny,o.bb,o.titik);if(!A)throw new Error('Letak bendungan berada di laut atau di luar daerah hitungan.');const H=S.koreksi(T.z,A,o.alur);T.z=H.z;baru=H.baru;zj=H.z.slice();for(const i of H.jejak)if(!laut[i])zj[i]-=1e3;ganti=[H.pindah,H.tolak]}lapor(.8);
+ let baru=null,ganti=null,zj;if(o.alur){const S=akar.HidroAlurSungai||require('./alur-sungai.js'),A=S.alurDem(o.z,laut,nx,ny,o.bb,o.titik);if(!A)throw new Error('Letak bendungan berada di laut atau di luar daerah perhitungan.');const H=S.koreksi(T.z,A,o.alur);T.z=H.z;baru=H.baru;zj=H.z.slice();for(const i of H.jejak)if(!laut[i])zj[i]-=1e3;ganti=[H.pindah,H.tolak]}lapor(.8);
  const mx=nx/k|0,my=ny/k|0,N=mx*my,z=new Float32Array(N),n=new Float32Array(N),air=new Uint8Array(N),tani=new Float32Array(N),bangun=new Float32Array(N),J=LAHAN.length,lh=new Uint16Array(N*J),W=3*nx,q=1/(k*k);
  for(let r=0;r<my;r++)for(let c=0;c<mx;c++){const i=r*mx+c;let s=0,l=0;for(let y=0;y<k;y++)for(let x=0;x<k;x++){const j=(r*k+y)*nx+c*k+x;s+=T.z[j];l+=laut[j]}z[i]=s*q;air[i]=l*q>.5?1:0;
   let m=0,t=0,b=0;for(let y=0;y<3*k;y++)for(let x=0;x<3*k;x++){const v=o.L[(r*3*k+y)*W+c*3*k+x];m+=MANNING[v]||.04;if(KE[v]>=0)lh[i*J+KE[v]]++;if(v===40)t++;else if(v===50)b++}n[i]=m*q/9;
@@ -69,7 +69,7 @@ function susun(o,lapor=()=>{}){const GB=o.palung&&o.palung.garis;if(GB&&GB.masuk
  // letak bendungan digeser ke sel terendah dalam ±200 m; sumber = sel itu dan tetangganya yang < 6 m lebih tinggi
  const C=Math.floor((o.titik[0]-o.bb[0])/(o.bb[2]-o.bb[0])*mx),R=Math.floor((o.bb[3]-o.titik[1])/(o.bb[3]-o.bb[1])*my),w=Math.max(1,Math.round(200/Math.min(G.dx,G.dy)));let b=-1;
  for(let r=Math.max(1,R-w);r<=Math.min(my-2,R+w);r++)for(let c=Math.max(1,C-w);c<=Math.min(mx-2,C+w);c++){const i=r*mx+c;if(!lepas[i]&&(b<0||z[i]<z[b]))b=i}
- if(b<0)throw new Error('Letak bendungan berada di laut atau di luar daerah hitungan.');
+ if(b<0)throw new Error('Letak bendungan berada di laut atau di luar daerah perhitungan.');
  G.awal=b;G.sumber=[];for(let y=-1;y<=1;y++)for(let x=-1;x<=1;x++){const i=b+y*mx+x;if(!lepas[i]&&z[i]<z[b]+6)G.sumber.push(i)}
  G.jalur=jalur(z,lepas,mx,my,b);G.jarak=panjang(G.jalur,mx,G.dx,G.dy);G.z0=z[b];if(o.palung)G.palung=palung(o,G,T.z,laut,zj);lapor(1);return G}
 // palung sungai: letaknya dari elevasi asli (muka air sungainya datar), atau dari elevasi yang alurnya sudah diperbarui. G.jalur dan jarak titik km mengikuti garis sungainya

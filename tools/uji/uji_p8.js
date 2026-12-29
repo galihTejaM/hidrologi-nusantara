@@ -11,10 +11,10 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
  console.log('1. Kartu Cek kewajaran hidrograf (tab 5)');
  const K=await pg.evaluate(()=>{const b=document.getElementById('ckbox');if(!b)return null;const rows=[...b.querySelectorAll('tr')].slice(1).map(r=>[...r.cells].map(c=>c.textContent));
   const L=LAST,C=HidroCek.cek(L),vc=C.vc;return{induk:(b.closest('#cwbox')||{}).id,rows,V:C.V,Vh:L.L*1000/(L.tc*3600),lag:C.lag,exp:[0.6*L.tc,L.tp,L.TLI,L.tgK],vr:vc.map(v=>v&&v.vh/C.ve),half:C.half,q100:[C.q100.S,C.q100.N,C.q100.I,C.q100.K],pm:[C.pm.S,C.pm.N,C.pm.I,C.pm.K],bad:b.querySelectorAll('.vng').length,w:(b.querySelector('.w')||{}).textContent}});
- cek('rincian ada di lipatan kartu Cek kewajaran',K&&K.induk==='cwbox',K&&K.induk);
+ cek('rincian ada di lipatan kartu Pemeriksaan kewajaran',K&&K.induk==='cwbox',K&&K.induk);
  cek('V = L/tc (m/s)',Math.abs(K.V-K.Vh)<1e-12&&K.rows[0][1].startsWith(K.V.toFixed(2).replace('.',',')),[K.V,K.rows[0]]);
  cek('lag: SCS 0,6·tc, Snyder tp, ITB TL, Nakayasu tg',K.lag.every((v,i)=>Math.abs(v-K.exp[i])<1e-12),K.lag);
- cek('Δt 1 jam ≤ 0,29·lag dinilai per HSS (Nakayasu Way Apu tg 2,93 jam → kasar, disertai selisih Qp)',K.rows.filter(r=>/^Δt/.test(r[0])).length===4&&K.rows.some(r=>/Nakayasu/.test(r[0])&&/kasar, Qp beda [\d,]+%/.test(r[3]))===(0.29*K.lag[3]<1),K.rows.filter(r=>/^Δt/.test(r[0])));
+ cek('Δt 1 jam ≤ 0,29·lag dinilai per HSS (Nakayasu Way Apu tg 2,93 jam → kasar, disertai selisih Qp)',K.rows.filter(r=>/^Δt/.test(r[0])).length===4&&K.rows.some(r=>/Nakayasu/.test(r[0])&&/kasar, selisih Qp [\d,]+%/.test(r[3]))===(0.29*K.lag[3]<1),K.rows.filter(r=>/^Δt/.test(r[0])));
  const DT=await pg.evaluate(()=>{const L=LAST,q=qAll(L).find(x=>x.T===100),pe=hyCalc(q.P,L.Td,L.hy,q.cn,100).H.map(h=>h.Pe);return{K:HidroCek.dtQp(L,'K',pe),S:HidroCek.dtQp(L,'S',pe)}});
  cek('selisih Qp Nakayasu Δt 1 jam vs 0,1 jam kecil (< 2%) dan terhitung',isFinite(DT.K)&&Math.abs(DT.K)<0.02&&isFinite(DT.S),DT);
  console.log('1b. Aliran dasar Recession (isian pengguna Way Apu: Q0 12,69, k 0,95, r 0,1)');
