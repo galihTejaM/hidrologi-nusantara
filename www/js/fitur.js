@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-29b',items:[
+ baru:[{id:'2026-12-29d',items:[
+   {i:'lock',t:'Kode redeem masa pakai',p:'Punya kode dari admin? Aktifkan sendiri di Setelan, Kode redeem.'}]},
+  {id:'2026-12-29b',items:[
    {i:'wave',t:'Rumus debit pintu radial',p:'Pintu radial di kartu 8.1 kini punya rumus sendiri; pekerjaan lama tetap memakai angkanya sampai Anda menggantinya.'}]},
   {id:'2026-12-29a',items:[
    {i:'lock',t:'Pemeriksaan keaslian APK',p:'Aplikasi Android menolak dibuka bila isinya sudah diubah orang lain.'}]},

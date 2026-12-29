@@ -46,7 +46,7 @@ const GEMBOK='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke
 function kotak(isiTeks,chat){tutup();const p=document.createElement('div');p.id='pkunci';
  p.innerHTML=`<div class="pkbg" data-pk="x"></div><div class="pkc" role="alertdialog" aria-modal="true" aria-labelledby="pkj" aria-describedby="pkd"><div class="pki">${GEMBOK}</div>
   <b id="pkj">${T('Akses + Pekerjaan baru dikunci')}</b><p id="pkd">${isiTeks}</p>
-  <div class="pkb"><button type="button" class="tbs" data-pk="x">${T('Nanti')}</button>${chat?`<button type="button" class="tbs pri" data-izin="chat">${T('Chat admin')}</button>`:''}</div></div>`;
+  <div class="pkb"><button type="button" class="tbs" data-pk="x">${T('Nanti')}</button>${chat?`<button type="button" class="tbs pri" data-izin="chat">${T('Chat admin')}</button>`:''}</div>${chat&&window.HidroKode?`<button type="button" class="pkkd" data-kd="isi">${T('Punya kode redeem?')}</button>`:''}</div>`;
  document.body.appendChild(p);requestAnimationFrame(()=>p.classList.add('on'));const b=p.querySelector('.pkb button:last-child');if(b)b.focus()}
 function tutup(){const p=document.getElementById('pkunci');if(p)p.remove()}
 function popup(){if(!st)return kotak(T('Izin belum bisa diperiksa. Sambungkan internet lalu coba lagi.'));const h=habis(st);
@@ -64,5 +64,5 @@ document.addEventListener('click',async e=>{const t=e.target.closest&&(e.target.
 
 // keterangan kecil di kepala formulir Pekerjaan baru
 const baris=()=>habis(st)>Date.now()&&!admin()?`<span class="iznp">${esc(status(st))}</span>`:'';
-window.HidroIzin={PILIHAN,habis,status,terkunci,popup,baris,periksa};
+window.HidroIzin={PILIHAN,habis,status,terkunci,popup,baris,periksa,saya:()=>st};
 if(me())akun();

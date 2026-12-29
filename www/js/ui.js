@@ -101,7 +101,7 @@ function setGroups(cu){return `${cu&&window.HidroAdmin&&HidroAdmin.aktif()?grp(T
    ${window.HidroKenal?mIt('data-ui="kenal"','about',T('Pengenalan aplikasi'),T('Keunggulan, petunjuk singkat, dan pembaruan fitur')):''}
    ${window.HidroFitur&&HidroFitur.modul?mIt('data-ui="fitur"','about',T('Fitur yang tersedia'),T('{n} modul, {m} fitur',{n:HidroFitur.modul.length,m:HidroFitur.modul.reduce((a,x)=>a+x.items.length,0)})):''}
    ${mIt('data-ui="about"','about',T('Tentang aplikasi'),T('Penyusun dan kontak'))}`)}
-  ${cu?grp(T('Akun'),`${mIt('data-ui="akkeluar"','keluar',T('Keluar akun'),esc(cu.email))}
+  ${cu?grp(T('Akun'),`${window.HidroKode?HidroKode.menu():''}${mIt('data-ui="akkeluar"','keluar',T('Keluar akun'),esc(cu.email))}
    ${mIt('data-ui="akhapus"','trash',T('Hapus akun'),T('Hapus akun beserta semua pekerjaan dan data'))}`.replace(/class="shi mi" data-ui="akhapus"/,'class="shi mi mhps" data-ui="akhapus"')):''}`}
 // peta, elevasi, dan hitungan banjir terakhir yang tersimpan di perangkat (simpanan-peta.js)
 const spMB=n=>(n/1e6).toLocaleString(window.HidroI18n?HidroI18n.locale():'id-ID',{maximumFractionDigits:n<1e7?1:0})+' MB';
