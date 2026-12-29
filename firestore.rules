@@ -17,11 +17,20 @@ service cloud.firestore {
     }
     // status/aplikasi {pemeliharaan, at}: pita "Sedang pemeliharaan" di APK dan website. Boleh dibaca siapa pun, juga sebelum
     // masuk (isinya hanya nyala/mati dan waktunya); hanya superadmin yang bisa mengubah.
+    // status/pengumuman {judul, isi, habis, at}: pengumuman superadmin di halaman muka dan beranda. Sesudah habis (waktu server)
+    // tidak terbaca lagi selain oleh admin, dan siapa pun yang membuka aplikasi boleh menghapusnya (terhapus otomatis).
     match /status/{d} {
-      allow get: if d == 'aplikasi';
+      allow get: if d == 'aplikasi'
+        || (d == 'pengumuman' && (resource == null || resource.data.habis > request.time || admin()));
       allow create, update: if d == 'aplikasi' && admin()
         && baru().keys().hasOnly(['pemeliharaan','at']) && baru().keys().hasAll(['pemeliharaan','at'])
         && baru().pemeliharaan is bool && baru().at == request.time;
+      allow create, update: if d == 'pengumuman' && admin()
+        && baru().keys().hasOnly(['judul','isi','habis','at']) && baru().keys().hasAll(['judul','isi','habis','at'])
+        && teks(baru().judul, 80) && baru().judul.size() >= 3 && teks(baru().isi, 300) && baru().isi.size() >= 1
+        && baru().habis is timestamp && baru().habis > request.time && baru().habis < request.time + duration.value(367, 'd')
+        && baru().at == request.time;
+      allow delete: if d == 'pengumuman' && (admin() || resource.data.habis <= request.time);
     }
     // blokir/{uid}: dibuat/dihapus superadmin. Pemilik akun boleh membaca alasannya.
     // Admin tidak bisa memblokir dirinya sendiri atau admin lain.
