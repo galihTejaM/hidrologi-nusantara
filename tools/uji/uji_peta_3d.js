@@ -7,7 +7,7 @@
 // 6. kerja prosesor tiap bingkai saat CPU diperlambat 4x dan 6x
 // LAYAR=folder menyimpan tangkapan layar; NYATA=1 memakai elevasi dan citra dari internet (hanya untuk dilihat, tidak dipakai pagar uji).
 // Siapkan: python3 -m http.server 8790 -d www   lalu: node tools/uji/uji_peta_3d.js
-const {chromium}=require('playwright'),{TMP}=require('./folder'),{png,ubinMedan}=require('./medan_tiruan'),fs=require('fs');const sleep=ms=>new Promise(r=>setTimeout(r,ms)),NYATA=!!process.env.NYATA,LAYAR=process.env.LAYAR||TMP;fs.mkdirSync(LAYAR,{recursive:true});
+const {chromium}=require('playwright'),{TMP}=require('./folder'),{pasang,foto:jepret}=require('./foto'),{png,ubinMedan}=require('./medan_tiruan'),fs=require('fs');const sleep=ms=>new Promise(r=>setTimeout(r,ms)),NYATA=!!process.env.NYATA,LAYAR=process.env.LAYAR||TMP;fs.mkdirSync(LAYAR,{recursive:true});
 let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{gagal++;console.log('  ✗',n,info===undefined?'':JSON.stringify(info).slice(0,1200))}};
 const WA=[126.8378,-3.5532],tanah=(lon,lat)=>{const x=(lon-WA[0])*111200,y=(lat-WA[1])*110600;return 50+Math.hypot(x,y)*.012+60*Math.abs(Math.sin(x/2600))+50*Math.abs(Math.sin(y/3100))},lahan=(lon,lat)=>Math.floor(lon*200)%5?10:Math.floor(lat*200)%2?40:50;
 const letak=(z,x,y,i,j)=>{const n=2**z*256;return[(x*256+i+.5)/n*360-180,Math.atan(Math.sinh(Math.PI*(1-2*(y*256+j+.5)/n)))*180/Math.PI]},UB=new Map(),sekali=(k,f)=>{if(!UB.has(k))UB.set(k,f());return UB.get(k)};
@@ -19,6 +19,7 @@ const relief=(z,x,y)=>sekali('r'+[z,x,y],()=>png(256,256,(i,j)=>{const v=Math.ro
    const t=/terrarium\/(\d+)\/(\d+)\/(\d+)/.exec(u.href),s=/tiles\.maps\.eox\.at/.test(u.href);if(u.pathname!=='/medan'&&!t&&!s)return r.abort();if(r.request().method()==='OPTIONS')return r.fulfill({status:200,headers:C});
    return r.fulfill({status:200,headers:{...C,...(u.pathname==='/medan'?{}:{'content-type':'image/png'})},body:u.pathname==='/medan'?ubinMedan(u,tanah,lahan):t?relief(+t[1],+t[2],+t[3]):HIJAU})});else await c.route(/\/medan\?/,r=>r.abort());
   await c.route('**/js/firebase-config.js',r=>r.fulfill({contentType:'application/javascript',body:''}));
+  await pasang(c);
   await c.addInitScript(([lb,tm])=>{sessionStorage.setItem('hidro-contoh','1');localStorage.setItem('hidro-bahasa',lb);localStorage.setItem('hidro-kenal','1');localStorage.setItem('hidro-kenal-baru','9999');localStorage.setItem('hidro-tema',tm);Object.defineProperty(document,'fullscreenEnabled',{get:()=>false})},[o.lb||'id',o.tema||'terang']);
   // tanpa kartu grafis peta menurunkan ketajamannya sendiri sampai setengah; untuk tangkapan layar di laptop dimulai dari dua kali lipat
   if(NYATA)await c.addInitScript(()=>Object.defineProperty(window,'devicePixelRatio',{get:()=>2}));
@@ -30,7 +31,7 @@ const relief=(z,x,y)=>sekali('r'+[z,x,y],()=>png(256,256,(i,j)=>{const v=Math.ro
   await pg.evaluate(([k,nm,j])=>{const b=document.querySelector(`#${k}pt [data-gn=putar]`);if(b.textContent==='Jeda')b.click();window[nm].peta().ke(j);document.querySelector(`#${k}pt .gnpeta`).scrollIntoView({block:'center'})},[k,NM[k],SAAT[k]])};
  const tunggu=(pg,f,a,t=20000)=>pg.waitForFunction(f,a,{timeout:t,polling:100}).then(()=>true,()=>false),ada=(pg,k)=>tunggu(pg,nm=>window[nm].peta().esri(),NM[k],NYATA?60000:20000);
  const tiga=async(pg,k)=>{await pg.evaluate(k=>document.querySelector(`#${k}pt [data-hl3=tiga]`).click(),k);await tunggu(pg,nm=>{const K=window[nm].peta().mesin().K;return K.ex===2&&K.mi>.97},NM[k]);await sleep(600)};
- const foto=async(pg,n)=>{await pg.screenshot({path:`${LAYAR}/peta3d-${n}.png`})};
+ const foto=(pg,n)=>jepret(pg,()=>pg.screenshot({path:`${LAYAR}/peta3d-${n}.png`}));
 
  const citra=k=>async()=>{const pg=await buat(),n=k==='gn'?'10.4':'10.5';await siapkan(pg,k);cek(`${n}: citra Esri menggantikan Sentinel-2 dan sumbernya tertulis di peta`,await ada(pg,k)&&/Esri/.test(await pg.evaluate(k=>document.querySelector(`#${k}pt .gnsmb`).textContent,k)),await pg.evaluate(k=>document.querySelector(`#${k}pt .gnsmb`).textContent,k));
   for(let i=0;i<14;i++)await pg.evaluate(k=>document.querySelector(`#${k}pt [data-hl3=dekat]`).click(),k);await sleep(3500);const a=await pg.evaluate(([k,nm])=>{const M=window[nm].peta().mesin(),R=window[nm].hasil();return{m:document.querySelector(`#${k}pt .gnpeta`).clientHeight/2/Math.tan(17*Math.PI/180)/M.K.D/R.dx,s:R.sumberPeta}},[k,NM[k]]);
