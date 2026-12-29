@@ -120,6 +120,8 @@
 "Warna kecepatan tiap 0,5 m/s":["Velocity colours every 0.5 m/s", "流速每 0.5 m/s 换一种颜色", "流速の色は 0.5 m/s ごと"],
 "Warna kecepatan air di peta kartu 10.4 dan 10.5 kini berganti setiap 0,5 m/s, dari 0 sampai 7 m/s ke atas, sama di peta, legenda, dan laporan.":["Water velocity colours on the card 10.4 and 10.5 maps now change every 0.5 m/s, from 0 to 7 m/s and above, the same on the map, legend and report.", "卡片 10.4 和 10.5 地图上的流速颜色现在每 0.5 m/s 变化一次，从 0 到 7 m/s 及以上，地图、图例和报告一致。", "カード 10.4 と 10.5 の地図の流速の色は 0.5 m/s ごとに変わり、0 から 7 m/s 以上まで、地図・凡例・報告書で共通です。"],
 "Air sampai ke laut dan pasang surut":["Water reaches the sea, with tides", "水流入海与潮汐", "海まで届く水と潮汐"],
+"Penampang sungai dan tanggul":["River cross-sections and levees","河道断面与堤防","河川断面と堤防"],
+"Isi lebar, kedalaman, dan tinggi tanggul sungai di kartu 10.4 atau unggah template Excel; gambarnya langsung jadi, dan tanggul menahan air sampai dilimpasi.":["Enter river width, depth and levee height in card 10.4 or upload the Excel template; the drawing appears at once, and levees hold the water until it overtops them.","在卡片 10.4 输入河宽、深度和堤防高度，或上传 Excel 模板；图形立即生成，堤防会挡水直至漫顶。","カード 10.4 に川幅、深さ、堤防の高さを入力するか、Excel テンプレートをアップロードすると、すぐに図が表示されます。堤防は越水するまで水を防ぎます。"],
 "Kode redeem masa pakai":["Redeem codes for access","使用期限兑换码","利用期間の引き換えコード"],
 "Punya kode dari admin? Aktifkan sendiri di Setelan, Kode redeem.":["Have a code from the admin? Activate it yourself in Settings, Redeem code.","有管理员提供的兑换码？在“设置”的“兑换码”中自行激活。","管理者からのコードは、設定の「引き換えコード」で有効にできます。"],
 "Rumus debit pintu radial":["Radial gate discharge formula","弧形闸门流量公式","ラジアルゲートの流量式"],

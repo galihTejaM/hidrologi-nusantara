@@ -1,0 +1,47 @@
+// Penampang sungai dan tanggul (kartu 10.4)
+Penampang sungai dan tanggul (opsional)	River cross-sections and levees (optional)	河道断面与堤防（可选）	河川断面と堤防（任意）
+Isi ukuran sungai di beberapa jarak. Yang kosong memakai data elevasi.	Enter the river size at several distances. Blanks use the elevation data.	在若干距离处输入河道尺寸。留空则使用高程数据。	いくつかの距離で川の寸法を入力します。空欄は標高データを使います。
+Penampang sungai	River cross-sections	河道断面	河川断面
++ Tambah penampang	+ Add cross-section	+ 添加断面	+ 断面を追加
+Hapus penampang ini	Delete this cross-section	删除此断面	この断面を削除
+Jarak dari bendungan (km)	Distance from the dam (km)	距大坝距离 (km)	ダムからの距離 (km)
+Jarak dari titik awal (km)	Distance from the start point (km)	距起点距离 (km)	開始点からの距離 (km)
+Lebar sungai (m)	River width (m)	河宽 (m)	川幅 (m)
+Kedalaman dari tebing (m)	Depth below the bank (m)	岸顶以下深度 (m)	河岸からの深さ (m)
+Elevasi tebing (m)	Bank elevation (m)	岸顶高程 (m)	河岸の標高 (m)
+Kekasaran Manning	Manning roughness	曼宁糙率	マニングの粗度係数
+Tinggi tanggul kiri (m)	Left levee height (m)	左堤高度 (m)	左岸堤防の高さ (m)
+Tinggi tanggul kanan (m)	Right levee height (m)	右堤高度 (m)	右岸堤防の高さ (m)
+Jarak (km)	Distance (km)	距离 (km)	距離 (km)
+Lebar (m)	Width (m)	宽度 (m)	幅 (m)
+El. tebing (m)	Bank el. (m)	岸顶高程 (m)	河岸標高 (m)
+Manning	Manning n	曼宁糙率	マニング n
+Tanggul kiri (m)	Left levee (m)	左堤 (m)	左岸堤防 (m)
+Tanggul kanan (m)	Right levee (m)	右堤 (m)	右岸堤防 (m)
+Tanggul kiri	Left levee	左堤	左岸堤防
+Tanggul kanan	Right levee	右堤	右岸堤防
+Tebing	Bank	岸顶	河岸
+Lebar	Width	宽度	幅
+Potongan melintang sungai	River cross-section	河道横断面	川の横断面
+Dilihat menghadap hilir.	Seen facing downstream.	面向下游方向。	下流を向いて見た図です。
+Cara mengisi	How to fill this in	填写方法	入力方法
+Kiri dan kanan menurut arah menghadap hilir. Tinggi tanggul diukur dari tebing.	Left and right are as seen facing downstream. Levee height is measured from the bank.	左右按面向下游方向确定。堤防高度从岸顶算起。	左右は下流を向いた方向です。堤防の高さは河岸から測ります。
+Di antara dua penampang ukurannya diinterpolasi. Tanggul hanya ada di antara dua penampang yang sama-sama bertanggul.	Sizes are interpolated between two cross-sections. A levee exists only between two cross-sections that both have one.	两个断面之间的尺寸按插值计算。只有相邻两个断面都有堤防时，其间才有堤防。	2 つの断面の間は補間します。堤防は、両方の断面に堤防がある区間にだけあります。
+Elevasi tebing harus memakai nol yang sama dengan data elevasi.	The bank elevation must use the same zero level as the elevation data.	岸顶高程必须与高程数据使用相同的零点。	河岸の標高は標高データと同じ基準面を使ってください。
+Ada dua penampang di jarak yang sama.	Two cross-sections are at the same distance.	有两个断面的距离相同。	同じ距離に 2 つの断面があります。
+Isi jarak penampangnya, # sampai # km.	Enter the cross-section distance, # to # km.	请输入断面距离，# 至 # km。	断面の距離を # ～ # km で入力してください。
+isi antara # dan #.	enter a value between # and #.	请输入 # 至 # 之间的值。	# から # の間で入力してください。
+Isi tanggul di dua penampang berurutan; tanggul di satu penampang saja tidak dipakai.	Enter the levee at two consecutive cross-sections; a levee at only one is not used.	请在相邻两个断面输入堤防；仅一个断面有堤防时不采用。	堤防は連続する 2 つの断面に入力してください。1 つの断面だけの堤防は使われません。
+Penampang yang lebih jauh dari # km tidak dipakai. Pilih jarak sungai yang lebih panjang.	Cross-sections beyond # km are not used. Choose a longer river distance.	超过 # km 的断面不采用。请选择更长的河道距离。	# km より遠い断面は使われません。より長い河川距離を選んでください。
+Isi lebar dan kedalaman untuk melihat gambarnya.	Enter the width and depth to see the drawing.	输入宽度和深度即可查看图形。	幅と深さを入力すると図が表示されます。
+Periksa isian penampang sungai yang ditandai merah.	Check the river cross-sections marked in red.	请检查标红的河道断面。	赤い印の河川断面を確認してください。
+Tanggul dilimpasi air sepanjang # dari # km, mulai di km # pada jam ke-#.	Water overtops the levee along # of # km, starting at km # at hour #.	堤防共 #2 km，其中 #1 km 被漫顶，最早在 km #3 处、第 #4 小时开始。	堤防 #2 km のうち #1 km で越水し、km #3 で #4 時間目に始まります。
+Tanggul sepanjang # km tidak dilimpasi air.	The # km of levee is not overtopped.	# km 堤防未被漫顶。	堤防 # km では越水しません。
+Sungainya memakai # penampang isian Anda; air melewati tanggul sebagai ambang lebar #·L·H^#.	The river uses your # cross-sections; water passes over the levee as a broad-crested weir, #·L·H^#.	河道采用您输入的 # 个断面；漫堤水流按宽顶堰 #·L·H^# 计算。	川は入力した # 断面を使い、越水は広頂堰 #·L·H^# で計算します。
+DEM rinci	Detailed DEM	精细 DEM	詳細な DEM
+Ada penampang yang perlu diperbaiki di kartu #.	Some cross-sections need correcting in card #.	卡片 # 中有断面需要更正。	カード # に修正が必要な断面があります。
+# penampang	# cross-sections	# 个断面	# 断面
+Berkas penampang sungai	River cross-section file	河道断面文件	河川断面のファイル
+Penampang belum terbaca. Isi jarak dan paling sedikit satu ukuran di tiap baris.	No cross-sections could be read. Enter the distance and at least one size in each row.	无法读取断面。请在每行输入距离和至少一个尺寸。	断面を読み取れません。各行に距離と寸法を 1 つ以上入力してください。
+Penampang terlalu banyak. Pakai paling banyak # baris.	Too many cross-sections. Use at most # rows.	断面过多。最多使用 # 行。	断面が多すぎます。最大 # 行にしてください。
+Ganti semua penampang sungai dengan isi berkas?	Replace all river cross-sections with the file contents?	用文件内容替换所有河道断面？	すべての河川断面をファイルの内容に置き換えますか？
