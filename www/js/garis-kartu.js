@@ -45,7 +45,7 @@ function ketuk(e){if(!gambar)return;const c=e.latlng.wrap(),v={...nilai()},k=gam
  if(!awal){awal=L.circleMarker(c,{radius:8,color:'#fff',weight:3,fillColor:WARNA[k],fillOpacity:1}).addTo(map);return petunjuk()}const a=awal.getLatLng(),g=[[a.lng,a.lat],[c.lng,c.lat]];if(!sah(g))return;v[k]=g;pilih(k);tulis(v)}
 async function buka(){if(map||muat)return;muat=true;const e=box.querySelector('.gnaspeta');try{await HidroGenanganAsal.siapLeaflet();
   // layar sentuh: satu jari menggulir halaman, dua jari menggeser peta; tetikus: roda baru memperbesar sesudah peta diklik
-  const m=map=L.map(e,{dragging:!jari(),scrollWheelZoom:false});m.attributionControl.setPrefix('');box.querySelector('.gngbj').hidden=!jari();HidroPetaDasar.keLeaflet(L,m,'satelit',()=>{});HidroGenanganAsal.garisDas(L,m);
+  const m=map=L.map(e,{dragging:!jari(),scrollWheelZoom:false});m.attributionControl.setPrefix('');box.querySelector('.gngbj').hidden=!jari();HidroPetaDasar.keLeaflet(L,m,'satelit',()=>{},true);HidroGenanganAsal.garisDas(L,m);
   m.on('click',c=>{m.scrollWheelZoom.enable();ketuk(c)});e.addEventListener('mouseleave',()=>m.scrollWheelZoom.disable());pas();lalu=JSON.stringify(O.isian().p);gambarUlang();new ResizeObserver(()=>{if(e.offsetWidth)m.invalidateSize()}).observe(e);kabar('')}
  catch(_){kabar('<span>Peta belum bisa dibuka. Periksa sambungan internet, atau ketik koordinatnya.</span>','w')}finally{muat=false}}
 // ---------- kartu ----------
