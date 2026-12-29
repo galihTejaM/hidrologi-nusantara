@@ -9,7 +9,8 @@
 const T=(s,v)=>window.T?window.T(s,v):s;
 const el=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const t0=Date.now(),MIN=900,cap=window.Capacitor,native=!!(cap&&cap.isNativePlatform&&cap.isNativePlatform()),UTUH='hidro-aset-utuh',SERENTAK=6;
+const t0=Date.now(),MIN=900,cap=window.Capacitor,native=!!(cap&&cap.isNativePlatform&&cap.isNativePlatform()),UTUH='hidro-aset-utuh',SERENTAK=6,
+ TUNDA=new Set(['data/desa.txt','data/wilayah-nama.txt','data/zom-pmh.json','data/pasut.bin','lib/exceljs.min.js']);
 function step(txt,p){const s=el('bstep'),b=el('bbar');if(s)s.textContent=txt;if(b&&p!=null)b.style.width=Math.round(p*100)+'%'}
 const hex=buf=>[...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('');
 // Kotak nama berkas di bawah garis kemajuan: tiga berkas terakhir yang selesai, lalu dua yang sedang dibaca, dengan persen yang sudah terbaca.
@@ -28,7 +29,8 @@ async function scanAssets(){let man;try{const r=await fetch('asset-manifest.json
  let dulu='';try{dulu=localStorage.getItem(UTUH)}catch(_){}
  if(man.dibuat&&dulu===man.dibuat)return {skip:true,why:'utuh'};
  if(!(window.crypto&&crypto.subtle))return {skip:true,why:'crypto'};
- const L=man.berkas||[],bad=[];let bytes=0,ke=0,selesai=0;
+ // Website: berkas besar yang baru diunduh saat fiturnya dipakai tidak dipindai di sini, supaya kunjungan pertama ringan. APK memindai semuanya.
+ const L=(man.berkas||[]).filter(a=>native||!TUNDA.has(a.f)&&!(a.f==='data/i18n-analisa.js'&&window.HidroI18n&&HidroI18n.lang==='id')),bad=[];let bytes=0,ke=0,selesai=0;
  const maju=()=>{step(T('Memindai aset {i}/{n}',{i:selesai,n:L.length}),selesai/(L.length||1));const e=el('bpersen');if(e)e.textContent=Math.floor(100*selesai/(L.length||1))+'%'};maju();
  // Website: 'no-cache' hanya menanyakan ke server apakah salinan di browser masih sama, jadi berkas yang baru dimuat halaman tidak diunduh lagi.
  // Yang tidak cocok diambil sekali lagi utuh dari server sebelum dinyatakan rusak.

@@ -121,12 +121,18 @@ service cloud.firestore {
       let t = /databases/$(database)/documents/tim/$(id);
       return exists(t) && get(t).data.pemilik == saya();
     }
+    // potongan berkas unggahan (cloud.js: base64 700.000 karakter per dokumen): nama, isian, dan ukurannya dibatasi
+    function potonganSah(c) {
+      let d = baru();
+      return c.matches('[A-Za-z0-9_-]{1,60}_([0-9]{1,4}|meta)') && d.keys().hasOnly(['k','i','d','at','meta','parts'])
+        && (!('d' in d) || teks(d.d, 720000)) && (!('k' in d) || teks(d.k, 60)) && (!('meta' in d) || d.meta is list);
+    }
     match /users/{uid}/projects/{id} {
       allow read, update, delete: if masuk() && saya() == uid;
       allow create: if masuk() && saya() == uid && (izinAktif() || timSaya(id));
       match /chunks/{c} {
         allow read, delete: if masuk() && saya() == uid;
-        allow create, update: if masuk() && saya() == uid && (adaProyek(id) || izinAktif() || timSaya(id));
+        allow create, update: if masuk() && saya() == uid && potonganSah(c) && (adaProyek(id) || izinAktif() || timSaya(id));
       }
     }
     match /users/{uid}/dihapus/{id} {
@@ -173,13 +179,17 @@ service cloud.firestore {
       match /detail/{d} {
         allow read: if masuk();
         allow create, update: if masuk() && d == 'isi' && pemilikPub()
-          && baru().keys().hasOnly(['v','dt','itV','dist','qT','hg','stat','uji','efektif','tc'])
+          && baru().keys().hasOnly(['v','dt','itV','dist','qT','hg','stat','uji','efektif','tc','nilai'])
           && baru().qT is list && baru().qT.size() <= 12 && baru().hg is map && baru().hg.size() <= 12
           && baru().uji is list && baru().uji.size() <= 12
           // nilai yang ditampilkan sebagai teks di halaman detail harus bertipe angka/pilihan (cegah sisipan HTML)
           && (!('dt' in baru()) || baru().dt is number)
           && (!('itV' in baru()) || baru().itV in ['1', '2'])
           && (!('dist' in baru()) || teks(baru().dist, 40))
+          && (!('nilai' in baru()) || (baru().nilai is map && baru().nilai.keys().hasOnly(['hss','nsd','cr','cek'])
+              && baru().nilai.get('hss', 'S') in ['S', 'N', 'I', 'K'] && (baru().nilai.get('nsd', null) == null || baru().nilai.nsd is number)
+              && baru().nilai.get('cr', {}) is map && baru().nilai.get('cr', {}).size() <= 4
+              && baru().nilai.get('cek', []) is list && baru().nilai.get('cek', []).size() <= 3))
           && (!('efektif' in baru()) || (baru().efektif is map
               && (baru().efektif.get('durasi', null) == null || baru().efektif.durasi is number)
               && (baru().efektif.get('pola', null) == null || teks(baru().efektif.pola, 60))));
@@ -259,7 +269,7 @@ service cloud.firestore {
       }
       match /berkas/{c} {
         allow read: if anggotaTim(tid);
-        allow create, update: if pemegangKunci(tid);
+        allow create, update: if pemegangKunci(tid) && potonganSah(c);
         allow delete: if masuk() && timDoc(tid).pemilik == saya();
       }
       // grup diskusi
