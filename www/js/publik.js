@@ -280,7 +280,7 @@ function detRender(id){const el=document.getElementById('pbdet');if(!el||el.data
  <h3 class="pbsh">${T('Hidrograf banjir (HSS) per kala ulang')}</h3>
  <div class="pbch" role="tablist">${ks.map(k=>`<button type="button" role="tab" aria-selected="${k===detT}" class="${k===detT?'on':''}" data-pdt="${esc(k)}">${tLab(k)}</button>`).join('')}</div>
  ${hgSvg(h,M)}
- <div class="sc"><table class="pbt2"><tr><th>${T('Metode')}</th><th>Qp <small>m³/s</small></th><th>${T('Waktu puncak')} <small>${T('jam')}</small></th><th>${T('Volume')} <small>${T('juta m³')}</small></th></tr>
+ <div class="sc"><table class="pbt2 pbmet"><tr><th>${T('Metode')}</th><th>Qp <small>m³/s</small></th><th>${T('Waktu puncak')} <small>${T('jam')}</small></th><th>${T('Volume')} <small>${T('juta m³')}</small></th></tr>
  ${M.map(m=>`<tr><td>HSS ${m[1]}</td><td>${g(q[m[0]])}</td><td>${g(q['t'+m[0]],0)}</td><td>${g(q['v'+m[0]],2)}</td></tr>`).join('')}</table></div>
  <p class="pbket">${T('Volume hampir sama untuk semua HSS karena setiap hidrograf satuan memuat tepat 1 mm hujan efektif, sehingga volume limpasan = Pe × luas DAS (ditambah aliran dasar). Yang membedakan HSS adalah debit puncak dan waktu puncaknya.')}</p>
  <h3 class="pbsh">${T('Dasar perhitungan')}</h3>
@@ -297,7 +297,7 @@ function detRender(id){const el=document.getElementById('pbdet');if(!el||el.data
  ${ef.Qb!=null?`<tr><th>${T('Aliran dasar')}</th><td>${g(ef.Qb)} m³/s</td></tr>`:''}
  <tr><th>${T('Waktu puncak HSS')} Tp</th><td>SCS ${g(tc.TpS,2)} · Snyder ${g(tc.TpN,2)} · ITB ${g(tc.TpI,2)} · Nakayasu ${g(tc.TpK,2)} ${T('jam')}</td></tr>
  </table></div>
- ${(d.uji||[]).length?`<h3 class="pbsh">${T('Uji kecocokan distribusi (α = 5%)')}</h3><div class="sc"><table class="pbt2"><tr><th>${T('Distribusi')}</th><th>Smirnov-Kolmogorov</th><th>${T('Chi-kuadrat')}</th></tr>
+ ${(d.uji||[]).length?`<h3 class="pbsh">${T('Uji kecocokan distribusi (α = 5%)')}</h3><div class="sc"><table class="pbt2 pbdis"><tr><th>${T('Distribusi')}</th><th>Smirnov-Kolmogorov</th><th>${T('Chi-kuadrat')}</th></tr>
  ${d.uji.map(u=>`<tr${u.nm===d.dist?' class="pbpmf"':''}><td>${esc(u.nm)}</td><td>${u.sk?`<b class="pbok">${T('Diterima')}</b>`:`<b class="pbno">${T('Ditolak')}</b>`} <small>Δ ${g(u.dm,3)} / ${g(u.dc,3)}</small></td><td>${u.c2==null?'–':u.c2?`<b class="pbok">${T('Diterima')}</b>`:`<b class="pbno">${T('Ditolak')}</b>`}${u.chi!=null?` <small>${g(u.chi,2)} / ${g(u.cc,2)}</small>`:''}</td></tr>`).join('')}</table></div>`:''}`}
 // titik puncak tiap garis + angka Qp (sama seperti grafik hidrograf di pekerjaan); angka yang berdekatan digeser agar tidak bertumpuk
 function puncak(ser,X,Y,t,base){const L=ser.map(s=>{let k=0;s.y.forEach((v,i)=>{if(v!=null&&v>s.y[k])k=i});const v=s.y[k];return v==null?null:{s,x:X(k),y:Y(v),v,ly:Y(v)-9}}).filter(Boolean).sort((a,b)=>a.y-b.y);

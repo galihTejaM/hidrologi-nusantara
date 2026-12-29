@@ -139,6 +139,10 @@ html.pub-on #sheet{z-index:960}
 .pbt2{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}.pbt2 th,.pbt2 td{padding:7px 8px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
 .pbt2 th:first-child,.pbt2 td:first-child{text-align:left}.pbt2 th small{color:var(--mu);font-weight:400}.pbt2 td small{color:var(--mu)}
 .pbkv th{text-align:left;font-weight:600;white-space:normal;width:42%}.pbkv td{text-align:left;white-space:normal}
+/* tabel lebar di HP: kala ulang, metode, dan nama distribusi tetap terlihat saat digeser; latarnya padat dengan warna selang-seling yang sama */
+@media (max-width:900px){.pbdet .pbt2:not(.pbkv) tr>:first-child{position:sticky;left:0;z-index:1;background:linear-gradient(var(--pbz,transparent) 0 0) var(--bg);box-shadow:1px 0 0 var(--bd)}
+.pbdet .pbt2 tr:nth-child(even){--pbz:rgba(29,95,240,.035)}.pbdet :is(.pbdis,.pbmet) tr>:first-child{white-space:normal;min-width:32vw;max-width:40vw}.pbdet .pbmet tr>:first-child{min-width:40vw}}
+@media (max-width:900px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pbdet .pbt2 tr:nth-child(even){--pbz:rgba(255,255,255,.025)}}
 .pbpmf td{font-weight:700}.pbok{color:#15803d}.pbno{color:#d8401f}
 .pbch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:2px 0 4px}.pbch button{border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:999px;padding:6px 4px;font:inherit;font-size:13px;min-height:36px;cursor:pointer;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .pbch button.on{background:var(--c1);border-color:var(--c1);color:#fff;font-weight:700}
