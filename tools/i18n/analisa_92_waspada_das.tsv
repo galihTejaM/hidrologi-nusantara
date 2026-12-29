@@ -1,0 +1,37 @@
+// Peringatan menurut kondisi DAS pada kartu 3.3 (waspada-kartu.js)
+Perlu diperiksa untuk DAS ini (#)	To check for this catchment (#)	本流域需检查 (#)	この流域で要確認 (#)
+Parameter sub-DAS sesuai dengan kondisi DAS ini.	The sub-basin parameters fit this catchment.	子流域参数符合本流域实际情况。	小流域のパラメータはこの流域の条件に合っています。
+v lebih rendah dari taksiran untuk sungai ini.	v is lower than the estimate for this river.	v 低于本河流的估算值。	v はこの河川の推定値より低いです。
+v lebih tinggi dari taksiran untuk sungai ini.	v is higher than the estimate for this river.	v 高于本河流的估算值。	v はこの河川の推定値より高いです。
+Isian # m/s, taksiran #–# m/s menurut kemiringan sungai # dan debit # tahun # m³/s.	Entered # m/s, estimated #–# m/s from the river slope # and the #-year discharge # m³/s.	输入 #1 m/s，按河道坡度 #4 和 #5 年一遇流量 #6 m³/s 估算为 #2–#3 m/s。	入力 # m/s、河床勾配と確率流量からの推定 #–# m/s（勾配 #、# 年確率流量 # m³/s）。
+Dalam rentang itu Qp menjadi #–# m³/s, sekarang # m³/s.	Within that range Qp becomes #–# m³/s, now # m³/s.	在该范围内 Qp 为 #–# m³/s，目前为 # m³/s。	その範囲では Qp は #–# m³/s、現在は # m³/s です。
+Dengan nilai itu Qp menjadi # m³/s, sekarang # m³/s.	With that value Qp becomes # m³/s, now # m³/s.	采用该值时 Qp 为 # m³/s，目前为 # m³/s。	その値では Qp は # m³/s、現在は # m³/s です。
+Pastikan di	Confirm in	请在此确认：	確定先：
+Sungai ini sangat curam.	This river is very steep.	本河流非常陡。	この河川は非常に急勾配です。
+Rentang v tidak ditaksir karena kemiringannya di luar batas rumus (#).	No v range is estimated because the slope is outside the formula limit (#).	坡度超出公式适用范围 (#)，因此不估算 v 的范围。	勾配が式の適用範囲 (#) を超えるため、v の範囲は推定しません。
+belum terukur dari peta.	not yet measured from the map.	尚未从地图量测。	地図から未計測です。
+Sementara diturunkan dari nilai DAS utuh.	Derived from the whole-catchment value for now.	暂由全流域数值推求。	当面は流域全体の値から求めています。
+berbeda lebih dari #% dari hasil ukur peta.	differs by more than #% from the map measurement.	与地图量测值相差超过 #%。	地図の計測値と #% を超えて異なります。
+Periksa petanya di	Check the map in	请检查地图：	地図の確認先：
+L terlalu pendek untuk luasnya.	L is too short for the area.	L 相对面积过短。	L が面積に対して短すぎます。
+L terlalu panjang untuk luasnya.	L is too long for the area.	L 相对面积过长。	L が面積に対して長すぎます。
+Lc lebih panjang dari L.	Lc is longer than L.	Lc 大于 L。	Lc が L より長いです。
+Nilai harus lebih dari #.	The value must be greater than #.	数值必须大于 #。	値は # より大きくしてください。
+S tidak mungkin sebesar ini.	S cannot be this large.	S 不可能这么大。	S がこの大きさになることはありません。
+Jarak alur Lr melebihi panjang sungai utama.	The channel distance Lr exceeds the main river length.	河道距离 Lr 超过主河道长度。	河道距離 Lr が本川の長さを超えています。
+CN di luar rentang #–#.	CN is outside the range #–#.	CN 超出 #–# 范围。	CN が #–# の範囲外です。
+CN berbeda dari peta tutupan lahan.	CN differs from the land cover map.	CN 与土地覆盖图不一致。	CN が土地被覆図と異なります。
+Bedanya lebih dari #%.	The difference is more than #%.	相差超过 #%。	差は #% を超えています。
+Jalur aliran terpanjang tidak mungkin kurang dari √(A/π). Periksa L dan satuannya (km).	The longest flow path cannot be shorter than √(A/π). Check L and its unit (km).	最长水流路径不可能小于 √(A/π)。请检查 L 及其单位 (km)。	最長流路は √(A/π) より短くなりません。L と単位 (km) を確認してください。
+L lebih dari #·√A. Periksa satuannya (km).	L is more than #·√A. Check the unit (km).	L 大于 #·√A。请检查单位 (km)。	L が #·√A を超えています。単位 (km) を確認してください。
+Lc diukur pada jalur yang sama, sehingga tidak dapat melebihi L.	Lc is measured along the same path, so it cannot exceed L.	Lc 沿同一路径量测，因此不可能大于 L。	Lc は同じ流路で測るため、L を超えることはありません。
+Isi pada tabel di atas.	Enter it in the table above.	请在上表填写。	上の表に入力してください。
+S ditulis dalam m/m, bukan persen.	S is entered in m/m, not percent.	S 以 m/m 填写，而非百分比。	S は % ではなく m/m で入力します。
+Lr diukur sepanjang sungai sampai titik tinjau.	Lr is measured along the river to the outlet point.	Lr 沿河道量至计算断面。	Lr は河川に沿って評価地点まで測ります。
+Periksa tutupan lahan dan jenis tanahnya.	Check the land cover and soil type.	请检查土地覆盖和土壤类型。	土地被覆と土壌を確認してください。
+Taksiran v:	Estimate of v:	v 的估算：	v の推定：
+kecepatan rambat c = dQ/dA (Cunge, #) dari rumus Manning, lebar sungai # m = #·√Q2 (Andreadis dkk., #), n menurut Jarrett (#) ±#%, dan debit ½·Q2 sampai Q2.	celerity c = dQ/dA (Cunge, #) from the Manning formula, river width # m = #·√Q2 (Andreadis et al., #), n from Jarrett (#) ±#%, and discharge ½·Q2 to Q2.	由曼宁公式求波速 c = dQ/dA（Cunge，#），河宽 # m = #·√Q2（Andreadis 等，#），n 按 Jarrett（#）±#%，流量取 ½·Q2 至 Q2。	マニング式からの波速 c = dQ/dA（Cunge, #）、川幅 # m = #·√Q2（Andreadis ほか, #）、n は Jarrett（#）±#%、流量は ½·Q2～Q2。
+kecepatan rambat c = dQ/dA (Cunge, #) dari rumus Manning, lebar sungai # m = #·√Q2 (Andreadis dkk., #), n #–# (Chow, #), dan debit ½·Q2 sampai Q2.	celerity c = dQ/dA (Cunge, #) from the Manning formula, river width # m = #·√Q2 (Andreadis et al., #), n #–# (Chow, #), and discharge ½·Q2 to Q2.	由曼宁公式求波速 c = dQ/dA（Cunge，#），河宽 # m = #·√Q2（Andreadis 等，#），n 取 #–#（Chow，#），流量取 ½·Q2 至 Q2。	マニング式からの波速 c = dQ/dA（Cunge, #）、川幅 # m = #·√Q2（Andreadis ほか, #）、n は #–#（Chow, #）、流量は ½·Q2～Q2。
+Batas aplikasi, bukan patokan baku:	App limits, not standards:	应用设定的界限，非标准：	アプリ独自の目安（基準ではありません）：
+beda #% dari hasil ukur peta, beda CN #%, dan L #·√A.	#% difference from the map measurement, #% CN difference, and L #·√A.	与地图量测值相差 #%、CN 相差 #%、L 为 #·√A。	地図の計測値との差 #%、CN の差 #%、L は #·√A。
+Taksiran tidak menggantikan kalibrasi dengan debit terukur, dan isian Anda tidak diubah.	The estimate does not replace calibration against measured discharge, and your inputs are not changed.	估算不能代替实测流量率定，您的输入不会被更改。	推定は実測流量による検定の代わりにはならず、入力値は変更されません。
