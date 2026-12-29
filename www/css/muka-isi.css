@@ -56,6 +56,8 @@ header{position:relative;z-index:2;padding-top:env(safe-area-inset-top,0px)}
 .bhsmenu button.on b{color:#fff}
 .hin{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:36px;width:100%;max-width:calc(1240px + 10vw);margin:0 auto;padding:clamp(28px,8vh,110px) max(5vw,16px) max(24px,env(safe-area-inset-bottom,0px))}
 .htext{max-width:620px;text-shadow:0 1px 1px rgba(4,10,24,.4),0 2px 6px rgba(4,10,24,.42),0 8px 22px rgba(4,10,24,.3)}
+/* HP: tulisan pembuka dinaikkan mendekati kop; margin bawah menggantinya sehingga tinggi latar dan letak angka di bawah tetap */
+@media(max-width:760px){.htext{margin:calc(-1*min(40px,4.5vh)) 0 min(40px,4.5vh)}}
 .kick{font-size:15.5px;font-weight:600;color:#ffe2bd;margin-bottom:16px}
 .hero h1{font-size:clamp(40px,6vw,76px);font-weight:800;line-height:1.03;letter-spacing:-.035em;margin:0 0 20px;max-width:13ch}
 .hero h1 em{font-style:normal;font-weight:500;letter-spacing:-.03em}
