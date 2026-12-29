@@ -48,8 +48,9 @@ function scanProjects(){return new Promise(ok=>{let r;try{r=indexedDB.open('hidr
  r.onsuccess=()=>{const db=r.result;if(!db.objectStoreNames.contains('p')){db.close();return ok({n:0,bad:[]})}
   const tx=db.transaction(['p','f'],'readonly'),P=tx.objectStore('p').getAll(),F=tx.objectStore('f').getAll();
   tx.oncomplete=()=>{const fs={};(F.result||[]).forEach(x=>fs[x.k]=x);const bad=[];
+   // daftar berkas kosong = berkas besar yang hanya ada di perangkat pengimpornya (cloud.js), bukan kerusakan
    (P.result||[]).forEach(p=>{const why=[];if(!p.id||!p.name)why.push(T('identitas proyek kosong'));if(p.fields&&typeof p.fields!=='object')why.push(T('isian tidak terbaca'));
-    (p.order||[]).forEach(k=>{const x=fs[p.id+'|'+k];if(!x||!Array.isArray(x.files)||!x.files.length)why.push(T('berkas {f} hilang',{f:k}));else x.files.forEach(f=>{if(!(f.blob instanceof Blob)||!f.blob.size)why.push(T('berkas {f} kosong/rusak',{f:f.name}))})});
+    (p.order||[]).forEach(k=>{const x=fs[p.id+'|'+k];if(!x||!Array.isArray(x.files))why.push(T('berkas {f} hilang',{f:k}));else x.files.forEach(f=>{if(!(f.blob instanceof Blob)||!f.blob.size)why.push(T('berkas {f} kosong/rusak',{f:f.name}))})});
     if(why.length)bad.push({id:p.id,f:p.name||p.id,why:why.join('; ')})});
    db.close();ok({n:(P.result||[]).length,bad})};tx.onerror=()=>{db.close();ok({n:0,bad:[],err:T('gagal membaca proyek')})}}})}
 function done(){const b=el('boot');if(!b)return;b.classList.add('off');setTimeout(()=>b.remove(),400);document.documentElement.classList.remove('booting')}
