@@ -35,7 +35,17 @@ const parseF=x=>{if(x&&typeof x==='object')return x;try{return JSON.parse(x||'{}
 const sm=(a,b)=>a===b||String(a)===String(b);
 function samaF(a,b){a=a||{};b=b||{};const ka=Object.keys(a);if(ka.length!==Object.keys(b).length)return false;return ka.every(k=>k in b&&sm(a[k],b[k]))}
 function ubahan(fields,dasar){const o={};if(!dasar)return o;fields=fields||{};for(const k of Object.keys(fields))if(!(k in dasar)||!sm(fields[k],dasar[k]))o[k]=fields[k];return o}
-async function sigLokal(p){const sig={};for(const k of (p.order||[])){const r=await P.fileGet(p.id+'|'+k);if(r)sig[k]=r.files.map(f=>f.name+':'+(f.blob.size||0)+':'+(f.last||0)).join('|')}return sig}
+// Berkas yang tidak ada di perangkat ini. Berkas besar hanya tersimpan di perangkat pengimpornya; di perangkat lain catatannya
+// berisi r.kurang (keterangan berkas yang tidak ada) dan r.asal (tanda berkas itu di cloud). Catatan dari versi lama dikenali
+// dari jumlah berkas yang kurang dari daftar nama p.files. Berkas yang tidak ada TIDAK berarti dihapus pengguna: tandanya di
+// cloud dipertahankan, supaya perangkat yang menyimpan berkasnya tidak ikut kehilangan.
+const tandaBerkas=r=>r.files.map(f=>f.name+':'+(f.blob.size||0)+':'+(f.last||0)).join('|');
+const takAda=(p,k,r)=>!r||!r.files.length||!!(r.kurang&&r.kurang.length)||r.files.length<((p.files||{})[k]||[]).length;
+// awan = fileSig di cloud, dipakai untuk berkas yang tidak ada di sini dan tidak punya catatan asal
+async function sigLokal(p,awan){const sig={};for(const k of (p.order||[])){const r=await P.fileGet(p.id+'|'+k);
+ if(!takAda(p,k,r))sig[k]=tandaBerkas(r);else{const s=r&&r.asal||(awan||{})[k];if(s)sig[k]=s}}return sig}
+// Tanda berkas di cloud dikosongkan versi lama yang tidak punya berkasnya, padahal berkasnya ada di sini: bukan berkas baru.
+const tandaPulih=(sr,sl)=>{const o=Object.assign({},sl);Object.keys(sr).forEach(k=>{if(sr[k])o[k]=sr[k]});return o};
 async function dasarBaru(id,d){const q=await P.get(id);if(q){q.dasar=d;await P.put(q)}const c=P.current();if(c&&c.id===id)c.dasar=d}
 // Pekerjaan terakhir disimpan dengan versi aplikasi yang lebih baru: sebagian isian mungkin tidak dikenali versi ini.
 let verDiberi=0;
@@ -59,9 +69,12 @@ async function pushKe(p,docPath,chPath,extra,opsi){const old=await getDoc(doc(db
 async function tulisKe(p,docPath,chPath,extra,old,opsi){const id=p.id,maju=opsi&&opsi.maju;
  const ref=doc(db,docPath),oldF=old.exists()?(old.data().fileSig||{}):{};
  const sig={},batch=[];let besar=0;
- for(const k of (p.order||[])){const r=await P.fileGet(id+'|'+k);if(!r)continue;
-  const s=r.files.map(f=>f.name+':'+(f.blob.size||0)+':'+(f.last||0)).join('|');sig[k]=s;if(oldF[k]===s)continue;
-  const meta=[],parts=[];for(const f of r.files){
+ for(const k of (p.order||[])){const r=await P.fileGet(id+'|'+k),tak=takAda(p,k,r);
+  // tidak ada di sini tetapi tercatat di cloud: catatan cloud dibiarkan apa adanya
+  if(tak&&oldF[k]){sig[k]=oldF[k];continue}
+  if(!r||tak&&!r.asal)continue;
+  const s=tak?r.asal:tandaBerkas(r);sig[k]=s;if(oldF[k]===s)continue;
+  const meta=(tak&&r.kurang||[]).map(f=>Object.assign({},f,{n:0,lokal:1})),parts=[];for(const f of r.files){
    // berkas besar tidak diunggah: kuota gratis Firestore hanya 1 GiB untuk semua pengguna
    if((f.blob.size||0)>LOKAL_MAKS){meta.push({name:f.name,type:f.type,last:f.last||0,n:0,lokal:1,size:f.blob.size});besar++;continue}
    const d=await b64(f.blob),n=Math.max(1,Math.ceil(d.length/CHUNK));meta.push({name:f.name,type:f.type,last:f.last||0,n});for(let i=0;i<n;i++)parts.push(d.slice(i*CHUNK,(i+1)*CHUNK))}
@@ -89,11 +102,13 @@ async function flush(){if(!user||busy||menghapus||!pend.size)return;busy=true;co
 // ---------- unduh ----------
 // maju(0–1): bagian pekerjaan ini yang sudah terunduh
 async function pull(id,data,chPath,extra,maju){chPath=chPath||pref()+'/'+id+'/chunks';const N=(data.order||[]).length;let ks=-1;
- for(const k of (data.order||[])){ks++;const m=await getDoc(doc(db,chPath,k+'_meta'));if(!m.exists())continue;const {meta}=m.data();let i=0;const list=[],np=meta.reduce((a,f)=>a+(f.lokal?0:f.n||0),0)||1;
+ for(const k of (data.order||[])){ks++;const m=await getDoc(doc(db,chPath,k+'_meta'));if(!m.exists())continue;const {meta}=m.data();let i=0;const list=[],kurang=[],np=meta.reduce((a,f)=>a+(f.lokal?0:f.n||0),0)||1;
   const lama=await P.fileGet(id+'|'+k);
-  for(const f of meta){if(f.lokal){const ada=lama&&lama.files.find(x=>x.name===f.name);if(ada)list.push(ada);continue}let s='';for(let j=0;j<f.n;j++,i++){const c=await getDoc(doc(db,chPath,k+'_'+i));s+=c.exists()?c.data().d:'';if(maju)maju((ks+(i+1)/np)/N)}
+  for(const f of meta){if(f.lokal){const ada=lama&&lama.files.find(x=>x.name===f.name&&(f.size===undefined||x.blob.size===f.size));if(ada)list.push(Object.assign({},ada,{last:f.last||0}));else kurang.push(f);continue}let s='';for(let j=0;j<f.n;j++,i++){const c=await getDoc(doc(db,chPath,k+'_'+i));s+=c.exists()?c.data().d:'';if(maju)maju((ks+(i+1)/np)/N)}
    list.push({name:f.name,type:f.type,last:f.last,blob:unb64(s,f.type)})}
-  await P.filePut({k:id+'|'+k,files:list})}
+  // namanya masih terdaftar tetapi keterangannya dikosongkan versi lama: berkas di perangkat ini tetap disimpan
+  if(!meta.length&&lama)((data.files||{})[k]||[]).forEach(n=>{const ada=lama.files.find(x=>x.name===n);if(ada)list.push(ada)});
+  await P.filePut({k:id+'|'+k,files:list,...(kurang.length?{kurang,asal:(data.fileSig||{})[k]||''}:{})})}
  // pekerjaan pribadi: isian yang diubah di perangkat ini dan belum terkirim tidak hilang (digabung, lalu dikirim)
  const pribadi=!(extra&&extra.tim),rf=parseF(data.fields),l=pribadi?await P.get(id):null,u=l?ubahan(l.fields,l.dasar):{},ada=Object.keys(u).length>0;
  await P.put({id,owner:user.uid,meta:data.meta||{},name:data.name,desc:data.desc||'',created:data.created,updated:ada&&String(l.updated)>String(data.updated)?l.updated:data.updated,tab:data.tab||0,order:data.order||[],files:data.files||{},fields:ada?Object.assign({},rf,u):rf,...(pribadi?{dasar:rf}:{}),...(data.diskusi?{diskusi:data.diskusi}:{}),...(extra||{})});
@@ -110,7 +125,8 @@ async function terima(id,r){if(busy||menghapus||dengarId!==id)return;const l=awa
  const c=P.current();if(!c||c.id!==id)return;cekVer(r.ver);
  const rf=parseF(r.fields),rBaru=String(r.updated||'')>String(l.updated||'');
  // berkas (CSV, KML, ...) diganti di perangkat lain → unduh lalu muat ulang pekerjaan
- const sr=r.fileSig||{},sl=await sigLokal(l);if(!samaF(sr,sl)){if(rBaru){await pull(id,r);sessionStorage.setItem('hidro-pesan',T('Isian diperbarui dari perangkat lain'));P.open(id)}else queuePush(id);return}
+ // catatan kosong peninggalan versi lama tidak punya tanda asal: bila cloud lebih baru, keterangannya diunduh ulang
+ const sl=await sigLokal(l,rBaru?null:r.fileSig),sr=tandaPulih(r.fileSig||{},sl);if(!samaF(sr,sl)){if(rBaru){await pull(id,r);sessionStorage.setItem('hidro-pesan',T('Isian diperbarui dari perangkat lain'));P.open(id)}else queuePush(id);return}
  if(l.dasar&&samaF(rf,l.dasar)){if(ubahan(l.fields,l.dasar)&&Object.keys(ubahan(l.fields,l.dasar)).length)queuePush(id);return} // tidak ada yang baru dari cloud
  if(!l.dasar){if(samaF(rf,l.fields)){await dasarBaru(id,rf);return}if(!rBaru){queuePush(id);return}} // pekerjaan lama tanpa dasar
  const u=ubahan(l.fields,l.dasar),gab=Object.assign({},rf,u);
