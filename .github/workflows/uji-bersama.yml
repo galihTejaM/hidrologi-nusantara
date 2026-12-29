@@ -19,6 +19,8 @@ on:
       - "www/js/kode-redeem.js"
       - "www/js/izin-pekerjaan.js"
       - "tools/uji/uji_kode_redeem.js"
+      - "www/js/pemakaian-cloud.js"
+      - "tools/uji/uji_pemakaian_cloud.js"
       - "www/js/sinkron-beranda.js"
       - "www/css/sinkron-beranda.css"
       - "tools/uji/uji_sinkron_beranda.js"
@@ -95,6 +97,12 @@ jobs:
           NODE_PATH: /tmp/pw/node_modules
           UJI_TMP: /tmp/hasil
         run: node tools/uji/uji_kode_redeem.js
+
+      - name: Uji perkiraan pemakaian cloud di Panel admin (HP 360 px dan laptop)
+        env:
+          NODE_PATH: /tmp/pw/node_modules
+          UJI_TMP: /tmp/hasil
+        run: node tools/uji/uji_pemakaian_cloud.js
 
       - name: Uji daftar pekerjaan di beranda (unduh bertahap, gagal, Muat ulang)
         env:

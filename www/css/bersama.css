@@ -326,3 +326,13 @@ html.izk .fab{filter:saturate(.45)}
 .tin:disabled{opacity:.55}
 .tajr{flex-wrap:wrap}.tajr .ttx b{white-space:normal}.tajb{flex:0 0 100%;display:flex;justify-content:flex-end;gap:8px}
 #tjm:empty{display:none}
+/* perkiraan pemakaian penyimpanan cloud (Panel admin): bar mendatar + persen. Gradasi hijau, oranye, merah
+   terbentang di seluruh lebar bar; bagian yang belum terpakai ditutup, jadi warna di ujung bar = tingkat pemakaiannya */
+.fbkk{margin:0 0 12px;padding:12px 14px;border:1px solid var(--bd);border-radius:14px;background:var(--sf)}
+.fbkh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:15px}.fbkp{font-size:1.45em;color:var(--hijau);font-variant-numeric:tabular-nums;white-space:nowrap}.fbkw .fbkp,.fbkw .fbkg{color:var(--warn)}.fbkm .fbkp,.fbkm .fbkg{color:var(--err)}
+.fbkb{height:14px;margin:8px 0;border-radius:7px;background:var(--bd);overflow:hidden}.fbkb i{display:block;height:100%;--isi:0%;background:linear-gradient(90deg,#16a34a 0 40%,#f97316 72%,#dc2626 92%);clip-path:inset(0 calc(100% - var(--isi)) 0 0 round 7px)}
+.fbkt{margin:0 0 4px;font-size:14px}.fbkg{font-weight:600}.fbkk .tsm{margin:0 0 8px}
+.fbkd summary{display:flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;cursor:pointer}
+.fbkd ol{margin:0 0 10px;padding:0;list-style:none}.fbkd li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--bd);font-size:14px}.fbkd li span{min-width:0;overflow-wrap:anywhere}.fbkd li small{display:block;color:var(--mu)}.fbkd li b{white-space:nowrap;font-variant-numeric:tabular-nums}
+html.timbul .fbkk{border:0;box-shadow:var(--tb-naik2)}
+.fbkl{width:100%;min-height:44px;box-sizing:border-box;text-decoration:none}
