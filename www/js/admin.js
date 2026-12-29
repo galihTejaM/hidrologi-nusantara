@@ -48,7 +48,7 @@ function render(st){const el=document.getElementById('admv');if(!el)return;
 
 let ST={};
 async function buka(){if(!aktif)return;ST={};
- sheet(`<h3 class="mhd">${T('Panel admin')}</h3><div id="adpm">${window.HidroPemeliharaan?HidroPemeliharaan.saklar():''}</div><div id="adpg">${window.HidroPengumuman?HidroPengumuman.baris():''}</div><div id="admv"></div>`);render(ST);
+ sheet(`<h3 class="mhd">${T('Panel admin')}</h3><div id="adpm">${window.HidroPemeliharaan?HidroPemeliharaan.saklar():''}</div><div id="adpg">${window.HidroPengumuman?HidroPengumuman.baris():''}</div>${window.HidroKode?HidroKode.kartu():''}<div id="admv"></div>`);render(ST);
  const hit=async n=>{try{return (await getCountFromServer(collection(db(),n))).data().count}catch(_){return '–'}};
  Promise.all([hit('users'),hit('publik'),hit('tim')]).then(([a,b,c])=>{ST={pengguna:a,publik:b,tim:c};render(ST)});
  if(akun===null||akun===false){try{const s=await getDocs(query(collection(db(),'users'),limit(MAKS)));akun=[];s.forEach(d=>{const x=d.data();akun.push({id:d.id,nama:x.nama||'',email:x.email||'',wa:x.wa||'',dibuat:x.dibuat||null,dihapus:x.dihapus||null})});

@@ -16,6 +16,9 @@ on:
       - "www/js/pengumuman.js"
       - "www/css/pengumuman.css"
       - "tools/uji/uji_pengumuman.js"
+      - "www/js/kode-redeem.js"
+      - "www/js/izin-pekerjaan.js"
+      - "tools/uji/uji_kode_redeem.js"
       - "www/js/sinkron-beranda.js"
       - "www/css/sinkron-beranda.css"
       - "tools/uji/uji_sinkron_beranda.js"
@@ -67,6 +70,7 @@ jobs:
           node tools/uji/uji_aturan_ajakan.js
           node tools/uji/uji_aturan_pemeliharaan.js
           node tools/uji/uji_aturan_pengumuman.js
+          node tools/uji/uji_aturan_keamanan.js
 
       - name: Uji undangan di aplikasi (HP 360 px dan laptop)
         env:
@@ -85,6 +89,12 @@ jobs:
           NODE_PATH: /tmp/pw/node_modules
           UJI_TMP: /tmp/hasil
         run: node tools/uji/uji_pengumuman.js
+
+      - name: Uji kode redeem (HP 360 px dan laptop)
+        env:
+          NODE_PATH: /tmp/pw/node_modules
+          UJI_TMP: /tmp/hasil
+        run: node tools/uji/uji_kode_redeem.js
 
       - name: Uji daftar pekerjaan di beranda (unduh bertahap, gagal, Muat ulang)
         env:
