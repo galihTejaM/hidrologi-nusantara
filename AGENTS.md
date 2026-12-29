@@ -124,7 +124,7 @@ npx -y firebase-tools@latest emulators:start --only firestore,auth --project dem
 npm run bangun:cek                       # kelengkapan komputer untuk build dan uji lokal
 npm run bangun:apk                       # APK release lokal tanpa GitHub Actions → bangun-lokal/ (lihat di bawah)
 ```
-- **Pagar uji `npm test`** (`tools/uji/jalankan_uji.js`): menyalakan server `www/` sendiri lalu menjalankan 71 uji angka dan rumus tanpa akun
+- **Pagar uji `npm test`** (`tools/uji/jalankan_uji.js`): menyalakan server `www/` sendiri lalu menjalankan 72 uji angka dan rumus tanpa akun
   dan internet (±7 menit); juga otomatis di GitHub Actions (`.github/workflows/uji.yml`, dibagi 5 bagian) pada setiap push dan PR. Wajib lulus sebelum digabung.
   Satu uji saja: `npm test -- uji_angka_kunci`. `tools/uji/uji_angka_kunci.js` mencocokkan 58 besaran × 4 kondisi data contoh Way Apu dengan
   `tools/uji/acuan/angka-kunci.json` (toleransi relatif 1e-9); acuan hanya diperbarui (`--perbarui`) bila rumus sengaja diubah dengan persetujuan pengguna.
@@ -272,6 +272,7 @@ tabel + interpretasi, akhiri dengan kesimpulan kualitas analisa yang mengikuti h
 - Kartu yang memakai hasil tab lain harus ikut digambar ulang: tab 9 lewat `daIkut()` (membandingkan R, luas, lintang, elevasi), tab 3 dan 10 lewat `pgIkut()`/`pgIkutHujan()`, uji kecocokan, MLE, dan ARF lewat `ujiIkut()`/`arfIkut()`. Tambahkan kartu baru ke `uji_kartu_segar.js`.
 - Hitungan berat yang dipakai beberapa kartu disimpan lewat `simpanL(L, nama, kunci, fn)` (sensitivitas-subdas.js), per `LAST`. Kunci wajib memuat semua masukan di luar `LAST` dan isian model sub-DAS; hasilnya dikembalikan sebagai salinan bila pemanggil mengubahnya. Dijaga `uji_simpanan_hitung`.
 - Animasi yang berjalan terus hanya boleh memakai `transform` atau `opacity`; animasi sudut gradien membuat HP menghitung ulang gaya 60 kali per detik.
+- Lokasi pada peringatan (`lokasi-data.js`, `HidroLokasi`; dijaga `uji_lokasi_data`): setiap [data perlu dilengkapi] di layar ditulis `[data perlu dilengkapi 7.1 Kalibrasi]` dengan nama kartu yang dapat diketuk lewat `HidroLokasi.data(kunci,id)`, atau menyatakan "pada kartu ini"/belum ada kotak isian. Daftar kartu tujuan `K` hanya di sana, dipakai juga oleh Daftar cek. Status v di 3.3 (`KV.alur`) hanya hilang bila kalibrasi 7.1 memenuhi NSE/PBIAS dan v (atau penampang) sama dengan yang tercatat di `#kvcal`; mengubah angka v saja tidak menghapusnya.
 - Pekerjaan "Mulai kosong" (`kosong.js`) tidak boleh membawa data khas Way Apu: isian baru yang nilai bawaannya khas lokasi harus dikosongkan di `mulai()`, dan bila belum terisi ditampilkan sebagai [data perlu dilengkapi], bukan 0. Lintang dan elevasi tab 9 dari `daLat()`/`daZ()`, syarat lengkap dari `daKurang()`. `bersih()` hanya untuk simpanan versi lama. Dijaga `uji_pekerjaan_kosong`.
 - Parameter hasil kalibrasi yang dipakai tab 5 dicatat di isian tersembunyi `#kvcal`; `KV.pakai` bernilai null begitu CN atau parameter waktunya diubah. Label "terkalibrasi" hanya dari sini, bukan dari `KV.cn` (hasil yang belum dipakai).
 - CN hanya diisi di kartu 3.2 Nilai CN. Pilihan tersimpan di `#cnsrc` (`man`/`imp`) dan `#cnuse` (`das`/`sub`); kosong = belum dipilih, hitungan seperti semula. CN per sub-DAS tetap tersimpan lewat isian tersembunyi di kartu Model sub-DAS (`p11|k=CN&sb=n`); isian di kartu 3.2 sengaja tanpa id.

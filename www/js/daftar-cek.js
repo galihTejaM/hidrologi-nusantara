@@ -5,11 +5,7 @@
 (function(){'use strict';
 const $=id=>document.getElementById(id),g=(v,d=1)=>isFinite(v)?f(v,d):'-',N=x=>`<span class="notr">${esc(x)}</span>`,S=t=>`<span>${esc(t)}</span>`;
 const ST={ok:['OK','var(--c3)'],periksa:['PERIKSA','var(--warn,#b45309)'],salah:['SALAH','var(--err)'],info:['INFO','var(--mu)']},URUT=['salah','periksa','info','ok'];
-// kartu tujuan: [data-i tab, awal judul kartu, nomor cadangan]
-const K={tahun:[0,'Rentang tahun','1.2'],koreksi:[4,'Metode koreksi','2.2'],putus:[4,'Keputusan','2.3'],batas:[6,'Batas DAS dan sungai','3.1'],cn:[6,'Nilai CN','3.2'],das:[6,'Parameter DAS','3.3'],wilayah:[6,'Hujan wilayah','3.4'],
- bobot:[6,'Bobot titik GPM','3.5'],ctcp:[6,'Ct dan Cp','3.6'],maks:[1,'Hujan maksimum tahunan','4.1'],data:[1,'Pemeriksaan data','4.2'],dist:[1,'Pilihan distribusi','4.3'],rencana:[1,'Hujan rencana','4.4'],pmp:[1,'Hujan maksimum boleh jadi','4.5'],arf:[1,'Faktor reduksi luas','4.6'],
- jam:[2,'Hujan jam-jaman','5.1'],par:[2,'Parameter hidrograf','5.2'],hasil:[2,'Hasil hidrograf','5.3'],debit:[2,'Debit semua kala ulang','5.4'],wajar:[2,'Pemeriksaan kewajaran','5.6'],selang:[11,'Selang kepercayaan','6.10'],lanjut:[11,'Uji statistik lanjutan','6.11'],kalib:[8,'Kalibrasi','7.1']};
-const no=k=>{try{return noJ(...K[k])}catch(_){return K[k][2]}},kartu=k=>[...document.querySelectorAll(`#p${K[k][0]} .cc`)].find(c=>{const h=c.querySelector(':scope>h2');return h&&(h.dataset.k||'').startsWith(K[k][1])});
+const {K,no,kartu}=HidroLokasi;
 // kalimat langkah diikuti nomor kartu yang dirujuk
 const lk=(t,...r)=>S(t)+(r.length?' '+S('Lihat juga')+' '+N(r.map(no).join(', ')+'.'):'');
 // pekerjaan kosong sebelum GPM diimpor masih memegang deret contoh, jadi belum ada yang bisa diperiksa
@@ -93,11 +89,6 @@ function html(){let B;try{B=butir()}catch(_){return ''}if(!B.length)return '';co
 function pasang(){const p=$('p3');if(!p)return;const h=html(),el=$('dcbox');if(!h){if(el)el.remove();return}if(el){el.outerHTML=h;return}p.insertAdjacentHTML('afterbegin',h)}
 let TT=0;const re=()=>{clearTimeout(TT);TT=setTimeout(()=>{try{pasang()}catch(e){console.error(e)}},150)};
 const p3=$('p3');if(p3)new MutationObserver(m=>{if(!$('dcbox'))re()}).observe(p3,{childList:true});
-// buka tab, kartu, dan lipatan tujuan, lalu tandai bagiannya beberapa detik
-function menuju(k,id){const t=document.querySelector(`#nv button[data-i="${K[k][0]}"]`);if(!t)return;t.click();let n=0;const cari=()=>{const c=kartu(k);let el=id&&$(id)||c;if(!el||!c){if(++n<12)setTimeout(cari,250);return}
-  if(c.classList.contains('min')&&!c.classList.contains('tunggu'))c.querySelector(':scope>h2').click();for(let d=el.closest('details');d;d=d.parentElement.closest('details'))d.open=true;if(el.tagName==='DETAILS')el.open=true;
-  if(/^(INPUT|SELECT)$/.test(el.tagName))el=el.closest('.fld,label,.g>div')||el;requestAnimationFrame(()=>{el.classList.add('dcsorot');el.scrollIntoView({block:el.offsetHeight>innerHeight*.7?'start':'center'});setTimeout(()=>el.classList.remove('dcsorot'),4000)})};setTimeout(cari,350)}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-dck]');if(b){menuju(b.dataset.dck,b.dataset.dci);return}
- const n=e.target.closest&&e.target.closest('#nv button[data-i="3"]');if(n)re()});
+document.addEventListener('click',e=>{const n=e.target.closest&&e.target.closest('#nv button[data-i="3"]');if(n)re()});
 window.HidroDaftarCek={butir,html,pasang};re();
 })();

@@ -1,6 +1,6 @@
 // ===== Kalibrasi dan validasi HSS dengan debit/TMA teramati, serta penelusuran banjir waduk (level pool) =====
 // HSS mengikuti kartu Hidrograf banjir; lihat pilihan-hss.js
-const KV={get rh(){return HidroHss.ikut.rv.nilai()},set rh(v){HidroHss.isi('rv',v)},get hss(){return HidroHss.ikut.kv.nilai()},set hss(v){HidroHss.isi('kv',v)},get pakai(){return kvPakai()},bf:'awal',bfv:0,tgt:'q',cn:null,kt:1,res:null,msg:''},RV={on:false};
+const KV={get rh(){return HidroHss.ikut.rv.nilai()},set rh(v){HidroHss.isi('rv',v)},get hss(){return HidroHss.ikut.kv.nilai()},set hss(v){HidroHss.isi('kv',v)},get pakai(){const c=kvCatatan();return c&&kvStAlur(c)!=='berubah'?c:null},get alur(){return kvStAlur(kvCatatan())},bf:'awal',bfv:0,tgt:'q',cn:null,kt:1,res:null,msg:''},RV={on:false};
 const KVN={S:'HSS SCS',N:'HSS Snyder',I:'HSS ITB',K:'HSS Nakayasu'};
 function kvNum(s){s=String(s==null?'':s).trim().replace(/\s/g,'');if(!s)return NaN;if(window.HidroI18n&&HidroI18n.lang!=='id'&&/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replace(/,/g,'');const t=/^-?\d{1,3}(\.\d{3})+,\d+$/.test(s)?s.replace(/\./g,'').replace(',','.'):s.replace(',','.');return /^-?\d*\.?\d+(e-?\d+)?$/i.test(t)?+t:NaN}
 function kvParse(txt){const L=String(txt||'').split(/\r?\n/).map(l=>l.replace(/\s+$/,'')).filter(l=>l.trim());if(!L.length)return null;
@@ -32,8 +32,12 @@ function kvCepat(ev,bf){const L=LAST;if(!L||!L.sd||SB.m==='mc')return null;const
  return(CN,kt)=>{const ki=CN===L.CN&&kt===1?'awal':kt;let G=ingat.get(ki);if(!G){if(ingat.size>80)ingat.clear();ingat.set(ki,G=satuan(CN,kt))}const cn=kvSetara(CN,kt).cn||(c=>c),q=new Array(n).fill(bf);
   G.forEach(g=>{const pe=kvPe(ev.P,cn(g.r.CN,g.r));pe.forEach((p,i)=>{if(p>0)for(let k=1;i+k<n;k++)q[i+k]+=p*g.h[k]})});return q}}
 // catatan parameter terkalibrasi yang dipakai tab 5 (#kvcal, ikut tersimpan); berlaku selama CN dan parameter waktunya belum diubah lagi
-function kvPakai(){let c=null;try{c=JSON.parse(document.getElementById('kvcal').value||'null')}catch(_){}if(!c||!LAST)return null;const n=id=>+(($('#'+id)||{}).value),sama=(a,b)=>Math.abs(a-b)<=1e-6*Math.max(1,Math.abs(b));
+function kvCatatan(){let c=null;try{c=JSON.parse(document.getElementById('kvcal').value||'null')}catch(_){}if(!c||!LAST)return null;const n=id=>+(($('#'+id)||{}).value),sama=(a,b)=>Math.abs(a-b)<=1e-6*Math.max(1,Math.abs(b));
  return sama(n('iCN'),c.iCN)&&(!c.id||sama(n(c.id),c.v))&&(c.id!=='iTcm'||$('#iTc').value==='man')&&(c.id!=='iCt'||$('#iTpN').value==='ct')&&HidroCnKartu.nilai()===c.sub?c:null}
+// penelusuran alur sub-DAS (v atau penampang) saat kalibrasi ikut dicatat; hasil kalibrasi hanya berlaku untuk nilai itu
+const kvIsiAlur=()=>LAST&&LAST.sd?SB.m==='mc'?['mc',SB.B,SB.z,SB.S0,SB.n]:['v',SB.v]:null;
+// '' = belum dikalibrasi (atau kalibrasi DAS utuh, tanpa v); lama = catatan dari versi yang belum menyimpan v; berubah; kurang = NSE/PBIAS belum memenuhi; cocok
+function kvStAlur(c){if(!c)return '';if(c.alur===undefined)return 'lama';if(!c.alur)return '';return JSON.stringify(c.alur)!==JSON.stringify(kvIsiAlur())?'berubah':c.ok?'cocok':'kurang'}
 function kvSim(ev,CN,kt,bf){const D=kvSub(ev,CN,kt,bf);if(D)return D;const uh=kvScale(kvUH(KV.hss),kt),pe=kvPe(ev.P,CN),n=ev.n,q=new Array(n).fill(bf);pe.forEach((p,i)=>{if(p<=0)return;for(let k=1;k<uh.length&&i+k<n;k++)q[i+k]+=p*uh[k]});return{q,pe}}
 function kvBf(ev){if(KV.bf==='man')return KV.bfv;if(!ev.Q)return 0;const f0=ev.Q.find(isFinite);return isFinite(f0)?f0:0}
 function kvMet(o,s){const I=o.map((v,i)=>i).filter(i=>isFinite(o[i])&&isFinite(s[i]));if(I.length<3)return null;const O=I.map(i=>o[i]),S=I.map(i=>s[i]),m=HM.mean(O),so=O.reduce((a,b)=>a+b,0),ss=S.reduce((a,b)=>a+b,0);
@@ -125,9 +129,9 @@ document.addEventListener('change',e=>{const id=e.target.id;if(id==='kvh'){KV.hs
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('button');if(!t)return;
  if(t.id==='kvrun'){const ev=kvGetEv('kv1');if(!ev||ev.err||!LAST)return kvShow();rvSetup();t.disabled=true;t.textContent='Menghitung…';setTimeout(()=>{const b=kvAuto(ev);KV.cn=b.cn;KV.kt=b.kt;t.disabled=false;t.textContent='Kalibrasi otomatis';kvShow()},20)}
  else if(t.id==='kvreset'){KV.cn=null;KV.kt=1;kvShow()}
- else if(t.id==='kvuse'&&KV.cn!=null&&LAST){const L=LAST,set=(id,v)=>{const el=$('#'+id);if(el)el.value=+v.toFixed(3)},hss=KV.hss,cn=KV.cn,kt=KV.kt;
+ else if(t.id==='kvuse'&&KV.cn!=null&&LAST){const L=LAST,set=(id,v)=>{const el=$('#'+id);if(el)el.value=+v.toFixed(3)},hss=KV.hss,cn=KV.cn,kt=KV.kt,ev=kvGetEv('kv1'),E=ev&&!ev.err?kvEval(ev,cn,kt):null,ok=!!(E&&kvObjOk(E.mq||E.mh));
   if(L.sd){const S=kvSetara(cn,kt);sbRows().forEach((r,i)=>{if(S.cn&&kvPunya(r))HidroCnSub.isi(r,i,S.cn(r.CN,r))});set('iCN',cn);if(S.id){set(S.id,S.v);if(S.id==='iTcm'){$('#iTc').value='man';$('#iTcm').disabled=false}if(S.id==='iCt'){$('#iTpN').value='ct';dasX()}}sbRe()}
   else{set('iCN',cn);if(KV.hss==='N'){set('iCt',L.Ct*KV.kt);$('#iTpN').value='ct';dasX()}if(KV.hss==='I')set('iIct',(KV.kt*L.TpI-0.5)/(L.TLI/L.iCt));if(KV.hss==='S'){const tc=(KV.kt*L.TpS-0.5)/0.6;if(tc>0){$('#iTc').value='man';$('#iTcm').disabled=false;set('iTcm',tc)}}}
-  KV.cn=null;KV.kt=1;calc();const id={S:'iTcm',N:'iCt',I:'iIct'}[hss]||null,c=$('#kvcal');if(c&&LAST){c.value=JSON.stringify({hss,cn:+cn.toFixed(3),kt:+kt.toFixed(3),iCN:+$('#iCN').value,id,v:id?+$('#'+id).value:null,sub:HidroCnKartu.nilai()});c.dispatchEvent(new Event('change',{bubbles:true}))}}});
+  KV.cn=null;KV.kt=1;calc();const id={S:'iTcm',N:'iCt',I:'iIct'}[hss]||null,c=$('#kvcal');if(c&&LAST){c.value=JSON.stringify({hss,cn:+cn.toFixed(3),kt:+kt.toFixed(3),iCN:+$('#iCN').value,id,v:id?+$('#'+id).value:null,sub:HidroCnKartu.nilai(),alur:kvIsiAlur(),ok});c.dispatchEvent(new Event('change',{bubbles:true}))}}});
 kvMount();
 function rpLgOf(s){let n=s;while(n&&n.parentElement){const x=n.nextElementSibling;if(x&&x.classList.contains('lg'))return x;n=n.parentElement;if(n.classList.contains('card'))break}return s.parentElement}

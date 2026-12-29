@@ -69,7 +69,7 @@ let T=0;const nanti=()=>{clearTimeout(T);T=setTimeout(()=>{try{pasang()}catch(_)
 document.addEventListener('change',nanti);
 if(typeof window.calc==='function'){const a=window.calc;window.calc=function(){const r=a.apply(this,arguments);nanti();return r}}
 const st=document.createElement('style');st.textContent=`
-.sdwj,.sdwt{--sdr:#b91c1c;--sdk:#a16207}.sdwt{color:var(--sdk);font-weight:600}
+.sdwj,.sdwt{--sdr:#b91c1c;--sdk:#a16207}.sdwt{color:var(--sdk);font-weight:600}.sdok{color:var(--c3);font-weight:600}
 .sdwj{margin:0 0 10px}.sdrs{margin:0 0 8px;font-size:14px;font-variant-numeric:tabular-nums;line-height:1.6}.sdlt{margin:6px 0 8px}.rivsec{margin-top:16px;padding-top:12px;border-top:1px solid var(--bd,#e5e7eb)}.rivsec>h3{font-size:15px;margin:0 0 4px}.rvsrc{margin:0 0 10px;font-size:14px;line-height:1.6}.sdmod,.sdpeta{margin-bottom:10px}.sdpeta{display:flex;flex-wrap:wrap;gap:6px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sdwt{--sdk:#fcd34d}}
 :root[data-theme="dark"] .sdwt{--sdk:#fcd34d}`;document.head.appendChild(st);
