@@ -41,8 +41,10 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-29c',items:[
+ baru:[{id:'2026-12-29d',items:[
    {i:'wave',t:'Penampang sungai dan tanggul',p:'Isi lebar, kedalaman, dan tinggi tanggul sungai di kartu 10.4 atau unggah template Excel; gambarnya langsung jadi, dan tanggul menahan air sampai dilimpasi.'}]},
+  {id:'2026-12-29c',items:[
+   {i:'chat',t:'Pengumuman di halaman awal',p:'Kabar penting dari pengelola aplikasi tampil di halaman muka dan beranda, lalu hilang sendiri setelah masa berlakunya.'}]},
   {id:'2026-12-29b',items:[
    {i:'wave',t:'Rumus debit pintu radial',p:'Pintu radial di kartu 8.1 kini punya rumus sendiri; pekerjaan lama tetap memakai angkanya sampai Anda menggantinya.'}]},
   {id:'2026-12-29a',items:[

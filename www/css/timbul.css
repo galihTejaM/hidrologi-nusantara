@@ -78,6 +78,7 @@ html.timbul main .hubr{border:0!important;background:var(--tb-cekung)!important;
 html.timbul main .hubn{border:0!important;background:var(--sf)!important}
 html.timbul main input[type=file]{border:0!important;background:var(--sf)!important;border-radius:14px!important}
 html.timbul :is(#sheet .mgl,#sheet .mi .shi,#sheet .shi){border:0!important}
+html.timbul .pgm{border:0!important;box-shadow:var(--tb-naik2)}
 html.timbul .hhead .hicon.hav .avi{background:var(--c1);color:var(--tb-atas)}
 /* tulisan hijau: status (dipakai) dan tombol yang memakai atau menerapkan nilai ke hitungan */
 html.timbul main :is(.dpk,.appl,.btn.applied){color:var(--tb-pakai)!important;font-weight:700}

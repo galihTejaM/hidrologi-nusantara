@@ -81,7 +81,7 @@ capacitor.config.json        appId, webDir www, plugin SocialLogin (Google)
 ### Firestore (ringkas)
 `users/{uid}` (profil; `wa` privat) + `users/{uid}/projects/*` (Pekerjaan, dipecah chunk), `tim/{id}` (kerja bersama 2–4 orang,
 giliran edit 5 menit) + `data/isi`, `berkas/*`, `pesan/*`; `undangan/{KODE}`; `publik/{uid}_{id}` + `detail/isi`, `reaksi`, `komentar`;
-`ruang/` (chat umum); `dm/{uidA}_{uidB}`; `profilPublik/{uid}`; `admin/{uid}` (dibuat manual di Console); `status/aplikasi` {pemeliharaan, at} (pita pemeliharaan; dibaca siapa pun, diubah admin); `blokir/{uid}`; `izin/{uid}` {hari, oleh, at}
+`ruang/` (chat umum); `dm/{uidA}_{uidB}`; `profilPublik/{uid}`; `admin/{uid}` (dibuat manual di Console); `status/aplikasi` {pemeliharaan, at} (pita pemeliharaan; dibaca siapa pun, diubah admin); `status/pengumuman` {judul, isi, habis, at} (pengumuman; dibaca siapa pun sampai `habis`); `blokir/{uid}`; `izin/{uid}` {hari, oleh, at}
 (masa pakai + Pekerjaan baru dari Panel admin; tanpa izin aktif, dokumen `projects` baru ditolak, yang lama tetap bisa diubah).
 
 ### Build dan rilis (`.github/workflows/apk.yml`)
@@ -272,6 +272,7 @@ tabel + interpretasi, akhiri dengan kesimpulan kualitas analisa yang mengikuti h
 
 - Status sinkron di beranda (`sinkron-beranda.js`, `css/sinkron-beranda.css`; dijaga `uji_sinkron_beranda`): `syncAll` di cloud.js melapor lewat `hidro-status-sinkron`, mengunduh yang terakhir diubah lebih dulu, dan satu pekerjaan yang gagal tidak menghentikan yang lain. Daftar `projects`, `dihapus`, dan `tim` wajib dibaca dengan `getDocsFromServer`: `getDocs` saat luring mengembalikan daftar kosong tanpa galat, sehingga salinan di perangkat bisa ikut terhapus. Tombol Muat ulang berjeda 2 menit (`hidro-muat-ulang`); coba lagi otomatis paling banyak 5 kali dan hanya di beranda.
 - Pita pemeliharaan (`pemeliharaan.js`, `css/pemeliharaan.css`; dijaga `uji_pemeliharaan` dan `uji_aturan_pemeliharaan`): sakelar di Panel admin menulis `status/aplikasi`. Kalimat "Semua pekerjaan aman dalam cloud" hanya tampil bila `HidroCloud.belumMasuk()` = 0; jalan baru yang menahan kiriman ke cloud wajib ikut dihitung di sana.
+- Pengumuman (`pengumuman.js`, `css/pengumuman.css`; dijaga `uji_pengumuman` dan `uji_aturan_pengumuman`): satu pengumuman aktif dari Panel admin di `status/pengumuman`, tampil di halaman muka dan beranda. TTL Firestore perlu paket berbayar, jadi sesudah `habis` server menolak baca dan aplikasi pertama yang terbuka menghapusnya lewat transaksi (jangan `deleteDoc`: perintah luring bisa menyusul dan menghapus pengumuman baru).
 - Izin + Pekerjaan baru (`izin-pekerjaan.js`, `HidroIzin`; dijaga `uji_izin_pekerjaan` dan `uji_aturan_keamanan`): jalan baru untuk membuat pekerjaan wajib memeriksa `HidroIzin.terkunci()` dan ditolak juga di `firestore.rules`.
   Koleksi baru di bawah `users/{uid}/` harus ditulis satu per satu di rules (tidak ada lagi izin menyeluruh). Uji emulator memberi izin lewat `tools/uji/beri_izin.js`.
 

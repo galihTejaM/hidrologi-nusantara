@@ -167,4 +167,6 @@
 "Pekerjaan dari cloud muncul satu per satu dengan kemajuannya. Bila gagal, aplikasi mencoba lagi sendiri, atau ketuk Muat ulang (tiap 2 menit).":["Cloud projects appear one by one with their progress. If it fails, the app retries by itself, or tap Reload (every 2 minutes).", "云端项目会逐个显示并附带进度。如果失败，应用会自动重试，也可点按“重新加载”（每 2 分钟一次）。", "クラウドのプロジェクトは進捗とともに順番に表示されます。失敗した場合は自動で再試行され、「再読み込み」（2 分ごと）も使えます。"],
 "Pilihan tampilan Original dan Timbul":["Choose the Original or Soft 3D look", "可选原始或浮雕外观", "オリジナルと立体の外観を選択"],
 "Ketuk ikon palet di kiri ikon info di beranda; Timbul memakai kartu dan tombol yang lembut di semua tab.":["Tap the palette icon to the left of the info icon on the home screen; Soft 3D uses soft cards and buttons in every tab.", "点按首页信息图标左侧的调色板图标；浮雕外观在所有标签页使用柔和的卡片和按钮。", "ホームの情報アイコンの左にあるパレットをタップします。立体では全タブのカードとボタンが柔らかな表示になります。"],
+"Pengumuman di halaman awal":["Announcements on the start page", "首页公告", "最初の画面のお知らせ"],
+"Kabar penting dari pengelola aplikasi tampil di halaman muka dan beranda, lalu hilang sendiri setelah masa berlakunya.":["Important news from the app team appears on the landing page and home screen, then disappears when it expires.", "应用管理方的重要消息会显示在欢迎页和首页，到期后自动消失。", "アプリ運営からの重要なお知らせがトップページとホームに表示され、期限が過ぎると自動で消えます。"],
 })})();
