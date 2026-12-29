@@ -27,6 +27,7 @@ async function akun(tag,jumlah,tim){const email=tag+Date.now()+'@uji.id',u=await
   await pg.goto(U);await pg.waitForSelector('#gform',{state:'attached',timeout:40000});await pg.waitForFunction(()=>!document.documentElement.classList.contains('booting'),null,{timeout:40000});
   await pg.fill('#gem',email);await pg.fill('#gpw',PW);await pg.click('#gsub');await pg.waitForFunction(()=>window.HidroCloud&&HidroCloud.user()&&!document.documentElement.classList.contains('locked'),null,{timeout:40000});return pg};
  const baca=pg=>pg.evaluate(async()=>{const q=x=>document.querySelector(x),t=x=>(q(x)||{}).textContent||'';return{st:t('.hst'),pc:t('.hspc'),jeda:t('.hswk'),mati:(q('.hsmu')||{}).disabled,label:(q('.hsmu')||document.body).getAttribute('aria-label'),kosong:t('#hkos b'),kartu:[...document.querySelectorAll('#home .hcard:not(.hdemo) .hct>b')].map(b=>b.textContent),lokal:(await HidroProyek.list()).map(p=>p.name).sort(),lebih:document.documentElement.scrollWidth-innerWidth}});
+ // Baris status berganti lebih dulu, lalu kartu dibaca ulang dari IndexedDB: tunggu keduanya, jangan membaca kartu di selanya.
  const tunggu=async(pg,uji,ms=20000)=>{const t=Date.now();let v;do{v=await baca(pg);if(uji(v))return v;await sleep(120)}while(Date.now()-t<ms);return v};
  const LAMBAT=()=>addEventListener('load',()=>{const f=HidroProyek.filePut;HidroProyek.filePut=async o=>{await new Promise(r=>setTimeout(r,2500));return f(o)}});
  const GAGAL1=()=>addEventListener('load',()=>{const f=HidroProyek.filePut;let k=0;HidroProyek.filePut=async o=>{if(++k===2)throw Object.assign(new Error('uji'),{code:'unavailable'});return f(o)}});
@@ -35,13 +36,13 @@ async function akun(tag,jumlah,tim){const email=tag+Date.now()+'@uji.id',u=await
  async bertahap(){const pg=await buka(await akun('a',3),{sela:LAMBAT});
   let v=await tunggu(pg,v=>/Mengunduh pekerjaan 1 dari 3/.test(v.st));cek('unduhan pertama: tahap dan persen',/^\d+%$/.test(v.pc)&&parseInt(v.pc)<=34,v);cek('beranda tidak menulis "Belum ada pekerjaan"',v.kosong==='Pekerjaan sedang diambil dari cloud',v);await shot(pg,'unduh_hp');
   v=await tunggu(pg,v=>v.kartu.length===1);cek('yang terakhir diubah tampil lebih dulu selagi sisanya diunduh',v.kartu[0]==='DAS 3'&&/dari 3/.test(v.st),v);
-  v=await tunggu(pg,selesai);cek('selesai: 3 pekerjaan dan jam pembaruan',v.kartu.join()==='DAS 3,DAS 2,DAS 1'&&!v.mati&&v.lebih<=0,v)},
+  v=await tunggu(pg,v=>selesai(v)&&v.kartu.length===3);cek('selesai: 3 pekerjaan dan jam pembaruan',v.kartu.join()==='DAS 3,DAS 2,DAS 1'&&!v.mati&&v.lebih<=0,v)},
  async gagalSatu(){const pg=await buka(await akun('b',3),{sela:GAGAL1});
-  let v=await tunggu(pg,v=>/belum tersinkron/.test(v.st));cek('satu gagal: dua lainnya tetap tampil, disebut 1 belum tersinkron',v.kartu.length===2&&v.st==='1 pekerjaan belum tersinkron. Dicoba lagi otomatis.',v);await shot(pg,'gagal_hp');
-  v=await tunggu(pg,selesai,25000);cek('coba lagi otomatis melengkapi daftar',v.kartu.length===3,v)},
+  let v=await tunggu(pg,v=>/belum tersinkron/.test(v.st)&&v.kartu.length===2,12000);cek('satu gagal: dua lainnya tetap tampil, disebut 1 belum tersinkron',v.kartu.length===2&&v.st==='1 pekerjaan belum tersinkron. Dicoba lagi otomatis.',v);await shot(pg,'gagal_hp');
+  v=await tunggu(pg,v=>selesai(v)&&v.kartu.length===3,25000);cek('coba lagi otomatis melengkapi daftar',v.kartu.length===3,v)},
  async putus(){const pg=await buka(await akun('c',2),{putus:true});
   let v=await tunggu(pg,v=>/Cloud belum terbaca/.test(v.st),30000);cek('server tidak terjangkau: disebut belum terbaca, bukan "sudah tersinkron"',v.kosong==='Daftar pekerjaan belum lengkap'&&/Cloud belum terbaca/.test(v.st),v);await shot(pg,'putus_hp');
-  await pg.unroute(P0+'/**');v=await tunggu(pg,selesai,45000);cek('server kembali: daftar terisi tanpa membuka ulang',v.kartu.length===2,v)},
+  await pg.unroute(P0+'/**');v=await tunggu(pg,v=>selesai(v)&&v.kartu.length===2,45000);cek('server kembali: daftar terisi tanpa membuka ulang',v.kartu.length===2,v)},
  async tim(){const pg=await buka(await akun('d',1,true));let v=await tunggu(pg,v=>selesai(v)&&v.kartu.length===2);cek('pekerjaan pribadi dan bersama tampil',v.kartu.length===2,v);
   await pg.route(P0+'/**',r=>r.abort());await pg.reload();await pg.waitForFunction(()=>window.HidroCloud&&HidroCloud.user());v=await tunggu(pg,v=>/Cloud belum terbaca/.test(v.st),30000);
   cek('dibuka tanpa server: salinan pekerjaan bersama tetap ada',v.lokal.includes('DAS Tim')&&v.kartu.length===2,v)},
@@ -54,7 +55,7 @@ async function akun(tag,jumlah,tim){const email=tag+Date.now()+'@uji.id',u=await
   await pg.reload();await pg.waitForFunction(()=>window.HidroCloud&&HidroCloud.user());v=await tunggu(pg,selesai);cek('dibuka ulang: jeda tetap berlaku',v.mati&&/^1:/.test(v.jeda),v);
   await pg.evaluate(()=>localStorage.setItem('hidro-muat-ulang',String(Date.now()+1500)));v=await tunggu(pg,v=>!v.mati&&!v.jeda,6000);cek('jeda habis: tombol aktif lagi',!v.mati&&!v.jeda,v);
   await pg.evaluate(()=>{localStorage.setItem('hidro-muat-ulang',String(Date.now()+864e5));HidroSinkron.gambar()});v=await baca(pg);cek('jam HP mundur tidak mengunci tombol',!v.mati,v)},
- async kosong(){const pg=await buka(await akun('f',0));const v=await tunggu(pg,selesai);cek('akun tanpa pekerjaan: tetap "Belum ada pekerjaan"',v.kosong==='Belum ada pekerjaan',v)},
+ async kosong(){const pg=await buka(await akun('f',0));const v=await tunggu(pg,v=>selesai(v)&&v.kosong==='Belum ada pekerjaan');cek('akun tanpa pekerjaan: tetap "Belum ada pekerjaan"',v.kosong==='Belum ada pekerjaan',v)},
  async tampilan(){const em=await akun('g',1),B={id:/^Daftar pekerjaan terbaru/,en:/^Project list up to date/,zh:/^项目列表已是最新/,ja:/^プロジェクト一覧は最新です/};
   for(const [i,b] of Object.keys(B).entries()){const pg=await buka(em,{bahasa:b,tema:i%2?'dark':'light',opsi:i<2?HP:LP});await tunggu(pg,v=>B[b].test(v.st));await pg.click('.hsmu');const v=await tunggu(pg,v=>B[b].test(v.st)&&!!v.jeda);
    const k=await pg.evaluate(()=>{const L=c=>{const v=c.match(/[\d.]+/g).slice(0,3).map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]},R=(a,b)=>{a=L(a);b=L(b);return +((Math.max(a,b)+.05)/(Math.min(a,b)+.05)).toFixed(2)};
