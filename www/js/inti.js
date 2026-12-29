@@ -54,7 +54,7 @@ const nrmK=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,'');
 const parea=r=>{let a=0;for(let i=0;i<r.length;i++){const p=r[i],q=r[(i+1)%r.length];a+=p[0]*q[1]-q[0]*p[1]}return Math.abs(a)/2};
 
 PG.iv=PG.iv||'design';
-const ICO={plus:'<path d="M8 3v10M3 8h10"/>',minus:'<path d="M3 8h10"/>',full:'<path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/>',zoom:'<circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14M5 7h4M7 5v4"/>'};
+const ICO={plus:'<path d="M8 3v10M3 8h10"/>',minus:'<path d="M3 8h10"/>',full:'<path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/>',awal:'<path d="M3 8a5 5 0 1 0 1.6-3.7L3 5.8M3 2.6v3.2h3.2"/>',zoom:'<circle cx="7"cy="7" r="4.5"/><path d="M10.5 10.5 14 14M5 7h4M7 5v4"/>'};
 const ico=(k,t)=>`<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">${ICO[k]}</svg>`;
 // Batas luar DAS = tepi sub-DAS yang tidak dipakai bersama (tepi bersama saling meniadakan); dipakai lapisan "Batas DAS"
 const SBW='#be123c';let DLC=null;
