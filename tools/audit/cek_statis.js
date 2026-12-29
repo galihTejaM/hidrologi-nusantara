@@ -26,6 +26,13 @@ cek('tidak ada nama software pembanding di tampilan atau kode',!kena.length,kena
 const sisa=[];js.forEach(f=>baca(f).split('\n').forEach((l,i)=>{const m=l.match(/console\.log\(|\bTODO\b|\bFIXME\b/);if(m)sisa.push(`${f}:${i+1} ${m[0]}`)}));
 const resmi=(baca('www/index.html').match(/<link rel="canonical" href="([^"]+)\/">/)||[])[1],tombol=(baca('www/js/firebase-config.js').match(/HIDRO_WEB_URL = "([^"]+)"/)||[])[1];
 cek('alamat resmi untuk mesin pencari (canonical) sama dengan HIDRO_WEB_URL',!!resmi&&resmi===tombol,`canonical ${resmi}, HIDRO_WEB_URL ${tombol}`,'Sedang');
+const desk=(html.match(/<meta name="description" content="([^"]*)">/)||[])[1]||'';
+cek('deskripsi untuk hasil pencarian ada, 70–160 karakter',desk.length>=70&&desk.length<=160,`${desk.length} karakter`,'Sedang');
+// robots.txt juga melayani alamat web.app: jangan diblokir, karena Google harus bisa membaca canonical di sana agar yang tampil alamat resmi
+const robot=baca('www/robots.txt'),peta=[...baca('www/sitemap.xml').matchAll(/<loc>([^<]*)<\/loc>/g)].map(m=>m[1]);
+cek('robots.txt tidak memblokir halaman dan menunjuk sitemap di alamat resmi',!/^[ \t]*Disallow:[ \t]*\S/mi.test(robot)&&robot.includes(`Sitemap: ${resmi}/sitemap.xml`),robot,'Sedang');
+const asing=peta.filter(u=>{if(!u.startsWith(resmi+'/'))return true;const p=u.slice(resmi.length+1);return !fs.existsSync(path.join(AKAR,'www',p,p===''||p.endsWith('/')?'index.html':''))});
+cek('sitemap.xml memuat halaman utama, hanya alamat resmi, dan semua halamannya ada',peta.includes(resmi+'/')&&!asing.length,asing,'Sedang');
 cek('tidak ada sisa console.log, TODO, atau FIXME di www/js',!sisa.length,sisa,'Rendah');
 // 4b. jendela bawaan peramban ("… says"): tidak mengikuti tema, bahasa, dan bentuk aplikasi; pakai HidroDialog (js/dialog-aplikasi.js)
 const bawaan=[];js.forEach(f=>baca(f).split('\n').forEach((l,i)=>{const m=l.match(/(?<![\w.$])(?:window\.)?(alert|confirm|prompt)\s*\(/);if(m)bawaan.push(`${f}:${i+1} ${m[1]}`)}));
