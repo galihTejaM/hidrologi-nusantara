@@ -18,6 +18,10 @@
 .ais-don{display:flex;gap:12px;padding:14px;border-radius:16px;background:linear-gradient(135deg,rgba(234,88,12,.08),rgba(124,58,237,.08));border:1px solid var(--bd)}
 .ais-don>i{flex:none;color:var(--c2)}.ais-don b{font-size:15px}.ais-don p{margin:4px 0 10px;font-size:14px;line-height:1.5;color:var(--tx)}
 .ais-cl{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow:auto}
+/* sebelum ada percakapan: satu gulungan saja, kartu tidak terpotong */
+.ais-cl.ais-awal{max-height:none;overflow:visible}
+/* kotak tulis menutup sampai tepi bawah lembar, supaya teks di belakangnya tidak mengintip */
+#sheet .ais>.tcf{--tk:calc(22px + env(safe-area-inset-bottom,0px));bottom:calc(-1*var(--tk));margin-bottom:calc(-1*var(--tk));padding-bottom:var(--tk)}
 .ais-m{align-self:flex-start;max-width:88%;padding:10px 12px;border-radius:14px 14px 14px 4px;background:var(--ac);font-size:15px;line-height:1.5}
 .ais-m p{margin:0}.ais-m.me{align-self:flex-end;border-radius:14px 14px 4px 14px;background:var(--c1);color:#fff}.ais-m.err{background:rgba(234,88,12,.12)}
 .ais-ld p{display:flex;gap:4px}.ais-ld span{width:7px;height:7px;border-radius:50%;background:var(--mu);animation:aisd 1s infinite}.ais-ld span:nth-child(2){animation-delay:.15s}.ais-ld span:nth-child(3){animation-delay:.3s}

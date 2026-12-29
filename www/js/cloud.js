@@ -9,6 +9,7 @@ import {initializeApp} from '../lib/firebase/firebase-app.js';
 import {initializeAppCheck,ReCaptchaEnterpriseProvider} from '../lib/firebase/firebase-app-check.js';
 import {getAuth,connectAuthEmulator,onAuthStateChanged,setPersistence,browserLocalPersistence,browserSessionPersistence,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut,sendEmailVerification,updateProfile,reload,deleteUser,reauthenticateWithCredential,EmailAuthProvider,GoogleAuthProvider,signInWithCredential,signInWithPopup,reauthenticateWithPopup} from '../lib/firebase/firebase-auth.js';
 import {getFirestore,connectFirestoreEmulator,onSnapshot,doc,setDoc,getDoc,getDocs,getDocsFromServer,deleteDoc,collection,writeBatch,serverTimestamp,query,where} from '../lib/firebase/firebase-firestore.js';
+import {hapusPotongan,sapuLama} from './sisa-cloud.js';
 
 const T=(s,v)=>window.T?window.T(s,v):s,L=()=>window.HidroI18n?HidroI18n.locale():'id-ID';
 const CFG=window.HIDRO_FIREBASE;
@@ -70,7 +71,7 @@ async function pushKe(p,docPath,chPath,extra,opsi){const old=await getDoc(doc(db
  try{return await tulisKe(p,docPath,chPath,extra,old,opsi)}catch(e){if(e&&!old.exists())e.baru=true;throw e}}
 async function tulisKe(p,docPath,chPath,extra,old,opsi){const id=p.id,maju=opsi&&opsi.maju;
  const ref=doc(db,docPath),oldF=old.exists()?(old.data().fileSig||{}):{};
- const sig={},batch=[];let besar=0;
+ const sig={},batch=[],ganti=[];let besar=0;
  for(const k of (p.order||[])){const r=await P.fileGet(id+'|'+k),tak=takAda(p,k,r);
   // tidak ada di sini tetapi tercatat di cloud: catatan cloud dibiarkan apa adanya
   if(tak&&oldF[k]){sig[k]=oldF[k];continue}
@@ -80,7 +81,7 @@ async function tulisKe(p,docPath,chPath,extra,old,opsi){const id=p.id,maju=opsi&
    // berkas besar tidak diunggah: kuota gratis Firestore hanya 1 GiB untuk semua pengguna
    if((f.blob.size||0)>LOKAL_MAKS){meta.push({name:f.name,type:f.type,last:f.last||0,n:0,lokal:1,size:f.blob.size});besar++;continue}
    const d=await b64(f.blob),n=Math.max(1,Math.ceil(d.length/CHUNK));meta.push({name:f.name,type:f.type,last:f.last||0,n});for(let i=0;i<n;i++)parts.push(d.slice(i*CHUNK,(i+1)*CHUNK))}
-  parts.forEach((d,i)=>batch.push([doc(db,chPath,k+'_'+i),{k,i,d}]));
+  parts.forEach((d,i)=>batch.push([doc(db,chPath,k+'_'+i),{k,i,d,at:serverTimestamp()}]));if(!tak)ganti.push([k,parts.length,s]);
   batch.push([doc(db,chPath,k+'_meta'),{k,meta,parts:parts.length}])}
  const total=Math.ceil(batch.length/8)+1;if(maju)await maju(0,total);
  for(let i=0;i<batch.length;i+=8){const b=writeBatch(db);batch.slice(i,i+8).forEach(([r,v])=>b.set(r,v));await b.commit();if(maju)await maju(i/8+1,total)}
@@ -90,11 +91,16 @@ async function tulisKe(p,docPath,chPath,extra,old,opsi){const id=p.id,maju=opsi&
  if(pribadi&&p.dasar&&od){const rf=parseF(od.fields);if(!samaF(rf,p.dasar)){kirim=Object.assign({},rf,ubahan(p.fields,p.dasar));gab=!samaF(kirim,p.fields)}}
  await setDoc(ref,{meta:p.meta||{},name:p.name,desc:p.desc||'',created:p.created||'',updated:p.updated||'',tab:p.tab||0,order:p.order||[],files:p.files||{},fields:JSON.stringify(kirim),fileSig:sig,ver:SAYA,at:serverTimestamp(),...(extra||{})});
  pakai('catat',docPath,{fields:JSON.stringify(kirim),fileSig:sig,...(extra||{})});
+ if(od)buangSisa(docPath,chPath,ganti.concat(Object.keys(oldF).filter(k=>!(k in sig)&&!(p.order||[]).includes(k)).map(k=>[k,0,''])),od.at);
  if(maju)await maju(total,total);
  if(!pribadi)return;
  // isian yang diubah di perangkat ini selama pengiriman tetap dipertahankan
  const q=await P.get(id);if(!q)return;const uq=ubahan(q.fields,p.fields);q.dasar=kirim;if(gab)q.fields=Object.assign({},kirim,uq);await P.put(q);
  const c=P.current();if(c&&c.id===id){c.dasar=kirim;if(gab&&P.terapkan){kabarLain();await P.terapkan(Object.assign({},kirim,uq))}}}
+// potongan lama berkas yang mengecil atau dikeluarkan dari pekerjaan; gagal tidak mengganggu kiriman yang sudah selesai.
+// Di pekerjaan bersama hanya pemilik yang boleh menghapus.
+async function buangSisa(docPath,chPath,L,batas){if(docPath.startsWith('tim/')&&!HidroBersama.milikSaya(docPath.split('/')[1]))return;
+ for(const [k,n,s] of L)try{await hapusPotongan(db,docPath,chPath,k,n,s,batas)}catch(e){console.warn('sisa',e&&e.code)}}
 function kabarLain(){const m=T('Isian diperbarui dari perangkat lain');if(P.kabar)P.kabar(m);say(m)}
 function queuePush(id){if(!user||menghapus)return;pend.add(id);clearTimeout(tPush);if(navigator.onLine===false){setTimeout(()=>say(T('Tersimpan di HP · dikirim ke cloud saat ada internet')),50);return}tPush=setTimeout(flush,2500)}
 async function flush(){if(!user||busy||menghapus||!pend.size)return;busy=true;const ids=[...pend];pend.clear();dikirim=ids;
@@ -162,14 +168,15 @@ async function sinkronSemua(){const u0=user;busy=true;say(T('Menyinkronkan proye
   // pekerjaan bersama diurus bersama.js (sekaligus menandai salinan lokal yang sudah menjadi pekerjaan bersama)
   let tim={turun:0},timOk=true;if(window.HidroBersama)try{tim=await HidroBersama.sync({tambah:n=>{total+=n},mulai,maju,jadi,gagal:e=>catat('unduh tim',e)})}catch(e){timOk=false;catat('sinkron tim',e)}
   tetap();
-  if(timOk){const D={};for(const id of Object.keys(remote))D[pref()+'/'+id]=remote[id];pakai('semua',Object.assign(D,tim.isi))}
+  let D=null;if(timOk){D={};for(const id of Object.keys(remote))D[pref()+'/'+id]=remote[id];pakai('semua',Object.assign(D,tim.isi))}
   const local={};for(const p of await P.list()){if(p.tim)continue;if(gone.has(p.id)&&(!p.owner||p.owner===user.uid)){await P.del(p.id);continue}local[p.id]=p}let up=0,down=tim.turun||0;
   // yang terakhir diubah diunduh lebih dulu dan langsung tampil; satu yang gagal tidak menghentikan yang lain
   for(const id of Object.keys(remote).sort((a,b)=>String(remote[b].updated).localeCompare(String(remote[a].updated)))){const r=remote[id];if(adaTim(id)||!baruDi(r,local[id]))continue;tetap();mulai();
    try{await pull(id,r,null,null,maju);down++;jadi()}catch(e){catat('unduh',e)}}
   for(const id of Object.keys(local)){const r=remote[id],l=local[id];if(l.owner&&l.owner!==user.uid)continue;if(!l.owner){l.owner=user.uid;await P.put(l)}if(!r||String(l.updated)>String(r.updated)){tetap();try{if(await push(id)!==false)up++}catch(e){pend.add(id);catat('unggah',e)}}}
   tetap();say(gagal?T('Sinkron cloud gagal: {e}',{e:galat}):tahan.size?TAHAN():down||up?[down?T('{n} pekerjaan diperbarui dari cloud',{n:down}):'',up?T('{n} pekerjaan dikirim ke cloud',{n:up}):''].filter(Boolean).join(' · '):T('Semua pekerjaan sudah tersinkron'));P.refreshList();sinkronOk=timOk&&!gagal;
-  const cur=P.current();if(cur&&remote[cur.id]&&String(remote[cur.id].updated)>String(cur.updated)&&down)P.open(cur.id)}
+  const cur=P.current();if(cur&&remote[cur.id]&&String(remote[cur.id].updated)>String(cur.updated)&&down)P.open(cur.id);
+  if(D&&!gagal)sapuLama(db,D,()=>user===u0&&!menghapus&&navigator.onLine!==false)}
  catch(e){sinkronOk=false;galat=(e&&(e.code||e.message))||'galat';gagal=gagal||1;if(galat!=='akun-berganti')say(T('Sinkron cloud gagal: {e}',{e:galat}))}
  finally{busy=false;lapor(user===u0?{tahap:gagal?'gagal':'selesai',gagal,galat,waktu:Date.now()}:{tahap:''});render();pantau();kabarSinkron();
   if(pend.size&&!gagal){clearTimeout(tPush);tPush=setTimeout(flush,2500)}}}
@@ -505,5 +512,5 @@ async function hapusAkun(sandi,m){m=m||(()=>{});const u=user;if(!u)throw new Err
  m(T('Menghapus akun…'));
  await bersihLokal(uid);bersihJejak(uid);pend.clear();
  await deleteUser(u);await gLepas();location.reload()}catch(e){menghapus=false;throw e}}
-window.HidroCloud={belumMasuk,keadaanSinkron:()=>keadaan,profilWajib,profilLengkap,google:{saja:()=>gSaja(user)},keluar,hapusAkun,sandi:{on:()=>sandiOn(user),set:v=>{sandiSet(user,v);return sandiOn(user)}},kunci:{get:kunciGet,set:kunciSet,opsi:KUNCI_OPSI,web:!isNative,lebar:webLebar},syncAll,flush,user:()=>user,db:()=>db,pushKe,pull,hapusSalinanPribadi,antre:queuePush,remove:removeRemote,bio:{ada:!!BIO,on:()=>bioOn(user),set:async v=>{if(!user)return false;if(!v){localStorage.removeItem('hidro-bio');return false}
+window.HidroCloud={belumMasuk,keadaanSinkron:()=>keadaan,profilWajib,profilLengkap,google:{saja:()=>gSaja(user)},keluar,hapusAkun,sandi:{on:()=>sandiOn(user),set:v=>{sandiSet(user,v);return sandiOn(user)}},kunci:{get:kunciGet,set:kunciSet,opsi:KUNCI_OPSI,web:!isNative,lebar:webLebar},syncAll,flush,user:()=>user,db:()=>db,pushKe,pull,hapusPotongan:(...a)=>hapusPotongan(db,...a),hapusSalinanPribadi,antre:queuePush,remove:removeRemote,bio:{ada:!!BIO,on:()=>bioOn(user),set:async v=>{if(!user)return false;if(!v){localStorage.removeItem('hidro-bio');return false}
   if(!(await bioAvail()))throw new Error(T('Sidik jari belum didaftarkan di pengaturan HP.'));await bioAuth();localStorage.setItem('hidro-bio',user.uid);localStorage.removeItem('hidro-bio-tolak');try{await setPersistence(auth,browserLocalPersistence)}catch(_){}unlocked=true;return true}},normWa,profil:()=>prof||(user?profLocal(user)||{nama:user.displayName||'',foto:''}:null),simpanProfil:v=>profSave(v),namaBebas:()=>namaBebas(prof),NAMA_MAKS,ppSync:()=>user&&prof?ppSimpan(prof,user):null};
