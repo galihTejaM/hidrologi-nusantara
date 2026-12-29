@@ -27,7 +27,7 @@ async function keTab3(pg){await pg.evaluate(()=>{tab(3);const c=document.getElem
   const SB=await pg.evaluate(async()=>{const m=DA.mod,r=DA.rep;DA.rep=true;DA.mod='nreca';const I=await rpBuild();DA.mod='mock';const K=await rpBuild();DA.mod=m;DA.rep=r;const t=x=>x.filter(b=>b.t==='p').map(b=>b.x).join(' ');
    return{n:t(I).match(/Debit bulanan dihitung dengan metode[^.]*/)[0],k:t(K).match(/Debit bulanan dihitung dengan metode[^.]*\.J\. \w+/)[0],eq:I.some(b=>b.t==='eq'&&/GWF/.test(b.x)),ref:I.some(b=>b.t==='ref'&&/Thurin/.test(b.x))&&!K.some(b=>b.t==='ref'&&/Thurin/.test(b.x)),s:rpBedaSub(LAST),w:rpBedaSub({Tk:100,mS:1314.3,sd:{},lump:{mS:1173.6}})}});
   cek('metode debit bulanan di landasan teori mengikuti pilihan (NRECA atau F.J. Mock), rumus dan rujukannya ikut',/NRECA/.test(SB.n)&&/F\.J\. Mock/.test(SB.k)&&SB.eq&&SB.ref,SB);
-  cek('gabungan sub-DAS lawan DAS utuh ditulis menurut angkanya',/^Untuk kala ulang 2 tahun, debit puncak HSS SCS gabungan sub-DAS 518,9 m³\/dt, lebih rendah \d+% dari DAS utuh 636,7/.test(SB.s)&&/lebih tinggi 12% dari/.test(SB.w),[SB.s,SB.w]);
+  cek('gabungan sub-DAS lawan DAS utuh ditulis menurut angkanya',/^Untuk kala ulang 2 tahun, debit puncak HSS SCS gabungan sub-DAS 518,9 m³\/s, lebih rendah \d+% dari DAS utuh 636,7/.test(SB.s)&&/lebih tinggi 12% dari/.test(SB.w),[SB.s,SB.w]);
   cek('Creager: rumus + tabel + gambar',/Q = 1,303·C/.test(J.txt)&&J.cap.some(x=>/Koefisien Creager/.test(x))&&J.cap.some(x=>/kurva Creager/.test(x)));
   cek('tabel parameter tiap sub-DAS (L, Lc, S terukur)',J.cap.some(x=>/tiap sub-DAS/.test(x)));
   cek('tabel Ct/Cp GIUH',J.cap.some(x=>/GIUH/.test(x)));

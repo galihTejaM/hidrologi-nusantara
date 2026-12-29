@@ -35,7 +35,7 @@ const near=(a,b,t)=>Math.abs(a-b)<=t;
 
  console.log('4. Kartu di tab 6 dan catatan tab 5');
  await pg.evaluate(()=>tab(11));await sleep(1500);
- const K=await pg.evaluate(()=>{const b=document.getElementById('snibox');const t=[...b.querySelectorAll('table')];return{induk:(b.closest('#rsgbox')||{}).id,h:b.querySelector('h2').textContent,n:t.length,r1:t[0].rows.length,w:/lebih luas dari batas 50 km²/.test(document.getElementById('rsbox').textContent),r100:[...t[0].rows].find(r=>/^100 /.test(r.cells[0].textContent)).textContent,
+ const K=await pg.evaluate(()=>{const b=document.getElementById('snibox');const t=[...b.querySelectorAll('table')];return{induk:(b.closest('#rsgbox')||{}).id,h:b.querySelector('h2').textContent,n:t.length,r1:t[0].rows.length,w:/melampaui batas 50 km²/.test(document.getElementById('rsbox').textContent),r100:[...t[0].rows].find(r=>/^100 /.test(r.cells[0].textContent)).textContent,
   st:[...document.querySelectorAll('#out td')].some(td=>/lampiran F/.test(td.textContent)),A:LAST.A,R100:pq(LAST.met,R.T.indexOf(100)),L:LAST.L,S:LAST.S}});
  cek('rumus lama SNI 2415 ada di lipatan kartu Metode Rasional, 2 tabel + rincian',K.induk==='rsgbox'&&/^Rumus lama SNI 2415/.test(K.h)&&K.n>=3,K);
  cek('peringatan DAS > 50 km² tampil (Way Apu '+Math.round(K.A)+' km²)',K.w,K);
