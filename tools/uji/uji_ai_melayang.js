@@ -1,4 +1,5 @@
 // Uji tombol Asisten AI bundar melayang (ai-melayang.js): tampil, ukuran sentuh, ketuk vs geser, posisi tersimpan,
+// ikut jari di gaya Original dan Timbul,
 // tidak menutupi menu bawah/tombol Lanjut/tombol +, sembunyi saat mengetik/terkunci/dimatikan, putar layar, 4 bahasa.
 // Siapkan: npx http-server www -p 8790   lalu: node tools/uji/uji_ai_melayang.js
 const {chromium}=require('playwright');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
@@ -86,4 +87,14 @@ async function geser(pg,dx,dy){const r=await pg.$eval('#aifab',e=>{const q=e.get
   await pg.click('#aifab');await sleep(700);cek('klik mouse membuka Asisten',!!await pg.$('#sheet.on .ais'));
   await pg.evaluate(()=>HidroUI.closeSheet());await sleep(300);await pg.focus('#aifab');await pg.keyboard.press('ArrowRight');await sleep(400);i=await info(pg);cek('tombol panah memindah ke kanan',i&&i.x>1300,i);
   cek('tanpa galat JS',!err.length,err);await c.close()}
+ // tombol harus menempel di jari/kursor sejak ditekan sampai dilepas; di Timbul gaya :active pernah menimpa letaknya (melompat ke pojok kiri atas)
+ for(const hp of [true,false])for(const gaya of ['original','timbul']){const n=`${hp?'HP':'Laptop'} ${gaya}`;console.log('Ikut jari: '+n);const {c,pg,err}=await siap(br,hp?{}:{ctx:{viewport:{width:1366,height:768},isMobile:false,hasTouch:false}});
+  await pg.evaluate(g=>localStorage.setItem('hidro-gaya',g),gaya);await pg.reload();await pg.waitForFunction(()=>!document.getElementById('boot'),null,{timeout:30000});await sleep(1200);
+  cek('gaya terpasang',await pg.evaluate(()=>document.documentElement.classList.contains('timbul'))===(gaya==='timbul'));
+  const s=await c.newCDPSession(pg),pusat=()=>pg.$eval('#aifab',e=>{const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]});
+  const kirim=(k,x,y)=>hp?s.send('Input.dispatchTouchEvent',{type:['touchStart','touchMove','touchEnd'][k],touchPoints:k===2?[]:[{x,y}]}):s.send('Input.dispatchMouseEvent',{type:['mousePressed','mouseMoved','mouseReleased'][k],x,y,button:'left',buttons:k===2?0:1,clickCount:1});
+  const [x,y]=await pusat();if(!hp)await pg.mouse.move(x,y);await kirim(0,x,y);await sleep(80);const t=await pusat();cek('ditekan: tidak berpindah',Math.hypot(t[0]-x,t[1]-y)<=2,{x,y,t});
+  let jauh=0;for(let i=1;i<=10;i++){await kirim(1,x-10*i,y-25*i);await sleep(16);const q=await pusat();jauh=Math.max(jauh,Math.hypot(q[0]-x+10*i,q[1]-y+25*i))}cek('digeser: tetap di bawah jari (≤ 2 px)',jauh<=2,jauh);
+  await kirim(2,x-100,y-250);await sleep(500);const z=await pusat();cek('dilepas: tinggi tetap, menempel ke tepi kanan',Math.abs(z[1]-y+250)<=2&&Math.abs(z[0]-x)<=2,{x,y,z});
+  await kirim(0,...z);await sleep(60);await kirim(2,...z);await sleep(700);cek('ketuk membuka Asisten',!!await pg.$('#sheet.on .ais'));cek('tanpa galat JS',!err.length,err);await c.close()}
  await br.close();console.log(`\n${ok} lolos, ${gagal} gagal`);process.exit(gagal?1:0)})();
