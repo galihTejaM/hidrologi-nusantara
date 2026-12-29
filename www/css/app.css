@@ -81,6 +81,13 @@ h2{display:flex;align-items:center;gap:8px}
 h2 .stn{display:inline-block;font-size:.72em;font-weight:700;color:var(--c1);border:1px solid var(--c1);border-radius:6px;padding:0 5px;margin-right:7px;vertical-align:2px}
 #plsvg,#plsvg2{user-select:none;-webkit-user-select:none}
 #plsc.lebar #plsvg{width:max(100%,860px)!important}
+/* layar penuh pratinjau peta (js/peta-layar.js): lembar sebesar mungkin tanpa terpotong; di HP Perbesar pratinjau tetap bisa dipakai */
+dialog.ptl{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;border-radius:0;box-sizing:border-box;background:var(--bg);color:var(--tx);overflow:hidden;padding:calc(8px + env(safe-area-inset-top,0px)) calc(8px + env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) calc(8px + env(safe-area-inset-left,0px))}
+.ptl .ptla{height:100%;display:flex;flex-direction:column;gap:8px}.ptl #plsc{flex:1;min-width:0;min-height:0;margin:0;padding:0;overflow:auto;display:flex;container-type:size}.ptl #plsc>:not(svg){display:none!important}
+html .ptl #plsc #plsvg{flex:none;margin:auto;box-sizing:border-box;max-height:none!important;max-width:none;width:min(100cqw,100cqh*var(--ras))!important}html .ptl #plsc.lebar #plsvg{width:max(100cqw,860px)!important}
+.ptl .lyrtb{margin:0;padding-right:110px;min-height:48px;align-items:center}.ptl .btn{min-width:44px;min-height:44px;margin:0}.ptl [data-ptl=buka]{display:none}.ptl .ptlt{position:absolute;right:calc(8px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+@media (min-aspect-ratio:3/2){.ptl .ptla{flex-direction:row}.ptl .lyrtb{flex:none;flex-direction:column;flex-wrap:nowrap;align-items:flex-end;justify-content:flex-start;width:84px;padding:0}}
+@media (min-width:761px){[data-pllebar]{display:none}}
 #plbst,#pllewat{margin-top:6px}
 .plth{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}.plth .btn{min-height:44px;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;line-height:1.25}.plth small{font-size:12px;font-weight:400;color:var(--mu)}
 #plset .lyrbar{margin-top:12px}

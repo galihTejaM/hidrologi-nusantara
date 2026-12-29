@@ -127,6 +127,8 @@
 "Penampang sungai dan tanggul":["River cross-sections and levees","河道断面与堤防","河川断面と堤防"],
 "Isi lebar, kedalaman, dan tinggi tanggul sungai di kartu 10.4 atau unggah template Excel; gambarnya langsung jadi, dan tanggul menahan air sampai dilimpasi.":["Enter river width, depth and levee height in card 10.4 or upload the Excel template; the drawing appears at once, and levees hold the water until it overtops them.","在卡片 10.4 输入河宽、深度和堤防高度，或上传 Excel 模板；图形立即生成，堤防会挡水直至漫顶。","カード 10.4 に川幅、深さ、堤防の高さを入力するか、Excel テンプレートをアップロードすると、すぐに図が表示されます。堤防は越水するまで水を防ぎます。"],
 "Kode redeem masa pakai":["Redeem codes for access","使用期限兑换码","利用期間の引き換えコード"],
+"Peta cetak layar penuh":["Full-screen print map","打印地图全屏显示","印刷用地図の全画面表示"],
+"Pratinjau peta di kartu 10.1 bisa dibuka memenuhi layar dan tetap bisa digeser.":["The map preview in card 10.1 can fill the whole screen and still be panned.","卡片 10.1 的地图预览可全屏打开，并仍可拖动。","カード10.1の地図プレビューを全画面で開き、そのまま移動できます。"],
 "Punya kode dari admin? Aktifkan sendiri di Setelan, Kode redeem.":["Have a code from the admin? Activate it yourself in Settings, Redeem code.","有管理员提供的兑换码？在“设置”的“兑换码”中自行激活。","管理者からのコードは、設定の「引き換えコード」で有効にできます。"],
 "Rumus debit pintu radial":["Radial gate discharge formula","弧形闸门流量公式","ラジアルゲートの流量式"],
 "Pintu radial di kartu 8.1 kini punya rumus sendiri; pekerjaan lama tetap memakai angkanya sampai Anda menggantinya.":["Radial gates on card 8.1 now have their own formula; existing projects keep their numbers until you change them.","卡片 8.1 的弧形闸门现有专用公式；已有项目在您更改之前保持原有数值。","カード 8.1 のラジアルゲートに専用の式を追加しました。既存のプロジェクトは変更するまで数値がそのまま残ります。"],
