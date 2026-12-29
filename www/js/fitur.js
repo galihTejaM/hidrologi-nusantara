@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-29f',items:[
+ baru:[{id:'2026-12-29g',items:[
+   {i:'wave',t:'Citra terbaru yang lebih tajam',p:'Peta alur sungai di kartu 10.4 punya tombol Citra terbaru (warna alami 10 m) dan Citra 2024.'}]},
+  {id:'2026-12-29f',items:[
    {i:'globe',t:'Alamat website baru',p:'Website kini di hidrologinusantara.my.id. Alamat lama tetap bisa dibuka. Pekerjaan yang hanya tersimpan di browser tetap di alamat lama, jadi simpan ke cloud dulu.'}]},
   {id:'2026-12-29e',items:[
    {i:'wave',t:'Penampang sungai dan tanggul',p:'Isi lebar, kedalaman, dan tinggi tanggul sungai di kartu 10.4 atau unggah template Excel; gambarnya langsung jadi, dan tanggul menahan air sampai dilimpasi.'}]},
