@@ -80,6 +80,8 @@ html.timbul #npf .btn:not(.pri):not(.gbtn){border:0!important;background:var(--s
 html.timbul .npseg{gap:12px}
 html.timbul .pbdh{gap:12px}
 html.timbul .ais-l{gap:12px}
+/* daftar chat digulir sendiri: beri ruang di tepinya supaya bayangan kartu tidak terpotong lurus */
+html.timbul .ais-cl{margin:-6px -14px -8px;padding:6px 14px 12px}
 html.timbul .abr{margin-bottom:12px}
 html.timbul :is(.ais-don,.rgwarn,.rgbisu){border:0!important}
 html.timbul .tm{box-shadow:var(--tb-naik2)}
