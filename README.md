@@ -5,7 +5,7 @@ hidrograf banjir (HSS SCS, Snyder, ITB, Nakayasu), penelusuran waduk, dan debit 
 Metode mengikuti SNI 2415:2016 dan Modul Balai Teknik Bendungan 2022, dengan padanan HEC-HMS.
 
 - Aplikasi Android (APK): `hidrologi-nusantara-ver0.M.P.apk` dari rilis GitHub.
-- Website (Chrome desktop dan HP): https://aplikasi-hidrologi.web.app
+- Website (Chrome desktop dan HP): https://hidrologinusantara.my.id
 - Panduan lengkap untuk pengguna ada di dalam aplikasi: tab **12. Readme** (Bahasa Indonesia, English, 中文, 日本語).
 
 ## Fitur per tab
