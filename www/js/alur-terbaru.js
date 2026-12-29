@@ -5,11 +5,11 @@
 (function(){'use strict';
 const $=id=>document.getElementById(id),angka=(v,d=0)=>f(v,d),DEKAT=150;// garis tetap berlaku bila letak bendungan bergeser ≤ 150 m
 const LAMA='#ff5a4d',BARU='#19d3ff';
-let O=null,box=null,W=null,K=null,H=null,G=null,batal=0,map=null,asal=null;// K = daerah pencarian, H = citra terpilih, G = garis yang sedang diperiksa
+let O=null,box=null,W=null,K=null,H=null,G=null,batal=0,map=null,asal=null,latar='lama',semu=null,alami=null,siapUnduh=null,garisPeta=null,nl=0;// K = daerah pencarian, H = citra terpilih, G = garis yang sedang diperiksa; latar = latar peta yang dipilih, semu dan alami = lapisan citra di peta, siapUnduh = citra warna alami yang ditemukan
 const html=`<details class="lip" id="gnallip"><summary>Alur sungai terbaru</summary><div>
  <label class="ck"><input type="checkbox" id="gnalur"><span>Pakai alur sungai terbaru</span></label><input type="hidden" id="gnalurdata" value="">
  <div class="gnal" hidden><p class="sm">Letak sungai dibaca dari citra satelit terbaru, lalu Anda periksa sebelum dipakai.</p>
- <div class="gnalst" role="status" aria-live="polite"></div><div class="gnalpt" hidden><div class="gnalpeta"></div><div class="gnalleg"><span><i style="background:${LAMA}"></i><span>alur di data elevasi</span></span><span><i style="background:${BARU}"></i><span>alur terbaru</span></span></div></div>
+ <div class="gnalst" role="status" aria-live="polite"></div><div class="gnalpt" hidden><div class="seg" role="group" aria-label="Latar peta"><button type="button" class="btn sg" data-al="baru" aria-pressed="false">Citra terbaru</button><button type="button" class="btn sg" data-al="lama" aria-pressed="true">Citra 2024</button></div><div class="gnallt" role="status" aria-live="polite"></div><p class="gnaksi" hidden><button type="button" class="btn pri" data-al="ambil"></button></p><div class="gnalpeta"></div><div class="gnalleg"><span><i style="background:${LAMA}"></i><span>alur di data elevasi</span></span><span><i style="background:${BARU}"></i><span>alur terbaru</span></span></div></div>
  <p class="gnaksi"><button type="button" class="btn pri" data-al="pakai" hidden>Pakai alur ini</button><button type="button" class="btn pri" data-al="unduh" hidden></button><button type="button" class="btn" data-al="cari">Cari di citra satelit</button><button type="button" class="btn" data-al="impor">Impor garis sungai</button><button type="button" class="btn" data-al="besar" hidden>Ke geser terbesar</button><button type="button" class="btn" data-al="lihat" hidden>Lihat di peta</button><button type="button" class="btn" data-al="buang" hidden>Batal</button><button type="button" class="btn" data-al="henti" hidden>Hentikan</button></p>
  <div class="sm">Berkas garis sungai: KML, KMZ, atau GeoJSON.</div><input type="file" accept=".kml,.kmz,.geojson,.json" hidden></div></div></details>`;
 const q=s=>box.querySelector(s),st=()=>q('.gnalst'),tb=k=>q(`[data-al=${k}]`);
@@ -30,15 +30,26 @@ function tampil(){const on=$('gnalur').checked,s=W!==null,d=data();q('.gnal').hi
  const t2=d?(n.garis?uraian(d,'Dipakai:'):`<span>${n.sebab}</span>`):'';if(st().__h!==t2||!st().firstChild){st().__h=t2;O.kabar(t2,n.garis?'ok':'w',st())}}
 let galat=false;const salah=(t,k='er')=>{galat=true;O.kabar(t,k,st())};
 let jauh=null;// titik alur lama yang paling jauh dari alur terbaru
-function tutupPeta(){if(map){map.remove();map=null}q('.gnalpt').hidden=true}
+function tutupPeta(){nl++;if(map){map.remove();map=null}if(alami)alami.tutup();semu=alami=siapUnduh=null;q('.gnalpt').hidden=true}
 const siapLeaflet=()=>new Promise((ok,no)=>{const t0=Date.now(),t=()=>window.L?ok():Date.now()-t0>15000?no(new Error('leaflet')):setTimeout(t,100);lfLoad(()=>{});t()});
 // citra warna semu di sepanjang sungai dipasang sebagai petak 600 piksel; air tampak biru tua
-function petakCitra(m,k,w){const U=600,P=new Map();for(let i=0;i<k.I.length;i++){const c=k.I[i]%k.nx,r=(k.I[i]/k.nx)|0,n=((r/U)|0)*1000+((c/U)|0);let p=P.get(n);if(!p){const x=((c/U)|0)*U,y=((r/U)|0)*U;P.set(n,p={x,y,w:Math.min(U,k.nx-x),h:Math.min(U,k.ny-y)});p.d=new ImageData(p.w,p.h)}
+function petakCitra(m,k,w){const o=L.layerGroup(),U=600,P=new Map();for(let i=0;i<k.I.length;i++){const c=k.I[i]%k.nx,r=(k.I[i]/k.nx)|0,n=((r/U)|0)*1000+((c/U)|0);let p=P.get(n);if(!p){const x=((c/U)|0)*U,y=((r/U)|0)*U;P.set(n,p={x,y,w:Math.min(U,k.nx-x),h:Math.min(U,k.ny-y)});p.d=new ImageData(p.w,p.h)}
   const j=4*((r-p.y)*p.w+c-p.x);p.d.data[j]=w[3*i];p.d.data[j+1]=w[3*i+1];p.d.data[j+2]=w[3*i+2];p.d.data[j+3]=w[3*i]||w[3*i+1]?255:0}
- const X=c=>k.bb[0]+c/k.nx*(k.bb[2]-k.bb[0]),Y=r=>k.bb[3]-r/k.ny*(k.bb[3]-k.bb[1]);for(const p of P.values()){const c=document.createElement('canvas');c.width=p.w;c.height=p.h;c.getContext('2d').putImageData(p.d,0,0);L.imageOverlay(c.toDataURL('image/webp',.85),[[Y(p.y+p.h),X(p.x)],[Y(p.y),X(p.x+p.w)]]).addTo(m)}}
+ const X=c=>k.bb[0]+c/k.nx*(k.bb[2]-k.bb[0]),Y=r=>k.bb[3]-r/k.ny*(k.bb[3]-k.bb[1]);for(const p of P.values()){const c=document.createElement('canvas');c.width=p.w;c.height=p.h;c.getContext('2d').putImageData(p.d,0,0);L.imageOverlay(c.toDataURL('image/webp',.85),[[Y(p.y+p.h),X(p.x)],[Y(p.y),X(p.x+p.w)]]).addTo(o)}return o}
+// ---------- latar peta: citra terbaru (warna alami 10 m, diunduh atas tombol) atau citra 2024 ----------
+const lt=()=>q('.gnallt');
+function tandaiLatar(){for(const k of['baru','lama'])tb(k).setAttribute('aria-pressed',String(k===latar));tb('ambil').parentElement.hidden=!(latar==='baru'&&siapUnduh&&!alami);if(!map)return;for(const x of[semu,alami])if(x){const on=latar==='baru'&&x===(alami||semu);if(on!==map.hasLayer(x))on?x.addTo(map):map.removeLayer(x)}
+ if(alami&&latar==='baru')O.kabar(`<span>Citra Sentinel-2</span> <span class="notr">${rentang(alami.tgl)}</span>, <span>warna alami 10 m.</span>`,'sm',lt());else if(latar==='lama')O.kabar('Letak sungai di citra 2024 bisa berbeda dari sekarang.','sm',lt())}
+async function pilihLatar(k){latar=k;const n=++nl,m=map,sah=()=>n===nl&&m===map;tandaiLatar();if(k==='lama'||alami)return;if(siapUnduh)return tawar();
+ try{O.maju('Mencari citra tanpa awan…',0,lt());const h=await HidroAlurCitra.cariWarna(garisPeta,p=>sah()&&O.maju('Mencari citra tanpa awan…',p,lt()),sah);if(!sah())return;if(!h.petak.length)return O.kabar('Citra 12 bulan terakhir di daerah ini selalu berawan.','w',lt());siapUnduh=h;if(h.byte>1e5)tawar();else ambilLatar()}
+ catch(e){if(sah()){console.error(e);O.kabar('Citra belum bisa dicari. Periksa sambungan internet lalu coba lagi.','er',lt())}}}
+function tawar(){tandaiLatar();const h=siapUnduh;tb('ambil').textContent=`Unduh warna alami (${angka(h.byte/1e6,h.byte<1e7?1:0)} MB)`;O.kabar(`<span>Citra terbaru yang cerah:</span> <b class="notr">${rentang(h.tgl)}</b>. <span>Setelah diunduh, citra tersimpan di perangkat ini.</span>`,'sm',lt())}
+async function ambilLatar(){const h=siapUnduh,n=++nl,m=map,sah=()=>n===nl&&m===map;siapUnduh=null;tandaiLatar();
+ try{O.maju('Mengunduh citra…',0,lt());const R=await HidroAlurCitra.warna(h,p=>sah()&&O.maju(p<.9?'Mengunduh citra…':'Memperjelas warna citra…',p,lt()),sah);if(!R)return;if(!m.getPane('gnwarna'))m.createPane('gnwarna').style.zIndex=205;alami=HidroAlurCitra.lapisan(L,R,{pane:'gnwarna'});alami.tgl=h.tgl;tandaiLatar()}
+ catch(e){if(sah()){siapUnduh=h;tandaiLatar();console.error(e);O.kabar('Citra belum terunduh. Periksa sambungan internet lalu coba lagi.','er',lt())}}}
 async function gambar(lama,baru,k,w){const n=batal;await siapLeaflet();if(n!==batal)return;tutupPeta();q('.gnalpt').hidden=false;const e=q('.gnalpeta'),m=map=L.map(e,{attributionControl:true}),ll=P=>P.map(v=>[v[1],v[0]]),C=L.latLngBounds(ll(baru).concat(ll(lama)));
- m.attributionControl.setPrefix('');m.attributionControl.addAttribution('Contains modified Copernicus Sentinel data');m.fitBounds(C.pad(.04));HidroPetaDasar.keLeaflet(L,m,'satelit',()=>{});if(w)petakCitra(m,k,w);
- L.polyline(ll(lama),{color:LAMA,weight:2.5,dashArray:'7 5',interactive:false}).addTo(m);L.polyline(ll(baru),{color:BARU,weight:2,interactive:false}).addTo(m);L.control.scale({imperial:false,position:'topright'}).addTo(m);const g=HidroMedan.derajat(lama[0][1]);let x=-1;for(const v of lama){const s=HidroAlurSungai.geser([v],baru,g).maks;if(s>x){x=s;jauh=v}}tampil();setTimeout(()=>{if(map===m){m.invalidateSize();m.fitBounds(C.pad(.04))}},150)}
+ m.attributionControl.setPrefix('');m.attributionControl.addAttribution('Contains modified Copernicus Sentinel data');m.fitBounds(C.pad(.04));HidroPetaDasar.keLeaflet(L,m,'satelit',()=>{});garisPeta=baru;if(w)semu=petakCitra(m,k,w);
+ L.polyline(ll(lama),{color:LAMA,weight:2.5,dashArray:'7 5',interactive:false}).addTo(m);L.polyline(ll(baru),{color:BARU,weight:2,interactive:false}).addTo(m);L.control.scale({imperial:false,position:'topright'}).addTo(m);const g=HidroMedan.derajat(lama[0][1]);let x=-1;for(const v of lama){const s=HidroAlurSungai.geser([v],baru,g).maks;if(s>x){x=s;jauh=v}}tampil();pilihLatar(w?'baru':latar);setTimeout(()=>{if(map===m){m.invalidateSize();m.fitBounds(C.pad(.04))}},150)}
 // ---------- hitungan ----------
 const kirim=(p,t)=>new Promise((ok,no)=>{W.onmessage=e=>e.data.galat?no(new Error(e.data.galat)):ok(e.data);W.onerror=()=>no(new Error('kerja'));W.postMessage(p,t||[])});
 function henti(){batal++;if(W)W.terminate();W=null}
@@ -66,6 +77,7 @@ function periksa(r,sah,dari,t){if(!sah())return;henti();const S=HidroAlurSungai,
  tampil();O.kabar(`${uraian(G,'Periksa garis biru:')}`,'nt',st());st().insertAdjacentHTML('beforeend',ragu(G));gambar(K.garis,r.garis,K.K,r.W).catch(e=>console.error(e))}
 function simpan(){const e=$('gnalurdata');e.value=JSON.stringify(G);G=H=K=null;tutupPeta();e.dispatchEvent(new Event('change',{bubbles:true}))}
 function klik(k){galat=false;if(k==='cari')cari();else if(k==='unduh')unduh();else if(k==='impor')q('input[type=file]').click();else if(k==='pakai')simpan();else if(k==='besar'){if(map)map.setView([jauh[1],jauh[0]],15)}else if(k==='henti'||k==='buang'){henti();if(k==='buang'||!H){H=G=null}tutupPeta();O.kabar('','nt',st());tampil()}
+ else if(k==='baru'||k==='lama')pilihLatar(k);else if(k==='ambil')ambilLatar();
  else if(k==='lihat'){const d=data();gambar(HidroAlurSungai.buka(d.l),HidroAlurSungai.buka(d.g)).catch(e=>console.error(e))}}
 // o = {isian: () => {p, km, k, f}, nilai, maju, kabar}
 function pasang(b,o){O=o;box=b;b.addEventListener('click',e=>{const t=e.target.closest('[data-al]');if(t)klik(t.dataset.al)});b.addEventListener('change',e=>{if(e.target.type==='file'&&e.target.closest('.gnal')){const F=e.target.files[0];e.target.value='';if(F)impor(F)}else if(e.target.id==='gnalurdata'&&!G){tutupPeta()}});

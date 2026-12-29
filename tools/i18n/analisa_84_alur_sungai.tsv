@@ -49,3 +49,12 @@ Alur dari berkas Anda	Course from your file	河道来自您的文件	河道は�
 Alur yang diganti # km; #% daerah genangannya sama.	# km of the course was replaced; #% of the flooded area is the same.	更换了 # km 河道；#% 的淹没区域相同。	# km の河道を置き換え、浸水域の #% は同じです。
 Kedalaman dasar sungai	Riverbed depth	河床深度	河床の深さ
 # km alur terbaru menembus tanah lebih dari # m di atas sungai, jadi di ruas itu alur lama tetap dipakai.	# km of the latest course cuts through ground more than # m above the river, so the old course is kept there.	最新河道有 # km 穿过高出河面 # m 以上的地面，因此该段仍使用旧河道。	最新の河道のうち # km は河川より # m 以上高い地面を通るため、その区間は旧河道を使います。
+Latar peta	Map background	地图底图	地図の背景
+Citra terbaru	Latest image	最新影像	最新画像
+Citra #	# image	# 年影像	#年の画像
+Citra Sentinel-2	Sentinel-2 image	Sentinel-2 影像	Sentinel-2 画像
+warna alami # m.	natural colour, # m.	自然色，# 米。	自然色、# m。
+Letak sungai di citra # bisa berbeda dari sekarang.	The river position in the # image may differ from today.	# 年影像中的河道位置可能与现在不同。	# 年の画像の河川位置は現在と異なる場合があります。
+Citra # bulan terakhir di daerah ini selalu berawan.	Images from the last # months are always cloudy in this area.	该地区近 # 个月的影像始终有云。	この地域の過去 # か月の画像は常に雲がかかっています。
+Unduh warna alami (# MB)	Download natural colour (# MB)	下载自然色影像（# MB）	自然色の画像をダウンロード（# MB）
+Memperjelas warna citra…	Enhancing image colours…	正在增强影像色彩…	画像の色を鮮明化中…

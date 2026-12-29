@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-29d',items:[
+ baru:[{id:'2026-12-29e',items:[
+   {i:'wave',t:'Citra terbaru yang lebih tajam',p:'Peta alur sungai di kartu 10.4 punya tombol Citra terbaru (warna alami 10 m) dan Citra 2024.'}]},
+  {id:'2026-12-29d',items:[
    {i:'lock',t:'Kode redeem masa pakai',p:'Punya kode dari admin? Aktifkan sendiri di Setelan, Kode redeem.'}]},
   {id:'2026-12-29c',items:[
    {i:'chat',t:'Pengumuman di halaman awal',p:'Kabar penting dari pengelola aplikasi tampil di halaman muka dan beranda, lalu hilang sendiri setelah masa berlakunya.'}]},
