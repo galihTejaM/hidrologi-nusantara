@@ -73,8 +73,10 @@ window.addEventListener('pagehide',segera);
 
 // ---------- pulihkan ----------
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-function idle(quiet=400,max=15000){return new Promise(ok=>{let t=setTimeout(done,quiet);const t0=Date.now(),mo=new MutationObserver(()=>{clearTimeout(t);t=setTimeout(done,Date.now()-t0>max?0:quiet)});mo.observe(document.body,{childList:true,subtree:true,characterData:true});function done(){mo.disconnect();ok()}})}
-function setVal(el,v){if(el.type==='checkbox'||el.type==='radio'){if(el.checked===!!v)return false;el.checked=!!v}else{if(el.value===String(v))return false;if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===String(v)))return false;el.value=v}
+// petak peta yang masih diunduh, pemberitahuan, dan tombol melayang bukan tanda perhitungan belum selesai
+const luarHitungan=n=>{const e=n.nodeType===1?n:n.parentElement;return !!(e&&e.closest('.leaflet-container,.maplibregl-map,#skel,#hptoast,#aifab,#home,#pjbar'))};
+function idle(quiet=400,max=15000){return new Promise(ok=>{let t=setTimeout(done,quiet);const t0=Date.now(),mo=new MutationObserver(ms=>{if(ms.every(m=>luarHitungan(m.target)))return;clearTimeout(t);t=setTimeout(done,Date.now()-t0>max?0:quiet)});mo.observe(document.body,{childList:true,subtree:true,characterData:true});function done(){mo.disconnect();ok()}})}
+function setVal(el,v){if(el.type==='checkbox'||el.type==='radio'){if(el.checked===!!v)return false;el.checked=!!v}else{if(el.value===String(v))return false;if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===String(v)))return false;const v0=el.value;el.value=v;if(el.value===v0)return false}
  if(el.disabled)el.disabled=false;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));return true}
 // Kunci isian tanpa id memakai id bagian (tab), mis. "p2|k=L&sb=3". Bila kartunya dipindah ke tab lain pada
 // versi baru, kunci lama dicocokkan ke kunci baru yang sisanya sama (hanya bila padanannya tunggal).
@@ -110,15 +112,16 @@ async function restore(p){restoring=true;if(window.HidroTahan)HidroTahan.pasang(
   if('#pltit' in want&&!('#plbase' in want))Object.assign(want,{'#plbase':'polos','#plluar':'warna','#lfluar':'warna'});
   // Semua tab sudah dibuka sekali di atas (isi tab yang dibangun saat dibuka sudah ada). Putaran berikutnya tidak
   // membuka ulang semua tab: tiap pembukaan menggambar ulang tab itu (koreksi bias, peta) tanpa mengubah angka.
+  let lalu='';const nilai=el=>el.type==='checkbox'||el.type==='radio'?el.checked:el.value;
   for(let pass=0;pass<6;pass++){let n=0;if(pass)goal();await idle(200);
    // Kartu bisa digambar ulang setelah satu isian diterapkan (mis. tabel sub-DAS, koreksi bias); elemen lama
    // yang sudah terlepas dari halaman dicari ulang lewat kuncinya, agar nilainya tidak hilang diam-diam.
    // Isian per sub-DAS (kunci "…&sb=3") tidak saling bergantung: diterapkan sekaligus, lalu ditunggu satu kali.
-   let m=new Map(fields()),antre=false;const tunggu=async()=>{if(antre){antre=false;await idle(60,3000)}};
-   for(const k of [...m.keys()]){if(!(k in want))continue;const sb=/[|&]sb=\d+/.test(k);if(!sb)await tunggu();let el=m.get(k);if(!el||!el.isConnected){m=new Map(fields());el=m.get(k);if(!el)continue}
-    if(setVal(el,want[k])){n++;antre=true;if(!sb)await tunggu()}}
-   await tunggu();
-   gambar();await idle(200);if(!n)break}
+   let m=new Map(fields());const ubah=[];
+   for(const k of [...m.keys()]){if(!(k in want))continue;let el=m.get(k);if(!el||!el.isConnected){m=new Map(fields());el=m.get(k);if(!el)continue}
+    const v0=nilai(el);if(setVal(el,want[k])){n++;ubah.push(k+'='+v0)}}
+   if(n)await idle(60,3000);
+   gambar();await idle(200);const jejak=ubah.join('|');if(!n||jejak===lalu)break;lalu=jejak}
   await idle(300,4000);tunda=selisih(want);
   goal();window.scrollTo(0,0)}
  catch(e){console.error(e);status(T('Sebagian isian gagal dipulihkan: {e}',{e:e.message}))}
