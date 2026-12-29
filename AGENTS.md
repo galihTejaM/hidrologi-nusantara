@@ -54,6 +54,7 @@ www/                 aplikasi web (satu sumber APK + website)
                      ExcelJS (malas)
   img/               ikon tombol halaman masuk
   version.json       placeholder lokal; versi asli ditulis workflow
+  robots.txt, sitemap.xml  untuk mesin pencari (dijaga `cek_statis`). Halaman publik baru ditambahkan ke sitemap; jangan memblokir web.app, karena Google harus membaca canonical di sana
 android/             proyek Capacitor (kunci tanda tangan APK hanya di Secret KUNCI_APK, tidak boleh masuk repo; SHA-1 24:58:B7…5A:FD harus tetap). Anti-mod: `PemeriksaKunci.java` (dipanggil `MainActivity.load()`), lihat §2 Build butir 8
 assets/              sumber ikon dan splash (@capacitor/assets)
 cn-data/             ubin 1°×1° tutupan lahan (ESA WorldCover) + HSG (HYSOGs250m) untuk CN otomatis; hanya di Hosting, tidak masuk APK
