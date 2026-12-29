@@ -52,10 +52,10 @@ const sah=c=>c&&Number.isFinite(c.b)&&c.b>=0&&c.b<=BATAS;
 function kartu(A){const pid=(window.HIDRO_FIREBASE||{}).projectId||'';
  const kepala=(p,k)=>`<div class="fbkh"><b>${T('Penyimpanan Firebase')}</b><b class="fbkp">${p}</b></div>${k}`;
  const resmi=`<a class="tbs fbkl" data-luar="1" target="_blank" rel="noopener noreferrer" href="https://console.firebase.google.com/project/${encodeURIComponent(pid)}/usage">${T('Lihat angka resmi')}</a>`;
- if(!A)return `<div class="fbkk">${kepala(A===null?'…':'–',A===null?'<div class="fbkb"><i></i></div>':`<p class="tsm">${T('Pemakaian belum bisa dimuat.')}</p>`)}${resmi}</div>`;
+ if(!A)return `<div class="fbkk">${kepala(A===null?'…':'–',A===null?'<div class="fbkb kos"></div>':`<p class="tsm">${T('Pemakaian belum bisa dimuat.')}</p>`)}${resmi}</div>`;
  const H=A.filter(a=>!a.dihapus).map(a=>({a,ada:!!sah(a.cloud),b:(sah(a.cloud)?a.cloud.b:0)+(a.foto||0)})),b=H.reduce((s,x)=>s+x.b,0),n=H.filter(x=>x.ada).length,p=b/BATAS*100;
  const top=H.filter(x=>x.ada&&x.b).sort((x,y)=>y.b-x.b).slice(0,5),kls=p>=90?' fbkm':p>=70?' fbkw':'';
- return `<div class="fbkk${kls}">${kepala(persen(b),`<div class="fbkb" role="progressbar" aria-label="${T('Penyimpanan Firebase')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100,p).toFixed(1)}" aria-valuetext="${persen(b)}"><i style="--isi:${Math.min(100,b?Math.max(p,.6):0).toFixed(2)}%"></i></div>`)}
+ return `<div class="fbkk${kls}">${kepala(persen(b),`<div class="fbkb${b?'':' kos'}" role="progressbar" aria-label="${T('Penyimpanan Firebase')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100,p).toFixed(1)}" aria-valuetext="${persen(b)}"><i style="--p:${Math.min(100,p).toFixed(2)}"></i></div>`)}
  <p class="fbkt">${T('Perkiraan terpakai: {a} dari 1 GB',{a:besar(b)})}</p>${p>=70?`<p class="fbkt fbkg">${p>=90?T('Hampir penuh. Hapus pekerjaan besar yang tidak dipakai.'):T('Mulai penuh. Periksa akun terbesar.')}</p>`:''}
  <p class="tsm">${T('Terhitung {a} dari {b} akun. Akun lain terhitung setelah membuka versi terbaru.',{a:n,b:H.length})}</p>
  ${top.length?`<details class="fbkd"><summary>${T('Akun terbesar')}</summary><ol>${top.map(x=>`<li><span>${esc(x.a.nama||x.a.email||T('(tanpa nama)'))}<small>${T('{n} pekerjaan',{n:+x.a.cloud.n||0})}</small></span><b>${besar(x.b)}</b></li>`).join('')}</ol></details>`:''}${resmi}</div>`}

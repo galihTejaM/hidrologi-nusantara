@@ -66,14 +66,14 @@ const kontras=(pg,s)=>pg.evaluate(s=>{const L=c=>{const a=c.match(/[\d.]+/g).sli
  const A2=await buka('admin@uji.id');await panel(A2);const t=()=>A2.$eval('#adpk',e=>e.innerText);
  cek('persen satu desimal: 10,5%',(await A2.$eval('.fbkp',e=>e.textContent))==='10,5%',await t());cek('ukuran terpakai 107,5 MB dari 1 GB',/107,5 MB dari 1 GB/.test(await t()),await t());
  cek('terhitung 8 dari 10 akun (angka tidak wajar dan akun dihapus tidak ikut)',/Terhitung 8 dari 10 akun/.test(await t()),await t());
- const bar=await A2.evaluate(()=>{const b=document.querySelector('.fbkb'),i=b.querySelector('i'),s=getComputedStyle(i);return {clip:s.clipPath,latar:s.backgroundImage,lebar:b.offsetWidth,now:b.getAttribute('aria-valuenow'),teks:b.getAttribute('aria-valuetext')}});
- cek('bar terisi 10,5% dan bergradasi hijau, oranye, merah',/10\.5%?|89\.5%/.test(bar.clip)&&/22, 163, 74.*249, 115, 22.*220, 38, 38/.test(bar.latar)&&bar.now==='10.5'&&bar.teks==='10,5%',bar);
+ const bar=await A2.evaluate(()=>{const b=document.querySelector('.fbkb'),i=b.querySelector('i'),s=getComputedStyle(i);return {isi:i.getBoundingClientRect().width/b.getBoundingClientRect().width*100,latar:s.backgroundImage,now:b.getAttribute('aria-valuenow'),teks:b.getAttribute('aria-valuetext')}});
+ cek('bar terisi 10,5% dan bergradasi hijau, oranye, merah',Math.abs(bar.isi-10.5)<.1&&/16, 185, 129.*251, 146, 60.*225, 29, 72/.test(bar.latar)&&bar.now==='10.5'&&bar.teks==='10,5%',bar);
  await A2.click('.fbkd summary');const urut=await A2.$$eval('.fbkd li',l=>l.map(x=>x.innerText.split('\n')[0]).join());cek('lima akun terbesar berurutan',urut==='Citra,Dewi,Eko,Fajar,Budi',urut);
  cek('tautan angka resmi ke Firebase',(await A2.$eval('.fbkl',e=>e.href))==='https://console.firebase.google.com/project/demo-hidro/usage');
  cek('HP 360 px tidak melebar',await lebar(A2)<=0,await lebar(A2));cek('tombol minimal 44 px',(await A2.$$eval('.fbkl,.fbkd summary',e=>Math.min(...e.map(x=>x.offsetHeight))))>=44);
- await A2.screenshot({path:PT+'pemakaian_hp.png'});
+ await sleep(3500);await A2.screenshot({path:PT+'pemakaian_hp.png'});
  for(const [p,kls,teks] of [[75,'fbkw','Mulai penuh'],[95.2,'fbkm','Hampir penuh'],[130,'fbkm','Hampir penuh'],[.02,'','<0,1%']]){await A2.evaluate(p=>{const b=p/100*HidroPakai.BATAS;document.getElementById('adpk').innerHTML=HidroPakai.kartu([{nama:'A',cloud:{b:b/2,n:1}},{nama:'B',cloud:{b:b/2,n:1}}])},p);
-  const s=await A2.evaluate(()=>({k:document.querySelector('.fbkk').className,t:document.getElementById('adpk').innerText}));cek(`${p}%: tanda sesuai`,(kls?s.k.includes(kls):!/fbk[wm]/.test(s.k))&&s.t.includes(teks),s);if(p===75||p===95.2)await A2.screenshot({path:PT+`pemakaian_hp_${Math.round(p)}.png`})}
+  const s=await A2.evaluate(()=>({k:document.querySelector('.fbkk').className,t:document.getElementById('adpk').innerText}));cek(`${p}%: tanda sesuai`,(kls?s.k.includes(kls):!/fbk[wm]/.test(s.k))&&s.t.includes(teks),s);if(p===75||p===95.2){await sleep(3500);await A2.screenshot({path:PT+`pemakaian_hp_${Math.round(p)}.png`})}}
  const aman=await A2.evaluate(()=>{const d=document.createElement('div');d.innerHTML=HidroPakai.kartu([{nama:'<img src=x onerror=1>',cloud:{b:5e6,n:'<b>1'}}]);return !d.querySelector('img,li small b')});cek('nama dan angka dari akun lain tidak menjadi HTML',aman);
  cek('gagal dimuat: pesan jelas, tombol tetap ada',await A2.evaluate(()=>{const s=HidroPakai.kartu(false);return /belum bisa dimuat/.test(s)&&/fbkl/.test(s)}));
 
