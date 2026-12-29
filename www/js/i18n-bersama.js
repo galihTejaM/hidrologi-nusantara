@@ -604,7 +604,7 @@
 "Semua pekerjaan aman dalam cloud.":["All projects are safe in the cloud.", "所有项目均安全保存在云端。", "すべてのプロジェクトはクラウドに安全に保存されています。"],
 "Pekerjaan yang sudah tersinkron aman dalam cloud.":["Synced projects are safe in the cloud.", "已同步的项目安全保存在云端。", "同期済みのプロジェクトはクラウドに安全に保存されています。"],
 "{n} pekerjaan belum masuk cloud, tersimpan di perangkat ini.":["Not in the cloud yet: {n} project(s), saved on this device.", "{n} 个项目尚未上传云端，保存在本设备。", "{n} 件のプロジェクトは未送信で、この端末に保存されています。"],
-"Pekerjaan aman dalam cloud, kecuali {n} berkas besar yang hanya ada di perangkat ini.":["Projects are safe in the cloud, except {n} large file(s) kept only on this device.", "项目安全保存在云端，但有 {n} 个大文件仅保存在本设备。", "プロジェクトはクラウドに保存済みです。ただし大きなファイル {n} 件はこの端末にのみあります。"],
+"Pekerjaan aman dalam cloud, kecuali {n} berkas DEM atau berkas besar yang hanya ada di perangkat ini.":["Projects are safe in the cloud, except {n} DEM or large file(s) kept only on this device.", "项目安全保存在云端，但有 {n} 个 DEM 或大文件仅保存在本设备。", "プロジェクトはクラウドに保存済みです。ただしDEM または大きなファイル {n} 件はこの端末にのみあります。"],
 "Belum bisa dipakai. Tempel aturan Firestore terbaru dulu.":["Not available yet. Paste the latest Firestore rules first.", "暂不可用。请先粘贴最新的 Firestore 规则。", "まだ使えません。先に最新の Firestore ルールを貼り付けてください。"],
 "Status belum terbaca. Periksa koneksi.":["Status not loaded. Check your connection.", "尚未读取状态。请检查网络连接。", "状態を読み込めていません。接続を確認してください。"],
 "Menyala di APK dan website sejak {t}":["On in the APK and website since {t}", "自 {t} 起在 APK 和网站上开启", "{t} から APK とウェブサイトで表示中"],

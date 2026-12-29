@@ -87,8 +87,8 @@ let kunciML='';async function lihatPasut(o){const e=$('gnmlk'),p=o.p,q=D&&D.ml&&
  try{const P=await titikPasut();if(kunciML!==k)return;const t=HidroPasut.dekat(P,...(ml||p)),{t0,z}=o.laut,x=Array.from({length:o.jam*2+1},(_,i)=>i/2);
   e.innerHTML=`<h3 class="gnh">Muka laut di muara (m)</h3><canvas class="gngr" role="img" aria-label="Muka laut di muara (m)"></canvas>${ujungPasut(HidroPasut.ujung(t.K,t0,t0+o.jam*36e5),z)}${ml?'':'<div class="sm">Grafik ini di pantai terdekat dari bendungan. Saat dihitung dipakai pantai di dekat muaranya.</div>'}${ketPasut(t.lon,t.lat)}`;e.hidden=false;
   HidroGenanganGrafik.buat(e.querySelector('canvas'),{x,y:x.map(v=>HidroPasut.ramal(t.K,t0+v*36e5)),akhir:o.jam,des:2,minus:true})}catch(_){if(kunciML===k){kunciML='';e.hidden=true}}}
-const isian=()=>{const p=letak(),pal=num('gnpal'),pn=HidroPenampangKartu.baris(),dalam=HidroPenampangKartu.punya(2),ukur=pal>0&&!dalam?pal:0,q2=ukur||dalam?0:debit2(),f0=$('gndem').files[0],Q=debit(),km=+$('gnjar').value,al=HidroAlurTerbaru.nilai(p,km),laut=mukaLaut(p,Q);return{Q,p,km,al,laut,pn,k:+$('gnsel').value,jam:+$('gnlama').value,taj:$('gntaj').checked,f:f0,ukur,q2,
- sig:JSON.stringify([Q.kurang?0:Q.q.map(v=>+v.toPrecision(5)),Q.kurang?0:Q.t.map(Math.round),p&&p.map(v=>+v.toFixed(5)),$('gnjar').value,$('gnsel').value,$('gnlama').value,$('gntaj').checked,f0?f0.name+f0.size:'','p1',ukur,q2,...al.sig,...(pn.length?[['pn',pn]]:[]),...(laut?[['ml',laut.kurang?0:laut.v===undefined?laut.t0:laut.v]]:[])])}};
+const isian=()=>{const p=letak(),pal=num('gnpal'),pn=HidroPenampangKartu.baris(),dalam=HidroPenampangKartu.punya(2),ukur=pal>0&&!dalam?pal:0,q2=ukur||dalam?0:debit2(),f0=$('gndem').files[0],f1=f0||HidroDemPerangkat.harap('gndem'),Q=debit(),km=+$('gnjar').value,al=HidroAlurTerbaru.nilai(p,km),laut=mukaLaut(p,Q);return{Q,p,km,al,laut,pn,k:+$('gnsel').value,jam:+$('gnlama').value,taj:$('gntaj').checked,f:f0,ukur,q2,
+ sig:JSON.stringify([Q.kurang?0:Q.q.map(v=>+v.toPrecision(5)),Q.kurang?0:Q.t.map(Math.round),p&&p.map(v=>+v.toFixed(5)),$('gnjar').value,$('gnsel').value,$('gnlama').value,$('gntaj').checked,f1?f1.name+f1.size:'','p1',ukur,q2,...al.sig,...(pn.length?[['pn',pn]]:[]),...(laut?[['ml',laut.kurang?0:laut.v===undefined?laut.t0:laut.v]]:[])])}};
 const sidik=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
 // ---------- kemajuan ----------
 const kabar=(t,k,st=$('gnst'))=>{st.innerHTML=t?`<div class="${k||'nt'} mt">${t}</div>`:''};
@@ -97,7 +97,7 @@ function maju(t,p,st=$('gnst')){let b=st.querySelector('.gnmj');if(!b){st.innerH
 const tombol=v=>{const a=box.querySelector('[data-gn=hitung]'),b=box.querySelector('[data-gn=henti]');a.disabled=v;b.hidden=!v};
 function henti(){batal++;if(kerja){kerja.terminate();kerja=null}tombol(false);kabar('')}
 // ---------- hitung ----------
-async function hitung(){const o=isian(),n=++batal,sah=()=>n===batal;if(terbalik())return kabar(keterangan(),'er');if(o.Q.kurang)return kabar(o.Q.kurang);if(!o.p)return kabar(`<span>${cara()==='banjir'?'Titik awal banjir belum dipilih. Pilih di peta atau isi lintang dan bujurnya.':'Letak bendungan belum diketahui. Impor batas DAS di tab 1 atau isi lintang dan bujurnya.'}</span> <b>${KOSONG}</b>`);
+async function hitung(){if(!await HidroDemPerangkat.bolehHitung('gndem'))return;const o=isian(),n=++batal,sah=()=>n===batal;if(terbalik())return kabar(keterangan(),'er');if(o.Q.kurang)return kabar(o.Q.kurang);if(!o.p)return kabar(`<span>${cara()==='banjir'?'Titik awal banjir belum dipilih. Pilih di peta atau isi lintang dan bujurnya.':'Letak bendungan belum diketahui. Impor batas DAS di tab 1 atau isi lintang dan bujurnya.'}</span> <b>${KOSONG}</b>`);
  if(!(o.p[1]>=-12&&o.p[1]<=8&&o.p[0]>=94&&o.p[0]<=142))return kabar(cara()==='banjir'?'Titik awal banjir di luar wilayah Indonesia. Periksa lintang dan bujur.':'Letak bendungan di luar wilayah Indonesia. Periksa lintang dan bujur.','er');
  if(HidroPenampangKartu.salah()){$('gnpn').open=true;return kabar('<span>Periksa isian penampang sungai yang ditandai merah.</span>','er')}
  if(o.laut&&o.laut.kurang)return kabar(o.laut.kurang,'w');
@@ -218,7 +218,7 @@ function segarkan(){if(!box.isConnected)return;dariKrb();
  const e=$('gnres'),r=D?hasil(D):'';if(e.__h!==r){e.__h=r;isiUlang(e,r);pasangGrafik()}box.dataset.nilai=D?`${g(D.luas,1)} km²`:'';if(!R)$('gnpt').hidden=true;try{ccApply(7)}catch(_){}}
 // kartu atau tabnya dibuka maupun ditutup. ccApply menulis kelas yang sama berulang kali; itu bukan perubahan dan tidak boleh memicu penyegaran lagi
 const pantauKelas=(X,f)=>X.forEach(x=>new MutationObserver(M=>{if(M.some(m=>m.oldValue!==x.className))f()}).observe(x,{attributes:true,attributeFilter:['class'],attributeOldValue:true}));
-let tm=0;const nanti=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{segarkan()}catch(e){console.error(e)}},200)};
+let tm=0;const nanti=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{segarkan()}catch(e){console.error(e)}},200)};document.addEventListener('hidro-dem',nanti);
 function baca(){let d=null;try{d=JSON.parse($('gndata').value||'null')}catch(_){}D=d&&d.v===1&&Array.isArray(d.titik)?d:null;if(!R||!D||R.sig!==D.sig)R=null;nanti()}
 async function unduh(k){if(!R)return;const nm=((PG.pl&&PG.pl.das)||'DAS').replace(/[\\/:*?"<>|]+/g,' ').trim()||'DAS';
  if(k==='tif'){const v=Float32Array.from(R.hm,x=>x>=10?x/100:-9999);return HidroSimpan.save({filename:`Genangan 2D ${nm}.tif`,data:new Blob([HidroGenanganPeta.geotiff(v,R.nx,R.ny,R.bb)],{type:'image/tiff'})})}

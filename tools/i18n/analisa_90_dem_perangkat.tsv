@@ -1,0 +1,12 @@
+// DEM hanya di perangkat (dem-perangkat.js)
+DEM ada di perangkat lain.	The DEM is on another device.	DEM 位于另一台设备上。	DEM は別の端末にあります。
+Pilih berkasnya di sini bila ingin memakainya di perangkat ini:	Choose the file here to use it on this device:	如需在本设备使用，请在此选择该文件：	この端末で使う場合は、ここでファイルを選択してください：
+Berkas ada di perangkat lain	File is on another device	文件位于另一台设备	ファイルは別の端末にあります
+Angka sub-DAS yang tersimpan tetap dipakai.	The saved sub-basin values are still used.	仍使用已保存的子流域数值。	保存済みの小流域の値を引き続き使用します。
+tersimpan	saved	已保存	保存済み
+Saran Ct dan Cp di kartu ini dihitung tanpa DEM, jadi bisa berbeda.	The Ct and Cp suggestions in this card are calculated without the DEM, so they may differ.	本卡片的 Ct 和 Cp 建议值未使用 DEM 计算，可能有所不同。	このカードの Ct と Cp の提案値は DEM なしで計算しているため、異なる場合があります。
+DEM sendiri ada di perangkat lain. Hitung dengan elevasi dari internet?	Your own DEM is on another device. Calculate with elevation from the internet?	您自己的 DEM 位于另一台设备上。是否使用网络高程计算？	独自の DEM は別の端末にあります。インターネットの標高で計算しますか？
+Berkas ini bukan DEM yang dipakai pekerjaan ini. Angka sub-DAS dan hasil hitungan bisa berubah. Tetap pakai?	This file is not the DEM used by this project. Sub-basin values and results may change. Use it anyway?	此文件不是本项目使用的 DEM。子流域数值和计算结果可能改变。仍要使用吗？	このファイルはこのプロジェクトで使用している DEM ではありません。小流域の値と計算結果が変わる場合があります。それでも使いますか？
+Tetap pakai	Use anyway	仍然使用	それでも使う
+DEM ada di perangkat lain. Tanpa DEM, nilai awal sub-DAS akan berbeda dari semula dan Qp bisa berubah. Lanjutkan?	The DEM is on another device. Without it, the initial sub-basin values will differ from the originals and Qp may change. Continue?	DEM 位于另一台设备上。没有 DEM 时，子流域初始值将与原值不同，Qp 可能改变。是否继续？	DEM は別の端末にあります。DEM がないと小流域の初期値が元と異なり、Qp が変わる場合があります。続けますか？
+Hitung	Calculate	计算	計算
