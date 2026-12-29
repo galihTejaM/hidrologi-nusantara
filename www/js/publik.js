@@ -68,7 +68,11 @@ function detailHasil(){const L=typeof LAST!=='undefined'?LAST:null,RR=typeof R!=
  let uji=[];try{if(n>=5)uji=gof(am).out.map(x=>({nm:String(x.nm).slice(0,60),dm:r3(x.dm),dc:r3(x.dc),sk:!!x.sk,chi:r3(x.chi),cc:r3(x.cc),c2:x.ok2}))}catch(_){}
  let pola='';try{pola=L.hy==='td'||L.hy==='m24'?'Mononobe + ABM':(tpPat(L.hy,L.Td)||{}).nm||String(L.hy)}catch(_){pola=String(L.hy||'')}
  const amc=(document.getElementById('amc')||{}).value||'2';
- return {v:1,dt:1,itV:String(L.itV||'1'),dist:String((typeof ML!=='undefined'&&ML[L.met])||L.met||'').slice(0,60),qT,hg,
+ // penilaian: HSS yang digunakan, jumlah sub-DAS (0 = DAS utuh), koefisien Creager PMF tiap HSS, jumlah butir Daftar cek [OK, periksa, salah]
+ const nilai={hss:window.HidroHss?HidroHss.utama():'S',nsd:L.sd?L.sd.n:0},pm=qT.find(q=>q.T==='PMF');
+ try{if(pm&&L.A>0)nilai.cr=Object.fromEntries(KH.map(k=>[k,r1(HidroBendungan.crC(pm[k],L.A))]))}catch(_){}
+ try{const B=HidroDaftarCek.butir();if(B.length)nilai.cek=['ok','periksa','salah'].map(s=>B.filter(b=>b.s===s).length)}catch(_){}
+ return {v:1,nilai,dt:1,itV:String(L.itV||'1'),dist:String((typeof ML!=='undefined'&&ML[L.met])||L.met||'').slice(0,60),qT,hg,
   stat:{n,mean:r1(m),sd:r1(sd),cv:r3(sd/m),cs:n>2?r3(HM.skew(am)):null,ck:r3(ck),...ujiData(RR)},uji,
   efektif:{CN:r1(L.CN),CNe:r1(L.CNe),amc,ia:0.2,Pe:r1(L.sd?L.PeSd:L.Pe),durasi:(L.ord||[]).length||null,pola:String(pola).slice(0,60),Qb:r1(L.Qb||0),arf:(()=>{try{return r3(arfF(100))}catch(_){return null}})(),f113:(()=>{try{return ARF.f113?1:0}catch(_){return null}})()},
   tc:{nilai:r3(L.tc),metode:String((typeof TCN!=='undefined'&&TCN[L.tcm])||L.tcm||'').slice(0,40),lagSCS:r3(L.tp),TpS:r3(L.TpS),TpN:r3(L.TpN),TpI:r3(L.TpI),TpK:r3(L.TpK)}}}
@@ -103,7 +107,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
   const r=ringkasan(cur),lama=await getDoc(ref);r.data=Object.assign({},r.data,{jenis:jn});
   if(!document.getElementById('pbem').checked)r.profil.email='';
   await setDoc(ref,Object.assign(r,{uid:me().uid,catatan:ct.slice(0,400),dibuat:lama.exists()?lama.data().dibuat:serverTimestamp(),diubah:serverTimestamp()}));
-  try{const dt=detailHasil();if(dt)await setDoc(doc(db(),'publik',pid(cur.id),'detail','isi'),dt)}catch(e2){console.warn('detail',e2)}
+  try{const dt=detailHasil(),rd=doc(db(),'publik',pid(cur.id),'detail','isi');if(dt)await setDoc(rd,dt).catch(e=>{// aturan server lama belum mengenal nilai: detail tetap terkirim tanpa kesimpulan
+   if(e.code!=='permission-denied'||!dt.nilai)throw e;delete dt.nilai;return setDoc(rd,dt)})}catch(e2){console.warn('detail',e2)}
   HidroUI.closeSheet();toast(T('Hasil pekerjaan dipublikasikan. Pengguna lain bisa membandingkannya di Ruang publikasi.'))}
  catch(err){b.disabled=false;if(m)m.textContent=T('Gagal: {e}',{e:err.code||err.message})}});
 
@@ -256,12 +261,20 @@ async function muatDetail(id){const el=document.getElementById('pbdet');if(!el)r
  detT=null;detRender(id)}
 const MET=d=>[['S','SCS'],['N','Snyder'],['I','ITB-'+esc(d.itV||'1')],['K','Nakayasu']];
 const tLab=t=>t==='PMF'?'PMF':esc(t)+' '+T('th');
+// kesimpulan hasil: HSS dan cara hitung, alasan distribusi dari uji kecocokan, kewajaran PMF (Creager C20–C150, Modul 2 BTB 2022), mutu analisis
+function detNilai(d,M,g){const N=d.nilai;if(!N)return '';const nm=k=>'HSS '+((M.find(m=>m[0]===k)||[])[1]||''),ok=(b,t)=>`<b class="${b?'pbok':'pbno'}">${t}</b>`,Q=(d.qT||[]).find(q=>String(q.T)==='100'),b=[];
+ b.push([T('HSS yang digunakan'),nm(N.hss)+(Q?` · Q100 ${g(Q[N.hss])} m³/s`:'')]);
+ b.push([T('Cara hitung'),+N.nsd>0?T('{n} sub-DAS, hidrograf ditelusuri ke titik tinjau dengan metode Muskingum',{n:fm(+N.nsd,0)}):T('DAS utuh (satu kesatuan)')]);
+ const u=(d.uji||[]).find(x=>x.nm===d.dist);if(d.dist)b.push([T('Distribusi terpilih'),esc(d.dist)+(u?`: Smirnov-Kolmogorov ${ok(u.sk,T(u.sk?'Diterima':'Ditolak'))} (Δ ${g(u.dm,3)} / ${g(u.dc,3)})${u.c2==null?'':`, ${T('Chi-kuadrat')} ${ok(u.c2,T(u.c2?'Diterima':'Ditolak'))}`}`:'')]);
+ const C=Object.entries(N.cr||{}).filter(([k,v])=>M.some(m=>m[0]===k)&&v!=null&&isFinite(v));if(C.length){const w=v=>v>=20&&v<=150,c=C.filter(x=>w(+x[1])).length;b.push([T('Kewajaran PMF (Creager)'),`${ok(c===C.length,T('{a} dari {b} HSS di dalam C20–C150',{a:c,b:C.length}))}<br><small>${C.map(([k,v])=>nm(k).slice(4)+' C = '+g(+v,0)).join(' · ')}</small>`])}
+ const K=N.cek;if(Array.isArray(K)&&K.length===3){const [a,p,s]=K.map(Number);b.push([T('Mutu analisis'),(s||!p?ok(!s,T(s?'Perlu perbaikan sebelum digunakan':'Memenuhi semua pemeriksaan')):`<b>${T('Dapat digunakan dengan catatan')}</b>`)+`<br><small>${T('{a} butir sesuai, {b} perlu diperiksa, {c} salah',{a:fm(a,0),b:fm(p,0),c:fm(s,0)})}</small>`])}
+ return `<h3 class="pbsh">${T('Kesimpulan hasil')}</h3><div class="sc"><table class="pbt2 pbkv">${b.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</table></div>`}
 function detRender(id){const el=document.getElementById('pbdet');if(!el||el.dataset.id!==id)return;const d=DET[id];
  if(!d){el.innerHTML=`<p class="tsm">${T('Detail hasil belum ada. Pembuat perlu memperbarui publikasi ini dari aplikasi versi terbaru.')}</p>`;return}
  const M=MET(d),qT=d.qT||[],ks=qT.map(q=>String(q.T));if(detT==null||!ks.includes(detT))detT=ks.includes('100')?'100':ks[ks.length-1];
  const g=(v,dec=1)=>v==null||!isFinite(v)?KOSONG():fm(v,dec),q=qT.find(x=>String(x.T)===detT)||{},h=(d.hg||{})[detT]||{};
  const st=d.stat||{},ef=d.efektif||{},tc=d.tc||{};
- el.innerHTML=`<h3 class="pbsh">${T('Debit banjir rencana semua kala ulang')}</h3>
+ el.innerHTML=detNilai(d,M,g)+`<h3 class="pbsh">${T('Debit banjir rencana semua kala ulang')}</h3>
  <div class="sc"><table class="pbt2"><tr><th>${T('Kala ulang')}</th><th>R24 (mm)</th><th>Pe (mm)</th>${M.map(m=>`<th>Qp ${m[1]}<small> m³/s</small></th>`).join('')}</tr>
  ${qT.map(x=>`<tr${x.T==='PMF'?' class="pbpmf"':''}><td>${tLab(x.T)}</td><td>${g(x.P)}</td><td>${g(x.Pe)}</td>${M.map(m=>`<td>${g(x[m[0]])}</td>`).join('')}</tr>`).join('')}</table></div>
  <h3 class="pbsh">${T('Hidrograf banjir (HSS) per kala ulang')}</h3>
