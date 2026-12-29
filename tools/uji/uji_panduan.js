@@ -55,4 +55,15 @@ const hitung=()=>{const o={},set=(k,v)=>{const e=document.getElementById(k);if(e
     return{geser:document.documentElement.scrollWidth-innerWidth,min,di,kecil}});
   cek(`${f} ${n} ${tema}: tanpa geser samping, kontras ≥ 4,5 (${u.min.toFixed(1)}), sasaran sentuh ≥ 44 px, tanpa galat`,u.geser<=0&&u.min>=4.5&&!u.kecil.length&&!err.length,{...u,err});
   await pg.screenshot({path:path.join(OUT,`${f.replace('.html','')}-${n}-${tema}.png`),fullPage:true});await c.close()}));
+ // bagian "Panduan perhitungan" di halaman muka: efek muncul saat digulir sama dengan kartu Cakupan analisis, dan tetap terbaca bila gerak dikurangi
+ for(const [n,w,hh,tema,diam] of [['HP',360,800,'gelap'],['HP',360,800,'cerah'],['laptop',1366,768,'gelap'],['laptop',1366,768,'cerah'],['HP gerak dikurangi',360,800,'cerah',1]]){
+  const c=await br.newContext({viewport:{width:w,height:hh},hasTouch:w<500,colorScheme:tema==='gelap'?'dark':'light',reducedMotion:diam?'reduce':'no-preference'}),pg=await c.newPage(),err=[];pg.on('pageerror',e=>err.push(e.message));
+  await c.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/,r=>r.abort());
+  await c.addInitScript(()=>{for(const [k,v] of [['hidro-bahasa','id'],['hidro-kenal','1'],['hidro-kenal-baru','9999'],['hidro-muka-uji','1']])localStorage.setItem(k,v)});
+  await pg.goto(U+'/index.html');await pg.waitForFunction(()=>{const m=document.getElementById('muka');return m&&!m.hidden&&m.shadowRoot},null,{timeout:20000});await pg.waitForTimeout(1500);
+  const lihat=()=>pg.evaluate(()=>{const r=document.getElementById('muka').shadowRoot,g=e=>{const s=getComputedStyle(e);return[+s.opacity,s.transform,s.transitionDuration,s.transitionDelay]};return{li:[...r.querySelectorAll('.plist li')].map(g),f:g(r.querySelector('.fgrid .f')),a:getComputedStyle(r.querySelector('.plist a')).transitionDuration}});
+  const ke=async s=>{await pg.evaluate(s=>{const m=document.getElementById('muka');s?m.shadowRoot.querySelector(s).scrollIntoView({block:'center',behavior:'instant'}):m.scrollTop=0},s);await pg.waitForTimeout(1300)};
+  const awal=await lihat();await ke('.plist');const tampil=await lihat();await pg.screenshot({path:path.join(OUT,`muka-${n.replace(/ /g,'-')}-${tema}.png`)});await ke('');const lagi=await lihat(),semua=(x,o)=>x.li.length===3&&x.li.every(v=>v[0]===o);
+  cek(`halaman muka ${n} ${tema}: `+(diam?'panduan langsung terlihat tanpa gerak':'panduan muncul berurutan saat digulir, seperti kartu Cakupan analisis, dan berulang'),
+   !err.length&&semua(tampil,1)&&(diam?semua(awal,1)&&parseFloat(awal.a)===0:semua(awal,0)&&semua(lagi,0)&&awal.li[0][2]===awal.f[2]&&awal.li[0][1]===awal.f[1]&&awal.li.map(v=>parseFloat(v[3])).join()==='0,0.07,0.14'&&awal.a==='0.2s'),{awal,tampil,lagi,err});await c.close()}
  await br.close();console.log(`${ok} lulus, ${gagal} gagal`);process.exit(gagal?1:0)})();

@@ -63,6 +63,9 @@ const LAYAR=[
    cek(`${nm} ${n}: kanvas tajam (piksel = CSS × ${batas} × mutu ${u.kanvas?u.kanvas.mutu.toFixed(2):'-'}${w*h*batas*batas>8.3e6?', dibatasi 8,3 MP':''})`,!!u.kanvas&&u.kanvas.mutu>=.5&&kw>=Math.min(batas,Math.sqrt(8.3e6/(u.kanvas.cw*u.kanvas.ch)))*u.kanvas.mutu*.98&&kw<=batas*1.02,u.kanvas);
    if(w>=2560)cek(`${nm} ${n}: tata letak ikut membesar (isi ≥ ${w>=3840?2000:1500} px, teks ≥ ${w>=3840?26:20} px)`,u.lebarIsi>=(w>=3840?2000:1500)&&u.huruf>=(w>=3840?26:20),{isi:u.lebarIsi,huruf:u.huruf});
    cek(`${nm} ${n}: website memberi tombol Unduh APK, tanpa kata gratis`,u.apk&&!u.gratis,u);
+   // HP: tulisan pembuka naik mendekati kop (± setengah jarak lama), tinggi latar tetap seperti tanpa kenaikan
+   if(w<=760){const j=await pg.evaluate(()=>{const r=document.getElementById('muka').shadowRoot,b=s=>r.querySelector(s).getBoundingClientRect(),t=r.querySelector('.htext'),u=()=>[b('.kick').top-b('header').bottom,b('.hero').height,b('.stats').top],a=u();t.style.margin='0';const l=u();t.style.margin='';return{a,l}});
+    cek(`${nm} ${n}: tulisan pembuka ${j.a[0].toFixed(0)} px di bawah kop (semula ${j.l[0].toFixed(0)}), latar dan angka tidak bergeser`,j.a[0]>=20&&j.a[0]<=36&&Math.abs(j.a[1]-j.l[1])<.5&&Math.abs(j.a[2]-j.l[2])<.5,j)}
    await pg.screenshot({path:path.join(OUT,`${nm}-${n}-1-atas.png`)});
    // gulir turun ke fitur dan akhir, lalu naik lagi: elemen muncul dua arah
    const g=await pg.evaluate(async()=>{const m=document.getElementById('muka'),r=m.shadowRoot,t=ms=>new Promise(x=>setTimeout(x,ms));const f=r.querySelector('#fitur')||r.querySelector('.fgrid');

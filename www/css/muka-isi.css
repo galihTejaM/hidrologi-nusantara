@@ -56,6 +56,8 @@ header{position:relative;z-index:2;padding-top:env(safe-area-inset-top,0px)}
 .bhsmenu button.on b{color:#fff}
 .hin{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:36px;width:100%;max-width:calc(1240px + 10vw);margin:0 auto;padding:clamp(28px,8vh,110px) max(5vw,16px) max(24px,env(safe-area-inset-bottom,0px))}
 .htext{max-width:620px;text-shadow:0 1px 1px rgba(4,10,24,.4),0 2px 6px rgba(4,10,24,.42),0 8px 22px rgba(4,10,24,.3)}
+/* HP: tulisan pembuka dinaikkan mendekati kop; margin bawah menggantinya sehingga tinggi latar dan letak angka di bawah tetap */
+@media(max-width:760px){.htext{margin:calc(-1*min(40px,4.5vh)) 0 min(40px,4.5vh)}}
 .kick{font-size:15.5px;font-weight:600;color:#ffe2bd;margin-bottom:16px}
 .hero h1{font-size:clamp(40px,6vw,76px);font-weight:800;line-height:1.03;letter-spacing:-.035em;margin:0 0 20px;max-width:13ch}
 .hero h1 em{font-style:normal;font-weight:500;letter-spacing:-.03em}
@@ -270,7 +272,10 @@ header{position:relative;z-index:2;padding-top:env(safe-area-inset-top,0px)}
 /* dua cara */
 .ways{background:var(--soft)}
 .plist{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
-.plist a{display:flex;align-items:center;gap:12px;min-height:64px;height:100%;padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;font-weight:700;line-height:1.35}
+.plist a{display:flex;align-items:center;gap:12px;min-height:64px;height:100%;padding:14px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;font-weight:700;line-height:1.35;transition:transform .2s var(--ease)}
+.plist a:hover{transform:translateY(-1px)}
+.plist a:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.plist a{transition:none}.plist a:hover,.plist a:active{transform:none}}
 .plist svg{width:24px;height:24px;flex:none;color:var(--b3)}
 .wgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:30px}
 .w{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:12px;align-content:start}

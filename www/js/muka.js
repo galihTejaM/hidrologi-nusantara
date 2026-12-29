@@ -228,7 +228,7 @@ function bangun(){host=document.createElement('div');host.id='muka';host.hidden=
  function lepasKata(w,el){const k=el.querySelectorAll('.kata>span');if(!k.length)return;const ms=(parseFloat(k[k.length-1].style.transitionDelay)||0)+1000;
   clearTimeout(el._lepas);el._lepas=setTimeout(()=>{if(w.classList.contains('tampil'))w.classList.add('lepas')},ms)}
  if(gerak){host.classList.add('gerak');pisahKata(judul,80);qa('section h2').forEach(h=>pisahKata(h,60));
-  const rv=qa('.shead .lead,.steps li,.note,.fgrid .f,.debit .lead,.graf,.legenda li,.fase li,.chips .chip,.egrid .e,.wgrid .w,.end .lead,.end .cta,footer p,.keatas');
+  const rv=qa('.shead .lead,.steps li,.note,.fgrid .f,.plist li,.debit .lead,.graf,.legenda li,.fase li,.chips .chip,.egrid .e,.wgrid .w,.end .lead,.end .cta,footer p,.keatas');
   rv.forEach(e=>{e.classList.add('rv');const sib=[...e.parentNode.children].filter(x=>x.matches('li,.chip,.e,.w,.f'));const i=sib.indexOf(e);if(i>0)e.style.transitionDelay=(e.matches('.f')?i%3*90:i*70)+'ms'});
   const io=new IntersectionObserver(es=>es.forEach(e=>{const x=e.target;if(e.isIntersecting){x.classList.add('in','tampil');lepasKata(x,x)}else{x.classList.toggle('dari-atas',e.boundingClientRect.top<0);x.classList.remove('in','tampil','lepas');clearTimeout(x._lepas)}}),{root:host,rootMargin:'0px 0px -6% 0px'});
   rv.forEach(e=>io.observe(e));qa('section h2').forEach(h=>io.observe(h))}
