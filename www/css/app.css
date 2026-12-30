@@ -737,6 +737,7 @@ details.dadv>.dg{margin-top:8px}
 .fld[hidden],.tcx[hidden],.qbx[hidden],#cnimp[hidden]{display:none!important}
 .glbtn{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:9px 14px;color:var(--c1);font-weight:600;cursor:pointer}
 
+.sbl{display:block}.sbl>summary{cursor:pointer;display:grid;gap:2px;min-height:44px}.sbl h4{margin:14px 0 2px;font-size:14px}.sbl ul{list-style:none;margin:0;padding:0}.sbl li{display:grid;gap:2px;padding:4px 0 10px;border-top:1px solid var(--bd);overflow-wrap:anywhere}.sbl li>a,.sbl li>b{display:flex;align-items:center;min-height:44px;font-size:14.5px;font-weight:600}.sbl small{font-size:12.5px;line-height:1.45;color:var(--mu)}
 .abatr{margin:12px 2px 0;font-size:11.5px;line-height:1.45;color:var(--mu,#5d6b7b)}
 /* Alat grafik dan tabel (alat-grafik.js): tombol kecil di kanan atas grafik/tabel */
 .chtb{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin:6px 0 4px}
