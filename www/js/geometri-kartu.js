@@ -213,8 +213,8 @@ function susunan(){return GRUP.map(([nama,k])=>({nama,baris:k.split(' ').map(k=>
  if(k==='ukur')return{...o,nama:'Ukuran lengkung yang diisi',nilai:S.ukur||'',pilihan:UKUR};if(PIL[k])return{...o,nama:NAMAPIL[k],nilai:S.jenis?pil(k):'',pilihan:PIL[k]};
  if(k==='pjHulu'||k==='pjHilir')return{...o,nama:k==='pjHulu'?'Panjang bawah hulu (m)':'Panjang bawah hilir (m)',nilai:NaN};return{...o,nama:ISI[k][0],nilai:num(k)}})}))}
 const terisi=()=>!!S.jenis||Object.keys(ISI).some(x=>isiTeks(nilai(x))&&!(ISI[x][2] in AWAL))||rvParse().E.length>0;
-function terapkan(o,kurva,berkas){kosongkan();const H=+o.puncak-+o.dasar;[['mh','pjHulu'],['ml','pjHilir']].forEach(([l,p])=>{if(o[l]===undefined&&o[p]!==undefined&&H>0)o[l]=rapi(+o[p]/H,6)});
- for(const k in o)if(ISI[k])ISI[k][2]?tulis(ISI[k][2],o[k]):S[k]=o[k];else if(PIL[k]||k==='ukur')S[k]=o[k];if(kurva)tulis('rvtab',kurva);S.berkas=berkas;
+function terapkan(o,kurva,berkas,contoh){kosongkan();const H=+o.puncak-+o.dasar;[['mh','pjHulu'],['ml','pjHilir']].forEach(([l,p])=>{if(o[l]===undefined&&o[p]!==undefined&&H>0)o[l]=rapi(+o[p]/H,6)});
+ for(const k in o)if(ISI[k])ISI[k][2]?tulis(ISI[k][2],o[k]):S[k]=o[k];else if(PIL[k]||k==='ukur')S[k]=o[k];if(kurva)tulis('rvtab',kurva);if(berkas)S.berkas=berkas;if(contoh)S.contoh=1;
  if(S.pintu==='radial'&&!S.rumusPintu)S.rumusPintu='radial';const {ukur,nilaiLengkung,runtuh}=S;if(o.jenis){pakai('jenis',o.jenis);if(ukur){S.ukur=ukur;if(nilaiLengkung)S.nilaiLengkung=nilaiLengkung}}if(runtuh&&runtuh!=='tidak')tulis('krbmode',runtuh==='limpas'?'limpas':'piping');if(runtuh)S.runtuh=runtuh;simpan();lihat=bisa3?'tiga':'atas';nanti()}
 const ringkas=()=>terisi()?{berkas:S.berkas||'',jenis:S.jenis?HG.JENIS[S.jenis][1]:'Jenis bangunan belum dipilih'}:null;
 // dipakai kartu lain: letak tengah as, pilihan "tidak ada", dan ukuran untuk hitungan

@@ -44,6 +44,7 @@ const PAGAR=[
  'uji_keterangan_rujukan', // rujukan tab/kartu benar, penjelasan tidak berulang, tanda Pembanding, 4 bahasa
  'uji_alur_satu_kartu',    // v dan cara K, X hanya di kartu Parameter DAS; angka, simpan-pulihkan, dan kunci lama tetap
  'uji_ikut_isian',         // kedap air, Cp, tanah, Se kartu pembanding mengikuti kartu sumber; nilai pekerjaan lama tidak berubah diam-diam
+ 'uji_panduan_geometri',   // buku panduan 8.1: contoh lengkap, kamus, popup berhalaman, contoh mengisi kartu, PDF, HP dan laptop
  'uji_geometri_bangunan',  // kartu 8.1: rumus lengkung as, ukuran, kelengkapan, DXF, isian ikut, pekerjaan lama, 4 bahasa
  'uji_debit_sama',         // 8.2, 8.3, Ruang publikasi, 5.6, 6.1, 6.4, Excel, dan kalibrasi memakai model dan debit yang sama dengan tab 5
  'uji_waktu_tunda_snyder', // waktu tunda Snyder 0,6·tc untuk pekerjaan baru; pekerjaan lama tetap memakai Ct miliknya
