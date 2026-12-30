@@ -41,8 +41,10 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-30i',items:[
+ baru:[{id:'2026-12-30j',items:[
    {i:'doc',t:'Syarat dan Ketentuan',p:'Aturan penggunaan dan pelindungan data kini dapat dibaca di menu Tentang aplikasi, dalam 4 bahasa.'}]},
+  {id:'2026-12-30i',items:[
+   {i:'check',t:'Letak pintu radial diperbaiki',p:'Pintu radial di kartu 8.1 kini berada di hilir jalan puncak, dan lantai rumah pengangkat dapat dibuat tinggi atau sejajar jalan.'}]},
   {id:'2026-12-30h',items:[
    {i:'eye',t:'Isian lengkap di layar penuh',p:'Layar penuh kartu Geometri bangunan kini memuat semua isian di samping gambar, ditambah potongan peluncur dan kolam olak.'}]},
   {id:'2026-12-30g',items:[
