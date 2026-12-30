@@ -41,7 +41,7 @@ function lukis(D,C,lanskap){const L=lanskap,n=D.jam.baris.length,W=L?1920:1080,H
    teks(s.hujan,m,a+158,L?25:24,s.ada?700:400,s.ada?C.c1:C.mu,'center',mk);if(s.peluang)teks(s.peluang,m,a+187,L?24:23,400,C.mu,'center',mk)});y+=st}
  teks(D.jam.ket,x0+lg/2,y-4,L?24:23,400,C.mu,'center',lg);
  // sumber data
- const zs=L?22:21,S=D.sumber.flatMap(s=>pecah(s,zs,lk)),ys=(L?1000:H-36)-(S.length-1)*31;S.forEach((s,i)=>teks(s,L?M:W/2,ys+i*31,zs,400,C.mu,L?'left':'center'));
+ const zs=L?22:21,S=D.sumber.flatMap(s=>pecah(s,zs,L?lk+40:lk)),ys=(L?1000:H-36)-(S.length-1)*31;S.forEach((s,i)=>teks(s,L?M:W/2,ys+i*31,zs,400,C.mu,L?'left':'center'));
  return cv}
 const png=(D,C,lanskap)=>new Promise((ok,no)=>lukis(D,C,lanskap).toBlob(b=>b?ok(b):no(new Error('PNG kosong')),'image/png'));
 window.HidroCuacaGambar={png};
