@@ -189,4 +189,6 @@
 "Peta alur sungai di kartu 10.4 punya tombol Citra terbaru (warna alami 10 m) dan Citra 2024.":["The river course map in card 10.4 has buttons for Latest image (10 m natural colour) and 2024 image.", "卡片 10.4 的河道地图新增“最新影像”（10 米自然色）和“2024 年影像”按钮。", "カード 10.4 の河道地図に「最新画像」（自然色 10 m）と「2024年の画像」のボタンを追加しました。"],
 "Pengumuman di halaman awal":["Announcements on the start page", "首页公告", "最初の画面のお知らせ"],
 "Kabar penting dari pengelola aplikasi tampil di halaman muka dan beranda, lalu hilang sendiri setelah masa berlakunya.":["Important news from the app team appears on the landing page and home screen, then disappears when it expires.", "应用管理方的重要消息会显示在欢迎页和首页，到期后自动消失。", "アプリ運営からの重要なお知らせがトップページとホームに表示され、期限が過ぎると自動で消えます。"],
+"Gambar bendungan lebih lengkap":["More complete dam drawing", "大坝图更完整", "より詳しいダム図"],
+"Kartu 8.1 kini menggambar jalan puncak yang menerus, pintu radial dan sorong dengan tali dan rumah pengangkat, serta trap beton di lereng galian.":["Card 8.1 now draws a continuous crest road, radial and sluice gates with hoist ropes and a hoist house, and concrete benches on the cut slopes.", "卡片 8.1 现在绘制连续的坝顶道路、带钢丝绳和启闭机房的弧形闸门与平板闸门，以及开挖边坡的混凝土马道。", "カード 8.1 で、連続した天端道路、巻上ロープと巻上機室付きのラジアルゲートとスライドゲート、切土法面のコンクリート小段を描くようになりました。"],
 })})();
