@@ -191,6 +191,8 @@
 "Kabar penting dari pengelola aplikasi tampil di halaman muka dan beranda, lalu hilang sendiri setelah masa berlakunya.":["Important news from the app team appears on the landing page and home screen, then disappears when it expires.", "应用管理方的重要消息会显示在欢迎页和首页，到期后自动消失。", "アプリ運営からの重要なお知らせがトップページとホームに表示され、期限が過ぎると自動で消えます。"],
 "Unduh gambar cuaca":["Download weather image","下载天气图片","天気画像のダウンロード"],
 "Lembar cuaca di beranda bisa diunduh sebagai PNG potret atau lanskap, lengkap dengan sumber datanya.":["The weather sheet on the home screen can be downloaded as a portrait or landscape PNG, with its data sources.","首页天气面板可下载为竖版或横版 PNG，并注明数据来源。","ホーム画面の天気シートを、データ出典つきの縦長または横長 PNG でダウンロードできます。"],
+"Tombol lebih rapi":["Neater buttons","按钮更整齐","ボタンがより見やすく"],
+"Tombol di semua tab kini tampak menonjol, masuk ke dalam saat ditekan, dan tersusun sejajar di layar HP.":["Buttons on all tabs now look raised, press inward when tapped, and line up neatly on phone screens.","所有标签页的按钮现在呈凸起效果，按下时向内凹陷，并在手机屏幕上整齐排列。","すべてのタブのボタンが立体的になり、押すと沈み、スマホ画面で整然と並びます。"],
 "Buku panduan geometri":["Geometry guide book","几何尺寸指南手册","形状入力のガイドブック"],
 "Kartu Geometri bangunan kini punya panduan bergambar untuk tiap susunan spillway dan pintu, dengan contoh yang bisa langsung digunakan.":["The Structure geometry card now has an illustrated guide for each spillway and gate arrangement, with examples you can use directly.","“建筑物几何尺寸”卡片新增图解指南，涵盖各种溢洪道和闸门布置，示例可直接使用。","「構造物の形状」カードに、洪水吐とゲートの配置ごとの図解ガイドが加わりました。例はそのまま使えます。"],
 "Gambar bendungan lebih lengkap":["More complete dam drawing", "大坝图更完整", "より詳しいダム図"],
