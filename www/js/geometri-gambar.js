@@ -55,12 +55,15 @@ function buat(G,U,F,T){if(!U.siap)return[];const K=x=>T(x),m=v=>F(v,2),el=v=>(v<
    const ki=[],ka=[];P.forEach((p,i)=>{const A=P[Math.max(0,i-1)],B=P[Math.min(P.length-1,i+1)],d=Math.hypot(B[0]-A[0],B[1]-A[1])||1,nx=-(B[1]-A[1])/d,ny=(B[0]-A[0])/d;ki.push([p[0]+nx*w/2,p[1]+ny*w/2]);ka.push([p[0]-nx*w/2,p[1]-ny*w/2])});g.isi([...ki,...ka.reverse()],'beton',{alas:1});
    if(P.length>4){const i=Math.floor(P.length*.45),k=Math.min(P.length-1,i+5);g.panah(...P[i],...P[k])}
    X.forEach(o=>{const luar=(kiri?-1:1),p=o.samping?QA(kiri?o.s0:o.s1,-tepi-o.w*.5):Q(o.s,nE*.55);g.teks(p[0],p[1],o===U.P?`${K('Spillway')} ${m(o.w)} m`:`${K('Pintu')} ${o.n} × ${m(o.b)} m`,o===U.P?'beton':'pintu',{dy:o.samping?luar*16:o===U.D?(X.length>1?-luar*14:0):luar*2})})});
+  // pelataran di luar sandaran, di sisi pintu
+  if(U.pelataran){const {sisi,p}=U.pelataran,kr=sisi==='kiri',X=grup.find(X=>X.includes(U.D)&&X[0].sisi===sisi)||[],v0=kr?Math.min(0,...X.map(o=>o.s0-2)):Math.max(S,...X.map(o=>o.s1+2)),v1=v0+(kr?-p:p),q=kr?0:S,A=U.titik(q,0),B=U.titik(q,1),T=(v,n)=>{const d=v-q,x=B[0]-A[0],y=B[1]-A[1];return[A[0]+x*n+y*d,A[1]+y*n-x*d]},n0=-tepi-Math.max(p*.5,...X.filter(o=>o.samping).map(o=>o.w+4)),n1=tepi+p*.6;g.isi([T(v0,n0),T(v0,n1),T(v1,n1),T(v1,n0)],'beton',{alas:1});const c=T((v0+v1)/2,n1);g.teks(...c,K('Pelataran')+' *','beton',{a:'start',dx:6})}
   const a0=U.titik(0,0),a1=U.titik(S,0);g.teks(a0[0],a0[1],K('Sandaran kiri'),'teks',{dy:-12,lepas:1});g.teks(a1[0],a1[1],K('Sandaran kanan'),'teks',{dy:20,lepas:1});
   luar.filter((o,i)=>luar.findIndex(q=>q.sisi===o.sisi)===i).forEach(o=>{const q=luar.filter(x=>x.sisi===o.sisi);if(o.sisi==='kiri')g.tegak(a0[1],-Math.max(...q.map(x=>x.s1)),xK,m(-Math.max(...q.map(x=>x.s1)))+bintang(o===U.P?'jarakPelimpah':'jarakPintu'));else{const e=Math.min(...q.map(x=>x.s0))-S;g.tegak(a1[1]-e,a1[1],xK,m(e)+bintang(o===U.P?'jarakPelimpah':'jarakPintu'))}});
   g.tegak(a1[1],a0[1],xK,U.B?`L ${m(L)}`:`${K('Panjang puncak')} ${m(L)}`+bintang('L'),{px:0});
   if(U.B){g.teks((xK+xR)/2,-L,`${K('Panjang puncak')} ${m(U.B.S)}`+bintang('lengkung'),'ukur',{dy:37,lepas:1});g.teks((xK+xR)/2,-L,`R ${m(U.B.R)}  f ${m(U.B.f)}  θ ${F(U.B.sudut,1)}°`,'ukur',{dy:52,lepas:1})}
   if(U.dariKoordinat){const r=Math.PI/180,A=[G.loK,G.laK].map(v=>v*r),B=[G.loR,G.laR].map(v=>v*r),az=Math.atan2(Math.sin(B[0]-A[0])*Math.cos(B[1]),Math.cos(A[1])*Math.sin(B[1])-Math.sin(A[1])*Math.cos(B[1])*Math.cos(B[0]-A[0])),h=Math.PI-az;g.E.push({k:'u',x:xR,y:0,h,l:'teks'})}
-  g.bawah=U.B?8:4.6;g.box=[xK,Math.min(-L-(sKanan-S),G.arah==='lain'?-L*1.12:-L),xR,-sKiri];out.push(g)}
+  const pl=U.pelataran,lp=!pl?0:pl.p+Math.max(0,...[U.P,U.D].filter(o=>o&&o.sisi===pl.sisi).map(o=>pl.sisi==='kiri'?2-o.s0:o.s1+2-S)),pk=pl&&pl.sisi==='kiri';
+  g.bawah=U.B?8:4.6;g.box=[xK,Math.min(-L-Math.max(sKanan-S,pk?0:lp),G.arah==='lain'?-L*1.12:-L),xR,Math.max(-sKiri,pk?lp:0)];out.push(g)}
  // ---------- potongan melintang ----------
  {const g=lembar('melintang','Potongan melintang'),b=U.bt/2,xU=-b-U.mh*H,xD=b+U.ml*H,w=U.lb,xK=xU-Math.max(w*.28,H*.7),xR=xD+Math.max(w*.24,H*.7,rd&&G.subTinggi>0&&G.subJarak>0?G.subJarak+G.subTinggi*.2+H*.7:0),fd=H*.16,xa=e=>-b-U.mh*(top-e);
   g.isi([[xK,z],[xR,z],[xR,z-fd],[xK,z-fd]],'tanah',{tepi:0});g.garis([[xK,z],[xR,z]],'tanah');

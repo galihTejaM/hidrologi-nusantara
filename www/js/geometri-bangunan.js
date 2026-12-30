@@ -62,6 +62,8 @@ function ukuran(G){const kira=[],pakai=(nm,v,t)=>{if(ada(v))return v;kira.push(n
   P.peluncur=pakai('peluncur',pos(G.peluncur)?G.peluncur:NaN,Math.max(P.jatuh*(rendah(j)?.3:ur?U.ml:.8),U.ml*(P.e-G.dasar)+U.bt/2));P.m=P.peluncur/P.jatuh;
   if(P.samping){P.ws=pakai('salLebar',pos(G.salLebar)?G.salLebar:NaN,Math.max(6,P.w*.25));P.es=pakai('salDasar',G.salDasar,P.e-Math.max(3,H*.12))}}
  // serong lengan samping dari arah tegak lurus as, menjauhi pintu; lantai hulu 1 m di bawah ambang (hanya gambar)
+ // pelataran = halaman beton rata di ujung jalan puncak, di sisi pintu (pindah sisi bila di sana ada spillway terpisah); ukurannya ditaksir dari tinggi bendungan (hanya gambar)
+ U.pelataran=D&&!D.pisah&&!rendah(j)&&G.pelataran==='ada'?{sisi:(D.sisi==='kiri')!==!!(P&&P.pisah&&(P.sisi==='kiri')===(D.sisi==='kiri'))?'kiri':'kanan',p:Math.min(35,Math.max(15,H*.5))}:null;
  U.miring=P&&P.samping&&ada(G.serongLengan)?Math.min(30,Math.max(0,G.serongLengan)):0;U.turun=1;
  // terpisah dari tubuh: di luar sandaran, s < 0 (kiri) atau s > S (kanan); serong = sudut peluncur dari arah tegak lurus as ke arah sungai
  [P,D].forEach(o=>{if(!o)return;if(o.pisah&&o.sisi==='tengah')o.sisi='kanan';o.serong=o.pisah&&ada(o.serong)?Math.min(60,Math.max(-60,o.serong)):0;o.grup=o.sisi+(o.pisah?'-pisah':'')});
