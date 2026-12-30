@@ -191,6 +191,8 @@
 "Kabar penting dari pengelola aplikasi tampil di halaman muka dan beranda, lalu hilang sendiri setelah masa berlakunya.":["Important news from the app team appears on the landing page and home screen, then disappears when it expires.", "应用管理方的重要消息会显示在欢迎页和首页，到期后自动消失。", "アプリ運営からの重要なお知らせがトップページとホームに表示され、期限が過ぎると自動で消えます。"],
 "Unduh gambar cuaca":["Download weather image","下载天气图片","天気画像のダウンロード"],
 "Lembar cuaca di beranda bisa diunduh sebagai PNG potret atau lanskap, lengkap dengan sumber datanya.":["The weather sheet on the home screen can be downloaded as a portrait or landscape PNG, with its data sources.","首页天气面板可下载为竖版或横版 PNG，并注明数据来源。","ホーム画面の天気シートを、データ出典つきの縦長または横長 PNG でダウンロードできます。"],
+"Letak pintu radial diperbaiki":["Radial gate position corrected","弧形闸门位置已修正","ラジアルゲートの位置を修正"],
+"Pintu radial di kartu 8.1 kini berada di hilir jalan puncak, dan lantai rumah pengangkat dapat dibuat tinggi atau sejajar jalan.":["Radial gates in card 8.1 now stand downstream of the crest road, and the hoist house floor can be raised or level with the road.","卡片8.1中的弧形闸门现位于坝顶道路下游侧，启闭机房地面可抬高或与道路齐平。","カード8.1のラジアルゲートは天端道路の下流側に描かれ、巻上機室の床は高くするか道路と同じ高さにできます。"],
 "Isian lengkap di layar penuh":["All inputs in full screen","全屏下可填写全部参数","全画面ですべて入力可能"],
 "Layar penuh kartu Geometri bangunan kini memuat semua isian di samping gambar, ditambah potongan peluncur dan kolam olak.":["Full screen in the Structure geometry card now has every input next to the drawing, plus a chute and stilling basin section.","“建筑物几何尺寸”卡片的全屏模式现在图旁可填写全部参数，并新增陡槽与消力池剖面图。","「構造物の形状」カードの全画面で、図の横にすべての入力欄が並び、シュートと減勢池の断面図も加わりました。"],
 "Tombol lebih rapi":["Neater buttons","按钮更整齐","ボタンがより見やすく"],
