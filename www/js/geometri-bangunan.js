@@ -29,21 +29,24 @@ const sahKurva=(E,S)=>E.length>=2&&E.every((v,i)=>!i||v>E[i-1])&&S.every((v,i)=>
 // Daun pintu dan alat pengangkatnya, hanya untuk gambar 2D dan 3D. u = jarak ke hilir dari bibir daun saat tertutup.
 // Daun radial = busur berpusat di engsel; bukaan yang digambar 0,35 tinggi pintu. Ukuran rumah pengangkat ditaksir dari ukuran pintu.
 // Letak: pintu sorong di hulu jalan puncak, pintu radial di hilirnya, supaya lengan tidak menembus jalan dan daun bebas berputar naik.
+// Mesin radial di hulu daun (o.depan: rumah di hulu daun, atau lantai sejajar jalan): lantai, tromol, dan rumah seluruhnya di hulu titik paling hulu lintasan daun, jadi daun tidak pernah menyentuhnya.
 // Tali radial: tegak dari tromol, menyinggung lalu menempel di muka hulu daun, terikat dekat tepi bawah (USACE EM 1110-2-2702 par. 3-2).
-function pengangkat(G,D,air,bt){const {a,e}=D,datar=G.lantaiRumah==='sejajar',tl=.45,tb=Math.max(.12,Math.min(.25,D.b*.025)),o={rumah:G.rumahPintu!=='tidak',tiapPilar:G.rumahPintu==='pilar',tebal:Math.max(3.2,Math.min(7,2.4+a*.5)),tebalTali:tb,datar,dinding:Math.min(air,G.puncak)>e+a*1.3},h=o.tebal/2;o.tinggiRumah=Math.max(2.6,Math.min(4.2,o.tebal*.75));
- let atas,daun,uB=0;o.rumah0=-h;
- if(D.radial){const T=D.engsel-e,r=pos(G.jariPintu)&&G.jariPintu>Math.abs(T)?G.jariPintu:Math.max(a*1.25,Math.abs(T)*1.15),jp=v=>Math.max(-1,Math.min(1,v)),sn=v=>Math.asin(jp(v)),ut=Math.sqrt(r*r-T*T),lebar=sn(T/r)-sn((T-a*1.04)/r),uT=ut-r-tb/2;
-  const letak=(f,R)=>[ut-R*Math.cos(f),D.engsel-R*Math.sin(f)];o.jari=r;o.poros=[ut,D.engsel];o.rumah0=uT-.4;o.uDinding=uT-.1;
-  // titik tertinggi daun yang berada di bawah lantai rumah bila bibirnya setinggi w di atas ambang
-  atas=w=>D.engsel+r*Math.sin(Math.min(Math.PI/2,lebar-sn((T-w)/r),Math.acos(jp((ut-o.rumah0-2*h)/r))));
+function pengangkat(G,D,air,bt){const {a,e}=D,datar=G.lantaiRumah==='sejajar',tl=.45,tb=Math.max(.12,Math.min(.25,D.b*.025)),o={rumah:G.rumahPintu!=='tidak',tiapPilar:G.rumahPintu==='pilar',tebal:Math.max(3.2,Math.min(7,2.4+a*.5)),tebalTali:tb,datar,dinding:Math.min(air,G.puncak)>e+a*1.3},h=o.tebal/2,rt=o.jariTromol=Math.max(.35,o.tebal*.1);o.depan=!!D.radial&&(datar||G.rumahPintu==='hulu');o.tinggiRumah=Math.max(2.6,Math.min(4.2,o.tebal*.75));
+ let atas,daun,ujung=0,uB=0;o.rumah0=-h;o.rumah1=h;
+ if(D.radial){const T=D.engsel-e,r=pos(G.jariPintu)&&G.jariPintu>Math.abs(T)?G.jariPintu:Math.max(a*1.25,Math.abs(T)*1.15),jp=v=>Math.max(-1,Math.min(1,v)),sn=v=>Math.asin(jp(v)),ut=Math.sqrt(r*r-T*T),lebar=sn(T/r)-sn((T-a*1.04)/r),uT=ujung=ut-r-tb/2;
+  const letak=(f,R)=>[ut-R*Math.cos(f),D.engsel-R*Math.sin(f)];o.jari=r;o.poros=[ut,D.engsel];o.rumah0=uT-.4;o.rumah1=o.rumah0+2*h;if(o.depan){o.rumah1=uT-tb;o.rumah0=o.rumah1-2*h*(o.rumah&&!o.tiapPilar?1:.75)}o.uDinding=uT-.1;
+  // titik tertinggi daun yang berada di bawah lantai rumah bila bibirnya setinggi w di atas ambang; mesin di hulu daun: letak ikatan talinya
+  atas=w=>o.depan?letak(sn((T-w)/r)-lebar*.08,r)[1]:D.engsel+r*Math.sin(Math.min(Math.PI/2,lebar-sn((T-w)/r),Math.acos(jp((ut-o.rumah1)/r))));
   daun=w=>{const f0=sn((T-w)/r),fk=f0-lebar*.08,R=r+tb/2;o.daun=[...Array(11)].map((_,i)=>letak(f0-lebar*i/10,r));o.tali=fk>0?[...Array(9)].map((_,i)=>letak(fk*(1-i/8),R)):[letak(fk,R)];o.kait=o.tali[o.tali.length-1];o.ikat=o.tali[0];o.uTali=uT};
-  o.garis=D.samping?0:bt/2+.9-uT;uB=D.samping?0:-o.garis-bt/2}
+  o.garis=D.samping?0:bt/2+.5-o.rumah0;uB=D.samping?0:-o.garis-bt/2}
  else{atas=w=>e+w+a*1.04;daun=w=>{o.daun=[[0,e+w],[0,e+w+a*1.04]];o.uDinding=null;o.uTali=Math.max(.3,a*.07)/2;o.kait=o.ikat=[o.uTali,o.daun[1][1]];o.tali=[o.kait]};o.garis=D.samping?0:-bt/2-h}
- o.jalan=D.samping?null:[-o.garis-bt/2,-o.garis+bt/2];o.tengahRumah=o.rumah0+h;o.uMulai=uB-(D.radial&&!D.samping?h:Math.max(h,-o.rumah0));o.uAmbang=uB;
- o.lantaiRumah=datar?G.puncak+.05:Math.max(G.puncak+2.5,e+a*(D.radial?1.45:2.1),atas(a)+tl+.2)+.3;o.sempit=datar&&atas(a)>o.lantaiRumah-tl;
- let w=a*.35;while(w>a*.02&&atas(w)>o.lantaiRumah-tl-.1)w-=a*.03;o.buka=Math.max(a*.02,w);daun(o.buka);
+ o.jalan=D.samping?null:[-o.garis-bt/2,-o.garis+bt/2];o.tengahRumah=(o.rumah0+o.rumah1)/2;o.uMulai=uB-(D.radial&&!D.samping?h:Math.max(h,-o.rumah0));o.uAmbang=uB;
+ o.lantaiRumah=datar?G.puncak+.05:Math.max(G.puncak+2.5,e+a*(D.radial?1.45:2.1),atas(a)+tl+.2)+.3;o.sumbuTromol=o.lantaiRumah+rt*1.7;o.uTromol=(D.radial?ujung:Math.max(.3,a*.07)/2)+(o.depan?-rt:rt);const batas=o.depan?o.sumbuTromol:o.lantaiRumah-tl;o.sempit=datar&&atas(a)>batas;
+ // pelat lantai [dari u, sampai u]: bercelah di jalur tali, atau berhenti tepat di hulu tali
+ o.lantai=o.depan?[[o.rumah0,o.rumah1]]:[[o.rumah0,o.uTromol-rt*1.5],[o.uTromol+rt*.2,o.rumah1]];
+ let w=a*.35;while(w>a*.02&&atas(w)>batas-.1)w-=a*.03;o.buka=Math.max(a*.02,w);daun(o.buka);
  // ujung hilir pilar; lantai di bawah pintu datar sampai di sini
- o.uPilar=D.radial?Math.max(o.poros[0]+a*.18,o.rumah0+2*h):h;o.puncakPilar=D.radial?Math.min(G.puncak-.6,D.engsel+a*.25):0;o.datarSampai=D.samping?0:Math.max(bt/2,o.garis+o.uPilar);return o}
+ o.uPilar=D.radial?Math.max(o.poros[0]+a*.18,o.rumah1):h;o.puncakPilar=D.radial?Math.min(G.puncak-.6,D.engsel+a*.25):0;o.datarSampai=D.samping?0:Math.max(bt/2,o.garis+o.uPilar);return o}
 
 // G = isian lengkap (angka NaN bila kosong). Hasil: ukuran yang dipakai gambar, dengan daftar kira = nama ukuran yang ditaksir
 function ukuran(G){const kira=[],pakai=(nm,v,t)=>{if(ada(v))return v;kira.push(nm);return t},j=G.jenis,U={kira};

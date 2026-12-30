@@ -34,7 +34,7 @@ function baca(wb){const isi=n=>XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,r
  const pt=cari('petunjuk');if(!pt||!isi(pt).some(r=>r.some(v=>typeof v==='string'&&v.trim()===PENANDA)))return null;const d=cari('geometri');if(!d)throw new Error('Sheet Geometri tidak ditemukan di template.');
  const T=new Map(HG.susunan().flatMap(g=>g.baris.map(b=>[b.k,b]))),nilai={},catatan=[];
  isi(d).forEach(r=>{const o=T.get(String(r[3]??'').trim());if(!o||kosong(r[1]))return;const v=String(r[1]).trim();
-  if(o.pilihan){const p=o.pilihan.find(x=>x[1].toLowerCase()===v.toLowerCase()||x[0]===v);if(p)nilai[o.k]=p[0];else catatan.push([o.nama,v])}
+  if(o.pilihan){const p=o.pilihan.find(x=>x[1].toLowerCase()===v.toLowerCase()||x[3]&&x[3].toLowerCase()===v.toLowerCase()||x[0]===v);if(p)nilai[o.k]=p[0];else catatan.push([o.nama,v])}
   else{const a=angka(r[1]);if(isFinite(a))nilai[o.k]=String(a);else catatan.push([o.nama,v])}});
  const s=cari('tampungan'),K=[];if(s)isi(s).slice(1).forEach((r,i)=>{if(kosong(r[0])&&kosong(r[1]))return;const e=angka(r[0]),v=angka(r[1]);if(isFinite(e)&&isFinite(v))K.push([e,v]);else catatan.push(['Tampungan','baris '+(i+2)])});
  if(!Object.keys(nilai).length&&!K.length)throw new Error('Template geometri belum berisi data.');return{nilai,catatan,kurva:K.map(x=>x.join('\t')).join('\n')}}
