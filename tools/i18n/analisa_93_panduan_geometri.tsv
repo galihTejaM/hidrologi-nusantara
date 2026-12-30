@@ -127,7 +127,6 @@ Isian dan angka contoh	Inputs and example numbers	填写项与示例数值	入�
 Isian koordinat	Coordinate inputs	坐标填写项	座標の入力項目
 Lengkung kapasitas	Capacity curve	库容曲线	容量曲線
 Empat pintu dan spillway samping	Four gates and a side spillway	四孔闸门与侧槽溢洪道	4門のゲートと横越流式洪水吐
-Angkanya rekaan. Ganti dengan ukuran dari gambar desain bendungan Anda.	The numbers are made up. Replace them with dimensions from your dam's design drawings.	数值为虚构示例，请替换为您大坝设计图中的尺寸。	数値は架空のものです。ご自身のダムの設計図の寸法に置き換えてください。
 Tebal tubuh di dasar. Bersama lebar atas, ukuran ini membentuk potongan bendungan busur.	Body thickness at the base. Together with the crest width it shapes the arch dam section.	坝底厚度。与坝顶宽度共同决定拱坝断面。	底部の堤体厚。天端幅とともにアーチダムの断面を決めます。
 Tinggi bangunan kecil di hilir yang meredam jatuhan air. Kosongkan bila tidak ada.	Height of the small structure downstream that calms the falling water. Leave empty if there is none.	下游用于消减跌水的小型副坝高度。没有则留空。	落下する水を弱める下流の小さな構造物の高さ。なければ空欄にします。
 Jarak mendatar dari kaki hilir bangunan utama ke sub-dam.	Horizontal distance from the downstream toe of the main structure to the sub-dam.	主坝下游坝脚到副坝的水平距离。	本体の下流のり先から副ダムまでの水平距離。
@@ -184,3 +183,5 @@ Tubuhnya tipis dan melengkung ke hulu, bertumpu pada tebing batu di kedua sisi.	
 Tebal dasar lebih kecil dari lebar atas. Bendungan busur menebal ke bawah.	Base thickness smaller than the crest width. An arch dam gets thicker towards the base.	坝底厚度小于坝顶宽度。拱坝向下逐渐加厚。	底部の厚さが天端幅より小さい。アーチダムは下ほど厚くなります。
 Sabodam sering dilengkapi sub-dam di hilir untuk meredam jatuhan air.	A sabo dam often has a sub-dam downstream to calm the falling water.	防砂坝下游常设副坝以消减跌水。	砂防ダムは落下する水を弱めるため、下流に副ダムを設けることが多いです。
 Untuk keruntuhan akibat rembesan, isi juga elevasi awal rembesannya.	For failure caused by seepage, also enter the elevation where the seepage starts.	若为渗漏引起的溃决，还需填写渗漏起始高程。	浸透による決壊では、浸透が始まる標高も入力します。
+Halaman beton rata di ujung jalan puncak, di sisi pintu. Pilih Tidak ada bila bendungan Anda tidak memakainya. Hanya untuk gambar.	Flat concrete yard at the end of the crest road, on the gate side. Choose None if your dam has none. For the drawing only.	坝顶道路尽头、闸门一侧的混凝土平台。没有则选择“无”。仅用于绘图。	天端道路の端、ゲート側の平らなコンクリート広場。なければ「なし」を選びます。図のみに使用。
+Ukuran tubuh dan muka air diambil dari papan data sebuah bendungan urugan zonal. Ukuran pintu, spillway, dan pelataran rekaan; ganti dengan ukuran dari gambar desain Anda.	The body dimensions and water level come from the data board of a zoned embankment dam. The gate, spillway and yard dimensions are made up; replace them with those in your design drawings.	坝体尺寸和水位取自一座分区填筑坝的数据牌。闸门、溢洪道和平台尺寸为虚构，请换成您设计图中的尺寸。	堤体の寸法と水位は、あるゾーン型フィルダムの諸元板によります。ゲート、洪水吐、広場の寸法は仮の値です。設計図の寸法に置き換えてください。
