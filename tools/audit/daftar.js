@@ -52,7 +52,7 @@ const TINGKAT={
 ]}};
 
 // Tidak bisa diperiksa dari repositori: ditulis di laporan tingkat 4 sebagai daftar periksa untuk pemilik.
-const MANUAL=['Firebase Console > App Check: persentase Verified, dan status masih Monitoring',
+const MANUAL=['Firebase Console > App Check: persentase Verified, dan status sesuai catatan proyek',
  'Firebase Console > Firestore > Rules: isinya sama dengan firestore.rules di repositori (deploy otomatis sering gagal izin)',
  'Pasang APK terbaru di HP Android sungguhan: buka, masuk, sidik jari, simpan, ekspor',
  'Buka website di Chrome HP dan laptop dengan akun yang sama: isian dan Qp sama'];
