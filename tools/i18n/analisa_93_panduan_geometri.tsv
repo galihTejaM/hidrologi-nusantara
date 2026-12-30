@@ -3,8 +3,6 @@ Menentukan bentuk potongan melintang dan taksiran ukurannya.	Determines the cros
 Elevasi tanah terendah di bawah tubuh bangunan.	Lowest ground elevation under the structure.	建筑物底部最低的地面高程。	構造物の下で最も低い地盤の標高。
 Elevasi jalan atau sisi atas tubuh bangunan.	Elevation of the crest road or top of the structure.	坝顶道路或建筑物顶面的高程。	天端道路または構造物上面の標高。
 Lebar puncak dari sisi hulu ke sisi hilir.	Crest width from the upstream edge to the downstream edge.	坝顶从上游边到下游边的宽度。	天端の上流端から下流端までの幅。
-Jarak mendatar tiap 1 m tegak di sisi waduk. Lereng 1:3 diisi 3.	Horizontal distance per 1 m of height on the reservoir side. For a 1:3 slope enter 3.	水库侧每升高 1 m 对应的水平距离。1:3 的边坡填 3。	貯水池側で高さ 1 m あたりの水平距離。1:3 の勾配なら 3 と入力します。
-Jarak mendatar tiap 1 m tegak di sisi sungai.	Horizontal distance per 1 m of height on the river side.	河道侧每升高 1 m 对应的水平距离。	河川側で高さ 1 m あたりの水平距離。
 Garis puncak bendungan dilihat dari atas.	Line of the dam crest seen from above.	从上方看的坝顶轴线。	上から見たダム天端の線。
 Arah tonjolan as yang melengkung; umumnya ke hulu.	Side the curved axis bulges to; usually upstream.	弯曲轴线凸出的方向，通常朝上游。	曲線の軸がふくらむ向き。通常は上流側です。
 Isi salah satu: tinggi lengkung f, jari-jari R, atau sudut pusat. Ukuran lainnya dihitung sendiri.	Enter one of these: rise f, radius R, or central angle. The others are calculated automatically.	填写其中一项：矢高 f、半径 R 或圆心角，其余自动计算。	矢高 f、半径 R、中心角のいずれか一つを入力します。残りは自動で計算されます。
@@ -124,7 +122,6 @@ Halaman sebelumnya	Previous page	上一页	前のページ
 Halaman berikutnya	Next page	下一页	次のページ
 Kemajuan pembuatan PDF	PDF creation progress	PDF 生成进度	PDF 作成の進み具合
 Isian dan angka contoh	Inputs and example numbers	填写项与示例数值	入力項目と例の数値
-Isian koordinat	Coordinate inputs	坐标填写项	座標の入力項目
 Lengkung kapasitas	Capacity curve	库容曲线	容量曲線
 Empat pintu dan spillway samping	Four gates and a side spillway	四孔闸门与侧槽溢洪道	4門のゲートと横越流式洪水吐
 Tebal tubuh di dasar. Bersama lebar atas, ukuran ini membentuk potongan bendungan busur.	Body thickness at the base. Together with the crest width it shapes the arch dam section.	坝底厚度。与坝顶宽度共同决定拱坝断面。	底部の堤体厚。天端幅とともにアーチダムの断面を決めます。
@@ -185,3 +182,12 @@ Sabodam sering dilengkapi sub-dam di hilir untuk meredam jatuhan air.	A sabo dam
 Untuk keruntuhan akibat rembesan, isi juga elevasi awal rembesannya.	For failure caused by seepage, also enter the elevation where the seepage starts.	若为渗漏引起的溃决，还需填写渗漏起始高程。	浸透による決壊では、浸透が始まる標高も入力します。
 Halaman beton rata di ujung jalan puncak, di sisi pintu. Pilih Tidak ada bila bendungan Anda tidak memakainya. Hanya untuk gambar.	Flat concrete yard at the end of the crest road, on the gate side. Choose None if your dam has none. For the drawing only.	坝顶道路尽头、闸门一侧的混凝土平台。没有则选择“无”。仅用于绘图。	天端道路の端、ゲート側の平らなコンクリート広場。なければ「なし」を選びます。図のみに使用。
 Ukuran tubuh dan muka air diambil dari papan data sebuah bendungan urugan zonal. Ukuran pintu, spillway, dan pelataran rekaan; ganti dengan ukuran dari gambar desain Anda.	The body dimensions and water level come from the data board of a zoned embankment dam. The gate, spillway and yard dimensions are made up; replace them with those in your design drawings.	坝体尺寸和水位取自一座分区填筑坝的数据牌。闸门、溢洪道和平台尺寸为虚构，请换成您设计图中的尺寸。	堤体の寸法と水位は、あるゾーン型フィルダムの諸元板によります。ゲート、洪水吐、広場の寸法は仮の値です。設計図の寸法に置き換えてください。
+Jarak mendatar tiap naik 1 m tegak di sisi waduk. Tegak berarti tinggi. Lereng 1:3 diisi 3.	Horizontal distance for every 1 m of vertical rise on the reservoir side. Vertical means height. For a 1:3 slope enter 3.	水库侧每升高 1 米（垂直方向，即高度）对应的水平距离。坡比 1:3 填 3。	貯水池側で鉛直に 1 m 上がるごとの水平距離。鉛直とは高さのことです。勾配 1:3 なら 3 と入力します。
+Jarak mendatar tiap naik 1 m tegak di sisi sungai. Lereng 1:2,5 diisi 2,5.	Horizontal distance for every 1 m of vertical rise on the river side. For a 1:2.5 slope enter 2.5.	河道侧每升高 1 米对应的水平距离。坡比 1:2.5 填 2.5。	川側で鉛直に 1 m 上がるごとの水平距離。勾配 1:2.5 なら 2.5 と入力します。
+Nomor pada gambar sama dengan nomor pada daftar isian di bawahnya.	The numbers in the drawings match the numbers in the input list below them.	图中的编号与下方输入项列表的编号一致。	図の番号は、その下の入力項目一覧の番号と同じです。
+Arti angka lereng	What the slope number means	坡比数字的含义	勾配の数字の意味
+mendatar	horizontal	水平	水平
+diisi	enter	填写	入力値
+Tampak depan pintu	Front view of the gates	闸门正视图	ゲート正面図
+No.	No.	编号	番号
+Tampak atas diperbesar	Enlarged plan view	放大俯视图	平面図の拡大
