@@ -193,6 +193,8 @@
 "Lembar cuaca di beranda bisa diunduh sebagai PNG potret atau lanskap, lengkap dengan sumber datanya.":["The weather sheet on the home screen can be downloaded as a portrait or landscape PNG, with its data sources.","首页天气面板可下载为竖版或横版 PNG，并注明数据来源。","ホーム画面の天気シートを、データ出典つきの縦長または横長 PNG でダウンロードできます。"],
 "Isian lengkap di layar penuh":["All inputs in full screen","全屏下可填写全部参数","全画面ですべて入力可能"],
 "Layar penuh kartu Geometri bangunan kini memuat semua isian di samping gambar, ditambah potongan peluncur dan kolam olak.":["Full screen in the Structure geometry card now has every input next to the drawing, plus a chute and stilling basin section.","“建筑物几何尺寸”卡片的全屏模式现在图旁可填写全部参数，并新增陡槽与消力池剖面图。","「構造物の形状」カードの全画面で、図の横にすべての入力欄が並び、シュートと減勢池の断面図も加わりました。"],
+"Tombol lebih rapi":["Neater buttons","按钮更整齐","ボタンがより見やすく"],
+"Tombol di semua tab kini tampak menonjol, masuk ke dalam saat ditekan, dan tersusun sejajar di layar HP.":["Buttons on all tabs now look raised, press inward when tapped, and line up neatly on phone screens.","所有标签页的按钮现在呈凸起效果，按下时向内凹陷，并在手机屏幕上整齐排列。","すべてのタブのボタンが立体的になり、押すと沈み、スマホ画面で整然と並びます。"],
 "Buku panduan geometri":["Geometry guide book","几何尺寸指南手册","形状入力のガイドブック"],
 "Kartu Geometri bangunan kini punya panduan bergambar untuk tiap susunan spillway dan pintu, dengan contoh yang bisa langsung digunakan.":["The Structure geometry card now has an illustrated guide for each spillway and gate arrangement, with examples you can use directly.","“建筑物几何尺寸”卡片新增图解指南，涵盖各种溢洪道和闸门布置，示例可直接使用。","「構造物の形状」カードに、洪水吐とゲートの配置ごとの図解ガイドが加わりました。例はそのまま使えます。"],
 "Gambar bendungan lebih lengkap":["More complete dam drawing", "大坝图更完整", "より詳しいダム図"],

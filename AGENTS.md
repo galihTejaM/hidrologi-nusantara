@@ -24,7 +24,8 @@ Ditulis dari isi branch `apk-android` per 21 Des 2026 (commit ec19f39). Hal yang
 www/                 aplikasi web (satu sumber APK + website)
   index.html         memuat ±84 <script> berurutan (urutan penting, banyak fungsi global)
   css/               app.css (dasar), desktop.css (≥1100 px), rapi.css (tampilan bersih, html.rapi),
-                     timbul.css (tampilan Timbul, html.timbul, dimuat terakhir),
+                     timbul.css (tampilan Timbul, html.timbul), tombol.css (tombol emboss
+                     dan sejajar, dimuat terakhir),
                      bersama.css, asisten.css
   js/ (dulu app-01..18, nama baru tahap C)  urutan muat: inti-dasar.js (noJ, tpPat, hyCalc, chart(), CHO, PG) → uji-data-arf.js
                      (uji data, ARF, PMP) → frekuensi.js (HM, distribusi, computeR) → koreksi-bias.js (RAW→GPMALL, koreksi bias,
@@ -221,6 +222,7 @@ tabel + interpretasi, akhiri dengan kesimpulan kualitas analisa yang mengikuti h
 - Warna tema hanya variabel yang ada: `--sf`, `--tx`, `--c1`, `--ac` (bukan `--card`/`--pri`). Gaya yang disuntik JS perlu selektor `:root[data-theme="dark"]` juga (tema manual menulis ulang media query).
 - Gaya tampilan bersih di `rapi.css`, semua aturan berawalan `html.rapi`.
 - Pilihan tampilan Original (bawaan) atau Timbul (`tampilan-gaya.js`, `timbul.css`, `localStorage hidro-gaya`, tidak ikut Pekerjaan, dijaga `uji_tampilan_timbul`): dipilih lewat ikon palet di kiri ikon info beranda. Di Timbul tidak ada garis tepi pada kartu, tombol, isian, dan kotak apa pun (kecuali kontras tinggi); kedalaman hanya dari bayangan. Aksen biru; hanya tulisan "(dipakai)" (kelas `dpk`) dan tombol Pakai/Terapkan yang hijau. Kartu debit puncak tab 5 hanya menyalin angka dan menggerakkan `#hssp`. Komponen baru yang bergaris tepi perlu aturan di `timbul.css`.
+- Tombol emboss dan sejajar (`tombol.css`, dijaga `uji_tombol`) berlaku di Original dan Timbul, tidak di kontras tinggi. Di HP, tombol di dalam `.mt`, `.gnaksi`, `.lyrtb`, `.nrh`, `.xrh`, `.hubc` otomatis menjadi kolom sama lebar; tombol baru cukup ditaruh di salah satu wadah itu, tanpa gaya sendiri.
 - Catatan panjang: 1–3 kalimat inti, rincian di `<details class="nrc"><summary>Rincian…</summary><div>…</div></details>` (jangan di dalam `<p>`).
 - Ikon garis SVG `IKW` (inti-dasar.js). Di string kutip tunggal tulis `'+IKW+'`, bukan `${IKW}`; `tools/uji/uji_teks_templat.js` memeriksa sisa `${`.
 - Grafik lewat `chart()` (inti-dasar.js; opsi `nolog`, `nopick`, `rank`, `ylog`, `xlo/xhi`); tombol Salin/PNG/skala dipasang otomatis oleh `alat-grafik.js`.

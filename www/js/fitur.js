@@ -43,6 +43,8 @@ window.HidroFitur={
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
  baru:[{id:'2026-12-30h',items:[
    {i:'eye',t:'Isian lengkap di layar penuh',p:'Layar penuh kartu Geometri bangunan kini memuat semua isian di samping gambar, ditambah potongan peluncur dan kolam olak.'}]},
+  {id:'2026-12-30g',items:[
+   {i:'eye',t:'Tombol lebih rapi',p:'Tombol di semua tab kini tampak menonjol, masuk ke dalam saat ditekan, dan tersusun sejajar di layar HP.'}]},
   {id:'2026-12-30f',items:[
    {i:'doc',t:'Unduh gambar cuaca',p:'Lembar cuaca di beranda bisa diunduh sebagai PNG potret atau lanskap, lengkap dengan sumber datanya.'}]},
   {id:'2026-12-30e',items:[
