@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-30l',items:[
+ baru:[{id:'2026-12-30m',items:[
+   {i:'doc',t:'Sumber dan lisensi',p:'Daftar pustaka, peta, dan data yang dipakai aplikasi kini ada di menu Tentang aplikasi.'}]},
+  {id:'2026-12-30l',items:[
    {i:'eye',t:'Gambar potongan lebih jelas',p:'Tampak atas dan semua potongan di kartu 8.1 kini lebih besar, berwarna lembut, dan berjudul.'}]},
   {id:'2026-12-30k',items:[
    {i:'check',t:'Posisi rumah pengangkat',p:'Rumah pengangkat di kartu 8.1 dapat dipilih di atas daun pintu, di hulu daun, di atas pilar, atau tanpa rumah.'}]},
