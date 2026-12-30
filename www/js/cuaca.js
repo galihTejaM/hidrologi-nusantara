@@ -23,6 +23,7 @@ const P={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12
  fog:'<path d="M7 13h10a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.2A3.4 3.4 0 0 0 7 13z"/><path d="M4 17h16M6 20.5h12"/>',
  rain:'<path d="M7 15h10a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.2A3.4 3.4 0 0 0 7 15z"/><path d="M8 18l-1 2.5M12 18l-1 2.5M16 18l-1 2.5"/>',
  storm:'<path d="M7 14h10a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.2A3.4 3.4 0 0 0 7 14z"/><path d="M12.5 14l-2 4h3l-2 4"/>',
+ unduh:'<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>',
  pin:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'};
 const svg=(k,s)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[k]}</svg>`;
 // kode cuaca BMKG → jenis ikon dan keterangan
@@ -102,29 +103,47 @@ function tanya(){UI().sheet(`<div class="wxs"><div class="wxbig">${svg('pin',30)
  <p class="wxp">${T('Untuk menampilkan prakiraan cuaca sesaat dan suhu, aplikasi memerlukan izin lokasi (GPS).')}</p>
  <ul class="wxl"><li>${T('Lokasi hanya dipakai untuk prakiraan cuaca dan suhu.')}</li><li>${T('Lokasi tidak disimpan di akun dan tidak dikirim ke server aplikasi.')}</li><li>${T('Data cuaca dari BMKG, per desa/kelurahan.')}</li></ul>
  <div class="wxb"><button type="button" class="wxno" data-wx="nanti">${T('Nanti saja')}</button><button type="button" class="wxok" data-wx="izin">${T('Izinkan lokasi')}</button></div></div>`)}
-function rinci(){const k=kini();const lok=data&&data.lok&&data.lok.length?[...new Set(data.lok.slice(0,3))].join(', '):'';
+// teks yang sama dipakai lembar cuaca dan gambar PNG
+const lokTxt=()=>data&&data.lok?[...new Set(data.lok.slice(0,3))].join(', '):'';
+const tigaKini=k=>[[T('Kelembapan'),isFinite(k.rh)?Math.round(k.rh)+'%':'–'],[T('Angin'),isFinite(k.angin)?Math.round(k.angin)+' km/j':'–'],[W('Hujan'),k.hujan!=null&&isFinite(k.hujan)?mm(+k.hujan)+' mm':'–']];
+const namaSumber=()=>data.src==='BMKG'?'BMKG (Badan Meteorologi, Klimatologi, dan Geofisika)':'Open-Meteo.com (CC BY 4.0)';
+function rinci(){const k=kini(),lok=lokTxt();
  const pj=kisiJam();
  UI().sheet(`<div class="wxs" id="wxs">${k?`<div class="wxnow"><span class="wxi">${svg(jenis(k.kode,malam(k.t)),44)}</span><div><b class="wxt">${Math.round(k.suhu)}°C</b><span>${esc(ket(k.kode))}</span></div></div>
   ${lok?`<p class="wxloc">${svg('pin',14)} ${esc(lok)}</p>`:''}
-  <div class="wxg"><div><small>${T('Kelembapan')}</small><b>${isFinite(k.rh)?Math.round(k.rh)+'%':'–'}</b></div><div><small>${T('Angin')}</small><b>${isFinite(k.angin)?Math.round(k.angin)+' km/j':'–'}</b></div><div><small>${W('Hujan')}</small><b>${k.hujan!=null&&isFinite(k.hujan)?mm(+k.hujan)+' mm':'–'}</b></div></div>
+  <div class="wxg">${tigaKini(k).map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('')}</div>
   ${pj}
-  <p class="wxsrc">${T('Sumber: {s} · diperbarui {j}',{s:data.src==='BMKG'?'BMKG (Badan Meteorologi, Klimatologi, dan Geofisika)':'Open-Meteo.com (CC BY 4.0)',j:jamTxt(data.at)})}${data.jam&&data.jam.length&&data.src==='BMKG'?'<br>'+T('Prakiraan per jam: Open-Meteo.com (CC BY 4.0)'):''}</p>`
+  <p class="wxsrc">${T('Sumber: {s} · diperbarui {j}',{s:namaSumber(),j:jamTxt(data.at)})}${data.jam&&data.jam.length&&data.src==='BMKG'?'<br>'+T('Prakiraan per jam: Open-Meteo.com (CC BY 4.0)'):''}</p>
+  ${pj?`<div class="wxb">${[['potret',T('PNG potret'),T('Unduh PNG potret')],['lanskap',T('PNG lanskap'),T('Unduh PNG lanskap')]].map(([a,t,l])=>`<button type="button" class="wxno wxpng" data-wx="${a}" aria-label="${l}">${svg('unduh',18)}<span>${t}</span></button>`).join('')}</div>`:''}`
   :`<p class="wxp">${busy?T('Mengambil data cuaca…'):esc(err||T('Data cuaca belum tersedia.'))}</p>`}
   <p class="wxnote">${T('Lokasi (GPS) hanya dipakai untuk prakiraan cuaca dan suhu.')}</p>
   <div class="wxb"><button type="button" class="wxno" data-wx="mati">${T('Matikan cuaca')}</button><button type="button" class="wxok" data-wx="segar" ${busy?'disabled':''}>${busy?T('Memuat…'):W('Perbarui')}</button></div></div>`)}
  // kisi prakiraan per jam: 8 kolom per baris (8 jam), 3 baris = 24 jam. Bila data per jam gagal diambil,
 // dipakai data BMKG apa adanya (per 3 jam) dan judulnya berkata demikian; tidak ada interpolasi.
-function kisiJam(){if(!data)return '';const h0=new Date();h0.setMinutes(0,0,0);const mulai=h0.getTime();
+function isiJam(){if(!data)return null;const h0=new Date();h0.setMinutes(0,0,0);const mulai=h0.getTime();
  let a=(data.jam||[]).filter(x=>x.t>=mulai).slice(0,24),tiap=1;
  if(!a.length){a=(data.list||[]).filter(x=>x.t>=mulai-90*60000).slice(0,16);tiap=3}
- if(!a.length)return '';const L=window.HidroI18n?HidroI18n.locale():'id-ID';
- const hr=t=>new Date(t).toLocaleTimeString(L,{hour:'2-digit',minute:'2-digit'});
+ if(!a.length)return null;const L=window.HidroI18n?HidroI18n.locale():'id-ID';
  const hari=t=>new Date(t).toLocaleDateString(L,{weekday:'short',day:'numeric',month:'short'});
- const rows=[];for(let i=0;i<a.length;i+=8)rows.push(a.slice(i,i+8));
- return `<p class="wxh">${tiap===1?T('Prakiraan per jam'):T('Prakiraan per 3 jam')}</p><div class="wxhr">${rows.map(r=>{const d1=hari(r[0].t),d2=hari(r[r.length-1].t);
-  return `<div class="wxrw"><small class="wxdy">${esc(d1===d2?d1:d1+' – '+d2)}</small><div class="wx8">${r.map(x=>{const hj=x.hujan!=null&&isFinite(x.hujan)?+x.hujan:null,ada=hj!=null&&hj>=0.1;
-   return `<div${x.t===a[0].t&&tiap===1?' class="wxkini"':''} title="${esc(ket(x.kode))}"><small>${hr(x.t)}</small>${svg(jenis(x.kode,malam(x.t)),20)}<b>${Math.round(x.suhu)}°</b><i class="${ada?'wxr':''}">${hj==null?'–':mm(hj)}</i>${x.pp!=null&&isFinite(x.pp)?`<em>${Math.round(x.pp)}%</em>`:''}</div>`}).join('')}</div></div>`}).join('')}</div>
-  <p class="wxleg">${T('Baris: jam · cuaca · suhu (°C) · hujan (mm)')}${a.some(x=>x.pp!=null)?' · '+T('peluang hujan (%)'):''}</p>`}
+ const baris=[];for(let i=0;i<a.length;i+=8){const r=a.slice(i,i+8),d1=hari(r[0].t),d2=hari(r[r.length-1].t);
+  baris.push({h:d1===d2?d1:d1+' – '+d2,sel:r.map((x,j)=>{const hj=x.hujan!=null&&isFinite(x.hujan)?+x.hujan:null;
+   return {jam:jamTxt(x.t),jenis:jenis(x.kode,malam(x.t)),ket:ket(x.kode),suhu:Math.round(x.suhu)+'°',hujan:hj==null?'–':mm(hj),ada:hj!=null&&hj>=0.1,peluang:x.pp!=null&&isFinite(x.pp)?Math.round(x.pp)+'%':'',kini:tiap===1&&!i&&!j}})})}
+ return {tiap,baris,judul:tiap===1?T('Prakiraan per jam'):T('Prakiraan per 3 jam'),ket:T('Baris: jam · cuaca · suhu (°C) · hujan (mm)')+(a.some(x=>x.pp!=null)?' · '+T('peluang hujan (%)'):'')}}
+function kisiJam(){const J=isiJam();if(!J)return '';
+ return `<p class="wxh">${J.judul}</p><div class="wxhr">${J.baris.map(r=>`<div class="wxrw"><small class="wxdy">${esc(r.h)}</small><div class="wx8">${r.sel.map(x=>
+   `<div${x.kini?' class="wxkini"':''} title="${esc(x.ket)}"><small>${x.jam}</small>${svg(x.jenis,20)}<b>${x.suhu}</b><i class="${x.ada?'wxr':''}">${x.hujan}</i>${x.peluang?`<em>${x.peluang}</em>`:''}</div>`).join('')}</div></div>`).join('')}</div>
+  <p class="wxleg">${J.ket}</p>`}
+// ---------- unduh PNG: isi sama dengan lembar cuaca, warna ikut tampilan dan tema yang sedang dipakai ----------
+async function unduhPng(bentuk,b){const k=kini(),J=isiJam();if(!k||!J)return;b.disabled=true;
+ try{const L=window.HidroI18n?HidroI18n.locale():'id-ID',at=new Date(data.at),H=document.documentElement,cs=getComputedStyle(H),v=n=>cs.getPropertyValue(n).trim(),timbul=H.classList.contains('timbul'),om=data.src!=='BMKG';
+  const D={judul:T('Prakiraan cuaca'),tgl:at.toLocaleDateString(L,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' · '+at.toLocaleTimeString(L,{hour:'2-digit',minute:'2-digit',timeZoneName:'short'}),
+   ikon:P[jenis(k.kode,malam(k.t))],pin:P.pin,suhu:Math.round(k.suhu)+'°C',ket:ket(k.kode),lok:lokTxt(),kini:tigaKini(k),
+   jam:{judul:J.judul.toLocaleUpperCase(L),ket:J.ket,baris:J.baris.map(r=>({h:r.h,sel:r.sel.map(x=>({...x,ikon:P[x.jenis]}))}))},
+   sumber:om||J.tiap===3?[T('Sumber: {s} · diperbarui {j}',{s:namaSumber(),j:jamTxt(data.at)})]:[T('Cuaca saat ini: {s}',{s:namaSumber()}),T('Prakiraan per jam: Open-Meteo.com (CC BY 4.0)')]};
+  const C={bg:v('--bg'),sf:v('--sf'),tx:v('--tx'),mu:v('--mu'),bd:v('--bd'),c1:v('--c1'),gelap:v('--tb-gelap'),terang:v('--tb-terang'),timbul,garis:!timbul||H.classList.contains('kontras'),huruf:getComputedStyle(document.body).fontFamily};
+  const dua=n=>String(n).padStart(2,'0'),nm=['prakiraan-cuaca',data.lok&&data.lok[0],`${at.getFullYear()}-${dua(at.getMonth()+1)}-${dua(at.getDate())}`,dua(at.getHours())+dua(at.getMinutes()),bentuk].filter(Boolean).join('_').replace(/[\\/:*?"<>|\s]+/g,'-');
+  await HidroSimpan.save({filename:nm+'.png',data:await HidroCuacaGambar.png(D,C,bentuk==='lanskap')})}
+ catch(e){if(!/cancel/i.test(e.message))HidroDialog.kabar(T('Gambar belum tersimpan. Coba lagi.'))}finally{b.disabled=false}}
 function refreshSheet(){if(document.getElementById('wxs')&&document.querySelector('#sheet.on'))rinci()}
 async function nyalakan(){localStorage.setItem(KS,'on');draw();await muat(true);if(state()!=='on'&&err&&UI().sheet)UI().sheet(`<div class="wxs"><h3 class="mhd">${T('Cuaca')}</h3><p class="wxp">${esc(err)}</p><p class="wxnote">${T('Izin lokasi bisa diberikan lewat Pengaturan HP › Aplikasi › Hidrologi Nusantara › Izin.')}</p></div>`)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-wx]');if(!b)return;const a=b.dataset.wx;
@@ -133,6 +152,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  if(a==='izin'){UI().closeSheet();nyalakan();return}
  if(a==='detail'){rinci();if(!data||!data.jam||Date.now()-data.at>UMUR)muat(true);return}
  if(a==='segar')return muat(true);
+ if(a==='potret'||a==='lanskap')return unduhPng(a,b);
  if(a==='mati'){localStorage.setItem(KS,'off');localStorage.removeItem(KD);data=null;UI().closeSheet();draw();return}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state()==='on')muat(false)});
 window.HidroCuaca={state,nyalakan,matikan:()=>{localStorage.setItem(KS,'off');localStorage.removeItem(KD);data=null;draw()},draw,muat,_desaDekat:desaDekat};
