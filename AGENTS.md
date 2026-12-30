@@ -53,7 +53,7 @@ www/                 aplikasi web (satu sumber APK + website)
                      zom-pmh.json, desa.txt, wilayah-nama.txt, pasut.bin (tetapan pasang surut pantai Indonesia)
   lib/               pustaka dibundel (jalan offline): Firebase, Leaflet, MapLibre (malas), SheetJS (diganti 0.20.3 di CI),
                      ExcelJS (malas)
-  img/               ikon tombol halaman masuk
+  img/               ikon tombol halaman masuk (192 px, dirender dari assets/tombol/*.svg; akhiran -gelap untuk tema gelap; robot Android tetap hijau dan atribusi CC BY 3.0 di menu Tentang jangan dihapus)
   version.json       placeholder lokal; versi asli ditulis workflow
   panduan/           halaman panduan publik tanpa login (HTML statis + css/panduan.css, Bahasa Indonesia); angka contoh bertanda `data-n` dijaga `uji_panduan`
   syarat/            Syarat dan Ketentuan 4 bahasa; naskahnya di `tools/i18n/bangun_syarat.js` (jalankan sesudah diubah), dijaga `uji_syarat`. Bila cara menyimpan atau membagikan data berubah, perbarui naskah dan tanggalnya
