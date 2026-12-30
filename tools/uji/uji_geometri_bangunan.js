@@ -156,10 +156,10 @@ function rumus(){
     // jalan puncak: permukaan teratas di as harus setinggi puncak dari sandaran ke sandaran
     r.jalan=0;for(let s=1.5;s<U.S-1;s+=2.3){const z=tinggi(M.padat,X(s,-b*.4));r.jalan=Math.max(r.jalan,Math.abs(Math.max(...z)-G.puncak))}r.trap=M.trap;
     // atap berwarna sendiri: ada hanya bila rumah pengangkat dipilih
-    const atap=o=>{const g={...G,...o},A=HidroGeometri3D.susun(g,HidroGeometri.ukuran(g)).padat;let n=0;for(let i=0;i<A.length;i+=14)if(A[i+6]===Math.fround(.2)&&A[i+8]===.5)n++;return n};r.rumah=atap({});r.tanpa=atap({rumahPintu:'tidak'});
+    const atap=o=>{const g={...G,...o},A=HidroGeometri3D.susun(g,HidroGeometri.ukuran(g)).padat;let n=0;for(let i=0;i<A.length;i+=14)if(A[i+6]===Math.fround(.2)&&A[i+8]===.5||A[i+6]===Math.fround(.58)&&A[i+8]===Math.fround(.17))n++;return n};r.rumah=atap({});r.tanpa=atap({rumahPintu:'tidak'});
     if(P.samping){const sr=n=>Math.tan((U.miring||0)*Math.PI/180)*(-b-n)*(P.sisi==='kiri'?-1:1),q=X(P.s+sr(-b-P.w*.5),-b-P.w*.5),A=tinggi(M.air,q);r.lengan=A.length>0&&A.every(z=>z<P.e-.5);
      // lantai di depan mercu lengan samping, 2 m di hulu ambangnya, sepanjang ambang
-     const kr=P.sisi==='kiri';r.mercu=Math.max(...[.1,.3,.5,.7,.9].map(k=>Math.max(...tinggi(M.padat,X(kr?P.s1+2:P.s0-2,-b-Math.max(P.w*k,D.samping||D.sisi!==P.sisi?2:D.tebal+2))))))-P.e;
+     const kr=P.sisi==='kiri';r.mercu=Math.max(...[.1,.3,.5,.7,.9].map(k=>Math.max(...tinggi(M.padat,X(kr?P.s1+1.3:P.s0-1.3,-b-Math.max(P.w*k,D.samping||D.sisi!==P.sisi?2:D.tebal+2))))))-P.e;
      // dinding ujung lengan harus berdiri di tanah: titik terendahnya tidak di atas lereng hulu
      const tw=Math.max(.6,U.S*.005),T=[P.s0,P.s1].map(s=>{const e=X(s+sr(-b-P.w-1.5*tw),-b-P.w-1.5*tw);let z=1e9;for(let i=0;i<M.padat.length;i+=14)if(M.padat[i+6]===Math.fround(.8)&&Math.hypot(M.padat[i]-e[0],M.padat[i+1]-e[1])<tw*1.6)z=Math.min(z,M.padat[i+2]);return z});r.gantung=Math.max(...T)-(G.puncak-(P.w+1.5*tw)/U.mh)}
     o.push(r)}return o});
