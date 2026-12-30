@@ -2,7 +2,7 @@
 // Permukaan dihitung pada kisi (s, n): s sepanjang as dari sandaran kiri, n tegak lurus as, positif ke hilir. Garis kisi diletakkan tepat di tepi bangunan
 // supaya sudutnya tajam. Hanya tampilan: bentuk lembah dan lereng galian adalah taksiran dan tidak dipakai di hitungan apa pun.
 (function(){'use strict';
-const ada=v=>typeof v==='number'&&isFinite(v),WR={lahan:[.45,.62,.35],dasar:[.62,.55,.4],tubuh:[.78,.67,.47],batu:[.62,.59,.53],beton:[.8,.82,.84],jalan:[.4,.42,.46],pintu:[.84,.24,.2],gali:[.66,.55,.4],sisi:[.47,.35,.24],kabel:[.13,.15,.18],mesin:[.25,.36,.46],atap:[.2,.38,.5],rumah:[.95,.91,.8],rusuk:[.62,.15,.13],marka:[.97,.97,.93]};
+const ada=v=>typeof v==='number'&&isFinite(v),WR={lahan:[.45,.62,.35],dasar:[.62,.55,.4],tubuh:[.78,.67,.47],batu:[.62,.59,.53],beton:[.8,.82,.84],jalan:[.4,.42,.46],pintu:[.84,.24,.2],gali:[.66,.55,.4],sisi:[.47,.35,.24],kabel:[.13,.15,.18],mesin:[.25,.36,.46],atap:[.2,.38,.5],genteng:[.58,.22,.17],rumah:[.95,.91,.8],rusuk:[.62,.15,.13],marka:[.97,.97,.93]};
 // jaring segitiga: 14 angka tiap titik = letak (3), normal (3), warna (3), jenis (1): 0 padat, 1 air,
 // warna kedua (3), dan pemilih (1): di dalam satu petak, batas dua permukaan ditarik tepat di garis pemilih = 0 supaya tidak bergerigi
 // penampung angka yang tumbuh sendiri; jauh lebih ringan di HP daripada larik biasa
@@ -15,8 +15,8 @@ function susun(G,U,saja){const HG=window.HidroGeometri,D=wadah(),A=wadah(),S=U.S
  grup.forEach(g=>{g.a=Math.min(...g.o.map(o=>o.s0));g.b=Math.max(...g.o.map(o=>o.s1));g.nE=Math.max(...g.o.map(o=>o===P?P.peluncur:Math.max(toeD*.85,b+Math.max(U.ml,.4)*(o.e-z0))),b+2);g.nK=g.nE+kolam;g.kiri=g.sisi==='kiri';g.k=Math.tan(g.o[0].serong*Math.PI/180)*(g.kiri?1:-1);g.geser=n=>n>0?g.k*n:0});// letak pintu: garis daun di hulu jalan puncak, jadi rumah pengangkat tidak memotong jalan; di lengan samping, di dinding yang menghadap waduk
  const uQ=!Q?0:Q.samping?0:-b-Q.tebal/2;const sA=Math.min(0,...grup.map(g=>g.a-tw)),sB=Math.max(S,...grup.map(g=>g.b+tw));
  const nU=-(toeU+Math.max(L*.45,H*2,...[P,Q].filter(o=>o&&o.samping).map(o=>o.w*1.3))),akhir=Math.max(toeD,...grup.map(g=>g.nK)),nD=akhir+Math.max(L*.38,H*1.6);
- // lantai beton di hulu ambang: hampir rata dengan ambang (0,5 m di bawahnya), jadi air masuk tanpa terhalang tanah
- const turun=.5;
+ // lantai beton di hulu ambang: hampir rata dengan ambang (1 m di bawahnya), jadi air masuk tanpa terhalang tanah
+ const turun=U.turun;
  // jalan masuk air: lereng hulu di depan pintu dan spillway di atas tubuh dibuka sampai sedikit di bawah ambangnya, supaya air waduk sampai ke pintu; di sebelah lengan samping, bukaannya diteruskan ke ambang lengan itu
  const masuk=grup.flatMap(g=>{const o=g.pisah?[]:g.o.filter(o=>!o.samping),l=g.o.find(o=>o.samping);if(!o.length||rd)return[];const a=Math.min(...o.map(o=>o.s0)),c=Math.max(...o.map(o=>o.s1)),z=Math.max(z0,Math.min(...o.map(o=>o.e))-turun),q0=U.mh*(top-z),q=q0<tw?(saja||Math.max(U.tanah(a),U.tanah(c))<=z?0:H*.3):q0;return q<tw?[]:[{g,tegak:q0<tw,a:l&&l.s1<=a?l.s1:a,b:l&&l.s0>=c?l.s0:c,ka:!(l&&l.s1<=a),kb:!(l&&l.s0>=c),z,n:-b-q}]});
  // sejajar as di dekat bangunan, lalu lurus menurut arah sungai
@@ -29,6 +29,9 @@ function susun(G,U,saja){const HG=window.HidroGeometri,D=wadah(),A=wadah(),S=U.S
  // saluran penghubung dari kolam olak ke sungai, dalam bidang x, y
  grup.forEach(g=>{const c=(g.a+g.b)/2+g.geser(g.nK),p0=XY(c,g.nK),y=g.sisi==='tengah'?yS:yS+(g.kiri?1:-1)*lS*.35,d=Math.max(L*.12,(g.b-g.a)*.8),p3=[g.sisi==='tengah'?p0[0]+d*.5:p0[0]+d,y],h=(y-p0[1])*.55;g.w=Math.max(2,(g.b-g.a)*.8);
   g.jalur=[...Array(25)].map((_,i)=>{const t=i/24,u=1-t,B=g.sisi==='tengah'?[p0,[p0[0]+d*.2,p0[1]],[p0[0]+d*.35,y],p3]:[p0,[p0[0]+d*.6,p0[1]-g.k*d*.6],[p3[0],y-h],p3];return[0,1].map(k=>u*u*u*B[0][k]+3*u*u*t*B[1][k]+3*u*t*t*B[2][k]+t*t*t*B[3][k])})});
+ // lengan samping yang serong: garis kisi di hulu puncak ikut digeser, penuh di lengan, nol di tepi pintu dan di pinggir gambar; galian dihitung menurut garis kisi itu
+ const serong=!U.miring?[]:grup.flatMap(g=>{const m=g.o.filter(o=>o.samping);if(!m.length)return[];const a=Math.min(...m.map(o=>o.s0)),c=Math.max(...m.map(o=>o.s1)),w=Math.max(...m.map(o=>o.w))+2*tw,d=g.kiri?-1:1,p=g.o.find(o=>!o.samping),luar=g.kiri?sA-tepi:sB+tepi,dalam=p?(g.kiri?Math.max(p.s0,c+.5):Math.min(p.s1,a-.5)):g.kiri?c+H*.3:a-H*.3,k=Math.min(Math.tan(U.miring*Math.PI/180),Math.abs(luar-(g.kiri?a:c))*.7/w);return[g.arm={a,c,w,d,k,luar,dalam,n:n=>n<-b?d*k*Math.min(-b-n,w):0}]});
+ const belok=(s,n)=>n>=-b?0:serong.reduce((q,m)=>{const t=s>=m.a&&s<=m.c?1:(s>m.c)===(m.d>0)?(m.luar-s)/(m.luar-(m.d>0?m.c:m.a)):(s-m.dalam)/((m.d>0?m.a:m.c)-m.dalam);return q+m.n(n)*Math.min(1,Math.max(0,t))},0);
  // galian: [lantai bangunan, lereng 1:1 di sekitarnya]
  const galian=(s1,n,x,y)=>{let e=1e9,l=1e9,t=1e9;for(const g of grup){const s=s1-g.geser(n),q=Math.max(0,g.a-tw-s,s-g.b-tw);if((n>-b||g.pisah)&&n<=g.nK){const f=Math.min(...g.o.map(o=>lantai(g,o,n)));if(!q)e=Math.min(e,f-tb*.4);else if(n>b||g.pisah)l=Math.min(l,f+tb+q)}
    // di hulu kaki bukaan: tebing dikupas berlereng 1:1, dasarnya naik lagi 1:3 sampai bertemu tanah asli
@@ -37,12 +40,12 @@ function susun(G,U,saja){const HG=window.HidroGeometri,D=wadah(),A=wadah(),S=U.S
     // bukit di depan ambang atau pintu lengan samping dikupas, supaya air waduk sampai ke sana
     const u=g.kiri?s1-o.s1:o.s0-s1;if(u>=0&&!saja&&!masuk.some(m=>m.g===g))l=Math.min(l,(o===P?P.e:o.e)-turun+Math.max(0,u-H*.3)+Math.max(0,-b-o.w-tw-n));
     if(u>=0)t=Math.min(t,(o===P?P.e:o.e)-turun+Math.max(0,u-H*.4)/3+Math.max(0,-b-o.w-tw-n));
-    if(n>-b-o.w-2*tw&&s>o.s0-tw&&s<o.s1+tw)e=Math.min(e,(o===P?P.es:o.e)-tb*.4)});
+    if(n>-b-o.w-2*tw&&s>o.s0-(g.arm&&!g.kiri?.01:tw)&&s<o.s1+(g.arm&&g.kiri?.01:tw))e=Math.min(e,(o===P?P.es:o.e)-tb*.4)});
    if(n>g.nE){let m=1e9;for(const p of g.jalur)m=Math.min(m,(x-p[0])**2+(y-p[1])**2);m=Math.sqrt(m)-g.w/2;if(m<0)e=Math.min(e,zr-tb*.6);else l=Math.min(l,zr+tb+Math.max(0,m-tw))}}return[e,l,t]};
  const palung=(n,y)=>{if(saja||n<toeD)return 1e9;const q=(y-yS)/lS*2,k=Math.max(Math.abs(y-yS-lS*.06*Math.sin((n-toeD)/L*9))-lS/2,toeD+H*.12+q*q*lS*.18-n);return k<0?zr-tb*1.3:zr+k*1.5};
  // garis kisi, dirapatkan di tepi bangunan
  const E=S*2e-5,kisi=(T,lo,hi,maks,patah)=>{const a=[...new Set([lo,hi,...T.filter(v=>v>lo&&v<hi)].map(v=>+v.toFixed(3)))].sort((x,y)=>x-y),o=[a[0]];for(let i=1;i<a.length;i++){const n=Math.max(1,Math.ceil((a[i]-a[i-1])/maks));for(let k=1;k<n;k++)o.push(a[i-1]+(a[i]-a[i-1])*k/n);if(i+1<a.length)patah.has(a[i])?o.push(a[i]-E,a[i]+E):o.push(a[i]);else o.push(a[i])}return o};
- const ts=[0,S,(S-U.lembah)/2,(S+U.lembah)/2],tn=[-b,b,-toeU,toeD];if(U.mh<.1)tn.push(-b-H*Math.max(.02,U.mh)/2,-b-H*Math.max(.02,U.mh));if(Q&&!Q.samping)tn.push(uQ,-b-Q.tebal);for(let i=1;i<10;i++)tn.push(b+(toeD-b)*i/10);for(let i=0;i<8;i++)tn.push(toeD+H*(.1+i*.09));grup.forEach(g=>{ts.push(g.a-tw,g.a,g.b,g.b+tw);tn.push(g.nE,g.nK);for(let i=1;i<8;i++){const d=H*.11*i;ts.push(g.a-tw-d);ts.push(g.b+tw+d);tn.push(g.nK+d)}g.o.forEach(o=>{ts.push(o.s0,o.s1);if(o.samping){tn.push(-b-o.w-2*tw,-b-o.w);ts.push(g.kiri?o.s1+H*.3:o.s0-H*.3)}})});masuk.forEach(m=>{ts.push(m.a,m.b);tn.push(m.n,m.n-H*.4)});if(rd&&P&&!P.samping&&!P.pisah)ts.push(P.s0,P.s1);
+ const ts=[0,S,(S-U.lembah)/2,(S+U.lembah)/2],tn=[-b,b,-toeU,toeD];if(U.mh<.1)tn.push(-b-H*Math.max(.02,U.mh)/2,-b-H*Math.max(.02,U.mh));if(Q&&!Q.samping)tn.push(uQ,-b-Q.tebal);for(let i=1;i<10;i++)tn.push(b+(toeD-b)*i/10);for(let i=0;i<8;i++)tn.push(toeD+H*(.1+i*.09));grup.forEach(g=>{ts.push(g.a-tw,g.a,g.b,g.b+tw);tn.push(g.nE,g.nK);for(let i=1;i<8;i++){const d=H*.11*i;ts.push(g.a-tw-d);ts.push(g.b+tw+d);tn.push(g.nK+d)}g.o.forEach(o=>{ts.push(o.s0,o.s1);if(o.samping){tn.push(-b-o.w-2*tw,-b-o.w);ts.push(g.kiri?o.s1+H*.3:o.s0-H*.3)}})});serong.forEach(m=>{const e=m.d>0?m.a:m.c;for(let i=0;i<6;i++)ts.push(m.dalam+(e-m.dalam)*i/6)});masuk.forEach(m=>{ts.push(m.a,m.b);tn.push(m.n,m.n-H*.4)});if(rd&&P&&!P.samping&&!P.pisah)ts.push(P.s0,P.s1);
  const tj=masuk.flatMap(m=>[m.a,m.b]).concat(grup.flatMap(g=>[g.a-tw,g.a,g.b,g.b+tw,...g.o.flatMap(o=>[o.s0,o.s1])])).concat(rd&&P&&!P.pisah?[P.s0,P.s1]:[]),nj=grup.flatMap(g=>[g.nE,g.nK,...g.o.filter(o=>o.samping).flatMap(o=>[-b-o.w-2*tw,-b-o.w])]).concat(toeD),Ks=kisi(ts,sA-tepi,sB+tepi,(sB-sA)/70,new Set([0,S,...tj].map(v=>+v.toFixed(3)))),Kn=kisi(tn,nU,nD,(nD-nU)/110,new Set([-b,b,...nj].map(v=>+v.toFixed(3))));
  let ambang=0;const segi=(M,p,q,r,n,c,k=0)=>{for(const v of[p,q,r])M.push(v[0],v[1],v[2],n[0],n[1],n[2],c[0],c[1],c[2],saja?M===A?ambang:v[5]:k,0,0,0,1)};
  const nm=(p,q,r)=>{const a=[q[0]-p[0],q[1]-p[1],q[2]-p[2]],c=[r[0]-p[0],r[1]-p[1],r[2]-p[2]],n=[a[1]*c[2]-a[2]*c[1],a[2]*c[0]-a[0]*c[2],a[0]*c[1]-a[1]*c[0]],l=Math.sqrt(n[0]*n[0]+n[1]*n[1]+n[2]*n[2])||1;n[0]/=l;n[1]/=l;n[2]/=l;return n};
@@ -50,9 +53,9 @@ function susun(G,U,saja){const HG=window.HidroGeometri,D=wadah(),A=wadah(),S=U.S
  const warnaT=ur?WR.tubuh:WR.beton,galiW=saja?warnaT:WR.gali,galiH=saja||grup.some(g=>g.pisah)?galiW:WR.beton,jalanB=!ur&&!rd&&U.bt>=3,warnaJ=ur||jalanB?WR.jalan:WR.beton,warnaD=n=>Math.abs(n)<=b+.01?warnaJ:n<0?(ur&&j!=='cfrd'?WR.batu:WR.beton):warnaT;
  // bukit tidak boleh menonjol di atas jalan puncak
  // tiap titik kisi menyimpan tinggi empat permukaan: 0 tanah, 1 tubuh, 2 galian, 3 palung sungai
- const titik=(s,n)=>{const [x,y]=XY(s,n),T=!saja&&s>=0&&s<=S&&Math.abs(n)<=b+.01?Math.min(tanah(s,n),top-.05):tanah(s,n),B=tubuh(s,n),[e0,l0,t0]=galian(s,n,x,y),h=[T,B,!ur&&B>=T?e0:Math.min(e0,l0,T>B?t0:1e9),palung(n,y)],m=Math.max(h[0],h[1]),e=Math.min(m,h[2],h[3]);return[x,y,e,h,e===m?(h[1]>=h[0]?1:0):e===h[2]?2:3,s]};
+ const titik=(sk,n)=>{const s=sk+belok(sk,n),[x,y]=XY(s,n),T=!saja&&s>=0&&s<=S&&Math.abs(n)<=b+.01?Math.min(tanah(s,n),top-.05):tanah(s,n),B=tubuh(s,n),[e0,l0,t0]=galian(sk,n,x,y),h=[T,B,!ur&&B>=T?e0:Math.min(e0,l0,T>B?t0:1e9),palung(n,y)],m=Math.max(h[0],h[1]),e=Math.min(m,h[2],h[3]);return[x,y,e,h,e===m?(h[1]>=h[0]?1:0):e===h[2]?2:3,s]};
  const N=Kn.length,Z=Ks.map(s=>Kn.map(n=>titik(s,n))),jep=v=>Math.max(-H,Math.min(H,v)),pilih=(h,a,c)=>jep(a<2&&c<2?h[a]-h[c]:h[c]-h[a]);
- for(let i=0;i+1<Ks.length;i++)for(let k=0;k+1<N;k++){const q=[Z[i][k],Z[i+1][k],Z[i+1][k+1],Z[i][k+1]],tegak=Kn[k+1]-Kn[k]<3*E||Ks[i+1]-Ks[i]<3*E;if(tegak&&Math.max(...q.map(v=>v[2]))-Math.min(...q.map(v=>v[2]))<tb*.2||saja&&q.some(v=>v[2]<z0-H))continue;
+ for(let i=0;i+1<Ks.length;i++)for(let k=0;k+1<N;k++){const q=[Z[i][k],Z[i+1][k],Z[i+1][k+1],Z[i][k+1]],tipis=Kn[k+1]-Kn[k]<3*E||Ks[i+1]-Ks[i]<3*E,rata=tipis&&Math.max(...q.map(v=>v[2]))-Math.min(...q.map(v=>v[2]))<tb*.2,tegak=tipis&&!rata;if(rata&&!(serong.length&&Kn[k]<-b)||saja&&q.some(v=>v[2]<z0-H))continue;
   const nc=(Kn[k]+Kn[k+1])/2,W=[Math.max(q[0][3][0],q[2][3][0])<z0+H*.03?WR.dasar:WR.lahan,warnaD(nc),nc<-b?galiH:galiW,WR.dasar],tiga=[0,1,2].every(k=>q.some(v=>v[4]===k)),a=tiga?1:q[0][4],l=q.find(v=>v[4]!==a),c=tiga?2:l?l[4]:a,wA=tegak?(a===1||c===1?warnaT:galiW):W[a],wB=tegak?wA:W[c];
   [[q[0],q[1],q[2]],[q[0],q[2],q[3]]].forEach(t=>{let n=nm(...t);if(n[2]<0)n=n.map(v=>-v);t.forEach(v=>D.push(v[0],v[1],v[2],n[0],n[1],n[2],wA[0],wA[1],wA[2],saja?v[5]:0,wB[0],wB[1],wB[2],c===a?1:pilih(v[3],a,c)))})}
  // sisi maket
@@ -65,7 +68,10 @@ function susun(G,U,saja){const HG=window.HidroGeometri,D=wadah(),A=wadah(),S=U.S
  // Isinya: pilar dengan alur, daun, lengan dan engsel (radial), dinding penahan, lantai angkat, tromol dan dua tali tiap daun, lalu rumah pengangkat
  function bangunPintu(o,T,V,bawah){const h=o.tebal/2,kt=(v0,v1,u0,u1,za,zt,c)=>{const P4=[[v0,u0],[v1,u0],[v1,u1],[v0,u1]],A4=P4.map(q=>T(q[0],q[1],zt)),B4=P4.map(q=>T(q[0],q[1],za));empat(D,...A4,c);for(let i=0;i<4;i++)empat(D,A4[i],A4[(i+1)%4],B4[(i+1)%4],B4[i],c)};
   const lt=o.lantaiRumah,tl=.45,v0=V[0],v1=V[V.length-1]+o.pilar,uE=o.radial?o.poros[0]+o.a*.18:0,tebalD=Math.max(.3,o.a*.07),tali=Math.max(.12,Math.min(.25,o.b*.025)),rt=Math.max(.35,o.tebal*.1),as=lt+rt*1.7;
-  V.forEach(v=>{kt(v,v+o.pilar,-h,h,bawah,lt-tl,WR.beton);if(uE>h)kt(v,v+o.pilar,h,uE,bawah,Math.min(top-tb*1.1,o.engsel+o.a*.25),WR.beton)});
+  // pilar berujung bulat di hulu supaya air mengalir masuk dengan halus; ambang melengkung naik dari lantai hulu
+  V.forEach(v=>{const r=o.pilar/2,Pr=[[v,h],...[...Array(9)].map((_,i)=>[v+r-r*Math.cos(i*Math.PI/8),-h-r*Math.sin(i*Math.PI/8)]),[v+2*r,h]],z=lt-tl;Pr.forEach((p,i)=>{const q=Pr[(i+1)%Pr.length];empat(D,T(...p,z),T(...q,z),T(...q,bawah),T(...p,bawah),WR.beton);if(i>1)segi(D,T(...Pr[0],z),T(...Pr[i-1],z),T(...p,z),[0,0,1],WR.beton)});
+if(uE>h)kt(v,v+o.pilar,h,uE,bawah,Math.min(top-tb*1.1,o.engsel+o.a*.25),WR.beton)});
+  {const K=[...Array(9)].map((_,i)=>[-h+h*.85*(1-Math.cos(i*Math.PI/16)),o.e-turun*1.2+turun*1.2*Math.sin(i*Math.PI/16)]);K.push([0,o.e]);for(let i=0;i<9;i++)empat(D,T(v0,...K[i]),T(v1,...K[i]),T(v1,...K[i+1]),T(v0,...K[i+1]),WR.beton)}
   for(let i=0;i<o.n;i++){const a=V[i]+o.pilar,c=a+o.b,L=[a+o.b*.2,a+o.b*.8];
    // alur di kedua sisi pilar
    if(!o.radial)[[a,a+.06],[c-.06,c]].forEach(([p,q])=>kt(p,q,-tebalD*.9,tebalD*1.9,o.e,lt-tl,WR.kabel));
@@ -83,11 +89,13 @@ function susun(G,U,saja){const HG=window.HidroGeometri,D=wadah(),A=wadah(),S=U.S
   // lantai angkat bercelah di jalur tali
   const ut=Math.max(rt-h*.8,Math.min(h*.6,o.kait[0]+tebalD/2+rt)),c0=ut-rt*1.5,c1=ut+rt*.2;kt(v0,v1,-h,c0,lt-tl,lt,WR.beton);kt(v0,v1,c1,h,lt-tl,lt,WR.beton);
   const pagar=(u)=>{[.55,1.05].forEach(z=>batang(T(v0,u,lt+z),T(v1,u,lt+z),.09,WR.mesin));V.forEach(v=>batang(T(v+o.pilar/2,u,lt),T(v+o.pilar/2,u,lt+1.05),.1,WR.mesin))};
-  if(!o.rumah){pagar(-h+.1);pagar(h-.1);return}
-  // rumah: tiang di atas pilar, dinding setengah tinggi supaya tromol terlihat, atap pelana
-  const ta=lt+o.tinggiRumah,x=.5,k=Math.min(.45,o.pilar*.45),bub=ta+o.tebal*.28;V.forEach(v=>[-h,h-k].forEach(u=>kt(v+o.pilar/2-k/2,v+o.pilar/2+k/2,u,u+k,lt,ta,WR.rumah)));[[v0,v0+.2],[v1-.2,v1]].forEach(([p,q])=>{kt(p,q,-h,h,lt,ta,WR.rumah);const t=[T(p,-h,ta),T(p,h,ta),T(p,0,bub)],r=[T(q,-h,ta),T(q,h,ta),T(q,0,bub)];segi(D,...t,nm(...t),WR.rumah);segi(D,...r,nm(...r),WR.rumah)});
-  [[-h,-h+.2],[h-.2,h]].forEach(([p,q])=>kt(v0,v1,p,q,lt,lt+o.tinggiRumah*.33,WR.rumah));
-  [-1,1].forEach(g=>{const e=ta-x*o.tebal*.28/h,u=g*(h+x);[0,.22].forEach(d=>empat(D,T(v0-x,u,e+d),T(v1+x,u,e+d),T(v1+x,0,bub+d),T(v0-x,0,bub+d),WR.atap));empat(D,T(v0-x,u,e),T(v1+x,u,e),T(v1+x,u,e+.22),T(v0-x,u,e+.22),WR.atap);[v0-x,v1+x].forEach(v=>empat(D,T(v,u,e),T(v,0,bub),T(v,0,bub+.22),T(v,u,e+.22),WR.atap))})}
+  // rumah dari p sampai q (sepanjang deret), setengah lebar hs, dinding setinggi dt, atap pelana
+  const rumah=(p,q,hs,tg,dt,tiang,x,warna)=>{const ta=lt+tg,ab=hs*.56,bub=ta+ab,k=Math.min(.45,o.pilar*.45);tiang.forEach(v=>[-hs,hs-k].forEach(u=>kt(v-k/2,v+k/2,u,u+k,lt,ta,WR.rumah)));
+   [[p,p+.2],[q-.2,q]].forEach(([p,q])=>{kt(p,q,-hs,hs,lt,ta,WR.rumah);[p,q].forEach(v=>{const t=[T(v,-hs,ta),T(v,hs,ta),T(v,0,bub)];segi(D,...t,nm(...t),WR.rumah)})});[[-hs,-hs+.2],[hs-.2,hs]].forEach(([u0,u1])=>kt(p,q,u0,u1,lt,lt+dt,WR.rumah));
+   [-1,1].forEach(g=>{const e=ta-x*ab/hs,u=g*(hs+x);[0,.22].forEach(d=>empat(D,T(p-x,u,e+d),T(q+x,u,e+d),T(q+x,0,bub+d),T(p-x,0,bub+d),warna));empat(D,T(p-x,u,e),T(q+x,u,e),T(q+x,u,e+.22),T(p-x,u,e+.22),warna);[p-x,q+x].forEach(v=>empat(D,T(v,u,e),T(v,0,bub),T(v,0,bub+.22),T(v,u,e+.22),warna))})};
+  // satu rumah di atas semua pintu berdinding setengah tinggi supaya tromol terlihat, atau rumah kecil tertutup di tiap pilar
+  if(o.rumah&&!o.tiapPilar)return rumah(v0,v1,h,o.tinggiRumah,o.tinggiRumah*.33,V.map(v=>v+o.pilar/2),.5,WR.atap);
+  pagar(-h+.1);pagar(h-.1);if(!o.rumah)return;const l=Math.min(o.b*.45,Math.max(o.pilar,o.b*.3));V.forEach(v=>{const c=v+o.pilar/2;rumah(c-l/2,c+l/2,h*.75,o.tinggiRumah*.85,o.tinggiRumah*.85,[],.35,WR.genteng)})}
  // jalan puncak tersambung di atas spillway, pintu, dan lengan samping: pelat selebar jalan, gelagar, dan tiang tiap bentang paling panjang 18 m
  const naik=tb*.04+.04;function jembatan(g){const s0=g.a-tw,s1=g.b+tw,tp=Math.max(.5,Math.min(1.1,tb*.4)),N=U.B?24:1;for(let i=0;i<N;i++)balok(s0+(s1-s0)*i/N,s0+(s1-s0)*(i+1)/N,-b,b,top-tp,top+naik,warnaJ);
   [-.8,0,.8].forEach(k=>balok(s0,s1,b*k-.25,b*k+.25,top-tp*1.9,top-tp,WR.beton));
@@ -100,20 +108,25 @@ function susun(G,U,saja){const HG=window.HidroGeometri,D=wadah(),A=wadah(),S=U.S
  masuk.forEach(m=>{if(m.tegak)return;const t=n=>top+(n+b)/Math.max(U.mh,.02)+tb*.3;if(m.ka)balok(m.a-tw,m.a,m.n,-b,m.z-tb,t,WR.beton);if(m.kb)balok(m.b,m.b+tw,m.n,-b,m.z-tb,t,WR.beton)});
  // spillway samping tanpa pintu di sebelahnya: lereng tubuh di depan mercunya dikupas, tepi puncaknya ditahan dinding beton
  if(!saja)grup.forEach(g=>g.o.forEach(o=>{if(!o.samping||masuk.some(m=>m.g===g))return;const e=o===P?P.e:o.e,w=H*.3+top-e,s=g.kiri?o.s1:o.s0-w;balok(s,s+w,-b-tw,-b,e-tb,top,WR.beton)}));
+ // lantai di depan mercu lengan yang serong: lebih tinggi dari lantai pintu, dipisah dinding miring rendah
+ grup.forEach(g=>{const m=g.arm,q=masuk.find(m=>m.g===g),o=g.o.find(o=>o===P&&o.samping);if(saja||!m||!q||!o||m.k<.03)return;const z1=q.z,z2=z1+Math.min(3,Math.max(1,(o.e-z1)*.3)),s1=m.d>0?o.s0:o.s1,n1=Math.max(-b-o.w,q.n),M=8,W=(s,n)=>s+belok(s,n),lebar=n=>Math.abs(W(s1,n)-m.dalam),pt=(k,n,z)=>{const s=m.dalam+m.d*k;return[...XY(s,n),z,0,0,s]};
+  const bg=i=>{const n=-b+(n1+b)*i/M,l=lebar(n),f=Math.min((z2-z1)*1.2,l*.6),t=Math.min(.6,l*.1);return[pt(0,n,z1-.3),pt(f,n,z2+.5),pt(f+t,n,z2+.5),pt(f+t,n,z2),pt(l,n,z2)]};for(let i=0;i<M;i++){const a=bg(i),c=bg(i+1);for(let k=0;k<4;k++){let n=nm(a[k],a[k+1],c[k+1]);if(Math.hypot(...n)<.5)n=nm(a[k],c[k+1],c[k]);if(n[2]<0)n=n.map(v=>-v);empat(D,a[k],a[k+1],c[k+1],c[k],WR.beton,0,n)}}
+  const u=bg(M),B=v=>[v[0],v[1],z1-tb*3,0,0,v[5]];for(let k=0;k<4;k++)empat(D,u[k],u[k+1],B(u[k+1]),B(u[k]),WR.beton)});
  const muka=Math.min(U.air,top),DALAM=[.97,0,0];
  const lantaiMin=(g,n)=>Math.min(...g.o.map(o=>lantai(g,o,n))),ruas=(g,f)=>{f(-b,b,1);f(b,g.nE,9);f(g.nE,g.nK,4)};// patahan lantai tepat di batas ruas
  for(const g of grup){gs=g.geser;const X=lajur(g),lt=o=>n=>lantai(g,o,n);X.forEach(({o,a,b:c},i)=>{const f=lt(o);ambang=o.e;ruas(g,(p,q,k)=>balok(a,c,p,q,n=>f(n)-tb,f,WR.beton,D,0,k));if(!o.samping&&masuk.length)balok(a,c,-b,-b+tw,lantaiMin(g,-b)-tb*2.5,f,WR.beton);
    // tebal air: di hulu mengikuti muka waduk, bukaan pintu, atau isi lengan samping, lalu menebal di peluncur supaya terlihat
    const da=Math.min(tb*.9,H*.05),d0=o===Q?Math.min(da,o.a*.35):o.samping?Math.min(da,(o.e-o.es)*.7):saja?da:Math.max(.15,Math.min(da,muka-o.e)),dalam=n=>n<=b?d0:d0+(da-d0)*Math.min(1,(n-b)/(g.nE-b)*3),alir=saja||muka>=o.e-.01;
    if(o===Q&&!o.samping){for(let q=0;q<=o.n;q++){const v=o.s0+q*(o.b+o.pilar);balok(v,v+o.pilar,-b,b,o.e-tb,top,WR.beton)}
-     balok(o.s0,o.s1,-b-o.tebal,-b,o.e-tb*2.5,o.e,WR.beton);bangunPintu(o,(v,u,z)=>[...XY(v+gs(uQ+u),uQ+u),z,0,0,v],[...Array(o.n+1)].map((_,q)=>o.s0+q*(o.b+o.pilar)),o.e-tb*2.5)}
-   if(o.samping){const m=g.kiri?o.s1:o.s0,x0=Math.min(m,m+(g.kiri?1:-1)*tw*-1),w0=g.kiri?m-tw:m,w1=g.kiri?m:m+tw,nA=-b-o.w,f0=o===P?P.es:o.e;const dl=z0-tb*2,sg=g.kiri?-1:1,isiL=f0+d0;balok(o.s0,o.s1,nA-tw,-b,dl,f0,WR.beton);const l0=g.kiri?o.s0-tw:o.s1,l1=g.kiri?o.s0:o.s1+tw;balok(l0,l1,nA-tw,-b,dl,top,WR.beton);balok(o.s0-tw,o.s1+tw,nA-2*tw,nA-tw,dl,top,WR.beton);
+     balok(o.s0,o.s1,uQ,-b,o.e-tb*2.5,o.e,WR.beton);bangunPintu(o,(v,u,z)=>[...XY(v+gs(uQ+u),uQ+u),z,0,0,v],[...Array(o.n+1)].map((_,q)=>o.s0+q*(o.b+o.pilar)),o.e-tb*2.5)}
+   if(o.samping){if(g.arm)gs=n=>g.geser(n)+g.arm.n(n);const m=g.kiri?o.s1:o.s0,x0=Math.min(m,m+(g.kiri?1:-1)*tw*-1),w0=g.kiri?m-tw:m,w1=g.kiri?m:m+tw,nA=-b-o.w,f0=o===P?P.es:o.e;const dl=z0-tb*2,sg=g.kiri?-1:1,isiL=f0+d0;balok(o.s0,o.s1,nA-tw,-b,dl,f0,WR.beton);const l0=g.kiri?o.s0-tw:o.s1,l1=g.kiri?o.s0:o.s1+tw;balok(l0,l1,nA-tw,-b,dl,top,WR.beton);balok(o.s0-tw,o.s1+tw,nA-2*tw,nA-tw,dl,top,WR.beton);
      if(alir)balok(o.s0,o.s1,nA-tw,-b,0,isiL,WR.beton,A,1);
      if(o===P){balok(w0,w1,nA-tw,-b,dl,P.e,WR.beton);
       // air melimpah lewat ambang ke dalam lengan, hanya di bagian yang berhadapan dengan waduk
       if(alir){const h=saja?P.e+.3:Math.max(muka,P.e)+.1,n1=!saja?-b:-b-Math.max(0,U.mh*(top-h)),m1=m+sg*tw,m2=m+sg*tw*1.8,T=(s,n,z)=>[...XY(s+gs(n),n),z,0,0,s];if(n1>nA){empat(A,T(m,nA-tw,h),T(m1,nA-tw,h),T(m1,n1,h),T(m,n1,h),WR.beton,1,[0,0,1]);empat(A,T(m1,nA-tw,h),T(m2,nA-tw,isiL),T(m2,n1,isiL),T(m1,n1,h),WR.beton,1,[0,0,1])}}}
      else{balok(w0,w1,nA-tw,-b,dl,f0,WR.beton);balok(w0,w1,nA-tw,nA,f0,top,WR.beton);for(let q=0;q<=o.n;q++){const v=nA+o.pilar+q*(o.b+o.pilar);if(q===o.n)balok(w0,w1,v-o.pilar,-b,f0,top,WR.beton)}
-      bangunPintu(o,(v,u,z)=>{const s=m+sg*u;return[...XY(s,v),z,0,0,s]},[...Array(o.n+1)].map((_,q)=>nA+q*(o.b+o.pilar)),dl)}}
+      bangunPintu(o,(v,u,z)=>{const s=m+sg*u+gs(v);return[...XY(s,v),z,0,0,s]},[...Array(o.n+1)].map((_,q)=>nA+q*(o.b+o.pilar)),dl)}
+    gs=g.geser}
    ruas(g,(p,q,k)=>{if(alir||p>=g.nE)balok(a,c,p<b&&o===Q&&!o.samping?uQ:p,q,0,n=>n>g.nE?Math.max(olak+da*2,zr+.2):f(n)+dalam(n),WR.beton,A,1,k)});
    // air waduk sampai ke daun pintu atau mercu
    if(!saja&&!o.samping&&o!==Q&&muka>o.e)balok(a,c,-b,-b*.98,0,muka,DALAM,A,1)});
@@ -131,7 +144,7 @@ function susun(G,U,saja){const HG=window.HidroGeometri,D=wadah(),A=wadah(),S=U.S
   [0,1,2,0,2,3].forEach(m=>{const v=q[m],c=pekat(v);A.push(v[0],v[1],muka,0,0,1,c[0],0,0,1,0,0,0,1)})}
  // sungai hilir: bidang datar, tepinya dipotong oleh permukaan tanah
  {const N=20;for(let i=0;i<N;i++){const a=toeD*.96+(nD-toeD*.96)*i/N,c=toeD*.96+(nD-toeD*.96)*(i+1)/N,T=(n,k)=>[...[U.titik(S/2,0)[0]+n,yS+lS*.06*Math.sin((n-toeD)/L*9)+k*lS*.55],zr];empat(A,T(a,1),T(a,-1),T(c,-1),T(c,1),WR.beton,1,[0,0,1])}}
- const tk=(s,n,z)=>[...XY(s,n),z],label=[['Waduk',tk(S/2,nU*.62,muka)],['Puncak bendungan',tk(S*.28,0,top)],['Sungai hilir',[...XY(S/2,nD*.93),zr]]];if(P)label.push([rd&&!P.pisah?'Peluap':'Spillway',P.samping?tk((P.s0+P.s1)/2,-b-P.w*.6,top):tk(P.s,rd&&!P.pisah?0:b+(P.peluncur-b)*.3,rd&&!P.pisah?P.e:P.e-(P.e-olak)*.3)]);if(Q)label.push(['Pintu',Q.samping?tk(Q.s,-b-Q.w*.6,top):tk(Q.samping?Q.s0:Q.s,Q.samping?-b-Q.w*.6:uQ,Q.lantaiRumah+(Q.rumah?Q.tinggiRumah*1.35:1))]);
+ const tk=(s,n,z)=>[...XY(s,n),z],label=[['Waduk',tk(S/2,nU*.62,muka)],['Puncak bendungan',tk(S*.28,0,top)],['Sungai hilir',[...XY(S/2,nD*.93),zr]]];if(P)label.push([rd&&!P.pisah?'Peluap':'Spillway',P.samping?tk((P.s0+P.s1)/2+belok((P.s0+P.s1)/2,-b-P.w*.6),-b-P.w*.6,top):tk(P.s,rd&&!P.pisah?0:b+(P.peluncur-b)*.3,rd&&!P.pisah?P.e:P.e-(P.e-olak)*.3)]);if(Q)label.push(['Pintu',Q.samping?tk(Q.s,-b-Q.w*.6,top):tk(Q.samping?Q.s0+belok(Q.s0,-b-Q.w*.6):Q.s,Q.samping?-b-Q.w*.6:uQ,Q.lantaiRumah+(Q.rumah?Q.tinggiRumah*1.35:1))]);
  const c0=XY((sA+sB)/2,(nU+nD)/2);return{padat:D.isi(),air:A.isi(),label,butir:Math.max(.25,H*.075),trap:H<=20?3:H<=40?4:5,pusat:[c0[0],c0[1],z0+H*.3],jari:Math.hypot(nD-nU,L+sB-S-sA+2*tepi,H)*.5}}
 
 // Arsiran bahan di permukaan 3D (dipakai juga bendungan-peta3d.js): urugan = butiran kerikil dan batu, beton = abu-abu dengan garis lapisan cor, bintik, dan segitiga kecil seperti arsiran gambar teknik.
