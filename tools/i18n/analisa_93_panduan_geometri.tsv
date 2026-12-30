@@ -144,7 +144,7 @@ Kemiringan sisi rekahan: jarak mendatar tiap 1 m tegak.	Breach side slope: horiz
 Tempat rembesan mulai terbentuk. Hanya untuk cara runtuh rembesan.	Where the seepage hole starts. Only for piping failure.	渗漏开始形成的位置。仅用于管涌溃决。	浸透の穴ができ始める位置。パイピング破壊のみ。
 Membaca gambar	Reading the drawings	看懂图纸	図の見方
 Gambar dibuat dari isian Anda dan berubah setiap kali angkanya diganti.	The drawings are made from your inputs and change whenever a number changes.	图纸由您的输入生成，数值改变时随之更新。	図は入力から作られ、数値を変えるたびに更新されます。
-Bentuk keseluruhan. Geser untuk memutar, cubit untuk memperbesar.	The overall shape. Drag to rotate, pinch to zoom.	整体形状。拖动旋转，双指缩放。	全体の形。ドラッグで回転、ピンチで拡大します。
+Bentuk keseluruhan. Geser untuk memutar. Dua jari untuk memperbesar, menggeser, dan memutar.	The overall shape. Drag to rotate. Use two fingers to zoom, move, and turn.	整体形状。拖动可旋转。双指可缩放、移动和转动。	全体の形。ドラッグで回転。2本指で拡大、移動、回転ができます。
 Letak spillway, pintu, dan saluran terhadap as bendungan.	Position of the spillway, gates and channels relative to the dam axis.	溢洪道、闸门和渠道相对于坝轴线的位置。	ダム軸に対する洪水吐、ゲート、水路の位置。
 Lereng, lebar atas, dan lebar bawah tubuh.	Slopes, crest width and base width of the body.	坝体坡比、坝顶宽和坝底宽。	堤体の勾配、天端幅、底幅。
 Lembah, jalan puncak, mercu, dan pintu dilihat dari hulu ke hilir.	Valley, crest road, spillway crest and gates, looking downstream.	顺水流方向看到的河谷、坝顶道路、堰顶和闸门。	下流に向かって見た谷、天端道路、越流頂、ゲート。

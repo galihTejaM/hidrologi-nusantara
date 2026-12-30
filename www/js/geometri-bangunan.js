@@ -8,7 +8,7 @@
 // Taksiran hanya untuk menggambar dan selalu ditandai; taksiran tidak pernah masuk ke hitungan debit.
 (function(){'use strict';
 const KEL={urugan:'Bendungan urugan',beton:'Bendungan beton',checkdam:'Check dam',sabo:'Sabodam'};
-const JENIS={homogen:['urugan','Tanah homogen'],zonal:['urugan','Zonal, inti tegak'],miring:['urugan','Zonal, inti miring'],cfrd:['urugan','Batu, lapisan muka beton'],
+const JENIS={homogen:['urugan','Tanah homogen'],zonal:['urugan','Zona inti tegak'],miring:['urugan','Zona inti miring'],cfrd:['urugan','Batu, lapisan muka beton'],
  gaya:['beton','Gaya berat, beton biasa'],rcc:['beton','Gaya berat, beton padat gilas'],busur:['beton','Busur'],penopang:['beton','Berpenopang'],checkdam:['checkdam','Check dam'],sabo:['sabo','Sabodam']};
 const BUMI=6371008.8,rad=Math.PI/180,ada=v=>typeof v==='number'&&isFinite(v),pos=v=>ada(v)&&v>0;
 const kel=j=>JENIS[j]?JENIS[j][0]:'',urugan=j=>kel(j)==='urugan',rendah=j=>j==='checkdam'||j==='sabo';

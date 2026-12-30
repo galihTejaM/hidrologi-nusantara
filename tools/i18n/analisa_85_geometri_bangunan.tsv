@@ -120,8 +120,8 @@ juta m³. Diisi di	million m³. Entered in	百万 m³。输入位置：	百万 m
 lebar bawah	base width	底宽	底幅
 panjang puncak	crest length	坝顶长	天端長
 Tanah homogen	Homogeneous earthfill	均质土坝	均一型
-Zonal, inti tegak	Zoned, vertical core	分区坝，直心墙	ゾーン型、中央コア
-Zonal, inti miring	Zoned, inclined core	分区坝，斜心墙	ゾーン型、傾斜コア
+Zona inti tegak	Zoned, vertical core	分区坝，直心墙	ゾーン型、中央コア
+Zona inti miring	Zoned, inclined core	分区坝，斜心墙	ゾーン型、傾斜コア
 Batu, lapisan muka beton	Rockfill, concrete face	混凝土面板堆石坝	コンクリート表面遮水型ロックフィル
 Gaya berat, beton biasa	Gravity, conventional concrete	重力坝，常态混凝土	重力式、従来コンクリート
 Gaya berat, beton padat gilas	Gravity, roller-compacted concrete	重力坝，碾压混凝土	重力式、RCC
@@ -241,7 +241,7 @@ Hulu	Upstream	上游	上流
 Hilir	Downstream	下游	下流
 Tampak 3D	3D view	三维视图	3D表示
 3D	3D	三维	3D
-Geser untuk memutar, cubit untuk memperbesar.	Drag to rotate, pinch to zoom.	拖动可旋转，双指可缩放。	ドラッグで回転、ピンチで拡大。
+Geser untuk memutar. Dua jari untuk memperbesar, menggeser, dan memutar.	Drag to rotate. Use two fingers to zoom, move, and turn.	拖动可旋转。双指可缩放、移动和转动。	ドラッグで回転。2本指で拡大、移動、回転ができます。
 Terpisah dari tubuh	Separate from the dam	与坝体分离	堤体から独立
 Jarak spillway dari sandaran (m)	Spillway distance from abutment (m)	溢洪道距坝肩 (m)	洪水吐きと袖部の距離 (m)
 Jarak pintu dari sandaran (m)	Gate distance from abutment (m)	闸门距坝肩 (m)	ゲートと袖部の距離 (m)

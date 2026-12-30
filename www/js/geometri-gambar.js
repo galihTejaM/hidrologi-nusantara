@@ -165,7 +165,7 @@ function buat(G,U,F,T){if(!U.siap)return[];const K=x=>T(x),m=v=>F(v,2),el=v=>(v<
   g.teks(0,(D.daun[0][1]+D.kait[1])/2,`${K(D.radial?'Pintu radial':'Pintu sorong')} ${D.n} × (${m(D.b)} × ${m(a)})`,'pintu',{a:'end',dx:-12});g.teks(p0,e+a*.4,K('Pilar'),'beton',{a:hilir?'start':'end',dx:hilir?8:-8});
   g.elev(xK,ma,`${K('M.A.')} ${el(U.air)}`+bintang('air'),'air',{dx:10});g.teks(p0,e-tu-t,`${K('El. ambang')} ${el(e)}`,'beton',{a:'middle',dy:18});g.teks(xK,e-tu,`${K('Lantai hulu')} *`,'beton',{a:'start',dx:10,dy:-6});hilir?g.elev(jl[0]+U.bt*.1,top,`${K('El. puncak')} ${el(top)}`,tb,{dx:0}):g.elev(D.samping?h:x1,top,`${K('El. puncak')} ${el(top)}`,tb,{dx:18});g.teks(xR,e-jt+w,K(G.arah==='lain'?'Ke saluran lain':'Ke sungai'),'air',{a:'end',dy:-12});g.tegak(e,yb,hilir?H0-.6:-h,m(a),{px:-30});
   g.tanda={ambang:['p',hilir?xp*.6:h*.6,e],bukaan:hilir?['d',H0-1.6,e,H0-1.6,yb]:['d',-h-a*.55,e,-h-a*.55,yb],air:['p',xK+a*.5,ma],puncak:['p',(jl?jl[0]:h)+U.bt*(hilir?.35:.7),top],lantaiRumah:['p',H1-.2,lt-.1],...(D.radial?{engsel:['p',...D.poros],jariPintu:['d',...D.poros,...D.daun[5]]}:{}),...(D.rumah?{rumahPintu:['p',tg+h*.7,(lt+ta)/2+(ta-lt)*.25]}:{})};
-  g.kotak=[xK,e-tu-t-a*.5,Math.max(x2,x1)+a*.8,D.rumah?bub+.3:as+rt*1.5];g.box=[xK,bt-jt,xR,D.rumah?bub+.3:as+rt*1.5];g.pegang=[{id:'ambang',x:0,y:e,a:'y'},{id:'bukaan',x:0,y:e+a,a:'y',nilai:y=>Math.max(.1,y-e)}];g.bawah=2.6;out.push(g)}
+  g.kotak=[xK,e-tu-t-a*.5,Math.max(x2,x1)+a*.8,D.rumah?bub+.3:as+rt*1.5];g.box=[xK,bt-jt,xR,D.rumah?bub+.3:as+rt*1.5];g.pegang=[{id:'ambang',x:0,y:e,a:'y'},{id:'bukaan',x:0,y:e+a,a:'y',nilai:y=>Math.max(.1,y-e)}];g.bawah=5;out.push(g)}
  return out}
 
 // ---------- SVG ----------
@@ -176,24 +176,42 @@ function pola(aw){const p=(id,n,x,r)=>`<pattern id="${aw+id}" width="${n}" heigh
 function tata(v,W,o={}){const h=o.huruf||11,kiri=v.id==='atas'?h*3.4:h*1.6,kanan=h*1.6,atas=h*(!o.kepala?v.id==='atas'?3:5:v.id==='atas'?5.2:v.id==='peluncur'?6.2:['spillway','pintu'].includes(v.id)?4.8:6.8),bawah=h*(v.bawah||4.4),[x0,y0,x1,y1]=v.box,vx=(o.kepala&&W<560&&v.vxHp)||v.vx||1,k=Math.min((W-kiri-kanan)/(x1-x0),(o.tinggi?o.tinggi-atas-bawah:W*1.25)/((y1-y0)*vx)),geser=(W-kiri-kanan-k*(x1-x0))/2;
  return{W,kepala:o.kepala?[0,0,lebarTeks(o.judul||'',h*1.3,.6)+h,h*(vx>1?3.3:2)]:null,H:Math.round(atas+bawah+k*vx*(y1-y0)),k,vx,X:x=>kiri+geser+(x-x0)*k,Y:y=>atas+(y1-y)*k*vx,balikX:p=>(p-kiri-geser)/k+x0,balikY:p=>y1-(p-atas)/(k*vx)}}
 // ---------- letak tulisan ----------
-// Tiap tulisan dicoba di banyak tempat sekitar letak asalnya; dipilih yang tidak menimpa tulisan lain, sesedikit mungkin memotong garis,
-// dan paling dekat. Yang tergeser jauh diberi garis penunjuk. lh = lebar rata-rata huruf dibanding tingginya.
+const dekatGaris=(a,b,p)=>{const x=b[0]-a[0],y=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*x+(p[1]-a[1])*y)/(x*x+y*y||1)));return Math.hypot(a[0]+x*t-p[0],a[1]+y*t-p[1])};
+const silang=(a,b,c,d)=>{const s=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);return s(a,b,c)*s(a,b,d)<0&&s(c,d,a)*s(c,d,b)<0};
+// Tiap tulisan dicoba di banyak tempat sekitar letak asalnya; dipilih yang tidak menimpa tulisan lain, sesedikit mungkin memotong garis dan
+// menutupi bagian bangunan (makin kecil bagiannya, makin dihindari), dan paling dekat. Yang tergeser diberi panah putus-putus. lh = lebar rata-rata huruf dibanding tingginya.
 const lebarTeks=(s,h,lh)=>[...s].reduce((q,c)=>q+(c.charCodeAt(0)>0x2e80?1:/[ .,:()il1|·]/.test(c)?lh*.62:/[MWmw×]/.test(c)?lh*1.45:lh),0)*h;
-function potong(a,b,k){let t0=0,t1=1;const dx=b[0]-a[0],dy=b[1]-a[1];for(const[p,q]of[[-dx,a[0]-k[0]],[dx,k[2]-a[0]],[-dy,a[1]-k[1]],[dy,k[3]-a[1]]]){if(!p){if(q<0)return false}else{const r=q/p;if(p<0){if(r>t1)return false;if(r>t0)t0=r}else{if(r<t0)return false;if(r<t1)t1=r}}}return true}
-function letakTeks(v,t,h,lh=.6){const {X,Y}=t,u=h/11,L=[],G=[],K=[],garis=(...p)=>{for(let i=1;i<p.length;i++)G.push([p[i-1],p[i]])};
- for(const e of v.E){if(e.k==='g'){if(e.tepi!==0&&!(e.w<1)){const p=e.p.map(q=>[X(q[0]),Y(q[1])]);garis(...p,...(e.tutup?[p[0]]:[]))}}else if(e.k==='p')garis([X(e.x1),Y(e.y1)],[X(e.x2),Y(e.y2)]);
+function potong(a,b,k){if(a[0]<k[0]&&b[0]<k[0]||a[0]>k[2]&&b[0]>k[2]||a[1]<k[1]&&b[1]<k[1]||a[1]>k[3]&&b[1]>k[3])return false;let t0=0,t1=1;const dx=b[0]-a[0],dy=b[1]-a[1];for(const[p,q]of[[-dx,a[0]-k[0]],[dx,k[2]-a[0]],[-dy,a[1]-k[1]],[dy,k[3]-a[1]]]){if(!p){if(q<0)return false}else{const r=q/p;if(p<0){if(r>t1)return false;if(r>t0)t0=r}else{if(r<t0)return false;if(r<t1)t1=r}}}return true}
+const diDalam=(p,x,y)=>{let d=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])d=!d}return d};
+// panah putus-putus dari tepi tulisan a ke bagian yang ditunjuk b: hampir lurus bila dekat, melengkung halus bila jauh. sisi = ±1 arah lengkungnya.
+// Hasil: titik kendali, titik-titik di sepanjang garis, sudut ujung panah, dan jalur SVG garis serta kepalanya
+function penunjuk(a,b,h,sisi=1){const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,k=Math.min(h*2.6,l*Math.min(.2,.05+l/h*.014))*sisi,c=[(a[0]+b[0])/2-dy/l*k*2,(a[1]+b[1])/2+dx/l*k*2],P=[...Array(13)].map((_,i)=>{const t=i/12,w=1-t;return[w*w*a[0]+2*w*t*c[0]+t*t*b[0],w*w*a[1]+2*w*t*c[1]+t*t*b[1]]}),r=Math.atan2(b[1]-c[1],b[0]-c[0]),q=h*.62,n=v=>+v.toFixed(1),e=[b[0]-Math.cos(r)*q*.8,b[1]-Math.sin(r)*q*.8],u=m=>`${n(b[0]-Math.cos(r+m)*q)} ${n(b[1]-Math.sin(r+m)*q)}`;
+ return{c,P,r,garis:`M${n(a[0])} ${n(a[1])}Q${n(c[0])} ${n(c[1])} ${n(e[0])} ${n(e[1])}`,kepala:`M${n(b[0])} ${n(b[1])}L${u(.42)}L${u(-.42)}Z`}}
+function letakTeks(v,t,h,lh=.6){const {X,Y}=t,u=h/11,L=[],G=[],K=[],B=[],garis=(...p)=>{for(let i=1;i<p.length;i++)G.push([p[i-1],p[i]])};
+ for(const e of v.E){if(e.k==='g'){if((e.isi||e.penuh||e.alas)&&!e.pilar){const p=e.p.map(q=>[X(q[0]),Y(q[1])]);let l=0;p.forEach((a,i)=>{const b=p[(i+1)%p.length];l+=a[0]*b[1]-b[0]*a[1]});B.push({p,b:[Math.min(...p.map(q=>q[0])),Math.min(...p.map(q=>q[1])),Math.max(...p.map(q=>q[0])),Math.max(...p.map(q=>q[1]))],l:Math.abs(l)/2,k:e.l==='air'?.35:1})}if(e.tepi!==0&&!(e.w<1)){const p=e.p.map(q=>[X(q[0]),Y(q[1])]);garis(...p,...(e.tutup?[p[0]]:[]))}}else if(e.k==='p')garis([X(e.x1),Y(e.y1)],[X(e.x2),Y(e.y2)]);
   else if(e.k==='t')L.push({s:e.s,l:e.l,a:e.a||'middle',x:X(e.x)+(e.dx||0)*u,y:Y(e.y)+(e.dy||0)*u,ke:[X(e.x),Y(e.y)],lepas:e.lepas,p:2});
   else if(e.k==='d'){const y=Y(e.y)+(e.py||0)*u,a=X(e.x1),b=X(e.x2);garis([a-5,y],[b+5,y]);garis([a,Y(e.y)],[a,y]);garis([b,Y(e.y)],[b,y]);L.push({s:e.s,l:e.l,a:'middle',x:(a+b)/2,y:y-h*.42,ke:[(a+b)/2,y],p:0})}
   else if(e.k==='v'){const x=X(e.x)+(e.px||0)*u;garis([x,Y(e.y1)],[x,Y(e.y2)]);L.push({s:e.s,l:e.l,a:'middle',r:1,x:x-h*.42,y:(Y(e.y1)+Y(e.y2))/2,ke:[x,(Y(e.y1)+Y(e.y2))/2],p:-1})}
   else if(e.k==='e'){const x=X(e.x)+(e.dx||0)*u,y=Y(e.y)+(e.dy||0)*u,q=h*.5;K.push([x-q,y-q*1.6,x+q,y+1]);L.push({s:e.s,l:e.l,a:e.a||'start',x:e.a==='end'?x-q-4:x+q+4,y:y-3,balik:e.a==='end'?x+q+4:x-q-4,ke:[x,y],p:1})}
   else if(e.k==='u')K.push([X(e.x)-h*3,0,X(e.x),h*5])}
- const jejak=t.kepala?[t.kepala]:[],C=[];for(let i=0;i<=12;i++)for(let k=-9;k<=9;k++)for(const q of i?[-i,i]:[0])C.push([q*h*1.1,k*h*.55,Math.hypot(q*1.1,k*.7)]);C.sort((a,b)=>a[2]-b[2]);
+ // seberapa penting bagian gambar di satu titik (0 = kosong), dihitung sekali tiap petak 4 px dan hanya bila diperlukan
+ const pj=Math.ceil(t.W/4)+2,simpan=new Float32Array(pj*(Math.ceil(t.H/4)+2)).fill(-1),tutup=(x,y)=>{const a=Math.max(0,x>>2),b=Math.max(0,y>>2),m=b*pj+a;if(!(simpan[m]>=0)){let z=0;const x=a*4+2,y=b*4+2;for(const s of B)if(x>s.b[0]&&x<s.b[2]&&y>s.b[1]&&y<s.b[3]&&diDalam(s.p,x,y))z+=s.k*Math.min(1,h*h*84/(s.l||1));simpan[m]=z}return simpan[m]};
+ // nama air dan elevasi yang bertanda segitiga sudah jelas tanpa panah, kecuali jauh
+ const jauhPanah=q=>h*(q.l==='air'?4.5:q.p===1?3:1.4);
+ const jejak=t.kepala?[t.kepala]:[],T=[],C=[];for(let i=0;i<=12;i++)for(let k=-16;k<=16;k++)if(!(i>5&&i%2||Math.abs(k)>7&&k%2))for(const q of i?[-i,i]:[0])C.push([q*h*1.1,k*h*.55,Math.hypot(q*1.1,k*.7)]);C.sort((a,b)=>a[2]-b[2]);
  L.map((q,i)=>[q,i]).sort((a,b)=>a[0].p-b[0].p||a[1]-b[1]).forEach(([q])=>{const n=lebarTeks(q.s,h,lh),kotak=(x,y,a)=>{if(q.r)return[x-h*.92,y-n/2,x+h*.25,y+n/2];const x0=a==='middle'?x-n/2:a==='start'?x:x-n;return[x0,y-h*.92,x0+n,y+h*.28]};
-  let baik=null,nilai=Infinity;const coba=(x,y,a,d)=>{if(d*2.2>=nilai)return;let k=kotak(x,y,a);const gx=k[0]<3?3-k[0]:k[2]>t.W-3?t.W-3-k[2]:0,gy=k[1]<3?3-k[1]:k[3]>t.H-3?t.H-3-k[3]:0;if(gx||gy){x+=gx;y+=gy;k=[k[0]+gx,k[1]+gy,k[2]+gx,k[3]+gy];d+=(Math.abs(gx)+Math.abs(gy))/h*.5}
-   const jauh=(a,b)=>Math.hypot(Math.min(k[2],Math.max(k[0],a))-a,Math.min(k[3],Math.max(k[1],b))-b);let c=d*2.2+(!q.r&&!q.lepas&&q.p>0?Math.max(0,jauh(...q.ke)/h-1.2)*4:0);for(const b of jejak){const w=Math.min(k[2],b[2])-Math.max(k[0],b[0])+3,g=Math.min(k[3],b[3])-Math.max(k[1],b[1])+2;if(w>0&&g>0)c+=400+w*g}for(const b of K)if(k[0]<b[2]&&k[2]>b[0]&&k[1]<b[3]&&k[3]>b[1])c+=60;if(c>=nilai)return;
-   const m=[k[0]+1,k[1]+h*.15,k[2]-1,k[3]-h*.15];for(const g of G)if(potong(g[0],g[1],m)){c+=5;if(c>=nilai)return}nilai=c;baik={x,y,a,k,d}};
+  let baik=null,nilai=Infinity;const coba=(x,y,a,d)=>{if(d*1.1>=nilai)return;let k=kotak(x,y,a);const gx=k[0]<3?3-k[0]:k[2]>t.W-3?t.W-3-k[2]:0,gy=k[1]<3?3-k[1]:k[3]>t.H-3?t.H-3-k[3]:0;if(gx||gy){x+=gx;y+=gy;k=[k[0]+gx,k[1]+gy,k[2]+gx,k[3]+gy];d+=(Math.abs(gx)+Math.abs(gy))/h*.5}
+   const jauh=(a,b)=>Math.hypot(Math.min(k[2],Math.max(k[0],a))-a,Math.min(k[3],Math.max(k[1],b))-b);const bebas=!q.r&&!q.lepas&&q.p>0,jr=bebas?jauh(...q.ke):0;let c=d*(bebas?1.1:2.2)+Math.max(0,jr/h-1.2)*1.1+Math.max(0,jr/h-5)*2.5;for(const b of jejak){const w=Math.min(k[2],b[2])-Math.max(k[0],b[0])+3,g=Math.min(k[3],b[3])-Math.max(k[1],b[1])+2;if(w>0&&g>0)c+=400+w*g}for(const b of K)if(k[0]<b[2]&&k[2]>b[0]&&k[1]<b[3]&&k[3]>b[1])c+=60;if(c>=nilai)return;
+   const m=[k[0]+1,k[1]+h*.15,k[2]-1,k[3]-h*.15];for(const g of G)if(potong(g[0],g[1],m)){c+=6;if(c>=nilai)return}
+   // bagian bangunan yang tertutup tulisan, dan panah yang akan melintasi tulisan atau panah lain
+   if(bebas){let z=0;for(let i=0;i<5;i++){const x=k[0]+(k[2]-k[0])*(i+.5)/5;z+=tutup(x,k[1]+h*.25)+tutup(x,k[3]-h*.25)}c+=z*1.7;if(c>=nilai)return;
+    for(const b of T)if(potong(b[0],b[1],k))c+=26;
+    if(jr>jauhPanah(q)){const a=[Math.min(k[2],Math.max(k[0],q.ke[0])),Math.min(k[3],Math.max(k[1],q.ke[1]))];for(const b of jejak)if(potong(a,q.ke,b))c+=26;for(const b of T)if(silang(a,q.ke,b[0],b[1]))c+=9;for(const o of L)if(o!==q&&o.p>0&&Math.hypot(o.ke[0]-q.ke[0],o.ke[1]-q.ke[1])>h*.5&&dekatGaris(a,q.ke,o.ke)<h*.7)c+=9;if(c>=nilai)return}}
+   nilai=c;baik={x,y,a,k,d}};
   for(const[dx,dy,d]of C){if(q.r){if(Math.abs(dx)<=h*4.5)coba(q.x+dx,q.y+dy*1.6,'middle',d)}else{coba(q.x+dx,q.y+dy,q.a,d);if(q.balik!==undefined)coba(q.balik+dx,q.y+dy,q.a==='end'?'start':'end',d+.6)}}
-  jejak.push(baik.k);Object.assign(q,baik);const [a,b,c,d]=baik.k,px=Math.min(c,Math.max(a,q.ke[0])),py=Math.min(d,Math.max(b,q.ke[1]));q.tunjuk=!q.r&&!q.lepas&&q.p>0&&Math.hypot(px-q.ke[0],py-q.ke[1])>h*2.2?[px,py]:null});return L}
+  jejak.push(baik.k);Object.assign(q,baik);const [a,b,c,d]=baik.k,px=Math.min(c,Math.max(a,q.ke[0])),py=Math.min(d,Math.max(b,q.ke[1]));q.tunjuk=!q.r&&!q.lepas&&q.p>0&&Math.hypot(px-q.ke[0],py-q.ke[1])>jauhPanah(q)?[px,py]:null;if(q.tunjuk)T.push([q.tunjuk,q.ke])});
+ // arah lengkung panah dipilih yang paling sedikit melintasi tulisan lain
+ L.forEach(q=>{if(!q.tunjuk)return;const z=h*.25,k=q.k,a=[q.tunjuk[0]+(q.ke[0]>k[2]?z:q.ke[0]<k[0]?-z:0),q.tunjuk[1]+(q.ke[1]>k[3]?z:q.ke[1]<k[1]?-z:0)];let m=1e9;for(const s of[1,-1]){const g=penunjuk(a,q.ke,h,s),c=g.P.reduce((n,p)=>n+L.filter(o=>o!==q&&p[0]>o.k[0]&&p[0]<o.k[2]&&p[1]>o.k[1]&&p[1]<o.k[3]).length*5+(p[0]<2||p[0]>t.W-2||p[1]<2||p[1]>t.H-2?3:0),0)+(s*(q.ke[0]-a[0])>0?0:.5);if(c<m){m=c;q.panah=g}}});return L}
 
 function isiSvg(v,t,o){const h=o.huruf||11,n=x=>+x.toFixed(1),{X,Y}=t,s=[],
   gr=(p,l,e={})=>`<path d="${p.map((q,i)=>(i?'L':'M')+n(X(q[0]))+' '+n(Y(q[1]))).join('')}${e.tutup?'Z':''}" fill="${e.f||'none'}"${l?` stroke="${w(l)}" stroke-width="${n((e.w||(l==='air'?.8:l==='pintu'?2.6:1.5))*h/11)}" stroke-linejoin="round"`:''}${e.putus?` stroke-dasharray="${e.putus}"`:''}/>`,
@@ -207,7 +225,7 @@ function isiSvg(v,t,o){const h=o.huruf||11,n=x=>+x.toFixed(1),{X,Y}=t,s=[],
   else if(e.k==='v'){const x=X(e.x)+(e.px||0)*h/11,a=Y(e.y1),b=Y(e.y2);s.push(px(x-5,a,x+5,a,'ukur'),px(x-5,b,x+5,b,'ukur'),px(x,a+5,x,b-5,'ukur',1.2),mr(x,a),mr(x,b));if(ada(e.dari))s.push(`<path d="M${n(X(0))} ${n(b)}H${n(x)}" stroke="${w('ukur')}" stroke-width=".8" stroke-dasharray="4 4"/>`)}
   else if(e.k==='e'){const x=X(e.x)+(e.dx||0)*h/11,y=Y(e.y)+(e.dy||0)*h/11,q=h*.45;s.push(`<path d="M${n(x)} ${n(y)}l${n(-q)} ${n(-q*1.5)}h${n(2*q)}z" fill="#fff" stroke="${w(e.l)}" stroke-width="1.4"/>`)}}
  if(o.kepala){s.push(`<text x="${n(h*.9)}" y="${n(h*1.7)}" font-size="${n(h*1.25)}" font-weight="700" fill="${w('teks')}">${aman(o.judul)}</text>`);if(t.vx>1)s.push(`<text x="${n(h*.9)}" y="${n(h*3)}" font-size="${h}" fill="${w('tanah')}">${aman(o.kepala(t.vx))}</text>`)}
- const T=letakTeks(v,t,h);T.forEach(q=>{if(q.tunjuk)s.push(px(q.ke[0],q.ke[1],q.tunjuk[0],q.tunjuk[1],q.l,1),`<circle cx="${n(q.ke[0])}" cy="${n(q.ke[1])}" r="2.2" fill="${w(q.l)}"/>`)});
+ const T=letakTeks(v,t,h);T.forEach(q=>{if(q.panah)s.push(`<path d="${q.panah.garis}" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="${n(h*.3)}" stroke-linecap="round"/><path d="${q.panah.garis}" fill="none" stroke="${w(q.l)}" stroke-width="${n(h*.12)}" stroke-dasharray="${n(h*.42)} ${n(h*.3)}" class="gbtj"/><path d="${q.panah.kepala}" fill="${w(q.l)}" stroke="#fff" stroke-width=".7"/>`)});
  T.forEach(q=>s.push(`<text x="${n(q.x)}" y="${n(q.y)}" text-anchor="${q.a}" font-size="${h}" font-weight="600" fill="${w(q.l)}"${q.r?` transform="rotate(-90 ${n(q.x)} ${n(q.y)})"`:''} paint-order="stroke" stroke="#fff" stroke-width="${n(h*.3)}" stroke-linejoin="round">${aman(q.s)}</text>`));return s.join('')}
 const HURUF='font-family="Inter,Roboto,\'Noto Sans\',Arial,sans-serif"';
 // satu gambar untuk layar; o = {W, tinggi, huruf, awal (awalan id pola), pegang}
@@ -239,9 +257,9 @@ function dxf(V){const o=[],w=(...a)=>{for(let i=0;i<a.length;i+=2)o.push(a[i],a[
    else if(e.k==='e'){const x=e.x+(e.dx||0)*e1,y=e.y-(e.dy||0)*e1;pl([[x,y],[x-u*.4,y+u*.6],[x+u*.4,y+u*.6]],e.l,1)}}
   // letak tulisan memakai cara yang sama dengan layar, pada kertas dengan tinggi huruf 11 satuan
   const q=11/u,m=11*14,k={W:(x1-x0)*q+2*m,H:(y1-y0)*q+2*m,X:x=>m+(x-x0)*q,Y:y=>m+(y1-y)*q},bx=p=>x0+(p-m)/q,by=p=>y1-(p-m)/q;
-  letakTeks(v,k,11,.95).forEach(e=>{if(e.tunjuk)ln([bx(e.ke[0]),by(e.ke[1])],[bx(e.tunjuk[0]),by(e.tunjuk[1])],e.l);t(bx(e.x),by(e.y),e.s,e.l,e.a,e.r?90:0)})
+  letakTeks(v,k,11,.95).forEach(e=>{if(e.panah){const P=e.panah.P,r=e.panah.r;for(let i=0;i<12;i+=2)ln([bx(P[i][0]),by(P[i][1])],[bx(P[i+1][0]),by(P[i+1][1])],e.l);[.42,-.42].forEach(m=>ln([bx(e.ke[0]),by(e.ke[1])],[bx(e.ke[0]-Math.cos(r+m)*7),by(e.ke[1]-Math.sin(r+m)*7)],e.l))}t(bx(e.x),by(e.y),e.s,e.l,e.a,e.r?90:0)})
   gy-=(y1-y0)+u*20}
  w(0,'ENDSEC',0,'EOF');return o.join('\n')+'\n'}
-const API={LAP,lembar,buat,tata,letakTeks,svg,lembarSvg,arsir,dxf};
+const API={LAP,lembar,buat,tata,letakTeks,penunjuk,svg,lembarSvg,arsir,dxf};
 if(typeof window!=='undefined')window.HidroGambarBangunan=API;if(typeof module!=='undefined'&&module.exports)module.exports=API;
 })();
