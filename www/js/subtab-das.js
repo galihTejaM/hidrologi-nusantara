@@ -16,7 +16,7 @@ function wajib(c){let el=c.querySelector(':scope>.sdwj');const S=subDas();
  if(!h){if(el)el.remove();c.__wj=0;return}
  if(!el){el=document.createElement('div');el.className='er sdwj';c.querySelector(':scope>h2').insertAdjacentElement('afterend',el)}if(el.__h!==h){el.__h=h;el.innerHTML=h}
  if(!c.__wj&&c.classList.contains('min')){c.__wj=1;buka(c)}}
-function buka(c,satu){if(!c||!c.classList.contains('min'))return;const h=c.querySelector(':scope>h2');if(h&&h.dataset.k&&typeof ccSet==='function')ccSet(ccSimpan(h.dataset.k,6),false);c.classList.remove('min');if(satu)ccSatu(c)}
+function buka(c,satu){if(!c||!c.classList.contains('min'))return;const h=c.querySelector(':scope>h2'),y=h?h.getBoundingClientRect().top:0;if(h&&h.dataset.k&&typeof ccSet==='function')ccSet(ccSimpan(h.dataset.k,6),false);c.classList.remove('min');if(satu)ccSatu(c,y)}
 // tabel panjang dilipat (Des 2026, "lebih ringkas per subbab"): daftar sub-DAS dan tabel parameter sungai di 3.1;
 // bagian sungai utama (#rivcard, digabung ke 3.1 Des 2026) menampilkan satu baris angka utama dan profil memanjang. Buka/tutup diingat selama sesi.
 const LBK={};
