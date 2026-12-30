@@ -28,12 +28,22 @@ const sahKurva=(E,S)=>E.length>=2&&E.every((v,i)=>!i||v>E[i-1])&&S.every((v,i)=>
 
 // Daun pintu dan alat pengangkatnya, hanya untuk gambar 2D dan 3D. u = jarak ke hilir dari bibir daun saat tertutup.
 // Daun radial = busur berpusat di engsel; bukaan yang digambar 0,35 tinggi pintu. Ukuran rumah pengangkat ditaksir dari ukuran pintu.
-function pengangkat(G,D,air){const {a,e}=D,w=a*.35,o={rumah:G.rumahPintu!=='tidak',tiapPilar:G.rumahPintu==='pilar',tebal:Math.max(3.2,Math.min(7,2.4+a*.5)),lantaiRumah:Math.max(G.puncak,e+a*(D.radial?1.45:2.1))+.3,buka:w,dinding:Math.min(air,G.puncak)>e+a*1.3};o.tinggiRumah=Math.max(2.6,Math.min(4.2,o.tebal*.75));
- if(D.radial){const T=D.engsel-e,r=pos(G.jariPintu)&&G.jariPintu>Math.abs(T)?G.jariPintu:Math.max(a*1.25,Math.abs(T)*1.15),sn=v=>Math.asin(Math.max(-1,Math.min(1,v))),ut=Math.sqrt(r*r-T*T),lebar=sn(T/r)-sn((T-a*1.04)/r),f0=sn((T-w)/r);
-  o.jari=r;o.poros=[ut,D.engsel];o.daun=[...Array(11)].map((_,i)=>{const f=f0-lebar*i/10;return[ut-r*Math.cos(f),D.engsel-r*Math.sin(f)]});o.uDinding=Math.min(0,ut-r*Math.cos(sn((T-a)/r)))}
- else{o.daun=[[0,e+w],[0,e+w+a*1.04]];o.uDinding=null}
- // tali tegak dari tromol ke tepi atas daun
- o.kait=o.daun[o.daun.length-1];return o}
+// Letak: pintu sorong di hulu jalan puncak, pintu radial di hilirnya, supaya lengan tidak menembus jalan dan daun bebas berputar naik.
+// Tali radial: tegak dari tromol, menyinggung lalu menempel di muka hulu daun, terikat dekat tepi bawah (USACE EM 1110-2-2702 par. 3-2).
+function pengangkat(G,D,air,bt){const {a,e}=D,datar=G.lantaiRumah==='sejajar',tl=.45,tb=Math.max(.12,Math.min(.25,D.b*.025)),o={rumah:G.rumahPintu!=='tidak',tiapPilar:G.rumahPintu==='pilar',tebal:Math.max(3.2,Math.min(7,2.4+a*.5)),tebalTali:tb,datar,dinding:Math.min(air,G.puncak)>e+a*1.3},h=o.tebal/2;o.tinggiRumah=Math.max(2.6,Math.min(4.2,o.tebal*.75));
+ let atas,daun,uB=0;o.rumah0=-h;
+ if(D.radial){const T=D.engsel-e,r=pos(G.jariPintu)&&G.jariPintu>Math.abs(T)?G.jariPintu:Math.max(a*1.25,Math.abs(T)*1.15),jp=v=>Math.max(-1,Math.min(1,v)),sn=v=>Math.asin(jp(v)),ut=Math.sqrt(r*r-T*T),lebar=sn(T/r)-sn((T-a*1.04)/r),uT=ut-r-tb/2;
+  const letak=(f,R)=>[ut-R*Math.cos(f),D.engsel-R*Math.sin(f)];o.jari=r;o.poros=[ut,D.engsel];o.rumah0=uT-.4;o.uDinding=uT-.1;
+  // titik tertinggi daun yang berada di bawah lantai rumah bila bibirnya setinggi w di atas ambang
+  atas=w=>D.engsel+r*Math.sin(Math.min(Math.PI/2,lebar-sn((T-w)/r),Math.acos(jp((ut-o.rumah0-2*h)/r))));
+  daun=w=>{const f0=sn((T-w)/r),fk=f0-lebar*.08,R=r+tb/2;o.daun=[...Array(11)].map((_,i)=>letak(f0-lebar*i/10,r));o.tali=fk>0?[...Array(9)].map((_,i)=>letak(fk*(1-i/8),R)):[letak(fk,R)];o.kait=o.tali[o.tali.length-1];o.ikat=o.tali[0];o.uTali=uT};
+  o.garis=D.samping?0:bt/2+.9-uT;uB=D.samping?0:-o.garis-bt/2}
+ else{atas=w=>e+w+a*1.04;daun=w=>{o.daun=[[0,e+w],[0,e+w+a*1.04]];o.uDinding=null;o.uTali=Math.max(.3,a*.07)/2;o.kait=o.ikat=[o.uTali,o.daun[1][1]];o.tali=[o.kait]};o.garis=D.samping?0:-bt/2-h}
+ o.jalan=D.samping?null:[-o.garis-bt/2,-o.garis+bt/2];o.tengahRumah=o.rumah0+h;o.uMulai=uB-(D.radial&&!D.samping?h:Math.max(h,-o.rumah0));o.uAmbang=uB;
+ o.lantaiRumah=datar?G.puncak+.05:Math.max(G.puncak+2.5,e+a*(D.radial?1.45:2.1),atas(a)+tl+.2)+.3;o.sempit=datar&&atas(a)>o.lantaiRumah-tl;
+ let w=a*.35;while(w>a*.02&&atas(w)>o.lantaiRumah-tl-.1)w-=a*.03;o.buka=Math.max(a*.02,w);daun(o.buka);
+ // ujung hilir pilar; lantai di bawah pintu datar sampai di sini
+ o.uPilar=D.radial?Math.max(o.poros[0]+a*.18,o.rumah0+2*h):h;o.puncakPilar=D.radial?Math.min(G.puncak-.6,D.engsel+a*.25):0;o.datarSampai=D.samping?0:Math.max(bt/2,o.garis+o.uPilar);return o}
 
 // G = isian lengkap (angka NaN bila kosong). Hasil: ukuran yang dipakai gambar, dengan daftar kira = nama ukuran yang ditaksir
 function ukuran(G){const kira=[],pakai=(nm,v,t)=>{if(ada(v))return v;kira.push(nm);return t},j=G.jenis,U={kira};
@@ -57,7 +67,7 @@ function ukuran(G){const kira=[],pakai=(nm,v,t)=>{if(ada(v))return v;kira.push(n
  // bangunan pada tubuh: pelimpah dan pintu
  const P=U.P=G.pelimpah==='tidak'||!pos(G.lebar)||!ada(G.mercu)?null:{w:G.lebar,e:G.mercu,samping:G.pelimpah==='samping',pisah:G.pelimpah==='pisah',sisi:G.sisiPelimpah,jarak:G.jarakPelimpah,serong:G.serongPelimpah};
  const D=U.D=G.pintu==='tidak'||!pos(G.lebarPintu)||!pos(G.bukaan)||!ada(G.ambang)?null:{n:Math.max(1,Math.round(pos(G.jumlahPintu)?G.jumlahPintu:1)),b:G.lebarPintu,a:G.bukaan,e:G.ambang,radial:G.pintu==='radial',samping:G.letakPintu==='lengan',pisah:G.letakPintu==='pisah',sisi:G.sisiPintu,jarak:G.jarakPintu,serong:G.serongPintu};
- if(D){D.pilar=Math.max(1,D.b*.15);D.w=D.n*D.b+(D.n+1)*D.pilar;if(D.radial)D.engsel=pakai('engsel',G.engsel,D.e+D.a*.8);Object.assign(D,pengangkat(G,D,U.air))}
+ if(D){D.pilar=Math.max(1,D.b*.15);D.w=D.n*D.b+(D.n+1)*D.pilar;if(D.radial)D.engsel=pakai('engsel',G.engsel,D.e+D.a*.8);Object.assign(D,pengangkat(G,D,U.air,U.bt))}
  if(P){P.kolam=pakai('kolam',pos(G.kolam)?G.kolam:NaN,Math.max(8,H*.5));P.olak=pakai('olak',G.olak,G.dasar-Math.min(4,H*.06));P.jatuh=Math.max(.5,P.e-P.olak);
   P.peluncur=pakai('peluncur',pos(G.peluncur)?G.peluncur:NaN,Math.max(P.jatuh*(rendah(j)?.3:ur?U.ml:.8),U.ml*(P.e-G.dasar)+U.bt/2));P.m=P.peluncur/P.jatuh;
   if(P.samping){P.ws=pakai('salLebar',pos(G.salLebar)?G.salLebar:NaN,Math.max(6,P.w*.25));P.es=pakai('salDasar',G.salDasar,P.e-Math.max(3,H*.12))}}
@@ -118,6 +128,7 @@ function periksa(G){const o=[],w=(id,t)=>o.push({id,t,k:'wajib'}),x=(id,t)=>o.pu
   if((U.P||U.D)&&U.pakai>U.S*.9)x(U.P?'lebar':'lebarPintu','Spillway dan pintu lebih lebar dari puncak bangunan');
   if(U.ujung>U.S)x(ada(G.jarakPelimpah)&&U.P?'jarakPelimpah':'jarakPintu','Jarak dari sandaran melewati panjang puncak');
   if(U.P&&U.P.samping&&U.P.es>=U.P.e)x('salDasar','Dasar saluran samping harus di bawah mercu');
+  if(U.D&&U.D.sempit)x('lantaiRumah','Lantai sejajar jalan terlalu rendah untuk mengangkat daun pintu; pilih lantai tinggi');
   U.kira.forEach(k=>o.push({id:KE[k]||k,t:NAMA[k],k:'kira'}))}
  return o}
 
