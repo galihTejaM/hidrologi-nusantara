@@ -1,0 +1,193 @@
+// Buku panduan mengisi geometri (panduan-geometri.js). Angka ditulis utuh supaya kalimatnya diterjemahkan persis.
+Menentukan bentuk potongan melintang dan taksiran ukurannya.	Determines the cross-section shape and the estimated dimensions.	决定横断面形状及各尺寸的估算值。	横断面の形と寸法の推定値を決めます。
+Elevasi tanah terendah di bawah tubuh bangunan.	Lowest ground elevation under the structure.	建筑物底部最低的地面高程。	構造物の下で最も低い地盤の標高。
+Elevasi jalan atau sisi atas tubuh bangunan.	Elevation of the crest road or top of the structure.	坝顶道路或建筑物顶面的高程。	天端道路または構造物上面の標高。
+Lebar puncak dari sisi hulu ke sisi hilir.	Crest width from the upstream edge to the downstream edge.	坝顶从上游边到下游边的宽度。	天端の上流端から下流端までの幅。
+Garis puncak bendungan dilihat dari atas.	Line of the dam crest seen from above.	从上方看的坝顶轴线。	上から見たダム天端の線。
+Arah tonjolan as yang melengkung; umumnya ke hulu.	Side the curved axis bulges to; usually upstream.	弯曲轴线凸出的方向，通常朝上游。	曲線の軸がふくらむ向き。通常は上流側です。
+Isi salah satu: tinggi lengkung f, jari-jari R, atau sudut pusat. Ukuran lainnya dihitung sendiri.	Enter one of these: rise f, radius R, or central angle. The others are calculated automatically.	填写其中一项：矢高 f、半径 R 或圆心角，其余自动计算。	矢高 f、半径 R、中心角のいずれか一つを入力します。残りは自動で計算されます。
+Jarak lurus dari sandaran kiri ke sandaran kanan. Tidak perlu diisi bila koordinat kedua sandaran terisi.	Straight distance from the left to the right abutment. Not needed when both abutment coordinates are entered.	左坝肩到右坝肩的直线距离。两侧坝肩坐标都已填写时无需填写。	左袖部から右袖部までの直線距離。両方の座標を入力した場合は不要です。
+Lebar bagian datar di dasar lembah, tepat di bawah as.	Width of the flat valley floor directly under the axis.	轴线正下方谷底平坦部分的宽度。	軸の真下にある谷底の平らな部分の幅。
+Lintang ujung kiri as. Lintang selatan bernilai negatif.	Latitude of the left end of the axis. Southern latitudes are negative.	轴线左端的纬度。南纬为负值。	軸の左端の緯度。南緯は負の値です。
+Bujur ujung kiri as.	Longitude of the left end of the axis.	轴线左端的经度。	軸の左端の経度。
+Lintang ujung kanan as.	Latitude of the right end of the axis.	轴线右端的纬度。	軸の右端の緯度。
+Bujur ujung kanan as.	Longitude of the right end of the axis.	轴线右端的经度。	軸の右端の経度。
+Pasangan elevasi dan volume tampungan, satu baris tiap elevasi, dari dasar sampai puncak.	Pairs of elevation and storage volume, one row per elevation, from the base to the crest.	高程与库容的对应值，每个高程一行，从底部到坝顶。	標高と貯水量の組。標高ごとに 1 行、底部から天端まで入力します。
+Muka air waduk saat hitungan dimulai. Bila kosong, digunakan elevasi mercu.	Reservoir level when the calculation starts. If empty, the crest elevation of the spillway is used.	计算开始时的水库水位。留空则采用溢洪道堰顶高程。	計算開始時の貯水位。空欄の場合は洪水吐の越流頂標高を使います。
+Hanya bila lengkung kapasitas tidak ada.	Only when there is no capacity curve.	仅在没有库容曲线时填写。	容量曲線がない場合のみ入力します。
+Di tubuh bendungan, di lengan samping, atau terpisah dari tubuh.	On the dam body, on a side arm, or separate from the body.	在坝体上、在侧臂上，或与坝体分开。	堤体上、側方の腕、または堤体から離れた位置。
+Kiri, tengah, atau kanan, dilihat menghadap hilir.	Left, middle or right, seen facing downstream.	面向下游时的左侧、中间或右侧。	下流を向いて見た左、中央、右。
+Dari ujung puncak di sisi yang dipilih sampai tepi spillway.	From the crest end on the chosen side to the edge of the spillway.	从所选一侧的坝顶端部到溢洪道边缘的距离。	選んだ側の天端の端から洪水吐の縁までの距離。
+Sudut belok peluncur ke arah sungai; 0 berarti tegak lurus as.	Angle by which the chute turns toward the river; 0 means perpendicular to the axis.	陡槽转向河道的角度；0 表示垂直于轴线。	シュートが河川側へ曲がる角度。0 は軸に直角です。
+Elevasi ambang spillway. Air mulai melimpas di atas elevasi ini.	Elevation of the spillway crest. Water starts to spill above this elevation.	溢洪道堰顶的高程。水位高于此高程时开始溢流。	洪水吐の越流頂の標高。水位がこれを超えると越流が始まります。
+Panjang ambang yang dilewati air.	Length of the crest that water flows over.	过水堰顶的长度。	水が越える越流頂の長さ。
+Koefisien rumus debit ambang Q = C × lebar × H^1,5.	Coefficient in the weir formula Q = C × width × H^1.5.	堰流公式 Q = C × 宽度 × H^1.5 中的系数。	堰の公式 Q = C × 幅 × H^1.5 の係数。
+Lebar saluran di belakang mercu yang menampung air limpasan.	Width of the channel behind the crest that collects the spilled water.	堰顶后方汇集溢流水的侧槽宽度。	越流頂の背後で越流水を受ける水路の幅。
+Harus lebih rendah dari mercu supaya air dapat jatuh ke saluran.	Must be lower than the crest so that water can fall into the channel.	必须低于堰顶，水才能落入侧槽。	水が水路に落ちるよう、越流頂より低くします。
+Panjang saluran curam dari mercu sampai kolam olak, diukur mendatar.	Length of the steep channel from the crest to the stilling basin, measured horizontally.	从堰顶到消力池的陡槽长度，按水平方向量取。	越流頂から減勢池までの急勾配水路の長さ（水平距離）。
+Panjang kolam peredam energi di kaki peluncur.	Length of the energy-dissipating basin at the foot of the chute.	陡槽末端消能池的长度。	シュート下端にある減勢池の長さ。
+Pintu sorong bergerak naik lurus; pintu radial berputar pada engsel.	A sluice gate moves straight up; a radial gate rotates on its trunnion.	平板闸门垂直提升；弧形闸门绕支铰转动。	スライドゲートは真上に動き、ラジアルゲートはトラニオンを軸に回転します。
+Banyaknya pintu yang dibuka bersamaan dengan ukuran sama.	Number of gates of the same size opened at the same time.	同时开启的同尺寸闸门数量。	同時に開ける同じ寸法のゲートの数。
+Lebar bersih satu pintu, tanpa pilar.	Clear width of one gate, without piers.	单扇闸门的净宽，不含闸墩。	ピアを除いたゲート 1 門の純幅。
+Tinggi celah yang dibuka, bukan tinggi daun pintu. Bukaan 10 cm diisi 0,1.	Height of the opened gap, not the height of the gate leaf. For an opening of 10 cm enter 0.1.	开启缝隙的高度，不是闸门门叶高度。开度 10 cm 填 0.1。	開いたすき間の高さで、扉体の高さではありません。10 cm の開度なら 0.1 と入力します。
+Elevasi lantai di bawah pintu.	Elevation of the floor under the gate.	闸门下方底板的高程。	ゲートの下の床の標高。
+Elevasi titik putar daun pintu radial.	Elevation of the pivot point of the radial gate.	弧形闸门转动中心的高程。	ラジアルゲートの回転軸の標高。
+Jarak dari engsel ke pelat daun pintu.	Distance from the trunnion to the gate skin plate.	支铰到闸门面板的距离。	トラニオンからスキンプレートまでの距離。
+Air melimpas puncak, atau rembesan di bagian atas, tengah, atau bawah tubuh.	Water overtops the crest, or seepage in the upper, middle or lower part of the body.	水流漫过坝顶，或坝体上部、中部、下部发生渗漏。	天端からの越流、または堤体の上部、中部、下部での浸透。
+Tempat rekahan mulai terbentuk.	Place where the breach starts to form.	溃口开始形成的位置。	決壊口ができ始める場所。
+Elevasi air waduk ketika bendungan mulai runtuh.	Reservoir level when the dam starts to fail.	大坝开始溃决时的水库水位。	ダムが決壊し始めるときの貯水位。
+Kosongkan untuk urugan, karena dihitung dengan rumus. Wajib diisi untuk beton.	Leave empty for embankment dams, because it is calculated by formula. Required for concrete dams.	土石坝留空，由公式计算。混凝土坝必须填写。	フィルダムは公式で計算するため空欄にします。コンクリートダムでは必須です。
+Lama rekahan melebar sampai selesai. Wajib diisi untuk beton.	Time for the breach to finish widening. Required for concrete dams.	溃口扩展到最终宽度所需的时间。混凝土坝必须填写。	決壊口が広がり終わるまでの時間。コンクリートダムでは必須です。
+Mulai dari sini	Start here	从这里开始	はじめに
+Buku ini menunjukkan isian yang diperlukan untuk tiap susunan bangunan, lengkap dengan gambar dan angka contohnya.	This book shows the inputs needed for each arrangement of structures, with drawings and example numbers.	本手册说明每种布置形式需要填写的内容，并附有图形和示例数值。	この本では、構造物の配置ごとに必要な入力を図と例の数値つきで示します。
+Pilih jenis bangunan, lalu isi elevasi dasar dan elevasi puncak. Gambarnya langsung muncul.	Choose the structure type, then enter the base and crest elevations. The drawing appears immediately.	选择建筑物类型，然后填写底部和坝顶高程，图形会立即显示。	構造物の種類を選び、底部と天端の標高を入力します。図がすぐに表示されます。
+Buka bagian Spillway dan Pintu air. Bila bangunan itu tidak ada, pilih Tidak ada.	Open the Spillway and Gates sections. If the structure does not exist, choose None.	打开“溢洪道”和“闸门”部分。如果没有该建筑物，请选择“无”。	「洪水吐」と「ゲート」の欄を開きます。その構造物がない場合は「なし」を選びます。
+Lengkapi isian yang ditandai Wajib pada daftar di bawah gambar.	Complete the inputs marked Required in the list below the drawing.	补全图形下方列表中标有“必填”的项目。	図の下の一覧で「必須」と表示された項目を入力します。
+Ketuk ukuran yang masih taksiran bila data sebenarnya sudah tersedia.	Tap a dimension that is still an estimate when you have the actual data.	有实际数据时，点按仍为估算值的尺寸进行填写。	実際のデータがある場合は、推定値のままの寸法をタップします。
+Kiri dan kanan selalu dilihat menghadap hilir, yaitu searah aliran sungai. Semua ukuran dalam meter, dan semua elevasi menggunakan acuan yang sama.	Left and right are always seen facing downstream, in the direction of river flow. All dimensions are in metres, and all elevations use the same datum.	左右始终以面向下游（水流方向）为准。所有尺寸单位为米，所有高程采用同一基准面。	左右は常に下流（川の流れる方向）を向いて見ます。寸法はすべてメートル、標高はすべて同じ基準面を使います。
+Pilih jenis yang sesuai dengan bahan tubuhnya.	Choose the type that matches the material of the body.	选择与坝体材料相符的类型。	堤体の材料に合う種類を選びます。
+Tubuh dari tanah atau batu dengan lereng landai. Tipenya homogen, berinti kedap air, atau berlapis muka beton.	Body of earth or rock with gentle slopes. It can be homogeneous, have an impervious core, or have a concrete face.	由土或石料筑成、边坡较缓的坝体。可为均质坝、心墙坝或混凝土面板坝。	土や岩でできた緩い勾配の堤体。均一型、遮水コア型、コンクリート表面遮水型があります。
+Tubuh ramping dengan muka hulu hampir tegak. Tipenya gaya berat, busur, atau berpenopang.	Slender body with a nearly vertical upstream face. It can be a gravity, arch or buttress dam.	上游面近乎垂直的较薄坝体。可为重力坝、拱坝或支墩坝。	上流面がほぼ垂直な細い堤体。重力式、アーチ式、バットレス式があります。
+Bangunan rendah penahan sedimen di alur sungai kecil. Air melimpas di atas tubuhnya.	Low structure that holds sediment in a small stream. Water spills over its body.	小型河沟中拦截泥沙的低矮建筑物，水从坝体上方溢流。	小さな渓流で土砂を止める低い構造物。水は堤体の上を越えます。
+Penahan aliran debris di sungai gunung berapi atau daerah longsor.	Barrier against debris flow in volcanic rivers or landslide areas.	在火山河流或滑坡地区拦挡泥石流的建筑物。	火山地域の河川や地すべり地で土石流を止める構造物。
+Tubuh rendah di bawah 15 m sering tertukar antara check dam dan bendungan. Pilih check dam bila fungsinya menahan sedimen.	Low bodies under 15 m are often confused between check dam and dam. Choose check dam when its function is to hold sediment.	高度低于 15 m 的坝体常在谷坊坝与大坝之间混淆。若用途是拦沙，请选择谷坊坝。	高さ 15 m 未満の堤体はチェックダムとダムを取り違えやすいものです。土砂を止める目的ならチェックダムを選びます。
+Lebar atas dan lereng boleh dikosongkan. Aplikasi menaksirnya dan memberi tanda *. Taksiran hanya untuk gambar.	The crest width and slopes may be left empty. The app estimates them and marks them with *. Estimates are only for the drawing.	坝顶宽度和边坡可以留空，应用会估算并标注 *。估算值仅用于绘图。	天端幅と勾配は空欄でもかまいません。アプリが推定して * を付けます。推定値は図だけに使います。
+Lereng diisi dalam persen atau derajat. Isian yang benar adalah angka mendatar per 1 tegak.	Slope entered as a percentage or in degrees. The correct input is the horizontal distance per 1 vertical.	边坡填成百分比或角度。正确填法是每 1 垂直对应的水平数值。	勾配を百分率や角度で入力している。正しくは鉛直 1 に対する水平の値です。
+Elevasi puncak diisi tinggi bendungan. Yang diisi adalah elevasi, bukan tinggi.	Dam height entered as the crest elevation. The input is an elevation, not a height.	把坝高填入坝顶高程。此处应填高程，而不是高度。	天端標高にダムの高さを入力している。入力するのは標高で、高さではありません。
+Koordinat kiri dan kanan tertukar. Berdirilah di puncak, menghadap hilir; sandaran kiri ada di tangan kiri.	Left and right coordinates swapped. Stand on the crest facing downstream; the left abutment is on your left hand.	左右坐标填反。站在坝顶面向下游，左手边即左坝肩。	左右の座標が逆になっている。天端に立って下流を向くと、左手側が左袖部です。
+Lintang dan bujur tertukar. Di Indonesia, bujur bernilai 95 sampai 141.	Latitude and longitude swapped. In Indonesia, longitude ranges from 95 to 141.	经纬度填反。印度尼西亚的经度为 95 至 141。	緯度と経度が逆になっている。インドネシアの経度は 95 から 141 です。
+Lengkung kapasitas diperlukan untuk penelusuran waduk dan volume saat runtuh.	The capacity curve is needed for reservoir routing and for the volume at failure.	水库调洪演算和溃决时库容都需要库容曲线。	容量曲線は貯水池の洪水追跡と決壊時の貯水量に必要です。
+Satuan volume keliru. Kolom kedua dalam juta m³, jadi 5.200.000 m³ ditulis 5,2.	Wrong volume unit. The second column is in million m³, so 5,200,000 m³ is written as 5.2.	库容单位错误。第二列单位为百万 m³，因此 5,200,000 m³ 应写为 5.2。	貯水量の単位が違う。2 列目は百万 m³ なので、5,200,000 m³ は 5.2 と書きます。
+Elevasi tidak berurutan. Susun dari yang terendah.	Elevations not in order. List them from the lowest.	高程未按顺序排列。请从最低处开始排列。	標高の順番が違う。最も低いものから並べます。
+Hanya spillway	Spillway only	只有溢洪道	洪水吐のみ
+Untuk bendungan yang airnya keluar lewat ambang tanpa pintu. Pada bagian Pintu air, pilih Tidak ada.	For dams where water leaves over a crest without gates. In the Gates section, choose None.	适用于水经无闸门堰顶流出的大坝。在“闸门”部分选择“无”。	ゲートのない越流頂から放流するダム用です。「ゲート」の欄で「なし」を選びます。
+Elevasi mercu sama dengan atau di atas puncak. Mercu harus lebih rendah dari puncak supaya ada tinggi jagaan.	Spillway crest at or above the dam crest. It must be lower than the dam crest to leave freeboard.	溢洪道堰顶等于或高于坝顶。堰顶必须低于坝顶，以留出安全超高。	越流頂がダム天端と同じか、それより高い。余裕高を残すため天端より低くします。
+Hanya pintu sorong	Sluice gate only	只有平板闸门	スライドゲートのみ
+Untuk bendungan yang airnya diatur dengan pintu yang diangkat lurus. Pada bagian Spillway, pilih Tidak ada, lalu isi muka air awal.	For dams where water is controlled by gates lifted straight up. In the Spillway section, choose None, then enter the initial water level.	适用于用垂直提升闸门控制水流的大坝。在“溢洪道”部分选择“无”，然后填写初始水位。	真上に引き上げるゲートで放流を調節するダム用です。「洪水吐」の欄で「なし」を選び、初期水位を入力します。
+Bukaan diisi tinggi daun pintu. Yang diisi adalah tinggi celah yang dilewati air.	Gate leaf height entered as the opening. The input is the height of the gap the water flows through.	把门叶高度填为开度。应填写过水缝隙的高度。	開度に扉体の高さを入力している。入力するのは水が通るすき間の高さです。
+Lebar pintu diisi lebar seluruh pintu. Isi lebar satu pintu, lalu tulis jumlahnya.	Total width of all gates entered as the gate width. Enter the width of one gate, then the number of gates.	把所有闸门的总宽填为闸门宽度。应填写单扇宽度，再填写数量。	ゲート幅に全門の合計幅を入力している。1 門の幅を入力し、門数を書きます。
+Hanya pintu radial	Radial gate only	只有弧形闸门	ラジアルゲートのみ
+Pintu radial memerlukan dua ukuran tambahan: elevasi engsel dan jari-jari daun. Selama keduanya kosong, debit dihitung dengan rumus sluice gate (pintu sorong).	A radial gate needs two extra dimensions: the trunnion elevation and the gate radius. While both are empty, the discharge is calculated with the sluice gate formula.	弧形闸门还需要两项尺寸：支铰高程和门叶半径。两者未填写时，流量按平板闸门公式计算。	ラジアルゲートには、トラニオン標高と扉体の半径の二つが追加で必要です。空欄の間はスライドゲートの公式で流量を計算します。
+Engsel lebih rendah dari ambang. Engsel harus berada di atas ambang pintu.	Trunnion lower than the sill. The trunnion must be above the gate sill.	支铰低于底槛。支铰必须高于闸门底槛。	トラニオンが敷高より低い。トラニオンはゲート敷より上にします。
+Jari-jari daun terlalu pendek. Nilainya harus lebih besar dari beda tinggi engsel dan ambang.	Gate radius too short. It must be greater than the height difference between the trunnion and the sill.	门叶半径过短。必须大于支铰与底槛的高差。	扉体の半径が短すぎる。トラニオンと敷高の高低差より大きくします。
+Spillway dan pintu bersama	Spillway and gates together	溢洪道与闸门并用	洪水吐とゲートの併用
+Spillway membuang banjir besar, sedangkan pintu mengatur aliran sehari-hari. Keduanya dapat berada di sisi yang berbeda.	The spillway releases large floods, while the gates control daily flow. They can be on different sides.	溢洪道宣泄大洪水，闸门调节日常流量。两者可以位于不同侧。	洪水吐は大きな洪水を流し、ゲートは日常の流量を調節します。両者は別の側でもかまいません。
+Ambang pintu lebih tinggi dari mercu. Umumnya ambang pintu lebih rendah supaya waduk dapat dikosongkan.	Gate sill higher than the spillway crest. The sill is usually lower so that the reservoir can be drawn down.	闸门底槛高于溢洪道堰顶。底槛通常较低，以便放空水库。	ゲート敷高が越流頂より高い。貯水位を下げられるよう、通常は敷高を低くします。
+Jumlah lebar spillway dan pintu melebihi panjang puncak.	Total width of the spillway and gates exceeds the crest length.	溢洪道与闸门的总宽度超过坝顶长度。	洪水吐とゲートの合計幅が天端長を超えている。
+Spillway di lengan samping	Spillway on a side arm	侧臂上的溢洪道	側方の腕にある洪水吐
+Spillway membelok 90° ke hulu, sedangkan pintu tetap di tubuh bendungan. Air limpasan masuk ke saluran samping, lalu bergabung dengan air pintu ke sungai.	The spillway turns 90° upstream, while the gates stay on the dam body. The spilled water enters the side channel and joins the gate flow to the river.	溢洪道向上游转 90°，闸门仍在坝体上。溢流水进入侧槽，再与闸门出流汇合流入河道。	洪水吐は上流側へ 90° 曲がり、ゲートは堤体に残ります。越流水は側水路に入り、ゲートの放流と合流して河川へ流れます。
+Dasar saluran samping lebih tinggi dari mercu. Air tidak dapat masuk ke saluran.	Side channel floor higher than the spillway crest. Water cannot enter the channel.	侧槽底高于溢洪道堰顶，水无法进入侧槽。	側水路の底が越流頂より高い。水が水路に入れません。
+Dekat sandaran kiri	Near the left abutment	靠近左坝肩	左袖部の近く
+Spillway dan pintu tidak harus di kanan. Pilih sisinya, lalu isi jaraknya dari sandaran di sisi itu.	The spillway and gates do not have to be on the right. Choose the side, then enter the distance from the abutment on that side.	溢洪道和闸门不一定在右侧。选择所在侧，再填写到该侧坝肩的距离。	洪水吐とゲートは右側でなくてもかまいません。側を選び、その側の袖部からの距離を入力します。
+Bila spillway dan pintu berada di sisi yang sama, keduanya digambar berdampingan dan jarak pintu mengikuti spillway.	When the spillway and gates are on the same side, they are drawn next to each other and the gate distance follows the spillway.	溢洪道与闸门位于同一侧时，两者并排绘制，闸门距离随溢洪道而定。	洪水吐とゲートが同じ側にある場合は並べて描かれ、ゲートの距離は洪水吐に合わせます。
+Terpisah dari tubuh bendungan	Separate from the dam body	与坝体分开	堤体から離れた配置
+Untuk spillway yang digali di bukit, di luar tubuh bendungan. Cara mengisi pintu yang terpisah sama.	For a spillway cut into the hill, outside the dam body. Separate gates are entered the same way.	适用于在坝体之外、开挖于山体中的溢洪道。分开布置的闸门填写方法相同。	堤体の外で山を掘って造る洪水吐用です。離れたゲートも同じ方法で入力します。
+Jarak dan serong hanya mengubah gambar. Debitnya tetap dihitung dari mercu, lebar, dan koefisien.	The distance and angle only change the drawing. The discharge is still calculated from the crest, width and coefficient.	距离和角度只改变图形。流量仍按堰顶、宽度和系数计算。	距離と角度は図だけを変えます。流量は越流頂、幅、係数から計算します。
+Check dam dan sabodam	Check dam and sabo dam	谷坊坝与砂防坝	チェックダムと砂防堰堤
+Air melimpas di atas tubuh, jadi peluapnya diisi sebagai spillway di tubuh, biasanya di tengah.	Water flows over the body, so the overflow section is entered as a spillway on the body, usually in the middle.	水从坝体上方流过，因此溢流口按坝体上的溢洪道填写，通常位于中间。	水は堤体の上を流れるため、水通しは堤体上の洪水吐として、通常は中央に入力します。
+Peluap selebar seluruh tubuh. Sisakan sayap di kiri dan kanan supaya air tidak menggerus tebing.	Overflow section as wide as the whole body. Leave wings on the left and right so that water does not erode the banks.	溢流口与坝体同宽。左右应留出坝翼，避免水流冲刷岸坡。	水通しが堤体全体と同じ幅になっている。水が岸を削らないよう左右に袖を残します。
+Diisi bila ingin menghitung banjir akibat bendungan runtuh. Bila tidak, pilih Tidak runtuh.	Fill this in to calculate the flood from a dam failure. Otherwise choose No failure.	需要计算溃坝洪水时填写。否则选择“不溃决”。	ダム決壊による洪水を計算する場合に入力します。不要な場合は「決壊しない」を選びます。
+Hasilnya terlihat di kartu keruntuhan dan di 2D genangan banjir. Pilih Lihat bendungan di peta 3D untuk melihat rekahannya membesar.	The result appears in the dam failure card and in 2D flood inundation. Choose View dam on the 3D map to see the breach grow.	结果显示在溃坝卡片和二维洪水淹没中。在三维地图上选择“查看大坝”，可看到溃口逐渐扩大。	結果はダム決壊のカードと 2D 洪水氾濫に表示されます。3D 地図で「ダムを見る」を選ぶと、決壊口が広がる様子が見られます。
+Mengisi dari Excel	Filling in from Excel	用 Excel 填写	Excel から入力
+Semua isian dapat ditulis di Excel, lalu dimasukkan sekaligus.	All inputs can be written in Excel and imported at once.	所有内容都可以在 Excel 中填写，再一次导入。	すべての入力を Excel に書いて、まとめて取り込めます。
+Ketuk Unduh template Excel di kartu Geometri bangunan.	Tap Download Excel template in the Structure geometry card.	在“建筑物几何尺寸”卡片中点按下载 Excel 模板。	「構造物の形状」カードで Excel テンプレートのダウンロードをタップします。
+Isi kolom Nilai. Baris yang tidak diperlukan dibiarkan kosong.	Fill in the Value column. Leave rows that are not needed empty.	填写“数值”列。不需要的行留空。	「値」の列に入力します。不要な行は空欄のままにします。
+Unggah berkasnya di kartu 1.1 Impor data, bagian Data tambahan.	Upload the file in card 1.1 Data import, under Additional data.	在卡片 1.1 数据导入的附加数据部分上传文件。	カード 1.1 データ取り込みの追加データの欄でファイルをアップロードします。
+Periksa gambarnya di kartu Geometri bangunan.	Check the drawing in the Structure geometry card.	在“建筑物几何尺寸”卡片中检查图形。	「構造物の形状」カードで図を確認します。
+Nama baris atau susunan kolom diubah. Cukup isi nilainya saja.	Row names or column order changed. Only fill in the values.	改动了行名称或列顺序。只需填写数值。	行の名前や列の並びを変えている。値だけを入力します。
+Periksa sebelum menghitung	Check before calculating	计算前检查	計算前の確認
+Daftar di bawah gambar bertuliskan Isian wajib lengkap.	The list below the drawing says Required inputs are complete.	图形下方的列表显示“必填项已完整”。	図の下の一覧に「必須項目はそろっています」と表示されている。
+Letak spillway dan pintu pada gambar sesuai dengan peta atau gambar desain.	The spillway and gate positions in the drawing match the map or design drawing.	图中溢洪道和闸门的位置与地图或设计图一致。	図の洪水吐とゲートの位置が地図や設計図と合っている。
+Elevasi berurutan: dasar, ambang pintu, mercu, lalu puncak.	Elevations are in order: base, gate sill, spillway crest, then dam crest.	高程顺序正确：底部、闸门底槛、溢洪道堰顶、坝顶。	標高の順番が正しい：底部、ゲート敷高、越流頂、天端。
+Lengkung kapasitas mencapai elevasi puncak.	The capacity curve reaches the crest elevation.	库容曲线达到坝顶高程。	容量曲線が天端標高まで届いている。
+Tidak ada lagi keterangan Angka contoh.	The note Example numbers no longer appears.	不再显示“示例数值”提示。	「例の数値」の表示が残っていない。
+Data yang belum ada jangan dikarang. Biarkan kosong; aplikasi menandainya [data perlu dilengkapi].	Do not make up missing data. Leave it empty; the app marks it [data to be completed].	缺少的数据不要编造。请留空，应用会标注 [数据待补充]。	ないデータを作らないでください。空欄にすると、アプリが [データ要補完] と表示します。
+Angka contoh	Example numbers	示例数值	例の数値
+Tampungan (juta m³)	Storage (million m³)	库容 (百万 m³)	貯水量 (百万 m³)
+Angka contoh sudah terisi di kartu Geometri bangunan.	Example numbers have been filled in on the Structure geometry card.	示例数值已填入“建筑物几何尺寸”卡片。	例の数値を「構造物の形状」カードに入力しました。
+Kesalahan yang sering terjadi	Common mistakes	常见错误	よくある間違い
+Isian	Input	填写项	入力項目
+Contoh	Example	示例	例
+Contoh lengkung kapasitas	Example capacity curve	库容曲线示例	容量曲線の例
+Tanda * pada tabel berarti isian wajib.	In the tables, * marks a required input.	表中 * 表示必填项。	表の * は必須項目を示します。
+Daftar isi	Contents	目录	目次
+Menyiapkan gambar panduan…	Preparing the guide drawings…	正在准备指南图形…	ガイドの図を準備しています…
+Panduan mengisi geometri	Guide to entering geometry	几何尺寸填写指南	形状入力ガイド
+Menyusun halaman PDF…	Composing PDF pages…	正在编排 PDF 页面…	PDF のページを作成しています…
+Gunakan contoh ini	Use this example	使用此示例	この例を使う
+Panduan geometri	Geometry guide	几何尺寸指南	形状ガイド
+Tutup panduan	Close guide	关闭指南	ガイドを閉じる
+Halaman panduan	Guide pages	指南页面	ガイドのページ
+Halaman sebelumnya	Previous page	上一页	前のページ
+Halaman berikutnya	Next page	下一页	次のページ
+Kemajuan pembuatan PDF	PDF creation progress	PDF 生成进度	PDF 作成の進み具合
+Isian dan angka contoh	Inputs and example numbers	填写项与示例数值	入力項目と例の数値
+Lengkung kapasitas	Capacity curve	库容曲线	容量曲線
+Empat pintu dan spillway samping	Four gates and a side spillway	四孔闸门与侧槽溢洪道	4門のゲートと横越流式洪水吐
+Tebal tubuh di dasar. Bersama lebar atas, ukuran ini membentuk potongan bendungan busur.	Body thickness at the base. Together with the crest width it shapes the arch dam section.	坝底厚度。与坝顶宽度共同决定拱坝断面。	底部の堤体厚。天端幅とともにアーチダムの断面を決めます。
+Tinggi bangunan kecil di hilir yang meredam jatuhan air. Kosongkan bila tidak ada.	Height of the small structure downstream that calms the falling water. Leave empty if there is none.	下游用于消减跌水的小型副坝高度。没有则留空。	落下する水を弱める下流の小さな構造物の高さ。なければ空欄にします。
+Jarak mendatar dari kaki hilir bangunan utama ke sub-dam.	Horizontal distance from the downstream toe of the main structure to the sub-dam.	主坝下游坝脚到副坝的水平距离。	本体の下流のり先から副ダムまでの水平距離。
+Pilih ukuran yang tertulis di gambar desain: f, R, atau sudut.	Choose the measure given in the design drawing: f, R or the angle.	选择设计图上标注的尺寸：f、R 或圆心角。	設計図に書かれている寸法（f、R、角度）を選びます。
+Jari-jari lengkung di dasar. Bila kosong, sama dengan jari-jari di puncak.	Curve radius at the base. If empty, it equals the radius at the crest.	底部曲率半径。留空则与坝顶半径相同。	底部の曲線半径。空欄なら天端の半径と同じです。
+Pengganti lereng hulu: jarak mendatar dari tepi puncak ke kaki hulu.	Alternative to the upstream slope: horizontal distance from the crest edge to the upstream toe.	可代替上游坡比：坝顶边缘到上游坝脚的水平距离。	上流のり勾配の代わり：天端の端から上流のり先までの水平距離。
+Pengganti lereng hilir: jarak mendatar dari tepi puncak ke kaki hilir.	Alternative to the downstream slope: horizontal distance from the crest edge to the downstream toe.	可代替下游坡比：坝顶边缘到下游坝脚的水平距离。	下流のり勾配の代わり：天端の端から下流のり先までの水平距離。
+Elevasi lantai kolam peredam energi, umumnya sedikit di bawah dasar sungai.	Elevation of the stilling basin floor, usually slightly below the river bed.	消力池底板高程，通常略低于河床。	減勢池の床の標高。通常は河床より少し低くします。
+Pilih Kembali ke sungai, atau Ke saluran lain bila airnya dialirkan ke irigasi.	Choose Back to the river, or To another channel if the water goes to irrigation.	选择“回到河道”；若水流用于灌溉，选择“流入其他渠道”。	「川に戻す」か、灌漑などに流す場合は「別の水路へ」を選びます。
+0 berarti tegak lurus as. Makin besar sudutnya, makin lebar lantai di depan spillway samping. Paling besar 30.	0 means perpendicular to the axis. The larger the angle, the wider the floor in front of the side spillway. At most 30.	0 表示垂直于坝轴线。角度越大，侧槽溢洪道前的底板越宽。最大 30。	0 は軸に直角です。角度が大きいほど横越流部の前の床版が広くなります。最大 30。
+Dari ujung puncak di sisi yang dipilih sampai tepi pintu.	From the crest end on the chosen side to the edge of the gates.	从所选一侧的坝顶端到闸门边缘。	選んだ側の天端端部からゲートの端まで。
+Sudut belok saluran pintu ke arah sungai; 0 berarti tegak lurus as.	Turning angle of the gate channel towards the river; 0 means perpendicular to the axis.	闸门泄槽向河道的偏转角；0 表示垂直于坝轴线。	ゲート水路が川側へ曲がる角度。0 は軸に直角です。
+Koefisien rumus sluice gate. Pintu radial dengan ukuran lengkap menghitung koefisiennya sendiri.	Coefficient of the sluice gate formula. A radial gate with complete dimensions calculates its own coefficient.	平板闸门公式的流量系数。尺寸齐全的弧形闸门会自行计算系数。	スライドゲート式の係数。寸法がそろったラジアルゲートでは係数が自動計算されます。
+Rumus pintu radial memakai engsel dan jari-jari daun. Rumus sluice gate dipakai bila kedua ukuran itu belum ada.	The radial gate formula uses the trunnion and leaf radius. The sluice gate formula is used when those two are missing.	弧形闸门公式使用支铰高程和面板半径。缺少这两项时使用平板闸门公式。	ラジアルゲート式はトラニオンと扉体半径を使います。両方がない場合はスライドゲート式を使います。
+Tinggi rekahan akhir. Bila kosong, sama dengan tinggi air di atas dasar rekahan.	Final breach height. If empty, it equals the water depth above the breach bottom.	最终溃口高度。留空则等于溃口底以上的水深。	最終的な破堤口の高さ。空欄なら破堤口底面からの水深と同じです。
+Elevasi terendah rekahan. Bila kosong, digunakan elevasi dasar.	Lowest elevation of the breach. If empty, the base elevation is used.	溃口最低高程。留空则采用坝底高程。	破堤口の最も低い標高。空欄なら基礎標高を使います。
+Kemiringan sisi rekahan: jarak mendatar tiap 1 m tegak.	Breach side slope: horizontal distance per 1 m vertical.	溃口边坡：每 1 米垂直高度对应的水平距离。	破堤口の側面勾配：鉛直 1 m あたりの水平距離。
+Tempat rembesan mulai terbentuk. Hanya untuk cara runtuh rembesan.	Where the seepage hole starts. Only for piping failure.	渗漏开始形成的位置。仅用于管涌溃决。	浸透の穴ができ始める位置。パイピング破壊のみ。
+Satu rumah di atas semua pintu, rumah kecil di tiap pilar, atau tidak ada. Hanya untuk gambar.	One house over all gates, a small house on each pier, or none. For the drawing only.	所有闸门共用一座机房、每个闸墩一座小机房，或没有。仅用于绘图。	全ゲートで1棟、ピアごとの小屋、またはなし。図のみに使用。
+Membaca gambar	Reading the drawings	看懂图纸	図の見方
+Gambar dibuat dari isian Anda dan berubah setiap kali angkanya diganti.	The drawings are made from your inputs and change whenever a number changes.	图纸由您的输入生成，数值改变时随之更新。	図は入力から作られ、数値を変えるたびに更新されます。
+Bentuk keseluruhan. Geser untuk memutar, cubit untuk memperbesar.	The overall shape. Drag to rotate, pinch to zoom.	整体形状。拖动旋转，双指缩放。	全体の形。ドラッグで回転、ピンチで拡大します。
+Letak spillway, pintu, dan saluran terhadap as bendungan.	Position of the spillway, gates and channels relative to the dam axis.	溢洪道、闸门和渠道相对于坝轴线的位置。	ダム軸に対する洪水吐、ゲート、水路の位置。
+Lereng, lebar atas, dan lebar bawah tubuh.	Slopes, crest width and base width of the body.	坝体坡比、坝顶宽和坝底宽。	堤体の勾配、天端幅、底幅。
+Lembah, jalan puncak, mercu, dan pintu dilihat dari hulu ke hilir.	Valley, crest road, spillway crest and gates, looking downstream.	顺水流方向看到的河谷、坝顶道路、堰顶和闸门。	下流に向かって見た谷、天端道路、越流頂、ゲート。
+Daun pintu, pilar, dan alat pengangkatnya dilihat dari samping.	Gate leaf, pier and hoisting equipment seen from the side.	从侧面看到的闸门面板、闸墩和启闭设备。	横から見た扉体、ピア、巻上装置。
+Tanda * berarti taksiran aplikasi, bukan data desain.	The * sign means an app estimate, not design data.	* 表示应用估算值，不是设计数据。	* はアプリの推定値で、設計値ではありません。
+Ketuk Geser titik untuk mengubah ukuran langsung pada gambar.	Tap Drag points to change dimensions directly on the drawing.	点按“拖动点”可直接在图上修改尺寸。	「点を動かす」をタップすると図の上で寸法を変えられます。
+Ketuk Layar penuh supaya tulisan kecil terbaca jelas.	Tap Full screen to read small text clearly.	点按“全屏”以看清小字。	小さな文字は「全画面」で見やすくなります。
+Unduh PNG untuk laporan, atau DXF untuk dibuka di program gambar teknik.	Download PNG for reports, or DXF to open in a drafting program.	下载 PNG 用于报告，或下载 DXF 在制图软件中打开。	報告書には PNG、製図ソフトで開くには DXF をダウンロードします。
+Daun pintu	Gate leaf	闸门面板	扉体
+Pelat yang menahan air. Daun sorong tegak, daun radial melengkung.	The plate that holds back the water. A sluice leaf is upright, a radial leaf is curved.	挡水面板。平板闸门竖直，弧形闸门呈弧形。	水をせき止める板。スライドゲートは垂直、ラジアルゲートは曲面です。
+Lengan dan engsel	Arms and trunnion	支臂与支铰	脚柱とトラニオン
+Lengan meneruskan tekanan air ke engsel di pilar. Hanya pada pintu radial.	The arms carry the water pressure to the trunnion in the pier. Radial gates only.	支臂将水压力传至闸墩上的支铰。仅弧形闸门有。	脚柱は水圧をピアのトラニオンに伝えます。ラジアルゲートのみ。
+Celah tegak di pilar tempat daun sorong bergerak naik turun.	Vertical groove in the pier where the sluice leaf moves up and down.	闸墩上的竖向槽，平板闸门在其中升降。	スライドゲートが上下に動く、ピアの縦溝。
+Dinding di antara pintu. Ujung hulunya bulat supaya air masuk dengan halus.	Wall between the gates. Its upstream end is round so water enters smoothly.	闸孔之间的墙体。上游端为圆形，使水流平顺进入。	ゲートの間の壁。水がなめらかに入るよう上流端は丸くします。
+Lantai beton di depan pintu, digambar 1 m di bawah ambang. Tanah di atasnya dikupas supaya air dapat masuk.	Concrete floor in front of the gates, drawn 1 m below the sill. The soil above it is removed so water can enter.	闸门前的混凝土底板，绘制时低于闸底槛 1 米。其上土体挖除，使水流可以进入。	ゲート前のコンクリート床。敷高の 1 m 下に描きます。水が入れるよう上の土は取り除きます。
+Dinding di atas bukaan. Digambar bila muka air lebih tinggi dari daun pintu.	Wall above the opening. Drawn when the water level is higher than the gate leaf.	孔口上方的墙。水位高于闸门面板时绘制。	開口部の上の壁。水位が扉体より高いときに描きます。
+Tromol dan tali angkat	Drum and hoist rope	卷筒与钢丝绳	ドラムと巻上ロープ
+Dua tali baja mengangkat tiap daun. Motor dan tromolnya berada di lantai angkat.	Two steel ropes lift each leaf. The motor and drums stand on the hoist floor.	每扇闸门由两根钢丝绳提升。电机和卷筒位于启闭平台上。	2本の鋼製ロープが各扉体を引き上げます。電動機とドラムは巻上床にあります。
+Pelindung alat pengangkat dari hujan dan panas.	Protects the hoisting equipment from rain and heat.	保护启闭设备免受雨淋日晒。	巻上装置を雨や暑さから守ります。
+Jalan di atas tubuh. Di atas spillway dan pintu, jalan ini menjadi jembatan.	Road on top of the dam. Above the spillway and gates it becomes a bridge.	坝顶道路。在溢洪道和闸门上方成为桥梁。	堤体の上の道路。洪水吐とゲートの上では橋になります。
+Bagian-bagian pintu	Parts of a gate	闸门的组成部分	ゲートの各部
+Kedua gambar ini menunjukkan pintu sorong dan pintu radial dari samping. Air mengalir dari kiri ke kanan.	These two drawings show a sluice gate and a radial gate from the side. Water flows from left to right.	这两张图从侧面展示平板闸门和弧形闸门。水从左向右流。	この2つの図はスライドゲートとラジアルゲートを横から見たものです。水は左から右へ流れます。
+Ukuran pilar, tromol, dan rumah pengangkat ditaksir dari ukuran pintu. Ketiganya tidak mengubah debit.	The sizes of the piers, drums and hoist house are estimated from the gate size. They do not change the discharge.	闸墩、卷筒和启闭机房的尺寸按闸门尺寸估算，不影响流量。	ピア、ドラム、巻上機室の寸法はゲートの寸法から推定します。流量には影響しません。
+Susunan yang lazim di bendungan urugan besar: empat pintu radial di tubuh, dan spillway samping yang serong di sebelahnya.	A common arrangement for large embankment dams: four radial gates in the body and a skewed side spillway next to them.	大型填筑坝的常见布置：坝体内设四孔弧形闸门，旁边为斜向侧槽溢洪道。	大規模フィルダムでよくある配置です。堤体に4門のラジアルゲート、その隣に斜めの横越流式洪水吐を置きます。
+Lantai hulu terbagi dua: lantai depan pintu, dan lantai depan spillway yang lebih tinggi.	The upstream floor has two parts: the floor in front of the gates, and a higher floor in front of the spillway.	上游底板分为两部分：闸门前底板，以及较高的溢洪道前底板。	上流の床版は2つに分かれます。ゲート前の床と、それより高い洪水吐前の床です。
+Dinding miring rendah memisahkan kedua lantai itu.	A low sloping wall separates the two floors.	一道低矮斜墙将两部分底板隔开。	低い傾斜壁が2つの床を分けます。
+Lereng bukit yang digali diberi trap beton setinggi 3 sampai 5 m.	The cut hillside has concrete benches 3 to 5 m high.	开挖山坡设高 3 至 5 米的混凝土马道。	切土した斜面には高さ 3～5 m のコンクリート小段を設けます。
+Pintu terpisah dari tubuh	Gates separate from the body	与坝体分离的闸门	堤体から離れたゲート
+Untuk pintu yang dibangun di bukit, di luar sandaran. Bila spillway juga terpisah di sisi yang sama, jaraknya mengikuti spillway.	For gates built in the hillside outside the abutment. If the spillway is also separate on the same side, the distance follows the spillway.	适用于建在坝肩以外山体中的闸门。若溢洪道也在同侧分离布置，距离随溢洪道。	アバットメントの外の山に造るゲート用です。洪水吐も同じ側に離れている場合、距離は洪水吐に従います。
+Bendungan busur	Arch dam	拱坝	アーチダム
+Tubuhnya tipis dan melengkung ke hulu, bertumpu pada tebing batu di kedua sisi.	The body is thin and curves upstream, resting on rock walls on both sides.	坝体较薄，向上游弯曲，支承于两岸岩壁。	堤体は薄く上流側に湾曲し、両岸の岩盤で支えます。
+Tebal dasar lebih kecil dari lebar atas. Bendungan busur menebal ke bawah.	Base thickness smaller than the crest width. An arch dam gets thicker towards the base.	坝底厚度小于坝顶宽度。拱坝向下逐渐加厚。	底部の厚さが天端幅より小さい。アーチダムは下ほど厚くなります。
+Sabodam sering dilengkapi sub-dam di hilir untuk meredam jatuhan air.	A sabo dam often has a sub-dam downstream to calm the falling water.	防砂坝下游常设副坝以消减跌水。	砂防ダムは落下する水を弱めるため、下流に副ダムを設けることが多いです。
+Untuk keruntuhan akibat rembesan, isi juga elevasi awal rembesannya.	For failure caused by seepage, also enter the elevation where the seepage starts.	若为渗漏引起的溃决，还需填写渗漏起始高程。	浸透による決壊では、浸透が始まる標高も入力します。
+Halaman beton rata di ujung jalan puncak, di sisi pintu. Pilih Tidak ada bila bendungan Anda tidak memakainya. Hanya untuk gambar.	Flat concrete yard at the end of the crest road, on the gate side. Choose None if your dam has none. For the drawing only.	坝顶道路尽头、闸门一侧的混凝土平台。没有则选择“无”。仅用于绘图。	天端道路の端、ゲート側の平らなコンクリート広場。なければ「なし」を選びます。図のみに使用。
+Ukuran tubuh dan muka air diambil dari papan data sebuah bendungan urugan zonal. Ukuran pintu, spillway, dan pelataran rekaan; ganti dengan ukuran dari gambar desain Anda.	The body dimensions and water level come from the data board of a zoned embankment dam. The gate, spillway and yard dimensions are made up; replace them with those in your design drawings.	坝体尺寸和水位取自一座分区填筑坝的数据牌。闸门、溢洪道和平台尺寸为虚构，请换成您设计图中的尺寸。	堤体の寸法と水位は、あるゾーン型フィルダムの諸元板によります。ゲート、洪水吐、広場の寸法は仮の値です。設計図の寸法に置き換えてください。
+Jarak mendatar tiap naik 1 m tegak di sisi waduk. Tegak berarti tinggi. Lereng 1:3 diisi 3.	Horizontal distance for every 1 m of vertical rise on the reservoir side. Vertical means height. For a 1:3 slope enter 3.	水库侧每升高 1 米（垂直方向，即高度）对应的水平距离。坡比 1:3 填 3。	貯水池側で鉛直に 1 m 上がるごとの水平距離。鉛直とは高さのことです。勾配 1:3 なら 3 と入力します。
+Jarak mendatar tiap naik 1 m tegak di sisi sungai. Lereng 1:2,5 diisi 2,5.	Horizontal distance for every 1 m of vertical rise on the river side. For a 1:2.5 slope enter 2.5.	河道侧每升高 1 米对应的水平距离。坡比 1:2.5 填 2.5。	川側で鉛直に 1 m 上がるごとの水平距離。勾配 1:2.5 なら 2.5 と入力します。
+Nomor pada gambar sama dengan nomor pada daftar isian di bawahnya.	The numbers in the drawings match the numbers in the input list below them.	图中的编号与下方输入项列表的编号一致。	図の番号は、その下の入力項目一覧の番号と同じです。
+Arti angka lereng	What the slope number means	坡比数字的含义	勾配の数字の意味
+mendatar	horizontal	水平	水平
+diisi	enter	填写	入力値
+Tampak depan pintu	Front view of the gates	闸门正视图	ゲート正面図
+No.	No.	编号	番号
+Tampak atas diperbesar	Enlarged plan view	放大俯视图	平面図の拡大
