@@ -24,8 +24,8 @@ const {chromium}=require('playwright'),sleep=ms=>new Promise(r=>setTimeout(r,ms)
    const j=v=>typeof v==='string'?[v]:v.flatMap(j),T=[...Object.values(P.ARTI),...P.BAB.flatMap(b=>[b.j,...b.b.filter(q=>'plcst'.includes(q[0])).flatMap(q=>j(q[1]))])];T.forEach(t=>{const v=D[t];if(!v||v.length!==3||v.some(x=>!x))kamus.push(t)});return{buruk,tanpaArti,kamus,n:T.length,m:Object.keys(P.CONTOH).length}},global.window.HIDRO_I18N_ANALISA);
   cek(`${isi.m} contoh lengkap dan tanpa peringatan ukuran`,!isi.buruk.length,isi.buruk);cek('semua isian kartu 8.1 dibahas dan punya penjelasan',!isi.tanpaArti.length,isi.tanpaArti);cek(`${isi.n} kalimat buku ada di kamus 3 bahasa`,!isi.kamus.length,isi.kamus);
   await pg.evaluate(()=>pgdlg.querySelector('[data-pga=maju]').click());cek('tombol berikutnya ke halaman 2',await pg.evaluate(()=>pgdlg.querySelector('output').textContent==='2 / 21'));
-  await pg.evaluate(()=>pgdlg.querySelector('[data-pgh="11"]').click());const g=await tunggu(pg,()=>pgdlg.querySelectorAll('[data-pgn="11"] :is(img,svg)').length===4&&pgdlg.querySelector('[data-pgn="11"] img').naturalWidth>200);
-  cek('daftar isi ke lengan samping: tampak 3D dan tampak atas tergambar',g&&await pg.evaluate(()=>pgdlg.querySelector('output').textContent==='12 / 21'));
+  await pg.evaluate(()=>pgdlg.querySelector('[data-pgh="11"]').click());const g=await tunggu(pg,()=>pgdlg.querySelectorAll('[data-pgn="11"] :is(img,svg)').length===5&&pgdlg.querySelector('[data-pgn="11"] img').naturalWidth>200);
+  cek('daftar isi ke lengan samping: tampak 3D, tampak atas, dan potongan peluncur tergambar',g&&await pg.evaluate(()=>pgdlg.querySelector('output').textContent==='12 / 21'));
   cek('gambar di halaman jauh belum dibuat (hemat memori)',await pg.evaluate(()=>!pgdlg.querySelector('[data-pgn="13"] .pgg').firstChild));
   await pg.goBack();await sleep(300);cek('tombol kembali menutup popup, kartu tetap terbuka',await pg.evaluate(()=>!pgdlg.open&&!!gbbox.offsetParent));
   const q=await pg.evaluate(()=>LAST.mS);await popup(pg);await pg.evaluate(()=>pgdlg.querySelector('[data-pgu=radial]').click());await sleep(900);
