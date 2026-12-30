@@ -349,3 +349,5 @@ html.izk .fab{filter:saturate(.45)}
 .fbkd ol{margin:0 0 10px;padding:0;list-style:none}.fbkd li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--bd);font-size:14px}.fbkd li span{min-width:0;overflow-wrap:anywhere}.fbkd li small{display:block;color:var(--mu)}.fbkd li b{white-space:nowrap;font-variant-numeric:tabular-nums}
 html.timbul .fbkk{border:0;box-shadow:var(--tb-naik2)}
 .fbkl{width:100%;min-height:44px;box-sizing:border-box;text-decoration:none}
+
+.gsyr{margin:10px 0;font-size:13.5px;line-height:1.5;color:var(--mu)}.gsyr a{color:inherit;font-weight:700;text-decoration:underline;display:inline-block;padding:4px 0}

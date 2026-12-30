@@ -56,6 +56,7 @@ www/                 aplikasi web (satu sumber APK + website)
   img/               ikon tombol halaman masuk
   version.json       placeholder lokal; versi asli ditulis workflow
   panduan/           halaman panduan publik tanpa login (HTML statis + css/panduan.css, Bahasa Indonesia); angka contoh bertanda `data-n` dijaga `uji_panduan`
+  syarat/            Syarat dan Ketentuan 4 bahasa; naskahnya di `tools/i18n/bangun_syarat.js` (jalankan sesudah diubah), dijaga `uji_syarat`. Bila cara menyimpan atau membagikan data berubah, perbarui naskah dan tanggalnya
   robots.txt, sitemap.xml  untuk mesin pencari (dijaga `cek_statis`). Halaman publik baru ditambahkan ke sitemap; jangan memblokir web.app, karena Google harus membaca canonical di sana
 android/             proyek Capacitor (kunci tanda tangan APK hanya di Secret KUNCI_APK, tidak boleh masuk repo; SHA-1 24:58:B7…5A:FD harus tetap). Anti-mod: `PemeriksaKunci.java` (dipanggil `MainActivity.load()`), lihat §2 Build butir 8
 assets/              sumber ikon dan splash (@capacitor/assets)
