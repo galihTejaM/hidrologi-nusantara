@@ -309,8 +309,8 @@ tabel + interpretasi, akhiri dengan kesimpulan kualitas analisa yang mengikuti h
 
 **Native (APK)**: aplikasi tidak memuat `@capacitor/core`; plugin native diakses lewat `Capacitor.Plugins[nama]` (`natPlug()` di cloud.js), bukan `registerPlugin`. Stub uji harus meniru ini.
 
-**Firebase**: App Check reCAPTCHA Enterprise untuk web (`HIDRO_APPCHECK` di firebase-config.js) masih **mode Monitoring. Jangan Enforce** sebelum APK terdaftar
-  (Play Integrity butuh Play Store). Kunci di `firebase-config.js` adalah kunci publik web (bukan rahasia). Rahasia lain hanya di GitHub Secrets / Cloudflare.
+**Firebase**: setelan App Check di Firebase Console hanya diubah atas persetujuan pengguna; keadaannya dicatat di memori proyek, jangan ditulis di repositori publik ini.
+  Kunci di `firebase-config.js` adalah kunci publik web (bukan rahasia). Rahasia lain hanya di GitHub Secrets / Cloudflare.
 
 **Excel berumus** (`excel-analisa.js`, ExcelJS dimuat malas): nama berkas `excel_analisa-Hidrologi_<nama pekerjaan>_<tanggal>.xlsx`; nama sel tidak boleh mirip alamat
   sel (b1, L2, Lm1, tau3; Excel menolaknya, LibreOffice tidak) dan tidak peka huruf besar; hindari fungsi Excel baru (pakai NORMSINV, GAMMAINV); tulis `EXP(0-(x)^p)`.
@@ -362,14 +362,13 @@ panel admin, Asisten AI (Worker; Gemini/Workers AI/penyedia lain gratis) + tombo
 - Kerapian kode tahap A–E (npm test + CI, rapikan tools/, nama berkas app-NN deskriptif, muat malas wayapu/i18n-analisa, pecah inti.js): tahap A selesai (PR 106: `npm test` + CI `uji.yml` + `tools/uji/acuan/angka-kunci.json`); tahap B selesai (tools/ dipecah ke uji/, ukur/, bangun/; /tmp → UJI_TMP; .editorconfig); tahap C selesai (app-NN diberi nama deskriptif, app-03/07/18 digabung, urutan muat sama); tahap D dilewati atas keputusan pengguna (kamus terjemahan sudah dimuat hanya untuk EN/ZH/JA; data contoh hanya ±3% waktu buka); tahap E: langkah 1 (4 pecahan awal) dan langkah 2 (135 fungsi ke 7 berkas per bab; inti.js tinggal 54 KB) selesai; pemisahan rumus dari tampilan di dalam berkas belum.
 - HSS Limantara: ditunda atas permintaan pengguna. Impor SHP/DXF, ukur jarak/luas: usulan, belum disetujui.
 - Skenario otomatis belum masuk laporan Word/Excel. Kunci tanda tangan rilis baru ditunda sampai Play Store.
-- App Check: tetap Monitoring (lihat §5).
 
 ## 8. Yang tidak boleh dilakukan
 
 - Mengubah angka hasil, rumus, parameter, data contoh, atau toleransi uji agar uji lulus, atau tanpa persetujuan pengguna.
 - Merge PR tanpa kata "gabung" dari pengguna; menggabungkan beberapa tujuan dalam satu PR; mendorong langsung ke `apk-android`/`main`.
 - Membuat build cabang usulan terbit ke repo publik `analisa-hidrologi-rilis` atau mengubah `version.json` resmi dari cabang usulan.
-- Enforce App Check; menaruh APK di Firebase Hosting; menambah layanan/pustaka berbayar atau berat tanpa alasan.
+- Mengubah setelan App Check tanpa persetujuan pengguna; menaruh APK di Firebase Hosting; menambah layanan/pustaka berbayar atau berat tanpa alasan.
 - Menaruh token/kunci rahasia (RILIS_TOKEN, FIREBASE_SERVICE_ACCOUNT, EARTHDATA_TOKEN, Cloudflare, GEMINI/penyedia AI) di kode, log, atau chat.
 - Mengganti/menghapus id isian lama, memindahkan kartu bertabel tanpa id, atau mengubah format simpan tanpa uji lintas versi.
 - Mengedit `www/data/i18n-analisa.js` dengan tangan (bangun dari TSV); menulis "proyek" di tampilan Indonesia; menampilkan nama software pembanding pihak lain.
