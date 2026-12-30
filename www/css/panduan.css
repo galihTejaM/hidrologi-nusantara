@@ -65,3 +65,16 @@ footer a{color:#fff}
 @media print{header,footer,.ajak,.lain,.isi{display:none}}
 .gsr{display:none}
 @media(max-width:560px){.gsr{display:block}table{font-size:15px}th,td{padding:8px 6px}th:first-child{padding-left:12px}figure{padding:12px 10px}}
+/* Syarat dan Ketentuan (www/syarat/): rata kiri-kanan dengan pemenggalan suku kata agar jarak antarkata tidak renggang di HP */
+.syarat main{font-size:16.5px}
+.syarat main p,.syarat main ol:not(.isi) li{text-align:justify;hyphens:auto;overflow-wrap:break-word}
+.syarat main ol:not(.isi){padding-left:26px}.syarat main ul{padding-left:20px;margin:6px 0 0}
+.syarat main ol:not(.isi)>li{padding-left:4px;margin-bottom:9px}
+.syarat main ol:not(.isi)>li::marker{color:var(--mu);font-variant-numeric:tabular-nums}
+.syarat .url{word-break:break-all}
+.syarat .tk td,.syarat .tk th{text-align:left}.syarat h2{margin-top:34px;scroll-margin-top:12px}
+.syarat .tgl{color:var(--mu);text-align:left}
+.syarat .isi{margin:0}
+.bhs{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.bhs a{display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border:1px solid var(--line);border-radius:12px;text-decoration:none;font-size:15px}
+.bhs a[aria-current]{background:var(--soft);color:var(--ink);font-weight:700}
