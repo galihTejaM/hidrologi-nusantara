@@ -401,6 +401,8 @@ html.restoring main>section,html.restoring #flow,html.restoring #fakhir{visibili
 .gcard .gpoj{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:14px;background:transparent;cursor:pointer;text-decoration:none;z-index:2}
 .gcard .gpoj i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
 .gcard .gpoj:focus-visible{outline:3px solid #1f56e0;outline-offset:2px}
+/* latar ikon tombol masuk mengikuti tema */
+@media (prefers-color-scheme:dark){.gweb i img{content:url(../img/website-gelap.png)}.gapk i img{content:url(../img/android-gelap.png)}}
 @media (prefers-color-scheme:dark){.gver .gpin{background:#151d29;border-color:#2c3846;color:#e6ebf1}.gver .gpin small{color:#93a1b2}}
 @media (prefers-color-scheme:dark){.gver{color:#93a1b2}.gver .gupd{background:#1b2b48;border-color:#2b4170;color:#e6ebf1}.gver .gupd small{color:#93a1b2}}
 /* ===== Hapus proyek ===== */
@@ -614,7 +616,7 @@ td input[type=checkbox],th input[type=checkbox]{width:26px;height:26px;min-width
 
 /* Masuk dengan Google */
 .ggo{width:100%;min-height:50px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #dadce0;border-radius:12px;background:#fff;color:#1f1f1f;font:inherit;font-size:15.5px;font-weight:600;cursor:pointer;box-shadow:0 1px 3px rgba(60,64,67,.12)}
-.ggo:active{background:#f4f6f9}.ggo:disabled{opacity:.6}.ggo svg{flex:none}
+.ggo:active{background:#f4f6f9}.ggo:disabled{opacity:.6}.ggo svg{flex:none}.ggo span{line-height:20px;text-box:trim-both cap alphabetic}
 #gwaf label{display:grid;gap:6px;width:100%;text-align:left;font-size:14px}
 #gwaf input{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid var(--bd);border-radius:12px;font:inherit;font-size:16px;background:var(--sf);color:var(--tx)}
 /* pemilih bertema pengganti popup <select> bawaan (js/pilih.js): animasi keyframes (transform/opacity saja) agar halus di HP */
