@@ -118,6 +118,7 @@ function halaman(n){
 <link rel="canonical" href="${url(n)}">
 ${semua.map(m=>`<link rel="alternate" hreflang="${m.kode}" href="${url(m)}">`).join('\n')}
 <script>/* tema mengikuti pilihan di aplikasi (js/tema.js) */try{var m=localStorage.getItem("hidro-tema");if(m&&m!=="sistem")document.documentElement.setAttribute("data-theme",m==="gelap"?"dark":"light")}catch(e){}</script>
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="../ikon-192.png" sizes="192x192"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../css/panduan.css">
 </head><body class="syarat">
 <header><div class="lebar"><a class="merek" href="../"><span class="logo">${LOGO}</span>Hidrologi Nusantara</a></div></header>
