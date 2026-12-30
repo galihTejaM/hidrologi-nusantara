@@ -33,6 +33,10 @@ const robot=baca('www/robots.txt'),peta=[...baca('www/sitemap.xml').matchAll(/<l
 cek('robots.txt tidak memblokir halaman dan menunjuk sitemap di alamat resmi',!/^[ \t]*Disallow:[ \t]*\S/mi.test(robot)&&robot.includes(`Sitemap: ${resmi}/sitemap.xml`),robot,'Sedang');
 const asing=peta.filter(u=>{if(!u.startsWith(resmi+'/'))return true;const p=u.slice(resmi.length+1);return !fs.existsSync(path.join(AKAR,'www',p,p===''||p.endsWith('/')?'index.html':''))});
 cek('sitemap.xml memuat halaman utama, hanya alamat resmi, dan semua halamannya ada',peta.includes(resmi+'/')&&!asing.length,asing,'Sedang');
+// ikon untuk hasil pencarian Google: persegi, > 48 px, disebut di tiap halaman publik (developers.google.com/search/docs/appearance/favicon-in-search)
+const png=f=>{const p=path.join(AKAR,'www',f);if(!fs.existsSync(p))return[0,0];const b=fs.readFileSync(p);return b.toString('latin1',1,4)==='PNG'?[b.readUInt32BE(16),b.readUInt32BE(20)]:[0,0]},[lebarIkon,tinggiIkon]=png('ikon-192.png');
+const ico=path.join(AKAR,'www/favicon.ico'),tanpaIkon=peta.map(u=>u.slice(resmi.length+1)).map(p=>'www/'+p+(p===''||p.endsWith('/')?'index.html':'')).filter(f=>!/<link rel="icon"[^>]*href="(\.\.)?\/favicon\.ico"/.test(baca(f))||!/<link rel="icon"[^>]*href="(\.\.)?\/ikon-192\.png"/.test(baca(f)));
+cek('ikon website persegi, lebih dari 48 px, dan disebut di semua halaman publik',lebarIkon===192&&tinggiIkon===192&&fs.existsSync(ico)&&fs.readFileSync(ico).readUInt32LE(0)===0x10000&&!tanpaIkon.length,[`ikon-192.png ${lebarIkon}x${tinggiIkon}`,...tanpaIkon],'Sedang');
 cek('tidak ada sisa console.log, TODO, atau FIXME di www/js',!sisa.length,sisa,'Rendah');
 // 4b. jendela bawaan peramban ("… says"): tidak mengikuti tema, bahasa, dan bentuk aplikasi; pakai HidroDialog (js/dialog-aplikasi.js)
 const bawaan=[];js.forEach(f=>baca(f).split('\n').forEach((l,i)=>{const m=l.match(/(?<![\w.$])(?:window\.)?(alert|confirm|prompt)\s*\(/);if(m)bawaan.push(`${f}:${i+1} ${m[1]}`)}));
