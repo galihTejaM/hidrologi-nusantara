@@ -138,5 +138,8 @@
 'Koreksi bias hujan GPM IMERG':['Bias correction of GPM IMERG rainfall','GPM IMERG 降雨偏差校正','GPM IMERG 降雨のバイアス補正'],
 'Hujan rencana Gumbel dan Log Pearson III':['Design rainfall by Gumbel and Log Pearson III','Gumbel 与 Log Pearson III 设计降雨','Gumbel 分布と対数ピアソン III 型分布による計画降雨'],
 'Aman':['Secure','安全','安全'],
-'Autentikasi sidik jari dan penguncian otomatis.':['Fingerprint authentication and automatic locking.','指纹认证和自动锁定。','指紋認証と自動ロック。']
+'Autentikasi sidik jari dan penguncian otomatis.':['Fingerprint authentication and automatic locking.','指纹认证和自动锁定。','指紋認証と自動ロック。'],
+'Syarat dan Ketentuan':['Terms and Conditions','服务条款','利用規約'],
+'Aturan penggunaan':['Terms of use','使用规则','利用規則'],
+'Dengan membuat akun, Anda menyetujui {s}.':['By creating an account, you agree to the {s}.','创建账户即表示您同意{s}。','アカウントを作成すると、{s}に同意したことになります。']
 })})();

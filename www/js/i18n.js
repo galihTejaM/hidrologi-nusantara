@@ -528,5 +528,5 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 document.documentElement.lang={zh:'zh-Hans'}[lang]||lang;
 document.addEventListener('DOMContentLoaded',()=>{apply();chips()});
 window.T=t;
-window.HidroI18n={lang,t,set,apply,list:()=>LANGS.map(l=>[l[0],l[1]]),name:()=>LANGS.find(l=>l[0]===lang)[1],locale:()=>LANGS.find(l=>l[0]===lang)[2],keys:()=>Object.keys(D),add:o=>Object.assign(D,o)};
+window.HidroI18n={lang,t,set,apply,list:()=>LANGS.map(l=>[l[0],l[1]]),syarat:()=>{const c=window.Capacitor,n=c&&c.isNativePlatform&&c.isNativePlatform();return(n?window.HIDRO_WEB_URL+'/':'')+'syarat/'+(lang==='id'?'':lang+'.html')},name:()=>LANGS.find(l=>l[0]===lang)[1],locale:()=>LANGS.find(l=>l[0]===lang)[2],keys:()=>Object.keys(D),add:o=>Object.assign(D,o)};
 })();

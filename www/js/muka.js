@@ -189,6 +189,7 @@ ${bagianPanduan(t)}
 <footer class="band"><div class="wrap">
  <p><b>${t('Hidrologi Nusantara')}</b>: ${t('Analisa Hujan dan Banjir')}.</p>
  <p>${t('Hasil aplikasi merupakan alat bantu analisis dan wajib diverifikasi dengan data resmi serta penilaian tenaga ahli sebelum digunakan untuk desain.')}</p>
+ <p><a class="syr" href="${HidroI18n.syarat()}" target="_blank" rel="noopener" data-luar>${t('Syarat dan Ketentuan')}</a></p>
  <div class="kontak" aria-label="${t('Kontak')}">
   <p class="penyusun"><span>${t('Penyusun')}:</span> <span class="kgrup"><a href="${LINKEDIN}" target="_blank" rel="noopener noreferrer" data-luar>Galih Teja Mukti, S.T</a>
    <span class="kwa"><a class="ln" href="${LINKEDIN}" target="_blank" rel="noopener noreferrer" data-luar aria-label="${t('Profil LinkedIn Galih Teja Mukti')}" title="LinkedIn"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><rect width="24" height="24" rx="5" fill="currentColor"/><path fill="#0b1633" d="M6.9 9.6h2.6V18H6.9zM8.2 5.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM11.1 9.6h2.5v1.15h.04c.35-.66 1.2-1.36 2.47-1.36 2.64 0 3.13 1.74 3.13 4V18h-2.6v-4.1c0-.98-.02-2.24-1.36-2.24-1.37 0-1.58 1.07-1.58 2.17V18h-2.6z"/></svg></a>
