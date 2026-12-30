@@ -25,7 +25,7 @@ html.timbul:not(.kontras) main .btn.pri:not(#_){border-radius:999px}
  main section :is(.lyrtb,.fqbt,.gbar,.gnaksi,.gnpc,.nrm,.nrh,.xrh,.mt):not([hidden]):has(>.btn){display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
  main section :is(.lyrtb,.fqbt,.gbar,.gnaksi,.gnpc,.nrm,.nrh,.xrh,.mt)>.btn:not(#_){flex:1 1 calc(50% - 8px);min-width:0;margin:0;justify-content:center;text-align:center;padding-left:8px;padding-right:8px}
  main section :is(.lyrtb,.fqbt,.gbar,.gnaksi,.gnpc,.nrm,.nrh,.xrh,.mt)>:not(.btn){flex:1 0 100%}
- main section :is(.lyrtb,.fqbt,.gbar,.gnaksi,.gnpc,.nrm,.nrh,.xrh,.mt)>:empty{display:none}
+ main section :is(.lyrtb,.fqbt,.gbar,.gnaksi,.gnpc,.nrm,.nrh,.xrh,.mt):has(>.btn)>:is(div,span,p):empty{display:none}
  main section .nrh:has(>.btn){margin-bottom:8px}
  /* tombol tunggal di dalam kartu */
  main section :is(.card>.btn,#sbreset):not(#_):not(.ib,.hubg,[hidden]){display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-left:0;margin-right:0;text-align:center}
