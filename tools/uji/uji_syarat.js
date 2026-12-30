@@ -12,6 +12,11 @@ const semua=Object.entries(S.N),bentuk=n=>JSON.stringify([n.tabel[2].length,n.ba
   cek(`${k}: 17 bagian, susunan butir sama dengan versi Indonesia`,n.bagian.length===17&&bentuk(n)===bentuk(S.N.id));
   cek(`${k}: rujukan bagian 4 dan 17, email, canonical ada di sitemap`,h.includes('href="#b4"')&&h.includes('href="#b17"')&&h.includes('mailto:'+S.EMAIL)&&peta.includes(`<loc>${url}</loc>`),url);
   cek(`${k}: tanpa kata "gratis" dan tanpa data yang belum diisi`,!/gratis|free of charge|for free|免费|無料|perlu dilengkapi/i.test(h))}
+ // huruf besar-kecil: setiap judul dan butir versi Indonesia dan Inggris diawali huruf besar; judul butir memakai huruf besar tiap kata
+ const KECIL=/^(dan|atau|yang|pada|dari|di|ke|untuk|and|or|of|the|to|for|on|in)$/;
+ for(const k of ['id','en']){const n=S.N[k],rata=n.bagian.flatMap(b=>b[1].flat(2)),jd=[...n.bagian.map(b=>b[0]),...rata.flatMap(x=>(x.match(/\*\*(.+?)\*\*/)||[]).slice(1))];
+  const salah=[...rata.filter(x=>!/^(\*\*)?[A-Z]/.test(x)||/[;,]$|; \w+$/.test(x)),...jd.filter(x=>x.split(/[ -]/).some((w,i)=>!/^[A-Z]/.test(w)&&!(i&&KECIL.test(w))))];
+  cek(`${k}: huruf besar di awal ${rata.length} butir dan tiap kata ${jd.length} judul`,!salah.length,salah)}
  const br=await chromium.launch();
  for(const [n,w,hh] of [['hp',360,800],['laptop',1366,768]])for(const tema of ['light','dark'])for(const [k,s] of semua){
   const c=await br.newContext({viewport:{width:w,height:hh},hasTouch:w<500,colorScheme:tema}),pg=await c.newPage(),err=[];pg.on('pageerror',e=>err.push(e.message));pg.on('requestfailed',r=>err.push(r.url()));

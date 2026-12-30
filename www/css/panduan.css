@@ -72,7 +72,8 @@ footer a{color:#fff}
 .syarat main ol:not(.isi)>li{padding-left:4px;margin-bottom:9px}
 .syarat main ol:not(.isi)>li::marker{color:var(--mu);font-variant-numeric:tabular-nums}
 .syarat .url{word-break:break-all}
-.syarat .tk td,.syarat .tk th{text-align:left}.syarat h2{margin-top:34px;scroll-margin-top:12px}
+.syarat .tk td,.syarat .tk th{text-align:left}.syarat h2{margin-top:34px;scroll-margin-top:12px;text-wrap:wrap;hyphens:none}
+.syarat main li>b:first-child{display:block;text-align:left}
 .syarat .tgl{color:var(--mu);text-align:left}
 .syarat .isi{margin:0}
 .bhs{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
