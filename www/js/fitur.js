@@ -41,8 +41,10 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-30c',items:[
+ baru:[{id:'2026-12-30e',items:[
    {i:'doc',t:'Buku panduan geometri',p:'Kartu Geometri bangunan kini punya panduan bergambar untuk tiap susunan spillway dan pintu, dengan contoh yang bisa langsung digunakan.'}]},
+  {id:'2026-12-30d',items:[
+   {i:'check',t:'Gambar bendungan lebih lengkap',p:'Kartu 8.1 kini menggambar jalan puncak yang menerus, pintu radial dan sorong dengan tali dan rumah pengangkat, serta trap beton di lereng galian.'}]},
   {id:'2026-12-30b',items:[
    {i:'check',t:'Peringatan sesuai kondisi DAS',p:'Kartu 3.3 kini membandingkan v, L, Lc, S, dan CN dengan kondisi DAS Anda dan menunjukkan pengaruhnya pada debit.'}]},
   {id:'2026-12-30a',items:[

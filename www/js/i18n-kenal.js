@@ -191,4 +191,6 @@
 "Kabar penting dari pengelola aplikasi tampil di halaman muka dan beranda, lalu hilang sendiri setelah masa berlakunya.":["Important news from the app team appears on the landing page and home screen, then disappears when it expires.", "应用管理方的重要消息会显示在欢迎页和首页，到期后自动消失。", "アプリ運営からの重要なお知らせがトップページとホームに表示され、期限が過ぎると自動で消えます。"],
 "Buku panduan geometri":["Geometry guide book","几何尺寸指南手册","形状入力のガイドブック"],
 "Kartu Geometri bangunan kini punya panduan bergambar untuk tiap susunan spillway dan pintu, dengan contoh yang bisa langsung digunakan.":["The Structure geometry card now has an illustrated guide for each spillway and gate arrangement, with examples you can use directly.","“建筑物几何尺寸”卡片新增图解指南，涵盖各种溢洪道和闸门布置，示例可直接使用。","「構造物の形状」カードに、洪水吐とゲートの配置ごとの図解ガイドが加わりました。例はそのまま使えます。"],
+"Gambar bendungan lebih lengkap":["More complete dam drawing", "大坝图更完整", "より詳しいダム図"],
+"Kartu 8.1 kini menggambar jalan puncak yang menerus, pintu radial dan sorong dengan tali dan rumah pengangkat, serta trap beton di lereng galian.":["Card 8.1 now draws a continuous crest road, radial and sluice gates with hoist ropes and a hoist house, and concrete benches on the cut slopes.", "卡片 8.1 现在绘制连续的坝顶道路、带钢丝绳和启闭机房的弧形闸门与平板闸门，以及开挖边坡的混凝土马道。", "カード 8.1 で、連続した天端道路、巻上ロープと巻上機室付きのラジアルゲートとスライドゲート、切土法面のコンクリート小段を描くようになりました。"],
 })})();

@@ -8,6 +8,13 @@ const contoh=(k,o)=>{const g=Object.assign({arah:'sungai',cembung:'hulu',as:'lur
 
 function rumus(){
  console.log('1. Rumus');
+ {// daun radial: semua titik berjarak R dari engsel, bibirnya di atas ambang setinggi bukaan yang digambar; daun sorong tegak; semuanya tidak mengubah debit
+ const buat=o=>{const G=contoh('beton',o);return[G,HG.ukuran(G)]},[G,U]=buat({}),D=U.D,[,V]=buat({pintu:'sorong'}),[T]=buat({rumahPintu:'tidak'});
+ cek('daun radial: busur berjari-jari 8 m dari engsel +86,5, bibir +82,1',D.jari===8&&D.poros[1]===86.5&&D.daun.every(p=>dekat(Math.hypot(p[0]-D.poros[0],p[1]-D.poros[1]),8))&&dekat(D.daun[0][1],80+6*.35),D.daun[0]);
+ cek('daun sorong tegak; lantai angkat di atas daun dan puncak',V.D.daun[0][0]===V.D.daun[1][0]&&[D,V.D].every(d=>d.lantaiRumah>d.kait[1]&&d.lantaiRumah>U.D.e&&d.lantaiRumah>G.puncak));
+ cek('rumah pengangkat tidak mengubah debit pintu radial',JSON.stringify(HG.dataRadial(G))===JSON.stringify(HG.dataRadial(T)));
+ const g=(o,id='pintu')=>{const[G,U]=buat(o);return GB.buat(G,U,F,t=>t).find(v=>v.id===id).E.filter(e=>e.k==='t').map(e=>e.s).join('|')};
+ cek('potongan pintu menyebut bagian-bagiannya; rumah hanya bila ada',/Engsel/.test(g({}))&&/Lengan pintu/.test(g({}))&&/Alur pintu/.test(g({pintu:'sorong'}))&&['Tromol','Tali angkat','Rumah pengangkat','Jalan puncak'].every(k=>g({}).includes(k))&&!g({rumahPintu:'tidak'}).includes('Rumah'))}
  // hitungan tangan: L = 300 m, f = 40 m → R = 300²/(8·40) + 40/2 = 281,25 + 20 = 301,25 m
  const B=HG.lengkung(300,'f',40);cek('as melengkung L 300 m, f 40 m: R = 301,25 m',dekat(B.R,301.25),B);
  // Heron memberi sudut keliling; sudut pusat = 4·atan(2f/L), cara lain tanpa arcsin
@@ -143,12 +150,18 @@ function rumus(){
   // hulu pintu: tinggi semua permukaan tepat di atas/di bawah satu titik dibaca dari segitiganya
   const hl=await pg.evaluate(()=>{const o=[],G0=HidroGeometri.baca(),tinggi=(A,p)=>{const z=[];for(let i=0;i<A.length;i+=42){const[a,b,c]=[0,14,28].map(k=>[A[i+k],A[i+k+1],A[i+k+2]]),d=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(d)<1e-9)continue;const u=((b[1]-c[1])*(p[0]-c[0])+(c[0]-b[0])*(p[1]-c[1]))/d,v=((c[1]-a[1])*(p[0]-c[0])+(a[0]-c[0])*(p[1]-c[1]))/d;if(u>=-1e-6&&v>=-1e-6&&u+v<=1+1e-6)z.push(u*a[2]+v*b[2]+(1-u-v)*c[2])}return z};
    for(const x of[{},{sisiPelimpah:'kiri',sisiPintu:'kiri'},{as:'lengkung',ukur:'f',nilaiLengkung:30},{pelimpah:'as'},{letakPintu:'lengan'}]){const G={...G0,...x},U=HidroGeometri.ukuran(G),{P,D}=U,b=U.bt/2,M=HidroGeometri3D.susun(G,U),X=(s,n)=>U.titik(s,n),mk=Math.min(U.air,G.puncak),r={x:JSON.stringify(x)};
-    const depan=D.samping?P:D,p=X(depan.s,-b-2);if(!depan.samping){r.batu=Math.max(...tinggi(M.padat,p))-depan.e;r.air=tinggi(M.air,p).some(z=>Math.abs(z-mk)<.01)}
+    const depan=D.samping?P:D,// titik ukur di depan rumah pengangkat (atapnya menutup titik yang lebih dekat), dan air tepat di depan daun
+    ada=q=>tinggi(M.air,q).some(z=>Math.abs(z-mk)<.01),p=X(depan.s,-b-2-(depan===D?D.tebal:0));if(!depan.samping){r.batu=Math.max(...tinggi(M.padat,p))-depan.e;r.air=ada(p)&&(depan!==D||ada(X(D.s0+D.pilar+D.b/2,-b-D.tebal/2-.8)))}
+    // jalan puncak: permukaan teratas di as harus setinggi puncak dari sandaran ke sandaran
+    r.jalan=0;for(let s=1.5;s<U.S-1;s+=2.3){const z=tinggi(M.padat,X(s,-b*.4));r.jalan=Math.max(r.jalan,Math.abs(Math.max(...z)-G.puncak))}r.trap=M.trap;
+    // atap berwarna sendiri: ada hanya bila rumah pengangkat dipilih
+    const atap=o=>{const g={...G,...o},A=HidroGeometri3D.susun(g,HidroGeometri.ukuran(g)).padat;let n=0;for(let i=0;i<A.length;i+=14)if(A[i+6]===Math.fround(.2)&&A[i+8]===.5)n++;return n};r.rumah=atap({});r.tanpa=atap({rumahPintu:'tidak'});
     if(P.samping){const q=X(P.s,-b-P.w*.5),A=tinggi(M.air,q);r.lengan=A.length>0&&A.every(z=>z<P.e-.5);
      // dinding ujung lengan harus berdiri di tanah: titik terendahnya tidak di atas lereng hulu
      const tw=Math.max(.6,U.S*.005),T=[P.s0,P.s1].map(s=>{const e=X(s,-b-P.w-1.5*tw);let z=1e9;for(let i=0;i<M.padat.length;i+=14)if(M.padat[i+6]===Math.fround(.8)&&Math.hypot(M.padat[i]-e[0],M.padat[i+1]-e[1])<tw*1.6)z=Math.min(z,M.padat[i+2]);return z});r.gantung=Math.max(...T)-(G.puncak-(P.w+1.5*tw)/U.mh)}
     o.push(r)}return o});
   cek('3D hulu pintu dan spillway di tubuh: tidak tertutup lereng, air waduk sampai ke daunnya',hl.every(r=>r.batu===undefined||r.batu<=0&&r.air),hl);cek('3D lengan samping: airnya di bawah mercu, tidak tertimpa bidang waduk; dindingnya tidak menggantung',hl.filter(r=>'lengan'in r).length===4&&hl.every(r=>!('lengan'in r)||r.lengan&&r.gantung<=0),hl);
+  cek('3D jalan puncak menerus dari sandaran ke sandaran di atas spillway, pintu, dan lengan samping',hl.every(r=>r.jalan<.25),hl);cek('3D trap lereng galian 3–5 m; rumah pengangkat bisa ditiadakan',hl.every(r=>r.trap>=3&&r.trap<=5&&r.rumah>0&&!r.tanpa),hl);
   cek('3D: tanpa galat',!pg.err.length,pg.err);await pg.context().close()})();
  await Promise.all([utama,lama,kosong]);await Promise.all([templat,tiga,radial]);console.log('3. Bahasa dan layar');await Promise.all([layar('id',360,'light'),layar('en',1366,'dark')]);await Promise.all([layar('zh',360,'dark'),layar('ja',1366,'light')]);
  console.log(`\n${ok} lulus, ${gagal} gagal`);await br.close();process.exit(gagal?1:0)})().catch(e=>{console.error(e);process.exit(1)});
