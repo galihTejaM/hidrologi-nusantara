@@ -191,6 +191,8 @@
 "Kabar penting dari pengelola aplikasi tampil di halaman muka dan beranda, lalu hilang sendiri setelah masa berlakunya.":["Important news from the app team appears on the landing page and home screen, then disappears when it expires.", "应用管理方的重要消息会显示在欢迎页和首页，到期后自动消失。", "アプリ運営からの重要なお知らせがトップページとホームに表示され、期限が過ぎると自動で消えます。"],
 "Unduh gambar cuaca":["Download weather image","下载天气图片","天気画像のダウンロード"],
 "Lembar cuaca di beranda bisa diunduh sebagai PNG potret atau lanskap, lengkap dengan sumber datanya.":["The weather sheet on the home screen can be downloaded as a portrait or landscape PNG, with its data sources.","首页天气面板可下载为竖版或横版 PNG，并注明数据来源。","ホーム画面の天気シートを、データ出典つきの縦長または横長 PNG でダウンロードできます。"],
+"Gambar potongan lebih jelas":["Clearer section drawings","剖面图更清晰","断面図が見やすく"],
+"Tampak atas dan semua potongan di kartu 8.1 kini lebih besar, berwarna lembut, dan berjudul.":["The plan view and all sections in card 8.1 are now larger, softly coloured, and titled.","卡片 8.1 的平面图和所有剖面图现在更大、色彩更柔和，并带有标题。","カード8.1の平面図とすべての断面図が大きくなり、やわらかな色と見出しが付きました。"],
 "Posisi rumah pengangkat":["Hoist house position","启闭机房位置","巻上機室の位置"],
 "Rumah pengangkat di kartu 8.1 dapat dipilih di atas daun pintu, di hulu daun, di atas pilar, atau tanpa rumah.":["The hoist house in card 8.1 can be placed above the gate leaf, upstream of the leaf, on the piers, or left out.","卡片 8.1 的启闭机房可选择位于门叶上方、门叶上游、闸墩上，或不设机房。","カード8.1の巻上機室は、扉体の上、扉体の上流側、ピアの上、またはなしから選べます。"],
 "Letak pintu radial diperbaiki":["Radial gate position corrected","弧形闸门位置已修正","ラジアルゲートの位置を修正"],
@@ -203,5 +205,6 @@
 "Kartu Geometri bangunan kini punya panduan bergambar untuk tiap susunan spillway dan pintu, dengan contoh yang bisa langsung digunakan.":["The Structure geometry card now has an illustrated guide for each spillway and gate arrangement, with examples you can use directly.","“建筑物几何尺寸”卡片新增图解指南，涵盖各种溢洪道和闸门布置，示例可直接使用。","「構造物の形状」カードに、洪水吐とゲートの配置ごとの図解ガイドが加わりました。例はそのまま使えます。"],
 "Gambar bendungan lebih lengkap":["More complete dam drawing", "大坝图更完整", "より詳しいダム図"],
 "Kartu 8.1 kini menggambar jalan puncak yang menerus, pintu radial dan sorong dengan tali dan rumah pengangkat, serta trap beton di lereng galian.":["Card 8.1 now draws a continuous crest road, radial and sluice gates with hoist ropes and a hoist house, and concrete benches on the cut slopes.", "卡片 8.1 现在绘制连续的坝顶道路、带钢丝绳和启闭机房的弧形闸门与平板闸门，以及开挖边坡的混凝土马道。", "カード 8.1 で、連続した天端道路、巻上ロープと巻上機室付きのラジアルゲートとスライドゲート、切土法面のコンクリート小段を描くようになりました。"],
+"Daftar pustaka, peta, dan data yang dipakai aplikasi kini ada di menu Tentang aplikasi.":["The list of libraries, maps, and data used by the app is now in the About menu.","应用所用程序库、地图和数据的清单现已列在“关于应用”菜单中。","アプリで使用しているライブラリ、地図、データの一覧を「アプリについて」メニューに追加しました。"],
 "Aturan penggunaan dan pelindungan data kini dapat dibaca di menu Tentang aplikasi, dalam 4 bahasa.":["The terms of use and data protection rules can now be read from the About menu, in 4 languages.","现在可以在“关于应用”菜单中以 4 种语言阅读使用条款和数据保护规则。","利用規約とデータ保護の内容を「アプリについて」メニューから 4 言語で読めるようになりました。"]
 })})();
