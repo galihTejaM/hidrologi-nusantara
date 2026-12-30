@@ -73,7 +73,7 @@ function susun(G,U,saja){const HG=window.HidroGeometri,D=wadah(),A=wadah(),S=U.S
  // satu deret pintu. T(v, u, z): v sepanjang deret, u ke hilir dari garis daun; V = tepi awal tiap pilar; bawah = elevasi dasar pilar.
  // Isinya: pilar dengan alur, daun, lengan dan engsel (radial), dinding penahan, lantai angkat, tromol dan dua tali tiap daun, lalu rumah pengangkat
  function bangunPintu(o,T,V,bawah){const h=o.tebal/2,kt=(v0,v1,u0,u1,za,zt,c)=>{const P4=[[v0,u0],[v1,u0],[v1,u1],[v0,u1]],A4=P4.map(q=>T(q[0],q[1],zt)),B4=P4.map(q=>T(q[0],q[1],za));empat(D,...A4,c);for(let i=0;i<4;i++)empat(D,A4[i],A4[(i+1)%4],B4[(i+1)%4],B4[i],c)};
-  const lt=o.lantaiRumah,tl=.45,v0=V[0],v1=V[V.length-1]+o.pilar,uE=o.uPilar,c=o.tengahRumah,H0=c-h,H1=c+h,hilir=o.radial&&!!o.jalan,tebalD=Math.max(.3,o.a*.07),tali=o.tebalTali,rt=Math.max(.35,o.tebal*.1),as=lt+rt*1.7,ut=o.uTali+rt;
+  const lt=o.lantaiRumah,tl=.45,v0=V[0],v1=V[V.length-1]+o.pilar,uE=o.uPilar,c=o.tengahRumah,H0=o.rumah0,H1=o.rumah1,hilir=o.radial&&!!o.jalan,tebalD=Math.max(.3,o.a*.07),tali=o.tebalTali,rt=o.jariTromol,as=o.sumbuTromol,ut=o.uTromol;
   // pilar berujung bulat di hulu supaya air mengalir masuk dengan halus; ambang melengkung naik dari lantai hulu. Pilar pintu radial menerus dari bawah jalan sampai engsel
   const pd=hilir?o.uAmbang:Math.min(-h,H0),pb=hilir?pd+.01:H1,za=hilir?top-tb*.5:lt-tl;
   V.forEach(v=>{const r=o.pilar/2,Pr=[[v,pb],...[...Array(9)].map((_,i)=>[v+r-r*Math.cos(i*Math.PI/8),pd-r*Math.sin(i*Math.PI/8)]),[v+2*r,pb]];Pr.forEach((p,i)=>{const q=Pr[(i+1)%Pr.length];empat(D,T(...p,za),T(...q,za),T(...q,bawah),T(...p,bawah),WR.beton);if(i>1)segi(D,T(...Pr[0],za),T(...Pr[i-1],za),T(...p,za),[0,0,1],WR.beton)});
@@ -90,19 +90,19 @@ function susun(G,U,saja){const HG=window.HidroGeometri,D=wadah(),A=wadah(),S=U.S
    // muka air melebihi daun pintu: dinding penahan di atas bukaan
    if(o.dinding){const [p,q]=o.radial?[o.uDinding-.75,o.uDinding-.15]:[tebalD*2,tebalD*2+.6];kt(a,c,p,q,o.e+o.a,hilir?Math.min(top,lt-tl):lt-tl,WR.beton)}
    // tromol berporos sama, motor di tengah, dan dua tali: sorong ke tepi atas daun, radial lewat muka hulu daun ke dekat tepi bawahnya
-   batang(T(a+o.b*.08,ut,as),T(c-o.b*.08,ut,as),rt*.45,WR.kabel);kt(a+o.b*.41,a+o.b*.59,ut-rt*1.2,ut+rt*1.2,lt,as+rt,WR.pintu);
+   batang(T(a+o.b*.08,ut,as),T(c-o.b*.08,ut,as),rt*.45,WR.kabel);kt(a+o.b*.41,a+o.b*.59,ut-rt*1.2,ut+rt*(o.depan?.95:1.2),lt,as+rt,WR.pintu);
    L.forEach(v=>{const w=o.b*.09,N=10,R=k=>[ut+rt*Math.cos(k*Math.PI*2/N),as+rt*Math.sin(k*Math.PI*2/N)];for(let k=0;k<N;k++){const p=R(k),q=R(k+1);empat(D,T(v-w,...p),T(v+w,...p),T(v+w,...q),T(v-w,...q),WR.mesin);[v-w,v+w].forEach(x=>segi(D,T(x,...p),T(x,...q),T(x,ut,as),nm(T(x,...p),T(x,...q),T(x,ut,as)),WR.mesin))}
-    [v-w*1.35,v+w*1.35].forEach(x=>kt(x-.12,x+.12,ut-rt*.4,ut+rt*.4,lt,as,WR.mesin));[...o.tali,[ut-rt,as]].forEach((p,k,J)=>{if(k)batang(T(v,...J[k-1]),T(v,...p),tali,WR.kabel)});const [ku,kz]=o.ikat;kt(v-tali*1.5,v+tali*1.5,ku-tali*(o.radial?1.4:2),ku+tali*(o.radial?1.4:2),kz-(o.radial?tali*1.5:0),kz+tali*(o.radial?1.5:3),WR.mesin)})}
+    [v-w*1.35,v+w*1.35].forEach(x=>kt(x-.12,x+.12,ut-rt*.4,ut+rt*.4,lt,as,WR.mesin));[...o.tali,[o.uTali,as]].forEach((p,k,J)=>{if(k)batang(T(v,...J[k-1]),T(v,...p),tali,WR.kabel)});const [ku,kz]=o.ikat;kt(v-tali*1.5,v+tali*1.5,ku-tali*(o.radial?1.4:2),ku+tali*(o.radial?1.4:2),kz-(o.radial?tali*1.5:0),kz+tali*(o.radial?1.5:3),WR.mesin)})}
   // lantai angkat bercelah di jalur tali; yang sejajar jalan tidak berpagar di sisi jalan
-  const c0=ut-rt*1.5,c1=ut+rt*.2,f0=hilir?o.jalan[1]:H0;if(c0>f0)kt(v0,v1,f0,c0,lt-tl,lt,WR.beton);kt(v0,v1,c1,H1,lt-tl,lt,WR.beton);
+  o.lantai.forEach(([p,q],i)=>{const u=i||!hilir?p:o.jalan[1];if(q>u)kt(v0,v1,u,q,lt-tl,lt,WR.beton)});
   const pagar=(u)=>{[.55,1.05].forEach(z=>batang(T(v0,u,lt+z),T(v1,u,lt+z),.09,WR.mesin));V.forEach(v=>batang(T(v+o.pilar/2,u,lt),T(v+o.pilar/2,u,lt+1.05),.1,WR.mesin))};
   // rumah dari p sampai q (sepanjang deret), setengah lebar hs, dinding setinggi dt, atap pelana
   const rumah=(p,q,hs,tg,dt,tiang,x,warna)=>{const ta=lt+tg,ab=hs*.56,bub=ta+ab,k=Math.min(.45,o.pilar*.45);tiang.forEach(v=>[-hs,hs-k].forEach(u=>kt(v-k/2,v+k/2,c+u,c+u+k,lt,ta,WR.rumah)));
-   [[p,p+.2],[q-.2,q]].forEach(([p,q])=>{kt(p,q,c-hs,c+hs,lt,ta,WR.rumah);[p,q].forEach(v=>{const t=[T(v,c-hs,ta),T(v,c+hs,ta),T(v,c,bub)];segi(D,...t,nm(...t),WR.rumah)})});[[-hs,-hs+.2],[hs-.2,hs]].forEach(([u0,u1])=>kt(p,q,c+u0,c+u1,lt,lt+dt,WR.rumah));
+   [[p,p+.2],[q-.2,q]].forEach(([p,q])=>{kt(p,q,c-hs,c+hs,lt,ta,WR.rumah);[p,q].forEach(v=>{const t=[T(v,c-hs,ta),T(v,c+hs,ta),T(v,c,bub)];segi(D,...t,nm(...t),WR.rumah)})});[[-hs,-hs+.2],...(o.depan&&dt<tg?[]:[[hs-.2,hs]])].forEach(([u0,u1])=>kt(p,q,c+u0,c+u1,lt,lt+dt,WR.rumah));
    [-1,1].forEach(g=>{const e=ta-x*ab/hs,u=c+g*(hs+x);[0,.22].forEach(d=>empat(D,T(p-x,u,e+d),T(q+x,u,e+d),T(q+x,c,bub+d),T(p-x,c,bub+d),warna));empat(D,T(p-x,u,e),T(q+x,u,e),T(q+x,u,e+.22),T(p-x,u,e+.22),warna);[p-x,q+x].forEach(v=>empat(D,T(v,u,e),T(v,c,bub),T(v,c,bub+.22),T(v,u,e+.22),warna))})};
   // satu rumah di atas semua pintu berdinding setengah tinggi supaya tromol terlihat, atau rumah kecil tertutup di tiap pilar
   if(o.rumah&&!o.tiapPilar)return rumah(v0,v1,h,o.tinggiRumah,o.tinggiRumah*.33,V.map(v=>v+o.pilar/2),.5,WR.atap);
-  if(!(o.datar&&hilir))pagar(H0+.1);if(!(o.datar&&o.jalan&&!hilir))pagar(H1-.1);if(!o.rumah)return;const l=Math.min(o.b*.45,Math.max(o.pilar,o.b*.3));V.forEach(v=>{const m=v+o.pilar/2;rumah(m-l/2,m+l/2,h*.75,o.tinggiRumah*.85,o.tinggiRumah*.85,[],.35,WR.genteng)})}
+  if(!(o.datar&&hilir))pagar(H0+.1);if(!o.depan&&!(o.datar&&o.jalan&&!hilir))pagar(H1-.1);if(!o.rumah)return;const l=Math.min(o.b*.45,Math.max(o.pilar,o.b*.3));V.forEach(v=>{const m=v+o.pilar/2;rumah(m-l/2,m+l/2,h*.75,o.tinggiRumah*.85,o.tinggiRumah*.85,[],.35,WR.genteng)})}
  // jalan puncak tersambung di atas spillway, pintu, dan lengan samping: pelat selebar jalan, gelagar, dan tiang tiap bentang paling panjang 18 m
  const naik=tb*.04+.04;function jembatan(g){const s0=g.a-tw,s1=g.b+tw,tp=Math.max(.5,Math.min(1.1,tb*.4)),N=U.B?24:1;for(let i=0;i<N;i++)balok(s0+(s1-s0)*i/N,s0+(s1-s0)*(i+1)/N,-b,b,top-tp,top+naik,warnaJ);
   [-.8,0,.8].forEach(k=>balok(s0,s1,b*k-.25,b*k+.25,top-tp*1.9,top-tp,WR.beton));

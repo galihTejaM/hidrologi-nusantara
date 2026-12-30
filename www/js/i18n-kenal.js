@@ -191,6 +191,8 @@
 "Kabar penting dari pengelola aplikasi tampil di halaman muka dan beranda, lalu hilang sendiri setelah masa berlakunya.":["Important news from the app team appears on the landing page and home screen, then disappears when it expires.", "应用管理方的重要消息会显示在欢迎页和首页，到期后自动消失。", "アプリ運営からの重要なお知らせがトップページとホームに表示され、期限が過ぎると自動で消えます。"],
 "Unduh gambar cuaca":["Download weather image","下载天气图片","天気画像のダウンロード"],
 "Lembar cuaca di beranda bisa diunduh sebagai PNG potret atau lanskap, lengkap dengan sumber datanya.":["The weather sheet on the home screen can be downloaded as a portrait or landscape PNG, with its data sources.","首页天气面板可下载为竖版或横版 PNG，并注明数据来源。","ホーム画面の天気シートを、データ出典つきの縦長または横長 PNG でダウンロードできます。"],
+"Posisi rumah pengangkat":["Hoist house position","启闭机房位置","巻上機室の位置"],
+"Rumah pengangkat di kartu 8.1 dapat dipilih di atas daun pintu, di hulu daun, di atas pilar, atau tanpa rumah.":["The hoist house in card 8.1 can be placed above the gate leaf, upstream of the leaf, on the piers, or left out.","卡片 8.1 的启闭机房可选择位于门叶上方、门叶上游、闸墩上，或不设机房。","カード8.1の巻上機室は、扉体の上、扉体の上流側、ピアの上、またはなしから選べます。"],
 "Letak pintu radial diperbaiki":["Radial gate position corrected","弧形闸门位置已修正","ラジアルゲートの位置を修正"],
 "Pintu radial di kartu 8.1 kini berada di hilir jalan puncak, dan lantai rumah pengangkat dapat dibuat tinggi atau sejajar jalan.":["Radial gates in card 8.1 now stand downstream of the crest road, and the hoist house floor can be raised or level with the road.","卡片8.1中的弧形闸门现位于坝顶道路下游侧，启闭机房地面可抬高或与道路齐平。","カード8.1のラジアルゲートは天端道路の下流側に描かれ、巻上機室の床は高くするか道路と同じ高さにできます。"],
 "Isian lengkap di layar penuh":["All inputs in full screen","全屏下可填写全部参数","全画面ですべて入力可能"],
