@@ -26,6 +26,15 @@ function titikAs(L,B,arah,s,n){if(!B)return[n,-s];const p=(s-B.S/2)/B.R,k=B.R-B.
 function tampung(E,S,e){const n=E.length;if(n<2)return NaN;let i=1;while(i<n-1&&e>E[i])i++;return S[i-1]+(S[i]-S[i-1])*(e-E[i-1])/(E[i]-E[i-1])}
 const sahKurva=(E,S)=>E.length>=2&&E.every((v,i)=>!i||v>E[i-1])&&S.every((v,i)=>!i||v>=S[i-1]);
 
+// Daun pintu dan alat pengangkatnya, hanya untuk gambar 2D dan 3D. u = jarak ke hilir dari bibir daun saat tertutup.
+// Daun radial = busur berpusat di engsel; bukaan yang digambar 0,35 tinggi pintu. Ukuran rumah pengangkat ditaksir dari ukuran pintu.
+function pengangkat(G,D,air){const {a,e}=D,w=a*.35,o={rumah:G.rumahPintu!=='tidak',tiapPilar:G.rumahPintu==='pilar',tebal:Math.max(3.2,Math.min(7,2.4+a*.5)),lantaiRumah:Math.max(G.puncak,e+a*(D.radial?1.45:2.1))+.3,buka:w,dinding:Math.min(air,G.puncak)>e+a*1.3};o.tinggiRumah=Math.max(2.6,Math.min(4.2,o.tebal*.75));
+ if(D.radial){const T=D.engsel-e,r=pos(G.jariPintu)&&G.jariPintu>Math.abs(T)?G.jariPintu:Math.max(a*1.25,Math.abs(T)*1.15),sn=v=>Math.asin(Math.max(-1,Math.min(1,v))),ut=Math.sqrt(r*r-T*T),lebar=sn(T/r)-sn((T-a*1.04)/r),f0=sn((T-w)/r);
+  o.jari=r;o.poros=[ut,D.engsel];o.daun=[...Array(11)].map((_,i)=>{const f=f0-lebar*i/10;return[ut-r*Math.cos(f),D.engsel-r*Math.sin(f)]});o.uDinding=Math.min(0,ut-r*Math.cos(sn((T-a)/r)))}
+ else{o.daun=[[0,e+w],[0,e+w+a*1.04]];o.uDinding=null}
+ // tali tegak dari tromol ke tepi atas daun
+ o.kait=o.daun[o.daun.length-1];return o}
+
 // G = isian lengkap (angka NaN bila kosong). Hasil: ukuran yang dipakai gambar, dengan daftar kira = nama ukuran yang ditaksir
 function ukuran(G){const kira=[],pakai=(nm,v,t)=>{if(ada(v))return v;kira.push(nm);return t},j=G.jenis,U={kira};
  U.siap=!!JENIS[j]&&ada(G.dasar)&&ada(G.puncak)&&G.puncak>G.dasar;if(!U.siap)return U;
@@ -48,10 +57,14 @@ function ukuran(G){const kira=[],pakai=(nm,v,t)=>{if(ada(v))return v;kira.push(n
  // bangunan pada tubuh: pelimpah dan pintu
  const P=U.P=G.pelimpah==='tidak'||!pos(G.lebar)||!ada(G.mercu)?null:{w:G.lebar,e:G.mercu,samping:G.pelimpah==='samping',pisah:G.pelimpah==='pisah',sisi:G.sisiPelimpah,jarak:G.jarakPelimpah,serong:G.serongPelimpah};
  const D=U.D=G.pintu==='tidak'||!pos(G.lebarPintu)||!pos(G.bukaan)||!ada(G.ambang)?null:{n:Math.max(1,Math.round(pos(G.jumlahPintu)?G.jumlahPintu:1)),b:G.lebarPintu,a:G.bukaan,e:G.ambang,radial:G.pintu==='radial',samping:G.letakPintu==='lengan',pisah:G.letakPintu==='pisah',sisi:G.sisiPintu,jarak:G.jarakPintu,serong:G.serongPintu};
- if(D){D.pilar=Math.max(1,D.b*.15);D.w=D.n*D.b+(D.n+1)*D.pilar;if(D.radial)D.engsel=pakai('engsel',G.engsel,D.e+D.a*.8)}
+ if(D){D.pilar=Math.max(1,D.b*.15);D.w=D.n*D.b+(D.n+1)*D.pilar;if(D.radial)D.engsel=pakai('engsel',G.engsel,D.e+D.a*.8);Object.assign(D,pengangkat(G,D,U.air))}
  if(P){P.kolam=pakai('kolam',pos(G.kolam)?G.kolam:NaN,Math.max(8,H*.5));P.olak=pakai('olak',G.olak,G.dasar-Math.min(4,H*.06));P.jatuh=Math.max(.5,P.e-P.olak);
   P.peluncur=pakai('peluncur',pos(G.peluncur)?G.peluncur:NaN,Math.max(P.jatuh*(rendah(j)?.3:ur?U.ml:.8),U.ml*(P.e-G.dasar)+U.bt/2));P.m=P.peluncur/P.jatuh;
   if(P.samping){P.ws=pakai('salLebar',pos(G.salLebar)?G.salLebar:NaN,Math.max(6,P.w*.25));P.es=pakai('salDasar',G.salDasar,P.e-Math.max(3,H*.12))}}
+ // serong lengan samping dari arah tegak lurus as, menjauhi pintu; lantai hulu 1 m di bawah ambang (hanya gambar)
+ // pelataran = halaman beton rata di ujung jalan puncak, di sisi pintu (pindah sisi bila di sana ada spillway terpisah); ukurannya ditaksir dari tinggi bendungan (hanya gambar)
+ U.pelataran=D&&!D.pisah&&!rendah(j)&&G.pelataran==='ada'?{sisi:(D.sisi==='kiri')!==!!(P&&P.pisah&&(P.sisi==='kiri')===(D.sisi==='kiri'))?'kiri':'kanan',p:Math.min(35,Math.max(15,H*.5))}:null;
+ U.miring=P&&P.samping&&ada(G.serongLengan)?Math.min(30,Math.max(0,G.serongLengan)):0;U.turun=1;
  // terpisah dari tubuh: di luar sandaran, s < 0 (kiri) atau s > S (kanan); serong = sudut peluncur dari arah tegak lurus as ke arah sungai
  [P,D].forEach(o=>{if(!o)return;if(o.pisah&&o.sisi==='tengah')o.sisi='kanan';o.serong=o.pisah&&ada(o.serong)?Math.min(60,Math.max(-60,o.serong)):0;o.grup=o.sisi+(o.pisah?'-pisah':'')});
  // letak sepanjang as: u = jarak dari sandaran di sisinya; yang di lengan samping berada paling dekat sandaran

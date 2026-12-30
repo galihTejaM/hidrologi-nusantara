@@ -4,7 +4,7 @@
 (function(){'use strict';
 const ada=v=>typeof v==='number'&&isFinite(v),G0=()=>typeof window!=='undefined'?window.HidroGeometri:require('./geometri-bangunan.js');
 // lapisan: warna garis, nomor warna DXF, nama lapisan DXF, warna isi
-const LAP={teks:['#111827',7,'TEKS','#c9ced6'],tubuh:['#7a5c00',2,'TUBUH','#e3c98f'],beton:['#0b6f7c',4,'BETON','#c3ccd6'],inti:['#8f2f1d',6,'INTI','#bf8059'],pintu:['#b91c1c',1,'PINTU','#dc4a3d'],air:['#1d4ed8',5,'AIR','#7cc0ee'],tanah:['#4b5563',8,'TANAH','#b79f78'],ukur:['#166534',3,'UKURAN','#166534']};
+const LAP={teks:['#111827',7,'TEKS','#c9ced6'],tubuh:['#7a5c00',2,'TUBUH','#e3c98f'],beton:['#0b6f7c',4,'BETON','#c3ccd6'],inti:['#8f2f1d',6,'INTI','#bf8059'],pintu:['#b91c1c',1,'PINTU','#dc4a3d'],air:['#1d4ed8',5,'AIR','#7cc0ee'],tanah:['#4b5563',8,'TANAH','#b79f78'],alat:['#3b4a5a',9,'PENGANGKAT','#ece3cc'],ukur:['#166534',3,'UKURAN','#166534']};
 const w=k=>LAP[k][0],LATAR='#f4f8fc',LAHAN='#dfead0';
 const POLA={tubuh:'u',beton:'b',inti:'h',tanah:'t'};
 function lembar(id,judul){const E=[];return{id,judul,E,pegang:[],vx:1,
@@ -41,22 +41,29 @@ function buat(G,U,F,T){if(!U.siap)return[];const K=x=>T(x),m=v=>F(v,2),el=v=>(v<
    // peluncur menyatu menjadi satu kolam olak lalu ke sungai
    const as=X.filter(o=>!o.samping),sm=X.filter(o=>o.samping);
    as.forEach(o=>g.isi(kt(o.s0,o.s1,nM,nE),'beton',{alas:1}));
-   sm.forEach(o=>{const w=o.w,m=kiri?o.s1:o.s0,d=kiri?o.s1-2:o.s0+2,l=kiri?o.s0:o.s1,nA=-tepi-w-2;g.isi(kt(Math.min(d,l),Math.max(d,l),nA,nE),'beton',{alas:1});g.garis([Q(m,nA),Q(m,-tepi)],o===U.D?'pintu':'beton',{w:5});g.garis([Q(m,-tepi),Q(m,nE)],'beton',{w:2});
+   const armK=(kiri?-1:1)*Math.tan((U.miring||0)*Math.PI/180),Qa=Q,ktA=(s0,s1,n0,n1)=>[[s0,n0],[s0,Math.max(n0,Math.min(n1,-tepi))],[s0,n1],[s1,n1],[s1,Math.max(n0,Math.min(n1,-tepi))],[s1,n0]].map(([v,n])=>QA(v,n)),QA=(v,n)=>Qa(v+(n<-tepi?armK*(-tepi-n):0),n);
+   sm.forEach(o=>{const Q=QA,kt=ktA,w=o.w,m=kiri?o.s1:o.s0,d=kiri?o.s1-2:o.s0+2,l=kiri?o.s0:o.s1,nA=-tepi-w-2;g.isi(kt(Math.min(d,l),Math.max(d,l),nA,nE),'beton',{alas:1});g.garis([Q(m,nA),Q(m,-tepi)],o===U.D?'pintu':'beton',{w:5});g.garis([Q(m,-tepi),Q(m,nE)],'beton',{w:2});
     if(o===U.D)for(let i=0;i<o.n;i++){const n0=nA+2+o.pilar+i*(o.b+o.pilar);g.isi(kt(m-U.bt*.12,m+U.bt*.12,n0,n0+o.b),'pintu',{isi:0,penuh:1})}
     [.25,.5,.75].forEach(k=>{const e=(kiri?1:-1)*L*.05,A=Q(m+e,nA+w*k),B=Q(m+e*.12,nA+w*k);g.panah(A[0],A[1],B[0],B[1],o===U.D?'pintu':'air')});const A=Q((d+l)/2,-tepi-w*.4),B=Q((d+l)/2,-tepi+w*.1);g.panah(...A,...B)});
-   as.filter(o=>o===U.D).forEach(o=>{for(let i=0;i<o.n;i++){const v=o.s0+o.pilar+i*(o.b+o.pilar);g.isi(kt(v,v+o.b,-U.bt*.18,U.bt*.18),'pintu',{isi:0,penuh:1})}});
+   as.filter(o=>o===U.D).forEach(o=>{for(let i=0;i<o.n;i++){const v=o.s0+o.pilar+i*(o.b+o.pilar);g.isi(kt(v,v+o.b,-tepi-o.tebal/2-.4,-tepi-o.tebal/2+.4),'pintu',{isi:0,penuh:1})}});
+   // jembatan jalan puncak di atas spillway dan pintu, lalu atap rumah pengangkat
+   if(!rd){g.isi(kt(a,b,-tepi,tepi),'teks',{isi:0,warna:'teks',alas:1});g.garis([Q(a,0),Q(b,0)],'teks',{w:.9,putus:'8 6'})}
+   X.filter(o=>o===U.D&&o.rumah).forEach(o=>{const m=kiri?o.s1:o.s0,h=o.tebal/2,n0=-tepi-o.w,q=o.samping?QA:Q,K=o.samping?ktA:kt;(o.tiapPilar?[...Array(o.n+1)].map((_,i)=>i*(o.b+o.pilar)+o.pilar/2).map(v=>{const l=o.b*.2;return o.samping?[m-h*.75,m+h*.75,n0+Math.max(0,v-l),n0+Math.min(o.w,v+l)]:[o.s0+Math.max(0,v-l),o.s0+Math.min(o.w,v+l),-tepi-h*1.75,-tepi-h*.25]}):[o.samping?[m-h,m+h,n0,-tepi]:[o.s0,o.s1,-tepi-o.tebal,-tepi]]).forEach(k=>{g.isi(K(...k),'alat');g.garis(o.samping?[q(m,k[2]),q(m,k[3])]:[q(k[0],-tepi-h),q(k[1],-tepi-h)],'alat',{w:1})})});
    as.forEach(o=>{const A=Q(o.s,tepi+(nE-tepi)*.35),B=Q(o.s,tepi+(nE-tepi)*.7);g.panah(...A,...B,o===U.D?'pintu':'air')});
    g.isi(kt(a,b,nE,nK),'beton',{alas:1});
    const lain=(G.arah==='lain'),pt=Q(c,nK),w=(b-a)*.8;let P=[];if(X[0].sisi==='tengah')P=[pt,[Math.max(pt[0]+w*.3,x0+w*.3),pt[1]]];else{const y=lain?(kiri?Math.max(L*.12,-sKiri):-Math.max(L*1.12,L+sKanan-S)):yS+(kiri?1:-1)*lS*.45,d=Math.min(Math.max(w,ulur*.3),xR-pt[0]-w*.55),p3=[pt[0]+Math.max(d,w*.4),y],h=Math.abs(p3[1]-pt[1])*.55,ar=Math.sign(y-pt[1])||1;P=[...Array(17)].map((_,i)=>{const t=i/16,u=1-t,B=[pt,[pt[0]+dn[0]*d*.7,pt[1]+dn[1]*d*.7],[p3[0],y-ar*h],p3];return[0,1].map(q=>u*u*u*B[0][q]+3*u*u*t*B[1][q]+3*u*t*t*B[2][q]+t*t*t*B[3][q])})}
    const ki=[],ka=[];P.forEach((p,i)=>{const A=P[Math.max(0,i-1)],B=P[Math.min(P.length-1,i+1)],d=Math.hypot(B[0]-A[0],B[1]-A[1])||1,nx=-(B[1]-A[1])/d,ny=(B[0]-A[0])/d;ki.push([p[0]+nx*w/2,p[1]+ny*w/2]);ka.push([p[0]-nx*w/2,p[1]-ny*w/2])});g.isi([...ki,...ka.reverse()],'beton',{alas:1});
    if(P.length>4){const i=Math.floor(P.length*.45),k=Math.min(P.length-1,i+5);g.panah(...P[i],...P[k])}
-   X.forEach(o=>{const luar=(kiri?-1:1),p=o.samping?Q(kiri?o.s0:o.s1,-tepi-o.w*.5):Q(o.s,nE*.55);g.teks(p[0],p[1],o===U.P?`${K('Spillway')} ${m(o.w)} m`:`${K('Pintu')} ${o.n} × ${m(o.b)} m`,o===U.P?'beton':'pintu',{dy:o.samping?luar*16:o===U.D?(X.length>1?-luar*14:0):luar*2})})});
+   X.forEach(o=>{const luar=(kiri?-1:1),p=o.samping?QA(kiri?o.s0:o.s1,-tepi-o.w*.5):Q(o.s,nE*.55);g.teks(p[0],p[1],o===U.P?`${K('Spillway')} ${m(o.w)} m`:`${K('Pintu')} ${o.n} × ${m(o.b)} m`,o===U.P?'beton':'pintu',{dy:o.samping?luar*16:o===U.D?(X.length>1?-luar*14:0):luar*2})})});
+  // pelataran di luar sandaran, di sisi pintu
+  if(U.pelataran){const {sisi,p}=U.pelataran,kr=sisi==='kiri',X=grup.find(X=>X.includes(U.D)&&X[0].sisi===sisi)||[],v0=kr?Math.min(0,...X.map(o=>o.s0-2)):Math.max(S,...X.map(o=>o.s1+2)),v1=v0+(kr?-p:p),q=kr?0:S,A=U.titik(q,0),B=U.titik(q,1),T=(v,n)=>{const d=v-q,x=B[0]-A[0],y=B[1]-A[1];return[A[0]+x*n+y*d,A[1]+y*n-x*d]},n0=-tepi-Math.max(p*.5,...X.filter(o=>o.samping).map(o=>o.w+4)),n1=tepi+p*.6;g.isi([T(v0,n0),T(v0,n1),T(v1,n1),T(v1,n0)],'beton',{alas:1});const c=T((v0+v1)/2,n1);g.teks(...c,K('Pelataran')+' *','beton',{a:'start',dx:6})}
   const a0=U.titik(0,0),a1=U.titik(S,0);g.teks(a0[0],a0[1],K('Sandaran kiri'),'teks',{dy:-12,lepas:1});g.teks(a1[0],a1[1],K('Sandaran kanan'),'teks',{dy:20,lepas:1});
   luar.filter((o,i)=>luar.findIndex(q=>q.sisi===o.sisi)===i).forEach(o=>{const q=luar.filter(x=>x.sisi===o.sisi);if(o.sisi==='kiri')g.tegak(a0[1],-Math.max(...q.map(x=>x.s1)),xK,m(-Math.max(...q.map(x=>x.s1)))+bintang(o===U.P?'jarakPelimpah':'jarakPintu'));else{const e=Math.min(...q.map(x=>x.s0))-S;g.tegak(a1[1]-e,a1[1],xK,m(e)+bintang(o===U.P?'jarakPelimpah':'jarakPintu'))}});
   g.tegak(a1[1],a0[1],xK,U.B?`L ${m(L)}`:`${K('Panjang puncak')} ${m(L)}`+bintang('L'),{px:0});
   if(U.B){g.teks((xK+xR)/2,-L,`${K('Panjang puncak')} ${m(U.B.S)}`+bintang('lengkung'),'ukur',{dy:37,lepas:1});g.teks((xK+xR)/2,-L,`R ${m(U.B.R)}  f ${m(U.B.f)}  θ ${F(U.B.sudut,1)}°`,'ukur',{dy:52,lepas:1})}
   if(U.dariKoordinat){const r=Math.PI/180,A=[G.loK,G.laK].map(v=>v*r),B=[G.loR,G.laR].map(v=>v*r),az=Math.atan2(Math.sin(B[0]-A[0])*Math.cos(B[1]),Math.cos(A[1])*Math.sin(B[1])-Math.sin(A[1])*Math.cos(B[1])*Math.cos(B[0]-A[0])),h=Math.PI-az;g.E.push({k:'u',x:xR,y:0,h,l:'teks'})}
-  g.bawah=U.B?8:4.6;g.box=[xK,Math.min(-L-(sKanan-S),G.arah==='lain'?-L*1.12:-L),xR,-sKiri];out.push(g)}
+  const pl=U.pelataran,lp=!pl?0:pl.p+Math.max(0,...[U.P,U.D].filter(o=>o&&o.sisi===pl.sisi).map(o=>pl.sisi==='kiri'?2-o.s0:o.s1+2-S)),pk=pl&&pl.sisi==='kiri';
+  g.bawah=U.B?8:4.6;g.box=[xK,Math.min(-L-Math.max(sKanan-S,pk?0:lp),G.arah==='lain'?-L*1.12:-L),xR,Math.max(-sKiri,pk?lp:0)];out.push(g)}
  // ---------- potongan melintang ----------
  {const g=lembar('melintang','Potongan melintang'),b=U.bt/2,xU=-b-U.mh*H,xD=b+U.ml*H,w=U.lb,xK=xU-Math.max(w*.28,H*.7),xR=xD+Math.max(w*.24,H*.7,rd&&G.subTinggi>0&&G.subJarak>0?G.subJarak+G.subTinggi*.2+H*.7:0),fd=H*.16,xa=e=>-b-U.mh*(top-e);
   g.isi([[xK,z],[xR,z],[xR,z-fd],[xK,z-fd]],'tanah',{tepi:0});g.garis([[xK,z],[xR,z]],'tanah');
@@ -84,6 +91,9 @@ function buat(G,U,F,T){if(!U.siap)return[];const K=x=>T(x),m=v=>F(v,2),el=v=>(v<
   if(P&&!P.samping&&!P.pisah){g.garis([[P.s0-(rd?(top-P.e)*.5:0),top],[P.s0,P.e],[P.s1,P.e],[P.s1+(rd?(top-P.e)*.5:0),top]],'beton',{w:3});g.datar(P.s0,P.s1,top,`${K(rd?'Peluap':'Spillway')} ${m(P.w)}`,{py:-24});g.elev(P.s0,P.e,`${K('Mercu')} ${el(P.e)}`,'beton',{dx:-14,a:'end'})}
   if(P&&P.samping){g.isi([[P.s0,P.e+(top-P.e)*.6],[P.s0,P.es],[P.s1,P.es],[P.s1,P.e+(top-P.e)*.6]],'beton',{alas:1});g.teks((P.s0+P.s1)/2,P.es,K('Saluran samping'),'beton',{dy:16,a:P.sisi==='kiri'?'start':'end'})}
   if(D){const q=(v,w)=>g.isi([[v,D.e],[v+w,D.e],[v+w,D.e+D.a],[v,D.e+D.a]],'pintu',{alas:1,isi:0,silang:1});if(!D.samping)for(let i=0;i<D.n;i++)q(D.s0+D.pilar+i*(D.b+D.pilar),D.b);else q(D.s0,D.s1-D.s0);g.teks(D.s,D.e,`${K('Pintu')} ${D.n} × (${m(D.b)} × ${m(D.a)})`,'pintu',{dy:18});g.teks(D.s,D.e,`${K('El. ambang')} ${el(D.e)}`,'pintu',{dy:33})}
+  if(!rd){const tp=Math.max(.5,Math.min(1.1,H*.018)),X=[P,D].filter(Boolean),J=o=>g.isi([[o.s0,top-tp],[o.s1,top-tp],[o.s1,top],[o.s0,top]],'teks',{isi:0,warna:'teks'});X.forEach(J);if(X.length)g.garis([[0,top],[S,top]],'teks',{w:2.4});
+   X.filter(o=>o===P).forEach(o=>{const n=Math.ceil((o.s1-o.s0)/18)-1,t=Math.max(.6,S*.003),f=o.samping?o.es:o.e;for(let i=1;i<=n;i++){const s=o.s0+(o.s1-o.s0)*i/(n+1);g.isi([[s-t/2,f],[s+t/2,f],[s+t/2,top-tp],[s-t/2,top-tp]],'beton',{w:1})}});
+   if(D&&D.rumah){const d=D.samping?D.tebal/2:0,m=D.sisi==='kiri'?D.s1:D.s0,a=d?m-d:D.s0,b=d?m+d:D.s1,l=D.lantaiRumah,t=l+D.tinggiRumah;if(D.tiapPilar&&!d){for(let i=0;i<=D.n;i++){const c=D.s0+D.pilar/2+i*(D.b+D.pilar),q=D.b*.18;g.isi([[c-q,l],[c+q,l],[c+q,t-.6],[c,t+.4],[c-q,t-.6]],'alat',{alas:1})}}else{g.isi([[a,l],[b,l],[b,t],[a,t]],'alat',{alas:1});g.isi(d?[[a-.5,t],[b+.5,t],[(a+b)/2,t+D.tebal*.28]]:[[a-.5,t],[b+.5,t],[b+.5,t+D.tebal*.28],[a-.5,t+D.tebal*.28]],'alat')}}}
   if(U.R&&(ada(U.R.B)||G.lebarKira>0)){const R=U.R,B=ada(R.B)?R.B:G.lebarKira,h=top-R.zb,d=R.z*h,b0=Math.max(B*.2,B-d);g.garis([[R.s-b0/2-d,top],[R.s-b0/2,R.zb],[R.s+b0/2,R.zb],[R.s+b0/2+d,top]],'pintu',{w:1.6,putus:'7 4'});g.teks(R.s,R.zb+h*.12,`${K('Rekahan')} ${m(B)}${ada(R.B)?'':' *'}`,'pintu');
    if(ada(R.lubang)){g.E.push({k:'c',x:R.s,y:R.lubang,r:5,l:'pintu'});g.teks(R.s,R.lubang,`${K('Awal rembesan')} ${el(R.lubang)}`+bintang('lubang'),'pintu',{dy:-12})}}
   g.datar(0,S,z-fd,`${K('Panjang puncak')} ${m(S)}`+bintang('L'),{py:26});g.elev(S*.03,top,`${K('El. puncak')} ${el(top)}`,tb,{dx:0});g.teks(S/2,z,`${K('Dasar')} ${el(z)}`,'tanah',{dy:15});
@@ -105,14 +115,25 @@ function buat(G,U,F,T){if(!U.siap)return[];const K=x=>T(x),m=v=>F(v,2),el=v=>(v<
   g.elev(0,e,`${K('Mercu')} ${el(e)}`,'beton');g.elev(xK,ma,K('M.A. banjir'),'air',{dx:10});g.teks((xK-h)/2,d+D*.62,K('Waduk'),'air');g.teks((x1+x2)/2,wa,K('Saluran samping'),'air',{dy:-9});g.teks((x1+x2)/2,d,el(d)+bintang('salDasar'),'beton',{dy:-6});g.datar(x1,x2,d-t-D*.4,m(P.ws)+bintang('salLebar'),{py:22});
   g.box=[xK,d-t-D*.4,xR,top+D*.12];g.pegang=[{id:'mercu',x:0,y:e,a:'y'},{id:'salDasar',x:(x1+x2)/2,y:d,a:'y'},{id:'salLebar',x:x2,y:d,a:'x',nilai:x=>Math.max(1,x-x1)}];out.push(g)}
  // ---------- potongan pintu ----------
- if(U.D){const D=U.D,g=lembar('pintu','Potongan pintu'),a=D.a,e=D.e,b=Math.max(U.bt*.6,a),xK=-b-a*3,xR=b+a*4.5,t=Math.max(.4,a*.18),yb=e+a,ma=Math.max(U.air,e+a*.6),bt=e-t-a*.7,m1=Math.max(.15,U.ml>0?1/Math.max(U.ml,.4):.6),jt=Math.min(a*1.6,(xR-b*1.2)*m1);
-  g.isi([[xK,Math.min(ma,top)],[0,Math.min(ma,top)],[0,e+a*.5],[b*1.2,e+a*.42],[xR,e-jt+a*.3],[xR,e-jt],[b*1.2,e],[xK,e]],'air');
-  g.isi([[xK,e-t],[b*1.2,e-t],[xR,e-t-jt],[xR,bt-jt],[xK,bt]],ur?'tubuh':'beton',{tepi:0});g.isi([[xK,e],[b*1.2,e],[xR,e-jt],[xR,e-jt-t],[b*1.2,e-t],[xK,e-t]],'beton',{alas:1});
-  if(top>yb){const w=D.radial?0:.12*a;if(D.radial)g.isi([[-b,yb+a*.1],[-b,top],[b*.2,top],[b*.2,yb+a*.1]],'beton',{alas:1});else{g.isi([[-b,yb],[-b,top],[-w,top],[-w,yb]],'beton',{alas:1});g.isi([[w,yb],[w,top],[b,top],[b,yb]],'beton',{alas:1})}}
-  if(D.radial){const ye=D.engsel,xe=Math.max(a*1.15,Math.abs(ye-e)*.9),r=Math.hypot(xe,ye-e-a*.45),q=v=>{const s=(v-ye)/r;return xe-r*Math.sqrt(Math.max(0,1-s*s))},P=[...Array(13)].map((_,i)=>e+a*.45+a*i/12).filter(v=>Math.abs(v-ye)<=r).map(v=>[q(v),v]);g.garis(P,'pintu',{w:5});if(P.length)[P[1],P[P.length-2]].forEach(p=>g.garis([p,[xe,ye]],'pintu',{w:2}));g.E.push({k:'c',x:xe,y:ye,r:4,l:'pintu'});g.teks(xe,ye,`${K('Engsel')} ${el(ye)}`+bintang('engsel'),'pintu',{a:'start',dx:10,dy:-4})}
-  else{g.isi([[-.09*a,e+a*.5],[.09*a,e+a*.5],[.09*a,e+a*1.5],[-.09*a,e+a*1.5]],'pintu',{isi:0,penuh:1});g.garis([[0,e+a*1.5],[0,Math.max(top,yb)+a*.6]],'pintu',{w:2});g.garis([[-a*.35,Math.max(top,yb)+a*.6],[a*.35,Math.max(top,yb)+a*.6]],'pintu',{w:3})}
-  g.teks(b,yb,K(D.radial?'Pintu radial':'Pintu sorong'),'pintu',{a:'start',dx:12,dy:-24});g.teks(b,yb,`${D.n} × (${m(D.b)} × ${m(a)})`,'pintu',{a:'start',dx:12,dy:-8});g.elev(xK,Math.min(ma,top),`${K('M.A.')} ${el(U.air)}`+bintang('air'),'air',{dx:10});g.teks(xK,e-t,`${K('El. ambang')} ${el(e)}`,'beton',{a:'start',dx:10,dy:18});g.elev(b,top,`${K('El. puncak')} ${el(top)}`,tb,{dx:18});g.teks(xR,e-jt+a*.3,K(G.arah==='lain'?'Ke saluran lain':'Ke sungai'),'air',{a:'end',dy:-12});g.tegak(e,yb,-b,m(a),{px:-14});
-  g.box=[xK,bt-jt,xR,Math.max(top,yb)+a*.6];g.pegang=[{id:'ambang',x:0,y:e,a:'y'},{id:'bukaan',x:0,y:e+a,a:'y',nilai:y=>Math.max(.1,y-e)}];out.push(g)}
+ // mendatar 0 = garis daun; rumah pengangkat di atasnya, jalan puncak di hilirnya. Tebal pilar, tromol, dan rumah = taksiran (*)
+ if(U.D){const D=U.D,g=lembar('pintu','Potongan pintu'),a=D.a,e=D.e,h=D.tebal/2,x1=h+(D.samping?Math.max(a,D.tebal*.4):U.bt),x2=Math.max(x1,D.radial?D.poros[0]+a*.3:0),xK=-h-Math.max(a*2.2,D.tebal),xR=x2+Math.max(a*3,D.tebal*1.6),t=Math.max(.4,a*.18),yb=e+a,ma=Math.min(U.air,top),lt=D.lantaiRumah,ta=lt+D.tinggiRumah,bub=ta+D.tebal*.28,m1=Math.max(.15,U.ml>0?1/Math.max(U.ml,.4):.6),jt=Math.min(a*1.6,(xR-x2)*m1),bt=e-U.turun-t-a*.7,w=D.buka,tl=.45,td=Math.max(.3,a*.07),rt=Math.max(.35,D.tebal*.1),as=lt+rt*1.7,ut=D.kait[0]+td/2+rt,tu=U.turun,naik=[...Array(7)].map((_,i)=>[-h+h*.85*(1-Math.cos(i*Math.PI/12)),e-tu+tu*Math.sin(i*Math.PI/12)]);
+  if(ma>e)g.isi([[xK,ma],...(D.dinding&&D.radial?[[D.uDinding-.75,ma],[D.uDinding-.75,yb]]:[[D.radial?D.daun.reduce((q,p)=>p[1]<=ma?p[0]:q,0):0,ma]]),...(D.radial?D.daun.filter(p=>p[1]<=Math.min(ma,yb)).reverse():[]),[D.daun[0][0],Math.min(ma,e+w)],[x2,Math.min(ma,e+w*.8)],[xR,e-jt+w*.6],[xR,e-jt],[x2,e],...naik.slice().reverse(),[xK,e-tu]],'air');
+  g.isi([[xK,e-tu-t],[x2,e-tu-t],[xR,e-tu-t-jt],[xR,bt-jt],[xK,bt]],ur?'tubuh':'beton',{tepi:0});g.isi([[xK,e-tu],...naik,[x2,e],[xR,e-jt],[xR,e-jt-tu-t],[x2,e-tu-t],[xK,e-tu-t]],'beton',{alas:1});
+  // pilar di belakang garis potong
+  const ph=Math.min(top-1.1,D.radial?D.engsel+a*.25:top-1.1),xp=D.radial?Math.max(h,D.poros[0]+a*.18):h;g.garis([[-h,e],[-h,lt-tl]],'beton',{w:1.6,putus:'9 4'});g.garis(xp>h?[[h,lt-tl],[h,ph],[xp,ph],[xp,e]]:[[h,lt-tl],[h,e]],'beton',{w:1.6,putus:'9 4'});
+  if(D.dinding){const [p,q]=D.radial?[D.uDinding-.75,D.uDinding-.15]:[td*2,td*2+.6];g.isi([[p,yb],[q,yb],[q,lt-tl],[p,lt-tl]],'beton',{alas:1});g.teks(q,(yb+lt)/2,K('Dinding penahan')+' *','beton',{a:'start',dx:10})}
+  // jalan puncak
+  if(!D.samping){g.isi([[h,top-.7],[x1,top-.7],[x1,top],[h,top]],'teks',{alas:1});[h+U.bt*.1,h+U.bt*.5,h+U.bt*.9].forEach(x=>g.isi([[x-.25,top-1.4],[x+.25,top-1.4],[x+.25,top-.7],[x-.25,top-.7]],'beton',{w:1}));[h+.1,x1-.1].forEach(x=>g.garis([[x,top],[x,top+1]],'teks',{w:2}));g.teks(h+U.bt/2,top,K('Jalan puncak'),'teks',{dy:-12})}
+  // daun
+  if(D.radial){const [xe,ye]=D.poros,P=D.daun;g.isi([...P,...P.slice().reverse().map(([x,y])=>{const d=Math.hypot(xe-x,ye-y);return[x+(xe-x)/d*td,y+(ye-y)/d*td]})],'pintu',{isi:0,penuh:1,w:1});[2,7].forEach(i=>g.garis([P[i],[xe,ye]],'pintu',{w:2.4}));g.garis([P[0],[xe,ye]],'pintu',{w:.8,putus:'5 4'});g.E.push({k:'c',x:xe,y:ye,r:4,l:'pintu'});g.teks(xe,ye,`${K('Engsel')} ${el(ye)}`+bintang('engsel'),'pintu',{a:'start',dx:10,dy:-4});g.teks((P[7][0]+xe)/2,(P[7][1]+ye)/2,K('Lengan pintu'),'pintu',{a:'start',dx:14,dy:-12});g.teks((P[0][0]+xe)/2,(P[0][1]+ye)/2,`R ${m(D.jari)}${ada(G.jariPintu)&&G.jariPintu===D.jari?'':' *'}`,'pintu',{a:'start',dx:6,dy:12})}
+  else{const [p,q]=D.daun;[-td*.9,td*1.9].forEach(x=>g.garis([[x,e],[x,lt-tl]],'pintu',{w:1,putus:'5 4'}));g.isi([[0,p[1]],[td,p[1]],[td,q[1]],[0,q[1]]],'pintu',{isi:0,penuh:1,w:1});g.teks(td*1.9,(q[1]+lt)/2,K('Alur pintu'),'pintu',{a:'start',dx:10,dy:14})}
+  // lantai angkat, tromol, tali, dan rumahnya
+  const c0=ut-rt*1.5,c1=ut+rt*.2;[[-h,c0],[c1,h]].forEach(([p,q])=>{if(q>p)g.isi([[p,lt-tl],[q,lt-tl],[q,lt],[p,lt]],'beton',{alas:1})});
+  if(D.rumah){g.isi([[-h,lt],[h,lt],[h,ta],[-h,ta]],'alat',{alas:1});g.isi([[-h-.5,ta-.25],[0,bub],[h+.5,ta-.25],[h+.5,ta],[0,bub+.25],[-h-.5,ta]],'alat',{penuh:1,isi:0});g.teks(h,ta-.3,K('Rumah pengangkat')+' *','alat',{a:'start',dx:14,dy:-6})}
+  g.isi([...Array(16)].map((_,i)=>[ut+rt*Math.cos(i*Math.PI/8),as+rt*Math.sin(i*Math.PI/8)]),'alat',{alas:1,w:2});g.garis([[ut-rt,as],[ut-rt,D.kait[1]]],'alat',{w:2.4});g.teks(ut-rt,as,K('Tromol')+' *','alat',{a:'end',dx:-12});g.teks(ut-rt*.5,(as+D.kait[1])/2,K('Tali angkat'),'alat',{a:'end',dx:-12});
+  g.teks(0,(D.daun[0][1]+D.kait[1])/2,`${K(D.radial?'Pintu radial':'Pintu sorong')} ${D.n} × (${m(D.b)} × ${m(a)})`,'pintu',{a:'end',dx:-12});g.teks(-h,e+a*.4,K('Pilar'),'beton',{a:'end',dx:-8});
+  g.elev(xK,ma,`${K('M.A.')} ${el(U.air)}`+bintang('air'),'air',{dx:10});g.teks(-h,e-tu-t,`${K('El. ambang')} ${el(e)}`,'beton',{a:'middle',dy:18});g.teks(xK,e-tu,`${K('Lantai hulu')} *`,'beton',{a:'start',dx:10,dy:-6});g.elev(D.samping?h:x1,top,`${K('El. puncak')} ${el(top)}`,tb,{dx:18});g.teks(xR,e-jt+w,K(G.arah==='lain'?'Ke saluran lain':'Ke sungai'),'air',{a:'end',dy:-12});g.tegak(e,yb,-h,m(a),{px:-30});
+  g.box=[xK,bt-jt,xR,D.rumah?bub+.3:as+rt*1.5];g.pegang=[{id:'ambang',x:0,y:e,a:'y'},{id:'bukaan',x:0,y:e+a,a:'y',nilai:y=>Math.max(.1,y-e)}];out.push(g)}
  return out}
 
 // ---------- SVG ----------
@@ -167,7 +188,7 @@ function lembarSvg(V,o){const W=1240,h=18,g=36;let y=g+h*3.2;const b=V.map((v,i)
 // garis arsir: potongan garis sejajar di dalam poligon (aturan genap-ganjil)
 function arsir(p,sudut,jarak){const c=Math.cos(sudut),s=Math.sin(sudut),q=p.map(([x,y])=>[x*c+y*s,-x*s+y*c]),y0=Math.min(...q.map(v=>v[1])),y1=Math.max(...q.map(v=>v[1])),o=[];
  for(let y=(Math.floor(y0/jarak)+.5)*jarak;y<y1;y+=jarak){const X=[];q.forEach((a,i)=>{const b=q[(i+1)%q.length];if((a[1]>y)!==(b[1]>y))X.push(a[0]+(y-a[1])/(b[1]-a[1])*(b[0]-a[0]))});X.sort((a,b)=>a-b);for(let i=0;i+1<X.length;i+=2)if(X[i+1]>X[i])o.push([[X[i]*c-y*s,X[i]*s+y*c],[X[i+1]*c-y*s,X[i+1]*s+y*c]])}return o}
-const SUDUT={tubuh:45,beton:60,inti:135,tanah:-45,air:0};
+const SUDUT={tubuh:45,beton:60,inti:135,tanah:-45,air:0,alat:30};
 function dxf(V){const o=[],w=(...a)=>{for(let i=0;i<a.length;i+=2)o.push(a[i],a[i+1])},N=v=>(+v.toFixed(4)).toString();
  // R12 hanya ASCII; huruf lain ditulis \U+XXXX
  const tx=s=>[...String(s).replace(/−/g,'-').replace(/×/g,'x')].map(c=>c==='°'?'%%d':c.charCodeAt(0)<127?c:'\\U+'+c.charCodeAt(0).toString(16).toUpperCase().padStart(4,'0')).join('');
