@@ -85,7 +85,7 @@ const BAB=[
   ['c','Data yang belum ada jangan dikarang. Biarkan kosong; aplikasi menandainya [data perlu dilengkapi].']]}];
 
 // ---------- gambar ----------
-const susun=o=>{const G={arah:'sungai',cembung:'hulu',as:'lurus',sisiRekahan:'tengah',E:[],S:[],...o};o.kurva.split('\n').forEach(l=>{const[e,s]=l.split('\t').map(Number);G.E.push(e);G.S.push(s)});return G};
+const susun=o=>{const G={arah:'sungai',cembung:'hulu',as:'lurus',sisiRekahan:'tengah',E:[],S:[],...o};(o.kurva||'').split('\n').filter(Boolean).forEach(l=>{const[e,s]=l.split('\t').map(Number);G.E.push(e);G.S.push(s)});return G};
 const simpan3={};// tampak 3D per contoh dan lebar: sekali digambar, lalu dipakai ulang
 function tiga(k,W){const id=k+W;if(id in simpan3)return simpan3[id];const d=document.createElement('div');d.className='gb3';d.style.cssText=`position:fixed;left:-9999px;top:0;width:${W}px;height:${Math.round(W*(W<440?.95:.68))}px`;document.body.append(d);let u=null,p=null;
  try{const G=susun(CONTOH[k]);p=G3&&G3.panggung(d,{nama:'',T:tr,awal:[G.pelimpah==='pisah'||G.sisiPelimpah==='kiri'?2.75:3.45,.62,.8]});if(p){p.isi(G3.susun(G,HG.ukuran(G)));const c=p.foto();u={src:c.toDataURL('image/jpeg',.86),w:c.width,h:c.height}}}catch(e){console.error(e)}
@@ -135,7 +135,7 @@ function buat(){d=document.createElement('dialog');d.id='pgdlg';d.setAttribute('
  addEventListener('popstate',()=>{if(d.open)d.close()})}
 function ke(n){const w=d.querySelector('.pgb'),k=w.querySelector(`[data-pgn="${Math.max(0,Math.min(BAB.length-1,n))}"]`);w.scrollTop=k.offsetTop-w.offsetTop-10;k.focus({preventScroll:true});d.__nomor()}
 function buka(n){if(!d)buat();if(d.open)return;d.showModal();try{history.pushState({...history.state,pg:1},'')}catch(_){}d.querySelectorAll('.pgg').forEach(e=>{if(!e.firstChild)lihat.observe(e)});if(typeof n==='number')ke(n);d.__nomor()}
-async function gunakan(k){if(HG.terisi()&&!await HidroDialog.tanya(tr('Ganti semua isian geometri dengan angka contoh?'),{ok:tr('Ganti')}))return;const {kurva,...o}=CONTOH[k];HG.terapkan(Object.fromEntries(Object.entries(o).map(([a,b])=>[a,String(b)])),kurva,'',true);d.close();setTimeout(()=>{box.scrollIntoView({block:'start'})},80);HidroDialog.kabar(tr('Angka contoh sudah terisi di kartu Geometri bangunan.'))}
+async function gunakan(k){if(HG.terisi()&&!await HidroDialog.tanya(tr('Ganti semua isian geometri dengan angka contoh?'),{ok:tr('Ganti')}))return;const {kurva,...o}=CONTOH[k];HG.terapkan(Object.fromEntries(Object.entries(o).map(([a,b])=>[a,String(b)])),kurva||'','',true);d.close();setTimeout(()=>{box.scrollIntoView({block:'start'})},80);HidroDialog.kabar(tr('Angka contoh sudah terisi di kartu Geometri bangunan.'))}
 
 // ---------- PDF: tata letak dan perakit berkasnya sama dengan laporan (laporan-analisa.js) ----------
 function maju(t,p){const e=document.getElementById('pgmaju');if(!t){e.innerHTML='';return}if(!e.firstChild)e.innerHTML='<div class="gnmj"><i class="gnptr" aria-hidden="true"></i><span></span><b class="notr"></b><div class="gnbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Kemajuan pembuatan PDF"><i></i></div></div>';
