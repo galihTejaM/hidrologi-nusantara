@@ -48,4 +48,11 @@ cek('berkas TSV terjemahan sah (4 kolom, jumlah angka sama)',r.status===0&&!r.st
 cek('kamus i18n-analisa.js sama dengan hasil bangun dari TSV',baru===baca('www/data/i18n-analisa.js'),'jalankan: node tools/i18n/bangun_kamus.js','Sedang');
 const K={window:{}};vm.runInNewContext(baru,K);const kosong=Object.entries(K.window.HIDRO_I18N_ANALISA||{}).filter(([,v])=>v.length!==3||v.some(x=>!x)).map(([k])=>k);
 cek('setiap kunci kamus analisa punya English, Mandarin, Jepang',!kosong.length,kosong,'Sedang');info(r.stdout.trim());fs.rmSync(dir,{recursive:true,force:true});
+// 6. penerbitan (apk.yml): build bergiliran, build lama tidak menimpa versi baru, alat terbit Firebase terkunci versinya
+{const y=baca('.github/workflows/apk.yml'),jalur=y.match(/^\s+- name: .*$/gm)||[],ke=n=>jalur.findIndex(l=>l.includes(n));
+ const lepas=[...y.matchAll(/firebase-tools@([^\s]+)/g)].map(m=>m[1]).filter(v=>!/^\d+\.\d+\.\d+$/.test(v));
+ cek('apk.yml: build satu cabang bergiliran tanpa dibatalkan (concurrency)',/^concurrency:\n\s+group: apk-\$\{\{ github\.ref \}\}\n\s+cancel-in-progress: false/m.test(y),'tambahkan concurrency di tingkat atas','Tinggi');
+ const p=ke('Periksa commit ini masih yang terbaru'),r=ke('Terbitkan APK ke repo publik'),w=ke('Terbitkan website');
+ cek('apk.yml: commit diperiksa masih terbaru sebelum rilis APK dan website',p>=0&&p<r&&p<w&&(y.match(/if: env\.TERBIT == '1'/g)||[]).length===2,{p,r,w},'Tinggi');
+ cek('apk.yml: versi firebase-tools dikunci',!lepas.length,lepas,'Sedang')}
 process.exit(selesai());
