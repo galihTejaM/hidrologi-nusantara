@@ -103,6 +103,9 @@ Berkas yang hanya tidak ada di perangkat ini bukan sisa. `{k}_meta` tidak pernah
 4. **Hanya `apk-android` / `main`**: APK ke repo publik `galihTejaM/analisa-hidrologi-rilis` (secret `RILIS_TOKEN`, simpan 5 rilis),
    deploy website resmi + `version.json` (berisi url APK; dibaca pemberi tahu pembaruan di APK) + coba deploy `firestore:rules`.
 5. Cabang lain (PR): hanya website **pratinjau 14 hari** (alamat di Summary Actions). Tidak boleh terbit ke rilis publik.
+   Build satu cabang berjalan **bergiliran** (`concurrency`, tidak dibatalkan), dan sebelum rilis APK dan website build memeriksa
+   commitnya masih ujung cabang (`git ls-remote`); bila cabang sudah maju, rilis dan website dilewati (APK tetap artefak). Versi
+   `firebase-tools` dikunci (naikkan dengan sengaja). Ketiganya dijaga `cek_statis` (kejadian 30 Des 2026: website mundur ±20 menit).
 6. Deploy rules otomatis biasanya **gagal izin** (akun layanan hanya punya izin Hosting): setiap perubahan `firestore.rules`
    harus **ditempel manual** oleh pemilik di Firebase Console > Firestore > Rules. Sebutkan ini di laporan PR.
 7. APK tidak boleh di Hosting (Spark melarang executable); APK diunduh dari rilis GitHub.
