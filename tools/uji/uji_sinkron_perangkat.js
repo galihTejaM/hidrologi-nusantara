@@ -68,5 +68,15 @@ async function tunggu(fn,ms=20000){const t0=Date.now();while(Date.now()-t0<ms){i
  const fh=await hp.evaluate(async()=>(await HidroProyek.get(HidroProyek.current().id)).fields),fl=await lap.evaluate(async()=>(await HidroProyek.get(HidroProyek.current().id)).fields);
  const beda=Object.keys(fh).filter(k=>String(fh[k])!==String(fl[k]));
  cek('seluruh isian tersimpan HP = laptop ('+Object.keys(fh).length+' isian)',beda.length===0,beda.slice(0,10).map(k=>[k,fh[k],fl[k]]));
+ console.log('6. Isian yang sama diubah di dua perangkat: diberi tahu, tidak diam-diam');
+ await sembunyi(lap,true);await sleep(800);
+ await ubah(hp,'iCN','70');cek('cloud CN 70 dari HP',await tunggu(async()=>{const a=await awan(hp);return a&&String(a.f['#iCN'])==='70'}));
+ await lap.evaluate(()=>{const t=document.getElementById('hptoast');if(t)t.textContent=''});
+ await lap.evaluate(()=>{const e=document.getElementById('iCN');e.value='74';e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))});
+ await lap.evaluate(()=>HidroProyek.save());await lap.evaluate(()=>HidroCloud.flush());await sleep(1500);
+ const t6=await lap.evaluate(()=>(document.getElementById('hptoast')||{}).textContent||'');
+ cek('laptop diberi tahu bahwa CN juga diubah di perangkat lain',/juga diubah di perangkat lain/.test(t6)&&/CN/.test(t6),t6);
+ cek('nilai di perangkat yang mengirim terakhir tetap dipakai (CN 74, seperti sebelumnya)',await tunggu(async()=>{const a=await awan(hp);return a&&String(a.f['#iCN'])==='74'}),(await awan(hp)||{f:{}}).f['#iCN']);
+ await sembunyi(lap,false);await sleep(1500);
  cek('tanpa galat JavaScript',!hp.err.length&&!lap.err.length,hp.err.concat(lap.err).slice(0,5));
  console.log(`\n${ok} lulus, ${gagal} gagal`);await br.close();process.exit(gagal?1:0)})();
