@@ -10,9 +10,13 @@ let ok=0,gagal=0;const cek=(n,v,info)=>{if(v){ok++;console.log('  ✓',n)}else{g
 const verif=async(pg,email)=>{await pg.waitForSelector('[data-g="vcek"]',{timeout:20000});const r=await (await fetch('http://127.0.0.1:9099/emulator/v1/projects/demo-hidro/oobCodes')).json();const c=r.oobCodes.filter(x=>x.email===email&&x.requestType==='VERIFY_EMAIL').pop();await fetch(c.oobLink.replace('localhost','127.0.0.1'));await pg.click('[data-g="vcek"]');await require('./beri_izin').beriIzin(email)};
 const coba=(pg,fn,arg)=>pg.evaluate(async([src,arg])=>{const F=await import('./lib/firebase/firebase-firestore.js');try{await (eval(src))(F,HidroCloud.db(),arg);return 'lolos'}catch(e){return e.code||e.message}},[fn.toString(),arg]);
 // kirim pesan seperti aplikasi (transaksi slot n mod 350 + penghitung + skor); _slot/_info/_skor/_palsu untuk menguji pemalsuan
-const kirim=(F,db,x)=>{x=x||{};return F.runTransaction(db,async tx=>{const u=HidroCloud.user().uid,ir=F.doc(db,'ruangInfo','hitung'),sr=F.doc(db,'skor',u);const i=await tx.get(ir),s=await tx.get(sr);const n=i.exists()?i.data().n:0,k=s.exists()?s.data().n:0;
+// setiap pesan ditulis bersama catatan batas kirim laju/{uid} (jeda > 2 detik, maks. 300 per 24 jam); _tanpaLaju menguji aturan menolaknya
+const kirim=async(F,db,x)=>{x=x||{};{const l=await F.getDocFromServer(F.doc(db,'laju',HidroCloud.user().uid)).catch(()=>null),a=l&&l.exists()&&l.data().at?l.data().at.toMillis():0,tg=a+2500-Date.now();if(tg>0)await new Promise(r=>setTimeout(r,tg))}
+ const tanpa=x._tanpaLaju;x=Object.assign({},x);delete x._tanpaLaju;
+ const r=await F.runTransaction(db,async tx=>{const u=HidroCloud.user().uid,ir=F.doc(db,'ruangInfo','hitung'),sr=F.doc(db,'skor',u),lr=F.doc(db,'laju',u);const i=await tx.get(ir),s=await tx.get(sr),l=await tx.get(lr);const n=i.exists()?i.data().n:0,k=s.exists()?s.data().n:0;
+ if(!tanpa)tx.set(lr,l.exists()?{at:F.serverTimestamp(),mulai:l.data().mulai,n:l.data().n+1}:{at:F.serverTimestamp(),mulai:F.serverTimestamp(),n:1});
  const m=Object.assign({uid:u,teks:'hai',at:F.serverTimestamp()},x);const sl=m._slot!==undefined?m._slot:String(n%350),ni=m._info!==undefined?n+m._info:n+1,nk=m._skor!==undefined?k+m._skor:k+1;if(m._palsu)m.at=F.Timestamp.fromMillis(0);['_slot','_info','_skor','_palsu'].forEach(q=>delete m[q]);
- tx.set(F.doc(db,'ruang',sl),m);tx.set(ir,{n:ni});tx.set(sr,{n:nk})})};
+ tx.set(F.doc(db,'ruang',sl),m);tx.set(ir,{n:ni});tx.set(sr,{n:nk})});return r};
 // tekan tahan dengan sentuhan (pointer) selama ms milidetik
 const tahan=async(pg,sel,ms)=>{const b=await pg.$(sel);await b.evaluate(e=>e.scrollIntoView({block:'center'}));await sleep(250);const k=await b.boundingBox();const x=k.x+k.width/2,y=k.y+k.height/2;
  await pg.mouse.move(x,y);await pg.mouse.down();await sleep(ms);await pg.mouse.up()};
@@ -152,6 +156,12 @@ const tahan=async(pg,sel,ms)=>{const b=await pg.$(sel);await b.evaluate(e=>e.scr
  const nSeb=await A.$$eval('#rgl .rm',x=>x.length);await A.fill('#rgt','k 0 n t 0 l');await A.press('#rgt','Enter');await sleep(1500);
  cek('kata jorok disamarkan (k 0 n t 0 l) dihapus otomatis sebelum terkirim',!/k 0 n t 0 l/.test(await A.$eval('#rgl',e=>e.textContent))&&(await A.$eval('#rgt',e=>e.value))===''&&/Pesan dihapus otomatis/.test(await A.$eval('#hptoast',e=>e.textContent)),nSeb);
  cek('kirim normal lolos',await coba(A,kirim,{})==='lolos');
+ cek('aturan: pesan tanpa catatan batas kirim ditolak',await coba(A,kirim,{_tanpaLaju:true})==='permission-denied');
+ cek('aturan: pesan kedua dalam 2 detik ditolak',await coba(A,async(F,db)=>{const u=HidroCloud.user().uid,lr=F.doc(db,'laju',u);
+  {const l=await F.getDocFromServer(lr),tg=l.data().at.toMillis()+2500-Date.now();if(tg>0)await new Promise(r=>setTimeout(r,tg))}
+  const satu=teks=>F.runTransaction(db,async tx=>{const ir=F.doc(db,'ruangInfo','hitung'),sr=F.doc(db,'skor',u);const i=await tx.get(ir),s=await tx.get(sr),l=await tx.get(lr);const n=i.data().n;
+   tx.set(lr,{at:F.serverTimestamp(),mulai:l.data().mulai,n:l.data().n+1});tx.set(F.doc(db,'ruang',String(n%350)),{uid:u,teks,at:F.serverTimestamp()});tx.set(ir,{n:n+1});tx.set(sr,{n:s.data().n+1})});
+  await satu('pertama');await satu('kedua cepat')})==='permission-denied');
  cek('menyamar sebagai pengguna lain ditolak',await coba(A,kirim,{uid:B.uid})==='permission-denied');
  cek('teks kosong ditolak',await coba(A,kirim,{teks:''})==='permission-denied');
  cek('teks >1000 karakter ditolak',await coba(A,kirim,{teks:'x'.repeat(1001)})==='permission-denied');
@@ -200,6 +210,14 @@ const tahan=async(pg,sel,ms)=>{const b=await pg.$(sel);await b.evaluate(e=>e.scr
  const sl=await (await fetch(`${FS}/ruang?pageSize=400`,{headers:OWN})).json();
  cek('semua id pesan adalah slot 0–349',(sl.documents||[]).every(d=>{const i=+d.name.split('/').pop();return Number.isInteger(i)&&i>=0&&i<350}),(sl.documents||[]).map(d=>d.name.split('/').pop()));
  cek('isi lama slot 0 hilang dari layar',!(await A.$eval('#rgl',e=>e.textContent)).includes(isi0.fields.teks.stringValue));
+
+ console.log('6b2. Batas kirim 300 pesan per 24 jam');
+ {const tsv=ms=>({timestampValue:new Date(ms).toISOString()}),pasang=(n,mulai)=>fetch(`${FS}/laju/${A.uid}`,{method:'PATCH',headers:OWN,body:JSON.stringify({fields:{at:tsv(Date.now()-10e3),mulai:tsv(mulai),n:{integerValue:String(n)}}})}),
+   baca=async()=>(await (await fetch(`${FS}/laju/${A.uid}`,{headers:OWN})).json()).fields;
+  await pasang(300,Date.now()-3600e3);await A.fill('#rgt','Pesan ke-301 hari ini');await A.press('#rgt','Enter');await sleep(1500);
+  cek('pesan ke-301 dalam 24 jam: tidak terkirim, pesan "Batas 300 pesan per hari" tampil, teks tetap di kotak',/Batas 300 pesan per hari/.test(await A.$eval('#hptoast',e=>e.textContent))&&(await A.$eval('#rgt',e=>e.value))==='Pesan ke-301 hari ini'&&(await baca()).n.integerValue==='300');
+  await pasang(300,Date.now()-25*3600e3);await A.press('#rgt','Enter');await sleep(2000);
+  const l=await baca();cek('sesudah 24 jam: pesan terkirim, hitungan mulai lagi dari 1',(await A.$eval('#rgl',e=>e.textContent)).includes('Pesan ke-301 hari ini')&&l.n.integerValue==='1',l)}
 
  console.log('6c. Pangkat');
  await fetch(`${FS}/skor/${A.uid}`,{method:'PATCH',headers:OWN,body:JSON.stringify({fields:{n:{integerValue:'49'}}})});

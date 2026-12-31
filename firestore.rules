@@ -199,7 +199,7 @@ service cloud.firestore {
         allow read: if masuk();
         allow create: if masuk() && baru().keys().hasOnly(['uid','nama','teks','at']) && baru().uid == saya()
           && teks(baru().nama, 80) && teks(baru().teks, 500) && baru().teks.size() > 0 && baru().at == request.time
-          && exists(/databases/$(database)/documents/publik/$(pid));
+          && exists(/databases/$(database)/documents/publik/$(pid)) && lajuNaik();
         allow delete: if masuk() && (resource.data.uid == saya() || pemilikPub() || admin());
       }
     }
@@ -282,6 +282,23 @@ service cloud.firestore {
       }
     }
 
+    // ---------- Batas kirim pesan per akun ----------
+    // laju/{uid} {at, mulai, n} ditulis dalam transaksi yang sama dengan setiap pesan Ruang chat, chat privat, dan komentar publikasi.
+    // Jarak antar-pesan lebih dari 2 detik, paling banyak 300 pesan per 24 jam sejak `mulai`, menurut waktu server.
+    // Tujuannya: satu akun tidak bisa menghabiskan jatah tulis gratis harian Firestore. Pemilik tidak bisa menghapusnya
+    // (supaya hitungan tidak bisa diulang dari nol); superadmin boleh.
+    function lajuNaik() { return getAfter(/databases/$(database)/documents/laju/$(saya())).data.at == request.time; }
+    match /laju/{uid} {
+      allow get: if login() && (uid == saya() || admin());
+      allow create: if masuk() && uid == saya() && baru().keys().hasOnly(['at','mulai','n'])
+        && baru().at == request.time && baru().mulai == request.time && baru().n == 1;
+      allow update: if masuk() && uid == saya() && baru().keys().hasOnly(['at','mulai','n'])
+        && baru().at == request.time && request.time > resource.data.at + duration.value(2, 's')
+        && ((baru().mulai == resource.data.mulai && baru().n == resource.data.n + 1 && baru().n <= 300)
+            || (request.time >= resource.data.mulai + duration.value(1, 'd') && baru().mulai == request.time && baru().n == 1));
+      allow delete: if admin();
+    }
+
     // ---------- Ruang chat umum: semua pengguna masuk bisa membaca dan menulis ----------
     // ruang/{id} {uid, teks, at, admin?, dihapus?}. Dihapus oleh pengirimnya; superadmin menghapus atau menandai dihapus.
     // Ruang chat maksimal 350 pesan: id pesan = slot (n mod 350) dari penghitung ruangInfo/hitung,
@@ -310,7 +327,7 @@ service cloud.firestore {
         && (!('admin' in baru()) || (baru().admin == true && exists(/databases/$(database)/documents/admin/$(saya()))))
         && !(exists(/databases/$(database)/documents/bisu/$(saya()))
              && get(/databases/$(database)/documents/bisu/$(saya())).data.sampai > request.time)
-        && id == rgSlot() && rgNaik();
+        && id == rgSlot() && rgNaik() && lajuNaik();
       // admin menghapus pesan orang lain: isi dikosongkan dan diberi tanda dihapus (tampil "Pesan dihapus oleh admin.")
       allow update: if admin() && resource.data.uid != saya() && !('dihapus' in resource.data)
         && baru().diff(resource.data).affectedKeys().hasOnly(['teks','dihapus'])
@@ -372,11 +389,11 @@ service cloud.firestore {
         && baru().get('baca', {}).diff(resource.data.get('baca', {})).affectedKeys().hasOnly([saya()])
         && baru().nama.diff(resource.data.nama).affectedKeys().hasOnly([saya()])
         && (baru().get('akhir', null) == resource.data.get('akhir', null)
-            || (baru().akhir.keys().hasOnly(['uid','teks','at']) && baru().akhir.uid == saya() && baru().akhir.at == request.time && teks(baru().akhir.teks, 120)));
+            || (baru().akhir.keys().hasOnly(['uid','teks','at']) && baru().akhir.uid == saya() && baru().akhir.at == request.time && teks(baru().akhir.teks, 120) && lajuNaik()));
       match /pesan/{m} {
         allow read: if masuk() && saya() in dmDoc(id).anggota;
         allow create: if masuk() && saya() in dmDoc(id).anggota && baru().keys().hasOnly(['uid','teks','at'])
-          && baru().uid == saya() && teks(baru().teks, 1000) && baru().teks.size() > 0 && baru().at == request.time;
+          && baru().uid == saya() && teks(baru().teks, 1000) && baru().teks.size() > 0 && baru().at == request.time && lajuNaik();
         allow delete: if masuk() && resource.data.uid == saya();
       }
     }

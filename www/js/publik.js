@@ -3,6 +3,7 @@
 // sekitar 2 KB per pekerjaan. Data mentah (berkas GPM, batas DAS, DEM) tidak ikut.
 // Firestore: publik/{uid}_{idPekerjaan}; dibaca semua pengguna yang masuk, diubah/ditarik hanya oleh pembuatnya.
 import {doc,getDoc,getDocs,setDoc,deleteDoc,collection,query,where,orderBy,limit,serverTimestamp,getCountFromServer,writeBatch} from '../lib/firebase/firebase-firestore.js';
+import {kirim as kirimBatas,MAKS} from './batas-kirim.js';
 
 const T=(s,v)=>window.T?window.T(s,v):s,L=()=>window.HidroI18n?HidroI18n.locale():'id-ID';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -82,6 +83,7 @@ function ujiData(RR){try{const yr=RR.years||[],am=RR.am||[],g=grubbs(yr.map((y,i
  return {pc:g?[...g.up.map(p=>({y:p[0],v:r1(p[1]),j:'a'})),...g.dn.map(p=>({y:p[0],v:r1(p[1]),j:'b'}))].slice(0,10):null,ud:U?U.rows.filter(r=>r.pd).map(r=>({g:r.g,ok:!!r.ok})):null,udOk:U?!!U.ok:null}}catch(_){return {}}}
 
 // ---------- terbitkan / perbarui / tarik ----------
+// Email profil tidak dibagikan kecuali dicentang (31 Des 2026). Publikasi lama memakai pilihan yang tersimpan: ada email = tetap dicentang.
 async function terbitSheet(){const cur=P().current(),u=me();if(!cur||!u)return;let r;
  try{r=ringkasan(cur)}catch(e){return HidroUI.sheet(`<h3 class="mhd">${T('Publikasikan hasil')}</h3><p class="tsm">${esc(e.message)}</p>`)}
  const ada=await getDoc(doc(db(),'publik',pid(cur.id))).catch(()=>null),sudah=ada&&ada.exists();
@@ -90,7 +92,7 @@ async function terbitSheet(){const cur=P().current(),u=me();if(!cur||!u)return;l
  <div class="tsec"><b>${esc(r.judul)}</b><p class="tsm">${esc([r.lokasi,r.prov].filter(Boolean).join(', ')||T('Lokasi belum diisi (Info pekerjaan)'))}</p>
  <div class="pkv">${kv('A',fm(r.das.A)+' km²')}${kv('CN',fm(r.das.CN,1))}${kv(T('Hujan maks. rata-rata'),fm(r.hujan.rerata,0)+' mm')}${kv('P24 '+(r.banjir.Tk==='PMF'?'PMF':'T'+r.banjir.Tk),fm(r.banjir.P24,0)+' mm')}${kv('Qp SCS',fm(r.banjir.scs)+' m³/s')}${kv('Qp Snyder',fm(r.banjir.snyder)+' m³/s')}</div>
  <p class="tsm">${T('Yang dibagikan hanya ringkasan angka di atas dan hujan rencana. Berkas GPM, batas DAS, dan isian lain tetap pribadi.')}</p></div>
- <label class="gck pbmail"><input type="checkbox" id="pbem" ${sudah&&ada.data().profil&&!ada.data().profil.email?'':'checked'}> ${T('Tampilkan email saya di bawah nama profil')}</label>
+ <label class="gck pbmail"><input type="checkbox" id="pbem" ${sudah&&ada.data().profil&&ada.data().profil.email?'checked':''}> ${T('Tampilkan email saya di bawah nama profil')}</label><p class="tsm pbmket">${T('Bila dicentang, email terlihat oleh semua pengguna yang sudah masuk.')}</p>
  ${(()=>{const j=sudah&&ada.data().data?ada.data().data.jenis||'':'';return `<fieldset class="pbjn"><legend>${T('Jenis data')} <span class="pbwj">*</span></legend><div class="npseg"><label><input type="radio" name="pbjn" value="valid" ${j==='valid'?'checked':''}><span>${T('Data valid')}</span></label><label><input type="radio" name="pbjn" value="dummy" ${j==='dummy'?'checked':''}><span>${T('Data dummy')}</span></label></div><small class="tsm">${T('Data valid = data lapangan/terukur yang benar. Data dummy = contoh atau latihan.')}</small></fieldset>
  <label class="tlab" id="pbcl"><span id="pbct">${j==='valid'?T('Deskripsi data (wajib, minimal 50 karakter)'):T('Catatan (opsional)')}</span><textarea id="pbc" class="tin" rows="${j==='valid'?4:2}" maxlength="400" placeholder="${j==='valid'?T('mis. sumber data, periode, pos hujan pembanding, dan cara koreksi'):T('mis. data GPM terkoreksi bias dengan pos hujan setempat')}">${esc(sudah?ada.data().catatan||'':'')}</textarea><small class="pbhit" id="pbhit"></small></label>`})()}
  <div class="tbtns">${sudah?`<button type="button" class="tbs dng" data-pb="tarik">${T('Hapus publikasi')}</button>`:''}<button type="button" class="tbs pri" data-pb="kirim">${SVG(IC.glob,18)}${sudah?T('Perbarui'):T('Publikasikan')}</button></div><div id="pbm" class="tsm" role="status"></div>`);pbJenis()}
@@ -227,8 +229,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
  if(a==='semua'||a==='ciut'||a==='tutup'){komMode[S.id]=a;return sosRender()}if(a==='buka'){komMode[S.id]='ciut';return sosRender()}
  if(a==='hapus'){if(!await HidroDialog.tanya(T('Hapus komentar ini?'),{ok:T('Hapus'),bahaya:true}))return;try{await deleteDoc(doc(db(),'publik',S.id,'komentar',b.dataset.k))}catch(err){toast(T('Gagal: {e}',{e:err.code||err.message}))}return sosial(S.id)}});
 document.addEventListener('submit',async e=>{if(!e.target.matches||!e.target.matches('[data-so-form]'))return;e.preventDefault();const S=sosData,i=document.getElementById('pbki'),teks=(i.value||'').trim().slice(0,500);if(!S||!teks)return;i.disabled=true;
- try{const pf=(C().profil&&C().profil())||{},u=me();await setDoc(doc(collection(db(),'publik',S.id,'komentar')),{uid:u.uid,nama:String(pf.nama||u.displayName||String(u.email||'').split('@')[0]).slice(0,80),teks,at:serverTimestamp()});if(komMode[S.id]==='tutup')komMode[S.id]='ciut';await sosial(S.id)}
- catch(err){i.disabled=false;toast(T('Komentar gagal terkirim: {e}',{e:err.code||err.message}))}});
+ try{const pf=(C().profil&&C().profil())||{},u=me();await kirimBatas(db(),u.uid,async(tx,laju)=>{laju();tx.set(doc(collection(db(),'publik',S.id,'komentar')),{uid:u.uid,nama:String(pf.nama||u.displayName||String(u.email||'').split('@')[0]).slice(0,80),teks,at:serverTimestamp()})});if(komMode[S.id]==='tutup')komMode[S.id]='ciut';await sosial(S.id)}
+ catch(err){i.disabled=false;toast(err.code==='batas-harian'?T('Batas {n} pesan per hari sudah tercapai. Coba lagi besok.',{n:MAKS}):T('Komentar gagal terkirim: {e}',{e:err.code||err.message}))}});
 
 // grafik hujan rencana vs kala ulang (sumbu log)
 // hujan rencana kala ulang t; publikasi lama hanya punya 2–100 tahun (dicari lewat hujan.T, bukan urutan)
