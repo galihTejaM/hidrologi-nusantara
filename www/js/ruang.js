@@ -10,6 +10,7 @@
 // Admin menghapus pesan orang lain: isi dikosongkan + dihapus (tampil "Pesan dihapus oleh admin."); arsip tetap utuh, ditandai dihapus.
 // Kata kasar/jorok (KASAR, sama dengan rgKasar di firestore.rules) otomatis ditolak; pesan lama yang memuatnya disembunyikan.
 import {doc,getDoc,getDocs,setDoc,deleteDoc,writeBatch,collection,query,where,orderBy,limit,startAfter,onSnapshot,serverTimestamp,Timestamp,runTransaction} from '../lib/firebase/firebase-firestore.js';
+import {kirim as kirimBatas,MAKS} from './batas-kirim.js';
 
 const T=(s,v)=>window.T?window.T(s,v):s,L=()=>window.HidroI18n?HidroI18n.locale():'id-ID';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -115,7 +116,7 @@ function buka(){if(!me())return toast(T('Masuk ke akun dulu.'));henti();pasangGr
 document.addEventListener('submit',async e=>{if(e.target.id!=='rgf')return;e.preventDefault();if(bisuAktif())return bisuTampil();const ta=document.getElementById('rgt'),teks=ta.value.trim().slice(0,1000);if(!teks)return;const u=me();ta.value='';
  if(kasar(teks)){toast(T('Pesan dihapus otomatis: berisi kata kasar/jorok.'));return}
  const el=document.getElementById('rgl');if(el)setTimeout(()=>{el.scrollTop=el.scrollHeight},60);
- try{let k=0;await runTransaction(db(),async tx=>{const ir=doc(db(),'ruangInfo','hitung'),sr=doc(db(),'skor',u.uid);const i=await tx.get(ir),sk=await tx.get(sr);
+ try{let k=0;await kirimBatas(db(),u.uid,async(tx,laju)=>{const ir=doc(db(),'ruangInfo','hitung'),sr=doc(db(),'skor',u.uid);const i=await tx.get(ir),sk=await tx.get(sr);laju();
    const n=i.exists()?+i.data().n||0:0;k=(sk.exists()?+sk.data().n||0:0)+1;
    const ex=adm()?{admin:true}:{};
    tx.set(doc(db(),'ruang',String(n%SLOT)),Object.assign({uid:u.uid,teks,at:serverTimestamp()},ex));tx.set(ir,{n:n+1});tx.set(sr,{n:k});
@@ -123,7 +124,7 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='rgf')return;e.pre
   bersihArsip();
   const naik=pangkat(k),lama=pangkat(k-1);SK[u.uid]=k;document.querySelectorAll(`[data-rpk="${CSS.escape(u.uid)}"]`).forEach(e=>e.innerHTML=lambang(naik));
   if(naik&&naik!==lama)toast(T('Selamat! Pangkat Anda naik menjadi {p}.',{p:T(naik[1])}))}
- catch(err){ta.value=teks;toast(T('Pesan gagal terkirim: {e}',{e:err.code||err.message}))}});
+ catch(err){ta.value=teks;toast(err.code==='batas-harian'?T('Batas {n} pesan per hari sudah tercapai. Coba lagi besok.',{n:MAKS}):T('Pesan gagal terkirim: {e}',{e:err.code||err.message}))}});
 document.addEventListener('keydown',e=>{if(e.target.id==='rgt'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();document.getElementById('rgf').requestSubmit()}});
 
 // ---------- arsip 30 hari (khusus admin) ----------

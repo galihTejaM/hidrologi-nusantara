@@ -12,6 +12,7 @@ on:
       - "firestore.rules"
       - "tools/uji/uji_aturan_*.js"
       - "tools/uji/uji_undangan.js"
+      - "www/js/batas-kirim.js"
       - "www/js/pemeliharaan.js"
       - "www/js/pengumuman.js"
       - "www/css/pengumuman.css"
