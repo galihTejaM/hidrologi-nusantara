@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2026-12-31a',items:[
+ baru:[{id:'2026-12-31k',items:[
+   {i:'drop',t:'Persentase saat membuka pekerjaan',p:'Kotak bersuasana mendung menunjukkan sejauh mana data diproses: airnya naik bersama persentasenya.'}]},
+  {id:'2026-12-31a',items:[
    {i:'eye',t:'Gambar 3D bendungan bisa didekati',p:'Di kartu 8.1, pakai dua jari untuk memperbesar, menggeser, dan memutar tepat ke pintu atau spillway.'},
    {i:'wave',t:'Air dan nama bagian lebih jelas',p:'Air waduk bergerak dan makin dalam makin biru gelap; nama bagian ditulis di sekitar gambar dengan panah.'}]},
   {id:'2026-12-30m',items:[

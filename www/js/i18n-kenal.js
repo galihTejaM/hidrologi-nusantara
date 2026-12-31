@@ -193,6 +193,8 @@
 "Lembar cuaca di beranda bisa diunduh sebagai PNG potret atau lanskap, lengkap dengan sumber datanya.":["The weather sheet on the home screen can be downloaded as a portrait or landscape PNG, with its data sources.","首页天气面板可下载为竖版或横版 PNG，并注明数据来源。","ホーム画面の天気シートを、データ出典つきの縦長または横長 PNG でダウンロードできます。"],
 "Gambar potongan lebih jelas":["Clearer section drawings","剖面图更清晰","断面図が見やすく"],
 "Tampak atas dan semua potongan di kartu 8.1 kini lebih besar, berwarna lembut, dan berjudul.":["The plan view and all sections in card 8.1 are now larger, softly coloured, and titled.","卡片 8.1 的平面图和所有剖面图现在更大、色彩更柔和，并带有标题。","カード8.1の平面図とすべての断面図が大きくなり、やわらかな色と見出しが付きました。"],
+"Persentase saat membuka pekerjaan":["Progress when opening a project","打开项目时显示进度","プロジェクトを開くときの進み具合"],
+"Kotak bersuasana mendung menunjukkan sejauh mana data diproses: airnya naik bersama persentasenya.":["A stormy progress box shows how far your data has been processed: the water rises with the percentage.","带有阴云背景的进度框显示数据处理到哪一步：水位随百分比上升。","曇り空の進行ボックスがデータ処理の進み具合を表示します。水位がパーセントとともに上がります。"],
 "Gambar 3D bendungan bisa didekati":["Get closer to the 3D dam view","三维大坝图可近看","ダムの3D図に近づけます"],
 "Di kartu 8.1, pakai dua jari untuk memperbesar, menggeser, dan memutar tepat ke pintu atau spillway.":["In card 8.1, use two fingers to zoom, move, and turn right to the gate or spillway.","在卡片8.1中，用双指缩放、移动和转动，直接看清闸门或溢洪道。","カード8.1で、2本指の拡大・移動・回転により、ゲートや洪水吐に直接近づけます。"],
 "Air dan nama bagian lebih jelas":["Clearer water and part names","水体和部位名称更清晰","水と部位名がより見やすく"],
