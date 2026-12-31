@@ -55,7 +55,8 @@ document.addEventListener('toggle',e=>{const d=e.target;if(d.id==='dasutuh'&&d.o
 function petaBtn(c){let el=c.querySelector(':scope>.sdpeta');if(el)return;el=document.createElement('div');el.className='sdpeta';
  el.innerHTML=`<button type="button" class="btn sg" data-sdpeta="1"><span>Lihat peta DAS</span> <span class="notr">(<span class="sdnj" data-j="6|Hujan wilayah">3.4</span>)</span></button> <button type="button" class="btn sg" data-ui="globe">Buka peta layar penuh</button>`;
  c.querySelector(':scope>.kk').after(el)}
-function nomor(){document.querySelectorAll('.sdnj').forEach(e=>{const [t,j]=e.dataset.j.split('|'),v=noJ(+t,j,'');if(v&&e.textContent!==v)e.textContent=v})}
+// nomor kartu yang sama cukup dicari sekali per panggilan (17 sub-DAS memuat banyak rujukan yang sama; noJ menyusuri semua judul tab)
+function nomor(){const ingat=new Map();document.querySelectorAll('.sdnj').forEach(e=>{const k=e.dataset.j;if(!ingat.has(k)){const [t,j]=k.split('|');ingat.set(k,noJ(+t,j,''))}const v=ingat.get(k);if(v&&e.textContent!==v)e.textContent=v})}
 function pasang(){try{nomor()}catch(_){}{const d=$('dasbox');if(d)try{modelInfo(d)}catch(e){console.warn(e)}}const p=$('p6'),K=PG.polys.length?kartu():null;if(!p||!K)return;
  if(!K[0].id)K[0].id='sdb';
  try{lipatDel(K[0]);urutSungai(K[0])}catch(_){}try{ringkas(K)}catch(e){console.warn(e)}
