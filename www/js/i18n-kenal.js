@@ -193,6 +193,8 @@
 "Lembar cuaca di beranda bisa diunduh sebagai PNG potret atau lanskap, lengkap dengan sumber datanya.":["The weather sheet on the home screen can be downloaded as a portrait or landscape PNG, with its data sources.","首页天气面板可下载为竖版或横版 PNG，并注明数据来源。","ホーム画面の天気シートを、データ出典つきの縦長または横長 PNG でダウンロードできます。"],
 "Gambar potongan lebih jelas":["Clearer section drawings","剖面图更清晰","断面図が見やすく"],
 "Tampak atas dan semua potongan di kartu 8.1 kini lebih besar, berwarna lembut, dan berjudul.":["The plan view and all sections in card 8.1 are now larger, softly coloured, and titled.","卡片 8.1 的平面图和所有剖面图现在更大、色彩更柔和，并带有标题。","カード8.1の平面図とすべての断面図が大きくなり、やわらかな色と見出しが付きました。"],
+"Email tidak ikut dibagikan":["Email is not shared","邮箱不再默认公开","メールは共有されません"],
+"Saat mempublikasikan hasil, email kini tidak ditampilkan kecuali kamu mencentangnya sendiri.":["When you publish results, your email is no longer shown unless you tick the box yourself.","发布结果时，除非你自己勾选，否则不会显示邮箱。","結果を公開するとき、自分でチェックしない限りメールは表示されなくなりました。"],
 "Persentase saat membuka pekerjaan":["Progress when opening a project","打开项目时显示进度","プロジェクトを開くときの進み具合"],
 "Kotak bersuasana mendung menunjukkan sejauh mana data diproses: airnya naik bersama persentasenya.":["A stormy progress box shows how far your data has been processed: the water rises with the percentage.","带有阴云背景的进度框显示数据处理到哪一步：水位随百分比上升。","曇り空の進行ボックスがデータ処理の進み具合を表示します。水位がパーセントとともに上がります。"],
 "Gambar 3D bendungan bisa didekati":["Get closer to the 3D dam view","三维大坝图可近看","ダムの3D図に近づけます"],

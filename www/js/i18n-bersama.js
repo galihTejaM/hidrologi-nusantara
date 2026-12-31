@@ -180,6 +180,7 @@
 'Hapus arsip':['Delete archive','删除存档','アーカイブを削除'],
 'Pilih ini bila sudah tidak ada yang didiskusikan.':['Choose this when there is nothing left to discuss.','没有需要讨论的内容时选择此项。','話し合うことがなくなったら選択してください。'],
 'Tampilkan email saya di bawah nama profil':['Show my email below my profile name','在个人资料名称下显示我的邮箱','プロフィール名の下にメールを表示'],
+'Bila dicentang, email terlihat oleh semua pengguna yang sudah masuk.':['If ticked, your email is visible to all signed-in users.','勾选后，所有已登录用户都能看到你的邮箱。','チェックすると、ログイン中のすべてのユーザーにメールが表示されます。'],
 'Data dan lokasi':['Data and location','数据与位置','データと場所'],
 'Lokasi pekerjaan':['Project location','项目位置','プロジェクトの場所'],
 'Provinsi':['Province','省份','州'],
