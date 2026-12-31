@@ -96,6 +96,9 @@ function susul(){if(susulMo)return;let h=0;const t0=Date.now();
  susulMo=new MutationObserver(()=>{if(!h)h=setTimeout(jalan,400)});susulMo.observe(document.querySelector('main')||document.body,{childList:true,subtree:true});setTimeout(jalan,400)}
 // gambar ulang yang ditahan selama pemulihan (tahan.js) dijalankan sekali per tahap
 const gambar=()=>{if(window.HidroTahan){HidroTahan.pasang();HidroTahan.jalankan()}};
+// Jeda tenang tiap tahap (idle) dipersingkat 31 Des 2026: 600→300 ms sesudah tiap berkas, 200→100 ms per putaran, 300→150 ms di akhir.
+// Pengukuran (ukur_buka_pekerjaan.js, 17 sub-DAS): sisa diam di ujung tiap jeda memakan ±3 detik di laptop, sedangkan kerja terakhir
+// tiap tahap selesai jauh sebelum jeda habis. Isian dan angka hasil sesudah dibuka tetap sama di CPU 1x, 4x, dan 6x.
 async function restore(p){restoring=true;if(window.HidroTahan)HidroTahan.pasang();status(T('Memuat proyek…'));const H=document.documentElement;H.classList.add('restoring');if(!document.getElementById('skel')){const k=document.createElement('div');k.id='skel';k.className='ldg';k.setAttribute('role','status');k.innerHTML='<span class="ldr" aria-hidden="true"></span><small>'+T('Sedang memproses data.')+'</small>';document.body.append(k)}
  const tabs=[...document.querySelectorAll('#nv button')],goal=()=>{const t=tabs[p.tab||0]||tabs[0];if(t&&!t.classList.contains('on'))t.click()};
  // point 7 Data awal: pekerjaan "Mulai kosong" tidak memakai data contoh Way Apu (kosong.js)
@@ -103,8 +106,8 @@ async function restore(p){restoring=true;if(window.HidroTahan)HidroTahan.pasang(
  try{
   // Ukuran maksimum DEM dipasang sebelum berkasnya dibaca ulang; bila sesudahnya, DEM tersimpan dengan ukuran bawaan
   if(typeof PG!=='undefined'&&p.fields&&+p.fields['#demmax']>0)PG.demMax=+p.fields['#demmax'];
-  for(const id of (p.order||[])){const el=document.getElementById(id),rec=await fGet(p.id+'|'+id);if(!el||!rec)continue;const dt=new DataTransfer();rec.files.forEach(f=>dt.items.add(new File([f.blob],f.name,{type:f.type,lastModified:f.last})));el.files=dt.files;el.dispatchEvent(new Event('change',{bubbles:true}));await idle(600)}
-  tabs.forEach(b=>b.click());goal();await idle(200);gambar();await idle(200);
+  for(const id of (p.order||[])){const el=document.getElementById(id),rec=await fGet(p.id+'|'+id);if(!el||!rec)continue;const dt=new DataTransfer();rec.files.forEach(f=>dt.items.add(new File([f.blob],f.name,{type:f.type,lastModified:f.last})));el.files=dt.files;el.dispatchEvent(new Event('change',{bubbles:true}));await idle(300)}
+  tabs.forEach(b=>b.click());goal();await idle(100);gambar();await idle(100);
   const want=pindahan(window.HidroKosong?HidroKosong.bersih(p.fields||{}):p.fields||{});
   // Pekerjaan yang disimpan sebelum ada pilihan waktu tunda Snyder tetap dihitung dengan Ct miliknya
   if('#iCt' in want&&!('#iTpN' in want))want['#iTpN']='ct';
@@ -113,7 +116,7 @@ async function restore(p){restoring=true;if(window.HidroTahan)HidroTahan.pasang(
   // Semua tab sudah dibuka sekali di atas (isi tab yang dibangun saat dibuka sudah ada). Putaran berikutnya tidak
   // membuka ulang semua tab: tiap pembukaan menggambar ulang tab itu (koreksi bias, peta) tanpa mengubah angka.
   let lalu='';const nilai=el=>el.type==='checkbox'||el.type==='radio'?el.checked:el.value;
-  for(let pass=0;pass<6;pass++){let n=0;if(pass)goal();await idle(200);
+  for(let pass=0;pass<6;pass++){let n=0;if(pass)goal();await idle(100);
    // Kartu bisa digambar ulang setelah satu isian diterapkan (mis. tabel sub-DAS, koreksi bias); elemen lama
    // yang sudah terlepas dari halaman dicari ulang lewat kuncinya, agar nilainya tidak hilang diam-diam.
    // Isian per sub-DAS (kunci "…&sb=3") tidak saling bergantung: diterapkan sekaligus, lalu ditunggu satu kali.
@@ -121,8 +124,8 @@ async function restore(p){restoring=true;if(window.HidroTahan)HidroTahan.pasang(
    for(const k of [...m.keys()]){if(!(k in want))continue;let el=m.get(k);if(!el||!el.isConnected){m=new Map(fields());el=m.get(k);if(!el)continue}
     const v0=nilai(el);if(setVal(el,want[k])){n++;ubah.push(k+'='+v0)}}
    if(n)await idle(60,3000);
-   gambar();await idle(200);const jejak=ubah.join('|');if(!n||jejak===lalu)break;lalu=jejak}
-  await idle(300,4000);tunda=selisih(want);
+   gambar();await idle(100);const jejak=ubah.join('|');if(!n||jejak===lalu)break;lalu=jejak}
+  await idle(150,4000);tunda=selisih(want);
   goal();window.scrollTo(0,0)}
  catch(e){console.error(e);status(T('Sebagian isian gagal dipulihkan: {e}',{e:e.message}))}
  finally{restoring=false;if(window.HidroTahan)HidroTahan.lepas();goal();if(Object.keys(tunda).length)susul();if(window.HidroKosong)HidroKosong.perbarui();H.classList.remove('restoring');const k=document.getElementById('skel');if(k)k.remove()}
