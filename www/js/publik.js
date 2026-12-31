@@ -3,6 +3,7 @@
 // sekitar 2 KB per pekerjaan. Data mentah (berkas GPM, batas DAS, DEM) tidak ikut.
 // Firestore: publik/{uid}_{idPekerjaan}; dibaca semua pengguna yang masuk, diubah/ditarik hanya oleh pembuatnya.
 import {doc,getDoc,getDocs,setDoc,deleteDoc,collection,query,where,orderBy,limit,serverTimestamp,getCountFromServer,writeBatch} from '../lib/firebase/firebase-firestore.js';
+import {kirim as kirimBatas,MAKS} from './batas-kirim.js';
 
 const T=(s,v)=>window.T?window.T(s,v):s,L=()=>window.HidroI18n?HidroI18n.locale():'id-ID';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -228,8 +229,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
  if(a==='semua'||a==='ciut'||a==='tutup'){komMode[S.id]=a;return sosRender()}if(a==='buka'){komMode[S.id]='ciut';return sosRender()}
  if(a==='hapus'){if(!await HidroDialog.tanya(T('Hapus komentar ini?'),{ok:T('Hapus'),bahaya:true}))return;try{await deleteDoc(doc(db(),'publik',S.id,'komentar',b.dataset.k))}catch(err){toast(T('Gagal: {e}',{e:err.code||err.message}))}return sosial(S.id)}});
 document.addEventListener('submit',async e=>{if(!e.target.matches||!e.target.matches('[data-so-form]'))return;e.preventDefault();const S=sosData,i=document.getElementById('pbki'),teks=(i.value||'').trim().slice(0,500);if(!S||!teks)return;i.disabled=true;
- try{const pf=(C().profil&&C().profil())||{},u=me();await setDoc(doc(collection(db(),'publik',S.id,'komentar')),{uid:u.uid,nama:String(pf.nama||u.displayName||String(u.email||'').split('@')[0]).slice(0,80),teks,at:serverTimestamp()});if(komMode[S.id]==='tutup')komMode[S.id]='ciut';await sosial(S.id)}
- catch(err){i.disabled=false;toast(T('Komentar gagal terkirim: {e}',{e:err.code||err.message}))}});
+ try{const pf=(C().profil&&C().profil())||{},u=me();await kirimBatas(db(),u.uid,async(tx,laju)=>{laju();tx.set(doc(collection(db(),'publik',S.id,'komentar')),{uid:u.uid,nama:String(pf.nama||u.displayName||String(u.email||'').split('@')[0]).slice(0,80),teks,at:serverTimestamp()})});if(komMode[S.id]==='tutup')komMode[S.id]='ciut';await sosial(S.id)}
+ catch(err){i.disabled=false;toast(err.code==='batas-harian'?T('Batas {n} pesan per hari sudah tercapai. Coba lagi besok.',{n:MAKS}):T('Komentar gagal terkirim: {e}',{e:err.code||err.message}))}});
 
 // grafik hujan rencana vs kala ulang (sumbu log)
 // hujan rencana kala ulang t; publikasi lama hanya punya 2–100 tahun (dicari lewat hujan.T, bukan urutan)
