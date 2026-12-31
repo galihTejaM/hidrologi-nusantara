@@ -21,6 +21,7 @@ const PAGAR=[
  'uji_skenario',           // skenario otomatis
  'uji_buka_pekerjaan',     // isian sub-DAS pulih sama saat pekerjaan dibuka, tidak ada kartu yang menggambar ulang terus-menerus
  'uji_layar_pembuka',      // website dan APK memindai aset sekali tiap build, berkas rusak atau gagal dimuat tetap diperingatkan
+ 'uji_kotak_maju',         // kotak kemajuan saat pekerjaan dibuka: persen nyata, jeda akhir, HP tegak/mendatar, 4 bahasa
  'uji_ketuk_saat_memuat',  // menu diketuk saat pekerjaan masih dimuat (CPU 4x dan 6x): isian tersimpan tidak tertimpa nilai bawaan
  'uji_debit_andalan',      // Mock, NRECA, Q80/Q90
  'uji_musim',              // perkiraan debit musim BMKG
