@@ -17,6 +17,7 @@
 <script src="js/i18n-sumber.js"></script>
 <script src="js/dialog-aplikasi.js"></script>
 <script>if(window.HidroI18n&&HidroI18n.lang!=="id")document.write('<script src="data/i18n-analisa.js"><\/script><script src="js/i18n-dom.js"><\/script>')</script>
+<script>/* SheetJS (baca/tulis Excel, ±200 kB) baru diunduh saat berkas Excel dipakai, supaya kunjungan pertama website lebih ringan. HidroXlsx() menunggu sampai siap. */window.HidroXlsx=function(){if(window.XLSX)return Promise.resolve(window.XLSX);return HidroXlsx.p||(HidroXlsx.p=new Promise(function(ok,no){var s=document.createElement("script");s.src="lib/xlsx.full.min.js";s.onload=function(){ok(window.XLSX)};s.onerror=function(){HidroXlsx.p=null;s.remove();no(new Error("Pustaka pembaca Excel gagal dimuat. Periksa koneksi internet lalu coba lagi."))};document.head.appendChild(s)}))}</script>
 <script src="js/angka-lokal.js"></script>
 <script src="js/tema.js"></script><script src="js/tampilan-gaya.js"></script>
 <script>if(window.HIDRO_FIREBASE)document.documentElement.classList.add("locked")</script>
@@ -136,4 +137,4 @@
 <script type="module" src="js/ruang.js"></script>
 <script type="module" src="js/pemeliharaan.js"></script>
 <script type="module" src="js/pengumuman.js"></script>
-<script type="module" src="js/admin.js"></script><script type="module" src="js/izin-pekerjaan.js"></script><script type="module" src="js/kode-redeem.js"></script><script>/* SheetJS (impor/ekspor Excel) dimuat setelah halaman siap agar pembukaan pertama lebih cepat */addEventListener("load",function(){if(window.XLSX)return;var s=document.createElement("script");s.src="lib/xlsx.full.min.js";document.head.appendChild(s)})</script></body></html>
+<script type="module" src="js/admin.js"></script><script type="module" src="js/izin-pekerjaan.js"></script><script type="module" src="js/kode-redeem.js"></script></body></html>

@@ -100,6 +100,8 @@ async function restore(p){restoring=true;if(window.HidroTahan)HidroTahan.pasang(
  const tabs=[...document.querySelectorAll('#nv button')],goal=()=>{const t=tabs[p.tab||0]||tabs[0];if(t&&!t.classList.contains('on'))t.click()};
  // point 7 Data awal: pekerjaan "Mulai kosong" tidak memakai data contoh Way Apu (kosong.js)
  if(window.HidroKosong&&HidroKosong.isKosong(p))try{HidroKosong.mulai()}catch(e){console.error(e)}
+ // pustaka Excel diunduh saat dipakai; berkas tersimpan dibaca ulang hanya sesudah pustakanya siap
+ if((p.order||[]).length&&window.HidroXlsx)try{await HidroXlsx()}catch(e){console.warn(e)}
  try{
   // Ukuran maksimum DEM dipasang sebelum berkasnya dibaca ulang; bila sesudahnya, DEM tersimpan dengan ukuran bawaan
   if(typeof PG!=='undefined'&&p.fields&&+p.fields['#demmax']>0)PG.demMax=+p.fields['#demmax'];
