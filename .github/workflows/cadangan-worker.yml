@@ -1,14 +1,9 @@
-name: Pasang cadangan malam Firestore (Cloudflare Workers)
+name: Pasang server status cadangan (Cloudflare Workers)
 
-# Memasang server/cadangan-worker ke akun Cloudflare gratis milik pemilik aplikasi. Worker mencadangkan seluruh data Firestore
-# setiap malam 02.00 WIT ke Workers KV, terkunci AES-256-GCM.
-# Rahasia GitHub (Settings > Secrets and variables > Actions):
-#   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID  (sudah dipakai server hujan; token perlu izin Workers KV Storage: Edit)
-#   FIREBASE_SA_BACA   isi berkas JSON kunci akun layanan Google dengan peran "Cloud Datastore Viewer" (hanya bisa membaca)
-#   KUNCI_CADANGAN     kunci 32 byte (base64) dari Panel admin > Cadangan data > Buat kunci. Simpan salinannya sendiri:
-#                      tanpa kunci ini cadangan tidak bisa dibuka.
-# Bila salah satu belum diisi, pemasangan dilewati. Kunci baru: ganti rahasianya lalu jalankan ulang workflow ini
-# (cadangan lama tetap memakai kunci lama).
+# Memasang server/cadangan-worker ke akun Cloudflare gratis milik pemilik aplikasi. Worker ini hanya melayani GET /status
+# (tanggal dan ukuran cadangan terakhir) untuk Panel admin. Cadangannya sendiri dibuat setiap malam oleh GitHub Actions
+# di repo private terpisah; contohnya di tools/cadangan/repo-cadangan. Panduan: docs/panduan-cadangan.md.
+# Rahasia GitHub: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID (sudah dipakai server hujan; token perlu izin Workers KV Storage: Edit).
 on:
   push:
     branches: [apk-android]
@@ -16,11 +11,6 @@ on:
       - "server/cadangan-worker/**"
       - ".github/workflows/cadangan-worker.yml"
   workflow_dispatch:
-    inputs:
-      sekarang:
-        description: "Jalankan satu cadangan sekarang juga (selain jadwal malam)"
-        type: boolean
-        default: false
 
 permissions:
   contents: read
@@ -39,8 +29,6 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      FIREBASE_SA_BACA: ${{ secrets.FIREBASE_SA_BACA }}
-      KUNCI_CADANGAN: ${{ secrets.KUNCI_CADANGAN }}
       WRANGLER_SEND_METRICS: "false"
     steps:
       - uses: actions/checkout@v4
@@ -48,15 +36,10 @@ jobs:
       - name: Periksa rahasia
         id: cek
         run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$FIREBASE_SA_BACA" ] || [ -z "$KUNCI_CADANGAN" ]; then
-            echo "::warning::Rahasia CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID / FIREBASE_SA_BACA / KUNCI_CADANGAN belum lengkap. Cadangan belum dipasang."
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::warning::Rahasia CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID belum ada. Server status cadangan belum dipasang."
             echo "ada=0" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          # kunci harus 32 byte dan akun layanan harus JSON berisi client_email dan private_key (isinya tidak dicetak)
-          [ "$(printf '%s' "$KUNCI_CADANGAN" | base64 -d 2>/dev/null | wc -c)" = "32" ] || { echo "::error::KUNCI_CADANGAN harus 32 byte base64"; exit 1; }
-          node -e 'const j=JSON.parse(process.env.FIREBASE_SA_BACA);if(!j.client_email||!j.private_key)process.exit(1)' || { echo "::error::FIREBASE_SA_BACA bukan kunci akun layanan JSON"; exit 1; }
-          echo "ada=1" >> "$GITHUB_OUTPUT"
+          else echo "ada=1" >> "$GITHUB_OUTPUT"; fi
 
       - uses: actions/setup-node@v4
         if: steps.cek.outputs.ada == '1'
@@ -78,34 +61,10 @@ jobs:
           sed -i "s/id = \"ISI_OTOMATIS\"/id = \"$ID\"/" wrangler.toml
           grep -q "id = \"$ID\"" wrangler.toml
 
-      - name: Pasang Worker dan rahasianya
+      - name: Pasang Worker
         if: steps.cek.outputs.ada == '1'
         run: |
           set -o pipefail
           npx wrangler deploy 2>&1 | tee /tmp/pasang.txt
-          printf '%s' "$FIREBASE_SA_BACA" | npx wrangler secret put FIREBASE_SA_BACA
-          printf '%s' "$KUNCI_CADANGAN" | npx wrangler secret put KUNCI_CADANGAN
           URL=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' /tmp/pasang.txt | head -1)
           echo "### Alamat cadangan: $URL (status: $URL/status)" >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Cadangan sekarang
-        if: steps.cek.outputs.ada == '1' && inputs.sekarang
-        run: |
-          # menjalankan inti yang sama dengan jadwal malam, dari runner, ke ruang KV yang sama
-          cat > /tmp/sekali.mjs <<'JS'
-          import { cadangkan } from './src/inti.js';
-          import { execFileSync } from 'node:child_process';
-          import { writeFileSync, readFileSync, rmSync } from 'node:fs';
-          const w = (a, input) => execFileSync('npx', ['wrangler', ...a], { input, encoding: input ? undefined : 'utf8', maxBuffer: 1e8 });
-          const kv = {
-            async get(k) { try { return JSON.parse(w(['kv', 'key', 'get', '--binding', 'CADANGAN', '--remote', '--text', k])); } catch (_) { return null; } },
-            async put(k, v, o = {}) { writeFileSync('/tmp/nilai', typeof v === 'string' ? v : Buffer.from(v)); w(['kv', 'key', 'put', '--binding', 'CADANGAN', '--remote', k, '--path', '/tmp/nilai', ...(o.metadata ? ['--metadata', JSON.stringify(o.metadata)] : [])]); rmSync('/tmp/nilai'); },
-            async delete(k) { w(['kv', 'key', 'delete', '--binding', 'CADANGAN', '--remote', k]); },
-            async list({ prefix }) { const s = w(['kv', 'key', 'list', '--binding', 'CADANGAN', '--remote', '--prefix', prefix]); return { keys: JSON.parse(s.slice(s.indexOf('['))), list_complete: true }; },
-          };
-          const t = readFileSync('wrangler.toml', 'utf8'), v = (n) => (new RegExp(n + ' = "([^"]*)"').exec(t) || [])[1];
-          const r = await cadangkan({ FIREBASE_PROJECT_ID: v('FIREBASE_PROJECT_ID'), MAKS_BACA: v('MAKS_BACA'), SIMPAN: v('SIMPAN'), FIREBASE_SA_BACA: process.env.FIREBASE_SA_BACA, KUNCI_CADANGAN: process.env.KUNCI_CADANGAN }, { kv });
-          console.log(JSON.stringify({ ok: r.ok, dokumen: r.dokumen, ukuran: r.ukuran, galat: r.galat || null }));
-          if (!r.ok) process.exit(1);
-          JS
-          cp /tmp/sekali.mjs ./sekali.mjs && node sekali.mjs

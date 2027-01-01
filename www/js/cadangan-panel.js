@@ -12,7 +12,9 @@ function isi(s){
  if(s.belum)return `<p class="tsm">${T('Belum ada cadangan. Cadangan pertama berjalan pukul 02.00 WIT sesudah dipasang.')}</p>`;
  const ok=s.ok?`<p class="fbkt">${T('Terakhir: {t} · {u} · {n} dokumen',{t:waktu(s.dibuat),u:MB(s.ukuran||0),n:(s.dokumen||0).toLocaleString(L())})}</p><p class="tsm">${T('{n} salinan malam tersimpan, terkunci AES-256.',{n:s.salinan||0})}</p>`
   :`<p class="fbkt fbkg">${T('Cadangan {t} gagal: {g}',{t:waktu(s.dibuat),g:esc(T(GALAT[s.galat]||s.galat||'–'))})}</p><p class="tsm">${s.terakhirBerhasil?T('Cadangan terakhir yang berhasil: {t}',{t:waktu(s.terakhirBerhasil)}):T('Belum ada cadangan yang berhasil.')}</p>`;
- return ok}
+ // jadwal malam mati (misalnya rahasia kedaluwarsa atau jadwal GitHub dimatikan): cadangan yang berhasil sudah lebih dari 2 hari
+ const tb=Date.parse(s.ok?s.dibuat:s.terakhirBerhasil),hari=Math.floor((Date.now()-tb)/864e5);
+ return ok+(tb&&hari>=2?`<p class="tsm fbkg">${T('Cadangan yang berhasil terakhir {n} hari lalu. Periksa jadwal Cadangan malam di repo cadangan.',{n:hari})}</p>`:'')}
 function kartu(){return `<div class="fbkk" id="adcd"><div class="fbkh"><b>${T('Cadangan data')}</b></div><div id="adcds"><p class="tsm">${T('Memuat…')}</p></div>
  <details class="fbkd"><summary>${T('Buat kunci cadangan')}</summary><p class="tsm">${T('Kunci dibuat di perangkat ini dan tidak dikirim ke mana pun. Simpan salinannya di tempat aman, lalu isi sebagai rahasia GitHub KUNCI_CADANGAN. Tanpa kunci ini cadangan tidak bisa dibuka.')}</p>
  <button type="button" class="tbs" data-cdk="buat">${T('Buat kunci baru')}</button><div id="adcdk" hidden><textarea readonly rows="2" id="adcdt" aria-label="${T('Kunci cadangan')}"></textarea><button type="button" class="tbs" data-cdk="salin">${T('Salin')}</button></div></details></div>`}

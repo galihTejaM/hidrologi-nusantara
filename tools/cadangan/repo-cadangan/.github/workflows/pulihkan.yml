@@ -1,0 +1,72 @@
+name: Lihat dan pulihkan cadangan
+
+# Dijalankan sendiri oleh pemilik aplikasi (Actions > Lihat dan pulihkan cadangan > Run workflow), bisa dari browser HP.
+#   daftar   : daftar salinan yang tersimpan
+#   lihat    : jumlah dokumen per koleksi di satu salinan
+#   pulihkan : tanpa centang "jalankan" hanya menghitung; dengan centang MENIMPA data Firestore dengan isi salinan.
+# Menulis butuh rahasia FIREBASE_SA_TULIS (akun layanan dengan peran Cloud Datastore User). Isi hanya saat memulihkan,
+# lalu hapus lagi rahasia dan kunci akun layanannya.
+on:
+  workflow_dispatch:
+    inputs:
+      perintah:
+        description: "daftar, lihat, atau pulihkan"
+        type: choice
+        options: [daftar, lihat, pulihkan]
+        default: daftar
+      tanggal:
+        description: "Tanggal salinan, misalnya 2027-01-02 (untuk lihat dan pulihkan)"
+        type: string
+        default: ""
+      akun:
+        description: "uid satu akun, atau tulis SEMUA untuk semua data (untuk pulihkan)"
+        type: string
+        default: ""
+      jalankan:
+        description: "Centang untuk benar-benar MENIMPA data. Tanpa centang hanya menghitung."
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cadangan
+  cancel-in-progress: false
+
+jobs:
+  salinan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: galihTejaM/hidrologi-nusantara
+          ref: apk-android
+          sparse-checkout: |
+            server/cadangan-worker
+            tools/cadangan
+          persist-credentials: false
+          # Kosong = repo utama publik. Bila repo utama dijadikan private, isi rahasia BACA_REPO_UTAMA (token baca-saja).
+          token: ${{ secrets.BACA_REPO_UTAMA || github.token }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Jalankan
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          KUNCI_CADANGAN: ${{ secrets.KUNCI_CADANGAN }}
+          FIREBASE_SA_TULIS: ${{ secrets.FIREBASE_SA_TULIS }}
+          PERINTAH: ${{ inputs.perintah }}
+          TANGGAL: ${{ inputs.tanggal }}
+          AKUN: ${{ inputs.akun }}
+          JALANKAN: ${{ inputs.jalankan }}
+        run: |
+          set -- "$PERINTAH"
+          if [ "$PERINTAH" != "daftar" ]; then set -- "$@" "$TANGGAL"; fi
+          if [ "$PERINTAH" = "pulihkan" ]; then
+            if [ "$AKUN" = "SEMUA" ]; then set -- "$@" --semua; else set -- "$@" --uid "$AKUN"; fi
+            if [ "$JALANKAN" = "true" ]; then set -- "$@" --jalankan; fi
+          fi
+          node tools/cadangan/salinan.mjs "$@"

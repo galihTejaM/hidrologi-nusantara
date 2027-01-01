@@ -1,14 +1,12 @@
-// Worker cadangan malam Hidrologi Nusantara (paket gratis Cloudflare).
-// - Terjadwal (wrangler.toml, 02.00 WIT): seluruh data Firestore dibaca dengan akun layanan baca-saja, dipadatkan, dikunci AES-256-GCM,
-//   lalu disimpan di KV sebagai cadangan/<tanggal WIT>. Hanya 14 salinan terbaru yang disimpan. Lihat inti.js.
+// Worker status cadangan malam Hidrologi Nusantara (paket gratis Cloudflare).
+// Cadangan sendiri dibuat setiap malam oleh GitHub Actions di repo private terpisah (tools/cadangan/malam.mjs), karena jadwal
+// Worker gratis hanya diberi 10 ms CPU dan 50 permintaan. Hasilnya disimpan di ruang KV yang sama dengan binding CADANGAN.
 // - GET /status: tanggal, ukuran, dan jumlah dokumen cadangan terakhir untuk Panel admin. Tidak memuat isi data.
-//   Isi cadangan tidak pernah bisa diunduh lewat Worker ini; hanya pemilik akun Cloudflare yang bisa mengambilnya (wrangler).
-import { cadangkan } from './inti.js';
+//   Isi cadangan tidak pernah bisa diunduh lewat Worker ini; hanya pemilik akun Cloudflare yang bisa mengambilnya.
 
 const ASAL = ['https://hidrologinusantara.my.id', 'https://aplikasi-hidrologi.web.app', 'https://aplikasi-hidrologi.firebaseapp.com', 'https://localhost', 'capacitor://localhost'];
 
 export default {
-  async scheduled(_e, env, ctx) { ctx.waitUntil(cadangkan(env)); },
   async fetch(req, env) {
     const u = new URL(req.url), asal = req.headers.get('Origin') || '';
     const h = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', Vary: 'Origin' };

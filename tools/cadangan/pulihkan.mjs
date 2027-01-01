@@ -31,7 +31,7 @@ if (import.meta.url === 'file://' + process.argv[1]) {
     const dok = pilih(data, { uid: ambil('--uid'), semua: a.includes('--semua') });
     console.log(`${dok.length} dokumen dari cadangan ${data.dibuat} akan ditulis ke ${data.proyek}.`);
     if (!a.includes('--jalankan')) { console.log('Belum ditulis. Tambahkan --jalankan untuk menulis.');process.exit(0); }
-    const token = process.env.FIRESTORE_TOKEN || await tokenGoogle(JSON.parse(readFileSync(process.env.FIREBASE_SA_TULIS || '', 'utf8')));
+    const token = process.env.FIRESTORE_TOKEN || await tokenGoogle(JSON.parse(String(process.env.FIREBASE_SA_TULIS || '').trim().startsWith('{') ? process.env.FIREBASE_SA_TULIS : readFileSync(process.env.FIREBASE_SA_TULIS || '', 'utf8')));
     console.log(`Ditulis: ${await tulis(data, dok, { url: process.env.FIRESTORE_URL, token })} dokumen.`);
   } catch (e) { console.error('Gagal: ' + e.message);process.exit(1); }
 }

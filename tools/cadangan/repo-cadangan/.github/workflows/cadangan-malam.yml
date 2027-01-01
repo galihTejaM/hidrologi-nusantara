@@ -1,0 +1,43 @@
+name: Cadangan malam
+
+# Setiap malam 02.00 WIT: seluruh data Firestore aplikasi Hidrologi Nusantara dibaca (akun layanan baca-saja),
+# dipadatkan, dikunci AES-256-GCM, dan disimpan di Cloudflare Workers KV. 14 salinan terbaru disimpan.
+# Kodenya diambil dari repo publik galihTejaM/hidrologi-nusantara cabang apk-android (tools/cadangan/malam.mjs).
+# Rahasia repo ini: FIREBASE_SA_BACA, KUNCI_CADANGAN, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
+on:
+  schedule:
+    - cron: "0 17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cadangan
+  cancel-in-progress: false
+
+jobs:
+  cadangan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: galihTejaM/hidrologi-nusantara
+          ref: apk-android
+          sparse-checkout: |
+            server/cadangan-worker
+            tools/cadangan
+          persist-credentials: false
+          # Kosong = repo utama publik. Bila repo utama dijadikan private, isi rahasia BACA_REPO_UTAMA (token baca-saja).
+          token: ${{ secrets.BACA_REPO_UTAMA || github.token }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Buat cadangan
+        env:
+          FIREBASE_SA_BACA: ${{ secrets.FIREBASE_SA_BACA }}
+          KUNCI_CADANGAN: ${{ secrets.KUNCI_CADANGAN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node tools/cadangan/malam.mjs

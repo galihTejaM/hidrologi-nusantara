@@ -29,7 +29,8 @@ const kontras=(pg,s)=>pg.evaluate(s=>{const L=c=>{const a=c.match(/[\d.]+/g).sli
  await tulisUser(uA,'Galih');await tulisUser(uB,'Budi');await tulisIzin(uB,90,Date.now());
  const CFG=`window.HIDRO_FIREBASE={apiKey:"demo-key",authDomain:"demo-hidro.firebaseapp.com",projectId:"demo-hidro",appId:"1:1:web:1",emulator:true};window.HIDRO_PENYUSUN={uid:"${uA}",nama:"Galih Admin"};`;
  const br=await chromium.launch();
- let STATUS={ok:true,dibuat:'2027-01-01T17:00:05Z',terakhirBerhasil:'2027-01-01T17:00:05Z',ukuran:3250585,dokumen:812,salinan:14,galat:null};
+ const jam=new Date(Date.now()-3600e3).toISOString(),lalu=n=>new Date(Date.now()-n*864e5).toISOString();
+ let STATUS={ok:true,dibuat:jam,terakhirBerhasil:jam,ukuran:3250585,dokumen:812,salinan:14,galat:null};
  const buka=async(email,opsi={},bahasa='id')=>{const c=await br.newContext(Object.assign({viewport:{width:360,height:780},isMobile:true,hasTouch:true,deviceScaleFactor:2},opsi));await c.route('**/js/firebase-config.js',r=>r.fulfill({contentType:'application/javascript',body:CFG}));
   // status Worker cadangan malam (server/cadangan-worker) ditiru; null = tidak terjangkau
   await c.route(/cadangan-hidrologi[^/]*\/status/,r=>STATUS===null?r.abort():r.fulfill({contentType:'application/json',body:JSON.stringify(STATUS)}));
@@ -90,18 +91,21 @@ const kontras=(pg,s)=>pg.evaluate(s=>{const L=c=>{const a=c.match(/[\d.]+/g).sli
  cek('tanpa galat JS',!A2.err.length&&!B.err.length,[A2.err,B.err]);
  console.log('5. Cadangan data di Panel admin');
  {const C=await buka('admin@uji.id');await panel(C);await C.waitForFunction(()=>/Terakhir/.test((document.getElementById('adcds')||{}).textContent||''),null,{timeout:10000}).catch(()=>{});
-  const t1=await C.$eval('#adcd',e=>e.innerText);cek('cadangan berhasil: tanggal, ukuran, jumlah dokumen, 14 salinan',/Terakhir:/.test(t1)&&/3,1 MB/.test(t1)&&/812 dokumen/.test(t1)&&/14 salinan/.test(t1),t1);
+  const t1=await C.$eval('#adcd',e=>e.innerText);cek('cadangan berhasil: tanggal, ukuran, jumlah dokumen, 14 salinan, tanpa peringatan',/Terakhir:/.test(t1)&&/3,1 MB/.test(t1)&&/812 dokumen/.test(t1)&&/14 salinan/.test(t1)&&!/hari lalu/.test(t1),t1);
   const minta=[];C.on('request',r=>minta.push(r.url()+' '+(r.postData()||'')));
   await C.click('#adcd .fbkd summary');await C.click('[data-cdk="buat"]');const k=await C.$eval('#adcdt',e=>e.value);
   const byte=Buffer.from(k,'base64');cek('kunci cadangan dibuat di perangkat: 32 byte acak, tidak dikirim ke mana pun',byte.length===32&&!minta.some(x=>x.includes(k)),[k.length,minta.filter(x=>x.includes(k))]);
   await C.click('[data-cdk="buat"]');cek('kunci baru berbeda setiap kali dibuat',await C.$eval('#adcdt',e=>e.value)!==k);
   cek('kartu cadangan tidak melebar di HP 360 px',await lebar(C)<=0);await C.screenshot({path:PT+'cadangan_hp.png'});await C.context().close();
-  STATUS={ok:false,dibuat:'2027-01-02T17:00:05Z',terakhirBerhasil:'2027-01-01T17:00:05Z',galat:'terlalu-banyak'};
+  STATUS={ok:true,dibuat:lalu(5),terakhirBerhasil:lalu(5),ukuran:3250585,dokumen:812,salinan:14};
+  const S=await buka('admin@uji.id');await panel(S);await S.waitForFunction(()=>/Terakhir/.test((document.getElementById('adcds')||{}).textContent||''),null,{timeout:10000}).catch(()=>{});
+  const t0=await S.$eval('#adcds',e=>e.innerText);cek('jadwal malam berhenti (cadangan terakhir 5 hari lalu): ada peringatan untuk memeriksa repo cadangan',/5 hari lalu/.test(t0)&&/repo cadangan/.test(t0),t0);await S.context().close();
+  STATUS={ok:false,dibuat:jam,terakhirBerhasil:lalu(1),galat:'terlalu-banyak'};
   const D=await buka('admin@uji.id');await panel(D);await D.waitForFunction(()=>/gagal/.test((document.getElementById('adcds')||{}).textContent||''),null,{timeout:10000}).catch(()=>{});
   const t2=await D.$eval('#adcds',e=>e.innerText);cek('cadangan gagal: alasannya dan cadangan terakhir yang berhasil',/gagal/.test(t2)&&/batas bacaan/.test(t2)&&/terakhir yang berhasil/.test(t2),t2);await D.context().close();
   STATUS=null;const E=await buka('admin@uji.id');await panel(E);await E.waitForFunction(()=>/tidak bisa dimuat/.test((document.getElementById('adcds')||{}).textContent||''),null,{timeout:10000}).catch(()=>{});
   cek('Worker tidak terjangkau: pesan jelas, Panel admin tetap jalan',/tidak bisa dimuat/.test(await E.$eval('#adcds',e=>e.innerText))&&!!(await E.$('#admv .adr')));await E.context().close();
-  STATUS={ok:true,dibuat:'2027-01-01T17:00:05Z',ukuran:3250585,dokumen:812,salinan:14};
+  STATUS={ok:true,dibuat:jam,ukuran:3250585,dokumen:812,salinan:14};
   const G=await buka('admin@uji.id',{},'en');await panel(G);await G.waitForFunction(()=>/Last/.test((document.getElementById('adcds')||{}).textContent||''),null,{timeout:10000}).catch(()=>{});
   const t3=await G.$eval('#adcd',e=>e.innerText);cek('diterjemahkan (en)',/Data backup/.test(t3)&&/Last:/.test(t3)&&!/Cadangan|Terakhir|dokumen/.test(t3),t3);await G.context().close()}
  console.log(`${ok} lulus, ${gagal} gagal`);await br.close();process.exit(gagal?1:0)})().catch(e=>{console.error(e);process.exit(1)});

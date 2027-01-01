@@ -359,3 +359,4 @@ html.timbul .fbkk{border:0;box-shadow:var(--tb-naik2)}
 /* Panel admin: kunci cadangan (cadangan-panel.js) */
 #adcdk{display:flex;gap:8px;align-items:center;margin-top:8px}#adcdk[hidden]{display:none}
 #adcdk textarea{flex:1;min-width:0;resize:none;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:13px/1.4 ui-monospace,monospace;word-break:break-all}
+#adcd .fbkg{color:var(--warn)}
