@@ -92,7 +92,7 @@ async function tulisKe(p,docPath,chPath,extra,old,opsi){const id=p.id,maju=opsi&
  else if(dem)setTimeout(()=>say(T('DEM disimpan di perangkat ini saja (tidak ikut ke cloud).')),1500);
  // isian cloud sudah diubah perangkat lain sejak dasar → gabung per isian, jangan timpa seluruhnya
  const od=old.exists()?old.data():null,pribadi=!p.tim&&docPath.startsWith('users/');let kirim=p.fields||{},gab=false;
- if(pribadi&&p.dasar&&od){const rf=parseF(od.fields);if(!samaF(rf,p.dasar)){kirim=Object.assign({},rf,ubahan(p.fields,p.dasar));gab=!samaF(kirim,p.fields)}}
+ if(pribadi&&p.dasar&&od){const rf=parseF(od.fields);if(!samaF(rf,p.dasar)){const uu=ubahan(p.fields,p.dasar);kirim=Object.assign({},rf,uu);gab=!samaF(kirim,p.fields);const c0=P.current();if(c0&&c0.id===id)kabarBentrok(bentrok(rf,p.dasar,uu))}}
  await setDoc(ref,{meta:p.meta||{},name:p.name,desc:p.desc||'',created:p.created||'',updated:p.updated||'',tab:p.tab||0,order:p.order||[],files:p.files||{},fields:JSON.stringify(kirim),fileSig:sig,lokal:lok,ver:SAYA,at:serverTimestamp(),...(extra||{})});
  pakai('catat',docPath,{fields:JSON.stringify(kirim),fileSig:sig,lokal:lok,...(extra||{})});
  if(od)buangSisa(docPath,chPath,ganti.concat(Object.keys(oldF).filter(k=>!(k in sig)&&!(p.order||[]).includes(k)).map(k=>[k,0,''])),od.at);
@@ -114,6 +114,11 @@ async function cekDem(){const c=P.current(),u=user;if(!c||!u||!sinkronOk||busy||
   const d=await pindahDem({db,docPath,chPath,berkas:k=>P.fileGet(id+'|'+k),tanda:tandaBerkas,CHUNK,b64});if(d&&user===u)pakai('catat',docPath,d)}
  catch(e){console.warn('dem',e&&(e.code||e.message));if(++demGagal<4)demBeres.delete(c.id)}finally{demJalan=false}}
 function kabarLain(){const m=T('Isian diperbarui dari perangkat lain');if(P.kabar)P.kabar(m);say(m)}
+// Isian yang sama diubah di perangkat ini (belum terkirim) dan di perangkat lain (sudah di cloud), dengan nilai berbeda.
+// Nilai di perangkat ini tetap dipakai seperti sebelumnya, tetapi sekarang pengguna diberi tahu, tidak diam-diam.
+function bentrok(rf,dasar,u){return Object.keys(u).filter(k=>k in rf&&!sm(rf[k],(dasar||{})[k])&&!sm(rf[k],u[k]))}
+function kabarBentrok(ks){if(!ks.length)return;const nm=ks.map(k=>P.namaIsian?P.namaIsian(k):k),m=ks.length===1?T('Isian {a} juga diubah di perangkat lain. Nilai di perangkat ini yang dipakai.',{a:nm[0]}):T('{n} isian juga diubah di perangkat lain ({a}). Nilai di perangkat ini yang dipakai.',{n:ks.length,a:nm.slice(0,3).join(', ')+(ks.length>3?', …':'')});
+ if(P.kabar)P.kabar(m,10000);say(m)}
 function queuePush(id){if(!user||menghapus)return;pend.add(id);clearTimeout(tPush);if(navigator.onLine===false){setTimeout(()=>say(T('Tersimpan di HP · dikirim ke cloud saat ada internet')),50);return}tPush=setTimeout(flush,2500)}
 async function flush(){if(!user||busy||menghapus||!pend.size)return;busy=true;const ids=[...pend];pend.clear();dikirim=ids;
  try{for(const id of ids)await push(id);say(tahan.size?TAHAN():T('Tersinkron ke cloud {t}',{t:new Date().toLocaleTimeString(L(),{hour:'2-digit',minute:'2-digit'})}))}
@@ -134,6 +139,7 @@ async function pull(id,data,chPath,extra,maju){chPath=chPath||pref()+'/'+id+'/ch
   await P.filePut({k:id+'|'+k,files:list,...(kurang.length?{kurang,asal:(data.fileSig||{})[k]||''}:{})})}
  // pekerjaan pribadi: isian yang diubah di perangkat ini dan belum terkirim tidak hilang (digabung, lalu dikirim)
  const pribadi=!(extra&&extra.tim),rf=parseF(data.fields),l=pribadi?await P.get(id):null,u=l?ubahan(l.fields,l.dasar):{},ada=Object.keys(u).length>0;
+ if(ada){const c=P.current();if(c&&c.id===id)kabarBentrok(bentrok(rf,l.dasar,u))}
  await P.put({id,owner:user.uid,meta:data.meta||{},name:data.name,desc:data.desc||'',created:data.created,updated:ada&&String(l.updated)>String(data.updated)?l.updated:data.updated,tab:data.tab||0,order:data.order||[],files:data.files||{},fields:ada?Object.assign({},rf,u):rf,...(pribadi?{dasar:rf}:{}),...(data.diskusi?{diskusi:data.diskusi}:{}),...(extra||{})});
  if(pribadi){const c=P.current();if(c&&c.id===id)c.dasar=rf;cekVer(data.ver);if(ada)queuePush(id)}}
 
@@ -152,10 +158,11 @@ async function terima(id,r){if(busy||menghapus||dengarId!==id)return;const l=awa
  const sl=await sigLokal(l,rBaru?null:r.fileSig),sr=tandaPulih(r.fileSig||{},sl);if(!samaF(sr,sl)){if(rBaru){await pull(id,r);sessionStorage.setItem('hidro-pesan',T('Isian diperbarui dari perangkat lain'));P.open(id)}else queuePush(id);return}
  if(l.dasar&&samaF(rf,l.dasar)){if(ubahan(l.fields,l.dasar)&&Object.keys(ubahan(l.fields,l.dasar)).length)queuePush(id);return} // tidak ada yang baru dari cloud
  if(!l.dasar){if(samaF(rf,l.fields)){await dasarBaru(id,rf);return}if(!rBaru){queuePush(id);return}} // pekerjaan lama tanpa dasar
- const u=ubahan(l.fields,l.dasar),gab=Object.assign({},rf,u);
+ const u=ubahan(l.fields,l.dasar),gab=Object.assign({},rf,u),bt=bentrok(rf,l.dasar,u);
  if(rBaru){l.updated=r.updated;l.name=r.name;l.desc=r.desc||'';l.meta=r.meta||{};c.name=l.name;c.desc=l.desc;c.meta=l.meta;c.updated=l.updated}
  l.fields=gab;l.dasar=rf;await P.put(l);c.dasar=rf;
  if(!samaF(gab,c.fields)||Object.keys(rf).some(k=>!sm(rf[k],(c.fields||{})[k]))){kabarLain();await P.terapkan(gab);if(P.bar)P.bar()}
+ kabarBentrok(bt);
  if(Object.keys(u).length)queuePush(id)}
 document.addEventListener('visibilitychange',()=>setTimeout(pantau,document.hidden?0:300));
 setInterval(()=>{pantau();cekDem()},20000);

@@ -148,7 +148,9 @@ async function terapkan(f){await pulih;if(!cur||!f)return 0;cur.fields=Object.as
  catch(e){console.error(e)}
  finally{restoring=false;if(Object.keys(tunda).length)susul()}
  return total}
-function kabar(m){let t=document.getElementById('hptoast');if(!t){t=document.createElement('div');t.id='hptoast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),5000)}
+function kabar(m,ms){let t=document.getElementById('hptoast');if(!t){t=document.createElement('div');t.id='hptoast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),ms||5000)}
+// nama isian yang dibaca orang (teks label), untuk pemberitahuan; kunci tanpa label ditulis apa adanya tanpa tanda #
+function namaIsian(k){const el=new Map(fields()).get(k);let t='';if(el){const lb=(el.id&&document.querySelector('label[for="'+CSS.escape(el.id)+'"]'))||el.closest('label')||(el.previousElementSibling&&el.previousElementSibling.tagName==='LABEL'?el.previousElementSibling:null)||(el.parentElement&&el.parentElement.querySelector(':scope>label'));t=lb?lb.textContent:(el.getAttribute('aria-label')||'')}t=t.replace(/\s+/g,' ').trim();return (t||String(k).replace(/^#/,'')).slice(0,40)}
 
 // ---------- ekspor / impor berkas proyek ----------
 const b64=blob=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.readAsDataURL(blob)});
@@ -258,7 +260,7 @@ async function hapusDlg(id){const p=await pGet(id);if(!p)return;const sh=documen
  d.showModal();setTimeout(()=>inp.focus(),80)}
 function pesan(){const m=sessionStorage.getItem('hidro-pesan');if(!m)return;sessionStorage.removeItem('hidro-pesan');let t=document.getElementById('hptoast');if(!t){t=document.createElement('div');t.id='hptoast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),4500)}
 setTimeout(pesan,600);
-window.HidroProyek={segera,terapkan,memulihkan:()=>restoring,kabar,status,hapusDlg,importP,save,snapshot,list:pAll,get:pGet,put:pPut,del:pDel,buangDem,fileGet:fGet,filePut:fPut,current:()=>cur,open:go,refreshList:()=>{const d=document.getElementById('pjdlg');if(d&&d.open)listDlg();document.dispatchEvent(new Event('hidro-proyek-daftar'))},newP,create,updateMeta,saveAs,exportP,listDlg,bar:()=>bar(),ready:null};
+window.HidroProyek={segera,terapkan,memulihkan:()=>restoring,kabar,namaIsian,status,hapusDlg,importP,save,snapshot,list:pAll,get:pGet,put:pPut,del:pDel,buangDem,fileGet:fGet,filePut:fPut,current:()=>cur,open:go,refreshList:()=>{const d=document.getElementById('pjdlg');if(d&&d.open)listDlg();document.dispatchEvent(new Event('hidro-proyek-daftar'))},newP,create,updateMeta,saveAs,exportP,listDlg,bar:()=>bar(),ready:null};
 (async()=>{try{db=await openDb();const id=localStorage.getItem(CURK);cur=id?await pGet(id):null;if(id&&!cur)localStorage.removeItem(CURK);if(!cur&&!sessionStorage.getItem('hidro-contoh'))document.documentElement.classList.add('home');bar();document.dispatchEvent(new Event('hidro-proyek-daftar'));if(cur){document.documentElement.classList.add('restoring');
   // Kunci simpan sejak pekerjaan terbaca: layar masih berisi nilai bawaan, jadi menu yang diketuk sebelum pemulihan
   // selesai tidak boleh memicu simpan yang menimpa isian tersimpan (uji_ketuk_saat_memuat.js).

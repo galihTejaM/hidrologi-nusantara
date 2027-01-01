@@ -176,6 +176,8 @@ const D={
 'Verifikasi gagal atau dibatalkan. Coba lagi.':['Verification failed or cancelled. Try again.','验证失败或已取消，请重试。','認証に失敗したかキャンセルされました。もう一度お試しください。'],
 // --- sinkron ---
 'Isian diperbarui dari perangkat lain':['Inputs updated from another device','已从其他设备更新输入','別の端末から入力が更新されました'],
+'Isian {a} juga diubah di perangkat lain. Nilai di perangkat ini yang dipakai.':['{a} was also changed on another device. The value on this device is kept.','{a} 也在其他设备上被修改。保留本设备上的值。','{a} は別の端末でも変更されました。この端末の値を使います。'],
+'{n} isian juga diubah di perangkat lain ({a}). Nilai di perangkat ini yang dipakai.':['{n} inputs were also changed on another device ({a}). The values on this device are kept.','{n} 项输入也在其他设备上被修改（{a}）。保留本设备上的值。','{n} 件の入力が別の端末でも変更されました（{a}）。この端末の値を使います。'],
 'Pekerjaan ini terakhir disimpan dengan versi {v} yang lebih baru. Perbarui aplikasi agar semua isian terbaca.':['This project was last saved with a newer version ({v}). Update the app so all inputs can be read.','此项目最后由较新版本 {v} 保存。请更新应用以读取全部输入。','このプロジェクトは新しいバージョン {v} で最後に保存されました。すべての入力を読み込むにはアプリを更新してください。'],
 'Tersinkron ke cloud {t}':['Synced to cloud {t}','已同步到云端 {t}','クラウドに同期済み {t}'],
 'Tersimpan di HP · dikirim ke cloud saat ada internet':['Saved on phone · will upload when online','已保存到手机 · 联网后上传到云端','端末に保存済み · オンラインになったらクラウドへ送信'],
