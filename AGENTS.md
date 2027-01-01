@@ -297,6 +297,7 @@ tabel + interpretasi, akhiri dengan kesimpulan kualitas analisa yang mengikuti h
 - Pita pemeliharaan (`pemeliharaan.js`, `css/pemeliharaan.css`; dijaga `uji_pemeliharaan` dan `uji_aturan_pemeliharaan`): sakelar di Panel admin menulis `status/aplikasi`. Kalimat "Semua pekerjaan aman dalam cloud" hanya tampil bila `HidroCloud.belumMasuk()` = 0; jalan baru yang menahan kiriman ke cloud wajib ikut dihitung di sana.
 - Pengumuman (`pengumuman.js`, `css/pengumuman.css`; dijaga `uji_pengumuman` dan `uji_aturan_pengumuman`): satu pengumuman aktif dari Panel admin di `status/pengumuman`, tampil di halaman muka dan beranda. TTL Firestore perlu paket berbayar, jadi sesudah `habis` server menolak baca dan aplikasi pertama yang terbuka menghapusnya lewat transaksi (jangan `deleteDoc`: perintah luring bisa menyusul dan menghapus pengumuman baru).
 - Batas kirim pesan (`batas-kirim.js`; dijaga `uji_aturan_keamanan`, `uji_aturan_bersama`, `uji_ruang`): setiap pesan Ruang chat, chat privat, dan komentar publikasi ditulis dalam transaksi bersama `laju/{uid}` {at, mulai, n}; rules menuntut jeda > 2 detik dan maks. 300 per 24 jam. Jalan baru untuk mengirim pesan wajib lewat `kirim()` di modul itu. Selama rules lama masih terpasang, `kirim()` mengirim tanpa laju (hapus jalan ini sesudah rules baru terpasang dan APK lama sudah diperbarui).
+- Blokir chat privat (`pesan.js`; dijaga `uji_aturan_bersama`, `uji_ruang`): `dm/{id}.blokir = {uid: true}`. Tiap anggota hanya memasang/melepas kuncinya sendiri; selama `blokir` tidak kosong, aturan menolak pesan baru dan `akhir` dari kedua pihak. Yang diblokir hanya melihat catatan netral.
 - Izin + Pekerjaan baru (`izin-pekerjaan.js`, `HidroIzin`; dijaga `uji_izin_pekerjaan` dan `uji_aturan_keamanan`): jalan baru untuk membuat pekerjaan wajib memeriksa `HidroIzin.terkunci()` dan ditolak juga di `firestore.rules`.
   Koleksi baru di bawah `users/{uid}/` harus ditulis satu per satu di rules (tidak ada lagi izin menyeluruh). Uji emulator memberi izin lewat `tools/uji/beri_izin.js`.
 
@@ -316,6 +317,8 @@ tabel + interpretasi, akhiri dengan kesimpulan kualitas analisa yang mengikuti h
 
 **Firebase**: setelan App Check di Firebase Console hanya diubah atas persetujuan pengguna; keadaannya dicatat di memori proyek, jangan ditulis di repositori publik ini.
   Kunci di `firebase-config.js` adalah kunci publik web (bukan rahasia). Rahasia lain hanya di GitHub Secrets / Cloudflare.
+
+**Aturan sumber skrip website (CSP)**: `tools/bangun/csp_skrip.js` memasang `script-src` di header Hosting saat terbit (sidik skrip sebaris dihitung di CI). Jangan memakai `eval`, `new Function`, atau atribut `onclick`/`onchange` di HTML; pakai `addEventListener`. Skrip luar selain layanan Google untuk Firebase harus ditambahkan ke daftar `LUAR` di alat itu. Dijaga `cek_statis`.
 
 **SheetJS (XLSX)** baru diunduh saat berkas Excel dipakai: panggil `await HidroXlsx()` (index.html) sebelum memakai `XLSX`. Jangan memuatnya lagi saat halaman dibuka; kunjungan pertama website dihitung dari kuota hosting gratis.
 

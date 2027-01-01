@@ -385,14 +385,17 @@ service cloud.firestore {
         && baru().anggota is list && baru().anggota.size() == 2 && saya() in baru().anggota
         && baru().anggota[0] < baru().anggota[1] && id == baru().anggota[0] + '_' + baru().anggota[1]
         && baru().nama is map && baru().nama.size() <= 2 && baru().dibuat == request.time;
-      allow update: if masuk() && saya() in resource.data.anggota && ubahHanya(['akhir','baca','nama'])
+      // blokir {uid: true}: hanya kunci milik sendiri yang bisa dipasang/dilepas. Selama ada blokir, kedua pihak tidak bisa mengirim pesan.
+      allow update: if masuk() && saya() in resource.data.anggota && ubahHanya(['akhir','baca','nama','blokir'])
         && baru().get('baca', {}).diff(resource.data.get('baca', {})).affectedKeys().hasOnly([saya()])
         && baru().nama.diff(resource.data.nama).affectedKeys().hasOnly([saya()])
+        && baru().get('blokir', {}).diff(resource.data.get('blokir', {})).affectedKeys().hasOnly([saya()])
+        && (!(saya() in baru().get('blokir', {})) || baru().blokir[saya()] == true)
         && (baru().get('akhir', null) == resource.data.get('akhir', null)
-            || (baru().akhir.keys().hasOnly(['uid','teks','at']) && baru().akhir.uid == saya() && baru().akhir.at == request.time && teks(baru().akhir.teks, 120) && lajuNaik()));
+            || (baru().get('blokir', {}).size() == 0 && baru().akhir.keys().hasOnly(['uid','teks','at']) && baru().akhir.uid == saya() && baru().akhir.at == request.time && teks(baru().akhir.teks, 120) && lajuNaik()));
       match /pesan/{m} {
         allow read: if masuk() && saya() in dmDoc(id).anggota;
-        allow create: if masuk() && saya() in dmDoc(id).anggota && baru().keys().hasOnly(['uid','teks','at'])
+        allow create: if masuk() && saya() in dmDoc(id).anggota && dmDoc(id).get('blokir', {}).size() == 0 && baru().keys().hasOnly(['uid','teks','at'])
           && baru().uid == saya() && teks(baru().teks, 1000) && baru().teks.size() > 0 && baru().at == request.time && lajuNaik();
         allow delete: if masuk() && resource.data.uid == saya();
       }

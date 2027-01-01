@@ -168,6 +168,8 @@ jobs:
           cat hosting/version.json
           # website, APK, dan version.json harus menunjukkan nomor versi yang sama
           node tools/bangun/cap_versi.js --periksa hosting
+          # aturan sumber skrip (CSP script-src): sidik skrip sebaris dihitung dari berkas yang benar-benar diterbitkan
+          node tools/bangun/csp_skrip.js --tulis hosting firebase.json
           echo "$SA" > "$RUNNER_TEMP/sa.json"
           export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
           BR="${GITHUB_REF_NAME}"

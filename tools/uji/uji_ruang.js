@@ -92,6 +92,24 @@ const tahan=async(pg,sel,ms)=>{const b=await pg.$(sel);await b.evaluate(e=>e.scr
  await A.click('[data-ui="ruang"]').catch(()=>{});await A.evaluate(()=>HidroRuang.buka());await A.waitForSelector('.rm:not(.me)');
  await tahan(A,sel,2200);await A.waitForSelector('#rpop.on');await A.click('#rpop [data-rp="dm"]');await A.waitForSelector('#dcf',{timeout:10000});
  cek('Pesan pribadi dari popup langsung membuka chat privat',/Budi Santoso/.test(await A.$eval('.dmh',e=>e.textContent)));
+ console.log('3b. Blokir di chat privat');
+ {const ua=await A.evaluate(()=>HidroCloud.user().uid),ub=await B.evaluate(()=>HidroCloud.user().uid),id=ua<ub?ua+'_'+ub:ub+'_'+ua;
+  cek('tombol blokir ada di kepala chat, belum aktif',await A.$eval('#dmbl',b=>b.getAttribute('aria-pressed')==='false'&&!!b.getAttribute('aria-label')));
+  await A.click('#dmbl');await A.waitForFunction(()=>document.getElementById('dmbl').getAttribute('aria-pressed')==='true',null,{timeout:10000});
+  const sa=await A.evaluate(()=>({f:document.getElementById('dcf').hidden,c:document.getElementById('dmbc').hidden,t:document.getElementById('dmbc').textContent}));
+  cek('sesudah memblokir: kotak tulis disembunyikan, ada catatan dan tombol Buka blokir',sa.f&&!sa.c&&/memblokir Budi Santoso/.test(sa.t)&&/Buka blokir/.test(sa.t),sa);
+  await B.evaluate(([u,n])=>HidroPesan.buka(u,n),[ua,'Ani Hidro']);await B.waitForSelector('#dmbc',{timeout:10000});
+  await B.waitForFunction(()=>document.getElementById('dcf').hidden,null,{timeout:10000}).catch(()=>{});
+  const sb=await B.evaluate(()=>({f:document.getElementById('dcf').hidden,t:document.getElementById('dmbc').textContent,p:document.getElementById('dmbl').getAttribute('aria-pressed')}));
+  cek('yang diblokir: kotak tulis hilang, catatan netral tanpa kata blokir',sb.f&&/tidak bisa dikirim/.test(sb.t)&&!/blokir/i.test(sb.t)&&sb.p==='false',sb);
+  const kb=await coba(B,`async(F,db,id)=>{const u=HidroCloud.user().uid;await F.setDoc(F.doc(db,'dm',id,'pesan','paksa'),{uid:u,teks:'tetap',at:F.serverTimestamp()})}`,id);
+  cek('yang diblokir mengirim lewat kode tetap ditolak server',/permission/.test(kb),kb);
+  await A.click('#dmbc [data-dmbl="buka"]');await A.waitForFunction(()=>!document.getElementById('dcf').hidden,null,{timeout:10000});
+  cek('Buka blokir: kotak tulis muncul lagi',await A.$eval('#dmbc',e=>e.hidden));
+  await B.waitForFunction(()=>!document.getElementById('dcf').hidden,null,{timeout:10000}).catch(()=>{});
+  cek('yang tadi diblokir langsung bisa menulis lagi tanpa membuka ulang',await B.$eval('#dcf',e=>!e.hidden));
+  await A.screenshot({path:(require('./folder').TMP+'/pt/ruang_4b_blokir.png')});
+  await B.evaluate(()=>HidroRuang.buka());await B.waitForSelector('#rgl',{timeout:10000})}
 
  console.log('4. Hapus pesan');
  await A.evaluate(()=>HidroRuang.buka());await A.waitForSelector('.rm.me');
