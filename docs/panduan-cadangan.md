@@ -96,6 +96,8 @@ Mulai malam ini, cadangan berjalan sendiri pukul 02.00 WIT. Jadwal GitHub kadang
 
 ## 3.7 Baris status di Panel admin
 
+Status cadangan bisa dibuka siapa pun yang tahu alamat servernya, tetapi isinya hanya tanggal, ukuran, jumlah dokumen, dan pesan gagal singkat, tidak pernah isi data.
+
 Kartu **Cadangan data** di Panel admin membaca status dari server kecil di Cloudflare bernama **cadangan-hidrologi** (alamatnya berakhiran workers.dev). Server ini dipasang otomatis dari repo utama oleh workflow **Pasang server status cadangan**, memakai rahasia `CLOUDFLARE_API_TOKEN` dan `CLOUDFLARE_ACCOUNT_ID` di repo utama (yang sudah dipakai server hujan).
 
 Kalau kartu bertuliskan "Status cadangan tidak bisa dimuat":
@@ -137,6 +139,10 @@ Cadangan yang gagal tidak menghapus salinan yang sudah ada.
 
 # 7. Melihat salinan yang tersimpan
 
+Cara tercepat: buka **Panel admin → Cadangan data → Salinan tersimpan**. Di sana tampil tanggal, ukuran, dan jumlah dokumen setiap salinan, dengan tombol **Salin tanggal**. Bagian **Pulihkan data** berisi tombol **Buka pemulihan di GitHub** dan **Lihat jalannya cadangan**. Tombol itu hanya membuka halaman GitHub; GitHub tetap meminta kamu masuk ke akunmu, dan orang lain hanya melihat halaman "tidak ditemukan".
+
+Lewat GitHub:
+
 1. Buka repo **hidrologi-cadangan → Actions → Lihat dan pulihkan cadangan → Run workflow**.
 2. **perintah: daftar**, lalu **Run workflow**. Hasilnya (di ringkasan jalannya) memuat tanggal, jumlah dokumen, dan ukuran setiap salinan, yang terbaru di atas.
 3. Untuk melihat isi satu salinan: **perintah: lihat**, **tanggal:** misalnya `2027-01-02`. Hasilnya jumlah dokumen per koleksi. Kalau muncul "kunci salah", rahasia `KUNCI_CADANGAN` tidak cocok dengan kunci saat salinan itu dibuat.
@@ -149,7 +155,7 @@ Pakai ini kalau data satu pengguna terhapus atau rusak.
 
 > **Peringatan:** pemulihan **menimpa** data akun itu dengan isi salinan. Perubahan yang dibuat akun itu sesudah tanggal salinan akan hilang. Akun lain tidak disentuh.
 
-1. **Cari uid akunnya:** Firebase Console → proyek aplikasi-hidrologi → **Authentication → Users**, salin kolom **User UID**.
+1. **Cari uid akunnya:** di **Panel admin**, daftar pengguna, ketuk **Salin uid** pada akun itu. Bisa juga dari Firebase Console → proyek aplikasi-hidrologi → **Authentication → Users**, kolom **User UID**.
 2. **Buat akun layanan penulis sementara:** seperti langkah 3.2, tetapi nama **cadangan-tulis** dan peran **Cloud Datastore User**. Buat kunci JSON.
 3. Di repo **hidrologi-cadangan**, buat rahasia **`FIREBASE_SA_TULIS`** berisi seluruh isi JSON itu. Hapus berkas JSON dari HP.
 4. **Uji kering dulu:** Run workflow dengan **perintah: pulihkan**, **tanggal:** salinan yang diinginkan, **akun:** uid tadi, **jalankan: jangan dicentang**. Hasilnya menyebut berapa dokumen yang akan ditulis. Belum ada yang berubah.

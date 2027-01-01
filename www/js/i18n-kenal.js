@@ -193,6 +193,8 @@
 "Lembar cuaca di beranda bisa diunduh sebagai PNG potret atau lanskap, lengkap dengan sumber datanya.":["The weather sheet on the home screen can be downloaded as a portrait or landscape PNG, with its data sources.","首页天气面板可下载为竖版或横版 PNG，并注明数据来源。","ホーム画面の天気シートを、データ出典つきの縦長または横長 PNG でダウンロードできます。"],
 "Gambar potongan lebih jelas":["Clearer section drawings","剖面图更清晰","断面図が見やすく"],
 "Tampak atas dan semua potongan di kartu 8.1 kini lebih besar, berwarna lembut, dan berjudul.":["The plan view and all sections in card 8.1 are now larger, softly coloured, and titled.","卡片 8.1 的平面图和所有剖面图现在更大、色彩更柔和，并带有标题。","カード8.1の平面図とすべての断面図が大きくなり、やわらかな色と見出しが付きました。"],
+"Daftar salinan cadangan":["Backup copy list","备份副本列表","バックアップのコピー一覧"],
+"Panel admin menampilkan salinan cadangan yang tersimpan dan tombol ke halaman pemulihan, lengkap dengan tombol salin tanggal dan uid akun.":["The admin panel lists saved backup copies and a button to the restore page, with buttons to copy the date and an account's uid.","管理面板会列出已保存的备份副本和前往恢复页面的按钮，并提供复制日期和账户 uid 的按钮。","管理パネルに保存済みのバックアップのコピーと復元ページへのボタンが表示され、日付とアカウントの uid をコピーするボタンもあります。"],
 "Cadangan data setiap malam":["Nightly data backup","每晚数据备份","毎晩のデータバックアップ"],
 "Data cloud semua akun dicadangkan setiap malam dalam keadaan terkunci, sehingga bisa dipulihkan bila ada yang terhapus atau rusak.":["Cloud data for all accounts is backed up every night in encrypted form, so it can be restored if anything is deleted or damaged.","所有账户的云端数据每晚加密备份，数据被删除或损坏时可以恢复。","全アカウントのクラウドデータを毎晩暗号化してバックアップし、削除や破損があっても復元できます。"],
 "Nomor versi 1.0":["Version 1.0","版本号 1.0","バージョン 1.0"],

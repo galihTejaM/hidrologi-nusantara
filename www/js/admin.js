@@ -30,12 +30,14 @@ const waLink=n=>'https://wa.me/'+String(n||'').replace(/\D/g,'');
 
 function menu(){return aktif?`<button type="button" class="shi mi" data-adm="buka"><i class="mic">${SVG(IC,20)}</i><span class="mtx"><b>${T('Panel admin')}</b><span>${T('Pengguna, izin pekerjaan baru, blokir akun, dan moderasi publikasi')}</span></span></button>`:''}
 
+// uid dipakai saat memulihkan satu akun dari cadangan (halaman pemulihan di GitHub)
+const salinUid=a=>a.id&&window.HidroCadangan?`<button type="button" class="adcu" data-adm="uid" data-u="${esc(a.id)}">${T('Salin uid')}</button>`:'';
 function baris(a){if(a.dihapus)return `<div class="trow adr adx"><span class="tav">${esc(String(a.nama||a.email||'?').trim()[0]||'?').toUpperCase()}</span><span class="ttx"><b>${esc(a.nama||T('(tanpa nama)'))} <span class="adbd">${T('Akun dihapus')}</span></b><small>${esc(a.email||'')}</small>
- <small>${T('Dihapus {t}',{t:tgl(a.dihapus)})}${a.dibuat?' · '+T('Daftar {t}',{t:tgl(a.dibuat)}):''}</small></span></div>`;
+ <small>${T('Dihapus {t}',{t:tgl(a.dihapus)})}${a.dibuat?' · '+T('Daftar {t}',{t:tgl(a.dibuat)}):''}</small>${salinUid(a)}</span></div>`;
  const bk=BLK&&BLK[a.id];
  return `<div class="trow adr${bk?' adbl':''}"><span class="tav">${esc(String(a.nama||a.email||'?').trim()[0]||'?').toUpperCase()}</span><span class="ttx"><b>${esc(a.nama||T('(tanpa nama)'))}${bk?` <span class="adbd">${T('Diblokir')}</span>`:''}</b><small>${esc(a.email||'')}</small>
  ${bk?`<small class="adal">${T('Alasan: {a}',{a:esc(bk.alasan||'')})}${bk.at?' · '+tgl(bk.at):''}</small>`:''}
- <small>${a.wa?`<a href="${waLink(a.wa)}" data-luar="1" class="ablk">${esc(a.wa)}</a>`:T('Nomor WA belum diisi')}${a.dibuat?' · '+T('Daftar {t}',{t:tgl(a.dibuat)}):''}</small>${a.id!==me().uid&&!bk&&IZ?`<small class="adiz${habis(IZ[a.id])>Date.now()?' on':''}">${T('+ Pekerjaan baru')}: ${statusIzin(IZ[a.id])}</small>`:''}</span>
+ <small>${a.wa?`<a href="${waLink(a.wa)}" data-luar="1" class="ablk">${esc(a.wa)}</a>`:T('Nomor WA belum diisi')}${a.dibuat?' · '+T('Daftar {t}',{t:tgl(a.dibuat)}):''}</small>${salinUid(a)}${a.id!==me().uid&&!bk&&IZ?`<small class="adiz${habis(IZ[a.id])>Date.now()?' on':''}">${T('+ Pekerjaan baru')}: ${statusIzin(IZ[a.id])}</small>`:''}</span>
  ${a.id!==me().uid?`<span class="adbt">${bk?'':`<button type="button" class="tbs" data-adm="izin" data-u="${esc(a.id)}">${T('Masa pakai')}</button>`}${window.HidroPesan&&!bk?`<button type="button" class="tbs" data-adm="dm" data-u="${esc(a.id)}" data-n="${esc(a.nama||a.email||'')}">${T('Chat')}</button>`:''}
  <button type="button" class="tbs ${bk?'adub':'adbk'}" data-adm="${bk?'unblok':'blok'}" data-u="${esc(a.id)}">${bk?T('Buka blokir'):T('Blokir')}</button></span>`:''}</div>`}
 
@@ -97,6 +99,7 @@ document.addEventListener('input',e=>{if(e.target.id!=='adal')return;const b=doc
 
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-adm]');if(!b)return;
  if(b.dataset.adm==='buka')return buka();
+ if(b.dataset.adm==='uid'&&window.HidroCadangan)return HidroCadangan.salin(b.dataset.u,b);
  if(b.dataset.adm==='blok')return blokSheet(b.dataset.u);if(b.dataset.adm==='unblok')return unblokSheet(b.dataset.u);
  if(b.dataset.adm==='blokok')return blokir(b.dataset.u,b);if(b.dataset.adm==='unblokok')return unblokir(b.dataset.u,b);
  if(b.dataset.adm==='izin'){izNama=b.dataset.n||'';return izinSheet(b.dataset.u,izNama)}if(b.dataset.adm==='izinok')return izinSimpan(b.dataset.u,+b.dataset.hari);

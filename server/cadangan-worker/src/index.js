@@ -16,7 +16,9 @@ export default {
     const s = await env.CADANGAN.get('status', 'json').catch(() => null);
     // hanya keterangan ringkas; pesan galat dipotong
     const x = s ? { ok: !!s.ok, dibuat: s.dibuat || null, terakhirBerhasil: s.terakhirBerhasil || null, ukuran: s.ukuran || 0, dokumen: s.dokumen || 0,
-      salinan: s.salinan || 0, galat: s.ok ? null : String(s.galat || '').slice(0, 60) } : { ok: false, dibuat: null, belum: true };
+      salinan: s.salinan || 0, galat: s.ok ? null : String(s.galat || '').slice(0, 60),
+      // daftar salinan: hanya tanggal, ukuran, dan jumlah dokumen
+      daftar: (Array.isArray(s.daftar) ? s.daftar : []).filter((d) => d && /^\d{4}-\d{2}-\d{2}$/.test(d.t)).slice(0, 31).map((d) => ({ t: d.t, u: +d.u || 0, n: +d.n || 0 })) } : { ok: false, dibuat: null, belum: true };
     return new Response(JSON.stringify(x), { headers: h });
   },
 };

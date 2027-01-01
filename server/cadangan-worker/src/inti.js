@@ -89,7 +89,8 @@ export const tanggalWIT = (ms) => new Date(ms + 9 * 3600e3).toISOString().slice(
 export async function cadangkan(env, o = {}) {
   const f = o.fetch || fetch, kv = o.kv || env.CADANGAN, sekarang = o.sekarang || Date.now();
   const dibuat = new Date(sekarang).toISOString(), lama = await kv.get('status', 'json').catch(() => null) || {};
-  const simpanStatus = (s) => kv.put('status', JSON.stringify({ ...s, terakhirBerhasil: s.ok ? dibuat : lama.ok ? lama.dibuat : lama.terakhirBerhasil || null }));
+  // daftar salinan ikut disimpan di status supaya Panel admin tidak perlu kv.list (jatah list gratis dipakai bersama tugas malam)
+  const simpanStatus = (s) => kv.put('status', JSON.stringify({ ...s, daftar: s.daftar || lama.daftar || [], terakhirBerhasil: s.ok ? dibuat : lama.ok ? lama.dibuat : lama.terakhirBerhasil || null }));
   let baca = 0;
   try {
     if (!env.FIREBASE_PROJECT_ID) throw new Error('FIREBASE_PROJECT_ID kosong');
@@ -110,11 +111,15 @@ export async function cadangkan(env, o = {}) {
     const nama = 'cadangan/' + tanggalWIT(sekarang), meta = { dibuat, ukuran: berkas.length, mentah, dokumen: data.dokumen.length };
     await kv.put(nama, berkas, { metadata: meta });
     // simpan hanya salinan terbaru; nama berurut tanggal
-    const daftar = [];let c;
-    do { const l = await kv.list({ prefix: 'cadangan/', cursor: c });daftar.push(...l.keys.map((k) => k.name));c = l.list_complete ? null : l.cursor; } while (c);
-    const hapus = daftar.sort().slice(0, Math.max(0, daftar.length - simpan));
+    const kunci2 = [];let c;
+    do { const l = await kv.list({ prefix: 'cadangan/', cursor: c });kunci2.push(...l.keys);c = l.list_complete ? null : l.cursor; } while (c);
+    // salinan yang baru saja ditulis mungkin belum terlihat di daftar (KV konsisten belakangan)
+    if (!kunci2.some((k) => k.name === nama)) kunci2.push({ name: nama, metadata: meta });
+    kunci2.sort((a, b) => a.name < b.name ? -1 : 1);
+    const daftar = kunci2.map((k) => k.name), hapus = daftar.slice(0, Math.max(0, daftar.length - simpan));
     for (const k of hapus) await kv.delete(k);
-    const s = { ok: true, ...meta, nama, baca, salinan: daftar.length - hapus.length };
+    const sisa = kunci2.slice(hapus.length).reverse().map((k) => ({ t: k.name.slice(9), u: (k.name === nama ? meta : k.metadata || {}).ukuran || 0, n: (k.name === nama ? meta : k.metadata || {}).dokumen || 0 }));
+    const s = { ok: true, ...meta, nama, baca, salinan: sisa.length, daftar: sisa };
     await simpanStatus(s);
     return s;
   } catch (e) {
