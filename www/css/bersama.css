@@ -351,3 +351,8 @@ html.timbul .fbkk{border:0;box-shadow:var(--tb-naik2)}
 .fbkl{width:100%;min-height:44px;box-sizing:border-box;text-decoration:none}
 
 .gsyr{margin:10px 0;font-size:13.5px;line-height:1.5;color:var(--mu)}.gsyr a{color:inherit;font-weight:700;text-decoration:underline;display:inline-block;padding:4px 0}
+/* blokir di chat privat */
+.dmh .dmbl{flex:none;margin-left:auto;padding:6px 9px}.dmh .izbt+.dmbl{margin-left:0}
+.dmh .dmbl.on{color:#d64545;border-color:currentColor}
+.dmbc{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;margin:4px 0 2px;border:1px solid var(--bd);border-radius:12px;color:var(--tx);font-size:13.5px;line-height:1.45}
+.dmbc span{flex:1 1 200px}.dmbc[hidden],#dcf[hidden]{display:none}
