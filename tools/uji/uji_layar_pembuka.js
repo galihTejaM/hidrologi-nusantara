@@ -7,7 +7,9 @@ let ok=0,gagal=0;const cek=(n,v,i)=>{v?ok++:gagal++;console.log(' ',v?'✓':'✗
 const MIME={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css','.json':'application/json','.png':'image/png'};
 (async()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'pembuka-'));fs.cpSync(path.join(AKAR,'www'),dir,{recursive:true});fs.writeFileSync(path.join(dir,'js/firebase-config.js'),'window.HIDRO_FIREBASE=null;');
  const manifest=()=>execFileSync('node',[path.join(AKAR,'tools/bangun/buat_manifest.js'),dir]);manifest();
- const minta=[],hilang=new Set(),s=http.createServer((q,r)=>{const p=decodeURIComponent(q.url.split('?')[0]).replace(/^\/$/,'/index.html');minta.push(p);
+ const minta=[],hilang=new Set(),basi={mode:'',isi:''},s=http.createServer((q,r)=>{const p=decodeURIComponent(q.url.split('?')[0]).replace(/^\/$/,'/index.html');minta.push(p);
+  // cache di tengah jalan yang masih menyimpan daftar aset lama: 'sekali' = hanya alamat tanpa t=, 'selalu' = semua alamat
+  if(p==='/asset-manifest.json'&&(basi.mode==='selalu'||basi.mode==='sekali'&&!/[?&]t=/.test(q.url))){r.writeHead(200,{'Content-Type':'application/json'});return r.end(basi.isi)}
   fs.readFile(path.join(dir,p),(e,b)=>{if(e||hilang.has(p)){r.writeHead(404);return r.end()}r.writeHead(200,{'Content-Type':MIME[path.extname(p)]||'application/octet-stream','Cache-Control':'no-cache'});r.end(b)})});
  await new Promise(r=>s.listen(0,'127.0.0.1',r));const U=`http://127.0.0.1:${s.address().port}/index.html`,br=await chromium.launch(),err=[];
  const layar=async(o={})=>{const c=await br.newContext({viewport:o.laptop?{width:1300,height:900}:{width:360,height:780}});await c.route(/^https?:\/\/(?!127)/,r=>r.abort());
@@ -46,6 +48,13 @@ const MIME={'.html':'text/html; charset=utf-8','.js':'application/javascript; ch
  for(const lang of Object.keys(KATA)){const pg=await layar({lang}),o=await pg.buka();cek(lang+': disebut dan diminta muat ulang, bukan pasang ulang APK',o.warn&&/js\/giuh\.js/.test(o.teks)&&KATA[lang].test(o.teks)&&o.tombol.includes('ulang')&&!o.tombol.includes('rel')&&o.lebar,o);
   if(lang==='id'){await pg.screenshot({path:TMP+'/pembuka-gagal-hp.png'});hilang.clear();await Promise.all([pg.waitForNavigation({waitUntil:'commit'}),pg.click('[data-boot="ulang"]')]);await pg.waitForFunction(()=>window.HidroBoot,null,{timeout:60000});cek('tombol Muat ulang memulihkan halaman',await pg.evaluate(()=>!document.querySelector('#boot.warn')&&!HidroBoot.libs.length));hilang.add('/js/giuh.js')}
   await pg.tutup()}
+ console.log('5. Daftar aset lama dari cache (kejadian 1 Jan 2027)');
+ {hilang.clear();fs.writeFileSync(path.join(dir,'version.json'),JSON.stringify({build:7,version:'0.0.7'}));execFileSync('node',[path.join(AKAR,'tools/bangun/cap_versi.js'),dir]);manifest();
+  const m=JSON.parse(fs.readFileSync(path.join(dir,'asset-manifest.json'),'utf8'));cek('daftar aset mencatat build yang sama dengan halaman',m.build===7&&fs.readFileSync(path.join(dir,'index.html'),'utf8').includes('data-build="7"'),m.build);
+  const lama=JSON.parse(JSON.stringify(m));delete lama.build;lama.dibuat='2026-12-29T19:14:50Z';lama.berkas.slice(0,38).forEach(a=>a.n+=1000);basi.isi=JSON.stringify(lama);
+  basi.mode='sekali';{const pg=await layar(),o=await pg.buka();cek('daftar lama di cache: diminta ulang dengan alamat unik, berkas dipindai utuh tanpa peringatan',o.a.n>100&&!o.a.bad.length&&!o.warn,o.a);await pg.tutup()}
+  basi.mode='selalu';{const pg=await layar(),o=await pg.buka();cek('daftar tetap dari build lain: pemindaian dilewati, bukan 38 berkas dinyatakan rusak',o.a.skip&&o.a.why==='daftar-beda'&&!o.warn,o.a);await pg.tutup()}
+  basi.mode='';{const pg=await layar({apk:true}),o=await pg.buka();cek('APK dengan daftar build yang sama tetap memindai semua berkas',o.a.n>100&&!o.a.bad.length&&!o.warn,o.a);await pg.tutup()}}
  // skrip yang sengaja dihilangkan boleh menimbulkan galat di skrip lain; galat lain tidak boleh ada
  const lain=err.filter(x=>!/giuh/i.test(x));cek('tidak ada galat halaman',!lain.length,lain);
  console.log(`\n${ok} lulus, ${gagal} gagal`);await br.close();s.close();fs.rmSync(dir,{recursive:true,force:true});process.exit(gagal?1:0)})();
