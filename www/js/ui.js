@@ -241,11 +241,14 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 // ---------- navigasi bawah ----------
 // label menu bawah: versi pendek agar keenam kolom sama lebar dan tidak terpotong
 const NAVS={en:{Hujan:'Rain',Hidrograf:'Hydro'},zh:{},ja:{Hidrograf:'流量'}};
+// label pendek tombol Lainnya saat tab 6–12 terbuka: di layar 360 px satu tombol hanya muat ±54 px (nama panjang terpotong "Penelu…")
+const NAVLAIN={id:{5:'Analisis',6:'Kalibrasi',7:'Waduk',8:'Debit',9:'Peta',10:'Export',11:'Readme'},en:{5:'Advanced',6:'Calibrate',7:'Reservoir',8:'Flow',9:'Map',10:'Export',11:'Readme'},
+ zh:{5:'进阶分析',6:'率定',7:'水库',8:'保证流量',9:'地图',10:'导出',11:'说明'},ja:{5:'詳細解析',6:'検証',7:'貯水池',8:'確保流量',9:'地図',10:'出力',11:'説明'}};
 const NAVL=l=>{const k=window.HidroI18n?HidroI18n.lang:'id';return (NAVS[k]&&NAVS[k][l])||T(l)};
 function bottomNav(){let n=document.getElementById('bnav');if(!n){n=document.createElement('nav');n.id='bnav';n.setAttribute('aria-label',T('Navigasi utama'));document.body.appendChild(n)}
  const TB=tabs();if(!TB.length)return;const on=TB.findIndex(b=>b.classList.contains('on'));const inMain=MAIN.some(m=>m[0]===on);
  n.innerHTML=MAIN.map(([i,l])=>{const b=TB[i],svg=b&&b.querySelector('svg')?b.querySelector('svg').outerHTML:'';return `<button type="button" data-tab="${i}" class="${i===on?'on':''}${i<on?' done':''}" ${i===on?'aria-current="step"':''}><b class="bni">${svg}<i>${i+1}</i></b><span>${esc(NAVL(l))}</span>${NAVL(l)!==T(l)?`<span class="vh">: ${esc(T(l))}</span>`:''}</button>`}).join('')+
-  `<button type="button" data-ui="tabs" class="${inMain?'':'on'}"><b class="bni">${SVG(IC.grid)}</b><span>${inMain||on<0?T('Lainnya'):esc((TB[on].textContent||'').replace(/^\d+\.\s*/,'').split(' ')[0])}</span></button>`}
+  `<button type="button" data-ui="tabs" class="${inMain?'':'on'}"><b class="bni">${SVG(IC.grid)}</b>${(()=>{if(inMain||on<0)return `<span>${T('Lainnya')}</span>`;const pj=(TB[on].textContent||'').replace(/^\d+\.\s*/,'').trim(),k=window.HidroI18n?HidroI18n.lang:'id',pd=(NAVLAIN[k]||{})[on]||pj.split(' ')[0];return `<span>${esc(pd)}</span>${pd!==pj?`<span class="vh">: ${esc(pj)}</span>`:''}`})()}</button>`}
 const nv=()=>document.getElementById('nv');
 function watch(){const n=nv();if(!n){setTimeout(watch,200);return}bottomNav();new MutationObserver(bottomNav).observe(n,{subtree:true,attributes:true,attributeFilter:['class'],childList:true})}
 window.HidroUI=Object.assign(window.HidroUI||{},{sheet,closeSheet});
