@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2027-01-01a',items:[
+ baru:[{id:'2027-01-01b',items:[
+   {i:'star',t:'Nomor versi 1.0',p:'Nomor versi kini dimulai dari 1.0 dan naik sendiri setiap terbitan. Pembaruan di HP dan website tetap berjalan seperti biasa.'}]},
+  {id:'2027-01-01a',items:[
    {i:'chat',t:'Blokir di chat privat',p:'Ketuk ikon blokir di atas percakapan supaya orang itu tidak bisa mengirim pesan kepadamu. Ketuk lagi untuk membukanya.'}]},
   {id:'2026-12-31l',items:[
    {i:'lock',t:'Email tidak ikut dibagikan',p:'Saat mempublikasikan hasil, email kini tidak ditampilkan kecuali kamu mencentangnya sendiri.'}]},

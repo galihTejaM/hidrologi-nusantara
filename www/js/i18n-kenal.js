@@ -193,6 +193,8 @@
 "Lembar cuaca di beranda bisa diunduh sebagai PNG potret atau lanskap, lengkap dengan sumber datanya.":["The weather sheet on the home screen can be downloaded as a portrait or landscape PNG, with its data sources.","首页天气面板可下载为竖版或横版 PNG，并注明数据来源。","ホーム画面の天気シートを、データ出典つきの縦長または横長 PNG でダウンロードできます。"],
 "Gambar potongan lebih jelas":["Clearer section drawings","剖面图更清晰","断面図が見やすく"],
 "Tampak atas dan semua potongan di kartu 8.1 kini lebih besar, berwarna lembut, dan berjudul.":["The plan view and all sections in card 8.1 are now larger, softly coloured, and titled.","卡片 8.1 的平面图和所有剖面图现在更大、色彩更柔和，并带有标题。","カード8.1の平面図とすべての断面図が大きくなり、やわらかな色と見出しが付きました。"],
+"Nomor versi 1.0":["Version 1.0","版本号 1.0","バージョン 1.0"],
+"Nomor versi kini dimulai dari 1.0 dan naik sendiri setiap terbitan. Pembaruan di HP dan website tetap berjalan seperti biasa.":["Version numbers now start from 1.0 and go up with every release. Updates on phones and the website work as before.","版本号现从 1.0 开始，每次发布自动递增。手机和网站的更新照常进行。","バージョン番号は 1.0 から始まり、公開のたびに自動で上がります。スマートフォンとウェブサイトの更新はこれまでどおりです。"],
 "Blokir di chat privat":["Block in private chat","私聊中的封禁","個人チャットでブロック"],
 "Ketuk ikon blokir di atas percakapan supaya orang itu tidak bisa mengirim pesan kepadamu. Ketuk lagi untuk membukanya.":["Tap the block icon at the top of a conversation so that person can no longer message you. Tap it again to unblock.","点击对话顶部的封禁图标，对方将无法再给你发消息。再次点击即可解除。","会話の上にあるブロックのアイコンをタップすると、その人はあなたにメッセージを送れなくなります。もう一度タップすると解除できます。"],
 "Email tidak ikut dibagikan":["Email is not shared","邮箱不再默认公开","メールは共有されません"],

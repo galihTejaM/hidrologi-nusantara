@@ -56,9 +56,11 @@ jobs:
           # Nomor build melanjutkan repo lama (versionCode harus selalu naik agar HP menerima pembaruan).
           BUILD_NO=$(( GITHUB_RUN_NUMBER + 370 ))
           echo "BUILD_NO=$BUILD_NO" >> "$GITHUB_ENV"
-          # Versi 0.M.P: tiap 100 build naik satu (build 1–99 = 0.1.x, 100–199 = 0.2.x, 200–299 = 0.3.x, ...).
-          # Pemeriksa pembaruan memakai nomor build, jadi urutan tetap benar.
-          VER="0.$(( BUILD_NO / 100 + 1 )).$(( BUILD_NO % 100 ))"
+          # Versi: tiap 100 build angka tengah naik satu. Build 1–899 = 0.1.x sampai 0.9.x; mulai build 900 (dulu 0.10.x)
+          # menjadi 1.0.x, lalu 1.1.x, 1.2.x, ... (atas persetujuan pengguna 1 Jan 2027: 0.10.53 menjadi 1.0.53).
+          # Angka depan (1 ke 2) hanya diubah bila pengguna memintanya. Pemeriksa pembaruan memakai nomor build, jadi urutan tetap benar.
+          M=$(( BUILD_NO / 100 + 1 ))
+          if [ "$M" -ge 10 ]; then VER="1.$(( M - 10 )).$(( BUILD_NO % 100 ))"; else VER="0.${M}.$(( BUILD_NO % 100 ))"; fi
           echo "VER=$VER" >> "$GITHUB_ENV"
           echo "{\"build\":${BUILD_NO},\"version\":\"${VER}\",\"sha\":\"${GITHUB_SHA::7}\"}" > www/version.json
           cat www/version.json

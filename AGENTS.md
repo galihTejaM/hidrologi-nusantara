@@ -98,7 +98,7 @@ Berkas yang hanya tidak ada di perangkat ini bukan sisa. `{k}_meta` tidak pernah
 ### Build dan rilis (`.github/workflows/apk.yml`)
 1. Jalan pada **push ke cabang mana pun**: `npm ci` → pasang SheetJS 0.20.3 dari cdn.sheetjs.com (npm 0.18.5 kena CVE) →
    tulis `www/version.json` → `tools/bangun/buat_manifest.js` → `npx cap sync android` → `./gradlew assembleRelease` (gagal bila debuggable).
-2. Nomor build = nomor run + 370 (melanjutkan repo lama). Versi `0.M.P` dari nomor build: M = run/100 + 1, P = run % 100. Nama berkas `hidrologi-nusantara-ver0.M.P.apk`. versionCode = nomor build.
+2. Nomor build = nomor run + 370 (melanjutkan repo lama). Versi dari nomor build: M = build/100 + 1, P = build % 100; sampai build 899 `0.M.P`, mulai build 900 `1.(M-10).P` (0.10.53 menjadi 1.0.53 atas persetujuan pengguna 1 Jan 2027). Angka depan (1 ke 2) hanya diubah atas permintaan pengguna. Nama berkas `hidrologi-nusantara-ver<versi>.apk`. versionCode = nomor build.
 3. Repo ini publik: APK percobaan hanya menjadi artefak build 3 hari, tidak pernah menjadi rilis.
 4. **Hanya `apk-android` / `main`**: APK ke repo publik `galihTejaM/analisa-hidrologi-rilis` (secret `RILIS_TOKEN`, simpan 5 rilis),
    deploy website resmi + `version.json` (berisi url APK; dibaca pemberi tahu pembaruan di APK) + coba deploy `firestore:rules`.

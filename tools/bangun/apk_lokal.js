@@ -12,8 +12,8 @@ const XLSX={versi:'0.20.3',url:'https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.
 const SHA1_KUNCI='2458b74fd98107b7274914d220438b4d81df5afd'; // sidik jari publik kunci resmi, sama dengan di Firebase dan apk.yml
 const SDK_API='36',SDK_ALAT='35.0.0',JDK=21,NODE=22; // compileSdk (variables.gradle), build-tools bawaan AGP 8.13, versi di apk.yml
 
-// Versi 0.M.P: tiap 100 build naik satu, sama dengan langkah "Tulis nomor versi" di apk.yml.
-const versi=n=>`0.${Math.floor(n/100)+1}.${n%100}`;
+// Versi sama dengan langkah "Tulis nomor versi" di apk.yml: 0.M.x sampai build 899, lalu 1.(M-10).x (build 953 = 1.0.53).
+const versi=n=>{const m=Math.floor(n/100)+1;return m>=10?`1.${m-10}.${n%100}`:`0.${m}.${n%100}`};
 const berhenti=p=>{console.error('\n✗ '+p);process.exit(1)};
 // npm dan gradlew di Windows adalah berkas .cmd/.bat, hanya bisa dijalankan lewat shell.
 function jalan(cmd,arg,opsi={}){const r=spawnSync(cmd,arg,{stdio:'inherit',...opsi});if(r.error||r.status!==0)berhenti(`Gagal: ${cmd} ${arg.join(' ')}${r.error?' ('+r.error.message+')':''}`)}

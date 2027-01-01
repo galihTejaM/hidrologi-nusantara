@@ -8,7 +8,7 @@ android {
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode((System.getenv("BUILD_NO") ?: "1").toInteger())
-        versionName(System.getenv("VER") ?: "0.1.0") // 0.M.P, dihitung di apk.yml (tiap 100 build naik satu)
+        versionName(System.getenv("VER") ?: "0.1.0") // dihitung di apk.yml (mulai build 900: 1.x.y, tiap 100 build angka tengah naik satu)
         manifestPlaceholders = [namaAplikasi: "@string/app_name"]
         // Anti-mod (PemeriksaKunci.java): kosong = tidak diperiksa. Diisi hanya pada build release berkunci, di buildTypes.
         buildConfigField "String", "SIDIK_KUNCI", '""'
