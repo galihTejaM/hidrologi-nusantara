@@ -10,7 +10,7 @@ const T=(s,v)=>window.T?window.T(s,v):s;
 const el=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const t0=Date.now(),MIN=900,cap=window.Capacitor,native=!!(cap&&cap.isNativePlatform&&cap.isNativePlatform()),UTUH='hidro-aset-utuh',SERENTAK=6,
- TUNDA=new Set(['data/desa.txt','data/wilayah-nama.txt','data/zom-pmh.json','data/pasut.bin','lib/exceljs.min.js']);
+ TUNDA=new Set(['data/desa.txt','data/wilayah-nama.txt','data/zom-pmh.json','data/pasut.bin','lib/exceljs.min.js','lib/xlsx.full.min.js']);
 function step(txt,p){const s=el('bstep'),b=el('bbar');if(s)s.textContent=txt;if(b&&p!=null)b.style.width=Math.round(p*100)+'%'}
 const hex=buf=>[...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('');
 // Kotak nama berkas di bawah garis kemajuan: tiga berkas terakhir yang selesai, lalu dua yang sedang dibaca, dengan persen yang sudah terbaca.
@@ -41,7 +41,7 @@ async function scanAssets(){let man;try{const r=await fetch('asset-manifest.json
  // hanya hasil yang bersih dicatat, jadi berkas yang rusak dipindai dan diperingatkan setiap kali dibuka
  if(!bad.length&&man.dibuat)try{localStorage.setItem(UTUH,man.dibuat)}catch(_){}
  return {n:L.length,bytes,bad}}
-function scanLibs(){const need=[ // SheetJS (XLSX) sengaja dimuat setelah halaman siap (index.html), jadi tidak diperiksa di sini
+function scanLibs(){const need=[ // SheetJS (XLSX) baru dimuat saat berkas Excel dipakai (HidroXlsx di index.html), jadi tidak diperiksa di sini
  // typeof langsung (bukan eval): aturan skrip website melarang eval, dan typeof nama yang belum ada tetap aman
  [()=>typeof DEF,T('data contoh Way Apu')],[()=>typeof DEFGIS,T('batas DAS contoh')],[()=>typeof calc,T('modul hitung hidrograf')],[()=>typeof HidroProyek,T('manajer proyek')]],bad=[];
  for(const [k,nm] of need){let ok=false;try{ok=k()!=='undefined'}catch(_){ok=false}if(!ok)bad.push({f:nm,why:T('gagal dimuat')})}

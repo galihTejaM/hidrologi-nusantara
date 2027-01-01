@@ -319,6 +319,8 @@ tabel + interpretasi, akhiri dengan kesimpulan kualitas analisa yang mengikuti h
 
 **Aturan sumber skrip website (CSP)**: `tools/bangun/csp_skrip.js` memasang `script-src` di header Hosting saat terbit (sidik skrip sebaris dihitung di CI). Jangan memakai `eval`, `new Function`, atau atribut `onclick`/`onchange` di HTML; pakai `addEventListener`. Skrip luar selain layanan Google untuk Firebase harus ditambahkan ke daftar `LUAR` di alat itu. Dijaga `cek_statis`.
 
+**SheetJS (XLSX)** baru diunduh saat berkas Excel dipakai: panggil `await HidroXlsx()` (index.html) sebelum memakai `XLSX`. Jangan memuatnya lagi saat halaman dibuka; kunjungan pertama website dihitung dari kuota hosting gratis.
+
 **Excel berumus** (`excel-analisa.js`, ExcelJS dimuat malas): nama berkas `excel_analisa-Hidrologi_<nama pekerjaan>_<tanggal>.xlsx`; nama sel tidak boleh mirip alamat
   sel (b1, L2, Lm1, tau3; Excel menolaknya, LibreOffice tidak) dan tidak peka huruf besar; hindari fungsi Excel baru (pakai NORMSINV, GAMMAINV); tulis `EXP(0-(x)^p)`.
   Sebelum diunduh, `ujiExcel` menghitung semua rumus (`excel-hitung.js`) dan membandingkan pasangan yang didaftarkan lewat `uji(kelompok, nama, ws, sel, nilai aplikasi)`; beda > 0,1% atau sel galat menahan berkas.
