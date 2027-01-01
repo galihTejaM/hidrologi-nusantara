@@ -1,0 +1,19 @@
+name = "cadangan-hidrologi"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Worker ini hanya melayani GET /status untuk Panel admin. Cadangannya dibuat GitHub Actions setiap malam 02.00 WIT
+# dari repo private terpisah (tools/cadangan/malam.mjs), karena jadwal Worker gratis dibatasi 10 ms CPU dan 50 permintaan.
+
+# Setelan cadangan, dibaca tools/cadangan/malam.mjs.
+[vars]
+FIREBASE_PROJECT_ID = "aplikasi-hidrologi"
+# Batas bacaan dokumen per cadangan. Jatah gratis Firestore 50.000 bacaan/hari dipakai bersama aplikasi, jadi cadangan berhenti di atas batas ini.
+MAKS_BACA = "20000"
+# Jumlah salinan malam yang disimpan; yang lebih lama dihapus sesudah cadangan baru berhasil.
+SIMPAN = "14"
+
+# id diisi otomatis oleh .github/workflows/cadangan-worker.yml (ruang KV cadangan-hidrologi dibuat bila belum ada).
+[[kv_namespaces]]
+binding = "CADANGAN"
+id = "ISI_OTOMATIS"
