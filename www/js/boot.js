@@ -42,8 +42,9 @@ async function scanAssets(){let man;try{const r=await fetch('asset-manifest.json
  if(!bad.length&&man.dibuat)try{localStorage.setItem(UTUH,man.dibuat)}catch(_){}
  return {n:L.length,bytes,bad}}
 function scanLibs(){const need=[ // SheetJS (XLSX) baru dimuat saat berkas Excel dipakai (HidroXlsx di index.html), jadi tidak diperiksa di sini
- ['DEF',T('data contoh Way Apu')],['DEFGIS',T('batas DAS contoh')],['calc',T('modul hitung hidrograf')],['HidroProyek',T('manajer proyek')]],bad=[];
- for(const [k,nm] of need){let ok=false;try{ok=typeof window[k]!=='undefined'||typeof eval(k)!=='undefined'}catch(_){ok=false}if(!ok)bad.push({f:nm,why:T('gagal dimuat')})}
+ // typeof langsung (bukan eval): aturan skrip website melarang eval, dan typeof nama yang belum ada tetap aman
+ [()=>typeof DEF,T('data contoh Way Apu')],[()=>typeof DEFGIS,T('batas DAS contoh')],[()=>typeof calc,T('modul hitung hidrograf')],[()=>typeof HidroProyek,T('manajer proyek')]],bad=[];
+ for(const [k,nm] of need){let ok=false;try{ok=k()!=='undefined'}catch(_){ok=false}if(!ok)bad.push({f:nm,why:T('gagal dimuat')})}
  return bad.concat([...new Set(window.HIDRO_GAGAL||[])].map(f=>({f,why:T('gagal dimuat')})))}
 function scanProjects(){return new Promise(ok=>{let r;try{r=indexedDB.open('hidro-proyek')}catch(_){return ok({n:0,bad:[]})}
  r.onerror=()=>ok({n:0,bad:[],err:T('basis data proyek tidak bisa dibuka')});

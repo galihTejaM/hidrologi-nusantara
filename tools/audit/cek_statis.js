@@ -54,5 +54,14 @@ cek('setiap kunci kamus analisa punya English, Mandarin, Jepang',!kosong.length,
  cek('apk.yml: build satu cabang bergiliran tanpa dibatalkan (concurrency)',/^concurrency:\n\s+group: apk-\$\{\{ github\.ref \}\}\n\s+cancel-in-progress: false/m.test(y),'tambahkan concurrency di tingkat atas','Tinggi');
  const p=ke('Periksa commit ini masih yang terbaru'),r=ke('Terbitkan APK ke repo publik'),w=ke('Terbitkan website');
  cek('apk.yml: commit diperiksa masih terbaru sebelum rilis APK dan website',p>=0&&p<r&&p<w&&(y.match(/if: env\.TERBIT == '1'/g)||[]).length===2,{p,r,w},'Tinggi');
- cek('apk.yml: versi firebase-tools dikunci',!lepas.length,lepas,'Sedang')}
+ cek('apk.yml: versi firebase-tools dikunci',!lepas.length,lepas,'Sedang');
+ const cs=y.indexOf('csp_skrip.js --tulis hosting firebase.json'),dp=y.indexOf('firebase-tools@16.0.1 deploy --only hosting');
+ cek('apk.yml: aturan sumber skrip website dipasang sebelum terbit',cs>=0&&dp>cs,{cs,dp},'Sedang')}
+// 7. aturan sumber skrip website: tidak ada atribut onclick/onchange/... (diblokir CSP) di HTML maupun di HTML yang dibuat www/js
+{const r=require('child_process').spawnSync('node',['tools/bangun/csp_skrip.js','--periksa','www'],{encoding:'utf8'});
+ cek('HTML www tanpa atribut pengendali sebaris (onclick dsb.)',r.status===0,r.stderr.trim().split('\n').slice(0,5),'Sedang');
+ const js=[];for(const f of fs.readdirSync('www/js').filter(f=>f.endsWith('.js'))){const t=fs.readFileSync('www/js/'+f,'utf8'),re=/<[a-z][^<>]*\son(click|change|input|load|error|submit|keyup|keydown|focus|blur|mouse[a-z]+)\s*=\s*\\?["']/gi;let m;while((m=re.exec(t)))js.push(f+': '+m[0].slice(0,50))}
+ cek('HTML buatan www/js tanpa atribut pengendali sebaris',!js.length,js.slice(0,5),'Sedang');
+ const ev=[];for(const f of fs.readdirSync('www/js').filter(f=>f.endsWith('.js'))){const t=fs.readFileSync('www/js/'+f,'utf8');if(/(^|[^.\w])eval\(|new Function\(/.test(t))ev.push(f)}
+ cek('www/js tanpa eval atau new Function (diblokir CSP)',!ev.length,ev,'Sedang')}
 process.exit(selesai());
