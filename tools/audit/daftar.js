@@ -42,6 +42,7 @@ const TINGKAT={
  {n:'cek_kode --keamanan',p:'audit/cek_kode.js',a:['--keamanan'],k:'Keamanan',parah:'Tinggi'},
  {n:'uji_hujan_server',p:'uji/uji_hujan_server.mjs',k:'Keamanan',parah:'Tinggi'},
  {n:'uji_asisten_server',p:'uji/uji_asisten_server.mjs',k:'Keamanan',parah:'Tinggi',perlu:'worker'},
+ {n:'uji_cadangan',p:'uji/uji_cadangan.mjs',k:'Akun dan cloud',parah:'Tinggi',perlu:'emulator'},
  ...uji('Keamanan','Kritis',['uji_aturan_keamanan','uji_aturan_bersama','uji_aturan_ajakan','uji_aturan_pemeliharaan','uji_aturan_pengumuman','uji_keamanan_login'],{perlu:'emulator'}),
  ...uji('Akun dan cloud','Tinggi',['uji_ruang','uji_blokir','uji_izin_pekerjaan','uji_kode_redeem','uji_pemakaian_cloud','uji_sisa_cloud','uji_pemeliharaan','uji_pengumuman','uji_sinkron_beranda','uji_foto_publik'],{perlu:'emulator'}),
  {n:'uji_aksesibilitas',p:'uji/uji_aksesibilitas.js',k:'Tampilan',parah:'Sedang',perlu:'emulator',buruk:/- \[(critical|serious)\]|geser samping YA/},

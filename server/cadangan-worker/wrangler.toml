@@ -1,0 +1,21 @@
+name = "cadangan-hidrologi"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Cadangan seluruh data Firestore setiap malam pukul 02.00 WIT (17.00 UTC), terkunci AES-256-GCM, disimpan di Workers KV (paket gratis).
+[triggers]
+crons = ["0 17 * * *"]
+
+[vars]
+FIREBASE_PROJECT_ID = "aplikasi-hidrologi"
+# Batas bacaan dokumen per cadangan. Jatah gratis Firestore 50.000 bacaan/hari dipakai bersama aplikasi, jadi cadangan berhenti di atas batas ini.
+MAKS_BACA = "20000"
+# Jumlah salinan malam yang disimpan; yang lebih lama dihapus.
+SIMPAN = "14"
+
+# id diisi otomatis oleh .github/workflows/cadangan-worker.yml (ruang KV dibuat bila belum ada).
+[[kv_namespaces]]
+binding = "CADANGAN"
+id = "ISI_OTOMATIS"
+
+# Rahasia FIREBASE_SA_BACA (kunci akun layanan baca-saja) dan KUNCI_CADANGAN dipasang workflow, tidak ditulis di sini.

@@ -31,6 +31,10 @@ on:
       - "www/css/sinkron-beranda.css"
       - "tools/uji/uji_sinkron_beranda.js"
       - "www/js/admin.js"
+      - "www/js/cadangan-panel.js"
+      - "server/cadangan-worker/**"
+      - "tools/cadangan/**"
+      - "tools/uji/uji_cadangan.mjs"
       - "www/css/pemeliharaan.css"
       - "tools/uji/uji_pemeliharaan.js"
       - ".github/workflows/uji-bersama.yml"
@@ -127,6 +131,9 @@ jobs:
           NODE_PATH: /tmp/pw/node_modules
           UJI_TMP: /tmp/hasil
         run: node tools/uji/uji_sinkron_beranda.js
+
+      - name: Uji cadangan malam (Worker, buka, pulihkan) dengan emulator
+        run: node tools/uji/uji_cadangan.mjs
 
       - name: Simpan tangkapan layar
         if: always()

@@ -356,3 +356,6 @@ html.timbul .fbkk{border:0;box-shadow:var(--tb-naik2)}
 .dmh .dmbl.on{color:#d64545;border-color:currentColor}
 .dmbc{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;margin:4px 0 2px;border:1px solid var(--bd);border-radius:12px;color:var(--tx);font-size:13.5px;line-height:1.45}
 .dmbc span{flex:1 1 200px}.dmbc[hidden],#dcf[hidden]{display:none}
+/* Panel admin: kunci cadangan (cadangan-panel.js) */
+#adcdk{display:flex;gap:8px;align-items:center;margin-top:8px}#adcdk[hidden]{display:none}
+#adcdk textarea{flex:1;min-width:0;resize:none;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:13px/1.4 ui-monospace,monospace;word-break:break-all}
