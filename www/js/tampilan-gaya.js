@@ -14,7 +14,8 @@ function kartu(){const q=$('qbar'),h=$('hssp');if(!q||!h)return;let s=q.querySel
  const k=timbul()?document.querySelector('#hgbox .kmx'):null,m=k&&k.querySelector('b').textContent.trim().match(/^(.*\d)\s*(\D+)$/);
  if(!m){if(s){s.remove();b.remove();q.classList.remove('gyada')}return}
  if(!s){s=document.createElement('div');s.className='gyseg notr';s.setAttribute('role','group');b=document.createElement('div');b.className='gyqp notr';q.prepend(s,b);q.classList.add('gyada')}
- const seg=[...h.options].map(o=>`<button type="button" data-gyhss="${o.value}" aria-pressed="false">${o.textContent.replace('HSS ','')}</button>`).join('');
+ // nama metode saja dan sama di 4 bahasa (isi #hssp sudah diterjemahkan, "… unit hydrograph" pecah 3 baris di HP)
+ const seg=[...h.options].map(o=>`<button type="button" data-gyhss="${o.value}" aria-pressed="false">${HidroHss.nama(o.value).replace('HSS ','')}</button>`).join('');
  if(s.__h!==seg){const f=s.contains(document.activeElement);s.__h=seg;s.innerHTML='<i class="gypil"></i>'+seg;s.setAttribute('aria-label',T('Hidrograf satuan (HSS)'));pantau.disconnect();pantau.observe(s);if(f)setTimeout(()=>s.querySelector('[aria-pressed="true"]').focus({preventScroll:true}))}
  if(!tunggu)pilih(s,h.value);
  const jam=(k.querySelector('span>i:last-child')||{}).textContent||'',ket=[...document.querySelectorAll('#sub>span')].slice(0,2).map(e=>e.textContent).concat(jam.replace(/^[\s,，、]+/,''));

@@ -42,8 +42,8 @@ Pembanding HSS lain	Other UH comparison	其他单位线对比	他の単位図と
 waktu tunda HSS lain; tc yang wajar untuk DAS ini sebanding dengan nilai ini	lag time of other UHs; a reasonable tc for this catchment is comparable to this value	其他单位线的滞时；本流域合理的 tc 应与此值相当	他の単位図の遅れ時間；この流域の妥当な tc はこの値と同程度
 Pilih rumus di parameter HSS SCS. Selisih antarrumus menunjukkan ketidakpastian tc; bila ada data debit, tc terbaik diperoleh dari kalibrasi (tab #).	Choose the formula in the SCS UH parameters. The spread between formulas shows the uncertainty of tc; with discharge data, the best tc comes from calibration (tab #).	在 SCS 单位线参数中选择公式。各公式之间的差异反映 tc 的不确定性；若有流量资料，最佳 tc 由率定得到（第 # 页）。	SCS 単位図のパラメータで式を選びます。式ごとの差は tc の不確かさを示します。流量データがあれば、最適な tc は検定で求めます（タブ #）。
 Debit puncak banjir rencana semua kala ulang dan PMF	Design flood peaks for all return periods and PMF	各重现期设计洪峰及 PMF	全再現期間の計画洪水ピーク流量と PMF
-HSS ITB-1	ITB-1 UH	ITB-1 单位线	ITB-1 単位図
-HSS ITB-2	ITB-2 UH	ITB-2 单位线	ITB-2 単位図
+HSS ITB-1	ITB-1 unit hydrograph	ITB-1 单位线	ITB-1 単位図
+HSS ITB-2	ITB-2 unit hydrograph	ITB-2 单位线	ITB-2 単位図
 PMF (tidak digambar karena jauh di atas skala): SCS # m³/s, Snyder # m³/s, ITB-1 # m³/s, Nakayasu # m³/s.	PMF (not plotted, far above scale): SCS # m³/s, Snyder # m³/s, ITB-1 # m³/s, Nakayasu # m³/s.	PMF（远超坐标范围，未绘出）：SCS # m³/s，Snyder # m³/s，ITB-1 # m³/s，Nakayasu # m³/s。	PMF（スケールを大きく超えるため未描画）：SCS # m³/s、Snyder # m³/s、ITB-1 # m³/s、Nakayasu # m³/s。
 Hujan efektif (mm)	Effective rainfall (mm)	有效降雨（mm）	有効雨量（mm）
 Hujan rencana GEV-Max, durasi # jam (Mononobe + ABM). PMF menggunakan PMP Hershfield deret hujan wilayah dengan CN AMC III. Pilih “PMF” pada kala ulang untuk melihat hidrograf PMF.	GEV-Max design rainfall, duration # h (Mononobe + ABM). PMF uses the Hershfield PMP of the areal rainfall series with CN AMC III. Choose “PMF” under return period to see the PMF hydrograph.	GEV-Max 设计降雨，历时 # 小时（Mononobe + ABM）。PMF 采用面雨量序列的 Hershfield PMP，CN 取 AMC III。在重现期中选择“PMF”可查看 PMF 过程线。	GEV-Max 計画雨量、継続時間 # 時間（Mononobe + ABM）。PMF は流域平均雨量系列の Hershfield PMP と CN AMC III を使用。再現期間で「PMF」を選ぶと PMF ハイドログラフを表示します。
