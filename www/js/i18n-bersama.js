@@ -675,7 +675,6 @@
 "Status cadangan tidak bisa dimuat. Cadangan mungkin belum dipasang.":["Backup status could not be loaded. Backup may not be set up yet.","无法加载备份状态。备份可能尚未设置。","バックアップの状態を読み込めません。まだ設定されていない可能性があります。"],
 "Belum ada cadangan. Cadangan pertama berjalan pukul 02.00 WIT sesudah dipasang.":["No backup yet. The first backup runs at 02:00 WIT after setup.","尚无备份。设置后首次备份在 WIT 02:00 运行。","まだバックアップはありません。設定後、最初のバックアップは WIT 2:00 に実行されます。"],
 "Terakhir: {t} · {u} · {n} dokumen":["Last: {t} · {u} · {n} documents","最近：{t} · {u} · {n} 个文档","最終: {t} · {u} · {n} 件"],
-"Cadangan yang berhasil terakhir {n} hari lalu. Periksa jadwal Cadangan malam di repo cadangan.":["The last successful backup was {n} days ago. Check the Nightly backup schedule in the backup repository.","上次成功备份是 {n} 天前。请检查备份仓库中的“每晚备份”计划。","最後に成功したバックアップは {n} 日前です。バックアップ用リポジトリの夜間バックアップの予定を確認してください。"],
 "{n} salinan malam tersimpan, terkunci AES-256.":["{n} nightly copies kept, encrypted with AES-256.","已保存 {n} 份每晚副本，使用 AES-256 加密。","夜間コピー {n} 件を保存（AES-256 で暗号化）。"],
 "Cadangan {t} gagal: {g}":["Backup on {t} failed: {g}","{t} 的备份失败：{g}","{t} のバックアップに失敗: {g}"],
 "Cadangan terakhir yang berhasil: {t}":["Last successful backup: {t}","最近一次成功备份：{t}","最後に成功したバックアップ: {t}"],
