@@ -69,7 +69,7 @@ function namaHms(){const pj=window.HidroProyek&&HidroProyek.current&&HidroProyek
 let TM=0;function re(){clearTimeout(TM);TM=setTimeout(()=>{const el=document.getElementById('hmsbox');if(el&&el.isConnected){try{isiUlang(el,hmsCard())}catch(err){console.error(err)}}},60)}
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('#hmsdl,#hmscp');if(!b)return;const st=document.getElementById('hmsst'),say=t=>{if(st)st.textContent=t};
  if(b.id==='hmscp'){const L=LAST;if(!L)return;const txt=L.ord.map(p=>p.toFixed(2)).join('\n');try{await navigator.clipboard.writeText(txt);say('Hyetograf disalin ('+L.ord.length+' jam).')}catch(_){say('Gagal menyalin. Gunakan tombol unduh.')}return}
- const wb=hmsBook();if(!wb){say('Pustaka Excel belum dimuat.');return}const name=namaHms();
+ try{await HidroXlsx()}catch(err){say(err.message);return}const wb=hmsBook();if(!wb){say('Pustaka Excel belum dimuat.');return}const name=namaHms();
  try{const d=typeof claude!=='undefined'?await claude.use('downloads'):null;if(!d){say('Unduhan tidak tersedia di tampilan ini.');return}
   await d.save({filename:name,data:new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})])});say('Tersimpan: '+name)}catch(err){say(err&&err.code==='declined'?'Penyimpanan dibatalkan.':'Gagal menyimpan'+(err&&err.message?': '+err.message:'.'))}});
 document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#sbbox,#sbhasil'))re()});

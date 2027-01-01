@@ -99,10 +99,25 @@ function validity(){if(!CF||CF.err)return null;const sel=GSALL.filter(s=>!BC.off
  return{rows,st:stat(rows),sts,m1,e0,e1}}
 const BCMS=[['rasio','global','harian','Rasio total, tunggal','koefisien = Σ stasiun ÷ Σ GPM (hari berpasangan)'],['rasio','monthly','harian','Rasio total, bulanan','12 koefisien rasio, satu per bulan'],['mae','global','harian','Trial and error MAE, semua hari','k 0,30–3,00 dengan MAE probabilitas terkecil (deret harian)'],['mae','global','amax','Trial and error MAE, maksimum tahunan','k dengan MAE terkecil pada deret maksimum tahunan'],['bin','global','harian','Per interval hujan','faktor berbeda tiap rentang hujan harian'],['qm','global','harian','Quantile mapping empiris','memetakan kuantil GPM ke kuantil stasiun; tepat untuk ekstrem']];
 let BCMC={k:'',rows:null};
-function bcCmpRows(){const key=JSON.stringify([GSALL.length,GSALL.filter(x=>!BC.off[x.name]).map(x=>x.name),YR,BC.qmEkor,BC.lag,BC.skipdup,BC.edges,BC.fix,BC.fk,BC.crit,BC.z0,BC.mono,BC.nmin,AW?AWm:0]);if(BCMC.k===key&&BCMC.rows)return BCMC.rows;
+const bcCmpKey=()=>JSON.stringify([GSALL.length,GSALL.filter(x=>!BC.off[x.name]).map(x=>x.name),YR,BC.qmEkor,BC.lag,BC.skipdup,BC.edges,BC.fix,BC.fk,BC.crit,BC.z0,BC.mono,BC.nmin,AW?AWm:0]);
+// satu baris perbandingan: hitung dengan metode lain, catat hasil validitasnya
+function bcCmpRow([m,mode,ser,nm,pr]){BC.meth=m;BC.mode=mode;BC.ser=ser;const r={m,mode,ser,nm,pr};try{bcCompute();if(CF&&!CF.err){const v=validity();r.k=CF.glob;if(v){r.st=v.st;r.pb=v.m1.pb;r.kge=v.m1.kge;r.e1=v.e1;r.fail=v.rows.filter(x=>x[3]===false).map(x=>x[0]);r.nf=r.fail.length}}else r.err=CF&&CF.err}catch(err){r.err=String(err.message||err)}return r}
+function bcCmpRows(){const key=bcCmpKey();if(BCMC.k===key&&BCMC.rows)return BCMC.rows;
  const keep={meth:BC.meth,mode:BC.mode,ser:BC.ser},rows=[];PAIRC=new Map();
- try{for(const [m,mode,ser,nm,pr] of BCMS){BC.meth=m;BC.mode=mode;BC.ser=ser;let r={m,mode,ser,nm,pr};try{bcCompute();if(CF&&!CF.err){const v=validity();r.k=CF.glob;if(v){r.st=v.st;r.pb=v.m1.pb;r.kge=v.m1.kge;r.e1=v.e1;r.fail=v.rows.filter(x=>x[3]===false).map(x=>x[0]);r.nf=r.fail.length}}else r.err=CF&&CF.err}catch(err){r.err=String(err.message||err)}rows.push(r)}}finally{PAIRC=null}
+ try{for(const x of BCMS)rows.push(bcCmpRow(x))}finally{PAIRC=null}
  Object.assign(BC,keep);bcCompute();BCMC={k:key,rows};return rows}
+// Tab Koreksi bias dibuka lebih dulu, tabel perbandingan 6 metode menyusul: satu metode per tugas, supaya layar tidak membeku
+// (±1,4 detik di HP dengan CPU 4x lebih lambat, 31 Des 2026). Rumus dan hasilnya sama dengan bcCmpRows(); di antara tugas,
+// pilihan metode (BC) dan CF dikembalikan persis seperti semula, jadi bagian lain aplikasi tidak melihat perubahan apa pun.
+let BCMJ=0;
+function bcCmpBertahap(){const key=bcCmpKey();if(BCMC.k===key&&BCMC.rows)return bcCmpIsi();const job=++BCMJ,rows=[],pc=new Map();let i=0;
+ const langkah=()=>{if(job!==BCMJ)return;if(bcCmpKey()!==key)return bcCmpBertahap();
+  const keep={meth:BC.meth,mode:BC.mode,ser:BC.ser},cf0=CF;PAIRC=pc;
+  try{rows.push(bcCmpRow(BCMS[i++]))}finally{PAIRC=null;Object.assign(BC,keep);CF=cf0}
+  if(i<BCMS.length)setTimeout(langkah,0);else{BCMC={k:key,rows};bcCmpIsi()}};
+ setTimeout(langkah,0)}
+// isi tempat tabel perbandingan (juga dipakai laporan sebelum membaca tab 2: tabel dihitung saat itu juga bila belum ada)
+function bcCmpIsi(){const el=document.getElementById('bccmp');if(el&&!el.dataset.isi){el.innerHTML=bcCmpHtml();el.dataset.isi='1'}}
 function bcCmpHtml(){let R0;try{R0=bcCmpRows()}catch(_){return ''}const cur=r=>r.m===BC.meth&&(r.m!=='rasio'||r.mode===(monthlyOn()?'monthly':'global'))&&(r.m!=='mae'||r.ser===BC.ser),rank={'VALID':0,'VALID BERSYARAT':1,'TIDAK VALID':2},best=[...R0].filter(r=>r.st).sort((a,b)=>rank[a.st]-rank[b.st]||a.nf-b.nf||(a.e1-b.e1))[0];
  return `<h3 style="font-size:15px;margin:16px 0 6px">Perbandingan metode dan status validitas</h3><div class="sc"><table><tr><th style="text-align:left">Metode dan prinsip</th><th>Koefisien efektif</th><th>PBIAS (%)</th><th>KGE</th><th>MAE peluang</th><th style="text-align:left">Status validitas</th><th></th></tr>
  ${R0.map(r=>`<tr${cur(r)?' style="background:var(--sf2,rgba(37,99,235,.08));font-weight:700"':''}><td style="text-align:left;white-space:normal;min-width:200px">${r.nm}${r===best?' <span class="sm" style="color:var(--c3)">(terbaik)</span>':''}<div class="sm" style="font-weight:400">${r.pr}</div></td><td>${r.err?'-':f(r.k,3)}</td><td>${isFinite(r.pb)?f(r.pb,1):'-'}</td><td>${isFinite(r.kge)?f(r.kge,3):'-'}</td><td>${isFinite(r.e1)?f(r.e1,4):'-'}</td><td style="text-align:left;white-space:normal;min-width:220px"><b style="color:${VC(r.st||'TIDAK VALID')}">${r.st||'TIDAK DAPAT DIHITUNG'}</b><div class="sm" style="font-weight:400">${r.err?esc(r.err):r.nf?'Belum terpenuhi: '+r.fail.join('; '):'Semua kriteria terpenuhi'}</div></td><td>${cur(r)?'<span class="appl">Digunakan</span>':`<button type="button" class="btn" data-bcmeth="${r.m}|${r.mode}|${r.ser}" style="padding:4px 10px">Gunakan</button>`}</td></tr>`).join('')}</table></div>`}
@@ -331,7 +346,7 @@ function renderBC(){setTimeout(hubRender,0);const st=stRows(),A=GPMALL.length;
  <label class="ck mt"><input type="checkbox" id="bcdup" ${BC.skipdup?'checked':''}> Abaikan tahun stasiun yang datanya identik dengan tahun lain</label>`;
  if(!CF){h+='<div class="er mt">Pilih minimal satu stasiun dan pastikan data GPM ada.</div></div>';$('#p4').innerHTML=h;BCMSG='';return}
  if(CF.err){h+='<div class="er mt">'+esc(CF.err)+'</div></div>';$('#p4').innerHTML=h;BCMSG='';return}
- const e=effect(),m=CF.m,c=CF.cv,v=validity(),cc=cmp();
+ const e=effect(),m=CF.m,c=CF.cv,v=validity(),cc=cmp(),cmpSiap=!!(BCMC.k===bcCmpKey()&&BCMC.rows);
  h+=`<div class="k mt"><div><b>${f(CF.n,0)}</b><span>hari berpasangan</span></div><div><b>${f(m.pb,1)}%</b><span>PBIAS GPM sebelum koreksi</span></div><div><b>${f(m.r,3)}</b><span>korelasi r (harian)</span></div></div>
   <div class="sc"><table><tr><th>Stasiun</th><th>Hari</th><th>Σ stasiun (mm)</th><th>Σ GPM (mm)</th><th>Rasio Σst/ΣGPM</th><th>r</th><th>r bulanan (Modul 1: &gt; 0,6)</th><th>RMSE (mm)</th><th>PBIAS (%)</th><th>KGE</th><th>POD</th><th>CSI</th></tr>
   ${st.filter(r=>!BC.off[r.nm]).map(r=>r.m?`<tr><td>${esc(r.nm)}</td><td>${f(r.m.n,0)}</td><td>${f(r.m.so,0)}</td><td>${f(r.m.sg,0)}</td><td><b>${f(r.m.coef,3)}</b></td><td>${f(r.m.r,3)}</td><td>${isFinite(r.rb.r)?`<span class="${r.rb.r>0.6?'vok':'vng'}">${f(r.rb.r,3)} ${r.rb.r>0.6?'✓':'!'}</span>`:'-'}</td><td>${f(r.m.rmse,2)}</td><td>${f(r.m.pb,1)}</td><td>${f(r.m.kge,3)}</td><td>${f(r.m.pod,2)}</td><td>${f(r.m.csi,2)}</td></tr>`:`<tr><td>${esc(r.nm)}</td><td colspan="11">data berpasangan kurang dari 10 hari</td></tr>`).join('')}
@@ -347,7 +362,7 @@ function renderBC(){setTimeout(hubRender,0);const st=stRows(),A=GPMALL.length;
  ${BC.meth=='bin'?binPanel():''}
  <div class="k mt">${(()=>{const vv=validity();return vv?`<div><b style="color:${VC(vv.st)}">${vv.st}</b><span>status validitas (${vv.rows.filter(x=>x[3]===false).length} dari ${vv.rows.length} kriteria belum terpenuhi)</span></div>`:''})()}<div><b>${f(CF.glob,3)}</b><span>${BC.meth=='bin'?'koefisien efektif (tabel interval)':BC.meth=='qm'?'koefisien efektif (quantile mapping)':BC.meth=='mae'?'koefisien (trial and error MAE)':'koefisien tunggal (rasio)'}</span></div><div><b>${f(e.raw,0)} → ${f(e.cor,0)} mm</b><span>hujan tahunan GPM rata-rata, asli → terkoreksi</span></div></div>
  ${(()=>{const bad=v?v.rows.map((x,i)=>x[3]===false?(i<PLAIN.length?PLAIN[i]:'<span>Ada stasiun yang tidak cocok setelah koreksi:</span> <span class="notr">'+v.sts.filter(q=>q.st=='TIDAK VALID').map(q=>esc(q.nm)).join(', ')+'.</span>'):null).filter(Boolean):[];return bad.length?'<div class="w">Yang perlu diperhatikan:<ul style="margin:6px 0 0 18px;padding:0">'+bad.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>':''})()}
- ${bcCmpHtml()}
+ <div id="bccmp"${cmpSiap?' data-isi="1"':''}>${cmpSiap?bcCmpHtml():'<h3 style="font-size:15px;margin:16px 0 6px">Perbandingan metode dan status validitas</h3><p class="sm">Menghitung…</p>'}</div>
  <div class="mt"><button class="btn" data-gen id="genbtn" type="button">Buat koreksi otomatis</button> <span class="sm">Menguji 7 metode dengan uji silang, lalu memilih yang terbaik.</span></div>
  ${genHtml()}
  ${BC.meth=='bin'?dt('Tabel koefisien per interval hujan',binHtml()):''}${BC.meth=='qm'?dt('Fungsi quantile mapping',qmHtml(),'qmbox'):''}${BC.meth=='mae'?dt('Kurva trial and error MAE',maeHtml()):''}${BC.meth=='rasio'?dt('Koefisien bulanan',`${BC.meth=='rasio'?`<div class="sc mt"><table><tr><th>Bulan</th>${MONS.map(x=>`<th>${x}</th>`).join('')}</tr><tr><td>Hari berpasangan</td>${CF.mn.map(v=>`<td>${f(v,0)}</td>`).join('')}</tr><tr><td>Koefisien bulanan</td>${CF.month.map((v,i)=>`<td${CF.mn[i]<BC.nmin?' style="color:var(--mu)"':''}>${f(v,3)}</td>`).join('')}</tr></table></div>
@@ -361,7 +376,7 @@ function renderBC(){setTimeout(hubRender,0);const st=stRows(),A=GPMALL.length;
  <div class="k mt"><div><b>${f(e.raw,0)} → ${f(e.cor,0)} mm</b><span>hujan tahunan rata-rata, asli → terkoreksi</span></div>${cc&&cc.rw.T.indexOf(100)>=0?`<div><b>${f(cc.rw.gumbel[cc.rw.T.indexOf(100)],0)} → ${f(cc.cr.gumbel[cc.rw.T.indexOf(100)],0)} mm</b><span>hujan rencana 100 tahun (Gumbel), asli → terkoreksi</span></div>`:''}</div>
  ${(()=>{const i=cc?cc.rw.T.indexOf(100):-1;if(i<0)return '';const a=cc.rw.gumbel[i],b=cc.cr.gumbel[i];return b<a*0.99?`<div class="w mt"><b>Hujan rencana 100 tahun turun ${f((1-b/a)*100,1)}% sesudah koreksi.</b> Periksa apakah ekor atas terpotong oleh maks stasiun yang pendek${BC.meth==='qm'&&BC.qmEkor==='p100'?'; jalankan Uji batas ekor di '+noJ(4,'Metode koreksi','2.2'):''}.</div>`:''})()}
  ${dt('Rincian GPM sebelum dan sesudah koreksi per titik',cmpHtml())}</div>`;
- $('#p4').innerHTML=h;BCMSG=''}
+ $('#p4').innerHTML=h;BCMSG='';if(!cmpSiap)bcCmpBertahap()}
 // ----- impor -----
 
 const nkey=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]/g,''),nnum=t=>{const m=String(t||'').match(/(\d+)\s*$/);return m?m[1]:null};
@@ -377,5 +392,6 @@ function applyGPM(S,fname){const isG=s=>/gpm/i.test(s.name);let G=S.filter(isG),
  const sv=[GPMALL,GSALL,SRC,YR,CF,{...BC}];try{GPMALL=G;if(O.length)GSALL=O;SRC=fname;YR=yearsOf(GPMALL);BC.use=false;bcCompute();const res=computeR();if(res.err)throw new Error(res.err);R=res}catch(er){[GPMALL,GSALL,SRC,YR,CF]=sv;Object.assign(BC,sv[5]);throw er}
  return{g:G.length,o:O.length}}
 function applyStations(S){const O=S.filter(s=>!/gpm/i.test(s.name));if(!O.length)throw new Error('Tidak ada kolom stasiun (kolom bernama “GPM …” diabaikan).');GSALL=O;BC.off={};bcCompute();return O.length}
-function readSeries(fl,done,fail){const rd=new FileReader();rd.onerror=()=>fail('File tidak dapat dibaca.');rd.onload=ev=>{try{if(typeof XLSX==='undefined')throw new Error('Pustaka pembaca Excel gagal dimuat. Periksa koneksi internet lalu muat ulang halaman.');
+function readSeries(fl,done,fail){HidroXlsx().then(()=>readSeries0(fl,done,fail),e=>fail(e.message))}
+function readSeries0(fl,done,fail){const rd=new FileReader();rd.onerror=()=>fail('File tidak dapat dibaca.');rd.onload=ev=>{try{if(typeof XLSX==='undefined')throw new Error('Pustaka pembaca Excel gagal dimuat. Periksa koneksi internet lalu muat ulang halaman.');
  const wb=XLSX.read(ev.target.result,{type:'array'});let S=[],par=null;let crd=[];const tpl=HidroTemplate.baca(wb);if(tpl){done(tpl.S,null,[],tpl);return}wb.SheetNames.forEach(nm=>{const rows=XLSX.utils.sheet_to_json(wb.Sheets[nm],{header:1,raw:true,defval:null}),k=nm.trim().toLowerCase();if(k==='das')par=rows;else if(/^(grid|batas|koordinat|coord|bounds|sel)/.test(k))crd=crd.concat(rows);else S=S.concat(parseTable(nm,rows))});S.forEach(s=>s.pts.sort((a,b)=>a[0]-b[0]));done(S,par,crd)}catch(er){fail(er.message)}};rd.readAsArrayBuffer(fl)}

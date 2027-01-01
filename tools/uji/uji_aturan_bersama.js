@@ -3,7 +3,7 @@
 // lalu:  node tools/uji/uji_aturan_bersama.js   (perlu paket @firebase/rules-unit-testing dan firebase)
 const fs=require('fs'),path=require('path');
 const {initializeTestEnvironment,assertSucceeds,assertFails}=require('@firebase/rules-unit-testing');
-const {doc,getDoc,getDocs,setDoc,updateDoc,deleteDoc,collection,query,where,serverTimestamp,Timestamp,arrayUnion,deleteField}=require('firebase/firestore');
+const {doc,getDoc,getDocs,setDoc,updateDoc,deleteDoc,collection,query,where,serverTimestamp,Timestamp,arrayUnion,deleteField,writeBatch}=require('firebase/firestore');
 let ok=0,gagal=0;
 async function cek(nama,p){try{await p;ok++;console.log('  ✓',nama)}catch(e){gagal++;console.log('  ✗',nama,'\n     ',e.message.split('\n')[0])}}
 (async()=>{
@@ -12,6 +12,10 @@ async function cek(nama,p){try{await p;ok++;console.log('  ✓',nama)}catch(e){g
  const A=env.authenticatedContext('ani',{email:'ani@x.id'}).firestore(),B=env.authenticatedContext('budi',{email:'budi@x.id'}).firestore(),C=env.authenticatedContext('citra',{email:'citra@x.id'}).firestore(),
   D=env.authenticatedContext('dedi',{email:'dedi@x.id'}).firestore(),E=env.authenticatedContext('eka',{email:'eka@x.id'}).firestore(),X=env.unauthenticatedContext().firestore();
  const ts=serverTimestamp(),kunci=(uid,nama)=>({uid,nama,at:ts});
+ // batas kirim pesan: setiap pesan ditulis bersama laju/{uid}. Sebelum tiap kirim, jeda 2 detik dianggap sudah lewat.
+ const lajuMulai=Timestamp.fromMillis(Date.now()-3600e3);
+ const L=async(F,uid,isi)=>{await env.withSecurityRulesDisabled(c=>setDoc(doc(c.firestore(),'laju/'+uid),{at:Timestamp.fromMillis(Date.now()-10e3),mulai:lajuMulai,n:1}));
+  const b=writeBatch(F);isi(b);b.set(doc(F,'laju/'+uid),{at:ts,mulai:lajuMulai,n:2});return b.commit()};
 
  await env.withSecurityRulesDisabled(async c=>{for(const u of ['ani','budi','citra','dedi','eka'])await setDoc(doc(c.firestore(),'izin/'+u),{hari:90,oleh:'uji',at:Timestamp.now()})});
  console.log('Pekerjaan pribadi');
@@ -35,9 +39,10 @@ async function cek(nama,p){try{await p;ok++;console.log('  ✓',nama)}catch(e){g
  await cek('reaksi atas nama orang lain ditolak',assertFails(setDoc(doc(B,'publik/ani_proj1/reaksi/citra'),{e:'👍',at:ts})));
  await cek('emoji di luar daftar ditolak',assertFails(setDoc(doc(C,'publik/ani_proj1/reaksi/citra'),{e:'💩',at:ts})));
  await cek('reaksi pada publikasi yang tidak ada ditolak',assertFails(setDoc(doc(C,'publik/tidak_ada1/reaksi/citra'),{e:'👍',at:ts})));
- await cek('berkomentar',assertSucceeds(setDoc(doc(B,'publik/ani_proj1/komentar/k1'),{uid:'budi',nama:'Budi',teks:'CN-nya cukup tinggi',at:ts})));
- await cek('komentar atas nama orang lain ditolak',assertFails(setDoc(doc(C,'publik/ani_proj1/komentar/k2'),{uid:'budi',nama:'Budi',teks:'palsu',at:ts})));
- await cek('komentar > 500 huruf ditolak',assertFails(setDoc(doc(C,'publik/ani_proj1/komentar/k3'),{uid:'citra',nama:'C',teks:'x'.repeat(501),at:ts})));
+ await cek('berkomentar tanpa catatan batas kirim ditolak',assertFails(setDoc(doc(B,'publik/ani_proj1/komentar/k0'),{uid:'budi',nama:'Budi',teks:'CN-nya cukup tinggi',at:ts})));
+ await cek('berkomentar',assertSucceeds(L(B,'budi',b=>b.set(doc(B,'publik/ani_proj1/komentar/k1'),{uid:'budi',nama:'Budi',teks:'CN-nya cukup tinggi',at:ts}))));
+ await cek('komentar atas nama orang lain ditolak',assertFails(L(C,'citra',b=>b.set(doc(C,'publik/ani_proj1/komentar/k2'),{uid:'budi',nama:'Budi',teks:'palsu',at:ts}))));
+ await cek('komentar > 500 huruf ditolak',assertFails(L(C,'citra',b=>b.set(doc(C,'publik/ani_proj1/komentar/k3'),{uid:'citra',nama:'C',teks:'x'.repeat(501),at:ts}))));
  await cek('tanpa login tidak bisa membaca komentar',assertFails(getDocs(collection(X,'publik/ani_proj1/komentar'))));
  await cek('orang lain tidak bisa menghapus komentar Budi',assertFails(deleteDoc(doc(C,'publik/ani_proj1/komentar/k1'))));
  await cek('komentar tidak bisa diubah',assertFails(updateDoc(doc(B,'publik/ani_proj1/komentar/k1'),{teks:'ubah'})));
@@ -130,15 +135,16 @@ async function cek(nama,p){try{await p;ok++;console.log('  ✓',nama)}catch(e){g
  await cek('membuka chat dengan pembuat (uid diurutkan)',assertSucceeds(dm(C,'ani_citra',['ani','citra'])));
  await cek('id chat tidak sesuai ditolak',assertFails(dm(C,'citra_ani',['citra','ani'])));
  await cek('chat antara dua orang lain ditolak',assertFails(dm(C,'ani_budi',['ani','budi'])));
- await cek('mengirim pesan',assertSucceeds(setDoc(doc(C,'dm/ani_citra/pesan/p1'),{uid:'citra',teks:'Halo Bu Ani',at:ts})));
- await cek('memperbarui pesan terakhir',assertSucceeds(updateDoc(doc(C,'dm/ani_citra'),{akhir:{uid:'citra',teks:'Halo Bu Ani',at:ts},'baca.citra':ts})));
+ await cek('mengirim pesan tanpa catatan batas kirim ditolak',assertFails(setDoc(doc(C,'dm/ani_citra/pesan/p0'),{uid:'citra',teks:'Halo Bu Ani',at:ts})));
+ await cek('pesan terakhir tanpa catatan batas kirim ditolak',assertFails(updateDoc(doc(C,'dm/ani_citra'),{akhir:{uid:'citra',teks:'Halo Bu Ani',at:ts}})));
+ await cek('mengirim pesan dan memperbarui pesan terakhir sekaligus',assertSucceeds(L(C,'citra',b=>{b.set(doc(C,'dm/ani_citra/pesan/p1'),{uid:'citra',teks:'Halo Bu Ani',at:ts});b.update(doc(C,'dm/ani_citra'),{akhir:{uid:'citra',teks:'Halo Bu Ani',at:ts},'baca.citra':ts})})));
  await cek('penerima membaca',assertSucceeds(getDocs(collection(A,'dm/ani_citra/pesan'))));
  await cek('penerima menandai sudah dibaca',assertSucceeds(updateDoc(doc(A,'dm/ani_citra'),{'baca.ani':ts})));
  await cek('menandai dibaca atas nama orang lain ditolak',assertFails(updateDoc(doc(A,'dm/ani_citra'),{'baca.citra':ts})));
- await cek('pesan terakhir atas nama orang lain ditolak',assertFails(updateDoc(doc(A,'dm/ani_citra'),{akhir:{uid:'citra',teks:'palsu',at:ts}})));
+ await cek('pesan terakhir atas nama orang lain ditolak',assertFails(L(A,'ani',b=>b.update(doc(A,'dm/ani_citra'),{akhir:{uid:'citra',teks:'palsu',at:ts}}))));
  await cek('orang ketiga tidak bisa membaca chat',assertFails(getDocs(collection(B,'dm/ani_citra/pesan'))));
  await cek('orang ketiga tidak bisa membaca daftar chat',assertFails(getDoc(doc(B,'dm/ani_citra'))));
- await cek('orang ketiga tidak bisa mengirim pesan',assertFails(setDoc(doc(B,'dm/ani_citra/pesan/p2'),{uid:'budi',teks:'spam',at:ts})));
+ await cek('orang ketiga tidak bisa mengirim pesan',assertFails(L(B,'budi',b=>b.set(doc(B,'dm/ani_citra/pesan/p2'),{uid:'budi',teks:'spam',at:ts}))));
  await cek('mengganti anggota chat ditolak',assertFails(updateDoc(doc(A,'dm/ani_citra'),{anggota:['ani','budi']})));
  await cek('daftar chat saya (array-contains)',assertSucceeds(getDocs(query(collection(A,'dm'),where('anggota','array-contains','ani')))));
  console.log('9. Superadmin');
