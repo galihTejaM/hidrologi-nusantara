@@ -12,7 +12,8 @@ const $=id=>document.getElementById(id);
 // langkah 1–5 = section p0, p4, p6, p1, p2 (FLOW di kartu-ringkas.js)
 const LANGKAH={0:1,4:2,6:3,1:4,2:5};
 const JUDUL={1:'Data',2:'Koreksi bias',3:'DAS & hujan wilayah',4:'Hujan rencana',5:'Hidrograf banjir rencana'};
-const g=n=>{try{return eval(n)}catch(_){return undefined}}; // variabel let/const global aplikasi (LAST, PG, AW, R)
+// variabel let/const global aplikasi (LAST, PG, AW, R), dibaca langsung tanpa eval (aturan skrip website melarang eval)
+const GL={LAST:()=>LAST,PG:()=>PG,AW:()=>AW,R:()=>R},g=n=>{try{return GL[n]?GL[n]():undefined}catch(_){return undefined}};
 const kosong=()=>!!(window.HidroKosong&&HidroKosong.blok&&HidroKosong.blok());
 const bersih=s=>String(s||'').replace(/\s+/g,' ').trim();
 

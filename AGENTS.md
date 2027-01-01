@@ -317,6 +317,8 @@ tabel + interpretasi, akhiri dengan kesimpulan kualitas analisa yang mengikuti h
 **Firebase**: setelan App Check di Firebase Console hanya diubah atas persetujuan pengguna; keadaannya dicatat di memori proyek, jangan ditulis di repositori publik ini.
   Kunci di `firebase-config.js` adalah kunci publik web (bukan rahasia). Rahasia lain hanya di GitHub Secrets / Cloudflare.
 
+**Aturan sumber skrip website (CSP)**: `tools/bangun/csp_skrip.js` memasang `script-src` di header Hosting saat terbit (sidik skrip sebaris dihitung di CI). Jangan memakai `eval`, `new Function`, atau atribut `onclick`/`onchange` di HTML; pakai `addEventListener`. Skrip luar selain layanan Google untuk Firebase harus ditambahkan ke daftar `LUAR` di alat itu. Dijaga `cek_statis`.
+
 **Excel berumus** (`excel-analisa.js`, ExcelJS dimuat malas): nama berkas `excel_analisa-Hidrologi_<nama pekerjaan>_<tanggal>.xlsx`; nama sel tidak boleh mirip alamat
   sel (b1, L2, Lm1, tau3; Excel menolaknya, LibreOffice tidak) dan tidak peka huruf besar; hindari fungsi Excel baru (pakai NORMSINV, GAMMAINV); tulis `EXP(0-(x)^p)`.
   Sebelum diunduh, `ujiExcel` menghitung semua rumus (`excel-hitung.js`) dan membandingkan pasangan yang didaftarkan lewat `uji(kelompok, nama, ws, sel, nilai aplikasi)`; beda > 0,1% atau sel galat menahan berkas.
