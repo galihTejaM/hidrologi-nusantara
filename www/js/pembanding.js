@@ -141,7 +141,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 document.addEventListener('change',async e=>{const t=e.target;if(!t||!t.closest||!t.closest('#pbbox'))return;
  if(t.id==='pbdata'){try{const o=JSON.parse(t.value||'{}');PB.e=Array.isArray(o.e)?o.e.filter(x=>x&&JN[x.j]&&typeof x.tx==='string').slice(0,30):[];PB.hms=o.hms?1:0}catch(_){}re();return}
  if(t.id==='pbj'){jenis();return}
- if(t.id==='pbfile'){const fl=t.files&&t.files[0];if(!fl)return;try{let tx;if(/\.xlsx?$/i.test(fl.name)){if(typeof XLSX==='undefined'){say('Pustaka Excel belum dimuat, coba lagi sebentar.');return}const wb=XLSX.read(await fl.arrayBuffer(),{type:'array'});tx=XLSX.utils.sheet_to_csv(wb.Sheets[wb.SheetNames[0]],{FS:'\t',blankrows:false})}else tx=await fl.text();
+ if(t.id==='pbfile'){const fl=t.files&&t.files[0];if(!fl)return;try{let tx;if(/\.xlsx?$/i.test(fl.name)){await HidroXlsx();if(typeof XLSX==='undefined'){say('Pustaka Excel belum dimuat, coba lagi sebentar.');return}const wb=XLSX.read(await fl.arrayBuffer(),{type:'array'});tx=XLSX.utils.sheet_to_csv(wb.Sheets[wb.SheetNames[0]],{FS:'\t',blankrows:false})}else tx=await fl.text();
   $('pbtx').value=tx.slice(0,MAXTX);if(!$('pbnm').value)$('pbnm').value=fl.name.replace(/\.[^.]+$/,'').slice(0,60);say('Berkas terbaca. Tekan Tambahkan.')}catch(err){say('Berkas gagal dibaca.')}t.value='';return}
  // ditunda sebentar: bila langsung digambar ulang, isian berikutnya yang baru diketuk hilang sebelum sempat diketik
  if(['pbtr','pbdt','pbt1','pbt2','pbnse','pbpb'].includes(t.id))re()});
