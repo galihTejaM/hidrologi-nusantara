@@ -89,17 +89,22 @@ const aturan=(ubah=x=>x)=>fetch('http://127.0.0.1:8080/emulator/v1/projects/demo
  await A.check('input[name="pbjn"][value="valid"]');await sleep(200);cek('Data valid: label deskripsi wajib muncul',/wajib, minimal 50/.test(await A.textContent('#pbct')));
  await A.fill('#pbc','Data GPM IMERG 1998–2024.');await A.click('[data-pb="kirim"]');await sleep(500);cek('deskripsi < 50 karakter ditolak',/minimal 50 karakter/.test(await A.textContent('#pbm')),await A.textContent('#pbm'));
  await A.fill('#pbc','Data GPM IMERG harian 1998–2024 tanpa koreksi bias, dibandingkan dengan pos hujan BMKG terdekat.');await sleep(200);cek('penghitung karakter hijau saat 50 atau lebih',await A.$eval('#pbhit',e=>e.classList.contains('cuk')));await shot(A,'12b_terbit_valid');
- await A.click('[data-pb="kirim"]');await sleep(1500);
+ cek('publikasi baru: kotak tampilkan email tidak dicentang, keterangan siapa yang melihat tampil',!(await A.isChecked('#pbem'))&&/semua pengguna yang sudah masuk/.test(await A.textContent('.pbmket')));
+ await A.check('#pbem');await A.click('[data-pb="kirim"]');await sleep(1500);
  const pubA=await A.evaluate(()=>HidroPublik.ringkasan(HidroProyek.current()));const pidA=await A.evaluate(()=>HidroProyek.current().id);cek('ringkasan publikasi berisi CN 80',pubA.das.CN===80,pubA.das);
  cek('ringkasan memuat data baru: R100/R2, uji data, hujan wilayah, ARF, PMP, Qp PMF',pubA.hujan.r12>1&&pubA.hujan.r12<4&&pubA.hujan.uji&&pubA.hujan.uji.pc===0&&pubA.hujan.uji.ud===true&&pubA.hujan.wil&&pubA.hujan.arf===1&&pubA.banjir.pmp>0&&pubA.banjir.qpmf>pubA.banjir.scs&&Object.keys(pubA.hujan).length<=14&&Object.keys(pubA.banjir).length<=10,{h:pubA.hujan,b:pubA.banjir});
  {const q=await A.evaluate(()=>{BC.use=true;BC.meth='qm';BC.qmEkor='p95';bcCompute();const r=HidroPublik.ringkasan(HidroProyek.current());BC.use=false;BC.qmEkor='p100';bcCompute();return r.data.bias});cek('koreksi bias tersimpan sebagai metode, ekor, koefisien, status',q&&q.m==='qm'&&q.ek==='p95'&&q.k>1&&/VALID/.test(q.st),q)}
+ await A.evaluate(()=>HidroUI.closeSheet&&HidroUI.closeSheet());await sleep(300);await A.click('[data-ui="menu"]');await sleep(400);await A.click('[data-pbm]');await sleep(1200);
+ cek('perbarui publikasi lama: pilihan email yang tersimpan tetap dicentang',await A.isChecked('#pbem'));await A.evaluate(()=>HidroUI.closeSheet());await sleep(300);
  // Budi membuat pekerjaan pribadi lain (CN 65, kala ulang lain) dan mempublikasikannya
  await Promise.all([B.waitForNavigation(),B.evaluate(()=>HidroProyek.create({name:'DAS Pembanding Budi',meta:{prov:'Jawa Timur',lokasi:'Kab. Malang, Sungai Brantas hulu'}}))]);
  await B.waitForFunction(()=>HidroProyek.current()&&!document.documentElement.classList.contains('restoring'),null,{timeout:30000});await sleep(1500);
  await keTab(B,4);await isi(B,'iCN','65');await isi(B,'iA',String(+(await nilai(B,'iA'))*0.6));await sleep(2500);
  await B.click('[data-ui="menu"]');await sleep(400);await B.click('[data-pbm]');await sleep(1200);await B.check('input[name="pbjn"][value="dummy"]');
  // aturan server lama (belum mengenal nilai): detail tetap terkirim, hanya tanpa kesimpulan
+ cek('Budi tidak mencentang email: kotak kosong saat terbit',!(await B.isChecked('#pbem')));
  await aturan(x=>x.replace(",'nilai']","]"));await B.click('[data-pb="kirim"]');await sleep(2500);
+ {const e=await B.evaluate(async()=>{const {doc,getDoc}=await import('./lib/firebase/firebase-firestore.js'),x=await getDoc(doc(HidroCloud.db(),'publik',HidroCloud.user().uid+'_'+HidroProyek.current().id));return x.exists()?x.data().profil.email:null});cek('publikasi tanpa centang tidak menyimpan email',e==='',e)}
  {const d=await B.evaluate(async()=>{const {doc,getDoc}=await import('./lib/firebase/firebase-firestore.js'),x=await getDoc(doc(HidroCloud.db(),'publik',HidroCloud.user().uid+'_'+HidroProyek.current().id,'detail','isi'));return x.exists()?{qT:x.data().qT.length,nilai:'nilai' in x.data()}:null});
   cek('aturan server lama: detail publikasi tetap terkirim tanpa kesimpulan',d&&d.qT>=6&&!d.nilai,d)}await aturan();
  const asing=await B.evaluate(async()=>{try{const {doc,setDoc}=await import('./lib/firebase/firebase-firestore.js');await setDoc(doc(HidroCloud.db(),'publik',HidroCloud.user().uid+'_x1234'),{uid:'orang-lain',judul:'x'});return 'lolos'}catch(e){return e.code}});
@@ -153,6 +158,7 @@ const aturan=(ubah=x=>x)=>fetch('http://127.0.0.1:8080/emulator/v1/projects/demo
  await C2.click('[data-so="tutup"]');await sleep(200);cek('komentar disembunyikan',(await C2.$$('.pbkm')).length===0);
  await C2.click('[data-so="buka"]');await sleep(200);
  const dtl=await C2.textContent('#pubv');
+ cek('publikasi Budi tanpa centang: email tidak tampil di Ruang publikasi',!(await C2.textContent('#pubv')).includes('budi@uji.id')&&!(await C2.evaluate(()=>document.body.innerText.includes('budi@uji.id'))));
  cek('detail: nama profil + email + data stasiun/GPM/zona waktu',dtl.includes('Ani Hidro')&&dtl.includes('ani@uji.id')&&dtl.includes('Titik GPM dipakai')&&dtl.includes('Nama stasiun hujan')&&dtl.includes('Zona waktu'),dtl.slice(0,200));
  await C2.evaluate(()=>document.querySelector('.pbtab').scrollIntoView());await C2.screenshot({path:(require('./folder').TMP+'/pt/bersama_21_data.png')});
  await C2.evaluate(()=>document.getElementById('pubv').scrollTo(0,0));

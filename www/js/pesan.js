@@ -2,6 +2,7 @@
 // dm/{uidA}_{uidB} (uid diurutkan): anggota [2 uid], nama {uid:nama}, akhir {uid,teks,at}, baca {uid:waktu}
 // dm/{id}/pesan/*: {uid, teks, at}. Hanya kedua orang itu yang bisa membaca/menulis (firestore.rules).
 import {doc,getDoc,setDoc,updateDoc,collection,query,where,orderBy,limit,onSnapshot,serverTimestamp} from '../lib/firebase/firebase-firestore.js';
+import {kirim as kirimBatas,MAKS} from './batas-kirim.js';
 
 const T=(s,v)=>window.T?window.T(s,v):s,L=()=>window.HidroI18n?HidroI18n.locale():'id-ID';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -54,8 +55,8 @@ function obrolan(id,nama){const u=me();aktif=id;if(unChat){unChat();unChat=null}
   el.scrollTop=el.scrollHeight;
   const dd=daftar[id];if(dd&&belum(dd))updateDoc(doc(db(),'dm',id),{['baca.'+u.uid]:serverTimestamp()}).catch(()=>{})},()=>{const el=document.getElementById('dcl');if(el)el.innerHTML='<p class="tsm">'+T('Pesan tidak bisa dimuat.')+'</p>'})}
 document.addEventListener('submit',async e=>{if(e.target.id!=='dcf')return;e.preventDefault();const id=document.getElementById('sheet').dataset.dmv,ta=document.getElementById('dct'),teks=ta.value.trim().slice(0,1000);if(!teks)return;const u=me();ta.value='';
- try{await setDoc(doc(collection(db(),'dm',id,'pesan')),{uid:u.uid,teks,at:serverTimestamp()});await updateDoc(doc(db(),'dm',id),{akhir:{uid:u.uid,teks:teks.slice(0,120),at:serverTimestamp()},['baca.'+u.uid]:serverTimestamp()})}
- catch(err){ta.value=teks;toast(T('Pesan gagal terkirim: {e}',{e:err.code||err.message}))}});
+ try{await kirimBatas(db(),u.uid,async(tx,laju)=>{laju();tx.set(doc(collection(db(),'dm',id,'pesan')),{uid:u.uid,teks,at:serverTimestamp()});tx.update(doc(db(),'dm',id),{akhir:{uid:u.uid,teks:teks.slice(0,120),at:serverTimestamp()},['baca.'+u.uid]:serverTimestamp()})})}
+ catch(err){ta.value=teks;toast(err.code==='batas-harian'?T('Batas {n} pesan per hari sudah tercapai. Coba lagi besok.',{n:MAKS}):T('Pesan gagal terkirim: {e}',{e:err.code||err.message}))}});
 document.addEventListener('keydown',e=>{if(e.target.id==='dct'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();document.getElementById('dcf').requestSubmit()}});
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-dm],[data-dmk],[data-ui="pesan"],[data-ui="penyusun"]');if(!t)return;
  if(t.dataset.ui==='pesan')return kotak();

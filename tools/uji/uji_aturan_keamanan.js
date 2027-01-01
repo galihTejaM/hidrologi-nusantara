@@ -10,6 +10,10 @@ async function cek(nama,p){try{await p;ok++;console.log('  ✓',nama)}catch(e){g
  await env.clearFirestore();
  const ctx=u=>env.authenticatedContext(u,{email:u+'@x.id'}).firestore();
  const A=ctx('ani'),B=ctx('budi'),M=ctx('maling'),X=env.unauthenticatedContext().firestore(),ts=serverTimestamp();
+ // batas kirim pesan: setiap pesan ditulis bersama laju/{uid}. Sebelum tiap kirim, jeda 2 detik dianggap sudah lewat.
+ const lajuMulai=Timestamp.fromMillis(Date.now()-3600e3);
+ const siapLaju=(uid,x)=>env.withSecurityRulesDisabled(c=>setDoc(doc(c.firestore(),'laju/'+uid),Object.assign({at:Timestamp.fromMillis(Date.now()-10e3),mulai:lajuMulai,n:1},x||{})));
+ const L=async(F,uid,isi)=>{await siapLaju(uid);const b=writeBatch(F);isi(b);b.set(doc(F,'laju/'+uid),{at:ts,mulai:lajuMulai,n:2});return b.commit()};
  console.log('Pekerjaan pribadi');
  await cek('tanpa login tidak bisa menulis users/ani',assertFails(setDoc(doc(X,'users/ani/projects/p1'),{name:'x'})));
  await cek('tanpa login tidak bisa membaca users/ani',assertFails(getDoc(doc(X,'users/ani'))));
@@ -33,8 +37,8 @@ async function cek(nama,p){try{await p;ok++;console.log('  ✓',nama)}catch(e){g
  const pub={uid:'maling',pembuat:'<img src=x onerror=alert(1)>',instansi:'',judul:'<script>alert(1)</script>',lokasi:'',prov:'',catatan:'',das:{A:'<b>x</b>'},hujan:{},banjir:{},dibuat:ts,diubah:ts};
  await cek('teks HTML tetap tersimpan sebagai teks (diuji aman di tampilan oleh uji_xss)',assertSucceeds(setDoc(doc(M,'publik/maling_abcd'),pub)));
  await cek('judul > 100 huruf ditolak',assertFails(setDoc(doc(M,'publik/maling_abce'),Object.assign({},pub,{judul:'x'.repeat(101)}))));
- await cek('komentar > 500 huruf ditolak',assertFails(setDoc(doc(B,'publik/maling_abcd/komentar/k1'),{uid:'budi',nama:'B',teks:'x'.repeat(501),at:ts})));
- await cek('komentar atas nama uid lain ditolak',assertFails(setDoc(doc(B,'publik/maling_abcd/komentar/k2'),{uid:'ani',nama:'Ani',teks:'x',at:ts})));
+ await cek('komentar > 500 huruf ditolak',assertFails(L(B,'budi',b=>b.set(doc(B,'publik/maling_abcd/komentar/k1'),{uid:'budi',nama:'B',teks:'x'.repeat(501),at:ts}))));
+ await cek('komentar atas nama uid lain ditolak',assertFails(L(B,'budi',b=>b.set(doc(B,'publik/maling_abcd/komentar/k2'),{uid:'ani',nama:'Ani',teks:'x',at:ts}))));
  await cek('emoji di luar daftar ditolak',assertFails(setDoc(doc(B,'publik/maling_abcd/reaksi/budi'),{e:'💩',at:ts})));
  const det=(n)=>setDoc(doc(M,'publik/maling_abcd/detail/isi'),{v:1,qT:[],hg:{},uji:[],nilai:n});
  await cek('detail dengan kesimpulan hasil diterima',assertSucceeds(det({hss:'S',nsd:17,cr:{S:194.4},cek:[14,5,0]})));
@@ -100,8 +104,27 @@ async function cek(nama,p){try{await p;ok++;console.log('  ✓',nama)}catch(e){g
  await cek('admin tidak ikut terkunci',assertSucceeds(setDoc(doc(S,'users/super/projects/p'),{name:'x'})));
  // arsip Ruang chat: tanda Admin hanya dari superadmin, sama dengan pesan aslinya
  let nr=0,nk={};await env.withSecurityRulesDisabled(async c=>{const d=await getDoc(doc(c.firestore(),'ruangInfo/hitung'));nr=d.exists()?d.data().n:0});
- const kirim=(F,uid,arsip)=>{const b=writeBatch(F);b.set(doc(F,'ruang/'+nr%350),{uid,teks:'halo',at:ts});b.set(doc(F,'ruangInfo/hitung'),{n:nr+1});b.set(doc(F,'skor/'+uid),{n:(nk[uid]||0)+1});b.set(doc(F,'arsip/'+uid+nr),{uid,nama:uid,teks:'halo',at:ts,...arsip});return b.commit().then(()=>{nr++;nk[uid]=(nk[uid]||0)+1})};
+ const kirim=(F,uid,arsip)=>{const b=writeBatch(F);b.set(doc(F,'ruang/'+nr%350),{uid,teks:'halo',at:ts});b.set(doc(F,'ruangInfo/hitung'),{n:nr+1});b.set(doc(F,'skor/'+uid),{n:(nk[uid]||0)+1});b.set(doc(F,'arsip/'+uid+nr),{uid,nama:uid,teks:'halo',at:ts,...arsip});b.set(doc(F,'laju/'+uid),{at:ts,mulai:lajuMulai,n:2});return siapLaju(uid).then(()=>b.commit()).then(()=>{nr++;nk[uid]=(nk[uid]||0)+1})};
  await cek('arsip pesan pengguna biasa bertanda admin ditolak',assertFails(kirim(M,'maling',{admin:true})));
  await cek('arsip pesan pengguna biasa tanpa tanda diterima',assertSucceeds(kirim(M,'maling',{})));
  await cek('arsip pesan superadmin bertanda admin diterima',assertSucceeds(kirim(S,'super',{admin:true})));
+ // batas kirim pesan: laju/{uid} wajib ditulis bersama pesan, jeda > 2 detik, maks. 300 per 24 jam, tidak bisa diulang dari nol
+ console.log('Batas kirim pesan');
+ {const kom=(F,uid,k)=>b=>b.set(doc(F,'publik/maling_abcd/komentar/'+k),{uid,nama:uid,teks:'tes batas',at:ts});
+  const satu=(F,uid,k,laju)=>{const b=writeBatch(F);kom(F,uid,k)(b);if(laju)b.set(doc(F,'laju/'+uid),laju);return b.commit()};
+  await env.withSecurityRulesDisabled(c=>deleteDoc(doc(c.firestore(),'laju/budi')));
+  await cek('komentar tanpa catatan batas kirim ditolak',assertFails(satu(B,'budi','b0')));
+  await cek('pesan pertama: hitungan baru mulai dari 1',assertSucceeds(satu(B,'budi','b1',{at:ts,mulai:ts,n:1})));
+  const l1=(await getDoc(doc(B,'laju/budi'))).data();
+  await cek('pesan kedua kurang dari 2 detik ditolak',assertFails(satu(B,'budi','b2',{at:ts,mulai:l1.mulai,n:2})));
+  await cek('melompati hitungan ditolak',assertFails((async()=>{await siapLaju('budi',{mulai:l1.mulai,n:1});return satu(B,'budi','b3',{at:ts,mulai:l1.mulai,n:5})})()));
+  await cek('sesudah 2 detik pesan berikutnya diterima',assertSucceeds((async()=>{await siapLaju('budi',{mulai:l1.mulai,n:1});return satu(B,'budi','b4',{at:ts,mulai:l1.mulai,n:2})})()));
+  await cek('pesan ke-301 dalam 24 jam ditolak',assertFails((async()=>{await siapLaju('budi',{n:300});return satu(B,'budi','b5',{at:ts,mulai:lajuMulai,n:301})})()));
+  await cek('mengulang hitungan sebelum 24 jam ditolak',assertFails((async()=>{await siapLaju('budi',{n:300});return satu(B,'budi','b6',{at:ts,mulai:ts,n:1})})()));
+  await cek('sesudah 24 jam hitungan mulai lagi dari 1',assertSucceeds((async()=>{await siapLaju('budi',{n:300,mulai:Timestamp.fromMillis(Date.now()-25*3600e3)});return satu(B,'budi','b7',{at:ts,mulai:ts,n:1})})()));
+  await cek('pemilik tidak bisa menghapus catatan batas kirimnya',assertFails(deleteDoc(doc(B,'laju/budi'))));
+  await cek('catatan batas kirim orang lain tidak bisa dibaca',assertFails(getDoc(doc(M,'laju/budi'))));
+  await cek('catatan batas kirim orang lain tidak bisa ditulis',assertFails(setDoc(doc(M,'laju/budi'),{at:ts,mulai:ts,n:1})));
+  await cek('catatan batas kirim tanpa pesan pun mengikuti aturan jeda',assertFails(setDoc(doc(B,'laju/budi'),{at:ts,mulai:ts,n:1})));
+  await cek('superadmin bisa menghapus catatan batas kirim',assertSucceeds(deleteDoc(doc(S,'laju/budi'))))}
  console.log(`${ok} lulus, ${gagal} gagal`);await env.cleanup();process.exit(gagal?1:0)})();
