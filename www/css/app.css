@@ -509,7 +509,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .hnum small{font-size:11px;color:var(--mu)}.hnum b{font-size:16px;color:var(--tx);font-variant-numeric:tabular-nums}
 @media (max-width:760px){html:not(.home) main{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}}
 /* ===== Tabel panjang diringkas ===== */
-.sc.tcut{max-height:238px!important;overflow:hidden!important;position:relative;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.sc.tcut{max-height:238px!important;overflow-x:auto!important;overflow-y:hidden!important;position:relative;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
 .tcbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;margin:6px 0 4px;border:1px dashed var(--bd);border-radius:12px;background:transparent;color:var(--c1);font:inherit;font-weight:600;font-size:14px;cursor:pointer}
 .tcbtn:active{background:var(--ac)}
 /* UI 4: ikon garis pengganti emoji */
@@ -744,6 +744,8 @@ details.dadv>.dg{margin-top:8px}
 .chb{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:4px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx);font:inherit;font-size:12.5px;line-height:1.2;cursor:pointer;white-space:nowrap}
 .chb svg{flex:none;color:var(--mu)}.chb:hover{border-color:var(--c1)}.chb:hover svg{color:var(--c1)}.chb:active{background:var(--ac)}.chb.sib{opacity:.6;cursor:progress}
 .chb .chbs{display:none}
+/* HP: tombol alat grafik minimal 40 px supaya mudah disentuh (audit 31 Des 2026) */
+@media (pointer:coarse){main .chb{min-height:40px}}
 @media (max-width:440px){.chtb{gap:4px}.chb{padding:4px 8px;font-size:12px}.chb .chbl{display:none}.chb .chbs{display:inline}}
 .lgp{gap:4px 12px}.lgp .lgc{cursor:pointer;gap:5px;padding:2px 0;color:var(--tx)}.lgp .lgc input{margin:0;width:16px;height:16px;accent-color:var(--c1);cursor:pointer}.lgp .lgc.off{color:var(--mu)}.lgp .lgc.off i{opacity:.35}
 .lgp .lgb{margin-left:auto;display:inline-flex;gap:10px}.lgp .lgb button{border:0;background:none;color:var(--c1);font:inherit;font-size:12.5px;cursor:pointer;padding:2px 0}

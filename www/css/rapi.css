@@ -12,6 +12,8 @@ html.rapi main section .cc{position:relative}
 html.rapi main section .cc>h2{padding-right:36px}
 html.rapi main section .cc>h2 .ccb{position:absolute;right:8px;top:9px;width:30px!important;height:30px!important;border-radius:8px!important;background:transparent;border-color:transparent}
 html.rapi main section .cc>h2:hover .ccb{border-color:var(--bd)}
+/* HP: tombol lipat kartu 40 px supaya mudah disentuh (audit 31 Des 2026) */
+@media (pointer:coarse){html.rapi main section .cc>h2{padding-right:46px}html.rapi main section .cc>h2 .ccb{right:4px;top:4px;width:40px!important;height:40px!important}}
 html.rapi main section .cc.min{padding-top:11px!important;padding-bottom:11px!important}
 html.rapi main section .cc.min>h2{margin:0}
 /* subbab diringkas: ringkasan nilai di baris kedua, rata kiri setelah nomor */
