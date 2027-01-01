@@ -25,7 +25,15 @@ async function baca(a,cache,b){const r=await fetch(a.f,{cache});if(!r.ok)return 
  else{const x=new Uint8Array(await r.arrayBuffer());n=x.length;if(n<=a.n)isi.set(x)}
  if(n!==a.n)return {n,why:T('ukuran {a} B, seharusnya {b} B',{a:n,b:a.n})};
  return {n,why:hex(await crypto.subtle.digest('SHA-256',isi))===a.h?'':T('isi berubah (checksum tidak cocok)')}}
-async function scanAssets(){let man;try{const r=await fetch('asset-manifest.json',{cache:'no-store'});if(!r.ok)return {skip:true};man=await r.json()}catch(_){return {skip:true}}
+// Daftar aset harus dari build yang sama dengan halaman ini. Alamatnya diberi nomor build supaya salinan lama di cache mana pun
+// (browser, jaringan) tidak terpakai; bila tetap berbeda, diminta sekali lagi dengan alamat unik, lalu pemindaian dilewati
+// daripada menyatakan berkas yang benar sebagai rusak (kejadian 1 Jan 2027: daftar 29 Des dibandingkan dengan berkas 0.10.46).
+const buildHal=()=>{const m=document.querySelector('meta[name="versi-aplikasi"]');return m?+m.dataset.build||0:0};
+async function ambilDaftar(q){const r=await fetch('asset-manifest.json'+q,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
+async function scanAssets(){let man;const bh=buildHal();
+ try{man=await ambilDaftar(bh?'?b='+bh:'');
+  if(bh&&+man.build!==bh){man=await ambilDaftar('?b='+bh+'&t='+Date.now());if(+man.build!==bh)return {skip:true,why:'daftar-beda',daftar:man.build||null,halaman:bh}}}
+ catch(_){return {skip:true}}
  let dulu='';try{dulu=localStorage.getItem(UTUH)}catch(_){}
  if(man.dibuat&&dulu===man.dibuat)return {skip:true,why:'utuh'};
  if(!(window.crypto&&crypto.subtle))return {skip:true,why:'crypto'};
