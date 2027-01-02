@@ -1,0 +1,5 @@
+// Kartu 10.4: keterangan banjir yang dialirkan dan aliran dasarnya di layar peta
+Sejak jam ke-# hanya aliran dasar yang masuk, # m³/s di akhir simulasi.	From hour # only baseflow enters, # m³/s at the end of the simulation.	从第 # 小时起仅有基流流入，模拟结束时为 # m³/s。	# 時間目以降は基底流量だけが流入し、計算終了時は # m³/s です。
+Sejak jam ke-# hanya aliran dasar yang masuk, dan tetap # m³/s sejak jam ke-#.	From hour # only baseflow enters, held at # m³/s from hour #.	从第 #1 小时起仅有基流流入，并从第 #3 小时起保持 #2 m³/s。	#1 時間目以降は基底流量だけが流入し、#3 時間目からは #2 m³/s で一定です。
+Aliran dasar # m³/s tetap masuk sesudah banjir lewat.	Baseflow of # m³/s keeps entering after the flood has passed.	洪水过后仍有 # m³/s 的基流流入。	洪水が過ぎた後も基底流量 # m³/s が流入します。
+Hidrograf habis di jam ke-#, lalu debitnya dianggap tetap # m³/s.	The hydrograph ends at hour #; the discharge is then held at # m³/s.	过程线在第 # 小时结束，之后流量按 # m³/s 保持不变。	ハイドログラフは # 時間目で終わり、その後の流量は # m³/s で一定とします。
