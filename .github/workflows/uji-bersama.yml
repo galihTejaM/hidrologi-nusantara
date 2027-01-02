@@ -7,6 +7,10 @@ on:
     paths:
       - "www/js/bersama.js"
       - "www/js/cloud.js"
+      - "www/js/ruang.js"
+      - "tools/uji/uji_nama_profil.js"
+      - "tools/uji/uji_ruang.js"
+      - "tools/uji/uji_xss_lanjut.js"
       - "www/css/bersama.css"
       - "www/js/i18n-bersama.js"
       - "firestore.rules"
@@ -89,6 +93,21 @@ jobs:
           NODE_PATH: /tmp/pw/node_modules
           UJI_TMP: /tmp/hasil
         run: node tools/uji/uji_undangan.js
+
+      - name: Uji nama profil sampai 25 karakter (HP 360 px dan laptop)
+        env:
+          NODE_PATH: /tmp/pw/node_modules
+          UJI_TMP: /tmp/hasil
+        run: node tools/uji/uji_nama_profil.js
+
+      - name: Uji Ruang chat dan nama berisi HTML
+        if: always()
+        env:
+          NODE_PATH: /tmp/pw/node_modules
+          UJI_TMP: /tmp/hasil
+        run: |
+          node tools/uji/uji_ruang.js
+          node tools/uji/uji_xss_lanjut.js
 
       - name: Uji pita pemeliharaan (HP 360 px dan laptop)
         env:

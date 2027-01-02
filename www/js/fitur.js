@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2027-01-02e',items:[
+ baru:[{id:'2027-01-02f',items:[
+   {i:'chat',t:'Nama profil sampai 25 karakter',p:'Di Ruang chat nama panjang disingkat; nama lengkapnya tampil di profil pengirim.'}]},
+  {id:'2027-01-02e',items:[
    {i:'doc',t:'Proyek HEC-HMS siap buka',p:'Kartu 11.4 mengunduh proyek HEC-HMS 4.14 berisi sub-DAS, Muskingum, dan hujan semua kala ulang.'}]},
   {id:'2027-01-02d',items:[
    {i:'check',t:'Uji dengan HEC-HMS asli',p:'Tab 12 menampilkan hasil 17 kasus dari program HEC-HMS asli di samping hitungan aplikasi, dan ikut dalam Lampiran D laporan.'}]},
