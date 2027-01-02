@@ -42,7 +42,7 @@ window.HidroFitur={
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
  baru:[{id:'2027-01-02c',items:[
-   {i:'grid',t:'Kotak hasil sejajar',p:'Kartu pekerjaan di beranda menampilkan hasil dalam satu baris, ditambah jumlah sub-DAS dan titik GPM yang dipakai.'}]},
+   {i:'chart',t:'Kotak hasil sejajar',p:'Kartu pekerjaan di beranda menampilkan hasil dalam satu baris, ditambah jumlah sub-DAS dan titik GPM yang dipakai.'}]},
   {id:'2027-01-02b',items:[
    {i:'eye',t:'Huruf baru',p:'Seluruh aplikasi kini memakai huruf yang sama dengan halaman muka.'}]},
   {id:'2027-01-02a',items:[
