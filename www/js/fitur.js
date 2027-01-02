@@ -41,7 +41,9 @@ window.HidroFitur={
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2027-01-01c',items:[
+ baru:[{id:'2027-01-02a',items:[
+   {i:'save',t:'Daftar salinan cadangan',p:'Panel admin menampilkan salinan cadangan yang tersimpan dan tombol ke halaman pemulihan, lengkap dengan tombol salin tanggal dan uid akun.'}]},
+  {id:'2027-01-01c',items:[
    {i:'save',t:'Cadangan data setiap malam',p:'Data cloud semua akun dicadangkan setiap malam dalam keadaan terkunci, sehingga bisa dipulihkan bila ada yang terhapus atau rusak.'}]},
   {id:'2027-01-01b',items:[
    {i:'star',t:'Nomor versi 1.0',p:'Nomor versi kini dimulai dari 1.0 dan naik sendiri setiap terbitan. Pembaruan di HP dan website tetap berjalan seperti biasa.'}]},

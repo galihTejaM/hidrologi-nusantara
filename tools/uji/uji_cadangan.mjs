@@ -21,7 +21,7 @@ function kvTiruan() {
   return { m, async get(k, t) { if (!m.has(k)) return null;const v = m.get(k).v;return t === 'json' ? JSON.parse(v) : v; },
     async put(k, v, o = {}) { m.set(k, { v, meta: o.metadata }); }, async delete(k) { m.delete(k); },
     async list({ prefix = '', cursor }) { const semua = [...m.keys()].filter((k) => k.startsWith(prefix)).sort(), i = +(cursor || 0), s = semua.slice(i, i + 5);
-      return { keys: s.map((name) => ({ name })), list_complete: i + 5 >= semua.length, cursor: String(i + 5) }; } };
+      return { keys: s.map((name) => ({ name, metadata: m.get(name).meta })), list_complete: i + 5 >= semua.length, cursor: String(i + 5) }; } };
 }
 const commit = async (writes) => { const r = await fetch(DASAR + ':commit', { method: 'POST', headers: OWN, body: JSON.stringify({ writes }) });if (!r.ok) throw new Error('commit ' + r.status + ' ' + await r.text()); };
 const dok = (p, fields) => ({ update: { name: NAMA + '/' + p, fields } });
@@ -71,13 +71,15 @@ console.log('3. Simpan 14 malam');
 for (let h = 1; h <= 16; h++) await I.cadangkan(env(), { kv, sekarang: T0 + h * 864e5 });
 const sisa = [...kv.m.keys()].filter((k) => k.startsWith('cadangan/')).sort();
 cek('hanya 14 salinan terbaru yang disimpan', sisa.length === 14 && sisa[0] === 'cadangan/2027-01-05' && sisa[13] === 'cadangan/2027-01-18', sisa);
+{ const st3 = await kv.get('status', 'json'), d = st3.daftar || [];
+  cek('status memuat daftar 14 salinan, terbaru dulu, dengan ukuran dan jumlah dokumen (tanpa kv.list saat Panel admin dibuka)', d.length === 14 && d[0].t === '2027-01-18' && d[13].t === '2027-01-05' && d.every((x) => x.u > 0 && x.n === TOTAL) && st3.salinan === 14, d.slice(0, 2)); }
 
 console.log('4. Batas bacaan dan kegagalan');
 const sebelum = [...kv.m.keys()].length;
 const r2 = await I.cadangkan(env({ MAKS_BACA: '100' }), { kv, sekarang: T0 + 20 * 864e5 });
 const st2 = await kv.get('status', 'json');
 cek('dokumen lebih dari batas bacaan: berhenti sebelum membaca isi, tidak ada salinan baru', !r2.ok && r2.galat === 'terlalu-banyak' && [...kv.m.keys()].length === sebelum, r2);
-cek('status gagal tetap menyebut cadangan terakhir yang berhasil', !st2.ok && st2.galat === 'terlalu-banyak' && st2.terakhirBerhasil && st2.terakhirBerhasil < st2.dibuat, st2);
+cek('status gagal tetap menyebut cadangan terakhir yang berhasil dan daftar salinan yang masih ada', !st2.ok && st2.galat === 'terlalu-banyak' && st2.terakhirBerhasil && st2.terakhirBerhasil < st2.dibuat && (st2.daftar || []).length === 14, st2);
 const r3 = await I.cadangkan(env({ KUNCI_CADANGAN: '' }), { kv, sekarang: T0 + 21 * 864e5 });
 cek('kunci cadangan belum diisi: gagal dengan pesan jelas', !r3.ok && /kunci cadangan/.test(r3.galat), r3);
 const r4 = await I.cadangkan(env({ FIRESTORE_URL: HOST + '/v1/projects/tidak-ada/databases/(default)/documents', FIRESTORE_TOKEN: 'salah' }), { kv, sekarang: T0 + 22 * 864e5 });
@@ -99,6 +101,7 @@ console.log('5. Akses Google dengan akun layanan');
 console.log('6. Status untuk Panel admin');
 { const e = { CADANGAN: kv }, tanya = (p, asal, m = 'GET') => worker.fetch(new Request('https://cadangan.example' + p, { method: m, headers: asal ? { Origin: asal } : {} }), e);
   const a = await tanya('/status', 'https://hidrologinusantara.my.id'), j = await a.json();
+  cek('GET /status: daftar salinan hanya tanggal, ukuran, jumlah dokumen', Array.isArray(j.daftar) && j.daftar.length === 14 && j.daftar.every((x) => Object.keys(x).sort().join() === 'n,t,u'), j.daftar && j.daftar[0]);
   cek('GET /status: ringkasan tanpa isi data, boleh dibaca website aplikasi', a.status === 200 && a.headers.get('Access-Control-Allow-Origin') === 'https://hidrologinusantara.my.id' && 'terakhirBerhasil' in j && !JSON.stringify(j).includes('Ani') && !('jumlah' in j), j);
   const b = await tanya('/status', 'https://situs-lain.example');
   cek('situs lain tidak diberi izin CORS', !b.headers.get('Access-Control-Allow-Origin'));
@@ -156,6 +159,7 @@ console.log('8. Dijalankan GitHub Actions lewat API Cloudflare (malam.mjs, salin
   for (let h = 1; h <= 20; h++) kv.m.set('cadangan/2026-11-' + String(h).padStart(2, '0'), { v: Buffer.from('lama'), meta: { dokumen: 1 } });kv.m.set('lain/x', { v: Buffer.from('x') });
   const b = await jalan('malam.mjs', []), sisa = [...kv.m.keys()].filter((x) => x.startsWith('cadangan/')).sort();
   cek('malam kedua: daftar berhalaman terbaca semua, tersisa 14 salinan terbaru, kunci lain tetap', b.kode === 0 && sisa.length === 14 && sisa[13] === 'cadangan/' + hari && kv.m.has('lain/x'), [b.o, sisa.length]);
+  { const d = JSON.parse(kv.m.get('status').v).daftar || [];cek('lewat API: daftar salinan di status = 14 salinan yang tersisa, hari ini paling atas', d.length === 14 && d[0].t === hari && d[0].n === TOTAL && d[13].t === sisa[0].slice(9), d.slice(0, 2)); }
   const sebelumGagal = sisa.join();
   const c = await jalan('malam.mjs', [], { KUNCI_CADANGAN: '' });
   cek('malam gagal (kunci kosong): keluar dengan galat, tidak ada salinan yang dihapus, status gagal tetap menyebut yang terakhir berhasil',
