@@ -17,8 +17,8 @@ html:not(.kontras) :is(main .btn.pri,main .btn.fnx,main .gbtn,#npf .btn.pri,#npf
 html:not(.kontras) :is(main section .btn,main #fakhir .btn,main .chb,main .tcbtn,#npf .btn):not(#_):not(#_):not(.pri,.fnx,.gbtn,.hubg,.gnbd,.hpd,.on,[aria-pressed="true"],.hlgaya .btn,.lpn .btn):not(:disabled):active{background:var(--em-b)!important;box-shadow:inset 0 2px 5px var(--em-dl),inset 0 -1px 0 var(--em-k)!important}
 html:not(.kontras) :is(main .btn.pri,main .btn.fnx,main .gbtn,#npf .btn.pri,#npf .gbtn,.fab):not(#_):not(#_):not(.on,[aria-pressed="true"]):not(:disabled):active{background:var(--em-q)!important;box-shadow:inset 0 3px 7px rgba(0,0,30,.55)!important}
 html:not(.kontras):not(.timbul) :is(main section .btn,main #fakhir .btn,main .chb,main .tcbtn,main .gbtn,#npf .btn,.fab):not(#_):not(.hlgaya .btn,.lpn .btn):not(:disabled):active{transform:translateY(1px)}
-/* tombol utama ikut berbentuk pil di Timbul supaya seragam dengan tombol di sebelahnya */
-html.timbul:not(.kontras) main .btn.pri:not(#_){border-radius:999px}
+/* tombol utama ikut berbentuk pil di Timbul supaya seragam (bentuk dan tinggi 44 px) dengan tombol di sebelahnya */
+html.timbul:not(.kontras) main .btn.pri:not(#_){border-radius:999px;min-height:44px}
 
 /* --- 2. sejajar --- */
 @media (max-width:760px){
