@@ -153,5 +153,5 @@ function ringkas(){const L=typeof LAST!=='undefined'?LAST:null;if(!L||!L.uhS||(!
  PB.e.forEach(e=>{const k=e.k||'S';if(e.j!=='H'){urai(e).rows.forEach(o=>{const[a]=nilaiApp(Q,o.T,e.j,k);rows.push({src:e.nm+(e.j==='R'?', hujan rancangan (mm)':', Qp HSS '+HSN[k]+' (m³/s)'),T:o.T,a,b:o.v})});return}
   const U=urai(e),cm=cmpH(appSeri(e.T,k),U.x,U.y);if(cm)hid.push({src:e.nm+', hidrograf '+tTxt(e.T)+', HSS '+HSN[k],qa:cm.qa,qb:cm.qb,ta:cm.ta,tb:cm.tb,va:cm.va,vb:cm.vb,nse:cm.nse,pb:cm.pb})});
  return{tol:tol(),rows,hid}}
-window.HidroPembanding={ringkas,state:()=>PB,hmsAll:()=>typeof LAST!=='undefined'&&LAST?hmsAll(LAST):null,urai,cmpH,num};
+window.HidroPembanding={ringkas,subsHms,state:()=>PB,hmsAll:()=>typeof LAST!=='undefined'&&LAST?hmsAll(LAST):null,urai,cmpH,num};
 })();
