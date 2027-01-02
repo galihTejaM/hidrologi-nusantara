@@ -168,8 +168,8 @@ const aturan=(ubah=x=>x)=>fetch('http://127.0.0.1:8080/emulator/v1/projects/demo
  await C2.screenshot({path:(require('./folder').TMP+'/pt/bersama_22_chat_privat.png')});await C2.evaluate(()=>HidroUI.closeSheet());
  await A.evaluate(()=>HidroUI.closeSheet());await A.click('[data-ui="home"]');await sleep(1500);
  await A.waitForSelector('[data-ui="pesan"] .tbd',{timeout:10000}).catch(()=>{});cek('Ani melihat tanda pesan baru di beranda',!!await A.$('[data-ui="pesan"] .tbd'));
- {const hn=await A.evaluate(()=>{const c=[...document.querySelectorAll('.hcard')].find(x=>x.querySelector('.hnum'));if(!c)return null;c.scrollIntoView({block:'center'});return {t:c.querySelector('.hnum').innerText,s:c.querySelector('.hct>small:last-child').innerText}});await sleep(300);await shot(A,'24_kartu_hasil');
-  cek('kartu beranda: Qp kala ulang, Qp PMF (berangka), hujan, luas DAS; nama profil bukan potongan email',hn&&/Qp T\d/.test(hn.t)&&/Qp PMF\s*\n?\s*[\d.,]+/.test(hn.t)&&/Hujan/.test(hn.t)&&/mm · T\d/.test(hn.t)&&/Luas/.test(hn.t)&&!/@|ani\b/.test(hn.s),hn)}
+ {const hn=await A.evaluate(()=>{const c=[...document.querySelectorAll('.hcard')].find(x=>x.querySelector('.hnum'));if(!c)return null;c.scrollIntoView({block:'center'});return {t:c.querySelector('.hnum').textContent,s:c.querySelector('.hct>small:last-child').innerText}});await sleep(300);await shot(A,'24_kartu_hasil');
+  cek('kartu beranda: Qp kala ulang, Qp PMF (berangka), hujan, luas DAS; nama profil bukan potongan email',hn&&/Qp T\d/.test(hn.t)&&/Qp PMF\s*[\d.,]+/.test(hn.t)&&/Hujan/.test(hn.t)&&/mm · T\d/.test(hn.t)&&/Luas/.test(hn.t)&&!/@|ani\b/.test(hn.s),hn)}
  await A.click('[data-ui="pesan"]');await sleep(600);await A.screenshot({path:(require('./folder').TMP+'/pt/bersama_23_kotak_pesan.png')});
  await A.click('.dmr');await A.waitForFunction(()=>document.getElementById('dcl')&&document.getElementById('dcl').textContent.includes('BMKG'),null,{timeout:10000}).catch(()=>{});
  cek('Ani membaca chat Citra',(await A.textContent('#dcl')).includes('BMKG'));await A.fill('#dct','Dari BMKG, 2 stasiun: Namlea dan Waeapo.');await A.press('#dct','Enter');await sleep(1500);

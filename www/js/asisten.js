@@ -94,7 +94,7 @@ function konteks(){const P=window.HidroProyek,cur=P&&P.current&&P.current(),k={}
  if(PEMANDU)k.pemandu=PEMANDU; // server menambahkan arahan jawaban ringkas bila field ini ada
  return Object.keys(k).length?k:null}
 // kunci singkat kartu beranda (project.js ringkas) -> nama yang dipahami AI; angka tidak diubah
-const NAMA_HASIL={T:'kala_ulang_langkah5',P24:'hujan_rencana_mm',qs:'Qp_SCS_m3s',qn:'Qp_Snyder_m3s',qi:'Qp_ITB_m3s',qk:'Qp_Nakayasu_m3s',A:'A_km2',CN:'CN',tr:'kala_ulang_ringkas',qr:'Qp_ringkas_m3s',pr:'hujan_ringkas_mm',qpmf:'Qp_PMF_m3s'};
+const NAMA_HASIL={T:'kala_ulang_langkah5',P24:'hujan_rencana_mm',qs:'Qp_SCS_m3s',qn:'Qp_Snyder_m3s',qi:'Qp_ITB_m3s',qk:'Qp_Nakayasu_m3s',A:'A_km2',CN:'CN',tr:'kala_ulang_ringkas',qr:'Qp_ringkas_m3s',pr:'hujan_ringkas_mm',qpmf:'Qp_PMF_m3s',sd:'jumlah_sub_das',gpm:'jumlah_titik_gpm'};
 function hasilTerbaca(h){if(!h||typeof h!=='object')return null;const o={};for(const [a,v] of Object.entries(h)){if(v==null||v==='')continue;o[NAMA_HASIL[a]||a]=typeof v==='number'?+v.toFixed(v<10?3:1):v}return Object.keys(o).length?o:null}
 
 // ---------- hemat token: jawaban lokal tanpa AI + cache jawaban umum di HP ----------

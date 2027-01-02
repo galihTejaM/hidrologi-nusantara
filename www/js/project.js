@@ -43,10 +43,12 @@ function snapshot(){const o={};fields().forEach(([k,el])=>o[k]=valOf(el));return
 function ringkas(p){if(p.tab>=0&&p.tab<=4)p.maks=Math.max(p.maks||0,p.tab+1);
  if(window.HidroKosong&&HidroKosong.blok()){p.hasil=null;return}
  try{const X=typeof LAST!=='undefined'?LAST:null;if(X&&isFinite(X.mS)){
-  // kartu beranda: Qp kala ulang (bila langkah 5 sedang PMF, pakai T 100 th), Qp PMF, hujan rencana, luas DAS
+  // kartu beranda: Qp kala ulang (bila langkah 5 sedang PMF, pakai T 100 th), Qp PMF, hujan rencana, luas DAS,
+  // jumlah sub-DAS dalam hidrograf desain (null = DAS utuh) dan titik GPM berbobot dalam hujan wilayah
   let Q=null;try{Q=typeof qAll==='function'?qAll(X):null}catch(_){}const qp=Q&&Q.find(q=>q.T==='PMF'),Tn=Q?Q.filter(q=>q.T!=='PMF'):[],qr=X.isPMF?(Tn.find(q=>q.T===100)||Tn[Tn.length-1]):null;
   p.hasil={T:X.isPMF?'PMF':X.Tk,P24:X.P24,qs:X.mS,qn:X.mN,qi:X.mI,qk:X.mK,A:X.A,CN:X.CN,
-   tr:qr?qr.T:(X.isPMF?null:X.Tk),qr:qr?qr.S:(X.isPMF?null:X.mS),pr:qr?qr.P:(X.isPMF?null:X.P24),qpmf:qp?qp.S:(X.isPMF?X.mS:null)}}}catch(_){}}
+   tr:qr?qr.T:(X.isPMF?null:X.Tk),qr:qr?qr.S:(X.isPMF?null:X.mS),pr:qr?qr.P:(X.isPMF?null:X.P24),qpmf:qp?qp.S:(X.isPMF?X.mS:null),
+   sd:X.sd&&X.sd.sub?X.sd.sub.length:null,gpm:GPMALL.filter(s=>wOf(s.name)>0).length}}}catch(_){}}
 async function save(){if(!cur||restoring)return;clearTimeout(tSave);tSave=0;const sn=snapshot();for(const k of Object.keys(tunda))if(k in sn)sn[k]=tunda[k];cur.fields=Object.assign({},cur.fields||{},sn);const t=document.querySelector('#nv button.on');cur.tab=t?[...t.parentNode.children].indexOf(t):0;ringkas(cur);cur.updated=now();await pPut(cur);status(T('Tersimpan {t}',{t:new Date().toLocaleTimeString(L(),{hour:'2-digit',minute:'2-digit'})}));emit(cur.id)}
 function emit(id){try{document.dispatchEvent(new CustomEvent('hidro-proyek-tersimpan',{detail:{id}}))}catch(_){}}
 function queueSave(){if(!cur||restoring)return;if(window.HidroBersama&&HidroBersama.bacaSaja())return;clearTimeout(tSave);status(T('Menyimpan…'));tSave=setTimeout(()=>{tSave=0;save().catch(e=>status(T('Gagal menyimpan: {e}',{e:e.message})))},800)}
