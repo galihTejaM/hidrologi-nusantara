@@ -64,7 +64,7 @@ async function renderHome(){const p=P();if(!p||!document.documentElement.classLi
  pasKotak();if(window.HidroSinkron)HidroSinkron.gambar();document.dispatchEvent(new Event('hidro-beranda-digambar'))}
 // Kotak hasil di kartu beranda sebaris. Bila ada teks yang lebih lebar dari kotaknya (Qp lima angka, huruf diperbesar), kartu itu memakai tiga kotak sebaris.
 function pasKotak(){const K=[...document.querySelectorAll('#home .hnum:is(.n4,.n5,.n6)')],r=document.createRange();K.forEach(k=>k.classList.remove('hn3'));
- K.filter(k=>[...k.children].some(s=>{const c=getComputedStyle(s),w=s.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),z=s.getBoundingClientRect().width/s.offsetWidth||1;return s.offsetWidth&&[...s.children].some(e=>{r.selectNodeContents(e);return r.getBoundingClientRect().width/z>w+.5})})).forEach(k=>k.classList.add('hn3'))}
+ K.filter(k=>[...k.children].some(s=>{const c=getComputedStyle(s),w=s.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),z=s.getBoundingClientRect().width/s.offsetWidth||1;return s.offsetWidth&&[...s.children].some(e=>{r.selectNodeContents(e);return r.getBoundingClientRect().width/z>w+.05})})).forEach(k=>k.classList.add('hn3'))}
 addEventListener('resize',pasKotak);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pasKotak);
 document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('[data-ho]');if(!c)return;const id=c.dataset.ho;
  if(id==='__contoh'){sessionStorage.setItem('hidro-contoh','1');document.documentElement.classList.remove('home');const st=document.getElementById('pjst');if(st)st.textContent='';topbar();window.scrollTo(0,0);return}

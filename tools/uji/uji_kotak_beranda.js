@@ -27,7 +27,7 @@ const HP={viewport:{width:360,height:780},isMobile:true,hasTouch:true,deviceScal
   if(b==='en')cek(`${K}: terjemahan`,/Subbasin17units/.test(k.teks.join())&&/GPM8points/.test(k.teks.join()),k.teks);
   if(GB)await p.locator('#home .hcard').first().screenshot({path:`${GB}/kotak_${nm}_${b}_${t}_${g}.png`});
   await isi(p,[H],'');k=(await ukur(p)).k[0];cek(`${K}: tanpa lokasi, kotak tetap di bawah ikon`,k.baris===1&&k.kiri<1&&k.ikon>=4,k);
-  if(nm==='HP'&&b==='id'){await isi(p,[lama,{...H,sd:null},{...H,qpmf:12345}]);u=await ukur(p);const [x,d,l]=u.k.slice().reverse().map(z=>z);// kartu terbaru di atas
+  if(nm==='HP'&&b==='id'){await isi(p,[lama,{...H,sd:null},{...H,qpmf:28888}]);u=await ukur(p);const [x,d,l]=u.k.slice().reverse().map(z=>z);// kartu terbaru di atas
    cek(`${K}: pekerjaan lama hanya empat kotak, tanpa angka perkiraan`,x.n===4&&x.baris===1&&!/Sub-DAS|GPM/.test(x.teks.join()),x);cek(`${K}: tanpa sub-DAS lima kotak`,d.n===5&&d.baris===1&&!/Sub-DAS/.test(d.teks.join()),d);
    cek(`${K}: Qp lima angka utuh dalam tiga sebaris`,l.n===6&&l.baris===2&&l.ruang>=3,l);if(GB)await p.screenshot({path:`${GB}/kotak_lain_${t}.png`});
    await isi(p,[H]);await p.evaluate(()=>{document.documentElement.classList.add('fz2');dispatchEvent(new Event('resize'))});await sleep(200);u=await ukur(p);cek(`${K}: huruf sangat besar tidak terpotong`,u.k[0].ruang>=2.95&&u.lebih<=0,u)}
