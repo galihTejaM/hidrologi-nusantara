@@ -1,0 +1,23 @@
+Uji dengan HEC-HMS asli	Test against the original HEC-HMS	与原版 HEC-HMS 对比测试	オリジナル HEC-HMS との検証
+Kolom HEC-HMS berasal dari program asli versi #, dijalankan di komputer pada # Januari #. Kolom Aplikasi berasal dari pilihan Cara HEC-HMS (kartu #).	The HEC-HMS column comes from the original program, version #1, run on a computer on #2 January #3. The App column comes from the HEC-HMS method option (card #4).	HEC-HMS 列来自原版程序 #1 版，于 #3 年 1 月 #2 日在电脑上运行。本应用列来自“HEC-HMS 方法”选项（卡片 #4）。	HEC-HMS 列はオリジナルのプログラム（バージョン #1）を #3 年 1 月 #2 日にコンピューターで実行した結果です。本アプリ列は「HEC-HMS 方式」（カード #4）の結果です。
+# dari # kasus lulus.	#1 of #2 cases passed.	#2 个案例中 #1 个通过。	#2 ケース中 #1 ケースが合格。
+Selisih Qp terbesar #%, waktu puncak sama, NSE ≥ #.	Largest Qp difference #%, same time to peak, NSE ≥ #.	Qp 最大差异 #%，峰现时间相同，NSE ≥ #。	Qp の最大差 #%、ピーク時刻一致、NSE ≥ #。
+Debit puncak Qp dalam m³/s	Peak discharge Qp in m³/s	洪峰流量 Qp，单位 m³/s	ピーク流量 Qp（m³/s）
+Kasus	Case	案例	ケース
+Qp HEC-HMS asli (m³/s)	Original HEC-HMS Qp (m³/s)	原版 HEC-HMS Qp (m³/s)	オリジナル HEC-HMS Qp (m³/s)
+HEC-HMS asli	Original HEC-HMS	原版 HEC-HMS	本家 HEC-HMS
+Jam puncak HEC-HMS	HEC-HMS peak hour	HEC-HMS 峰现时刻（小时）	HEC-HMS ピーク時刻（時）
+Jam puncak aplikasi	App peak hour	本应用峰现时刻（小时）	本アプリ ピーク時刻（時）
+HSS SCS, DAS # km²	SCS UH, catchment # km²	SCS 单位线，流域 # km²	SCS 単位図、流域 # km²
+HSS Snyder, DAS # km²	Snyder UH, catchment # km²	Snyder 单位线，流域 # km²	Snyder 単位図、流域 # km²
+DAS kecil # km²	Small catchment # km²	小流域 # km²	小流域 # km²
+Aliran dasar resesi, HSS SCS	Recession baseflow, SCS UH	退水基流，SCS 单位线	逓減基底流、SCS 単位図
+# sub-DAS + Muskingum, HSS SCS	# subbasins + Muskingum, SCS UH	# 个子流域 + Muskingum，SCS 单位线	# 小流域 + Muskingum、SCS 単位図
+Hujan # kali lipat	Rainfall × #	降雨 × #	降雨 × #
+Kedap air #%	Impervious #%	不透水 #%	不浸透 #%
+SCS, Δt # menit	SCS, Δt # min	SCS，Δt # 分钟	SCS、Δt # 分
+Snyder, Δt # menit	Snyder, Δt # min	Snyder，Δt # 分钟	Snyder、Δt # 分
+Δt # menit, k #	Δt # min, k #	Δt # 分钟，k #	Δt # 分、k #
+Lulus bila selisih Qp ≤ #%, waktu puncak bergeser ≤ # langkah Δt, dan NSE ≥ #. HSS bawaan tab # tidak termasuk uji ini; selisihnya ada di Readme bagian #.	Pass if the Qp difference is ≤ #%, the time to peak shifts by ≤ # Δt step, and NSE ≥ #. The default unit hydrographs of step # are not part of this test; their differences are in Readme section #.	通过条件：Qp 差异 ≤ #%，峰现时间偏移 ≤ # 个 Δt 步长，NSE ≥ #。第 # 步的默认单位线不在本测试内，其差异见说明第 # 节。	合格条件：Qp の差 ≤ #%、ピーク時刻のずれ ≤ # Δt ステップ、NSE ≥ #。タブ # の既定の単位図はこの検証に含まれず、その差は説明のセクション # にあります。
+Rincian waktu puncak, volume, dan NSE	Time to peak, volume, and NSE details	峰现时间、水量和 NSE 明细	ピーク時刻・ボリューム・NSE の詳細
+diuji dengan HEC-HMS # asli pada # kasus (# Januari #): selisih Qp ≤ #%, waktu puncak sama, NSE ≥ #. Tabelnya ada di tab #.	tested against the original HEC-HMS #1 in #2 cases (#3 January #4): Qp difference ≤ #5%, same peak time, NSE ≥ #6. The table is in step #7.	与原版 HEC-HMS #1 对比 #2 个案例（#4 年 1 月 #3 日）：Qp 差异 ≤ #5%，峰现时间相同，NSE ≥ #6。表格见第 #7 步。	本物の HEC-HMS #1 と #2 ケースで照合（#4 年 1 月 #3 日）：Qp 差 ≤ #5%、ピーク時刻は同じ、NSE ≥ #6。表はタブ #7 にあります。

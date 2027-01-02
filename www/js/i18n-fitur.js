@@ -208,6 +208,8 @@
 'Pekerjaan bersama 2–4 orang, diskusi, dan Ruang publikasi':['Shared projects for 2–4 people, discussion, and Publication space','2–4 人共享项目、讨论和发布空间','2〜4 人の共同作業・ディスカッション・公開スペース'],
 'Ekspor dan impor pekerjaan (.hidro)':['Export and import projects (.hidro)','导出和导入项目（.hidro）','プロジェクトのエクスポート・インポート（.hidro）'],
 'Tema cerah/gelap, kontras tinggi, ukuran huruf, 4 bahasa':['Light/dark theme, high contrast, text size, 4 languages','浅色/深色主题、高对比度、字号、4 种语言','ライト／ダークテーマ・高コントラスト・文字サイズ・4 言語'],
+'Uji dengan HEC-HMS asli':['Test against the original HEC-HMS','与原版 HEC-HMS 对比测试','オリジナル HEC-HMS との検証'],
+'Tab 12 menampilkan hasil 17 kasus dari program HEC-HMS asli di samping hitungan aplikasi, dan ikut dalam Lampiran D laporan.':['Step 12 shows 17 cases from the original HEC-HMS program next to the app results, also included in Appendix D of the report.','第 12 步显示原版 HEC-HMS 程序 17 个案例的结果，与应用计算并列，并收入报告附录 D。','タブ 12 にオリジナル HEC-HMS の 17 ケースの結果をアプリの計算と並べて表示し、報告書の付録 D にも掲載します。'],
 'Kotak hasil sejajar':['Results in one row','结果排成一行','結果を一列に表示'],
 'Kartu pekerjaan di beranda menampilkan hasil dalam satu baris, ditambah jumlah sub-DAS dan titik GPM yang dipakai.':['Project cards on the home screen show results in one row, plus the number of subbasins and GPM points used.','首页的项目卡片将结果排成一行，并显示所用子流域和 GPM 点的数量。','ホームのプロジェクトカードに結果を一列で表示し、使用した小流域と GPM 地点の数も示します。'],
 'Kesimpulan hasil di Ruang publikasi':['Summary of results in the Publication space','发布空间中的结果结论','公開スペースの結果まとめ'],

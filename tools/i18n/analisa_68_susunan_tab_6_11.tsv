@@ -60,7 +60,6 @@ Cara HEC-HMS dengan data yang sama	HEC-HMS method with the same data	相同数�
 Tambah hasil dari program lain	Add results from another program	添加其他程序的结果	他プログラムの結果を追加
 cara HEC-HMS # yang ditulis ulang di aplikasi, bukan keluaran resmi HEC-HMS; hujan tiap jam dibagi rata ke tiap Δt, HSS SCS menggunakan kurva NEH-4, dan Snyder dibentuk melalui Clark.	the HEC-HMS # method rewritten in the app, not official HEC-HMS output; hourly rainfall is spread evenly over each Δt, the SCS unit hydrograph uses the NEH-4 curve, and Snyder is built through Clark.	在应用中重写的 HEC-HMS # 方法，并非 HEC-HMS 官方输出；逐时降雨平均分配到每个 Δt，SCS 单位线采用 NEH-4 曲线，Snyder 通过 Clark 构建。	アプリ内で書き直した HEC-HMS # の方式で、HEC-HMS の公式出力ではありません。時間雨量は各 Δt に均等配分、SCS 単位図は NEH-4 曲線、Snyder は Clark で作成します。
 Aliran dasar dibagi ke sub-DAS menurut luas.	Baseflow is divided among the sub-basins by area.	基流按面积分配到各子流域。	基底流量は面積に応じてサブ流域へ配分します。
-diuji dengan HEC-HMS # asli pada # kasus: selisih Qp ≤ #%, waktu puncak sama, NSE ≥ #.	tested against the original HEC-HMS # in # cases: Qp difference ≤ #%, same peak time, NSE ≥ #.	与原版 HEC-HMS # 对比 # 个案例：Qp 差异 ≤ #%，峰现时间相同，NSE ≥ #。	本物の HEC-HMS # と # ケースで照合：Qp 差 ≤ #%、ピーク時刻は同じ、NSE ≥ #。
 Lihat rentang ketidakpastian hujan dan debit rencana.	See the uncertainty range of design rainfall and flow.	查看设计暴雨和设计流量的不确定范围。	計画雨量と計画流量の不確実性の幅を確認します。
 hujan # tahun	#-year rainfall	# 年一遇降雨	# 年確率雨量
 Tabel tiap kala ulang	Table for each return period	各重现期表	再現期間ごとの表

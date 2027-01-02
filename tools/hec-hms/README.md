@@ -32,3 +32,11 @@ Snyder di HEC-HMS dibentuk lewat model Clark. Pilihan "Setara HEC-HMS" pada HSS 
 1,414(t/Tc)^1,5 (t ≤ Tc/2) dan 1 − 1,414(1 − t/Tc)^1,5; penelusuran CA = Δt/(R + 0,5Δt); HSS = rata-rata dua
 ordinat keluaran berurutan. Aturan ini ditemukan dari 12 pasangan (tp, Cp) yang dijalankan di HEC-HMS 4.14;
 selisih ordinat ≤ 0,4% untuk Way Apu dan sampai ±4% untuk tp = 2 jam.
+
+## Uji ulang 2 Januari 2027: 17 kasus, HEC-HMS 4.14 asli
+
+`HMS=<folder HEC-HMS 4.14> node tools/hec-hms/uji_mesin.js --simpan=2027-01-02`: 17 dari 17 lulus, selisih Qp −0,66 sampai 0%, waktu puncak sama,
+NSE ≥ 0,9999. Hasil HEC-HMS tersimpan di `tools/uji/acuan/hec-hms-4.14.json` dan ditampilkan di tab 12 (`www/js/uji-hms.js`).
+
+Isian 17 sub-DAS (`sub-das-wayapu.json`) diambil dari kartu Isian HEC-HMS data contoh aplikasi 1.0.87, karena berkas proyek 8 Desember tidak tersimpan
+di repo. Qp HEC-HMS Δt 1 jam menjadi 509,4 m³/s (8 Desember: 510,3); penyebab bedanya belum diketahui.
