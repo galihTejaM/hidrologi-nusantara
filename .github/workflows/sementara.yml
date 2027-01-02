@@ -1,0 +1,32 @@
+name: Sementara layar proyek HMS
+on: push
+permissions:
+  contents: read
+jobs:
+  foto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --prefix /tmp/pw --no-save --no-audit --no-fund playwright@1.63.0
+          /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
+          pip install pillow
+      - env:
+          NODE_PATH: /tmp/pw/node_modules
+          UJI_TMP: /tmp/hasil
+        run: npm test -- uji_proyek_hec_hms
+      - shell: python
+        run: |
+          from PIL import Image
+          import io,base64
+          for n,w,h in(('HP',4,1560),('laptop',2,640)):
+              I=[Image.open(f'/tmp/hasil/pt/proyek_hms_{n}_id_{t}_{s}.png').convert('RGB') for t in('cerah','gelap') for s in('original','timbul')]
+              I=[i.crop((0,0,i.width,min(h,i.height))) for i in I];W=max(i.width for i in I);H=max(i.height for i in I)
+              r=Image.new('RGB',(W*w,H*(4//w)),'#888')
+              for k,i in enumerate(I): r.paste(i,(k%w*W,k//w*H))
+              b=io.BytesIO();r.save(b,'WEBP',quality=80);s=base64.b64encode(b.getvalue()).decode()
+              for i in range(0,len(s),3000): print('GBR',n,s[i:i+3000])
