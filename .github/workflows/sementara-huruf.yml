@@ -11,9 +11,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        u: [uji_tampilan_timbul]
-        cabang: [apk-android, claude/huruf-aplikasi]
-        ke: [1, 2, 3]
+        u: [uji_tampilan_timbul, uji_kerapian, uji_huruf, uji_tombol]
+        cabang: [claude/huruf-aplikasi]
     steps:
       - uses: actions/checkout@v4
         with: {ref: '${{ matrix.cabang }}'}
@@ -30,5 +29,5 @@ jobs:
         run: npm test -- ${{ matrix.u }}
       - if: always()
         run: |
-          [ "${{ matrix.u }}" = uji_huruf ] || exit 0; mkdir -p hasil && cp /tmp/gbr/*.png hasil/ && git config user.name uji && git config user.email uji@users.noreply.github.com
+          [ "${{ matrix.u }}" = tidak ] || exit 0; mkdir -p hasil && cp /tmp/gbr/*.png hasil/ && git config user.name uji && git config user.email uji@users.noreply.github.com
           git checkout -q -b claude/sementara-hasil-huruf && git add -f hasil && git commit -qm "Sementara: tangkapan layar" && git push -qf origin claude/sementara-hasil-huruf
