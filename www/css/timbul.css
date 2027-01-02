@@ -241,3 +241,5 @@ html.timbul.kontras main section .lip .card.card{border:0!important}
 }
 /* menu bawah menempel ke tepi layar: jarak nav{margin:12px 0} dulu terbawa dan isi halaman mengintip di bawahnya */
 #bnav{margin:0!important}
+/* kotak peta kartu 3.1: kedalaman dari bayangan kartu, tanpa garis tepi */
+html.timbul:not(.kontras) #lfmap{border:0}
