@@ -4,7 +4,7 @@
 (function(){
 'use strict';
 const g=(v,d=1)=>isFinite(v)?f(v,d):'-',Tt=T=>T==='PMF'?T:f(T,T%1?2:0),nmT=T=>T==='PMF'?T:`kala ulang ${Tt(T)} tahun`,JAM=n=>n*24,NW=12;
-const warnaT=(i,n)=>`var(--kt${n>1?Math.round(i*(NW-1)/(n-1)):0})`;// terang ke gelap menurut besar banjir (app.css)
+const warnaT=i=>`var(--kt${i%NW})`;// satu warna tetap untuk tiap urutan kala ulang (app.css)
 const tx=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.s||11}"${o.a?` text-anchor="${o.a}"`:''}${o.b?` font-weight="${o.b}"`:''} style="fill:var(--${o.c||'mu'})">${t}</text>`;
 const gr=(x1,y1,x2,y2,o={})=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="${o.w||1}"${o.d?` stroke-dasharray="${o.d}"`:''} style="stroke:var(--${o.c||'bd'})"/>`;
 const svg=(W,H,t,isi)=>`<svg class="ch${H>W*.6?' tinggi':''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t}">${isi}</svg>`;
@@ -15,7 +15,7 @@ const penuh=(q,n,L)=>{const a=q.slice(0,n);while(a.length<n)a.push(L.QB.m==='rec
 const garis=(o,L,S)=>{const n=panjang(S.map(s=>s.q),L.Qb||0);return chart(Object.assign({mode:'lin',xl:'Waktu (jam)',yl:'Debit Q (m³/s)',x:[...Array(n).keys()],xp:'Jam ke-',u:' m³/s',xst:n>60?24:undefined},o,{s:S.map(s=>Object.assign({type:'line'},s,{y:penuh(s.q,n,L),q:undefined}))}))};
 
 // ---------- semua kala ulang ----------
-const kala=(A,j,L)=>garis({t:`Hidrograf hujan ${JAM(j+1)} jam, semua kala ulang`,k:'skenario-harian-kala-'+(j+1)},L,A.map((a,i)=>({q:a.r[j].q,n:Tt(a.T)+' tahun',col:warnaT(i,A.length),smooth:1,sw:2})));
+const kala=(A,j,L)=>garis({t:`Hidrograf hujan ${JAM(j+1)} jam, semua kala ulang`,k:'skenario-harian-kala-'+(j+1)},L,A.map((a,i)=>({q:a.r[j].q,n:Tt(a.T)+' tahun',col:warnaT(i),smooth:1,sw:2})));
 // PMF digambar sendiri karena skalanya jauh di atas kala ulang lain
 const pmf=(M,L)=>garis({t:'Hidrograf PMF hujan 24, 48, dan 72 jam',k:'skenario-harian-pmf'},L,M.r.map((x,i)=>({q:x.q,c:'c'+(i+1),n:JAM(x.n)+' jam',smooth:1,sw:2.4,dash:x.n===2?'7 5':'',z:x.n===2?1:0})));
 // Satu kalimat perlakuan ARF PMP: tidak dipakai, sama untuk ketiga lama hujan, atau mengikuti lama hujan (hanya ARR 2019)
