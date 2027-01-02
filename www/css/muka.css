@@ -1,5 +1,5 @@
 /* ===== Halaman muka dan latar layar masuk (lihat js/muka.js, js/langit.js) ===== */
-/* Huruf halaman muka, dibundel agar APK tetap jalan tanpa internet (SIL Open Font License, lib/font/OFL-plus-jakarta-sans.txt) */
+/* Huruf halaman muka dan aplikasi, dibundel agar APK tetap jalan tanpa internet (SIL Open Font License, lib/font/OFL-plus-jakarta-sans.txt) */
 @font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:400;font-display:swap;src:url(../lib/font/plus-jakarta-sans-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:500;font-display:swap;src:url(../lib/font/plus-jakarta-sans-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:600;font-display:swap;src:url(../lib/font/plus-jakarta-sans-latin-600-normal.woff2) format("woff2")}
