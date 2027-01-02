@@ -10,7 +10,7 @@
 'Membaca dan menulis berkas Excel':['Reading and writing Excel files','读写 Excel 文件','Excel ファイルの読み書き'],
 'Masuk dengan sidik jari':['Fingerprint sign-in','指纹登录','指紋でのログイン'],
 'Masuk dengan akun Google':['Google account sign-in','使用 Google 账户登录','Google アカウントでのログイン'],
-'Huruf halaman muka':['Font of the front page','首页字体','トップページの書体'],
+'Huruf aplikasi':['App font','应用字体','アプリの書体'],
 'Peta jalan, sungai, dan nama tempat':['Roads, rivers, and place names','道路、河流和地名','道路、河川、地名'],
 'Peta topografi':['Topographic map','地形图','地形図'],
 'Citra satelit, hanya untuk pemakaian nonkomersial':['Satellite imagery, non-commercial use only','卫星影像，仅限非商业用途','衛星画像（非営利目的のみ）'],

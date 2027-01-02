@@ -1,6 +1,8 @@
 :root{--bg:#f7f8fa;--sf:#fff;--tx:#1b2430;--mu:#5d6b7b;--bd:#d9dee5;--c1:#2563eb;--c2:#ea580c;--c3:#0d9488;--c4:#7c3aed;--ac:#e8f0fe;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151c;--sf:#18202a;--tx:#e6ebf1;--mu:#93a1b2;--bd:#2c3846;--c1:#60a5fa;--c2:#fb923c;--c3:#2dd4bf;--c4:#a78bfa;--ac:#1c2b44}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;word-spacing:.1em}
+/* Huruf aplikasi = halaman muka (@font-face di muka.css). Spasinya hanya 0,17 em, jadi dilonggarkan; isian dan tombol tidak mewarisi word-spacing dengan sendirinya. */
+button,input,select,textarea{word-spacing:inherit}svg:not(.ch),pre,code,.mk{word-spacing:normal}
 main{max-width:920px;margin:0 auto;padding:16px}h1{font-size:20px;margin:4px 0}h2{font-size:16px;margin:0 0 8px}
 .sub{color:var(--mu);font-size:13px;margin-bottom:12px}
 nav{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}nav button{border:1px solid var(--bd);background:var(--sf);color:var(--tx);padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit}
@@ -657,6 +659,7 @@ td input[type=checkbox],th input[type=checkbox]{width:26px;height:26px;min-width
 #bnav button.on .bni{background:none!important;color:var(--bnikon)}
 #bnav button.on .bni svg{color:var(--bnikon)!important;background:none!important;stroke:currentColor}
 #bnav button.on>span{color:var(--bnikon)!important;font-weight:700}
+#bnav button>span{letter-spacing:-.03em;word-spacing:normal}#bnav button.on>span{font-weight:600;letter-spacing:-.045em}html:is(.fz1,.fz2) #bnav button>span{letter-spacing:-.06em} /* "Hidrograf" tebal utuh dan tidak menyentuh bingkai di 360 px */
 #bnav button.on .bni i{background:var(--bnikon);color:var(--bnisi)}
 html.kontras #bnav button.on{box-shadow:none!important}
 @media (prefers-reduced-motion:reduce){#bnav button.on::before{animation:none}}
@@ -781,6 +784,7 @@ details.dadv>.dg{margin-top:8px}
 .fkt{margin:2px 0 0;font-size:14px;line-height:1.45;color:var(--mu)}
 #sub{margin:8px 0 0;font-size:13.5px;line-height:1.5;font-weight:600;color:var(--tx)}
 #sub:empty{display:none}#sub span{white-space:nowrap}
+@media (max-width:400px){#sub{letter-spacing:-.015em;word-spacing:.05em}} /* ringkasan kepala tab tetap satu baris di 360 px */
 .fwr{display:flex;align-items:center;gap:8px;margin-top:8px;padding:7px 11px;border-radius:10px;border:1px solid #f6d9a6;background:#fff6e6;color:#8a4b00;font-size:13px;line-height:1.45}
 .fwr>span{flex:1;min-width:0}.fwr .btn{flex:none;margin:0;font-size:13px;padding:5px 12px}
 details.fwr{display:block}details.fwr>summary{cursor:pointer;color:inherit!important;font-size:13px!important;font-weight:400;display:block!important;min-height:0!important}
@@ -822,7 +826,7 @@ details.rin{margin-top:10px}details.rin ul{margin:0;padding-left:18px}details.ri
 .sbk{color:var(--warn)}
 #sbbox .sc.tcut{max-height:420px!important}
 @media (prefers-color-scheme:dark){.sbk{color:#ffc46b}}
-@media (max-width:760px){#sbbox td,#sbbox th{padding:6px 4px}#sbbox td :is(input[type=number],input.angka){width:58px!important;padding:6px 5px;font-size:13px;min-height:40px}#sbbox td input[data-k=S]{width:82px!important}#sbbox td .sm{font-size:10.5px!important;white-space:normal!important;line-height:1.25}}
+@media (max-width:760px){#sbbox td,#sbbox th{padding:6px 4px}#sbbox td :is(input[type=number],input.angka){width:58px!important;padding:6px 5px;font-size:13px;min-height:40px}#sbbox td input[data-k=S]{width:88px!important}#sbbox td .sm{font-size:10.5px!important;white-space:normal!important;line-height:1.25}}
 /* Daftar cek analisa (tab 11) dan tanda bagian yang dituju tombol Lihat */
 .dcu{list-style:none;margin:10px 0 0;padding:0}.dcr{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:12px 0;border-top:1px solid var(--glb)}.dci{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}.dcr .btn{align-self:center}
 @media(max-width:600px){.dcr{display:block;position:relative}.dcr .btn{position:absolute;top:12px;right:0}.dcs{line-height:1.5}.dci>div:first-child{padding-right:88px}}

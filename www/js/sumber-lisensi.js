@@ -11,7 +11,7 @@ const PUSTAKA=[
  ['Capacitor','Aplikasi Android','© Drifty Co.','MIT','https://github.com/ionic-team/capacitor/blob/main/LICENSE'],
  ['capacitor-biometric-auth','Masuk dengan sidik jari','© Aparajita Fishman','MIT','https://github.com/aparajita/capacitor-biometric-auth'],
  ['capacitor-social-login','Masuk dengan akun Google','© Capgo','MPL 2.0','https://github.com/Cap-go/capacitor-social-login'],
- ['Plus Jakarta Sans','Huruf halaman muka','© 2020 The Plus Jakarta Sans Project Authors','SIL OFL 1.1','https://github.com/tokotype/PlusJakartaSans']];
+ ['Plus Jakarta Sans','Huruf aplikasi','© 2020 The Plus Jakarta Sans Project Authors','SIL OFL 1.1','https://github.com/tokotype/PlusJakartaSans']];
 const PETA=[
  ['OpenStreetMap','Peta jalan, sungai, dan nama tempat','© OpenStreetMap contributors','ODbL','https://www.openstreetmap.org/copyright'],
  ['OpenTopoMap','Peta topografi','© opentopomap.org, © OpenStreetMap contributors','CC BY-SA 3.0','https://opentopomap.org/about'],
