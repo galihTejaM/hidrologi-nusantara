@@ -199,7 +199,6 @@ html.timbul :is(.pbh,.nph,.rph,.rah) :is(.tbi,.hicon):not(#_){background:rgba(25
 
 /* --- HP dan laptop --- */
 @media (max-width:760px){
- html.timbul .hcard .hnum:not(.n1){grid-template-columns:1fr 1fr;gap:8px}
  html.timbul main .chtb:not(.chtt){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
  html.timbul main .chtb:not(.chtt) .chb{padding:0 4px;margin:0;justify-content:center}
 }

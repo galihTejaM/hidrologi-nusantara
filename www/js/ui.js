@@ -44,14 +44,15 @@ async function renderHome(){const p=P();if(!p||!document.documentElement.classLi
   const fq=v=>isFinite(v)?num(v,v<100?1:0):'–';
   // nama di kartu = nama profil (bukan potongan email); pembuat lain yang diisi sendiri tetap tampil
   const nmPemb=mt=>{const P=PF()||{},full=P.namaLengkap||P.nama||'',em=cu&&cu.email?cu.email.split('@')[0]:'';return full&&(!mt.pembuat||mt.pembuat===em||mt.pembuat===P.nama)?full:(mt.pembuat||full)};
-  // angka hasil terpenting: Qp kala ulang (SCS), Qp PMF, hujan rencana, luas DAS
+  // angka hasil terpenting: Qp kala ulang (SCS), Qp PMF, hujan rencana, luas DAS, jumlah sub-DAS dan titik GPM yang dipakai (dua terakhir kosong di pekerjaan yang belum disimpan ulang)
   const hnum=(H,A)=>{const pmf=H.T==='PMF',tr=H.tr!==undefined?H.tr:(pmf?null:H.T),qr=H.qr!==undefined?H.qr:(pmf?null:H.qs),pr=H.pr!==undefined?H.pr:(pmf?null:H.P24),qm=H.qpmf!==undefined?H.qpmf:(pmf?H.qs:null),Tl=t=>'T'+num(t,t%1?2:0),la=isFinite(H.A)?H.A:A;
-   const bx=[tr!=null&&isFinite(qr)?['Qp '+Tl(tr),fq(qr),'m³/s']:null,isFinite(qm)?['Qp PMF',fq(qm),'m³/s']:null,tr!=null&&isFinite(pr)?[T('Hujan'),fq(pr),'mm · '+Tl(tr)]:null,isFinite(la)?[T('Luas'),fq(la),'km²']:null].filter(Boolean);
-   return `<span class="hnum n${bx.length}" title="Qp: HSS SCS">${bx.map(b=>`<span><small>${esc(b[0])}</small><b>${b[1]}</b><small>${b[2]}</small></span>`).join('')}</span>`};
-  return `<button type="button" class="hcard" data-ho="${esc(x.id)}"><span class="hci">${SVG(IC.drop,20)}</span><span class="hct"><b>${esc(x.name)}</b>
+   const bx=[tr!=null&&isFinite(qr)?['Qp '+Tl(tr),fq(qr),'m³/s']:null,isFinite(qm)?['Qp PMF',fq(qm),'m³/s']:null,tr!=null&&isFinite(pr)?[T('Hujan'),fq(pr),'mm<i> · '+Tl(tr)+'</i>']:null,isFinite(la)?[T('Luas'),fq(la),'km²']:null,H.sd>=2?['Sub-DAS',fq(H.sd),T('buah')]:null,H.gpm>0?['GPM',fq(H.gpm),T('titik')]:null].filter(Boolean);
+   return `<span class="hnum n${bx.length}" title="Qp: HSS SCS">${bx.map(b=>`<span><small>${esc(T(b[0]))}</small><b>${b[1]}</b><small>${b[2]}</small></span>`).join('')}</span>`};
+  const hk=H&&mk>=5;
+  return `<button type="button" class="hcard${hk?' hk'+(lok?' hkl':''):''}" data-ho="${esc(x.id)}"><span class="hci">${SVG(IC.drop,20)}</span><span class="hct"><b>${esc(x.name)}</b>
   ${lok?`<span class="hloc">${SVG('<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',13)} ${esc(lok)}</span>`:''}
   <span class="hprog" aria-label="${T('Langkah {n} dari 5',{n:mk})}">${[1,2,3,4,5].map(n=>`<i class="${n<=mk?'on':''}"></i>`).join('')}<em>${mk?T('Langkah {n}/5',{n:mk}):T('Belum dimulai')}</em></span>
-  ${H&&mk>=5?hnum(H,parseFloat(f['#iA']))
+  ${hk?hnum(H,parseFloat(f['#iA']))
    :`<span>${[A?'A '+A+' km²':'',CN?'CN '+CN:'',files.length?T('{n} berkas',{n:files.length}):T('data contoh')].filter(Boolean).join(' · ')}</span>`}
   ${window.HidroBersama?HidroBersama.kartu(x):''}<small>${(nmPemb(mt))?esc(nmPemb(mt))+' · ':''}${T('Diubah {d}',{d:fmtD(x.updated)})}</small></span></button>`};
  h.innerHTML=`<header class="hhead"><div class="hlogo">${LOGO(26)}</div>
@@ -60,7 +61,11 @@ async function renderHome(){const p=P();if(!p||!document.documentElement.classLi
   <p class="hsec">${T('Contoh')}</p><button type="button" class="hcard hdemo" data-ho="__contoh"><span class="hci">${SVG(IC.grid,20)}</span><span class="hct"><b>${T('DAS Way Apu (contoh)')}</b><span>${T('Data GPM 1998–2024 dan batas DAS bawaan')}</span><small>${T('Untuk mencoba fitur, tidak disimpan')}</small></span></button>
   <div class="himp"><label class="hbtn2">${T('Impor berkas proyek (.hidro)')}<input type="file" id="pjimp" accept=".hidro,.json,application/x-tar,application/json,application/octet-stream" hidden></label></div></div>
   <button type="button" class="fab" data-pj="new" aria-label="${T('Proyek baru')}">${SVG(IC.plus,26)}<span>${T('Proyek baru')}</span></button>`;
- if(window.HidroSinkron)HidroSinkron.gambar();document.dispatchEvent(new Event('hidro-beranda-digambar'))}
+ pasKotak();if(window.HidroSinkron)HidroSinkron.gambar();document.dispatchEvent(new Event('hidro-beranda-digambar'))}
+// Kotak hasil di kartu beranda sebaris. Bila ada teks yang lebih lebar dari kotaknya (Qp lima angka, huruf diperbesar), kartu itu memakai tiga kotak sebaris.
+function pasKotak(){const K=[...document.querySelectorAll('#home .hnum:is(.n4,.n5,.n6)')],r=document.createRange();K.forEach(k=>k.classList.remove('hn3'));
+ K.filter(k=>[...k.children].some(s=>{const c=getComputedStyle(s),w=s.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),z=s.getBoundingClientRect().width/s.offsetWidth||1;return s.offsetWidth&&[...s.children].some(e=>{r.selectNodeContents(e);return r.getBoundingClientRect().width/z>w+.5})})).forEach(k=>k.classList.add('hn3'))}
+addEventListener('resize',pasKotak);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pasKotak);
 document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('[data-ho]');if(!c)return;const id=c.dataset.ho;
  if(id==='__contoh'){sessionStorage.setItem('hidro-contoh','1');document.documentElement.classList.remove('home');const st=document.getElementById('pjst');if(st)st.textContent='';topbar();window.scrollTo(0,0);return}
  P().open(id)});
@@ -203,7 +208,7 @@ const opt=(on,a,left,t,sub)=>`<button type="button" class="shi mi${on?' on':''}"
 function tabSheet(){const TB=tabs(),on=TB.findIndex(b=>b.classList.contains('on'));
  sheet(`<h3>${T('Semua langkah analisa')}</h3><div class="shg">${TB.map((b,i)=>`<button type="button" class="shtab${i===on?' on':''}" data-tab="${i}">${b.querySelector('svg')?b.querySelector('svg').outerHTML:''}<span>${esc(b.textContent.trim())}</span></button>`).join('')}</div>`)}
 function fzSheet(){const c=+(localStorage.getItem('hidro-huruf')||0);sheet(`<h3 class="mhd">${T('Ukuran huruf')}</h3><div class="mgl">${[T('Normal'),T('Besar'),T('Sangat besar')].map((n,k)=>opt(k===c,'fz:'+k,`<i class="mic maa" style="font-size:${[15,18,21][k]}px">Aa</i>`,n,['100%','112%','125%'][k])).join('')}</div>`)}
-function fzApply(){const c=+(localStorage.getItem('hidro-huruf')||0);document.documentElement.classList.remove('fz1','fz2');if(c)document.documentElement.classList.add('fz'+c)}
+function fzApply(){const c=+(localStorage.getItem('hidro-huruf')||0);document.documentElement.classList.remove('fz1','fz2');if(c)document.documentElement.classList.add('fz'+c);pasKotak()}
 fzApply();
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-luar]');if(!a)return;e.preventDefault();const u=a.href;if(window.HidroNoLock)window.HidroNoLock();const c=window.Capacitor,br=c&&c.registerPlugin?c.registerPlugin('Browser'):null;try{if(br&&c.isNativePlatform())br.open({url:u});else window.open(u,'_blank','noopener')}catch(_){location.href=u}});
 // daftar fitur per modul, dari satu sumber (fitur.js), teks diterjemahkan lewat T()

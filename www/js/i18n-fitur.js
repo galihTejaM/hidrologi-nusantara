@@ -208,6 +208,8 @@
 'Pekerjaan bersama 2–4 orang, diskusi, dan Ruang publikasi':['Shared projects for 2–4 people, discussion, and Publication space','2–4 人共享项目、讨论和发布空间','2〜4 人の共同作業・ディスカッション・公開スペース'],
 'Ekspor dan impor pekerjaan (.hidro)':['Export and import projects (.hidro)','导出和导入项目（.hidro）','プロジェクトのエクスポート・インポート（.hidro）'],
 'Tema cerah/gelap, kontras tinggi, ukuran huruf, 4 bahasa':['Light/dark theme, high contrast, text size, 4 languages','浅色/深色主题、高对比度、字号、4 种语言','ライト／ダークテーマ・高コントラスト・文字サイズ・4 言語'],
+'Kotak hasil sejajar':['Results in one row','结果排成一行','結果を一列に表示'],
+'Kartu pekerjaan di beranda menampilkan hasil dalam satu baris, ditambah jumlah sub-DAS dan titik GPM yang dipakai.':['Project cards on the home screen show results in one row, plus the number of subbasins and GPM points used.','首页的项目卡片将结果排成一行，并显示所用子流域和 GPM 点的数量。','ホームのプロジェクトカードに結果を一列で表示し、使用した小流域と GPM 地点の数も示します。'],
 'Kesimpulan hasil di Ruang publikasi':['Summary of results in the Publication space','发布空间中的结果结论','公開スペースの結果まとめ'],
 'Halaman detail kini memuat HSS yang digunakan, cara hitung, kewajaran PMF, dan mutu analisis.':['The detail page now shows the unit hydrograph used, the computation method, PMF plausibility and analysis quality.','详情页现在显示所用单位线、计算方式、PMF 合理性和分析质量。','詳細ページに、使用した単位図、計算方法、PMF の妥当性、解析の品質が表示されます。'],
 'Prakiraan cuaca BMKG di beranda dan pembaruan aplikasi':['BMKG weather forecast on the home screen and in-app updates','首页 BMKG 天气预报及应用内更新','ホーム画面の BMKG 天気予報とアプリ内アップデート']

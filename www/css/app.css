@@ -506,9 +506,13 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .hcard .hloc{display:inline-flex;align-items:center;gap:4px}.hcard .hloc svg{color:var(--c3,#0d9488)}
 .hprog{display:flex!important;align-items:center;gap:4px;margin:6px 0 2px}.hprog i{flex:1;max-width:34px;height:5px;border-radius:99px;background:var(--bd)}.hprog i.on{background:var(--c1)}
 .hprog em{font-style:normal;font-size:12px;color:var(--mu);margin-left:6px;white-space:nowrap}
-.hnum{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 4px}.hnum.n4{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.hnum.n4>span{padding:6px 6px;min-width:0}.hnum.n4 small{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.hnum.n4 b{font-size:15px}.hnum.n2{grid-template-columns:repeat(2,1fr)}.hnum.n1{grid-template-columns:1fr}
+.hnum{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 4px}.hnum.n2{grid-template-columns:repeat(2,1fr)}.hnum.n1{grid-template-columns:1fr}
+.hnum:is(.n4,.n5,.n6){grid-template-columns:repeat(var(--hk),minmax(0,1fr))}.hnum.n4{--hk:4}.hnum.n5{--hk:5}.hnum.n6{--hk:6}.hnum small{white-space:nowrap}.hnum small i{font-style:normal}
+/* kotak hasil dan baris di bawahnya mulai dari tepi kiri kartu, sejajar dengan ikon */
+.hcard.hk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px}.hk .hct{display:contents}.hk .hci{grid-row:span 2}.hk.hkl .hci{grid-row:span 3}.hk .hct>*{grid-column:2}.hk .hct>:is(.hnum,.hnum~*){grid-column:1/-1}
 .hnum>span{display:grid;justify-items:start;padding:7px 9px;border-radius:12px;background:var(--ac);line-height:1.15}
-.hnum small{font-size:11px;color:var(--mu)}.hnum b{font-size:16px;color:var(--tx);font-variant-numeric:tabular-nums}
+.hnum small{font-size:11px;color:var(--mu)}.hnum b{font-size:16px;color:var(--tx);white-space:nowrap}
+.hnum,.hnum *{font-variant-numeric:lining-nums} /* angka 1 tanpa kaki */
 @media (max-width:760px){html:not(.home) main{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}}
 /* ===== Tabel panjang diringkas ===== */
 .sc.tcut{max-height:238px!important;overflow-x:auto!important;overflow-y:hidden!important;position:relative;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
@@ -518,7 +522,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .ikw{width:1.05em;height:1.05em;vertical-align:-.17em;margin-right:5px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .ikc{margin-right:6px}
 /* UI 6: angka tabular agar kolom angka rata lurus */
-table,td,th,:is(input[type=number],input.angka),.hnum,.stat,.kv,#tip,#sub,svg.ch text{font-variant-numeric:tabular-nums lining-nums}
+table,td,th,:is(input[type=number],input.angka),.stat,.kv,#tip,#sub,svg.ch text{font-variant-numeric:tabular-nums lining-nums}
 /* UI 7: kerangka abu (skeleton) saat memuat */
 .skl{display:flex;flex-direction:column;gap:14px;padding:16px}
 html.home #skel,html.locked #skel{display:none}
@@ -665,6 +669,10 @@ html.kontras #bnav button.on{box-shadow:none!important}
 @media (prefers-reduced-motion:reduce){#bnav button.on::before{animation:none}}
 
 .hcard .hct{flex:1;gap:0;line-height:1.25}.hcard .hct>b{line-height:1.2}.hcard .hprog{margin:4px 0 1px}.hcard .hnum{margin:4px 0 3px}.hcard .hnum>span{line-height:1.08;padding-top:5px;padding-bottom:5px}
+/* HP: semua kotak sebaris, teks mengikuti lebar layar; hn3 = tiga sebaris bila ada teks yang tidak muat (pasKotak di ui.js) */
+@media (max-width:560px){.hcard .hnum:is(.n4,.n5,.n6):not(.hn3){gap:3px}.hcard .hnum:is(.n4,.n5,.n6):not(.hn3)>span{padding:7px 3px!important;justify-items:center;text-align:center;line-height:1.25;border-radius:10px}
+ .hcard .hnum:is(.n4,.n5,.n6):not(.hn3) small{font-size:clamp(9.5px,2.65vw,12px);letter-spacing:-.03em;word-spacing:0}.hcard .hnum:is(.n4,.n5,.n6):not(.hn3) small i{display:none}.hcard .hnum:is(.n4,.n5,.n6):not(.hn3) b{font-size:clamp(13.5px,3.8vw,18px);letter-spacing:-.03em}}
+.hnum.hn3{--hk:3!important}.hnum.n4.hn3{--hk:2!important}
 /* tabel uji distribusi: lencana hasil, angka rata kanan, nilai terbaik, distribusi terpilih */
 .gtb td.gn{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .gtb td.gbest{background:#dcfce7;color:#166534;font-weight:700}
