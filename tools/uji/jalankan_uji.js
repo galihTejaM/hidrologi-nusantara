@@ -40,6 +40,7 @@ const PAGAR=[
  'uji_garis_batas',        // garis batas masuk dan keluar (10.4): dinding, normal Manning, dipotong = daerah utuh, pembagian debit, garis usulan, isi dari perkiraan, simpan-pulihkan, HP 360 px, 4 bahasa
  'uji_bendungan_peta',     // 10.4 bendungan desain di peta 3D: letak, muka waduk, rekahan membesar, Lihat bendungan, 4 bahasa, kinerja
  'uji_banjir_waduk',       // 10.4 banjir sungai, spillway, overtopping, runtuh: neraca waduk vs solusi analitik dan RK4, hidrograf sendiri, titik awal, isian lama tetap, 4 bahasa
+ 'uji_asal_banjir',        // 10.4 keterangan kala ulang dan aliran dasar di layar peta: jam dan debit vs hitungan terpisah, hasil lama, layar penuh HP dan laptop, 4 bahasa
  'uji_muara',              // air sampai laut dan pasang surut (10.4): ramalan vs NOAA dan 25 alat ukur, geser datum vs DEM digeser, sebaran di laut vs rumus, bawaan tetap, simpan-pulihkan, HP 360 px, 4 bahasa
  'uji_alur_sungai',        // alur sungai terbaru (10.4): petak Sentinel-2, lintasan, koreksi DEM, garis vs sungai sebenarnya (citra tiruan), impor, mati = hasil semula, simpan-pulihkan, 4 bahasa
  'uji_simpanan_peta',      // simpanan peta di perangkat (10.4, 10.5): batas ukuran, letak citra dari petak, dibuka lagi tanpa internet, Setelan, 4 bahasa
