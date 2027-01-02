@@ -17,11 +17,18 @@ function hmsData(){const L=LAST;if(!L||!L.uhS)return null;
    KX=sbAlur(r,SB.m==='mc'&&r.Lr>0?qMax(dfFlood(p,L.P24,cn0,uhBuild(p).S))[0]:0,L.Qb||0,SB.S0>0?SB.S0:L.S),K=KX.Kt,n=K>0?KX.ns*Math.max(1,Math.ceil(2*KX.K*KX.X-1e-9)):0;
    sub.push({nm:r.nm,A:r.A,cn,Ia:KL.lam*Si,lag:0.6*tc*60,tp,Cp:p.Cp,Lr:r.Lr,K,X:KX.X,n})})}}catch(_){}
  return{L,lagMin,Ia,S,K:KL,CNh,tstr,nEnd,sub,warnDt:1>0.29*lagMin/60}}
+// Muskingum-Cunge: K dan X mengikuti debit acuan tiap kala ulang; cara lain tidak berubah antar kala ulang (null = pakai hmsData)
+function hmsAlur(L,o){if(typeof SB==='undefined'||SB.m!=='mc')return null;const base=uhPar({Td:L.Td,hy:L.hy,Qb:0}),p0=r=>typeof sbPar==='function'?sbPar(base,r):Object.assign({},base,{A:r.A,L:r.L,Lc:r.Lc,S:r.S,CN:r.CN});
+ return SB.rows.filter(r=>r.on).map(r=>{const p=p0(r),KX=sbAlur(r,r.Lr>0?qMax(dfFlood(p,o.P,o.T==='PMF'?sbCnPmf(r.CN):r.CN,uhBuild(p).S))[0]:0,L.Qb||0,SB.S0>0?SB.S0:L.S),K=KX.Kt;return{K,X:KX.X,n:K>0?KX.ns*Math.max(1,Math.ceil(2*KX.K*KX.X-1e-9)):0}})}
 function hmsCard(){const D=hmsData();if(!D)return '';const L=D.L,it='ITB-'+L.itV,W='white-space:normal;text-align:left;',row=(a,b,c)=>`<tr><td style="${W}min-width:110px">${a}</td><td style="${W}min-width:90px"><b>${c}</b></td><td class="sm" style="${W}min-width:110px">${b}</td></tr>`;
  const hd='<tr><th style="text-align:left">Isian HEC-HMS</th><th style="text-align:left">Nilai</th><th style="text-align:left">Keterangan</th></tr>';
- return `<h2>Isian HEC-HMS</h2><div class="sub kk">Salin nilai ini untuk menghitung ulang di HEC-HMS.</div>
- <div class="mt"><button type="button" class="btn" id="hmsdl">Unduh isian HEC-HMS (.xlsx)</button> <button type="button" class="btn sg" id="hmscp">Salin hyetograf</button> <span class="sm" id="hmsst"></span></div>
+ return `<h2>Isian HEC-HMS</h2><div class="sub kk">Unduh proyeknya lalu buka di HEC-HMS 4.14, atau salin nilainya satu per satu.</div>
+ <div class="mt"><button type="button" class="btn pri" id="hmspj">Unduh proyek HEC-HMS (.zip)</button> <button type="button" class="btn" id="hmsdl">Unduh isian (.xlsx)</button> <button type="button" class="btn" id="hmscp">Salin hyetograf</button> <span class="sm" id="hmsst" role="status"></span></div>
+ <div class="sm mt norc"><b>Di laptop:</b> <span>ekstrak zip, pilih File lalu Open di HEC-HMS, dan buka berkas .hms.</span></div>
  ${D.warnDt?`<div class="w mt">Lag ${g(D.lagMin,0)} menit terlalu pendek untuk Δt 1 jam; gunakan Δt lebih kecil dan bandingkan debit puncaknya saja.</div>`:''}
+ ${lip('hms0','Isi proyek HEC-HMS',`<div class="sc"><table><tr><th style="text-align:left">Bagian</th><th style="text-align:left">Isi</th></tr>
+ ${[['Model DAS',D.sub.length>1&&L.sd?'Sub-DAS dengan Muskingum, dan DAS utuh':'DAS utuh'],['HSS','SCS dan Snyder'],['Hujan','Semua kala ulang dan PMF, per jam'],['Aliran dasar','Dibagi ke sub-DAS menurut luas'],['Belum termasuk','Waduk, HSS ITB, dan HSS Nakayasu']].map(r=>`<tr><td style="${W}">${r[0]}</td><td style="${W}">${r[1]}</td></tr>`).join('')}</table></div>
+ <div class="sm mt">Snyder diganti SCS pada sub-DAS yang terlalu kecil untuk HEC-HMS; namanya tercatat di BACA-DULU.txt dalam zip.</div>`).replace('class="lip"','class="lip norc"')}
  ${lip('hms1','Basin Model dan Subbasin',`<div class="sc"><table>${hd}
  ${row('Area (KM2)','Luas DAS',g(L.A,2))}
  ${row('Canopy','Intersepsi sudah termasuk dalam Ia','None')}
@@ -63,18 +70,21 @@ function hmsBook(){const D=hmsData();if(!D||typeof XLSX==='undefined')return nul
  if(D.sub.length)add('Sub-DAS',[['Sub-DAS','Area (KM2)','Curve Number','Initial Abstraction (MM)','SCS Lag Time (MIN)','Snyder Standard Lag (HR)','Peaking Coefficient','Muskingum K (HR)','Muskingum X','Number of Subreaches'],...D.sub.map(s=>[s.nm,r(s.A),r(s.cn),r(s.Ia),r(s.lag),r(s.tp),r(s.Cp),s.K>0?r(s.K):'',s.K>0?r(s.X):'',s.K>0?s.n:''])]);
  add('Hasil aplikasi',[['HSS','Qp (m3/s)','Waktu puncak','Jam ke-'],['SCS '+(L.shS==='hms'?'setara HEC-HMS':L.shS==='curv'?'kurvilinier':'segitiga'),r(L.mS),D.tstr(L.tS),L.tS],['Snyder'+(L.shN==='hms'?' (setara HEC-HMS)':''),r(L.mN),D.tstr(L.tN),L.tN],[it,r(L.mI),D.tstr(L.tI),L.tI],['Nakayasu',r(L.mK),D.tstr(L.tK),L.tK],[],['Waktu','Q SCS','Q Snyder','Q '+it,'Q Nakayasu'],...L.ts.map(t=>[D.tstr(t),r(L.qS[t]),r(L.qN[t]),r(L.qI[t]),r(L.qK[t])])],[20,14,18,14,14]);
  return wb}
-function namaHms(){const pj=window.HidroProyek&&HidroProyek.current&&HidroProyek.current(),t=new Date(),p=n=>String(n).padStart(2,'0');
- const nm=String(pj&&pj.name?pj.name:'DAS Way Apu (contoh)').replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim().slice(0,60)||'Pekerjaan';
+const namaPj=()=>{const pj=window.HidroProyek&&HidroProyek.current&&HidroProyek.current();return pj&&pj.name?pj.name:'DAS Way Apu (contoh)'};
+function namaHms(){const t=new Date(),p=n=>String(n).padStart(2,'0');
+ const nm=String(namaPj()).replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim().slice(0,60)||'Pekerjaan';
  return `isian_HEC-HMS_${nm}_${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}.xlsx`}
+async function proyekHms(){const X=window.HidroProyekHms,B=LAST&&X.bahan(LAST);if(!B)return null;B.nama=namaPj().replace(/\s*\(contoh\)\s*$/,'');const r=X.buat(B);r.blob=await X.zip(r.nama,r.berkas);r.file=r.nama+'_HEC-HMS.zip';return r}
 let TM=0;function re(){clearTimeout(TM);TM=setTimeout(()=>{const el=document.getElementById('hmsbox');if(el&&el.isConnected){try{isiUlang(el,hmsCard())}catch(err){console.error(err)}}},60)}
-document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('#hmsdl,#hmscp');if(!b)return;const st=document.getElementById('hmsst'),say=t=>{if(st)st.textContent=t};
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('#hmsdl,#hmscp,#hmspj');if(!b)return;const st=document.getElementById('hmsst'),say=t=>{if(st)st.textContent=t},simpanOk=n=>{if(st)st.innerHTML='<span>Tersimpan:</span> <span class="notr">'+esc(n)+'</span>'};
  if(b.id==='hmscp'){const L=LAST;if(!L)return;const txt=L.ord.map(p=>p.toFixed(2)).join('\n');try{await navigator.clipboard.writeText(txt);say('Hyetograf disalin ('+L.ord.length+' jam).')}catch(_){say('Gagal menyalin. Gunakan tombol unduh.')}return}
+ if(b.id==='hmspj'){b.disabled=true;say('Menyiapkan proyek…');try{const r=await proyekHms();if(!r){say('Hidrograf belum dapat dihitung, periksa parameter DAS.');return}const d=typeof claude!=='undefined'?await claude.use('downloads'):null;if(!d){say('Unduhan tidak tersedia di tampilan ini.');return}await d.save({filename:r.file,data:r.blob});simpanOk(r.file)}catch(err){say(err&&err.code==='declined'?'Penyimpanan dibatalkan.':'Gagal menyimpan'+(err&&err.message?': '+err.message:'.'))}finally{b.disabled=false}return}
  try{await HidroXlsx()}catch(err){say(err.message);return}const wb=hmsBook();if(!wb){say('Pustaka Excel belum dimuat.');return}const name=namaHms();
  try{const d=typeof claude!=='undefined'?await claude.use('downloads'):null;if(!d){say('Unduhan tidak tersedia di tampilan ini.');return}
-  await d.save({filename:name,data:new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})])});say('Tersimpan: '+name)}catch(err){say(err&&err.code==='declined'?'Penyimpanan dibatalkan.':'Gagal menyimpan'+(err&&err.message?': '+err.message:'.'))}});
+  await d.save({filename:name,data:new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})])});simpanOk(name)}catch(err){say(err&&err.code==='declined'?'Penyimpanan dibatalkan.':'Gagal menyimpan'+(err&&err.message?': '+err.message:'.'))}});
 document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#sbbox,#sbhasil'))re()});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#sbreset'))re()});
 (function mount(){const o=document.getElementById('out');if(!o)return;if(!document.getElementById('hmsbox')){(document.getElementById('p3')||o.parentNode).insertAdjacentHTML('beforeend','<div class="card" id="hmsbox"></div>')/* di tab 11 bersama berkas unduhan (Des 2026) */}re();
  new MutationObserver(()=>re()).observe(o,{childList:true})})();
-window.HidroHms={data:hmsData,book:hmsBook,nama:namaHms};
+window.HidroHms={data:hmsData,alur:hmsAlur,proyek:proyekHms,book:hmsBook,nama:namaHms};
 })();

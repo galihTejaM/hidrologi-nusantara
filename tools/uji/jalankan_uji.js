@@ -25,6 +25,7 @@ const PAGAR=[
  'uji_huruf',              // huruf Plus Jakarta Sans di semua tab, spasi kata, tidak meluap, menu bawah utuh, 4 bahasa; Qp tetap
  'uji_kotak_beranda',      // kotak hasil kartu beranda: sebaris, jumlah sub-DAS dan titik GPM = hitungan, pekerjaan lama, HP 360 px dan laptop, 4 bahasa
  'uji_hec_hms',            // mesin cara HEC-HMS vs hasil HEC-HMS 4.14 asli tersimpan (17 kasus), kartu tab 12, Lampiran D, HP 360 px dan laptop, 4 bahasa
+ 'uji_proyek_hec_hms',     // berkas proyek HEC-HMS (11.4): isi zip, hujan di DSS, parameter = cara HEC-HMS, terang/gelap × Original/Timbul, HP 360 px dan laptop, 4 bahasa; Qp tetap
  'uji_tombol_hss',         // tombol pilihan hidrograf tab 5: nama pendek sama di 4 bahasa, satu baris, HP 360 px dan laptop; Qp tetap
  'uji_ketuk_saat_memuat',  // menu diketuk saat pekerjaan masih dimuat (CPU 4x dan 6x): isian tersimpan tidak tertimpa nilai bawaan
  'uji_debit_andalan',      // Mock, NRECA, Q80/Q90
