@@ -64,4 +64,15 @@ cek('setiap kunci kamus analisa punya English, Mandarin, Jepang',!kosong.length,
  cek('HTML buatan www/js tanpa atribut pengendali sebaris',!js.length,js.slice(0,5),'Sedang');
  const ev=[];for(const f of fs.readdirSync('www/js').filter(f=>f.endsWith('.js'))){const t=fs.readFileSync('www/js/'+f,'utf8');if(/(^|[^.\w])eval\(|new Function\(/.test(t))ev.push(f)}
  cek('www/js tanpa eval atau new Function (diblokir CSP)',!ev.length,ev,'Sedang')}
+// 8. peta kode untuk agen: AGENTS.md ringkas (dibaca penuh di tiap tugas), semua berkas www/js dan kartu tercatat, catatan topik dan berkas yang dirujuk ada
+{const P=baca('AGENTS.md'),topik=berkas.filter(f=>/^docs\/agen\/.*\.md$/.test(f)),semua=P+topik.map(baca).join('\n'),ada=(s,n)=>new RegExp('(?<![\\w-])'+n.replace(/\./g,'\\.')).test(s);
+ const lupa=js.map(f=>path.basename(f)).filter(n=>!ada(semua,n));
+ cek(`peta kode: ${js.length} berkas www/js tercatat di AGENTS.md atau docs/agen`,!lupa.length,lupa,'Rendah');
+ const bag=P.slice(P.indexOf('### Kartu dan berkasnya'),P.indexOf('### Build, rilis')),salah=[...new Set([...bag.matchAll(/`([\w-]+\.js)`/g)].map(m=>m[1]))].filter(n=>!js.includes('www/js/'+n));
+ cek('peta kode: berkas di tabel kartu AGENTS.md ada',bag.length>1000&&!salah.length,salah,'Rendah');
+ const FORD=vm.runInNewContext('('+baca('www/js/kartu-ringkas.js').match(/const FORD=(\{[\s\S]*?\});/)[1]+')'),K=Object.values(FORD).flat().filter(t=>!bag.includes(t));
+ cek('peta kode: kartu di FORD tercatat di tabel kartu AGENTS.md',!K.length,K,'Rendah');
+ const tuju=[...P.matchAll(/\]\((docs\/agen\/[\w.-]+)\)/g)].map(m=>m[1]),putus=[...tuju.filter(f=>!topik.includes(f)),...topik.filter(f=>!tuju.includes(f))];
+ cek('peta kode: semua catatan docs/agen ada dan dirujuk AGENTS.md',topik.length>0&&!putus.length,putus,'Rendah');
+ const kb=Buffer.byteLength(P)/1024;cek('peta kode: AGENTS.md paling besar 40 KB (catatan per topik ditulis di docs/agen)',kb<=40,kb.toFixed(1)+' KB','Rendah')}
 process.exit(selesai());
