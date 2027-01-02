@@ -34,7 +34,7 @@ www/                 aplikasi web (satu sumber APK + website)
                      → inti.js (54 KB: status let/const, HUB impor, perintah saat-buka, pendengar kejadian; urutan asli);
                      kartu-ringkas.js = FORD (urutan subbab), ccNilai; hujan-jam-jaman.js; kalibrasi-waduk.js; selang-kepercayaan.js
                      (bootstrap + tombol Qb Gama); sensitivitas-subdas.js = sub-DAS (sbRows, sdRun, sdDesain) dan sdBanjir (debit banjir untuk semua kartu lain); idf-rasional.js;
-                     ketersediaan-air.js (ET0, Mock); uji-acuan.js = benchRun (Validasi rumus); pemilihan-hss.js; durasi-hujan.js
+                     ketersediaan-air.js (ET0, Mock); uji-acuan.js = benchRun (Validasi rumus); uji-hms.js = kartu Uji dengan HEC-HMS asli (tab 12, Lampiran D); pemilihan-hss.js; durasi-hujan.js
                      (durKritis); tanda-saran.js; saran-distribusi.js; bilah-tab5.js; laporan-perhitungan.js = laporan Word/PDF
   js/<fitur>.js      modul fitur (pola window.HidroXxx):
                      cloud.js (login, sinkron Firestore, kunci layar, natPlug), project.js (HidroProyek simpan/pulihkan),
@@ -354,7 +354,7 @@ tabel + interpretasi, akhiri dengan kesimpulan kualitas analisa yang mengikuti h
 | Qp SCS T10/T100/T1000 sub-DAS | 1031,2 / 1567,0 / 1975,8 m³/s | DAS utuh 1289,2 / 1976,8 / 2503,0 |
 | CN II otomatis (WorldCover + HYSOGs) | 80,18 (acuan independen 80,19) | `uji_cn_otomatis.js` |
 | Statistik lanjutan | 18/18 layak; terbaik P3 L-moment, R100 201,3 mm | acuan lmoments3 + SciPy |
-| Mesin cara HEC-HMS vs HEC-HMS 4.14 asli | 17 kasus, ΔQp −0,7…0 % | `tools/hec-hms/uji_mesin.js` |
+| Mesin cara HEC-HMS vs HEC-HMS 4.14 asli | 17 kasus, ΔQp −0,7…0 % (2 Jan 2027) | `tools/hec-hms/uji_mesin.js`; hasil tersimpan `tools/uji/acuan/hec-hms-4.14.json`, dijaga `uji_hec_hms` tanpa HEC-HMS |
 
 Uji acuan lain: `uji_rumus_lanjut.js` (statistik, GOF, GEV, LP3, PMP, ARF, Clark, metrik), `uji_hitung_acuan.js`, `banding_hasil.js` (banding sebelum/sesudah),
 `uji_sub_das.js`, `uji_statistik_lanjutan.js`, `uji_pembanding.js`, `uji_skenario.js`, tools/excel (selisih Excel vs aplikasi < 1e-13).

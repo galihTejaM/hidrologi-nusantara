@@ -34,14 +34,16 @@ window.HidroFitur={
   {n:'9',tab:10,t:'Debit andalan',items:['ET0 Penman-Monteith FAO-56, Hargreaves, atau isian sendiri','Debit bulanan F.J. Mock atau NRECA','Debit andalan Q50, Q70, Q80, Q90 per bulan','Perkiraan debit musim dari prediksi musim BMKG']},
   {n:'10',tab:7,t:'Plotting peta',items:['Peta DAS siap cetak (A4/A3, judul, skala)','Peta dasar satelit, relief, atau jalan','Animasi genangan 2D banjir dan keruntuhan bendungan']},
   {n:'11',tab:3,t:'Export & laporan',items:['Naskah artikel Word dan PDF','Laporan perhitungan lengkap (PDF)','Excel hasil dan Excel analisa dengan rumus aktif','Isian HEC-HMS','Daftar cek analisa dengan lokasi dan langkah tiap butir']},
-  {n:'12',tab:5,t:'Readme',items:['Penjelasan rumus, padanan HEC-HMS, dan referensi','Uji acuan perhitungan (benchmark)']},
+  {n:'12',tab:5,t:'Readme',items:['Penjelasan rumus, padanan HEC-HMS, dan referensi','Uji acuan perhitungan (benchmark)','Uji dengan HEC-HMS asli']},
   {n:'',tab:-1,t:'Aplikasi',items:['Akun, ingat saya, sidik jari, kunci otomatis saat ditinggal','Simpan otomatis di HP dan cloud, bisa dipakai luring','Pekerjaan bersama 2–4 orang, diskusi, dan Ruang publikasi','Ekspor dan impor pekerjaan (.hidro)','Tema cerah/gelap, kontras tinggi, ukuran huruf, 4 bahasa','Prakiraan cuaca BMKG di beranda dan pembaruan aplikasi']}],
  petunjuk:[
   {t:'Buat pekerjaan',p:'Ketuk tombol + di beranda, atau coba dulu contoh DAS Way Apu.'},
   {t:'Ikuti langkah 1–5',p:'Menu bawah: Data, Bias, DAS, Hujan, lalu Hidrograf.'},
   {t:'Buka menu Lainnya',p:'Kalibrasi, penelusuran waduk, debit andalan, peta, ekspor, dan Readme.'},
   {t:'Atur sesuai selera',p:'Ketuk ⚙ untuk tema, ukuran huruf, bahasa, dan membuka pengenalan ini lagi.'}],
- baru:[{id:'2027-01-02c',items:[
+ baru:[{id:'2027-01-02d',items:[
+   {i:'check',t:'Uji dengan HEC-HMS asli',p:'Tab 12 menampilkan hasil 17 kasus dari program HEC-HMS asli di samping hitungan aplikasi, dan ikut dalam Lampiran D laporan.'}]},
+  {id:'2027-01-02c',items:[
    {i:'chart',t:'Kotak hasil sejajar',p:'Kartu pekerjaan di beranda menampilkan hasil dalam satu baris, ditambah jumlah sub-DAS dan titik GPM yang dipakai.'}]},
   {id:'2027-01-02b',items:[
    {i:'eye',t:'Huruf baru',p:'Seluruh aplikasi kini memakai huruf yang sama dengan halaman muka.'}]},

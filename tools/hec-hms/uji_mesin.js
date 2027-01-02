@@ -1,5 +1,6 @@
 // Uji mesin "cara HEC-HMS" (www/js/hms-mesin.js) terhadap HEC-HMS 4.14 asli.
 // Pakai: HMS=/tmp/hms/HEC-HMS-4.14 node tools/hec-hms/uji_mesin.js [kasus...]
+//        tambahkan --simpan=AAAA-BB-HH (tanggal uji) untuk memperbarui tools/uji/acuan/hec-hms-4.14.json, lalu salin angkanya ke www/js/uji-hms.js.
 // Membuat proyek HEC-HMS per kasus di /tmp/hmsuji, menjalankan semuanya dengan satu skrip Jython (xvfb-run hec-hms.sh -script),
 // membaca debit outlet dari DSS, lalu membandingkan Qp, waktu puncak, volume, dan NSE dengan mesin aplikasi.
 // HEC-HMS 4.14 Linux: github.com/HydrologicEngineeringCenter/hec-downloads rilis 1.0.47, HEC-HMS-4.14-linux64.tar.gz.
@@ -10,13 +11,8 @@ const HMS=process.env.HMS||(require('../uji/folder').TMP+'/hms/HEC-HMS-4.14'),DI
 const P2=[7.703860719173264,13.79521272163688,53.074626803856255,9.677018176594615,6.505616792175488,5.6866621087313405];
 const kali=(P,f)=>P.map(v=>v*f);
 const WA={A:451.26,cn:75,Ia:16.933,imp:0,lag:260.46/60,tp:11.274,Cp:0.6};
-// sub-DAS Way Apu dari proyek validasi 2026-12-08 (17 sub-DAS, Muskingum)
-const SUBF=(require('../uji/folder').TMP+'/hmsproj/wayapu-hec-hms/SubDAS.basin');
-function subWa(){if(!fs.existsSync(SUBF))return null;const t=fs.readFileSync(SUBF,'utf8'),el={};let cur=null;
- t.split(/\r?\n/).forEach(l=>{let m;if((m=l.match(/^(Subbasin|Reach|Junction): (.+)$/))){cur=el[m[2].trim()]={kind:m[1],nm:m[2].trim()};return}if(!cur)return;
-  if((m=l.match(/^\s+([^:]+): (.*)$/)))cur[m[1].trim()]=m[2].trim()});
- return Object.values(el).filter(e=>e.kind==='Subbasin').map(s=>{const r=s.Downstream&&el[s.Downstream]&&el[s.Downstream].kind==='Reach'?el[s.Downstream]:null;
-  return{nm:s.nm,A:+s.Area,cn:+s['Curve Number'],Ia:+s['Initial Abstraction'],imp:+s['Percent Impervious Area']||0,tr:'scs',lag:+s.Lag/60,K:r?+r['Muskingum K']:0,X:r?+r['Muskingum x']:0,n:r?+r['Muskingum Steps']:0}})}
+// 17 sub-DAS Way Apu + Muskingum: isian kartu Isian HEC-HMS (HidroHms.data()) dari data contoh aplikasi 1.0.87, lag dalam menit
+const SW=require('./sub-das-wayapu.json').map(s=>({nm:s.nm,A:s.A,cn:s.cn,Ia:s.Ia,imp:0,tr:'scs',lag:s.lag/60,K:s.K,X:s.X,n:s.n}));
 const KASUS={
  scs60:{dt:1,P:P2,subs:[{...WA,tr:'scs',nm:'S'}]},
  scs30:{dt:0.5,P:P2,subs:[{...WA,tr:'scs',nm:'S'}]},
@@ -32,9 +28,9 @@ const KASUS={
  rec60:{dt:1,P:P2,subs:[{...WA,tr:'scs',nm:'S',B:{m:'rec',Q0:20,k:0.8,r:0.1}}]},
  rec15:{dt:0.25,P:P2,subs:[{...WA,tr:'scs',nm:'S',B:{m:'rec',Q0:20,k:0.8,r:0.1}}]},
  rec60_k5:{dt:1,P:P2,subs:[{...WA,tr:'scs',nm:'S',B:{m:'rec',Q0:20,k:0.5,r:0.3}}]},
- sub60:{dt:1,P:P2,sub:1},
- sub15:{dt:0.25,P:P2,sub:1},
- sub60_T100:{dt:1,P:kali(P2,2.0),sub:1}};
+ sub60:{dt:1,P:P2,subs:SW},
+ sub15:{dt:0.25,P:P2,subs:SW},
+ sub60_T100:{dt:1,P:kali(P2,2.0),subs:SW}};
 const p2=n=>String(n).padStart(2,'0'),mon=['January','February','March','April','May','June','July','August','September','October','November','December'];
 function hmsTime(h){const d=new Date(Date.UTC(2000,0,1)+h*3600e3);return[`${d.getUTCDate()} ${mon[d.getUTCMonth()]} ${d.getUTCFullYear()}`,`${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}`]}
 function basinTxt(subs){let s=`Basin: B\n     Version: 4.14\n     Filepath Separator: /\n     Unit System: Metric\n     Missing Flow To Zero: No\n     Enable Flow Ratio: No\n     Compute Local Flow At Junctions: No\n     Unregulated Output Required: No\n\n     Enable Sediment Routing: No\nEnd:\n\nJunction: Outlet\n     Canvas X: 0.0\n     Canvas Y: 0.0\nEnd:\n\n`;
@@ -58,14 +54,16 @@ function jalan(nama){const py=['from hec.heclib.dss import HecDss','from hec.io 
  py.push('Hms.shutdownEngine()');fs.writeFileSync(path.join(DIR,'jalan.py'),py.join('\n')+'\n');
  cp.execSync(`xvfb-run -a ./hec-hms.sh -script ${DIR}/jalan.py > ${DIR}/log.txt 2>&1`,{cwd:HMS,stdio:'inherit',timeout:600000})}
 function nse(o,s){const n=Math.min(o.length,s.length),m=o.slice(0,n).reduce((a,b)=>a+b,0)/n;let a=0,b=0;for(let i=0;i<n;i++){a+=(o[i]-s[i])**2;b+=(o[i]-m)**2}return 1-a/b}
-const sw=process.argv.slice(2),nama=(sw.length?sw:Object.keys(KASUS)),SW=subWa();
-nama.forEach(nm=>{const K=KASUS[nm];if(K.sub){if(!SW)throw new Error('SubDAS.basin tidak ada: '+SUBF);K.subs=SW}tulis(nm,K)});
+module.exports={KASUS,nse};if(require.main!==module)return;// uji_hec_hms.js memakai kasus yang sama tanpa HEC-HMS
+const sw=process.argv.slice(2).filter(a=>!a.startsWith('--')),simpan=(process.argv.find(a=>a.startsWith('--simpan='))||'').slice(9),nama=(sw.length?sw:Object.keys(KASUS)),acuan={};
+nama.forEach(nm=>tulis(nm,KASUS[nm]));
 if(!process.env.LEWATI_HMS)jalan(nama);
 let gagal=0;const tabel=[];
 nama.forEach(nm=>{const K=KASUS[nm],f=path.join(DIR,nm,'hasil.json');if(!fs.existsSync(f)){console.log(nm,'TIDAK ADA HASIL');gagal++;return}const J=JSON.parse(fs.readFileSync(f,'utf8'));
  const key=Object.keys(J).find(k=>K.subs.length>1?/\/OUTLET\/FLOW\//i.test(k):new RegExp('/'+K.subs[0].nm+'/FLOW/','i').test(k)&&!/COMBINE|BASEFLOW|DIRECT/i.test(k));
  const H=J[key],r=M.run({dt:K.dt,P:K.P,jam:K.P.length+72,subs:K.subs});let hm=0,ht=0;H.forEach((v,i)=>{if(v>hm){hm=v;ht=i}});let hv=0;H.forEach(v=>hv+=v*K.dt*3600);hv/=1e6;
- const dq=(r.qp-hm)/hm*100,dv=(r.vol-hv)/hv*100,dtp=(r.tp/K.dt-ht),e=nse(H,r.q),ok=Math.abs(dq)<=1&&Math.abs(dtp)<=1&&e>=0.999;if(!ok)gagal++;
+ const dq=(r.qp-hm)/hm*100,dv=(r.vol-hv)/hv*100,dtp=(r.tp/K.dt-ht),e=nse(H,r.q),ok=Math.abs(dq)<=1&&Math.abs(dtp)<=1&&e>=0.999;if(!ok)gagal++;acuan[nm]={qp:+hm.toFixed(4),tp:+(ht*K.dt).toFixed(4),vol:+hv.toFixed(6),q:H.map(v=>+v.toFixed(3))};
  tabel.push({kasus:nm,dt_min:Math.round(K.dt*60),Qp_HMS:+hm.toFixed(2),Qp_app:+r.qp.toFixed(2),dQp_pct:+dq.toFixed(3),tp_HMS_jam:+(ht*K.dt).toFixed(2),tp_app_jam:+r.tp.toFixed(2),dVol_pct:+dv.toFixed(3),NSE:+e.toFixed(6),hasil:ok?'LULUS':'GAGAL'})});
 console.table(tabel);fs.writeFileSync(path.join(DIR,'ringkasan.json'),JSON.stringify(tabel,null,1));
+if(simpan&&!gagal&&nama.length===Object.keys(KASUS).length)fs.writeFileSync(path.join(__dirname,'../uji/acuan/hec-hms-4.14.json'),'{"versi":"4.14","tanggal":"'+simpan+'","kasus":{\n'+nama.map(n=>JSON.stringify(n)+':'+JSON.stringify(acuan[n])).join(',\n')+'}}\n');
 console.log(gagal?`${gagal} kasus gagal`:'Semua kasus lulus (|ΔQp| ≤ 1%, Δtp ≤ 1 langkah, NSE ≥ 0,999)');process.exit(gagal?1:0);
