@@ -1,7 +1,7 @@
 // ===== Ruang chat umum =====
 // ruang/{id}: {uid, teks, at, admin?}. Semua pengguna yang masuk bisa membaca dan menulis (firestore.rules).
 // Nama pengirim dibaca dari profilPublik/{uid} (nama profil maks 25 karakter, bukan email), tampil di atas setiap pesan
-// (disingkat menjadi 12 karakter dengan "…"; nama lengkapnya di profil pengirim, pesan pribadi, dan arsip).
+// (paling banyak 12 karakter, lihat pendek(); nama lengkapnya di profil pengirim, pesan pribadi, dan arsip).
 // Tekan tahan 2 detik pada nama atau pesan orang lain: popup kecil "Lihat profil" dan "Pesan pribadi" (+ Bisukan / Hapus untuk admin).
 // Pesan superadmin (admin: true, hanya bisa ditulis admin) bergelar "Admin" emas dengan bingkai pelangi.
 // bisu/{uid} {sampai, alasan, oleh, at}: admin membisukan 2 jam – 7 hari; pengguna yang dibisukan tidak bisa mengirim.
@@ -35,7 +35,16 @@ const IKON={mahkota:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',profil:'<c
  awas:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>'};
 function toast(m){let t=document.getElementById('hptoast');if(!t){t=document.createElement('div');t.id='hptoast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),4500)}
 const awal=n=>esc(String(n||'?').trim()[0]||'?').toUpperCase();
-const pendek=n=>{const s=String(n||'').trim();return s.length>NMAX?C().potongNama(s,NMAX-1)+'…':s};
+// nama > 12 karakter: nama depan yang lazim disingkat (bila ada nama lain sesudahnya), lalu dipotong di akhir kata. Bila tidak ada
+// kata utuh yang muat sesudah singkatan, atau kata pertamanya sendiri terlalu panjang, katanya dipotong dengan "…".
+const SINGKAT=[[/^m(?:u|o|oe)(?:h|ch|kh)amm?[ae]d\s+/i,'M. '],[/^a(?:h|ch|kh)m[ae]d\s+/i,'A. '],[/^abd(?:u|oe)l\s+/i,'Abd. '],[/^sitt?i\s+/i,'St. '],
+ [/^yohann?es\s+/i,'Yoh. '],[/^fran(?:s|c)is(?:k|c)us\s+/i,'Frans. '],[/^maria\s+/i,'Ma. '],[/^ida\s+bagus\s+/i,'I.B. '],[/^anak\s+agung\s+/i,'A.A. '],
+ [/^i\s+gusti\s+/i,'I Gst. '],[/^(i\s+|ni\s+)?wayan\s+/i,'$1Wyn. '],[/^(i\s+|ni\s+)?nyoman\s+/i,'$1Nym. '],[/^raden\s+/i,'R. ']];
+function pendek(n){let s=String(n||'').trim().replace(/\s+/g,' ');if(s.length<=NMAX)return s;
+ let awal='';for(const [r,g] of SINGKAT){const m=s.match(r);if(m){awal=m[0].replace(r,g);s=s.slice(m[0].length);break}}
+ if((awal+s).length<=NMAX)return awal+s;
+ let o='';for(const k of s.split(' ')){const b=o?o+' '+k:k;if((awal+b).length>NMAX)break;o=b}
+ return awal+(o||C().potongNama(s.split(' ')[0],NMAX-1-awal.length)+'…')}
 const jam=t=>{const m=ms(t);if(!m)return T('mengirim…');const d=new Date(m),h=new Date();return d.toDateString()===h.toDateString()?d.toLocaleTimeString(L(),{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString(L(),{day:'numeric',month:'short'})+' '+d.toLocaleTimeString(L(),{hour:'2-digit',minute:'2-digit'})};
 const tglJam=m=>new Date(m).toLocaleString(L(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 
@@ -281,4 +290,4 @@ async function profil(uid,nama){tutup('rprof');
 document.addEventListener('hidro-akun',()=>{henti();BISU=null;['rpop','rprof','rbisu','rarsip'].forEach(tutup);for(const k in PP)delete PP[k]});
 document.addEventListener('hidro-profil',()=>{const u=me();if(u&&PP[u.uid])PP[u.uid].nama=(C().profil()||{}).nama||PP[u.uid].nama});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)henti();else if(terbuka()&&!un)buka()});
-window.HidroRuang={buka,profil,_arsipTeks:arsipTeks};
+window.HidroRuang={buka,profil,_arsipTeks:arsipTeks,_pendek:pendek};

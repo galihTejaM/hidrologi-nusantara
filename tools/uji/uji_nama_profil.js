@@ -10,7 +10,7 @@ const aturan=isi=>fetch('http://127.0.0.1:8080/emulator/v1/projects/demo-hidro:s
 const verif=async(pg,email)=>{await pg.waitForSelector('[data-g="vcek"]',{timeout:20000});const r=await (await fetch('http://127.0.0.1:9099/emulator/v1/projects/demo-hidro/oobCodes')).json();const c=r.oobCodes.filter(x=>x.email===email&&x.requestType==='VERIFY_EMAIL').pop();await fetch(c.oobLink.replace('localhost','127.0.0.1'));await pg.click('[data-g="vcek"]');await require('./beri_izin').beriIzin(email)};
 const val=v=>typeof v==='number'?{doubleValue:v}:typeof v==='object'?{mapValue:{fields:Object.fromEntries(Object.entries(v).map(([k,x])=>[k,val(x)]))}}:{stringValue:String(v)};
 const tulis=(p,f)=>fetch(`${FS}/${p}`,{method:'PATCH',headers:OWN,body:JSON.stringify({fields:f})}),baca=async p=>(await (await fetch(`${FS}/${p}`,{headers:OWN})).json()).fields||{};
-const N25='Muhammad Galih Teja Mukti',LEBAR='W'.repeat(25),SINGKAT='Muhammad Ga…';
+const N25='Muhammad Galih Teja Mukti',LEBAR='W'.repeat(25),SINGKAT='M. Galih';
 const LAYAR=[[360,'light','original'],[360,'dark','timbul'],[1280,'light','timbul'],[1280,'dark','original']];
 const gantiRules=(pg,nama)=>pg.evaluate(async n=>{const F=await import('./lib/firebase/firebase-firestore.js');try{await F.setDoc(F.doc(HidroCloud.db(),'profilPublik',HidroCloud.user().uid),{nama:n,foto:'',diubah:F.serverTimestamp(),namaAt:F.serverTimestamp()},{merge:true});return 'lolos'}catch(e){return e.code}},nama);
 const lembarProfil=async pg=>{await pg.evaluate(()=>{const b=document.createElement('button');b.dataset.ui='profil';document.body.appendChild(b);b.click();b.remove()});await pg.waitForSelector('#pfnm')};
@@ -30,6 +30,12 @@ const mepet=(pg,sel)=>pg.evaluate(s=>[...document.querySelectorAll(s)].filter(e=
  cek('daftar dengan nama 25 karakter tersimpan utuh di profil dan profil publik',(await baca('users/'+A.uid)).nama.stringValue===N25&&(await baca('profilPublik/'+A.uid)).nama.stringValue===N25);
  const pt=await A.evaluate(()=>{const f=HidroCloud.potongNama;return [f('Budi Santoso',12),f('Galih Teja Mukti',11),f('Aaaaaaaaa👨‍👩‍👧‍👦bbb',11),f('Nurul😀😀😀😀😀',12),f('',12)]});
  cek('potongan nama tidak membelah emoji',pt.join('|')==='Budi Santoso|Galih Teja |Aaaaaaaaa|Nurul😀😀😀|',pt);
+
+ const PS={'Muhammad Galih Teja Mukti':'M. Galih','Mochammad Rizky Pratama':'M. Rizky','MUHAMAD iqbal maulana':'M. iqbal','Mohamed Salah Hidayat':'M. Salah','Ahmad Fauzi':'Ahmad Fauzi','Achmad Fauzi Ridwan':'A. Fauzi','Abdul Rahman Wahid':'Abd. Rahman',
+  'Siti Nurhaliza Putri':'St. Nurhali…','Yohanes Bayu Saputra':'Yoh. Bayu','Fransiskus Xaverius':'Frans. Xave…','Maria Goreti Lestari':'Ma. Goreti','Ida Bagus Mantra':'I.B. Mantra','Anak Agung Gede Raka':'A.A. Gede','I Gusti Ngurah Rai':'I Gst. Ngur…',
+  'I Wayan Sudiarta':'I Wyn. Sudi…','Ni Nyoman Ayu Sari':'Ni Nym. Ayu','Raden Saleh Bustaman':'R. Saleh','Budi Santoso Raya':'Budi Santoso','Galih Teja Mukti':'Galih Teja','Abdurrahmansyah':'Abdurrahman…','Mariana Simanjuntak':'Mariana','Muhammadiyahputra':'Muhammadiya…','Sitiawan Kusnadi':'Sitiawan','Muhammad':'Muhammad',Wayan:'Wayan'};
+ const ps=await A.evaluate(k=>k.map(HidroRuang._pendek),Object.keys(PS)),bd=Object.values(PS).map((v,i)=>[v,ps[i]]).filter(([a,b])=>a!==b);
+ cek(`singkatan nama depan di Ruang chat: ${ps.length} contoh, semua paling banyak 12 karakter`,!bd.length&&ps.every(x=>x.length<=12),bd);
 
  console.log('2. Ganti nama dan aturan server');
  await aturan(RULES.replace('teks(baru().nama, 25)','teks(baru().nama, 12)'));await sleep(500);
@@ -60,7 +66,7 @@ const mepet=(pg,sel)=>pg.evaluate(s=>[...document.querySelectorAll(s)].filter(e=
   await B.waitForFunction(()=>window.HidroCloud&&HidroCloud.user()&&!document.documentElement.classList.contains('locked')&&window.HidroRuang,null,{timeout:20000});await sleep(800);
   await B.evaluate(()=>HidroRuang.buka());await B.waitForFunction(s=>[...document.querySelectorAll('.rnt')].some(e=>e.textContent===s),SINGKAT,{timeout:10000}).catch(()=>{});await sleep(500);
   const rn=await B.$$eval('.rnt',e=>e.map(x=>({t:x.textContent,utuh:x.scrollWidth<=x.clientWidth+1})));
-  cek(`${nm}: nama di Ruang chat disingkat 12 karakter dan tidak terpotong lagi`,rn.length===2&&rn.every(x=>x.t.length===12&&x.t.endsWith('…')&&x.utuh)&&rn[0].t===SINGKAT,rn);await ft('chat');
+  cek(`${nm}: nama di Ruang chat disingkat paling banyak 12 karakter dan tidak terpotong lagi`,rn.length===2&&rn.every(x=>x.t.length<=12&&x.utuh)&&rn[0].t===SINGKAT&&rn[1].t==='W'.repeat(11)+'…',rn);await ft('chat');
   await B.evaluate(u=>{const b=document.querySelector(`[data-rnu="${u}"]`),k=b.getBoundingClientRect();b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,clientX:k.left+5,clientY:k.top+5}))},A.uid);await B.waitForSelector('#rpop.on',{timeout:5000});await B.evaluate(()=>document.dispatchEvent(new PointerEvent('pointerup',{bubbles:true})));
   await B.click('#rpop [data-rp="profil"]');await B.waitForSelector('#rprof .rpst',{timeout:10000});await sleep(400);
   cek(`${nm}: profil pengirim menampilkan nama lengkap`,await B.$eval('#rprof .rpnm',e=>e.textContent)===N25&&!(await mepet(B,'#rprof .rpc *')).length,await mepet(B,'#rprof .rpc *'));await ft('profil');

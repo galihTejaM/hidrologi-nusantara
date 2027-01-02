@@ -22,7 +22,7 @@ const tahan=async(pg,sel,ms)=>{const b=await pg.$(sel);await b.evaluate(e=>e.scr
  console.log('2. Ruang chat');
  await A.click('[data-ui="ruang"]');await A.waitForSelector('#rgf');await A.fill('#rgt','Halo '+X('chat'));await A.press('#rgt','Enter');await sleep(1200);
  await B.click('[data-ui="ruang"]');await B.waitForSelector('#rgf');await B.waitForFunction(()=>/Halo/.test(document.getElementById('rgl').textContent),null,{timeout:10000});await sleep(800);
- cek('B melihat pesan dan nama berisi HTML sebagai teks biasa',await B.$eval('#rgl',e=>/onerror/.test(e.textContent)&&/<img src=x …/.test(e.textContent)));
+ cek('B melihat pesan dan nama berisi HTML sebagai teks biasa',await B.$eval('#rgl',e=>/onerror/.test(e.textContent)&&/<img src=x/.test(e.textContent)));
  cek('tidak ada elemen <img>/<svg onload> sisipan di daftar pesan',await B.$eval('#rgl',e=>!e.querySelector('img[src="x"],svg[onload]')));
  await tahan(B,'.rm:not(.me)',2200);await B.waitForSelector('#rpop.on');cek('popup nama: tanpa sisipan',await B.$eval('#rpop',e=>!e.querySelector('img[src="x"],svg[onload]')));
  await B.click('[data-rp="profil"]');await B.waitForFunction(()=>document.querySelector('#rprof .rpst'),null,{timeout:10000});await sleep(400);
