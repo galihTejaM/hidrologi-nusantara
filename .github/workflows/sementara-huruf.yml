@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        u: [uji_huruf]
+        u: [uji_huruf, uji_tampilan_timbul, uji_tombol, uji_tombol_hss, uji_tampilan_bersih]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,5 +27,5 @@ jobs:
         run: npm test -- ${{ matrix.u }}
       - if: always()
         run: |
-          mkdir -p hasil && cp /tmp/gbr/*.png hasil/ && git config user.name uji && git config user.email uji@users.noreply.github.com
+          [ "${{ matrix.u }}" = uji_huruf ] || exit 0; mkdir -p hasil && cp /tmp/gbr/*.png hasil/ && git config user.name uji && git config user.email uji@users.noreply.github.com
           git checkout -q -b claude/sementara-hasil-huruf && git add -f hasil && git commit -qm "Sementara: tangkapan layar" && git push -qf origin claude/sementara-hasil-huruf
