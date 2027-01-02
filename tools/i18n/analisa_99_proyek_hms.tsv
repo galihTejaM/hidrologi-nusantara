@@ -1,0 +1,20 @@
+// Unduh proyek HEC-HMS (kartu 11.4, proyek-hec-hms.js)
+Unduh proyeknya lalu buka di HEC-HMS #, atau salin nilainya satu per satu.	Download the project and open it in HEC-HMS #, or copy the values one by one.	下载项目后在 HEC-HMS # 中打开，或逐项复制数值。	プロジェクトをダウンロードして HEC-HMS # で開くか、値を一つずつコピーします。
+Unduh proyek HEC-HMS (.zip)	Download HEC-HMS project (.zip)	下载 HEC-HMS 项目（.zip）	HEC-HMS プロジェクトをダウンロード（.zip）
+Unduh isian (.xlsx)	Download inputs (.xlsx)	下载输入值（.xlsx）	入力値をダウンロード（.xlsx）
+Di laptop:	On a laptop:	在电脑上：	パソコンでは：
+ekstrak zip, pilih File lalu Open di HEC-HMS, dan buka berkas .hms.	extract the zip, choose File then Open in HEC-HMS, and open the .hms file.	解压 zip，在 HEC-HMS 中选择 File、Open，然后打开 .hms 文件。	zip を展開し、HEC-HMS で File、Open を選び、.hms ファイルを開きます。
+Isi proyek HEC-HMS	HEC-HMS project contents	HEC-HMS 项目内容	HEC-HMS プロジェクトの内容
+Model DAS	Catchment model	流域模型	流域モデル
+Sub-DAS dengan Muskingum, dan DAS utuh	Subbasins with Muskingum, and the whole catchment	带 Muskingum 的子流域，以及整个流域	Muskingum 付き小流域と流域全体
+SCS dan Snyder	SCS and Snyder	SCS 和 Snyder	SCS と Snyder
+Semua kala ulang dan PMF, per jam	All return periods and PMF, hourly	所有重现期和 PMF，逐时	全再現期間と PMF、毎時
+Dibagi ke sub-DAS menurut luas	Shared among subbasins by area	按面积分配到子流域	面積に応じて小流域に配分
+Belum termasuk	Not included	未包含	含まれないもの
+Waduk, HSS ITB, dan HSS Nakayasu	Reservoir, ITB and Nakayasu unit hydrographs	水库、ITB 和 Nakayasu 单位线	貯水池、ITB と Nakayasu の単位図
+Snyder diganti SCS pada sub-DAS yang terlalu kecil untuk HEC-HMS; namanya tercatat di BACA-DULU.txt dalam zip.	Snyder is replaced by SCS for subbasins too small for HEC-HMS; their names are listed in BACA-DULU.txt inside the zip.	对 HEC-HMS 而言过小的子流域，用 SCS 代替 Snyder；名称列在 zip 内的 BACA-DULU.txt 中。	HEC-HMS には小さすぎる小流域では Snyder の代わりに SCS を使い、その名前を zip 内の BACA-DULU.txt に記載します。
+Menyiapkan proyek…	Preparing project…	正在准备项目…	プロジェクトを準備中…
+Hidrograf belum dapat dihitung, periksa parameter DAS.	The hydrograph cannot be computed yet; check the catchment parameters.	过程线尚无法计算，请检查流域参数。	ハイドログラフをまだ計算できません。流域パラメータを確認してください。
+Isi	Contents	内容	内容
+Tersimpan:	Saved:	已保存：	保存しました：
+Penyimpanan dibatalkan.	Saving was cancelled.	已取消保存。	保存をキャンセルしました。

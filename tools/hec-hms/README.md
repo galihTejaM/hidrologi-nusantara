@@ -40,3 +40,17 @@ NSE ≥ 0,9999. Hasil HEC-HMS tersimpan di `tools/uji/acuan/hec-hms-4.14.json` d
 
 Isian 17 sub-DAS (`sub-das-wayapu.json`) diambil dari kartu Isian HEC-HMS data contoh aplikasi 1.0.87, karena berkas proyek 8 Desember tidak tersimpan
 di repo. Qp HEC-HMS Δt 1 jam menjadi 509,4 m³/s (8 Desember: 510,3); penyebab bedanya belum diketahui.
+
+## Proyek dari kartu 11.4 (2 Januari 2027)
+
+`HMS=<folder HEC-HMS 4.14> node tools/hec-hms/uji_proyek.js <zip>` membuka zip unduhan kartu 11.4 di HEC-HMS 4.14 asli (mode skrip, Linux),
+menghitung semua run, dan membandingkannya dengan tabel "Cara HEC-HMS" di BACA-DULU.txt. Semua proyek terbuka dan semua run selesai:
+
+| Zip dari aplikasi | Run | Dalam batas 1% | Selisih Qp |
+|---|---|---|---|
+| Way Apu contoh (17 sub-DAS, Muskingum) | 48 | 48 | SCS dan Snyder ≤ 0,78% |
+| Muskingum-Cunge, aliran dasar resesi 40 m³/s, nama sub-DAS berspasi dan beraksen | 48 | 39 | SCS dalam batas; Snyder sub-DAS sampai −1,8% |
+| DAS utuh 12,5 km², hujan PSA-007 72 jam, PMF terpilih | 24 | 13 | SCS dalam batas; Snyder sampai −2,3% |
+
+Selisih Snyder di atas 1% terjadi pada lag pendek terhadap Δt 1 jam: itu batas mesin tiruan (lihat ±4% di atas), bukan isi proyeknya, karena HEC-HMS menerima tp dan Cp yang sama.
+Belum dicoba: membuka lewat jendela HEC-HMS, Windows, dan versi selain 4.14. `buat_templat_dss.js` membuat ulang templat DSS.
