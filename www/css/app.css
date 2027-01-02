@@ -659,7 +659,7 @@ td input[type=checkbox],th input[type=checkbox]{width:26px;height:26px;min-width
 #bnav button.on .bni{background:none!important;color:var(--bnikon)}
 #bnav button.on .bni svg{color:var(--bnikon)!important;background:none!important;stroke:currentColor}
 #bnav button.on>span{color:var(--bnikon)!important;font-weight:700}
-#bnav button>span{letter-spacing:-.03em;word-spacing:normal}html:is(.fz1,.fz2) #bnav button>span{letter-spacing:-.06em} /* "Hidrograf" tebal utuh di 360 px */
+#bnav button>span{letter-spacing:-.03em;word-spacing:normal}#bnav button.on>span{font-weight:600;letter-spacing:-.045em}html:is(.fz1,.fz2) #bnav button>span{letter-spacing:-.06em} /* "Hidrograf" tebal utuh dan tidak menyentuh bingkai di 360 px */
 #bnav button.on .bni i{background:var(--bnikon);color:var(--bnisi)}
 html.kontras #bnav button.on{box-shadow:none!important}
 @media (prefers-reduced-motion:reduce){#bnav button.on::before{animation:none}}
