@@ -200,11 +200,11 @@ const tahan=async(pg,sel,ms)=>{const b=await pg.$(sel);await b.evaluate(e=>e.scr
  cek('akun terblokir tidak bisa mengirim ke Ruang chat',await coba(B,kirim,{})==='permission-denied');
  cek('akun terblokir tidak bisa membaca Ruang chat',await coba(B,(F,db)=>F.getDocs(F.collection(db,'ruang')))==='permission-denied');
 
- console.log('6. Nama profil (maks 12 karakter, ganti 1x sebulan)');
+ console.log('6. Nama profil (maks 25 karakter, ganti 1x sebulan)');
  await A.evaluate(()=>document.querySelector('[data-ui="profil"]')?document.querySelector('[data-ui="profil"]').click():null);
  await A.evaluate(()=>{const b=document.createElement('button');b.dataset.ui='profil';document.body.appendChild(b);b.click();b.remove()});await A.waitForSelector('#pfnm');
- cek('isian Nama profil maks 12 karakter + keterangan ganti 1x 30 hari',await A.$eval('#pfnm',e=>e.maxLength)===12&&/1 kali dalam 30 hari/.test(await A.$eval('#pfnm',e=>e.parentElement.textContent)));
- await A.fill('#pfnm','Ani Hidrologi');cek('isian tidak menerima lebih dari 12 karakter',(await A.$eval('#pfnm',e=>e.value)).length===12);
+ cek('isian Nama profil maks 25 karakter + keterangan ganti 1x 30 hari',await A.$eval('#pfnm',e=>e.maxLength)===25&&/1 kali dalam 30 hari/.test(await A.$eval('#pfnm',e=>e.parentElement.textContent)));
+ await A.fill('#pfnm','Ani Hidrologi Nusantara Raya');cek('isian tidak menerima lebih dari 25 karakter',(await A.$eval('#pfnm',e=>e.value)).length===25);
  await A.fill('#pfnm','Ani Baru');await isiAk(A);await A.click('[data-ui="pfsave"]');await A.waitForFunction(()=>/tersimpan/.test((document.getElementById('pfmsg')||{}).textContent||''),null,{timeout:10000});
  const pp=await (await fetch(`${FS}/profilPublik/${A.uid}`,{headers:OWN})).json();
  cek('ganti nama pertama berhasil, namaAt tercatat di profil publik',pp.fields&&pp.fields.nama.stringValue==='Ani Baru'&&!!pp.fields.namaAt,pp.fields&&Object.keys(pp.fields));
@@ -212,9 +212,9 @@ const tahan=async(pg,sel,ms)=>{const b=await pg.$(sel);await b.evaluate(e=>e.scr
  cek('dalam 30 hari: isian nama terkunci + tanggal bisa diganti lagi',await A.$eval('#pfnm',e=>e.disabled)&&/Bisa diganti lagi mulai/.test(await A.$eval('#pfnm',e=>e.parentElement.textContent)));
  await A.screenshot({path:(require('./folder').TMP+'/pt/ruang_9_nama.png')});
  cek('aturan: ganti nama kedua dalam 30 hari ditolak',await coba(A,(F,db,u)=>F.setDoc(F.doc(db,'profilPublik',u),{nama:'Ani Lagi',foto:'',diubah:F.serverTimestamp(),namaAt:F.serverTimestamp()},{merge:true}),A.uid)==='permission-denied');
- cek('aturan: nama baru >12 karakter ditolak',await coba(B,(F,db,u)=>F.setDoc(F.doc(db,'profilPublik',u),{nama:'Budi Santoso Raya',foto:'',diubah:F.serverTimestamp(),namaAt:F.serverTimestamp()},{merge:true}),B.uid)==='permission-denied');
+ cek('aturan: nama baru >25 karakter ditolak',await coba(B,(F,db,u)=>F.setDoc(F.doc(db,'profilPublik',u),{nama:'Budi Santoso Raya Nusantara',foto:'',diubah:F.serverTimestamp(),namaAt:F.serverTimestamp()},{merge:true}),B.uid)==='permission-denied');
  cek('aturan: simpan foto tanpa ganti nama tetap boleh',await coba(A,(F,db,u)=>F.setDoc(F.doc(db,'profilPublik',u),{nama:'Ani Baru',foto:'',diubah:F.serverTimestamp()},{merge:true}),A.uid)==='lolos');
- cek('daftar akun: isian Nama profil maks 12',await (async()=>{const c=await br.newContext();await c.route('**/js/firebase-config.js',r=>r.fulfill({contentType:'application/javascript',body:CFG}));const q=await c.newPage();await q.goto(U);await q.waitForSelector('#gform');await q.click('[data-g="up"]');const m=await q.$eval('#gnm',e=>e.maxLength);await c.close();return m===12})());
+ cek('daftar akun: isian Nama profil maks 25',await (async()=>{const c=await br.newContext();await c.route('**/js/firebase-config.js',r=>r.fulfill({contentType:'application/javascript',body:CFG}));const q=await c.newPage();await q.goto(U);await q.waitForSelector('#gform');await q.click('[data-g="up"]');const m=await q.$eval('#gnm',e=>e.maxLength);await c.close();return m===25})());
 
  console.log('6b. Batas 350 pesan (yang paling lama tertimpa otomatis)');
  const iv=await (await fetch(`${FS}/ruangInfo/hitung`,{headers:OWN})).json();const n0=+iv.fields.n.integerValue;

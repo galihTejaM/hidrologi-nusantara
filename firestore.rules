@@ -55,10 +55,10 @@ service cloud.firestore {
           && baru().diubah == request.time;
       }
       allow create: if ppSah() && (!('namaAt' in baru()) || baru().namaAt == request.time);
-      // ganti nama: maks 12 karakter dan paling cepat 30 hari sejak ganti terakhir (namaAt = waktu server)
+      // ganti nama: maks 25 karakter dan paling cepat 30 hari sejak ganti terakhir (namaAt = waktu server)
       allow update: if ppSah() && (
         (baru().nama == resource.data.nama && baru().get('namaAt', null) == resource.data.get('namaAt', null))
-        || (baru().nama != resource.data.nama && teks(baru().nama, 12) && baru().nama.size() >= 2 && baru().namaAt == request.time
+        || (baru().nama != resource.data.nama && teks(baru().nama, 25) && baru().nama.size() >= 2 && baru().namaAt == request.time
             && (!('namaAt' in resource.data) || request.time > resource.data.namaAt + duration.value(30, 'd'))));
       allow delete: if masuk() && (saya() == uid || admin());
     }

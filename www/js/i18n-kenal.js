@@ -1,5 +1,7 @@
 // Terjemahan: layar pengenalan aplikasi dan daftar fitur (fitur.js). Kunci = teks Indonesia asli.
 (function(){if(!window.HidroI18n||!HidroI18n.add)return;HidroI18n.add({
+'Nama profil sampai 25 karakter':['Profile names up to 25 characters','资料名称最多 25 个字符','プロフィール名は 25 文字まで'],
+'Di Ruang chat nama panjang disingkat; nama lengkapnya tampil di profil pengirim.':['Long names are shortened in the chat room; the full name is shown in the sender profile.','聊天室中较长的名称会缩短显示；完整名称可在发送者资料中查看。','チャットルームでは長い名前は短く表示され、全体は送信者のプロフィールで確認できます。'],
 'Alamat website baru':['New website address','新网站地址','新しいウェブサイトアドレス'],
 'Website kini di hidrologinusantara.my.id. Alamat lama tetap bisa dibuka. Pekerjaan yang hanya tersimpan di browser tetap di alamat lama, jadi simpan ke cloud dulu.':['The website is now at hidrologinusantara.my.id. The old address still works. Projects saved only in the browser stay at the old address, so save them to the cloud first.','网站现已改用 hidrologinusantara.my.id。旧地址仍可访问。仅保存在浏览器中的项目仍留在旧地址，请先保存到云端。','ウェブサイトは hidrologinusantara.my.id になりました。旧アドレスも引き続き利用できます。ブラウザにのみ保存したプロジェクトは旧アドレスに残るため、先にクラウドへ保存してください。'],
 'Geometri bangunan dan gambar otomatis':['Structure geometry and automatic drawings','建筑物几何尺寸与自动制图','構造物の形状と自動作図'],

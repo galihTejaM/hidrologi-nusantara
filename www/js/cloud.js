@@ -247,7 +247,7 @@ let gMode='in';
 // persetujuan Syarat dan Ketentuan (www/syarat/) di formulir Daftar dan pelengkap profil akun Google baru
 const setujuSyarat=()=>`<p class="gsyr">${T('Dengan membuat akun, Anda menyetujui {s}.',{s:`<a href="${HidroI18n.syarat()}" data-luar="1">${T('Syarat dan Ketentuan')}</a>`})}</p>`;
 function gateHtml(){const reg=gMode==='up';return `<div class="gtabs" role="tablist"><button type="button" role="tab" aria-selected="${!reg}" class="${reg?'':'on'}" data-g="in">${T('Masuk')}</button><button type="button" role="tab" aria-selected="${reg}" class="${reg?'on':''}" data-g="up">${T('Daftar')}</button></div>
- <form id="gform" novalidate>${reg?`<label>${T('Nama profil')}<input id="gnm" type="text" autocomplete="nickname" autocapitalize="words" maxlength="12" placeholder="${T('nama Anda')}" required><small class="gnote">${T('Maksimal 12 karakter. Tampil di Ruang chat dan publikasi.')}</small></label><label>${T('Nomor WhatsApp')}<input id="gwa" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="08xx xxxx xxxx" required><small class="gnote">${T('Hanya Anda dan admin aplikasi yang dapat melihat nomor ini.')}</small></label>`:''}<label>${T('Email')}<input id="gem" type="email" autocomplete="email" inputmode="email" placeholder="${T('nama@email.com')}" required></label>
+ <form id="gform" novalidate>${reg?`<label>${T('Nama profil')}<input id="gnm" type="text" autocomplete="nickname" autocapitalize="words" maxlength="${NAMA_MAKS}" placeholder="${T('nama Anda')}" required><small class="gnote">${T('Maksimal 25 karakter. Tampil di Ruang chat dan publikasi.')}</small></label><label>${T('Nomor WhatsApp')}<input id="gwa" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="08xx xxxx xxxx" required><small class="gnote">${T('Hanya Anda dan admin aplikasi yang dapat melihat nomor ini.')}</small></label>`:''}<label>${T('Email')}<input id="gem" type="email" autocomplete="email" inputmode="email" placeholder="${T('nama@email.com')}" required></label>
  <label>${T('Kata sandi')}<span class="gpw"><input id="gpw" type="password" autocomplete="${reg?'new-password':'current-password'}" minlength="6" placeholder="${reg?T('minimal 6 karakter'):T('kata sandi')}" required><button type="button" data-g="eye">${T('Lihat')}</button></span></label>
  ${reg?'<label>'+T('Ulangi kata sandi')+'<input id="gpw2" type="password" autocomplete="new-password" minlength="6" required></label>':'<button type="button" class="glink" data-g="reset">'+T('Lupa kata sandi?')+'</button>'}
  <label class="gck"><input type="checkbox" id="grem" ${localStorage.getItem('hidro-ingat')==='0'?'':'checked'}> ${T('Ingat saya di perangkat ini')}</label>
@@ -263,7 +263,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
 document.addEventListener('submit',async e=>{if(e.target.id!=='gform')return;e.preventDefault();const em=document.getElementById('gem').value.trim(),pw=document.getElementById('gpw').value,btn=document.getElementById('gsub');
  if(!em||!pw)return gmsg(T('Email dan kata sandi wajib diisi.'));
  const nm=gMode==='up'?((document.getElementById('gnm')||{}).value||'').trim().replace(/\s+/g,' '):'';
- if(gMode==='up'&&nm.length<2)return gmsg(T('Nama lengkap wajib diisi.'));if(gMode==='up'&&nm.length>NAMA_MAKS)return gmsg(T('Nama profil maksimal 12 karakter.'));
+ if(gMode==='up'&&nm.length<2)return gmsg(T('Nama lengkap wajib diisi.'));if(gMode==='up'&&nm.length>NAMA_MAKS)return gmsg(T('Nama profil maksimal 25 karakter.'));
  const wa=gMode==='up'?normWa((document.getElementById('gwa')||{}).value):'';
  if(gMode==='up'&&!wa)return gmsg(T('Nomor WhatsApp belum benar. Contoh: 0812 3456 7890.'));
  if(gMode==='up'){if(pw.length<6)return gmsg(T('Kata sandi minimal 6 karakter.'));if(pw!==document.getElementById('gpw2').value)return gmsg(T('Kedua kata sandi tidak sama.'))}
@@ -312,11 +312,11 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
 function waShow(u){const b=document.getElementById('gbody');if(!b)return;const h=document.documentElement;h.classList.add('locked','verif');unlocked=false;const pf=profLocal(u)||{};
  b.innerHTML=`<form id="gwaf" class="glock gverif" novalidate><div class="gava">${esc(((pf.nama||u.displayName||u.email||'?')[0]).toUpperCase())}</div><b>${T('Lengkapi profil')}</b>
  <p class="glsub">${T('Satu langkah lagi untuk akun Google {e}.',{e:'<b>'+esc(u.email)+'</b>'})}</p>
- <label>${T('Nama profil')}<input id="gwnm" type="text" autocomplete="nickname" autocapitalize="words" maxlength="12" value="${esc(String(pf.nama||u.displayName||'').slice(0,12))}" required><small class="gnote">${T('Maksimal 12 karakter. Tampil di Ruang chat dan publikasi.')}</small></label>
+ <label>${T('Nama profil')}<input id="gwnm" type="text" autocomplete="nickname" autocapitalize="words" maxlength="${NAMA_MAKS}" value="${esc(potongNama(pf.nama||u.displayName,NAMA_MAKS))}" required><small class="gnote">${T('Maksimal 25 karakter. Tampil di Ruang chat dan publikasi.')}</small></label>
  <label>${T('Nomor WhatsApp')}<input id="gwwa" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="08xx xxxx xxxx" required><small class="gnote">${T('Hanya Anda dan admin aplikasi yang dapat melihat nomor ini.')}</small></label>
  ${setujuSyarat()}<button class="gbtn" id="gwsub">${T('Simpan dan lanjutkan')}</button><button type="button" class="glink" data-g="other">${T('Masuk dengan akun lain')}</button><div id="gmsg" class="gmsg" role="status"></div></form>`}
 document.addEventListener('submit',async e=>{if(e.target.id!=='gwaf')return;e.preventDefault();const nm=(document.getElementById('gwnm').value||'').trim().replace(/\s+/g,' '),wa=normWa(document.getElementById('gwwa').value),btn=document.getElementById('gwsub');
- if(nm.length<2)return gmsg(T('Nama lengkap wajib diisi.'));if(nm.length>NAMA_MAKS)return gmsg(T('Nama profil maksimal 12 karakter.'));if(!wa)return gmsg(T('Nomor WhatsApp belum benar. Contoh: 0812 3456 7890.'));
+ if(nm.length<2)return gmsg(T('Nama lengkap wajib diisi.'));if(nm.length>NAMA_MAKS)return gmsg(T('Nama profil maksimal 25 karakter.'));if(!wa)return gmsg(T('Nomor WhatsApp belum benar. Contoh: 0812 3456 7890.'));
  btn.disabled=true;gmsg(T('Menyimpan…'),1);try{const v={nama:nm,wa};if(!(profLocal(user)||{}).foto&&user.photoURL){const f=await fotoGoogle(user.photoURL);if(f)v.foto=f}await profSave(v);document.documentElement.classList.remove('verif');opened()}catch(err){gmsg(msg(err))}finally{btn.disabled=false}});
 // Foto akun Google dipakai sebagai foto profil awal (320 px JPEG, sama seperti unggahan dari galeri).
 function fotoGoogle(url){return new Promise(r=>{const i=new Image();i.crossOrigin='anonymous';const t=setTimeout(()=>r(''),8000);
@@ -483,16 +483,19 @@ async function profLoad(){if(!user)return null;const u=user;prof=profLocal(u)||{
 // Foto profil publik: versi kecil 96 px (±4 KB) di profilPublik/{uid}, dibaca pengguna lain di Ruang publikasi.
 function fotoKecil(url){return new Promise(r=>{if(!url)return r('');const i=new Image();i.onload=()=>{try{const S=96,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d'),m=Math.min(i.width,i.height);x.drawImage(i,(i.width-m)/2,(i.height-m)/2,m,m,0,0,S,S);r(c.toDataURL('image/jpeg',.8))}catch(_){r('')}};i.onerror=()=>r('');i.src=url})}
 const PPK=uid=>'hidro-pp-'+uid,ppSig=p=>String((p.nama||'')+'|'+(p.foto||'').length+'|'+(p.foto||'').slice(-24));
-// ganti nama: namaAt = waktu server (aturan: nama baru maks 12 karakter, paling cepat 30 hari sejak ganti terakhir)
+// ganti nama: namaAt = waktu server (aturan: nama baru maks 25 karakter, paling cepat 30 hari sejak ganti terakhir)
 async function ppSimpan(p,u,ganti){if(!u||!db)return;const sig=ppSig(p);if(!ganti&&localStorage.getItem(PPK(u.uid))===sig)return;
  const d={nama:String(p.nama||'').slice(0,80),foto:await fotoKecil(p.foto||''),diubah:serverTimestamp()};if(ganti)d.namaAt=serverTimestamp();
- try{await setDoc(doc(db,'profilPublik',u.uid),d,{merge:true});localStorage.setItem(PPK(u.uid),sig)}catch(e){console.warn('profilPublik',e&&e.code);if(ganti)throw e}}
-// nama profil: maks 12 karakter, ganti 1x per 30 hari (nama pertama saat daftar tidak dihitung)
-const NAMA_MAKS=12,NAMA_JEDA=30*864e5;
+ try{await setDoc(doc(db,'profilPublik',u.uid),d,{merge:true});localStorage.setItem(PPK(u.uid),sig)}catch(e){console.warn('profilPublik',e&&e.code);if(ganti)throw e&&e.code==='permission-denied'&&d.nama.length>12?new Error(T('nama lebih dari 12 karakter belum diterima server. Gunakan nama yang lebih pendek atau coba lagi nanti.')):e}}
+// nama profil: maks 25 karakter (sama dengan firestore.rules), ganti 1x per 30 hari (nama pertama saat daftar tidak dihitung)
+const NAMA_MAKS=25,NAMA_JEDA=30*864e5;
+// potong nama paling panjang maks karakter tanpa membelah emoji atau huruf bertanda
+function potongNama(n,maks){const s=String(n||'').trim();if(s.length<=maks)return s;
+ const h=window.Intl&&Intl.Segmenter?[...new Intl.Segmenter().segment(s)].map(x=>x.segment):Array.from(s);let o='';for(const x of h){if(o&&o.length+x.length>maks)break;o+=x}return o}
 const namaBebas=p=>{const t=+((p||{}).namaAt)||0;return t?t+NAMA_JEDA:0};
 async function profSave(v,u){u=u||user;if(!u)throw new Error(T('Belum masuk.'));const lama=(user===u&&prof)||profLocal(u)||{};
  const ganti='nama' in v&&!v.baru&&!!lama.nama&&v.nama!==lama.nama&&v.namaGanti;
- if(ganti){if(String(v.nama).length>NAMA_MAKS)throw new Error(T('Nama profil maksimal 12 karakter.'));const b=namaBebas(lama);if(b>Date.now())throw new Error(T('Nama profil hanya bisa diganti sekali dalam 30 hari. Bisa diganti lagi mulai {t}.',{t:new Date(b).toLocaleDateString()}))}
+ if(ganti){if(String(v.nama).length>NAMA_MAKS)throw new Error(T('Nama profil maksimal 25 karakter.'));const b=namaBebas(lama);if(b>Date.now())throw new Error(T('Nama profil hanya bisa diganti sekali dalam 30 hari. Bisa diganti lagi mulai {t}.',{t:new Date(b).toLocaleDateString()}))}
  const p=Object.assign({nama:'',foto:''},lama,v);delete p.baru;delete p.namaGanti;if(ganti){p.namaAt=Date.now();await ppSimpan(p,u,true)}
  if(!u||user===u||!user)prof=p;localStorage.setItem(PK(u.uid),JSON.stringify(p));profEmit();
  if('nama' in v)try{await updateProfile(u,{displayName:p.nama})}catch(_){}
@@ -536,5 +539,5 @@ async function hapusAkun(sandi,m){m=m||(()=>{});const u=user;if(!u)throw new Err
  m(T('Menghapus akun…'));
  await bersihLokal(uid);bersihJejak(uid);pend.clear();
  await deleteUser(u);await gLepas();location.reload()}catch(e){menghapus=false;throw e}}
-window.HidroCloud={belumMasuk,keadaanSinkron:()=>keadaan,profilWajib,profilLengkap,google:{saja:()=>gSaja(user)},keluar,hapusAkun,sandi:{on:()=>sandiOn(user),set:v=>{sandiSet(user,v);return sandiOn(user)}},kunci:{get:kunciGet,set:kunciSet,opsi:KUNCI_OPSI,web:!isNative,lebar:webLebar},syncAll,flush,user:()=>user,db:()=>db,pushKe,pull,hapusPotongan:(...a)=>hapusPotongan(db,...a),hapusSalinanPribadi,antre:queuePush,remove:removeRemote,bio:{ada:!!BIO,on:()=>bioOn(user),set:async v=>{if(!user)return false;if(!v){localStorage.removeItem('hidro-bio');return false}
+window.HidroCloud={NAMA_MAKS,potongNama,belumMasuk,keadaanSinkron:()=>keadaan,profilWajib,profilLengkap,google:{saja:()=>gSaja(user)},keluar,hapusAkun,sandi:{on:()=>sandiOn(user),set:v=>{sandiSet(user,v);return sandiOn(user)}},kunci:{get:kunciGet,set:kunciSet,opsi:KUNCI_OPSI,web:!isNative,lebar:webLebar},syncAll,flush,user:()=>user,db:()=>db,pushKe,pull,hapusPotongan:(...a)=>hapusPotongan(db,...a),hapusSalinanPribadi,antre:queuePush,remove:removeRemote,bio:{ada:!!BIO,on:()=>bioOn(user),set:async v=>{if(!user)return false;if(!v){localStorage.removeItem('hidro-bio');return false}
   if(!(await bioAvail()))throw new Error(T('Sidik jari belum didaftarkan di pengaturan HP.'));await bioAuth();localStorage.setItem('hidro-bio',user.uid);localStorage.removeItem('hidro-bio-tolak');try{await setPersistence(auth,browserLocalPersistence)}catch(_){}unlocked=true;return true}},normWa,profil:()=>prof||(user?profLocal(user)||{nama:user.displayName||'',foto:''}:null),simpanProfil:v=>profSave(v),namaBebas:()=>namaBebas(prof),NAMA_MAKS,ppSync:()=>user&&prof?ppSimpan(prof,user):null};

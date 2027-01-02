@@ -1,6 +1,7 @@
 // ===== Ruang chat umum =====
 // ruang/{id}: {uid, teks, at, admin?}. Semua pengguna yang masuk bisa membaca dan menulis (firestore.rules).
-// Nama pengirim dibaca dari profilPublik/{uid} (nama profil maks 12 karakter, bukan email), tampil di atas setiap pesan.
+// Nama pengirim dibaca dari profilPublik/{uid} (nama profil maks 25 karakter, bukan email), tampil di atas setiap pesan
+// (disingkat menjadi 12 karakter dengan "…"; nama lengkapnya di profil pengirim, pesan pribadi, dan arsip).
 // Tekan tahan 2 detik pada nama atau pesan orang lain: popup kecil "Lihat profil" dan "Pesan pribadi" (+ Bisukan / Hapus untuk admin).
 // Pesan superadmin (admin: true, hanya bisa ditulis admin) bergelar "Admin" emas dengan bingkai pelangi.
 // bisu/{uid} {sampai, alasan, oleh, at}: admin membisukan 2 jam – 7 hari; pengguna yang dibisukan tidak bisa mengirim.
@@ -34,7 +35,7 @@ const IKON={mahkota:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>',profil:'<c
  awas:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>'};
 function toast(m){let t=document.getElementById('hptoast');if(!t){t=document.createElement('div');t.id='hptoast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),4500)}
 const awal=n=>esc(String(n||'?').trim()[0]||'?').toUpperCase();
-const pendek=n=>{const s=String(n||'').trim();return s.length>NMAX?s.slice(0,NMAX):s};
+const pendek=n=>{const s=String(n||'').trim();return s.length>NMAX?C().potongNama(s,NMAX-1)+'…':s};
 const jam=t=>{const m=ms(t);if(!m)return T('mengirim…');const d=new Date(m),h=new Date();return d.toDateString()===h.toDateString()?d.toLocaleTimeString(L(),{hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString(L(),{day:'numeric',month:'short'})+' '+d.toLocaleTimeString(L(),{hour:'2-digit',minute:'2-digit'})};
 const tglJam=m=>new Date(m).toLocaleString(L(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 
@@ -72,7 +73,8 @@ const skorDari=uid=>SK[uid]||0;
 
 // ---------- profil publik (nama + foto) per pengguna, sekali baca per sesi ----------
 const PP={},PPjalan={};
-const namaDari=(uid,r)=>pendek((PP[uid]&&PP[uid].nama)||(r&&r.nama)||(me()&&uid===me().uid&&((C().profil()||{}).nama))||T('Pengguna'));
+const namaPenuh=(uid,r)=>String((PP[uid]&&PP[uid].nama)||(r&&r.nama)||(me()&&uid===me().uid&&((C().profil()||{}).nama))||T('Pengguna')).trim();
+const namaDari=(uid,r)=>pendek(namaPenuh(uid,r));
 async function muatPP(uids){const baru=uids.filter(u=>u&&!(u in PP)&&!PPjalan[u]);if(!baru.length)return;
  await Promise.all(baru.map(async u=>{PPjalan[u]=1;const [a,b]=await Promise.all([getDoc(doc(db(),'profilPublik',u)).catch(()=>null),getDoc(doc(db(),'skor',u)).catch(()=>null)]);
   PP[u]=a&&a.exists()?a.data():{};if(!(u in SK)||b&&b.exists())SK[u]=Math.max(SK[u]||0,b&&b.exists()?+b.data().n||0:0);delete PPjalan[u]}));
@@ -120,7 +122,7 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='rgf')return;e.pre
    const n=i.exists()?+i.data().n||0:0;k=(sk.exists()?+sk.data().n||0:0)+1;
    const ex=adm()?{admin:true}:{};
    tx.set(doc(db(),'ruang',String(n%SLOT)),Object.assign({uid:u.uid,teks,at:serverTimestamp()},ex));tx.set(ir,{n:n+1});tx.set(sr,{n:k});
-   tx.set(doc(collection(db(),'arsip')),Object.assign({uid:u.uid,nama:pendek((C().profil()||{}).nama||''),teks,at:serverTimestamp()},ex))});
+   tx.set(doc(collection(db(),'arsip')),Object.assign({uid:u.uid,nama:String((C().profil()||{}).nama||'').slice(0,80),teks,at:serverTimestamp()},ex))});
   bersihArsip();
   const naik=pangkat(k),lama=pangkat(k-1);SK[u.uid]=k;document.querySelectorAll(`[data-rpk="${CSS.escape(u.uid)}"]`).forEach(e=>e.innerHTML=lambang(naik));
   if(naik&&naik!==lama)toast(T('Selamat! Pangkat Anda naik menjadi {p}.',{p:T(naik[1])}))}
@@ -167,7 +169,7 @@ async function arsipAmbil(a,b){const out=[];let akhir=null;
 async function emailAmbil(uids){const em={};await Promise.all(uids.map(u=>getDoc(doc(db(),'users',u)).then(d=>{em[u]=d.exists()&&d.data().email||''}).catch(()=>{em[u]=''})));return em}
 function arsipTeks(rows,em){em=em||{};const baris=[];let hari='',no=0;
  rows.forEach(r=>{const m=ms(r.at),h=tglTeks(m);if(h!==hari){if(hari)baris.push('');hari=h;no=0}no++;
-  baris.push(`${no} ${namaDari(r.uid,r)}${r.admin?' (Admin)':''} ${h}, ${jamTeks(m)} -> ${String(r.teks||'').replace(/\s*\n\s*/g,' ')}${r.dihapus?' [dihapus admin]':''} <${em[r.uid]||T('email tidak ada')}>`)});
+  baris.push(`${no} ${namaPenuh(r.uid,r)}${r.admin?' (Admin)':''} ${h}, ${jamTeks(m)} -> ${String(r.teks||'').replace(/\s*\n\s*/g,' ')}${r.dihapus?' [dihapus admin]':''} <${em[r.uid]||T('email tidak ada')}>`)});
  return baris.join('\r\n')+'\r\n'}
 async function arsipExport(semua){const m=document.getElementById('raexm');const say=t=>{if(m)m.textContent=t};say(T('Menyiapkan…'));
  try{const a=semua?tgl0(Date.now()-SIMPAN+HARI):ARH,b=semua?tgl0(Date.now())+HARI:ARH+HARI;const rows=await arsipAmbil(a,b);
@@ -220,7 +222,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest&&e.target.c
  if(a==='tutup')return tutup('rpop');
  if(a==='pdm'){const pr=document.getElementById('rprof');const u=pr&&pr.dataset.u,n=pr&&pr.dataset.n;tutup('rprof');if(u&&window.HidroPesan)HidroPesan.buka(u,n);return}
  if(a==='ptutup')return tutup('rprof');
- tutup('rpop');if(!r)return;const nm=namaDari(r.uid,r);
+ tutup('rpop');if(!r)return;const nm=namaPenuh(r.uid,r);
  if(a==='profil')return profil(r.uid,nm);
  if(a==='dm'){if(window.HidroPesan)HidroPesan.buka(r.uid,nm);return}
  if(a==='bisu')return bisuDialog(r.uid,nm);
@@ -266,7 +268,7 @@ async function profil(uid,nama){tutup('rprof');
   <p class="tsm rppv">${SVG('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',14)} ${T('Email dan nomor WhatsApp tidak ditampilkan.')}</p></div>`;
  document.body.appendChild(p);requestAnimationFrame(()=>p.classList.add('on'));
  let nm=nama,pub=[];
- try{delete PP[uid];await muatPP([uid]);const x=PP[uid]||{};if(x.nama)nm=pendek(x.nama);if(x.foto){const a=p.querySelector('.rpav');a.innerHTML=`<img src="${esc(x.foto)}" alt="">`}}catch(_){}
+ try{delete PP[uid];await muatPP([uid]);const x=PP[uid]||{};if(x.nama)nm=x.nama;if(x.foto){const a=p.querySelector('.rpav');a.innerHTML=`<img src="${esc(x.foto)}" alt="">`}}catch(_){}
  try{const s=await getDocs(query(collection(db(),'publik'),where('uid','==',uid),limit(20)));s.forEach(x=>{const d=x.data();pub.push({judul:d.judul||'',lokasi:[d.lokasi,d.prov].filter(Boolean).join(', '),at:ms(d.diubah||d.dibuat)})})}catch(_){}
  if(!document.body.contains(p))return;
  p.querySelector('.rpnm').textContent=nm;p.dataset.n=nm;
