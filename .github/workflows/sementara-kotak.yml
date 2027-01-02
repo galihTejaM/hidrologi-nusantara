@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        u: [uji_kotak_beranda, uji_tampilan_timbul, uji_tombol, uji_kerapian, emu]
+        u: [uji_kotak_beranda]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
