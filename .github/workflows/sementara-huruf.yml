@@ -1,0 +1,34 @@
+name: Sementara uji huruf
+on:
+  push:
+    branches: ["claude/sementara-uji-huruf"]
+permissions:
+  contents: read
+jobs:
+  uji:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        u: [uji_huruf, uji_tampilan_timbul, uji_tombol, uji_tombol_hss, uji_tampilan_bersih, uji_tabel_ringkas, uji_hp_sederhana, uji_sajian]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: |
+          npm install --prefix /tmp/pw --no-save --no-audit --no-fund playwright@1.63.0
+          /tmp/pw/node_modules/.bin/playwright install --with-deps chromium
+          sudo apt-get install -y fonts-noto-cjk fonts-roboto || true
+          mkdir -p /tmp/gbr
+      - env:
+          NODE_PATH: /tmp/pw/node_modules
+          GAMBAR: /tmp/gbr
+        run: npm test -- ${{ matrix.u }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gbr-${{ matrix.u }}
+          path: /tmp/gbr/*.png
+          if-no-files-found: ignore
+          retention-days: 3
