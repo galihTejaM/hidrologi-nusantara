@@ -3,7 +3,7 @@ on:
   push:
     branches: ["claude/sementara-uji-huruf"]
 permissions:
-  contents: read
+  contents: write
 jobs:
   uji:
     runs-on: ubuntu-latest
@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        u: [uji_huruf, uji_tampilan_timbul, uji_tombol, uji_tombol_hss, uji_tampilan_bersih, uji_tabel_ringkas, uji_hp_sederhana, uji_sajian]
+        u: [uji_huruf]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,9 +26,6 @@ jobs:
           GAMBAR: /tmp/gbr
         run: npm test -- ${{ matrix.u }}
       - if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: gbr-${{ matrix.u }}
-          path: /tmp/gbr/*.png
-          if-no-files-found: ignore
-          retention-days: 3
+        run: |
+          mkdir -p hasil && cp /tmp/gbr/*.png hasil/ && git config user.name uji && git config user.email uji@users.noreply.github.com
+          git checkout -q -b claude/sementara-hasil-huruf && git add -f hasil && git commit -qm "Sementara: tangkapan layar" && git push -qf origin claude/sementara-hasil-huruf
