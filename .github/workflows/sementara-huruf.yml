@@ -11,9 +11,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        u: [uji_huruf, uji_tampilan_timbul, uji_tombol, uji_tombol_hss, uji_tampilan_bersih]
+        u: [uji_tampilan_timbul]
+        cabang: [apk-android, claude/huruf-aplikasi]
+        ke: [1, 2, 3]
     steps:
       - uses: actions/checkout@v4
+        with: {ref: '${{ matrix.cabang }}'}
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: |
